@@ -9,10 +9,10 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Deploy to GitHub Pages → https://sj190.github.io/med-student-simulator/
 
 ## M1 — IM floor (overworld)
-- [ ] Placeholder tileset + Tiled map of the IM inpatient floor (hallway, nurses' station, 3 patient rooms)
-- [ ] Player movement (4-direction, grid-aligned), collisions, camera follow
-- [ ] IM attending NPC + dialogue box system
-- [ ] Patient NPCs in rooms; interact prompt
+- [x] Placeholder tileset + Tiled map of the IM inpatient floor (hallway, nurses' station, 3 patient rooms)
+- [x] Player movement (4-direction, grid-aligned), collisions, camera follow
+- [x] IM attending NPC + dialogue box system
+- [x] Patient NPCs in rooms; interact prompt
 
 ## M2 — Encounter screen
 - [ ] Battle-style transition (flash + wipe) on first patient interaction

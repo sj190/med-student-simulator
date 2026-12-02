@@ -1,0 +1,57 @@
+import * as Phaser from 'phaser';
+import type { Appearance, Facing } from '../content';
+import { buildCharacterTexture, type Step } from '../art/characterArt';
+import { TILE } from '../systems/GridMap';
+
+/**
+ * Something with a body that stands on one tile and faces a direction (player and NPCs).
+ * The sprite's feet sit on the bottom of its tile; its head pokes into the tile above, like classic
+ * top-down RPGs. Depth follows y so whoever is lower on screen is drawn in front.
+ */
+export class Character {
+  readonly sprite: Phaser.GameObjects.Sprite;
+  facing: Facing;
+  tileX: number;
+  tileY: number;
+
+  constructor(
+    protected scene: Phaser.Scene,
+    readonly textureKey: string,
+    appearance: Appearance,
+    tileX: number,
+    tileY: number,
+    facing: Facing = 'down',
+  ) {
+    buildCharacterTexture(scene, textureKey, appearance);
+    this.tileX = tileX;
+    this.tileY = tileY;
+    this.facing = facing;
+    this.sprite = scene.add.sprite(0, 0, textureKey, `${facing}-0`).setOrigin(0.5, 1);
+    this.placeAt(tileX, tileY);
+  }
+
+  /** Redraws the character with a new look (M5 character creator will call this). */
+  setAppearance(appearance: Appearance): void {
+    buildCharacterTexture(this.scene, this.textureKey, appearance);
+    this.sprite.setTexture(this.textureKey, `${this.facing}-0`);
+  }
+
+  static pixelX(tileX: number): number {
+    return tileX * TILE + TILE / 2;
+  }
+  static pixelY(tileY: number): number {
+    return tileY * TILE + TILE;
+  }
+
+  placeAt(tileX: number, tileY: number): void {
+    this.tileX = tileX;
+    this.tileY = tileY;
+    this.sprite.setPosition(Character.pixelX(tileX), Character.pixelY(tileY));
+    this.sprite.setDepth(this.sprite.y);
+  }
+
+  face(dir: Facing, step: Step = 0): void {
+    this.facing = dir;
+    this.sprite.setFrame(`${dir}-${step}`);
+  }
+}
