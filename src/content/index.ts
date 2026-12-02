@@ -7,6 +7,8 @@ import attendingDialogueJson from '../../content/dialogue/im-attending.json';
 import uiJson from '../../content/dialogue/ui.json';
 import playerDefaultJson from '../../content/characters/player-default.json';
 import encounterTextJson from '../../content/dialogue/encounter.json';
+import objectsJson from '../../content/dialogue/objects.json';
+import npcsJson from '../../content/dialogue/npcs.json';
 import { cases } from './catalogs';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
@@ -89,6 +91,22 @@ export const shift: ShiftInfo = {
 export const attendingDialogue: Record<'greeting' | 'reminder' | 'allSeen', string[]> = attendingDialogueJson;
 export const ui = uiJson;
 export const encounterText = encounterTextJson;
+
+/** Something on the floor to look at: each look shows the next set of lines. */
+export interface FloorObject {
+  name: string;
+  lines: string[][];
+}
+export const floorObjects: Record<string, FloorObject> = objectsJson.objects;
+
+/** Other people on the floor (nurse...). */
+export interface FloorNpc {
+  name: string;
+  appearance?: PartialAppearance;
+  beforeAssigned?: string[];
+  lines: string[][];
+}
+export const floorNpcs: Record<string, FloorNpc> = npcsJson.npcs;
 
 const HAIR_STYLES: HairStyle[] = ['short', 'long', 'bun', 'buzz'];
 const COAT_STYLES: CoatStyle[] = ['short', 'long', 'none'];

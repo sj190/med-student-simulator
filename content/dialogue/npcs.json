@@ -1,0 +1,31 @@
+{
+  "_help": [
+    "Other people on the floor (not the attending, not patients). The map places them (scripts/make-im-map.mjs, 'npc' spawns with an npcId that matches an id here).",
+    "beforeAssigned: what they say before the attending has assigned the patients.",
+    "lines: a list of sets; each talk shows the next set, then it starts over. {attending} = attending's short name, {student} = player's title.",
+    "appearance: same fields as the player and patients. Tone guide: docs/DESIGN.md section 12."
+  ],
+  "npcs": {
+    "nurse-okafor": {
+      "name": "Nurse Okafor",
+      "appearance": {
+        "skin": "#6b4226",
+        "hair": { "style": "short", "color": "#1b1b1b" },
+        "shirt": "#2a8f89",
+        "pants": "#2a8f89",
+        "shoes": "#f4f1de",
+        "coat": "none"
+      },
+      "beforeAssigned": [
+        "Morning! You must be the new student. I'm Nurse Okafor. I know where everything is, including the good snacks.",
+        "Check in with {attending} in the workroom first. She's the one holding her coffee like it owes her money."
+      ],
+      "lines": [
+        ["Rooms 1 to 3 are all yours, {student}. Room 2 is Dana. Lovely person. Strong opinions about Jell-O."],
+        ["Tip from a nurse: if you need anything on this floor, ask a nurse.", "If you need anything else, also ask a nurse."],
+        ["The printer? Oh, we don't use that one. We walk to the one in radiology. Twelve minutes each way. Worth it."],
+        ["You're doing great. I can tell because you haven't paged me about a Tylenol order yet."]
+      ]
+    }
+  }
+}
