@@ -6,7 +6,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Project folder: staying in OneDrive for now (move if syncing causes file-lock errors)
 - [x] git init, `.gitignore` (node_modules, dist, CLAUDE.local.md)
 - [x] Vite + Phaser 4 + TypeScript scaffold; "hello world" scene runs locally
-- [ ] Deploy to GitHub Pages → first public link (workflow written; needs GitHub CLI + login)
+- [x] Deploy to GitHub Pages → https://sj190.github.io/med-student-simulator/
 
 ## M1 — IM floor (overworld)
 - [ ] Placeholder tileset + Tiled map of the IM inpatient floor (hallway, nurses' station, 3 patient rooms)

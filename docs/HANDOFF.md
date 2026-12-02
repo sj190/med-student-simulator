@@ -1,17 +1,13 @@
 # Handoff
 
-## Last session (2026-12-01)
-- Title set: **Med Student Simulator**. Physical Exam menu confirmed.
-- M0 mostly done: git repo, Vite 8 + Phaser 4.2 + TypeScript 7 scaffold, title screen → placeholder scene.
-  Runs locally (`npm run dev`, or the "game" entry in `.claude/launch.json`); `npm run build` passes.
-- `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages on push to `main`.
-- Project stays in OneDrive for now.
-
-## Blocked on
-- GitHub: CLI (`gh`) not installed; designer has a GitHub account. Plan: install `gh` (winget), designer runs
-  `gh auth login`, then create a public repo, enable Pages (source: GitHub Actions), push.
-- No git identity set and nothing committed yet. Use the designer's GitHub **noreply** email for commits
-  (repo is public).
+## Last session (2026-12-01 / 02)
+- **M0 complete.** Vite 8 + Phaser 4.2 + TypeScript 7; title screen → placeholder scene.
+- Repo: https://github.com/sj190/med-student-simulator (public). Live: https://sj190.github.io/med-student-simulator/
+- Every push to `main` rebuilds and redeploys (`.github/workflows/deploy.yml`, ~1 min).
+- Commits use the designer's GitHub noreply email (repo-local git config).
+- Known: Actions warns that checkout/setup-node v4 run on a deprecated Node 20 runtime; harmless for now —
+  bump action versions when convenient.
 
 ## Next
-Finish M0 (GitHub), then M1 — IM floor overworld.
+M1 — IM floor overworld: placeholder tileset + Tiled map (hallway, nurses' station, 3 patient rooms),
+player movement, attending NPC + dialogue box, patients in rooms.
