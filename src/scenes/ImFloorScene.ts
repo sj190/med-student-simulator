@@ -209,12 +209,16 @@ export class ImFloorScene extends Phaser.Scene {
       wantsVisit: () => this.state.assigned && !this.state.hasSeen(patient.id),
       talk: async () => {
         const values = { name: patient.name, attending: shift.attending.shortName };
+        const encounter = { scene: this, dialogue: this.hud.dialogue, patient, state: this.state.encounterFor(patient) };
         if (!this.state.assigned) {
           await this.hud.dialogue.show(toLines(ui.patientBeforeAssigned, patient.name, values));
         } else if (!this.state.hasSeen(patient.id)) {
           await this.hud.dialogue.show(toLines([patient.greeting], patient.name, values));
-          await startEncounter({ dialogue: this.hud.dialogue, patient }, patient.id);
+          await startEncounter(encounter);
           this.state.markSeen(patient.id);
+        } else if (encounter.state) {
+          // patients with a case: reopen the chart where the player left off
+          await startEncounter(encounter);
         } else {
           await this.hud.dialogue.show(toLines([patient.afterEncounter], patient.name, values));
         }

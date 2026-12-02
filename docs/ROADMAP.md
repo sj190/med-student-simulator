@@ -15,13 +15,14 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Patient NPCs in rooms; interact prompt
 
 ## M2 — Encounter screen
-- [ ] Battle-style transition (flash + wipe) on first patient interaction
-- [ ] Encounter layout: portrait, vitals, menu (HPI, Exam, Labs, Tests, Differential, Diagnose, Treat)
-- [ ] Driven by one hard-coded sample case
+- [x] Battle-style transition (flash + wipe) on first patient interaction; short fade on revisits
+- [x] Encounter layout: portrait, vitals, menu (HPI, Exam, Labs, Tests, Differential, Diagnose, Treat)
+- [x] Driven by a sample case (DKA, `content/cases/im/im-dka-01.json`, medically reviewed) loaded from JSON
+- [x] Shared catalogs with normal defaults: labs, tests, history question bank, exam (`content/catalog/`)
 
 ## M3 — Case engine
-- [ ] Case JSON Schema + validator script
-- [ ] Shared lab/test/treatment catalogs with normal defaults
+- [ ] Case JSON Schema + validator script (formalize the M2 draft shape; today only a console typo check)
+- [ ] Treatment catalog (shared options) — M2 keeps treatment options inside each case
 - [ ] Differential board logic
 - [ ] Clinical Evaluation Score + scoring config
 - [ ] Present-to-attending flow, debrief questions, shift summary

@@ -40,6 +40,32 @@ Design rules:
 - Each result is tagged in the case file with which diagnoses it supports or argues against, so the
   attending can explain afterwards *why* it mattered.
 
+### Decisions for M2 (designer, 2026-12-02)
+1. **Transition.** The first time the player talks to a patient: battle-style transition (white flashes,
+   then dark bands sweep in from alternating sides) into the encounter. Talking to that patient again
+   reopens the encounter with its saved progress after a short fade. Leaving returns to the floor.
+2. **Layout: "clinical chart".** Left: large patient portrait (original code-drawn pixel art from the
+   same look as the floor sprite; the patient visibly breathes at their respiratory rate), then
+   name/age/sex/room, a vitals box, and a running **Notes** area. Right: a chart with tabs **HPI, Exam,
+   Labs, Tests, Differential, Diagnose, Treat** and a **Leave** button. Works with mouse and keyboard
+   (1-7 switch tabs, arrows move, Enter/Space choose, Esc leaves).
+3. **HPI = ask one question at a time** from a shared question bank grouped as onset/character,
+   associated symptoms, PMH, meds, allergies, social, family, ROS. Every patient gets the same bank (so
+   the list itself never hints at the diagnosis); cases override the answers that matter and may add
+   follow-up questions that appear only after a related question is asked. Answers are in the patient's
+   voice; every asked question adds a short line to Notes (so Notes never reveal what was "pertinent").
+   The case marks pertinent questions for M3 scoring; the player never sees that flag.
+4. **Exam:** pick a system (general, HEENT, cardio, pulm, abdomen, neuro, skin, extremities) to reveal
+   its findings. Systems the case doesn't mention return normal findings.
+5. **Labs / Tests:** browse by category or search, and order. Results appear instantly with units and
+   reference ranges; abnormal values are flagged **H** / **L** (or **A** for abnormal word results).
+   Calculated values (anion gap, glucose-corrected sodium, calculated and effective osmolality,
+   osmolal gap) appear automatically once their inputs are back.
+6. **Differential:** mark each case-provided candidate Likely / Possible / Ruled out. **Diagnose:** pick
+   one. **Treat:** select management orders; the order they were chosen in is kept. In M2 all choices are
+   only recorded (with their sequence); scoring, debrief and presenting to the attending come in M3.
+7. Patients without a case file yet show a short "case coming soon" note.
+
 ## 3. Clinical Evaluation Score (CES)
 
 Each case starts at 100. Deductions and bonuses (tunable, kept in one config file):

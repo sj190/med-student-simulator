@@ -1,4 +1,5 @@
 import type { PatientInfo, ShiftInfo } from '../content';
+import { EncounterState } from './EncounterState';
 
 /**
  * Progress through one shift: has the attending assigned the patients, and which ones have been seen.
@@ -7,6 +8,8 @@ import type { PatientInfo, ShiftInfo } from '../content';
 export class ShiftState {
   assigned = false;
   private seen = new Set<string>();
+  /** Encounter progress per patient id, so reopening an encounter keeps what was done. */
+  private encounters = new Map<string, EncounterState>();
 
   constructor(readonly info: ShiftInfo) {}
 
@@ -20,6 +23,17 @@ export class ShiftState {
 
   markSeen(patientId: string): void {
     this.seen.add(patientId);
+  }
+
+  /** The encounter for a patient played from a case (created on first use). */
+  encounterFor(patient: PatientInfo): EncounterState | undefined {
+    if (!patient.caseId) return undefined;
+    let e = this.encounters.get(patient.id);
+    if (!e) {
+      e = new EncounterState(patient.id, patient.caseId);
+      this.encounters.set(patient.id, e);
+    }
+    return e;
   }
 
   hasSeen(patientId: string): boolean {

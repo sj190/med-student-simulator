@@ -6,6 +6,8 @@ import shiftJson from '../../content/shifts/im-shift-1.json';
 import attendingDialogueJson from '../../content/dialogue/im-attending.json';
 import uiJson from '../../content/dialogue/ui.json';
 import playerDefaultJson from '../../content/characters/player-default.json';
+import encounterTextJson from '../../content/dialogue/encounter.json';
+import { cases } from './catalogs';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
 
@@ -35,6 +37,8 @@ export interface PartialAppearance {
 export interface PatientInfo {
   id: string;
   room: number;
+  /** Set when this patient is played from a case file (content/cases/...). */
+  caseId?: string;
   name: string;
   age: number;
   sex: string;
@@ -58,9 +62,33 @@ export interface Settings {
 }
 
 export const settings: Settings = settingsJson;
-export const shift: ShiftInfo = shiftJson;
+/** A shift entry is either a full patient, or just {id, room, caseId} with the rest taken from the case. */
+type ShiftPatientJson = Partial<PatientInfo> & { id: string; room: number; caseId?: string };
+
+function toPatient(p: ShiftPatientJson): PatientInfo {
+  const c = p.caseId ? cases[p.caseId] : undefined;
+  if (p.caseId && !c) console.warn(`Shift patient ${p.id}: case "${p.caseId}" not found in content/cases/`);
+  const from = c?.patient;
+  return {
+    id: p.id,
+    room: p.room,
+    caseId: c ? c.id : undefined,
+    name: p.name ?? from?.name ?? 'Patient',
+    age: p.age ?? from?.age ?? 0,
+    sex: p.sex ?? from?.sex ?? '',
+    appearance: p.appearance ?? from?.appearance,
+    greeting: p.greeting ?? from?.greeting ?? '',
+    afterEncounter: p.afterEncounter ?? from?.afterEncounter ?? '',
+  };
+}
+
+export const shift: ShiftInfo = {
+  ...shiftJson,
+  patients: (shiftJson.patients as ShiftPatientJson[]).map(toPatient),
+};
 export const attendingDialogue: Record<'greeting' | 'reminder' | 'allSeen', string[]> = attendingDialogueJson;
 export const ui = uiJson;
+export const encounterText = encounterTextJson;
 
 const HAIR_STYLES: HairStyle[] = ['short', 'long', 'bun', 'buzz'];
 const COAT_STYLES: CoatStyle[] = ['short', 'long', 'none'];

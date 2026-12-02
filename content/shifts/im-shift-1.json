@@ -1,5 +1,5 @@
 {
-  "_help": "One shift on a floor: who the attending is and which patient lies in which room. Rooms match the 'room' numbers of the beds in the map. 'greeting' is what the patient says the first time you talk to them; 'afterEncounter' is what they say on later visits.",
+  "_help": "One shift on a floor: who the attending is and which patient lies in which room. Rooms match the 'room' numbers of the beds in the map. A patient with a 'caseId' is played from that case file (content/cases/...), which gives the name, age, look and lines; patients without one show a 'case coming soon' note. 'greeting' is what the patient says the first time you talk to them; 'afterEncounter' is what they say on later visits.",
   "id": "im-shift-1",
   "floor": "im-floor",
   "attending": {
@@ -29,12 +29,7 @@
     {
       "id": "im-p2",
       "room": 2,
-      "name": "Ms. Dana Whitfield",
-      "age": 34,
-      "sex": "F",
-      "appearance": { "skin": "#f1c27d", "hair": { "style": "long", "color": "#a0522d" } },
-      "greeting": "Oh, hi! Sorry, I've been waiting a while. Are you on my team?",
-      "afterEncounter": "I'll be right here. Not like I can go anywhere with this IV."
+      "caseId": "im-dka-01"
     },
     {
       "id": "im-p3",

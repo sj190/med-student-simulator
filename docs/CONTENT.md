@@ -20,8 +20,15 @@ The designer keeps a study topic database in a separate local project (its path 
 
 - One case per file: `content/cases/<rotation>/<case-id>.json`, validated against
   `content/schema/case.schema.json`.
-- Shared catalogs: `content/catalog/labs.json`, `tests.json`, `treatments.json` (normal results live here;
-  cases only list what differs).
+- Shared catalogs (normal results live here; cases only list what differs):
+  `content/catalog/labs.json` (analytes, orderable panels, calculated values), `tests.json` (ECG,
+  imaging, procedures), `history.json` (question bank with default answers), `exam.json` (systems with
+  normal findings, vital-sign ranges). A `treatments.json` may follow in M3.
+- Case shape (M2 draft; see `content/cases/im/im-dka-01.json`): patient, intro lines, vitals, history
+  answer overrides + extra follow-up questions, exam/lab/test overrides, `orderValue` (required / helpful /
+  neutral / harmful orders), differential with expected marks, correct diagnosis, treatment options with
+  ratings. Any override can carry `supports` / `refutes` (diagnosis ids) and `teach` (why it matters).
+- In dev, the browser console warns about case typos (unknown lab, question, diagnosis id...).
 - `content/coverage.csv` maps topics → cases so gaps are visible without opening every case.
 
 ## Agents (defined in `.claude/agents/` once the schema exists)

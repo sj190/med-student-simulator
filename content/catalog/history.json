@@ -1,0 +1,101 @@
+{
+  "_help": [
+    "The question bank every patient can be asked, grouped as in the HPI menu.",
+    "'answer' is the DEFAULT reply (what a patient says if the case doesn't override it). 'note' is the short line added to the player's Notes.",
+    "A case overrides the answers that matter for it, and can add its own questions (see the case file's history.extraQuestions).",
+    "onlyFor: \"F\" or \"M\" hides a question for the other sex."
+  ],
+  "groups": [
+    {
+      "id": "onset",
+      "label": "Onset & character",
+      "questions": [
+        { "id": "cc", "ask": "What brought you in today?", "answer": "I just haven't been feeling like myself.", "note": "CC: feeling unwell" },
+        { "id": "onset", "ask": "When did this start?", "answer": "A day or two ago, I think.", "note": "Onset 1-2 days ago" },
+        { "id": "course", "ask": "Is it getting better, worse, or staying the same?", "answer": "About the same, I'd say.", "note": "Course: unchanged" },
+        { "id": "character", "ask": "Can you describe what it feels like?", "answer": "It's hard to describe. I just feel off.", "note": "Vague symptoms" },
+        { "id": "location", "ask": "Where do you feel it? Does it spread anywhere?", "answer": "It's not really in one spot.", "note": "No specific location" },
+        { "id": "severity", "ask": "How bad is it, from 0 to 10?", "answer": "Maybe a 3 or 4.", "note": "Severity 3-4/10" },
+        { "id": "modifiers", "ask": "Does anything make it better or worse?", "answer": "Not that I've noticed.", "note": "No modifying factors" },
+        { "id": "prior", "ask": "Has this ever happened before?", "answer": "No, never like this.", "note": "No prior episodes" }
+      ]
+    },
+    {
+      "id": "associated",
+      "label": "Associated symptoms",
+      "questions": [
+        { "id": "fever", "ask": "Any fevers or chills?", "answer": "No fevers or chills.", "note": "No fever/chills" },
+        { "id": "nausea", "ask": "Any nausea or vomiting?", "answer": "No, my stomach's been fine.", "note": "No N/V" },
+        { "id": "bowel", "ask": "Any diarrhea or constipation?", "answer": "No, my bowels are normal.", "note": "No diarrhea/constipation" },
+        { "id": "appetite", "ask": "How is your appetite? Any weight change?", "answer": "My appetite's fine. My weight hasn't changed.", "note": "Appetite/weight stable" },
+        { "id": "fatigue", "ask": "Have you felt weak, tired, or dizzy?", "answer": "Not really, no more than usual.", "note": "No fatigue/dizziness" },
+        { "id": "intake", "ask": "Have you been able to eat and drink normally?", "answer": "Yes, I've been eating and drinking like normal.", "note": "Normal PO intake" }
+      ]
+    },
+    {
+      "id": "pmh",
+      "label": "Past medical history",
+      "questions": [
+        { "id": "conditions", "ask": "Do you have any medical conditions?", "answer": "No, I've always been pretty healthy.", "note": "PMH: none" },
+        { "id": "hospital", "ask": "Any surgeries or hospital stays?", "answer": "No, never.", "note": "No prior surgery/hospitalization" },
+        { "id": "lmp", "ask": "When was your last period? Any chance you could be pregnant?", "answer": "My period was about two weeks ago, right on time. I don't think I'm pregnant.", "note": "LMP ~2 wk ago, regular", "onlyFor": "F" }
+      ]
+    },
+    {
+      "id": "meds",
+      "label": "Medications",
+      "questions": [
+        { "id": "medlist", "ask": "What medicines do you take?", "answer": "None. I don't take anything regularly.", "note": "Meds: none" },
+        { "id": "adherence", "ask": "Have you missed any doses or changed anything recently?", "answer": "No, nothing's changed.", "note": "No recent med changes" },
+        { "id": "otc", "ask": "Any over-the-counter medicines, supplements, or herbal products?", "answer": "No, nothing like that.", "note": "No OTC/supplements" }
+      ]
+    },
+    {
+      "id": "allergies",
+      "label": "Allergies",
+      "questions": [
+        { "id": "allergy", "ask": "Are you allergic to any medicines?", "answer": "No allergies that I know of.", "note": "NKDA" }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social history",
+      "questions": [
+        { "id": "alcohol", "ask": "Do you drink alcohol? How much?", "answer": "Just a drink now and then. Nothing heavy.", "note": "Occasional EtOH" },
+        { "id": "tobacco", "ask": "Do you smoke or vape?", "answer": "No, never.", "note": "Never smoker" },
+        { "id": "drugs", "ask": "Do you use any other drugs?", "answer": "No.", "note": "No drug use" },
+        { "id": "life", "ask": "What do you do for work? Who do you live with?", "answer": "I work full time. I live with my family.", "note": "Works, lives with family" },
+        { "id": "contacts", "ask": "Any recent travel or sick contacts?", "answer": "No travel, and nobody around me has been sick.", "note": "No travel/sick contacts" },
+        { "id": "ingestion", "ask": "Any chance you swallowed something unusual, like extra pills or a chemical?", "answer": "No! Nothing like that.", "note": "Denies ingestion" }
+      ]
+    },
+    {
+      "id": "family",
+      "label": "Family history",
+      "questions": [
+        { "id": "famhx", "ask": "Do any medical problems run in your family?", "answer": "Not that I know of.", "note": "FHx: noncontributory" }
+      ]
+    },
+    {
+      "id": "ros",
+      "label": "Review of systems",
+      "questions": [
+        { "id": "headache", "ask": "Any headaches?", "answer": "No headaches.", "note": "No headache" },
+        { "id": "vision", "ask": "Any changes in your vision?", "answer": "No, my vision's fine.", "note": "No vision change" },
+        { "id": "chestpain", "ask": "Any chest pain or pressure?", "answer": "No chest pain.", "note": "No chest pain" },
+        { "id": "sob", "ask": "Any shortness of breath?", "answer": "No, my breathing is fine.", "note": "No SOB" },
+        { "id": "cough", "ask": "Any cough?", "answer": "No cough.", "note": "No cough" },
+        { "id": "palpitations", "ask": "Any racing or pounding heartbeat?", "answer": "No.", "note": "No palpitations" },
+        { "id": "abdpain", "ask": "Any belly pain?", "answer": "No belly pain.", "note": "No abdominal pain" },
+        { "id": "urinary", "ask": "Any changes in urination, like burning or going more or less often?", "answer": "No, nothing different.", "note": "No urinary symptoms" },
+        { "id": "thirst", "ask": "Have you been unusually thirsty?", "answer": "No, not really.", "note": "No polydipsia" },
+        { "id": "skin", "ask": "Any rashes or skin changes?", "answer": "No.", "note": "No rash" },
+        { "id": "joints", "ask": "Any joint or muscle pain?", "answer": "No.", "note": "No joint/muscle pain" },
+        { "id": "neuro", "ask": "Any numbness, weakness, or trouble speaking?", "answer": "No, nothing like that.", "note": "No focal neuro symptoms" },
+        { "id": "confusion", "ask": "Have you felt confused or foggy?", "answer": "No, I feel clear-headed.", "note": "No confusion" },
+        { "id": "bleeding", "ask": "Any unusual bleeding or bruising?", "answer": "No.", "note": "No bleeding/bruising" },
+        { "id": "mood", "ask": "How has your mood been lately?", "answer": "Pretty good, honestly.", "note": "Mood OK" }
+      ]
+    }
+  ]
+}

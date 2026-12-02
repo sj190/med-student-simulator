@@ -1,0 +1,273 @@
+{
+  "_help": [
+    "DRAFT case shape (M2). M3 will turn this into a formal schema with a validator.",
+    "Everything not listed here comes from the shared catalogs in content/catalog/ (normal answers, normal exam, normal labs/tests).",
+    "supports / refutes = diagnosis ids from 'differential'. 'teach' = why it matters (the attending uses this in M3).",
+    "pertinent: true = a question the student should ask for this case (scored in M3). The player never sees this flag."
+  ],
+  "id": "im-dka-01",
+  "status": "draft",
+  "title": "Diabetic ketoacidosis after stopping insulin while sick",
+  "rotation": "im",
+  "guideline": "ADA/EASD/JBDS/AACE/DTS consensus report on hyperglycemic crises in adults (2024)",
+  "topics": [
+    { "topicId": "diabetic-ketoacidosis", "name": "DKA: diagnosis, severity and step-by-step management", "level": "step2" },
+    { "topicId": "diabetic-ketoacidosis", "name": "DKA pathophysiology: insulin lack + glucagon excess -> lipolysis -> hepatic ketone production", "level": "step1" },
+    { "topicId": "acid-base-disorders", "name": "Anion gap metabolic acidosis, Winter's formula, delta-delta", "level": "step1" },
+    { "topicId": "hyperkalemia", "name": "High serum potassium with total-body potassium depletion; insulin shifts K into cells", "level": "step1" },
+    { "topicId": "hyponatremia", "name": "Hyperglycemia lowers measured sodium (corrected sodium)", "level": "step1" },
+    { "topicId": "hyperosmolar-hyperglycemic-state", "name": "DKA vs HHS", "level": "step2" },
+    { "topicId": "type-1-diabetes-mellitus", "name": "Sick-day rules: never stop basal insulin", "level": "step2" },
+    { "topicId": "salicylate-toxicity", "name": "Other causes of a high anion gap: toxic alcohols, salicylates, lactate", "level": "step2" },
+    { "topicId": "acute-pancreatitis", "name": "Mild lipase rise in DKA is not pancreatitis (diagnosis needs 2 of 3: pain, lipase over 3x the upper limit, imaging)", "level": "step2" },
+    { "topicId": "starvation-ketoacidosis", "name": "Starvation and alcoholic ketosis as lookalikes", "level": "step2" }
+  ],
+
+  "patient": {
+    "name": "Ms. Dana Whitfield",
+    "age": 24,
+    "sex": "F",
+    "weightKg": 58,
+    "appearance": { "skin": "#f1c27d", "hair": { "style": "long", "color": "#a0522d" } },
+    "mood": "unwell",
+    "greeting": "Hi... sorry, I can't stop breathing so hard. My stomach is killing me.",
+    "afterEncounter": "Are you coming back soon? I still feel awful."
+  },
+
+  "intro": [
+    "Nurse Okafor: Room 2 is Dana Whitfield, 24. She came up from the ED with vomiting and belly pain. An IV is in. Vitals are on the left.",
+    "(Dana lies curled on her side, taking slow, deep breaths that never seem to satisfy her.)"
+  ],
+
+  "vitals": { "temp": 37.4, "hr": 118, "bp": "98/62", "rr": 28, "spo2": 99, "weight": 58 },
+
+  "history": {
+    "answers": {
+      "cc": { "answer": "I can't stop throwing up, my stomach hurts so much, and I can't catch my breath.", "note": "CC: vomiting, abdominal pain, dyspnea", "pertinent": true },
+      "onset": { "answer": "I caught a stomach bug about three days ago. The last day it got way worse.", "note": "Onset 3 days ago, worse over last 24 h", "pertinent": true },
+      "course": { "answer": "Worse. Yesterday I could keep water down. Today I can't.", "note": "Worsening; can't keep fluids down today" },
+      "character": { "answer": "The belly pain is a deep ache all over. And I keep breathing hard, like I can never get enough air.", "note": "Diffuse aching abd pain; air hunger", "supports": ["dka"] },
+      "location": { "answer": "Mostly the middle of my stomach, but it's everywhere really. It doesn't go into my back.", "note": "Diffuse/central pain, no radiation to back", "pertinent": true, "refutes": ["pancreatitis"], "teach": "Pancreatitis pain is classically epigastric and bores through to the back." },
+      "severity": { "answer": "About a 6 out of 10.", "note": "Pain 6/10" },
+      "modifiers": { "answer": "Nothing helps. Eating is out of the question.", "note": "No relieving factors" },
+      "prior": { "answer": "Once, when I was sixteen. I ended up in the ICU for a couple of days.", "note": "Similar episode at 16 -> ICU", "pertinent": true, "supports": ["dka"], "teach": "Prior DKA is a strong clue; recurrences are common when insulin is missed." },
+      "fever": { "answer": "I felt shivery a couple of days ago, but I never checked my temperature.", "note": "Subjective chills, no measured fever", "pertinent": true },
+      "nausea": { "answer": "Yes. I've thrown up six or seven times today. It's just water and stomach juice now. No blood.", "note": "Vomiting x6-7 today, nonbloody", "pertinent": true },
+      "bowel": { "answer": "I had diarrhea the first two days, but that's stopped.", "note": "Diarrhea days 1-2, resolved" },
+      "appetite": { "answer": "I've barely eaten in three days. I think I've lost a few pounds.", "note": "Poor intake x3 days, some weight loss", "supports": ["starvation"], "teach": "Not eating can cause mild ketosis, but not a bicarbonate this low." },
+      "fatigue": { "answer": "I'm exhausted. Standing up makes me really dizzy.", "note": "Fatigue, orthostatic dizziness", "teach": "Orthostasis points to volume loss from vomiting and osmotic diuresis." },
+      "intake": { "answer": "Not really. A few sips of ginger ale, and most of it comes back up.", "note": "Minimal PO intake, can't keep fluids down", "pertinent": true },
+      "conditions": { "answer": "I have type 1 diabetes. I've had it since I was eleven. Otherwise I'm healthy.", "note": "Type 1 DM since age 11", "pertinent": true, "supports": ["dka"], "refutes": ["hhs"], "teach": "Type 1 diabetes plus missed insulin is the classic setting for DKA. HHS is usually type 2." },
+      "hospital": { "answer": "No surgeries. Just that ICU stay when I was sixteen.", "note": "No surgeries; ICU stay at 16" },
+      "lmp": { "answer": "About two weeks ago. I have an IUD, so I really doubt I'm pregnant.", "note": "LMP ~2 wk ago; has IUD", "pertinent": true, "teach": "Pregnancy can trigger DKA, and it changes which tests and drugs are safe, so always ask." },
+      "medlist": { "answer": "Just insulin. Long-acting glargine at night, and lispro with meals.", "note": "Insulin glargine nightly + lispro with meals", "pertinent": true },
+      "adherence": { "answer": "Okay... since I couldn't eat, I stopped my insulin. All of it, the night one too. I didn't want my sugar to drop.", "note": "STOPPED all insulin incl. basal x2-3 days", "pertinent": true, "supports": ["dka"], "teach": "The precipitant. Basal insulin must continue on sick days even when not eating; stopping it lets ketone production run unchecked." },
+      "otc": { "answer": "Just ginger ale. No pills.", "note": "No OTC meds" },
+      "allergy": { "answer": "Penicillin. I got hives as a kid.", "note": "Allergy: penicillin (hives)" },
+      "alcohol": { "answer": "Barely. Maybe a glass of wine on a weekend. Nothing at all this week.", "note": "Rare EtOH, none this week", "pertinent": true, "refutes": ["aka"], "teach": "Alcoholic ketoacidosis follows a binge and then not eating, usually in people who drink heavily." },
+      "tobacco": { "answer": "No, never.", "note": "Never smoker" },
+      "drugs": { "answer": "No, nothing.", "note": "No drug use" },
+      "life": { "answer": "I'm a grad student. I share an apartment with a roommate.", "note": "Grad student, lives with roommate" },
+      "contacts": { "answer": "My roommate had a stomach bug last week. That's probably where I got it.", "note": "Roommate with GI illness last week", "pertinent": true, "teach": "A minor illness was the trigger, through the decision to stop insulin." },
+      "ingestion": { "answer": "No! I promise. Just ginger ale.", "note": "Denies ingestion", "pertinent": true, "refutes": ["toxic"] },
+      "famhx": { "answer": "My mom has a thyroid problem. My grandpa had type 2 diabetes.", "note": "Mother: thyroid disease; grandfather: T2DM", "teach": "Type 1 diabetes clusters with other autoimmune diseases, such as autoimmune thyroid disease." },
+      "headache": { "answer": "A mild headache. Probably because I'm so dried out.", "note": "Mild headache" },
+      "vision": { "answer": "Things were a little blurry yesterday.", "note": "Blurry vision yesterday", "teach": "High glucose changes the fluid in the lens, which blurs vision." },
+      "palpitations": { "answer": "My heart's been racing since yesterday.", "note": "Racing heart since yesterday" },
+      "sob": { "answer": "I keep breathing fast and deep, but my chest doesn't feel tight or wheezy.", "note": "Deep rapid breathing, no wheeze/chest tightness", "pertinent": true, "supports": ["dka"] },
+      "cough": { "pertinent": true, "teach": "No cough argues against pneumonia as a trigger." },
+      "chestpain": { "pertinent": true },
+      "abdpain": { "answer": "Yes, everywhere, like I said. It's been building for a day or so.", "note": "Diffuse abdominal pain x1 day" },
+      "urinary": { "answer": "I've been peeing all the time, even though I can barely keep water down. It doesn't burn.", "note": "Polyuria; no dysuria", "pertinent": true, "supports": ["dka", "hhs"], "teach": "Glucose spilling into urine pulls water with it (osmotic diuresis)." },
+      "thirst": { "answer": "So thirsty. My mouth feels like sandpaper.", "note": "Marked polydipsia", "pertinent": true, "supports": ["dka", "hhs"] },
+      "confusion": { "answer": "A little foggy, but I know where I am and what's going on.", "note": "Mildly foggy, oriented", "pertinent": true, "refutes": ["hhs"], "teach": "Marked confusion or coma is more typical of HHS (very high osmolality)." }
+    },
+    "extraQuestions": [
+      { "id": "glucometer", "group": "pmh", "after": "conditions", "ask": "Have you been checking your blood sugar at home?",
+        "answer": "This morning it said 538. I figured it would come down once I could eat again.",
+        "note": "Home glucose 538 this AM", "pertinent": true, "supports": ["dka", "hhs"], "refutes": ["starvation", "aka"],
+        "teach": "High home glucose readings while sick are a cue to check ketones and keep taking insulin." },
+      { "id": "ketonestrips", "group": "pmh", "after": "conditions", "ask": "Do you have ketone strips at home? Did you check?",
+        "answer": "I have some somewhere. I didn't think to use them.",
+        "note": "Has ketone strips; didn't check",
+        "teach": "People with type 1 diabetes should check ketones whenever they're sick or glucose stays high." },
+      { "id": "sickday", "group": "meds", "after": "adherence", "ask": "Did anyone teach you what to do with insulin when you're sick?",
+        "answer": "Kind of? I thought if I wasn't eating I shouldn't take any.",
+        "note": "Unaware of sick-day rules", "pertinent": true,
+        "teach": "Sick-day rules: keep basal insulin going, check glucose and ketones often, drink fluids, and seek care early." }
+    ]
+  },
+
+  "exam": {
+    "general": { "finding": "Thin young woman lying curled on her side, tired and uncomfortable. Her breath has a fruity smell.", "note": "Ill-appearing; fruity breath", "supports": ["dka", "aka", "starvation"], "teach": "Acetone, a ketone, gives the breath a fruity smell." },
+    "heent": { "finding": "Dry, sticky mucous membranes. Pupils equal and reactive. Neck supple.", "note": "Dry mucous membranes", "supports": ["dka", "hhs"] },
+    "cardio": { "finding": "Fast, regular rhythm. No murmurs. Capillary refill about 3 seconds.", "note": "Tachycardic, cap refill ~3 s" },
+    "pulm": { "finding": "Deep, fast, regular breaths (Kussmaul breathing). Lungs clear on both sides, no crackles or wheezes.", "note": "Kussmaul respirations; lungs clear", "supports": ["dka", "aka", "lactic", "toxic"], "refutes": ["hhs"], "teach": "Kussmaul breathing blows off CO2 to compensate for a metabolic acidosis. Clear lungs argue against pneumonia." },
+    "abdomen": { "finding": "Soft. Mild tenderness everywhere, a bit more in the upper middle. No guarding or rebound. Quiet bowel sounds.", "note": "Diffuse mild tenderness, no peritoneal signs", "supports": ["dka"], "teach": "Abdominal pain in DKA tracks with the acidosis and usually fades with treatment. Peritoneal signs would call for a surgical cause." },
+    "neuro": { "finding": "Awake and oriented to person, place and time, though slow to answer. No focal weakness. Reflexes normal.", "note": "A&Ox3, slowed; nonfocal", "refutes": ["hhs"] },
+    "extremities": { "finding": "Cool hands and feet. Pulses present but weak. No swelling.", "note": "Cool extremities, weak pulses", "teach": "Signs of volume depletion." },
+    "skin": { "finding": "Dry skin with reduced turgor. Small soft lumps at insulin injection sites on the abdomen (lipohypertrophy). No rash.", "note": "Poor turgor; lipohypertrophy at injection sites", "teach": "Lipohypertrophy from reusing the same injection spots can make insulin absorption unreliable." }
+  },
+
+  "labs": {
+    "glu": { "value": 486, "supports": ["dka", "hhs"], "refutes": ["starvation", "aka"], "teach": "High glucose with known type 1 diabetes. Starvation and alcoholic ketosis usually have normal or low glucose." },
+    "poc-glu": { "value": 479 },
+    "na": { "value": 131, "teach": "Measured sodium is low because glucose pulls water out of cells. Corrected for glucose it is about 137." },
+    "k": { "value": 5.4, "teach": "Serum K is high because insulin is missing and the plasma is hypertonic, so K leaves the cells. The body's total K is actually depleted by urine and vomiting losses and will fall fast once insulin starts. Check K before starting insulin." },
+    "cl": { "value": 95 },
+    "hco3": { "value": 8, "supports": ["dka", "aka", "lactic", "toxic"], "refutes": ["starvation", "hhs"], "teach": "Her pH is in the moderate range, but bicarbonate under 10 and beta-hydroxybutyrate over 6 place her in severe DKA (not every marker has to agree). Starvation ketosis rarely drops bicarbonate below 18." },
+    "bun": { "value": 28, "teach": "Prerenal: volume depletion." },
+    "cr": { "value": 1.4, "teach": "Acute kidney injury from volume loss; it should improve with fluids. On some lab methods acetoacetate also falsely raises creatinine." },
+    "ca": { "value": 9.1 },
+    "ag": { "supports": ["dka", "aka", "lactic", "toxic"], "refutes": ["starvation", "hhs"], "teach": "Anion gap 28: a high anion gap metabolic acidosis. Taking a normal gap of 12 and bicarbonate of 24, the rise in gap (16) matches the fall in bicarbonate (16): ratio about 1, so no second hidden process." },
+    "na-corr": { "teach": "Corrected sodium is normal, so the low measured sodium is from glucose, not a separate sodium problem." },
+    "osm-eff": { "refutes": ["hhs"], "teach": "Effective osmolality under 300 argues against HHS." },
+    "osm-gap": { "refutes": ["toxic"], "teach": "A normal osmolal gap argues against methanol or ethylene glycol." },
+    "phos": { "value": 5.0, "teach": "Serum phosphate can be normal or high at first even though total-body stores are low; it falls with insulin. Routine replacement isn't needed: replace only if it is very low (classic teaching: below 1.0 mg/dL) and there is muscle weakness or heart or breathing compromise." },
+    "mg": { "value": 1.8 },
+    "bhb": { "value": 6.2, "supports": ["dka", "aka"], "refutes": ["hhs", "lactic"], "teach": "Beta-hydroxybutyrate of 3.0 mmol/L or more confirms significant ketosis (the K in DKA; the acidosis is a separate criterion). Over 6.0 is a marker of severe DKA." },
+    "sosm": { "value": 302 },
+    "tg": { "value": 236, "teach": "Insulin deficiency raises triglycerides; usually not high enough to cause pancreatitis." },
+    "lactate": { "value": 2.3, "refutes": ["lactic"], "teach": "A small lactate rise from volume depletion is common. It is far too small to explain an anion gap of 28." },
+    "lipase": { "value": 88, "refutes": ["pancreatitis"], "teach": "Lipase is often mildly raised in DKA. Acute pancreatitis needs 2 of 3: typical pain (epigastric, into the back), lipase over 3 times the upper limit (here over 180), or imaging findings." },
+    "wbc": { "value": 15.8, "teach": "Stress leukocytosis is common in DKA. Very high counts or bands should prompt a search for infection." },
+    "neut": { "value": 82 },
+    "lymph": { "value": 12 },
+    "mono": { "value": 4 },
+    "eos": { "value": 1 },
+    "bands": { "value": 1 },
+    "hgb": { "value": 15.4, "teach": "Concentrated by dehydration." },
+    "hct": { "value": 45 },
+    "abg-ph": { "value": 7.22, "supports": ["dka", "aka", "lactic", "toxic"], "refutes": ["hhs"] },
+    "abg-pco2": { "value": 20, "teach": "Winter's formula: expected PaCO2 = 1.5 x 8 + 8 = 20 +/- 2. Compensation is appropriate." },
+    "abg-po2": { "value": 112 },
+    "abg-hco3": { "value": 8 },
+    "abg-sao2": { "value": 99 },
+    "vbg-ph": { "value": 7.19, "supports": ["dka", "aka", "lactic", "toxic"], "refutes": ["hhs"], "teach": "A venous gas is enough to follow DKA; an arterial stick is rarely needed." },
+    "vbg-pco2": { "value": 24 },
+    "vbg-hco3": { "value": 9 },
+    "a1c": { "value": 8.6, "teach": "Reflects the past 2-3 months: suboptimal control before this illness." },
+    "ua-sg": { "value": 1.028 },
+    "ua-ph": { "value": 5.0 },
+    "ua-glucose": { "value": "4+ (over 1000 mg/dL)", "supports": ["dka", "hhs"] },
+    "ua-ketones": { "value": "Large (3+)", "supports": ["dka", "aka", "starvation"], "teach": "The urine dipstick (nitroprusside) detects acetoacetate, not beta-hydroxybutyrate, so it can underestimate ketosis. Serum beta-hydroxybutyrate is preferred." },
+    "ua-protein": { "value": "Trace" },
+    "hcg-urine": { "teach": "Negative. Always check pregnancy in a patient who could be pregnant." },
+    "hcg-serum": { "value": 1 },
+    "asa": { "refutes": ["toxic"] },
+    "toxalc": { "refutes": ["toxic"] },
+    "etoh": { "teach": "An undetectable level doesn't exclude alcoholic ketoacidosis (it often starts after drinking stops), but her history does." },
+    "gipcr": { "value": "Norovirus GII detected", "teach": "The viral gastroenteritis that led her to stop insulin." }
+  },
+
+  "tests": {
+    "ecg": { "result": "Sinus tachycardia, rate 116. Normal axis and intervals. T waves normal, not peaked. No ST changes.", "abnormal": true, "teach": "Get an ECG early in DKA: potassium can be high now and low after insulin." },
+    "tele": { "result": "Continuous monitoring started. Sinus tachycardia, 110-120/min, no arrhythmias.", "abnormal": true }
+  },
+
+  "orderValue": {
+    "_help": "How useful each order is for THIS case (M3 scoring). A list inside a list means 'any one of these'. Anything not listed counts as unnecessary.",
+    "required": [["bmp", "cmp"], ["vbg", "abg"], ["bhb", "u-ketones", "ua"], "ecg", ["hcg-urine", "hcg-serum"]],
+    "helpful": ["cbc", "cbc-diff", "phos", "mg", "poc-glu", "sosm", "lactate", "lipase", "ua", "a1c", "tele"],
+    "neutral": ["asa", "etoh", "toxalc", "apap", "ucx", "bcx", "lfts", "uds", "foley", "gipcr", "cxr"],
+    "harmful": [
+      { "id": "ct-abd-contrast", "why": "Unnecessary: no peritoneal signs, and DKA explains the pain. It adds radiation and delay, and IV contrast in a dehydrated patient with kidney injury is a further (smaller) risk." }
+    ]
+  },
+
+  "differential": [
+    { "id": "dka", "name": "Diabetic ketoacidosis (DKA)", "expected": "likely",
+      "teach": "Known type 1 diabetes, stopped insulin, glucose 486, beta-hydroxybutyrate 6.2, pH 7.22, bicarbonate 8, anion gap 28." },
+    { "id": "hhs", "name": "Hyperosmolar hyperglycemic state (HHS)", "expected": "ruledOut",
+      "teach": "HHS has glucose usually over 600, effective osmolality over 300, little ketosis and near-normal pH. Hers is the opposite pattern." },
+    { "id": "aka", "name": "Alcoholic ketoacidosis", "expected": "ruledOut",
+      "teach": "Needs heavy drinking followed by not eating, and glucose is usually normal or low." },
+    { "id": "starvation", "name": "Starvation ketosis", "expected": "ruledOut",
+      "teach": "Three days of poor intake causes mild ketosis, but bicarbonate stays at 18 or above and glucose is not high." },
+    { "id": "lactic", "name": "Lactic acidosis (e.g., sepsis, shock)", "expected": "ruledOut",
+      "teach": "Lactate 2.3 is far too low to explain her anion gap." },
+    { "id": "toxic", "name": "Toxic ingestion (methanol, ethylene glycol, salicylates)", "expected": "ruledOut",
+      "teach": "Normal osmolal gap, negative salicylate and toxic alcohol levels, and no ingestion history." },
+    { "id": "pancreatitis", "name": "Acute pancreatitis", "expected": "ruledOut",
+      "teach": "Needs 2 of 3: typical pain, lipase over 3 times normal, or imaging. Her lipase is under 3 times normal and her pain doesn't go to the back and fits DKA. Reassess if pain persists after the acidosis clears." }
+  ],
+  "diagnosis": "dka",
+
+  "treatments": {
+    "_help": "rating: correct | acceptable | suboptimal | harmful. requiresResult = must have that lab back (and within range) before ordering this; M3 checks it.",
+    "groups": [
+      {
+        "label": "Fluids",
+        "options": [
+          { "id": "ns", "label": "0.9% saline: 500-1000 mL/h for the first 2-4 hours, then adjust to volume status", "rating": "correct",
+            "teach": "Isotonic fluid first restores volume, improves kidney function and lowers glucose by itself. The rest of the deficit is replaced over 24-48 hours. (Older guidance: 1 L in the first hour, then 250-500 mL/h.)" },
+          { "id": "lr", "label": "Lactated Ringer's (balanced crystalloid): 500-1000 mL/h for the first 2-4 hours, then adjust", "rating": "correct",
+            "teach": "The 2024 consensus accepts balanced crystalloids; they may resolve DKA slightly faster and cause less hyperchloremic acidosis." },
+          { "id": "half-ns-bolus", "label": "0.45% saline as the initial bolus", "rating": "suboptimal",
+            "teach": "Hypotonic fluid restores circulating volume poorly. Start with isotonic fluid." },
+          { "id": "d5w-now", "label": "Start D5W now", "rating": "harmful",
+            "teach": "Dextrose is added later, once glucose falls below 250 mg/dL. Now it worsens hyperglycemia without fixing the volume deficit." },
+          { "id": "add-dextrose", "label": "Add 5-10% dextrose to the IV fluids once glucose falls below 250 mg/dL, and keep insulin running", "rating": "correct",
+            "teach": "Ketones clear more slowly than glucose. Dextrose lets insulin keep running until the acidosis resolves without causing hypoglycemia. At this point the infusion is usually lowered (about 0.05 units/kg/h) to keep glucose around 150-200." }
+        ]
+      },
+      {
+        "label": "Insulin",
+        "options": [
+          { "id": "insulin-drip", "label": "Regular insulin IV infusion at 0.1 units/kg/h", "rating": "correct",
+            "requiresResult": { "analyte": "k", "min": 3.5 },
+            "teach": "Insulin stops ketone production. Check potassium first: if K is below 3.5, give potassium and hold insulin (2024 consensus; older guidance and many review books use 3.3)." },
+          { "id": "insulin-bolus", "label": "IV insulin bolus 0.1 units/kg, then the infusion", "rating": "acceptable",
+            "requiresResult": { "analyte": "k", "min": 3.5 },
+            "teach": "A bolus isn't needed when an infusion starts promptly." },
+          { "id": "basal-early", "label": "Low-dose basal insulin glargine under the skin, alongside the infusion", "rating": "acceptable",
+            "teach": "Early basal insulin alongside the IV infusion shortens time on the drip and prevents rebound when it stops." },
+          { "id": "sliding-scale", "label": "Subcutaneous sliding-scale insulin only", "rating": "suboptimal",
+            "teach": "Severe DKA needs a continuous IV insulin infusion. (A structured subcutaneous rapid-acting protocol is an option only for mild or moderate DKA, and 'sliding scale alone' is never a plan.)" },
+          { "id": "stop-insulin-250", "label": "Stop the insulin infusion once glucose is below 250 mg/dL", "rating": "harmful",
+            "teach": "Glucose normalizes before the ketoacidosis does. Stopping insulin early lets ketones climb again. Add dextrose instead." },
+          { "id": "transition-plan", "label": "When DKA resolves, give subcutaneous basal insulin 1-2 hours before stopping the infusion", "rating": "correct",
+            "teach": "Resolution: ketones under 0.6 mmol/L and venous pH 7.3 or above (or bicarbonate 18 or above). The overlap prevents a gap with no insulin." }
+        ]
+      },
+      {
+        "label": "Electrolytes",
+        "options": [
+          { "id": "k-in-fluids", "label": "Add potassium 20-30 mEq per liter of IV fluid once K is below 5.0 (with adequate urine output)", "rating": "correct",
+            "teach": "Insulin and fluids will drop K quickly. Aim to keep K between 4 and 5." },
+          { "id": "k-now", "label": "Give IV potassium right now, before anything else", "rating": "harmful",
+            "teach": "K is 5.4 and her kidneys are injured: more K now risks dangerous hyperkalemia. Replacement starts once K falls below 5.0. (If K were below 3.5, potassium would come first and insulin would wait.)" },
+          { "id": "no-k-ever", "label": "Avoid potassium for the whole admission because her K is high", "rating": "harmful",
+            "teach": "Total-body K is depleted. Once insulin starts, K falls and can drop dangerously low." },
+          { "id": "sps", "label": "Sodium polystyrene sulfonate (potassium binder) for the high K", "rating": "harmful",
+            "teach": "Her K will fall with insulin and fluids. Removing K from the body worsens the hidden deficit." },
+          { "id": "bicarb", "label": "IV sodium bicarbonate infusion", "rating": "harmful",
+            "teach": "Not recommended unless pH is below 7.0. It can lower K, slow ketone clearance and worsen acidosis inside the brain." },
+          { "id": "phos-routine", "label": "Routine IV phosphate replacement", "rating": "suboptimal",
+            "teach": "Phosphate is 5.0. Replace only if it becomes very low (classic teaching: below 1.0 mg/dL) and there is muscle weakness or heart or breathing compromise." },
+          { "id": "mg-iv", "label": "IV magnesium", "rating": "suboptimal",
+            "teach": "Magnesium is normal." }
+        ]
+      },
+      {
+        "label": "Monitoring & other",
+        "options": [
+          { "id": "icu", "label": "Admit to ICU / step-down for the insulin infusion and close monitoring", "rating": "correct",
+            "teach": "Severe DKA (bicarbonate under 10) needs a monitored bed." },
+          { "id": "monitoring", "label": "Glucose every hour; BMP, venous gas and beta-hydroxybutyrate every 2-4 hours; strict intake and output", "rating": "correct",
+            "teach": "Frequent checks guide fluids, dextrose and potassium (recheck K 2 hours after insulin starts), and show when DKA has resolved, which is defined by ketones and pH or bicarbonate." },
+          { "id": "antiemetic", "label": "IV ondansetron for nausea", "rating": "acceptable",
+            "teach": "Treats symptoms; the nausea also fades as the acidosis clears." },
+          { "id": "antibiotics", "label": "Empiric broad-spectrum antibiotics", "rating": "suboptimal",
+            "teach": "No source of infection, and a raised WBC is expected in DKA. Look for a cause first." },
+          { "id": "surgery-consult", "label": "Urgent surgical consult for the abdominal pain", "rating": "suboptimal",
+            "teach": "No peritoneal signs, and DKA explains the pain. Reconsider if pain persists after the acidosis resolves." },
+          { "id": "education", "label": "Diabetes education before discharge: sick-day rules (keep basal insulin, check ketones, when to seek care)", "rating": "correct",
+            "teach": "Prevents the next episode." },
+          { "id": "discharge", "label": "Restart home insulin and discharge today", "rating": "harmful",
+            "teach": "She has severe DKA and can't keep fluids down." }
+        ]
+      }
+    ]
+  }
+}

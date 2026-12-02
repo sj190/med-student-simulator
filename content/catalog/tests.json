@@ -1,0 +1,48 @@
+{
+  "_help": "Every non-lab test the player can order (ECG, imaging, procedures), for ANY patient. 'normal' is the report a healthy patient gets. A case only lists tests whose result differs.",
+  "categories": [
+    { "id": "cardiac", "label": "Cardiac" },
+    { "id": "xray", "label": "X-ray" },
+    { "id": "ct", "label": "CT / MRI" },
+    { "id": "us", "label": "Ultrasound" },
+    { "id": "procedure", "label": "Procedures" }
+  ],
+  "tests": [
+    { "id": "ecg", "name": "12-lead ECG", "category": "cardiac",
+      "normal": "Normal sinus rhythm, rate 76. Normal axis. PR, QRS and QT intervals normal. No ST-segment or T-wave changes." },
+    { "id": "tte", "name": "Echocardiogram (transthoracic)", "category": "cardiac",
+      "normal": "Normal left and right ventricular size and function. Ejection fraction about 60%. No significant valve disease. No pericardial effusion." },
+    { "id": "tele", "name": "Cardiac telemetry", "category": "cardiac",
+      "normal": "Continuous monitoring started. Sinus rhythm with no arrhythmias so far." },
+
+    { "id": "cxr", "name": "Chest X-ray", "category": "xray",
+      "normal": "Clear lungs. No consolidation, effusion or pneumothorax. Normal heart size." },
+    { "id": "xr-abd", "name": "Abdominal X-ray (upright and supine)", "category": "xray",
+      "normal": "Normal bowel gas pattern. No dilated loops, air-fluid levels or free air under the diaphragm." },
+
+    { "id": "ct-head", "name": "CT head without contrast", "category": "ct",
+      "normal": "No bleeding, mass, swelling or recent stroke. Ventricles and sulci normal for age." },
+    { "id": "mri-brain", "name": "MRI brain", "category": "ct",
+      "normal": "Normal brain MRI. No mass, stroke, swelling or abnormal enhancement." },
+    { "id": "ctpa", "name": "CT angiogram of the chest (PE protocol)", "category": "ct",
+      "normal": "No pulmonary embolism. Lungs clear. No effusion." },
+    { "id": "ct-abd-contrast", "name": "CT abdomen/pelvis with IV contrast", "category": "ct",
+      "normal": "Normal liver, gallbladder, pancreas, spleen, kidneys and bowel. Normal appendix. No free fluid or free air." },
+    { "id": "ct-abd-noncon", "name": "CT abdomen/pelvis without contrast", "category": "ct",
+      "normal": "No kidney or ureteral stones. No hydronephrosis. No free air. Solid organs look normal without contrast." },
+
+    { "id": "us-ruq", "name": "Abdominal ultrasound (right upper quadrant)", "category": "us",
+      "normal": "Normal liver. Gallbladder without stones, wall thickening or fluid around it. Common bile duct not dilated. Visible pancreas normal." },
+    { "id": "us-renal", "name": "Renal ultrasound", "category": "us",
+      "normal": "Both kidneys normal in size. No hydronephrosis, stones or masses. Bladder normal." },
+    { "id": "us-pelvic", "name": "Pelvic ultrasound", "category": "us",
+      "normal": "Normal uterus and ovaries. No adnexal mass, no free fluid. Ovarian blood flow normal." },
+    { "id": "us-le", "name": "Lower-extremity venous duplex", "category": "us",
+      "normal": "No deep vein thrombosis in either leg." },
+
+    { "id": "lp", "name": "Lumbar puncture (CSF analysis)", "category": "procedure",
+      "normal": "Clear CSF. Opening pressure normal. WBC 1/uL, protein 35 mg/dL, glucose 65 mg/dL. Gram stain negative." },
+    { "id": "foley", "name": "Urinary catheter with hourly urine output", "category": "procedure",
+      "normal": "Catheter placed. Urine output is adequate (about 1 mL/kg/hour)." }
+  ]
+}
