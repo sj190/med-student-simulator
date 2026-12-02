@@ -62,7 +62,7 @@ export class Player extends Character {
       y: Character.pixelY(y),
       duration: settings.walkStepMs,
       onUpdate: (tween) => {
-        this.sprite.setDepth(this.sprite.y);
+        this.syncDepthAndShadow();
         if (!switched && tween.progress >= 0.5) {
           switched = true;
           this.face(this.facing, 0);

@@ -15,6 +15,7 @@ export interface SpawnObject {
 
 /**
  * Wraps a Tiled map: draws its tile layers and answers "can I walk onto this tile?".
+ * Every tileset image must already be loaded with the tileset's name as its texture key.
  * A tile blocks if its tileset entry has the property `collides = true` (set in Tiled),
  * or if a character/bed has reserved it with `occupy()`.
  */
@@ -23,12 +24,15 @@ export class GridMap {
   readonly layers: Phaser.Tilemaps.TilemapLayer[] = [];
   private occupied = new Set<string>();
 
-  constructor(scene: Phaser.Scene, mapKey: string, tilesetName: string, textureKey: string) {
+  constructor(scene: Phaser.Scene, mapKey: string) {
     this.map = scene.make.tilemap({ key: mapKey });
-    const tileset = this.map.addTilesetImage(tilesetName, textureKey);
-    if (!tileset) throw new Error(`Tileset "${tilesetName}" not found in map "${mapKey}"`);
+    const tilesets = this.map.tilesets.map((ts) => {
+      const added = this.map.addTilesetImage(ts.name, ts.name);
+      if (!added) throw new Error(`Tileset image "${ts.name}" is not loaded`);
+      return added;
+    });
     this.map.layers.forEach((data, i) => {
-      const layer = this.map.createLayer(data.name, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer | null;
+      const layer = this.map.createLayer(data.name, tilesets, 0, 0) as Phaser.Tilemaps.TilemapLayer | null;
       if (!layer) return;
       layer.setDepth(i - 100); // tile layers sit under characters
       layer.setCollisionByProperty({ collides: true });

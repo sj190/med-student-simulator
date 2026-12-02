@@ -51,6 +51,8 @@ export class ImFloorScene extends Phaser.Scene {
   private state!: ShiftState;
   private interactables: Interactable[] = [];
   private busy = false;
+  /** How far (world px) the camera may currently go below the map; grows while dialogue is open. */
+  private extraBelow = 0;
 
   constructor() {
     super('ImFloor');
@@ -58,7 +60,9 @@ export class ImFloorScene extends Phaser.Scene {
 
   preload(): void {
     this.load.tilemapTiledJSON('im-floor', 'assets/maps/im-floor.tmj');
-    this.load.image('im-floor-tiles', 'assets/tiles/im-floor-tiles.png');
+    // texture keys = tileset names inside the map
+    this.load.image('hospital-structure', 'assets/tiles/hospital-structure.png');
+    this.load.image('hospital-props', 'assets/tiles/hospital-props.png');
   }
 
   create(): void {
@@ -66,7 +70,7 @@ export class ImFloorScene extends Phaser.Scene {
     this.busy = false;
     this.state = new ShiftState(shift);
     this.controls = new Controls(this);
-    this.grid = new GridMap(this, 'im-floor', 'im-floor-tiles', 'im-floor-tiles');
+    this.grid = new GridMap(this, 'im-floor');
     this.grid.addLabels(this, 'Labels');
     buildAlertTexture(this, 'alert');
 
@@ -91,11 +95,8 @@ export class ImFloorScene extends Phaser.Scene {
 
     const cam = this.cameras.main;
     cam.setZoom(settings.cameraZoom);
-    // Let the camera go a little past the map edges so nothing at the edge hides behind the HUD:
-    // above for the objective panel, below for the dialogue box.
-    const above = TILE;
-    const below = Math.ceil(DIALOGUE_SCREEN_HEIGHT / settings.cameraZoom);
-    cam.setBounds(0, -above, this.grid.widthPx, this.grid.heightPx + above + below);
+    this.extraBelow = 0;
+    this.fitCamera(0);
     cam.startFollow(this.player.sprite, true);
     cam.fadeIn(300, 0, 0, 0);
 
@@ -104,10 +105,11 @@ export class ImFloorScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop('Hud'));
   }
 
-  update(time: number): void {
+  update(time: number, delta: number): void {
     const confirm = this.controls.confirmPressed();
     if (!this.hud.dialogue) return; // HUD starts one frame later
     this.refreshMarkers();
+    this.fitCamera(delta);
 
     if (this.hud.dialogue.isOpen) {
       this.hud.setPrompt('');
@@ -131,6 +133,22 @@ export class ImFloorScene extends Phaser.Scene {
         .catch((err) => console.error(err))
         .finally(() => (this.busy = false));
     }
+  }
+
+  /**
+   * Camera limits: the map, plus one tile above (so the objective panel never covers anyone).
+   * While the dialogue box is open the camera may also go below the map, so people at the bottom
+   * edge stay visible above the box. The limit slides (instead of jumping) when the box opens/closes.
+   */
+  private fitCamera(delta: number): void {
+    const target = this.hud?.dialogue?.isOpen ? Math.ceil(DIALOGUE_SCREEN_HEIGHT / settings.cameraZoom) : 0;
+    const step = delta * 0.25; // world px per ms
+    const before = this.extraBelow;
+    this.extraBelow =
+      target > before ? Math.min(target, before + step) : Math.max(target, before - step);
+    if (delta > 0 && this.extraBelow === before) return;
+    const above = TILE;
+    this.cameras.main.setBounds(0, -above, this.grid.widthPx, this.grid.heightPx + above + Math.round(this.extraBelow));
   }
 
   private facedInteractable(): Interactable | undefined {

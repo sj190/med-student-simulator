@@ -176,38 +176,48 @@ export function buildCharacterTexture(scene: Phaser.Scene, key: string, a: Appea
   tex.refresh();
 }
 
-/** A patient lying in bed (head on the pillow, blanket up to the chest). Covers both bed tiles: 16x32. */
+/**
+ * A patient lying in bed: head on the pillow, gown, blanket over the body. Drawn on top of the
+ * two bed tiles (16x32); transparent elsewhere so the bed frame and rails show through.
+ */
 export function buildPatientInBedTexture(scene: Phaser.Scene, key: string, a: Appearance): void {
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const tex = scene.textures.createCanvas(key, 16, 32);
   if (!tex) throw new Error(`Could not create texture ${key}`);
-  const ctx = tex.context;
-  const rect = makeRect(ctx, 0, 0, false);
+  const rect = makeRect(tex.context, 0, 0, false);
   const gown = '#9cc9c1';
-  // head on pillow
-  rect(5, 3, 6, 6, a.skin);
-  rect(5, 2, 6, 2, a.hair.color);
-  rect(4, 3, 1, 3, a.hair.color);
-  rect(11, 3, 1, 3, a.hair.color);
+  const gownDark = '#7fb0a8';
+  const blanket = '#6fa8dc';
+  // head on the pillow
+  rect(5, 4, 6, 6, a.skin);
+  rect(5, 3, 6, 2, a.hair.color);
+  rect(4, 4, 1, 3, a.hair.color);
+  rect(11, 4, 1, 3, a.hair.color);
   if (a.hair.style === 'long') {
-    rect(3, 4, 2, 6, a.hair.color);
-    rect(11, 4, 2, 6, a.hair.color);
+    rect(3, 5, 2, 6, a.hair.color);
+    rect(11, 5, 2, 6, a.hair.color);
   }
-  rect(6, 6, 1, 1, EYES);
-  rect(9, 6, 1, 1, EYES);
+  rect(6, 7, 1, 1, EYES);
+  rect(9, 7, 1, 1, EYES);
+  rect(5, 10, 6, 1, '#d5dbe2'); // pillow shadow under the head
   // gown shoulders
-  rect(3, 9, 10, 4, gown);
-  rect(7, 9, 2, 1, a.skin);
-  // blanket
-  rect(2, 12, 12, 17, '#6fa8dc');
-  rect(2, 12, 12, 2, '#f2f4f7');
-  rect(2, 28, 12, 1, '#4f86b8');
-  rect(7, 18, 2, 8, '#5f98cc'); // legs under the blanket
-  // arms resting on the blanket
+  rect(3, 10, 10, 3, gown);
+  rect(7, 10, 2, 1, a.skin);
+  rect(3, 12, 10, 1, gownDark);
+  // blanket, folded at the top, ending where the bed's footboard starts
+  rect(2, 12, 12, 15, blanket);
+  rect(2, 12, 12, 2, '#f5f7f9');
+  rect(2, 14, 12, 1, '#d5dbe2');
+  rect(13, 14, 1, 13, '#4f86b8');
+  rect(2, 26, 12, 1, '#4f86b8');
+  rect(6, 19, 1, 7, '#5f98cc'); // legs under the blanket
+  rect(9, 19, 1, 7, '#5f98cc');
+  // arms resting on top
   rect(3, 14, 2, 4, gown);
   rect(11, 14, 2, 4, gown);
   rect(3, 18, 2, 1, a.skin);
   rect(11, 18, 2, 1, a.skin);
+  rect(12, 17, 1, 1, '#ffffff'); // IV site dressing
   tex.refresh();
 }
 

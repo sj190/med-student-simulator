@@ -10,6 +10,8 @@ import { TILE } from '../systems/GridMap';
  */
 export class Character {
   readonly sprite: Phaser.GameObjects.Sprite;
+  /** Soft oval shadow under the feet. */
+  readonly shadow: Phaser.GameObjects.Ellipse;
   facing: Facing;
   tileX: number;
   tileY: number;
@@ -26,6 +28,7 @@ export class Character {
     this.tileX = tileX;
     this.tileY = tileY;
     this.facing = facing;
+    this.shadow = scene.add.ellipse(0, 0, 12, 4, 0x000000, 0.25);
     this.sprite = scene.add.sprite(0, 0, textureKey, `${facing}-0`).setOrigin(0.5, 1);
     this.placeAt(tileX, tileY);
   }
@@ -47,7 +50,13 @@ export class Character {
     this.tileX = tileX;
     this.tileY = tileY;
     this.sprite.setPosition(Character.pixelX(tileX), Character.pixelY(tileY));
+    this.syncDepthAndShadow();
+  }
+
+  /** Call whenever the sprite moves: keeps the draw order and the shadow in step. */
+  syncDepthAndShadow(): void {
     this.sprite.setDepth(this.sprite.y);
+    this.shadow.setPosition(this.sprite.x + 1, this.sprite.y - 1).setDepth(this.sprite.y - 0.5);
   }
 
   face(dir: Facing, step: Step = 0): void {
