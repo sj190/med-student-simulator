@@ -1,0 +1,30 @@
+{
+  "_help": [
+    "Visible findings that can be drawn on the full-body patient on the encounter screen.",
+    "A case lists finding ids in 'opening.findings' and in any question's 'reveal.findings' (that list replaces the previous one), so findings can appear, change or go away as the case moves on.",
+    "label = what the finding is called (for designers and the case checker). look = how it is drawn.",
+    "breathing: only for breathing patterns. depth = how much the chest rises (0.01 = barely, 0.04 = very deep). The speed always comes from the patient's current respiratory rate.",
+    "The drawing itself is code (src/art/patientBodyArt.ts). Adding a NEW id here also needs a small drawing function there."
+  ],
+  "findings": [
+    { "id": "kussmaul", "label": "Kussmaul breathing", "look": "Deep, regular breaths: the chest and shoulders rise a lot; mouth open.", "breathing": { "depth": 0.045 } },
+    { "id": "tachypnea", "label": "Fast, shallow breathing", "look": "Quick small chest movements.", "breathing": { "depth": 0.012 } },
+    { "id": "diaphoresis", "label": "Sweating (diaphoresis)", "look": "Beads of sweat on the forehead and face, shiny skin." },
+    { "id": "pallor", "label": "Pallor", "look": "Skin and lips paler and greyer than the patient's normal tone." },
+    { "id": "jaundice", "label": "Jaundice and scleral icterus", "look": "Yellow tint to the skin; yellow whites of the eyes." },
+    { "id": "cyanosis", "label": "Cyanosis", "look": "Blue-grey lips and fingertips." },
+    { "id": "flushing", "label": "Flushing", "look": "Red cheeks, face and upper chest." },
+    { "id": "dry-mucosa", "label": "Dry mucous membranes", "look": "Pale, cracked lips." },
+    { "id": "leg-edema", "label": "Leg edema", "look": "Swollen, shiny lower legs and ankles with a pitting dent." },
+    { "id": "jvd", "label": "Jugular venous distension", "look": "A raised vein running up the side of the neck." },
+    { "id": "ascites", "label": "Ascites", "look": "Rounded, swollen belly pushing out the gown." },
+    { "id": "malar-rash", "label": "Malar rash", "look": "Red 'butterfly' rash over both cheeks and the bridge of the nose." },
+    { "id": "petechiae", "label": "Petechiae", "look": "Tiny red dots on the lower legs and forearms." },
+    { "id": "tremor", "label": "Tremor", "look": "Hands shake quickly." },
+    { "id": "nasal-cannula", "label": "Nasal cannula", "look": "Oxygen tubing over the ears with prongs in the nose." },
+    { "id": "iv-line", "label": "IV line", "look": "Dressing on the left forearm (no fluids running)." },
+    { "id": "iv-bag", "label": "IV fluids", "look": "IV pole with a fluid bag, tubing to the forearm line." },
+    { "id": "insulin-drip", "label": "Insulin infusion", "look": "Infusion pump on the IV pole with a small labelled syringe." },
+    { "id": "emesis-basin", "label": "Emesis basin", "look": "Kidney-shaped basin on the bed beside the patient." }
+  ]
+}

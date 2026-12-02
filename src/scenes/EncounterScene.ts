@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { toAppearance, type PatientInfo } from '../content';
 import type { CaseFile } from '../content/catalogs';
-import { buildPortraitBackground, buildPortraitPatient, PORTRAIT_H, PORTRAIT_W } from '../art/portraitArt';
-import { respiratoryRate } from '../systems/caseEngine';
+import { BODY_H, BODY_W, buildPatientBody, HIP_Y, LAYER_NAMES, type LayerName } from '../art/patientBodyArt';
+import { breathingFor, patientAt } from '../systems/caseEngine';
 import type { EncounterState } from '../systems/EncounterState';
 import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
@@ -18,13 +18,14 @@ export interface EncounterSceneData {
   onClose: () => void;
 }
 
-const PORTRAIT_SCALE = 3;
-// portrait frame in game pixels (the chart overlay is laid out to match: see encounter.css)
-const FRAME = { x: 12, y: 12, w: 184, h: 152 };
+const SCALE = 2;
+// patient frame in game pixels (the overlay's left column is laid out to match: see encounter.css)
+const FRAME = { x: 12, y: 12, w: BODY_W * SCALE, h: BODY_H * SCALE };
 
 /**
- * The patient encounter: portrait on the left (drawn here, in Phaser), chart on the right
- * (EncounterView, web-page elements over the canvas). Runs on top of the paused floor scene.
+ * The patient encounter: full-body patient on the left (drawn here, in Phaser), question panel and
+ * Chart on the right (EncounterView, web-page elements over the canvas). Runs on top of the paused
+ * floor scene. The patient is redrawn whenever the case moves on, so findings appear and resolve.
  */
 export class EncounterScene extends Phaser.Scene {
   private data_!: EncounterSceneData;
@@ -32,6 +33,10 @@ export class EncounterScene extends Phaser.Scene {
   private view?: EncounterView;
   private transition!: ScreenTransition;
   private content!: Phaser.GameObjects.Container;
+  private layers = {} as Record<LayerName, Phaser.GameObjects.Image>;
+  private motion: Phaser.Tweens.Tween[] = [];
+  private drawn = '';
+  private build = 0;
   private closing = false;
 
   constructor() {
@@ -41,15 +46,20 @@ export class EncounterScene extends Phaser.Scene {
   create(data: EncounterSceneData): void {
     this.data_ = data;
     this.closing = false;
+    this.drawn = '';
     this.transition = new ScreenTransition(this);
-    // let Space / arrows reach the chart's buttons instead of Phaser
+    // let Space / arrows / letters reach the question panel instead of Phaser
     this.input.keyboard?.disableGlobalCapture();
 
     this.content = this.buildBackdrop().setVisible(false);
+    this.refreshPatient();
 
     data.state.open();
     this.overlay = new DomOverlay(this.game, 'encounter-overlay');
-    this.view = new EncounterView(data.caseFile, data.state, data.patient, () => void this.close());
+    this.view = new EncounterView(data.caseFile, data.state, data.patient, {
+      onLeave: () => void this.close(),
+      onStep: () => this.refreshPatient(),
+    });
     this.overlay.stage.append(this.view.el);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -81,52 +91,72 @@ export class EncounterScene extends Phaser.Scene {
     done();
   }
 
-  /** Dark background, framed portrait with a breathing patient. */
+  /** Dark background, chart-paper grid, frame for the patient. */
   private buildBackdrop(): Phaser.GameObjects.Container {
     const { width, height } = this.scale;
-    const { patient, caseFile } = this.data_;
     const items: Phaser.GameObjects.GameObject[] = [];
-
     items.push(this.add.rectangle(0, 0, width, height, 0x10141f).setOrigin(0));
-    // faint grid, like chart paper
     const grid = this.add.graphics();
     grid.lineStyle(1, 0x1a2234, 1);
     for (let x = 0; x < width; x += 16) grid.lineBetween(x, 0, x, height);
     for (let y = 0; y < height; y += 16) grid.lineBetween(0, y, width, y);
     items.push(grid);
 
-    const frame = this.add.graphics();
-    frame.fillStyle(0xc9d8de, 1).fillRoundedRect(FRAME.x, FRAME.y, FRAME.w, FRAME.h, 4);
-    items.push(frame);
+    for (const name of LAYER_NAMES) {
+      const img = this.add.image(FRAME.x, FRAME.y, '__DEFAULT').setOrigin(0).setScale(SCALE);
+      this.layers[name] = img;
+      items.push(img);
+    }
+    // the upper body pivots on the hips when it breathes
+    this.layers.upper.setOrigin(0, HIP_Y / BODY_H).setY(FRAME.y + HIP_Y * SCALE);
 
-    const bgKey = 'portrait-bg';
-    const ptKey = `portrait-${patient.id}`;
-    buildPortraitBackground(this, bgKey);
-    buildPortraitPatient(this, ptKey, toAppearance(patient.appearance), caseFile.patient.mood ?? 'neutral');
-    const px = FRAME.x + (FRAME.w - PORTRAIT_W * PORTRAIT_SCALE) / 2;
-    const py = FRAME.y + (FRAME.h - PORTRAIT_H * PORTRAIT_SCALE) / 2;
-    items.push(this.add.image(px, py, bgKey).setOrigin(0).setScale(PORTRAIT_SCALE));
-    const body = this.add.image(px, py, ptKey).setOrigin(0).setScale(PORTRAIT_SCALE);
-    items.push(body);
-
-    // breathing: chest rises and falls at the patient's respiratory rate (fast + deep in DKA)
-    // (moves down a little, so the room behind never shows a gap under the blanket)
-    const breathMs = 60000 / respiratoryRate(caseFile);
-    this.tweens.add({
-      targets: body,
-      y: py + 2,
-      duration: breathMs / 2,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut',
-    });
-
-    // frame border drawn last, on top of the portrait edges
     const border = this.add.graphics();
-    border.lineStyle(3, 0xf4f1de, 1).strokeRoundedRect(FRAME.x + 0.5, FRAME.y + 0.5, FRAME.w - 1, FRAME.h - 1, 4);
-    border.lineStyle(1, 0x1f6f6b, 1).strokeRoundedRect(FRAME.x + 3, FRAME.y + 3, FRAME.w - 6, FRAME.h - 6, 3);
+    border.lineStyle(3, 0xf4f1de, 1).strokeRoundedRect(FRAME.x - 1, FRAME.y - 1, FRAME.w + 2, FRAME.h + 2, 4);
+    border.lineStyle(1, 0x1f6f6b, 1).strokeRoundedRect(FRAME.x + 2, FRAME.y + 2, FRAME.w - 4, FRAME.h - 4, 3);
     items.push(border);
-
     return this.add.container(0, 0, items);
+  }
+
+  /** Redraws the patient for the current point in the case (findings, mood, breathing rate). */
+  private refreshPatient(): void {
+    const { patient, caseFile, state } = this.data_;
+    const now = patientAt(caseFile, state.data.step);
+    const findings = new Set(now.findings);
+    const breathing = breathingFor(now);
+    const signature = JSON.stringify([[...findings].sort(), now.mood, breathing]);
+    if (signature === this.drawn) return;
+    this.drawn = signature;
+
+    // new texture keys each time, so images never point at a texture that's being replaced
+    const prefix = `body-${patient.id}-${++this.build}`;
+    const keys = buildPatientBody(this, prefix, toAppearance(patient.appearance), { findings, mood: now.mood });
+    for (const name of LAYER_NAMES) {
+      const old = this.layers[name].texture.key;
+      this.layers[name].setTexture(keys[name]);
+      if (old.startsWith('body-') && this.textures.exists(old)) this.textures.remove(old);
+    }
+
+    for (const t of this.motion) t.remove();
+    this.motion = [];
+    const upper = this.layers.upper.setScale(SCALE);
+    // breathing: the chest and shoulders rise at the current rate; depth from findings (Kussmaul = deep)
+    const half = 60000 / breathing.rate / 2;
+    this.motion.push(
+      this.tweens.add({
+        targets: upper,
+        scaleY: SCALE * (1 + breathing.depth),
+        scaleX: SCALE * (1 + breathing.depth * 0.35),
+        duration: half,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+      }),
+    );
+    const hands = this.layers.hands.setX(FRAME.x);
+    if (findings.has('tremor')) {
+      this.motion.push(
+        this.tweens.add({ targets: hands, x: FRAME.x + 1, duration: 55, yoyo: true, repeat: -1, ease: 'Stepped' }),
+      );
+    }
   }
 }

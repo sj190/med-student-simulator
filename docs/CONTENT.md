@@ -19,17 +19,26 @@ The designer keeps a study topic database in a separate local project (its path 
 ## Case files
 
 - One case per file: `content/cases/<rotation>/<case-id>.json`, validated against
-  `content/schema/case.schema.json`.
-- Shared catalogs (normal results live here; cases only list what differs):
-  `content/catalog/labs.json` (analytes, orderable panels, calculated values), `tests.json` (ECG,
-  imaging, procedures), `history.json` (question bank with default answers), `exam.json` (systems with
-  normal findings, vital-sign ranges). A `treatments.json` may follow in M3.
-- Case shape (M2 draft; see `content/cases/im/im-dka-01.json`): patient, intro lines, vitals, history
-  answer overrides + extra follow-up questions, exam/lab/test overrides, `orderValue` (required / helpful /
-  neutral / harmful orders), differential with expected marks, correct diagnosis, treatment options with
-  ratings. Any override can carry `supports` / `refutes` (diagnosis ids) and `teach` (why it matters).
-- In dev, the browser console warns about case typos (unknown lab, question, diagnosis id...).
-- `content/coverage.csv` maps topics → cases so gaps are visible without opening every case.
+  `content/schema/case.schema.json` (M3; today the dev console warns about typos).
+- Shared catalogs: `content/catalog/labs.json` (analytes with units, ranges and calculated values: the
+  game flags H/L from here), `tests.json` (test names), `exam.json` (exam system names, vital-sign
+  ranges), `findings.json` (visible findings that can be drawn on the patient).
+- Case shape (see `content/cases/im/im-dka-01.json`, which has a `_help` block):
+  - `patient`: name, age, sex, weight, look (same appearance fields as the floor sprite), greeting.
+  - `opening`: the first screen. `text` (story paragraphs), `exam` (system -> finding), `vitals`,
+    optional `labs`, `findings` (visible finding ids), `mood` (`unwell` / `neutral`), `time` / `at`.
+  - `questions` (5-7): `id`, `kind` (diagnosis, test, management, synthesis, mechanism), `level`
+    (step1 / step2), `topicId` (from the topic database), `ask`, `options` (4-6; each has `text` and
+    `why`; exactly one has `correct: true`; shown as A, B, C... in file order), `keyPoint`, and
+    `reveal`.
+  - `reveal`: what happens after the question (always along the correct path), shown at the top of the
+    next question; the last question's reveal is the ending. Fields: `time` (story wording, "6 hours
+    later"), `at` (short Chart column label, "Hour 7"), `text`, `exam`, `vitals` (only the ones that
+    change), `labs` (panels: `title`, `values` by analyte id, optional `calc` such as `ag`), `tests`
+    (`id` + `result`), `findings` (replaces the visible list), `mood`.
+- Writing rules: one clearly best answer; options of similar length and form (no "longest answer"
+  cue); every option gets a `why`; vary where the correct letter falls.
+- `content/coverage.csv` maps topics -> cases so gaps are visible without opening every case.
 
 ## Agents (defined in `.claude/agents/` once the schema exists)
 

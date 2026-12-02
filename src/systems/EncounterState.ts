@@ -1,50 +1,44 @@
 // Everything the player has done in one patient encounter. Kept so the encounter can be reopened with
-// its progress, and so M3 can score it (pertinent questions, order necessity, timing of treatments).
+// its progress, and so M3 can score it from the question results.
 // Plain data only, so M5 can save it with JSON.stringify.
 
-export type DdxMark = 'likely' | 'possible' | 'ruledOut';
+import type { QuestionKind } from '../content/catalogs';
 
-export type EncounterEventKind =
-  | 'open'
-  | 'leave'
-  | 'ask'
-  | 'exam'
-  | 'lab'
-  | 'test'
-  | 'ddx'
-  | 'diagnose'
-  | 'treat'
-  | 'cancel-treat';
+export type EncounterEventKind = 'open' | 'leave' | 'answer' | 'continue';
 
 export interface EncounterEvent {
-  /** 1, 2, 3...: the order things happened in (M3 checks e.g. "potassium resulted before insulin"). */
+  /** 1, 2, 3...: the order things happened in. */
   seq: number;
   kind: EncounterEventKind;
-  id?: string;
-  value?: string;
+  questionId?: string;
+  /** chosen option index (answer) */
+  choice?: number;
 }
 
-export interface Note {
-  section: 'history' | 'exam';
-  sourceId: string;
-  text: string;
+/** One answered question. One try per question: the first answer counts. */
+export interface QuestionResult {
+  questionId: string;
+  kind: QuestionKind;
+  level?: string;
+  topicId?: string;
+  /** chosen option, 0 = A */
+  chosen: number;
+  correctOption: number;
+  correct: boolean;
+  /** seq of the answer event */
+  seq: number;
 }
 
 export interface EncounterData {
   patientId: string;
   caseId: string;
   visits: number;
-  asked: string[];
-  examined: string[];
-  labOrders: string[];
-  testOrders: string[];
-  ddx: Record<string, DdxMark>;
-  diagnosis: string | null;
-  treatments: string[];
-  notes: Note[];
+  /** Current question (0-based). Equals the number of questions once the case is finished. */
+  step: number;
+  results: QuestionResult[];
   log: EncounterEvent[];
-  /** Screen state restored on reopen (current tab, open question groups...). */
-  ui: { tab: string; openGroups: string[]; labCategory: string; testCategory: string };
+  /** Screen state restored on reopen. */
+  ui: { view: 'question' | 'chart' };
 }
 
 export class EncounterState {
@@ -55,16 +49,10 @@ export class EncounterState {
       patientId,
       caseId,
       visits: 0,
-      asked: [],
-      examined: [],
-      labOrders: [],
-      testOrders: [],
-      ddx: {},
-      diagnosis: null,
-      treatments: [],
-      notes: [],
+      step: 0,
+      results: [],
       log: [],
-      ui: { tab: 'hpi', openGroups: ['onset'], labCategory: '', testCategory: '' },
+      ui: { view: 'question' },
     };
   }
 
@@ -72,68 +60,39 @@ export class EncounterState {
     return this.data.visits === 0;
   }
 
-  private record(kind: EncounterEventKind, id?: string, value?: string): void {
-    this.data.log.push({ seq: this.data.log.length + 1, kind, id, value });
+  private record(e: Omit<EncounterEvent, 'seq'>): number {
+    const seq = this.data.log.length + 1;
+    this.data.log.push({ seq, ...e });
+    return seq;
   }
 
   open(): void {
     this.data.visits++;
-    this.record('open');
+    this.record({ kind: 'open' });
   }
 
   leave(): void {
-    this.record('leave');
+    this.record({ kind: 'leave' });
   }
 
-  ask(questionId: string, note?: string): void {
-    this.record('ask', questionId);
-    if (!this.data.asked.includes(questionId)) {
-      this.data.asked.push(questionId);
-      if (note) this.data.notes.push({ section: 'history', sourceId: questionId, text: note });
-    }
+  resultFor(questionId: string): QuestionResult | undefined {
+    return this.data.results.find((r) => r.questionId === questionId);
   }
 
-  hasAsked(questionId: string): boolean {
-    return this.data.asked.includes(questionId);
+  /** Records the player's one answer to a question (later clicks on the same question are ignored). */
+  answer(r: Omit<QuestionResult, 'seq'>): void {
+    if (this.resultFor(r.questionId)) return;
+    const seq = this.record({ kind: 'answer', questionId: r.questionId, choice: r.chosen });
+    this.data.results.push({ ...r, seq });
   }
 
-  examine(systemId: string, note?: string): void {
-    this.record('exam', systemId);
-    if (!this.data.examined.includes(systemId)) {
-      this.data.examined.push(systemId);
-      if (note) this.data.notes.push({ section: 'exam', sourceId: systemId, text: note });
-    }
+  /** Moves on to the next question (after the explanation). */
+  next(questionId: string): void {
+    this.record({ kind: 'continue', questionId });
+    this.data.step++;
   }
 
-  orderLab(orderId: string): void {
-    this.record('lab', orderId);
-    this.data.labOrders.push(orderId);
-  }
-
-  orderTest(testId: string): void {
-    this.record('test', testId);
-    this.data.testOrders.push(testId);
-  }
-
-  markDdx(dxId: string, mark: DdxMark | null): void {
-    this.record('ddx', dxId, mark ?? 'clear');
-    if (mark) this.data.ddx[dxId] = mark;
-    else delete this.data.ddx[dxId];
-  }
-
-  diagnose(dxId: string): void {
-    this.record('diagnose', dxId);
-    this.data.diagnosis = dxId;
-  }
-
-  toggleTreatment(optionId: string): void {
-    const i = this.data.treatments.indexOf(optionId);
-    if (i === -1) {
-      this.record('treat', optionId);
-      this.data.treatments.push(optionId);
-    } else {
-      this.record('cancel-treat', optionId);
-      this.data.treatments.splice(i, 1);
-    }
+  get correctCount(): number {
+    return this.data.results.filter((r) => r.correct).length;
   }
 }

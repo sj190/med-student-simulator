@@ -1,63 +1,42 @@
 import './encounter.css';
-import { encounterText, type PatientInfo } from '../../content';
+import { encounterText as t, fill, type PatientInfo } from '../../content';
 import type { CaseFile } from '../../content/catalogs';
-import { vitalsFor } from '../../systems/caseEngine';
+import { correctIndex, patientAt, vitalsShown } from '../../systems/caseEngine';
 import type { EncounterState } from '../../systems/EncounterState';
 import { h } from '../dom';
-import { ddxTab, diagnoseTab, treatTab } from './decisionTabs';
-import { examTab, hpiTab } from './historyTabs';
-import { labsTab, testsTab } from './ordersTabs';
-import type { TabContext, TabRenderer, UpdateOptions } from './types';
+import { chartPanel, finishedPanel, questionPanel, type PanelContext } from './panels';
 
-const TABS: { id: keyof typeof encounterText.tabs; render: TabRenderer }[] = [
-  { id: 'hpi', render: hpiTab },
-  { id: 'exam', render: examTab },
-  { id: 'labs', render: labsTab },
-  { id: 'tests', render: testsTab },
-  { id: 'ddx', render: ddxTab },
-  { id: 'diagnose', render: diagnoseTab },
-  { id: 'treat', render: treatTab },
-];
-
-/** "Ms. Dana Whitfield" -> "Dana" */
-function shortName(name: string): string {
-  return name.replace(/^(Mr|Ms|Mrs|Mx|Dr)\.?\s+/i, '').split(' ')[0];
+export interface EncounterViewEvents {
+  onLeave: () => void;
+  /** The case moved on (new question): the patient picture should update. */
+  onStep: () => void;
 }
 
 /**
- * The patient chart (web-page elements over the canvas): name + vitals + notes on the left,
- * tabbed chart on the right. Redraws itself after every change, keeping scroll positions and focus.
- * Mouse: click anything. Keyboard: Tab / arrow keys to move, Enter or Space to choose,
- * 1-7 to switch tabs, Esc to leave.
+ * The encounter screen's web-page part (laid over the canvas): patient name, vitals and progress on
+ * the left under the patient picture; on the right either the current question or the read-only Chart.
+ * Redraws itself after every change, keeping scroll positions and focus.
+ * Mouse: click. Keyboard: A-E / 1-5 pick, Enter submits or continues, Tab switches Question/Chart,
+ * arrows move between choices, Esc leaves.
  */
 export class EncounterView {
   readonly el: HTMLDivElement;
-  private ctx: TabContext;
-  private noteCount = 0;
+  private selected: number | null = null;
 
   constructor(
     private c: CaseFile,
     private state: EncounterState,
     private patient: PatientInfo,
-    private onLeave: () => void,
+    private events: EncounterViewEvents,
   ) {
     this.el = h('div', { class: 'enc' });
-    this.ctx = {
-      c,
-      state,
-      t: encounterText,
-      patientShort: shortName(patient.name),
-      update: (opts) => this.render(opts),
-    };
-    this.noteCount = state.data.notes.length;
     this.render();
     window.addEventListener('keydown', this.onKey);
   }
 
   show(): void {
     this.el.classList.add('shown');
-    const first = this.el.querySelector<HTMLElement>(`[data-key="tab-${this.state.data.ui.tab}"]`);
-    first?.focus({ preventScroll: true });
+    this.focusDefault();
   }
 
   hide(): void {
@@ -69,127 +48,213 @@ export class EncounterView {
     this.el.remove();
   }
 
-  private setTab(id: string): void {
-    this.state.data.ui.tab = id;
-    this.render();
-    this.el.querySelector<HTMLElement>(`[data-key="tab-${id}"]`)?.focus({ preventScroll: true });
+  private get finished(): boolean {
+    return this.state.data.step >= this.c.questions.length;
   }
 
-  private render(opts: UpdateOptions = {}): void {
-    const t = encounterText;
-    // remember focus + scroll positions so redrawing is invisible to the player
+  private get question() {
+    return this.c.questions[this.state.data.step];
+  }
+
+  // ---------------------------------------------------------------- actions
+
+  private select(i: number): void {
+    const q = this.question;
+    if (!q || this.state.resultFor(q.id) || i < 0 || i >= q.options.length) return;
+    this.selected = i;
+    this.render();
+    this.focus(`opt-${i}`);
+  }
+
+  private submit(): void {
+    const q = this.question;
+    if (!q || this.selected === null || this.state.resultFor(q.id)) return;
+    const right = correctIndex(q);
+    this.state.answer({
+      questionId: q.id,
+      kind: q.kind,
+      level: q.level,
+      topicId: q.topicId,
+      chosen: this.selected,
+      correctOption: right,
+      correct: this.selected === right,
+    });
+    this.selected = null;
+    this.render();
+    // show the verdict and explanations: scroll so the question itself is at the top
+    const body = this.el.querySelector<HTMLElement>('[data-scroll="q"]');
+    const ask = this.el.querySelector<HTMLElement>('[data-key="ask"]');
+    if (body && ask) body.scrollTop = Math.max(0, ask.offsetTop - body.offsetTop - 6);
+    this.focus('continue');
+  }
+
+  private next(): void {
+    const q = this.question;
+    if (!q || !this.state.resultFor(q.id)) return;
+    this.state.next(q.id);
+    this.selected = null;
+    this.render({ resetScroll: true });
+    this.events.onStep();
+    this.focusDefault();
+  }
+
+  private setView(view: 'question' | 'chart'): void {
+    this.state.data.ui.view = view;
+    this.render();
+    this.focusDefault();
+  }
+
+  // ---------------------------------------------------------------- drawing
+
+  private ctx(): PanelContext {
+    return {
+      c: this.c,
+      state: this.state,
+      patientName: this.patient.name,
+      selected: this.selected,
+      select: (i) => this.select(i),
+      submit: () => this.submit(),
+      next: () => this.next(),
+      leave: () => this.events.onLeave(),
+    };
+  }
+
+  private render(opts: { resetScroll?: boolean } = {}): void {
     const active = document.activeElement as HTMLElement | null;
     const focusKey = active && this.el.contains(active) ? active.dataset.key : undefined;
-    const selection = active instanceof HTMLInputElement ? active.selectionStart : null;
     const scrolls = new Map<string, number>();
-    this.el.querySelectorAll<HTMLElement>('[data-scroll]').forEach((s) => scrolls.set(s.dataset.scroll!, s.scrollTop));
+    if (!opts.resetScroll) {
+      this.el.querySelectorAll<HTMLElement>('[data-scroll]').forEach((s) => scrolls.set(s.dataset.scroll!, s.scrollTop));
+    }
 
-    const tabId = TABS.some((x) => x.id === this.state.data.ui.tab) ? this.state.data.ui.tab : 'hpi';
-    const tab = TABS.find((x) => x.id === tabId)!;
+    const view = this.state.data.ui.view;
+    const total = this.c.questions.length;
+    const q = this.question;
+    const title = this.finished
+      ? t.doneTitle
+      : `${fill(t.questionOf, { n: this.state.data.step + 1, total })} · ${t.kinds[q.kind] ?? q.kind}`;
 
-    const tabBar = h('div', { class: 'tabs', role: 'tablist' });
-    TABS.forEach((x, i) => {
-      tabBar.append(
+    const switcher = h(
+      'div',
+      { class: 'switch', role: 'tablist' },
+      (['question', 'chart'] as const).map((v) =>
         h(
           'button',
           {
-            class: `tab${x.id === tabId ? ' active' : ''}`,
+            class: `tab${v === view ? ' active' : ''}`,
             role: 'tab',
-            'aria-selected': String(x.id === tabId),
+            'aria-selected': String(v === view),
             'data-nav': true,
-            'data-key': `tab-${x.id}`,
-            onclick: () => this.setTab(x.id),
+            'data-key': `view-${v}`,
+            onclick: () => this.setView(v),
           },
-          h('span', { class: 'num' }, String(i + 1)),
-          t.tabs[x.id],
+          v === 'question' ? t.viewQuestion : t.viewChart,
         ),
-      );
-    });
-    tabBar.append(h('button', { class: 'leave', 'data-nav': true, 'data-key': 'leave', onclick: () => this.onLeave() }, t.leave));
-
-    const chart = h(
+      ),
+    );
+    const head = h(
       'div',
-      { class: 'box chart' },
-      tabBar,
-      h('div', { class: 'body' }, tab.render(this.ctx)),
-      h('div', { class: 'keyhint' }, t.keyHint),
+      { class: 'head' },
+      h('div', { class: 'title' }, title),
+      switcher,
+      h('button', { class: 'leave', 'data-nav': true, 'data-key': 'leave', onclick: () => this.events.onLeave() }, t.leave),
     );
 
-    this.el.replaceChildren(this.infoBox(), chart);
+    const ctx = this.ctx();
+    const panel = view === 'chart' ? chartPanel(ctx) : this.finished ? finishedPanel(ctx) : questionPanel(ctx, q);
+    const main = h(
+      'div',
+      { class: 'box main' },
+      head,
+      panel,
+      h('div', { class: 'keyhint' }, view === 'chart' ? t.chartKeyHint : this.finished ? t.doneKeyHint : t.keyHint),
+    );
+    this.el.replaceChildren(this.infoBox(), main);
 
-    // restore
     this.el.querySelectorAll<HTMLElement>('[data-scroll]').forEach((s) => {
       const key = s.dataset.scroll!;
       if (scrolls.has(key)) s.scrollTop = scrolls.get(key)!;
     });
-    if (opts.scrollToEnd) {
-      const s = this.el.querySelector<HTMLElement>(`[data-scroll="${opts.scrollToEnd}"]`);
-      if (s) s.scrollTop = s.scrollHeight;
-    }
-    if (opts.highlight) {
-      const target = this.el.querySelector<HTMLElement>(`[data-key="${opts.highlight}"]`);
-      if (target) {
-        target.classList.add('fresh');
-        const box = target.closest<HTMLElement>('[data-scroll]');
-        if (box) box.scrollTop = Math.max(0, target.offsetTop - box.offsetTop - 8);
-      }
-    }
-    if (this.state.data.notes.length !== this.noteCount) {
-      this.noteCount = this.state.data.notes.length;
-      const notes = this.el.querySelector<HTMLElement>('[data-scroll="notes"]');
-      if (notes) notes.scrollTop = notes.scrollHeight;
-    }
-    if (focusKey) {
-      const again = this.el.querySelector<HTMLElement>(`[data-key="${focusKey}"]`);
-      again?.focus({ preventScroll: true });
-      if (again instanceof HTMLInputElement && selection !== null) again.setSelectionRange(selection, selection);
-    }
+    if (focusKey) this.focus(focusKey);
   }
 
+  /** Name, current vitals and question progress, under the patient picture. */
   private infoBox(): HTMLElement {
-    const t = encounterText;
     const p = this.c.patient;
+    const now = patientAt(this.c, this.state.data.step);
     const vitals = h('div', { class: 'vitals', 'aria-label': t.vitalsTitle });
-    for (const v of vitalsFor(this.c)) {
+    for (const v of vitalsShown(now.vitals)) {
       vitals.append(h('div', { class: `vital${v.abnormal ? ' abn' : ''}` }, h('b', {}, v.label), v.text));
     }
-    const notes = h('div', { class: 'notes scroll', 'data-scroll': 'notes' });
-    const sections: ['history' | 'exam', string][] = [
-      ['history', t.notesHistory],
-      ['exam', t.notesExam],
-    ];
-    const all = this.state.data.notes;
-    if (!all.length) notes.append(h('p', { class: 'muted' }, t.notesEmpty));
-    for (const [id, label] of sections) {
-      const items = all.filter((n) => n.section === id);
-      if (!items.length) continue;
-      notes.append(h('h4', {}, label), h('ul', {}, items.map((n) => h('li', {}, n.text))));
-    }
+    const dots = h('div', { class: 'dots', 'aria-label': t.progressTitle });
+    this.c.questions.forEach((q, i) => {
+      const r = this.state.resultFor(q.id);
+      const cls = r ? (r.correct ? 'ok' : 'no') : i === this.state.data.step ? 'now' : '';
+      dots.append(h('span', { class: `dot ${cls}`, title: `${i + 1}` }, r ? (r.correct ? '✓' : '✗') : String(i + 1)));
+    });
     return h(
       'div',
       { class: 'box info' },
       h('div', { class: 'who' }, this.patient.name),
       h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · Room ${this.patient.room}`),
+      h('div', { class: 'vitals-head' }, h('span', {}, t.vitalsTitle), h('span', { class: 'muted' }, now.at)),
       vitals,
-      h('h3', {}, t.notesTitle),
-      notes,
+      dots,
     );
   }
 
-  /** Keyboard: Esc leaves, 1-7 switch tabs, arrows move between choices on screen. */
+  private focus(key: string): void {
+    this.el.querySelector<HTMLElement>(`[data-key="${key}"]`)?.focus({ preventScroll: true });
+  }
+
+  private focusDefault(): void {
+    if (this.state.data.ui.view === 'chart') return this.focus('view-chart');
+    if (this.finished) return this.focus('done');
+    const q = this.question;
+    if (this.state.resultFor(q.id)) this.focus('continue');
+    else this.focus('opt-0');
+  }
+
+  // ---------------------------------------------------------------- keyboard
+
   private onKey = (e: KeyboardEvent): void => {
     if (!this.el.classList.contains('shown')) return;
-    const target = e.target as HTMLElement | null;
-    const typing = target instanceof HTMLInputElement;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      if (typing) target.blur();
-      else this.onLeave();
+      this.events.onLeave();
       return;
     }
-    if (!typing && /^[1-7]$/.test(e.key)) {
+    if (e.key === 'Tab') {
       e.preventDefault();
-      this.setTab(TABS[Number(e.key) - 1].id);
+      this.setView(this.state.data.ui.view === 'chart' ? 'question' : 'chart');
+      return;
+    }
+    const inQuestion = this.state.data.ui.view === 'question' && !this.finished;
+    // Enter on another button (Leave, Question/Chart) just presses that button
+    const focusedKey = (document.activeElement as HTMLElement | null)?.dataset.key;
+    const enterIsOurs = !focusedKey || /^(opt-|submit|continue|ask)/.test(focusedKey);
+    if (inQuestion && !this.state.resultFor(this.question.id)) {
+      const k = e.key.toUpperCase();
+      const byLetter = 'ABCDEF'.indexOf(k);
+      const byNumber = /^[1-6]$/.test(e.key) ? Number(e.key) - 1 : -1;
+      const pick = k.length === 1 && byLetter !== -1 ? byLetter : byNumber;
+      if (pick !== -1 && pick < this.question.options.length) {
+        e.preventDefault();
+        this.select(pick);
+        return;
+      }
+      if (e.key === 'Enter' && enterIsOurs && this.selected !== null) {
+        // Enter on a focused option picks it; Enter again submits
+        if (focusedKey?.startsWith('opt-') && Number(focusedKey.slice(4)) !== this.selected) return;
+        e.preventDefault();
+        this.submit();
+        return;
+      }
+    }
+    if (e.key === 'Enter' && enterIsOurs && inQuestion && this.state.resultFor(this.question.id)) {
+      e.preventDefault();
+      this.next();
       return;
     }
     const dirs: Record<string, [number, number]> = {
@@ -199,17 +264,24 @@ export class EncounterView {
       ArrowRight: [1, 0],
     };
     const dir = dirs[e.key];
-    if (!dir || (typing && dir[0] !== 0)) return;
+    if (!dir) return;
     e.preventDefault();
+    if (this.state.data.ui.view === 'chart') {
+      const s = this.el.querySelector<HTMLElement>('[data-scroll="chart"]');
+      if (s) s.scrollTop += dir[1] * 60;
+      return;
+    }
     this.moveFocus(dir[0], dir[1]);
   };
 
-  /** Moves focus to the nearest choice in a direction (works for lists, rows of buttons and the tab bar). */
+  /** Moves focus to the nearest choice in a direction. */
   private moveFocus(dx: number, dy: number): void {
-    const all = [...this.el.querySelectorAll<HTMLElement>('[data-nav]')].filter((n) => n.offsetParent !== null);
+    const all = [...this.el.querySelectorAll<HTMLElement>('[data-nav]')].filter(
+      (n) => n.offsetParent !== null && !(n as HTMLButtonElement).disabled,
+    );
     const current = document.activeElement as HTMLElement | null;
     if (!current || !this.el.contains(current)) {
-      (this.el.querySelector<HTMLElement>('.body [data-nav]') ?? all[0])?.focus();
+      all[0]?.focus();
       return;
     }
     const r = current.getBoundingClientRect();
@@ -222,7 +294,7 @@ export class EncounterView {
       const b = n.getBoundingClientRect();
       const nx = b.left + b.width / 2;
       const ny = b.top + b.height / 2;
-      const along = dx ? (nx - cx) * dx : (ny - cy) * dy; // distance in the pressed direction
+      const along = dx ? (nx - cx) * dx : (ny - cy) * dy;
       if (along <= 2) continue;
       const across = dx ? Math.abs(ny - cy) : Math.abs(nx - cx);
       const score = along + across * 3;

@@ -15,80 +15,79 @@ Audience: the public, played from a shared link. Original art, characters and st
 2. Start a **shift**: the attending assigns patients in rooms on that floor.
 3. Walk to each room and talk to the patient. The first time, a **battle-style transition** plays
    (screen flash + wipe), then the **Encounter Screen** opens.
-4. Gather information, order tests, narrow the differential, diagnose and treat.
+4. Work through the case as a series of NBME-style questions (diagnosis, tests, management, new
+   information); the patient and results change as the case moves on.
 5. Return to the attending to **present** each patient and receive feedback + a debrief.
 6. Shift ends: **Clinical Evaluation Score** for the shift. Shifts roll up into a **shelf-style grade**.
 
 ## 2. Encounter Screen
 
-Large patient portrait, live vitals panel and a menu:
+Each encounter is a short **case told through 5–7 NBME-style multiple-choice questions** (our own
+wording). The case moves forward as questions are answered: new results, a time jump, a change in the
+patient. Players are not given a menu of every possible test or order; the questions do the choosing.
 
-| Menu | What it does |
-|---|---|
-| **HPI** | Chief complaint + history of present illness, PMH, meds, allergies, social, family history |
-| **Physical Exam** | Exam findings by system |
-| **Order Labs** | Pick from a full lab catalog (CBC, BMP, LFTs, troponin, ABG, UA, …) |
-| **Order Tests** | Imaging, ECG, procedures, special tests |
-| **Differential** | Board of candidate diagnoses; the player rules items in/out as results arrive |
-| **Diagnose** | Commit to a final diagnosis |
-| **Treat** | Choose management / next best step |
+Layout:
+- **Left:** a full-body picture of the patient (sitting on the edge of the bed) with visible exam
+  findings drawn on, then name, current vitals and a row of progress dots (one per question).
+- **Right:** the **question panel** (new information, the question, options A–E, then the
+  explanations and Continue) or the read-only **Chart**, switched with a toggle or Tab.
+
+### Decisions (designer, 2026-12-02; replaces the first tabbed M2 design)
+1. **Transition.** The first time the player talks to a patient: battle-style transition (white flashes,
+   then dark bands sweep in from alternating sides). Talking to that patient again reopens the encounter
+   where it was left after a short fade. Leaving returns to the floor.
+2. **Opening stem.** A short vignette: who the patient is, chief complaint and key history, exam lines,
+   initial vitals, any bedside results, and what is visible on the patient.
+3. **Questions.** 5–7 per encounter, about 5 options each, one best answer. Mix the types: most likely
+   diagnosis, best initial / most accurate test, next step in management, **synthesis of new
+   information** (new results or a change in the patient, then "what now?"), and optionally one Step 1
+   mechanism question.
+4. **One try per question.** The player picks an answer and submits (A–E or 1–5, then Enter, or click).
+   Afterwards the screen shows whether it was right, **the best answer, and a short explanation for every
+   option**, plus a key point. The case then continues on the correct path, whatever was chosen.
+5. **Reveals (the case evolves).** After each question a reveal can add: new lab panels (with ranges and
+   H/L flags from the shared lab catalog, and calculated values such as the anion gap), test and imaging
+   reports, exam changes, a time jump ("6 hours later"), new vitals, and a new set of visible findings.
+   It is linear: the player always continues on the correct path.
+6. **Chart.** Read-only record of everything revealed so far, so the player never has to scroll back:
+   vitals over time, a lab table (one column per time point), exam notes by system, tests, the story so
+   far, and the key points of answered questions.
+7. **Visible findings.** Drawn on the full-body patient from a shared, reusable set
+   (`content/catalog/findings.json`): breathing patterns (Kussmaul, tachypnea; animated at the patient's
+   current respiratory rate), colour (pallor, jaundice with scleral icterus, cyanosis, flushing), dry
+   mucous membranes, sweating, leg edema, JVD, ascites, malar rash, petechiae, tremor, and equipment
+   (nasal cannula, IV line, IV fluids, insulin infusion, emesis basin). Each case stage lists which are
+   visible, so they appear, change and resolve as the case moves on.
+8. **Results are recorded** per question (chosen option, correct or not, question type, Step level,
+   topic, order) so M3 can score from them.
+9. Patients without a case file yet show a short "case coming soon" note.
 
 Design rules:
 - **No time limits.**
-- **Every test in the catalog can be ordered for every patient.** Tests a case does not mention return
-  normal results. This keeps case files small and makes over-ordering a real choice.
-- Each result is tagged in the case file with which diagnoses it supports or argues against, so the
-  attending can explain afterwards *why* it mattered.
-
-### Decisions for M2 (designer, 2026-12-02)
-1. **Transition.** The first time the player talks to a patient: battle-style transition (white flashes,
-   then dark bands sweep in from alternating sides) into the encounter. Talking to that patient again
-   reopens the encounter with its saved progress after a short fade. Leaving returns to the floor.
-2. **Layout: "clinical chart".** Left: large patient portrait (original code-drawn pixel art from the
-   same look as the floor sprite; the patient visibly breathes at their respiratory rate), then
-   name/age/sex/room, a vitals box, and a running **Notes** area. Right: a chart with tabs **HPI, Exam,
-   Labs, Tests, Differential, Diagnose, Treat** and a **Leave** button. Works with mouse and keyboard
-   (1-7 switch tabs, arrows move, Enter/Space choose, Esc leaves).
-3. **HPI = ask one question at a time** from a shared question bank grouped as onset/character,
-   associated symptoms, PMH, meds, allergies, social, family, ROS. Every patient gets the same bank (so
-   the list itself never hints at the diagnosis); cases override the answers that matter and may add
-   follow-up questions that appear only after a related question is asked. Answers are in the patient's
-   voice; every asked question adds a short line to Notes (so Notes never reveal what was "pertinent").
-   The case marks pertinent questions for M3 scoring; the player never sees that flag.
-4. **Exam:** pick a system (general, HEENT, cardio, pulm, abdomen, neuro, skin, extremities) to reveal
-   its findings. Systems the case doesn't mention return normal findings.
-5. **Labs / Tests:** browse by category or search, and order. Results appear instantly with units and
-   reference ranges; abnormal values are flagged **H** / **L** (or **A** for abnormal word results).
-   Calculated values (anion gap, glucose-corrected sodium, calculated and effective osmolality,
-   osmolal gap) appear automatically once their inputs are back.
-6. **Differential:** mark each case-provided candidate Likely / Possible / Ruled out. **Diagnose:** pick
-   one. **Treat:** select management orders; the order they were chosen in is kept. In M2 all choices are
-   only recorded (with their sequence); scoring, debrief and presenting to the attending come in M3.
-7. Patients without a case file yet show a short "case coming soon" note.
+- Wording is always our own; never NBME text.
+- The end of the encounter shows how the case ended and the key points. Presenting to the attending and
+  the extra high-yield questions come in M3 (section 4).
 
 ## 3. Clinical Evaluation Score (CES)
 
-Each case starts at 100. Deductions and bonuses (tunable, kept in one config file):
+Scored from the encounter's question results, plus the attending's debrief. Tunable numbers live in one
+config file (M3).
 
 | Event | Effect |
 |---|---|
-| Unnecessary test | small penalty (e.g., −2) |
-| Harmful / contraindicated test | large penalty |
-| Missed key test (never ordered a test the case marks required) | medium penalty |
-| Wrong final diagnosis | large penalty |
-| Ruling out the correct diagnosis on the differential | medium penalty |
-| Harmful treatment | large penalty |
-| Correct but suboptimal treatment | small penalty |
-| Debrief questions answered correctly | small bonus |
+| Encounter question answered correctly on the first try | earns its points (e.g. equal share of 100) |
+| Encounter question answered incorrectly | no points for that question (explanation still shown) |
+| Harder question types (synthesis, mechanism) | may be weighted higher (tunable) |
+| Debrief questions with the attending answered correctly | small bonus |
 
 Shift CES = average of the shift's cases. Rotation grade from the average of its shifts:
 **Honors ≥ 90 · High Pass 80–89 · Pass 65–79 · Fail < 65** (tunable).
 
 ## 4. Debrief ("pimping" by the attending)
 
-After presenting, the attending asks 2–3 NBME-style multiple-choice questions on high-yield topics
-connected to the case that the encounter itself did not cover (e.g., mechanism of the drug used,
-a lookalike disease, a complication). Each has an explanation.
+After the encounter the player presents the patient to the attending (Dr. Hale), who asks 2–3 extra
+NBME-style questions on high-yield topics connected to the case that the encounter itself did not cover
+(e.g., mechanism of the drug used, a lookalike disease, a complication). Each has an explanation. (M3)
 
 ## 5. Teaching content
 

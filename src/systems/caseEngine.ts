@@ -1,113 +1,84 @@
-// Works out what a patient says, shows and results: catalog default, unless the case overrides it.
-// Pure functions (no Phaser, no screen code) so M3 scoring can reuse them.
+// Works out what the case shows at each point: the story so far, current vitals and findings, and lab
+// results with ranges and H/L flags from the shared catalog.
+// Pure functions (no Phaser, no screen code) so M3 scoring and the Chart can reuse them.
 
 import {
   examCatalog,
-  historyCatalog,
+  findingCatalog,
   labCatalog,
   testCatalog,
   type Analyte,
   type CaseFile,
+  type CaseQuestion,
+  type CaseVitals,
+  type LabPanel,
+  type Mood,
+  type Reveal,
   type Sex,
-  type Tagged,
 } from '../content/catalogs';
-
-export interface Tags {
-  supports: string[];
-  refutes: string[];
-  teach?: string;
-}
-
-const tagsOf = (t?: Tagged): Tags => ({ supports: t?.supports ?? [], refutes: t?.refutes ?? [], teach: t?.teach });
 
 const sexOf = (c: CaseFile): Sex => (c.patient.sex === 'M' ? 'M' : 'F');
 
-// ---------------- history ----------------
+// ---------------- stages (the story so far) ----------------
 
-export interface ResolvedQuestion extends Tags {
-  id: string;
-  group: string;
-  ask: string;
-  answer: string;
-  note?: string;
-  pertinent: boolean;
-  /** Only offered after this question has been asked. */
-  after?: string;
+export interface Stage {
+  /** 0 = opening; n = what question n's answer led to */
+  index: number;
+  reveal: Reveal;
+  /** Short clock label for the Chart, e.g. "Hour 7" (inherits the previous one if not given). */
+  at: string;
 }
 
-export interface ResolvedGroup {
-  id: string;
-  label: string;
-  questions: ResolvedQuestion[];
-}
-
-/** The full question list for this patient: catalog questions with the case's answers, plus its extra questions. */
-export function historyFor(c: CaseFile): ResolvedGroup[] {
-  const sex = sexOf(c);
-  const answers = c.history.answers ?? {};
-  return historyCatalog.groups.map((g) => {
-    const questions: ResolvedQuestion[] = g.questions
-      .filter((q) => !q.onlyFor || q.onlyFor === sex)
-      .map((q) => {
-        const o = answers[q.id];
-        const overridden = o?.answer !== undefined;
-        return {
-          id: q.id,
-          group: g.id,
-          ask: q.ask,
-          answer: o?.answer ?? q.answer,
-          // a case that changes the answer should give its own note; otherwise keep the default note
-          note: o?.note ?? (overridden ? undefined : q.note),
-          pertinent: o?.pertinent ?? false,
-          ...tagsOf(o),
-        };
-      });
-    for (const x of c.history.extraQuestions ?? []) {
-      if (x.group !== g.id) continue;
-      questions.push({
-        id: x.id,
-        group: g.id,
-        ask: x.ask,
-        answer: x.answer,
-        note: x.note,
-        pertinent: x.pertinent ?? false,
-        after: x.after,
-        ...tagsOf(x),
-      });
-    }
-    return { id: g.id, label: g.label, questions };
+/**
+ * Everything revealed once the player is on question `step` (0-based; = questions.length when the
+ * case is finished): the opening plus the reveal of every question already continued past.
+ */
+export function stagesUpTo(c: CaseFile, step: number): Stage[] {
+  const out: Stage[] = [];
+  let at = c.opening.at ?? c.opening.time ?? 'Start';
+  out.push({ index: 0, reveal: c.opening, at });
+  c.questions.slice(0, step).forEach((q, i) => {
+    if (!q.reveal) return;
+    const r = q.reveal;
+    at = r.at ?? r.time ?? at;
+    out.push({ index: i + 1, reveal: r, at });
   });
+  return out;
 }
 
-// ---------------- exam ----------------
-
-export interface ResolvedExam extends Tags {
-  id: string;
-  label: string;
-  finding: string;
-  note?: string;
-  abnormal: boolean;
+/** The reveal shown at the top of question `step` (what led into it). */
+export function leadInFor(c: CaseFile, step: number): Reveal | undefined {
+  return step === 0 ? c.opening : c.questions[step - 1]?.reveal;
 }
 
-export function examFor(c: CaseFile): ResolvedExam[] {
-  return examCatalog.systems.map((s) => {
-    const o = c.exam?.[s.id];
-    return {
-      id: s.id,
-      label: s.label,
-      finding: o?.finding ?? s.normal,
-      note: o ? o.note : s.note,
-      abnormal: !!o,
-      ...tagsOf(o),
-    };
-  });
+export interface PatientNow {
+  vitals: CaseVitals;
+  findings: string[];
+  mood: Mood;
+  /** time label of the latest stage */
+  at: string;
+}
+
+/** Vitals, visible findings and mood at question `step`. */
+export function patientAt(c: CaseFile, step: number): PatientNow {
+  let vitals: CaseVitals = { weight: c.patient.weightKg };
+  let findings: string[] = [];
+  let mood: Mood = 'neutral';
+  let at = '';
+  for (const s of stagesUpTo(c, step)) {
+    vitals = { ...vitals, ...s.reveal.vitals };
+    if (s.reveal.findings) findings = s.reveal.findings;
+    if (s.reveal.mood) mood = s.reveal.mood;
+    at = s.at;
+  }
+  return { vitals, findings, mood, at };
 }
 
 // ---------------- labs ----------------
 
 export type Flag = '' | 'H' | 'L' | 'A';
 
-export interface LabValue extends Tags {
+export interface LabValue {
   id: string;
   name: string;
   unit: string;
@@ -119,16 +90,10 @@ export interface LabValue extends Tags {
 
 function rangeFor(a: Analyte, sex: Sex) {
   const s = a.bySex?.[sex];
-  return {
-    low: s?.low ?? a.low,
-    high: s?.high ?? a.high,
-    normal: s?.normal ?? a.normal,
-  };
+  return { low: s?.low ?? a.low, high: s?.high ?? a.high };
 }
 
-function fmt(v: number, decimals = 0): string {
-  return v.toFixed(decimals);
-}
+const fmt = (v: number, decimals = 0): string => v.toFixed(decimals);
 
 function rangeText(a: Analyte, sex: Sex): string {
   if (a.type === 'text') return String(a.normal);
@@ -148,7 +113,21 @@ function flagFor(a: Analyte, sex: Sex, value: number | string): Flag {
   return '';
 }
 
-const calcDefs = new Map(labCatalog.calculated.map((d) => [d.id, d]));
+/** One analyte value, ready to show (name, unit, range and flag from content/catalog/labs.json). */
+export function labValue(id: string, value: number | string, sex: Sex): LabValue | null {
+  const a = labCatalog.analytes[id];
+  if (!a) return null;
+  const rounded = typeof value === 'number' ? Number(fmt(value, a.decimals ?? 0)) : value;
+  return {
+    id,
+    name: a.name,
+    unit: a.unit ?? '',
+    value: rounded,
+    display: typeof rounded === 'number' ? fmt(rounded, a.decimals ?? 0) : rounded,
+    flag: flagFor(a, sex, rounded),
+    range: rangeText(a, sex),
+  };
+}
 
 /** Named formulas used by `calc` in labs.json. Return null when the value shouldn't be shown. */
 const FORMULAS: Record<string, (v: (id: string) => number) => number | null> = {
@@ -159,71 +138,79 @@ const FORMULAS: Record<string, (v: (id: string) => number) => number | null> = {
   osmolalGap: (v) => v('sosm') - (2 * v('na') + v('glu') / 18 + v('bun') / 2.8),
 };
 
-/** Raw value of an analyte for this patient (case override, else catalog normal, else computed). */
-function rawValue(c: CaseFile, id: string, sex: Sex): number | string | null {
-  const o = c.labs?.[id];
-  if (o?.value !== undefined) return o.value;
+/** A calculated value (anion gap...) from the latest results, or null if an input is missing. */
+export function calculatedValue(id: string, latest: Record<string, number | string>, sex: Sex): LabValue | null {
+  const def = labCatalog.calculated.find((d) => d.id === id);
   const a = labCatalog.analytes[id];
-  if (!a) return null;
-  if (a.calc) {
-    const f = FORMULAS[a.calc];
-    if (!f) return null;
-    const num = (x: string) => Number(rawValue(c, x, sex));
-    return f(num);
-  }
-  return rangeFor(a, sex).normal ?? a.normal;
+  if (!def || !a?.calc || !def.inputs.every((i) => typeof latest[i] === 'number')) return null;
+  const f = FORMULAS[a.calc];
+  const v = f?.((x) => Number(latest[x]));
+  return v === null || v === undefined ? null : labValue(id, v, sex);
 }
 
-/** One analyte, ready to show. */
-export function labValue(c: CaseFile, id: string): LabValue | null {
-  const a = labCatalog.analytes[id];
-  if (!a) return null;
+/** Rows of one lab panel: its values, then its calculated values (from results known at that point). */
+export function panelRows(c: CaseFile, panel: LabPanel, latest: Record<string, number | string>): LabValue[] {
   const sex = sexOf(c);
-  const value = rawValue(c, id, sex);
-  if (value === null) return null;
-  const rounded = typeof value === 'number' ? Number(fmt(value, a.decimals ?? 0)) : value;
-  const o = c.labs?.[id];
-  return {
-    id,
-    name: a.name,
-    unit: a.unit ?? '',
-    value: rounded,
-    display: typeof rounded === 'number' ? fmt(rounded, a.decimals ?? 0) : rounded,
-    flag: o?.flag !== undefined ? (o.flag as Flag) : flagFor(a, sex, rounded),
-    range: rangeText(a, sex),
-    ...tagsOf(o),
-  };
+  const rows = Object.entries(panel.values)
+    .map(([id, v]) => labValue(id, v, sex))
+    .filter((v): v is LabValue => v !== null);
+  for (const id of panel.calc ?? []) {
+    const v = calculatedValue(id, latest, sex);
+    if (v) rows.push(v);
+  }
+  return rows;
 }
 
-/** Calculated values whose inputs have all been resulted (e.g. anion gap once Na, Cl, HCO3 are back). */
-export function calculatedValues(c: CaseFile, resulted: Set<string>): LabValue[] {
-  const out: LabValue[] = [];
-  for (const def of calcDefs.values()) {
-    if (!def.inputs.every((i) => resulted.has(i))) continue;
-    const v = labValue(c, def.id);
-    if (v) out.push(v);
+/** Latest known value of every analyte after each stage (used for calculated values). */
+export function latestValuesByStage(stages: Stage[]): Record<string, number | string>[] {
+  const out: Record<string, number | string>[] = [];
+  let latest: Record<string, number | string> = {};
+  for (const s of stages) {
+    for (const p of s.reveal.labs ?? []) latest = { ...latest, ...p.values };
+    out.push(latest);
   }
   return out;
 }
 
-export function labOrder(id: string) {
-  return labCatalog.orders.find((o) => o.id === id);
+export interface Flowsheet {
+  /** time labels, oldest first */
+  columns: string[];
+  rows: { id: string; name: string; unit: string; range: string; cells: (LabValue | null)[] }[];
 }
 
-// ---------------- tests ----------------
-
-export interface TestResult extends Tags {
-  id: string;
-  name: string;
-  text: string;
-  abnormal: boolean;
+/** Every lab result so far as a table: one row per analyte, one column per time point. */
+export function labFlowsheet(c: CaseFile, step: number): Flowsheet {
+  const stages = stagesUpTo(c, step);
+  const latest = latestValuesByStage(stages);
+  const columns: string[] = [];
+  const rows = new Map<string, Flowsheet['rows'][number]>();
+  stages.forEach((s, si) => {
+    for (const p of s.reveal.labs ?? []) {
+      let col = columns.indexOf(s.at);
+      if (col === -1) col = columns.push(s.at) - 1;
+      for (const v of panelRows(c, p, latest[si])) {
+        let row = rows.get(v.id);
+        if (!row) {
+          row = { id: v.id, name: v.name, unit: v.unit, range: v.range, cells: [] };
+          rows.set(v.id, row);
+        }
+        row.cells[col] = v;
+      }
+    }
+  });
+  const list = [...rows.values()];
+  for (const r of list) for (let i = 0; i < columns.length; i++) r.cells[i] ??= null;
+  return { columns, rows: list };
 }
 
-export function testResult(c: CaseFile, id: string): TestResult | null {
-  const t = testCatalog.tests.find((x) => x.id === id);
-  if (!t) return null;
-  const o = c.tests?.[id];
-  return { id, name: t.name, text: o?.result ?? t.normal, abnormal: o?.abnormal ?? false, ...tagsOf(o) };
+// ---------------- tests and exam ----------------
+
+export function testName(id: string): string {
+  return testCatalog.tests.find((t) => t.id === id)?.name ?? id;
+}
+
+export function examLabel(id: string): string {
+  return examCatalog.systems.find((s) => s.id === id)?.label ?? id;
 }
 
 // ---------------- vitals ----------------
@@ -235,26 +222,58 @@ export interface VitalShown {
   abnormal: boolean;
 }
 
-export function vitalsFor(c: CaseFile): VitalShown[] {
-  const v = c.vitals as unknown as Record<string, number | string | undefined>;
+export function vitalsShown(v: CaseVitals): VitalShown[] {
+  const raw = v as Record<string, number | string | undefined>;
   return examCatalog.vitals
-    .filter((d) => v[d.id] !== undefined || (d.id === 'weight' && c.patient.weightKg))
+    .filter((d) => raw[d.id] !== undefined)
     .map((d) => {
-      const raw = v[d.id] ?? c.patient.weightKg ?? '';
+      const value = raw[d.id]!;
       let abnormal = false;
-      let text = String(raw);
+      let text = String(value);
+      let unit = d.unit;
       if (d.id === 'bp') {
-        const sys = Number(String(raw).split('/')[0]);
+        const sys = Number(String(value).split('/')[0]);
         abnormal = (d.lowSystolic !== undefined && sys < d.lowSystolic) || (d.highSystolic !== undefined && sys > d.highSystolic);
-      } else if (typeof raw === 'number') {
-        text = raw.toFixed(d.decimals ?? 0);
-        abnormal = (d.low !== undefined && raw < d.low) || (d.high !== undefined && raw > d.high);
+      } else if (typeof value === 'number') {
+        text = value.toFixed(d.decimals ?? 0);
+        abnormal = (d.low !== undefined && value < d.low) || (d.high !== undefined && value > d.high);
       }
-      return { id: d.id, label: d.label, text: `${text} ${d.unit}`.trim(), abnormal };
+      if (d.id === 'spo2' && v.o2) unit = `% ${v.o2}`;
+      return { id: d.id, label: d.label, text: `${text} ${unit}`.trim(), abnormal };
     });
 }
 
-/** Breaths per minute, used to animate the portrait's breathing. */
-export function respiratoryRate(c: CaseFile): number {
-  return Number(c.vitals.rr) || 16;
+/** Vitals at every stage that changed them (for the Chart's vitals table). */
+export function vitalsHistory(c: CaseFile, step: number): { at: string; vitals: VitalShown[] }[] {
+  const out: { at: string; vitals: VitalShown[] }[] = [];
+  let current: CaseVitals = { weight: c.patient.weightKg };
+  for (const s of stagesUpTo(c, step)) {
+    if (!s.reveal.vitals) continue;
+    current = { ...current, ...s.reveal.vitals };
+    const entry = { at: s.at, vitals: vitalsShown(current) };
+    if (out.length && out[out.length - 1].at === s.at) out[out.length - 1] = entry;
+    else out.push(entry);
+  }
+  return out;
+}
+
+// ---------------- breathing (drawn on the patient) ----------------
+
+/** How the patient's chest moves: breaths per minute and depth (from findings.json "breathing"). */
+export function breathingFor(now: PatientNow): { rate: number; depth: number } {
+  const rate = Number(now.vitals.rr) || 16;
+  let depth = 0.008; // quiet normal breathing
+  for (const id of now.findings) {
+    const b = findingCatalog.find((f) => f.id === id)?.breathing;
+    if (b) depth = b.depth;
+  }
+  return { rate, depth };
+}
+
+// ---------------- questions ----------------
+
+export const LETTERS = 'ABCDEF';
+
+export function correctIndex(q: CaseQuestion): number {
+  return q.options.findIndex((o) => o.correct);
 }

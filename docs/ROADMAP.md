@@ -16,16 +16,16 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 
 ## M2 — Encounter screen
 - [x] Battle-style transition (flash + wipe) on first patient interaction; short fade on revisits
-- [x] Encounter layout: portrait, vitals, menu (HPI, Exam, Labs, Tests, Differential, Diagnose, Treat)
-- [x] Driven by a sample case (DKA, `content/cases/im/im-dka-01.json`, medically reviewed) loaded from JSON
-- [x] Shared catalogs with normal defaults: labs, tests, history question bank, exam (`content/catalog/`)
+- [x] Question-based encounter: opening stem, 5-7 NBME-style questions (one try, every option explained), reveals that evolve the case
+- [x] Layout: full-body patient + vitals + progress on the left; question panel / read-only Chart on the right
+- [x] Full-body patient art with a reusable, data-driven findings overlay set (`content/catalog/findings.json`)
+- [x] Sample case rewritten in the new format (DKA, `content/cases/im/im-dka-01.json`, medically reviewed)
+- [x] Per-question results recorded for M3 scoring
 
 ## M3 — Case engine
-- [ ] Case JSON Schema + validator script (formalize the M2 draft shape; today only a console typo check)
-- [ ] Treatment catalog (shared options) — M2 keeps treatment options inside each case
-- [ ] Differential board logic
-- [ ] Clinical Evaluation Score + scoring config
-- [ ] Present-to-attending flow, debrief questions, shift summary
+- [ ] Case JSON Schema + validator script (formalize the M2 shape; today only a console typo check)
+- [ ] Clinical Evaluation Score from question results + scoring config (weights per question type)
+- [ ] Present-to-attending flow with Dr. Hale, 2-3 extra high-yield debrief questions, shift summary
 
 ## M4 — Content pipeline
 - [ ] Script: build `content/topic-index.csv` from the topic database
