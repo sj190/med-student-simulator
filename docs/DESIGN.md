@@ -138,30 +138,3 @@ combine freely.
 | Content | JSON case files + JSON Schema | Content separate from code; validated automatically |
 | Hosting | GitHub Pages (or itch.io) | Free static hosting with a public link |
 | Saves | `localStorage` + save codes | No server needed |
-
-## 12. Tone and humor
-
-The game should feel the way clinical-year life feels from the inside: **warm, witty and a little
-absurd**. Pagers that never stop, endless coffee, notes that won't save, the printer that is always
-jammed, being quizzed on rounds, and an attending with a very dry sense of humor.
-
-**Rules for anyone writing dialogue or cases**
-1. **Every character has a personality.** Dr. Hale is dry, deadpan and secretly kind. Nurse Okafor is
-   the floor's unofficial expert on everything, unbothered and helpful. Patients are people first, each
-   with their own voice: Dana is sarcastic about hospital food and names her IV pump; Mr. Reyes treats
-   his admission like a vacation; Mrs. Calloway mothers everyone and wants gossip.
-2. **Patients can be funny in their own voice**: about hospital food, the pain scale everyone asks
-   about, daytime TV, the ceiling tiles.
-3. **Never punch down.** The joke is never a patient's illness, body, weight, age, identity, culture,
-   background, or the fact that they are sick. Laugh *with* patients and *at* hospital life.
-4. **Clinical content stays clean.** Question stems, answer options, lab values, exam findings and
-   explanations are clear and accurate: no jokes inside them, nothing that blurs or distorts a fact.
-   Humor belongs in dialogue, flavor text, transitions and reveal narration ("6 hours and 3 cups of
-   coffee later"), and the short feedback lines around explanations.
-5. **Feedback is kind.** Right answers can get a little celebration. Wrong answers get encouragement
-   and the explanation, never mockery or sighing.
-6. **Short and light.** One joke per beat is plenty; a reveal stays readable as clinical information.
-   The `at` Chart labels ("Hour 7") stay plain.
-
-All of this text lives in JSON (`content/dialogue/`, `content/shifts/`, the case files), so it can be
-edited without touching code.

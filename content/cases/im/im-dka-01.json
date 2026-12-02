@@ -5,8 +5,7 @@
     "questions = 5-7 multiple-choice questions, played in order. Each has 'kind' (diagnosis, test, management, synthesis, mechanism), 4-6 'options' (shown as A, B, C... in this order) with exactly one 'correct': true, a 'why' for every option, and a 'keyPoint'.",
     "reveal = what happens after that question once the player continues (the case always moves on along the correct path): 'time' (story wording, e.g. '6 hours later'), 'at' (short clock label for the Chart columns, e.g. 'Hour 7'), story, new vitals (only the ones that change), labs, test reports, exam changes, findings and mood. It is shown at the top of the next question. The last question's reveal is the ending.",
     "labs: a list of panels. 'values' uses analyte ids from content/catalog/labs.json (ranges and H/L flags come from there). 'calc' adds calculated values (ag = anion gap, na-corr, osm-calc, osm-eff, osm-gap).",
-    "Wording is our own. Never copy NBME question text, vignettes or explanations.",
-    "Tone (docs/DESIGN.md section 12): humor goes in the patient's lines and the reveal narration (time labels, small story beats). Question text, options, values and explanations stay plain and accurate. Never joke about the patient's illness, body or background."
+    "Wording is our own. Never copy NBME question text, vignettes or explanations."
   ],
   "id": "im-dka-01",
   "status": "draft",
@@ -72,8 +71,8 @@
         "color": "#a0522d"
       }
     },
-    "greeting": "Hi... sorry, I can't stop breathing this hard. Before you ask: my pain is a seven. Everyone asks. I'm starting to think it's a password.",
-    "afterEncounter": "Thanks for looking after me. The food here is... a choice. But I'm eating it, so I'll only complain a little."
+    "greeting": "Hi... sorry, I can't stop breathing so hard. My stomach is killing me.",
+    "afterEncounter": "Thanks for looking after me."
   },
   "opening": {
     "time": "On arrival",
@@ -149,7 +148,7 @@
         "time": "30 minutes later",
         "at": "Arrival",
         "text": [
-          "The lab calls with results before you've even found a computer that's logged in. A urine pregnancy test is negative."
+          "The first results are back. A urine pregnancy test is negative."
         ],
         "labs": [
           {
@@ -244,7 +243,7 @@
       "keyPoint": "DKA = glucose over 200 (or known diabetes) + ketones (beta-hydroxybutyrate 3.0 or more) + metabolic acidosis (pH under 7.30 or bicarbonate under 18). Severe = pH under 7.0, bicarbonate under 10, or beta-hydroxybutyrate over 6.0.",
       "reveal": {
         "text": [
-          "The resident nods and says \"Nice.\" From a resident at 7 a.m., that's practically a standing ovation. They ask you to start the orders."
+          "The resident agrees and asks you to start the orders."
         ]
       }
     },
@@ -279,11 +278,10 @@
       ],
       "keyPoint": "First step in DKA: isotonic IV fluids, about 500-1000 mL/h for the first 2-4 hours.",
       "reveal": {
-        "time": "1 hour (and several pages) later",
+        "time": "1 hour later",
         "at": "Hour 1",
         "text": [
-          "One liter of 0.9% saline has run in, and a second liter is running. Because her DKA is severe, she is being admitted to the intensive care unit. The resident has an insulin infusion ready and asks you to double-check one result before it starts.",
-          "Dana eyes the IV bag: \"Is that whole thing for me? I usually order a small.\""
+          "One liter of 0.9% saline has run in, and a second liter is running. Because her DKA is severe, she is being admitted to the intensive care unit. The resident has an insulin infusion ready and asks you to double-check one result before it starts."
         ],
         "vitals": {
           "hr": 108,
@@ -330,8 +328,7 @@
       "keyPoint": "Check potassium before insulin: under 3.5, replace potassium and hold insulin; 3.5-5.0, add potassium to fluids; above 5.0, no potassium, recheck 2 hours after insulin starts.",
       "reveal": {
         "text": [
-          "Her potassium is 5.4, so the insulin infusion starts at 0.1 units/kg per hour (about 6 units per hour) without a bolus. No potassium is added yet. Glucose is checked every hour, potassium 2 hours after the insulin starts, then electrolytes, ketones and a venous gas every 4 hours.",
-          "Dana has already named the infusion pump Gerald. Gerald beeps in agreement."
+          "Her potassium is 5.4, so the insulin infusion starts at 0.1 units/kg per hour (about 6 units per hour) without a bolus. No potassium is added yet. Glucose is checked every hour, potassium 2 hours after the insulin starts, then electrolytes, ketones and a venous gas every 4 hours."
         ],
         "findings": [
           "kussmaul",
@@ -373,11 +370,10 @@
       ],
       "keyPoint": "In DKA, lack of insulin and high osmolality shift potassium out of cells: serum K can be high while total-body K is depleted, and it falls fast once insulin starts.",
       "reveal": {
-        "time": "6 hours and 3 cups of coffee later",
+        "time": "6 hours later",
         "at": "Hour 7",
         "text": [
-          "She feels a little better and has stopped vomiting. \"I'd like to report that there are 112 ceiling tiles in here. I counted twice.\"",
-          "Potassium chloride was added to each liter of fluid once her potassium fell below 5.0. The latest results are back."
+          "She feels a little better and has stopped vomiting. Potassium chloride was added to each liter of fluid once her potassium fell below 5.0. The latest results are back."
         ],
         "vitals": {
           "temp": 37.1,
@@ -462,8 +458,7 @@
         "time": "8 hours later",
         "at": "Hour 15",
         "text": [
-          "Dextrose was added and the insulin rate lowered. She is hungry, asking for breakfast, and has kept down crackers and juice.",
-          "\"If I actually want the hospital eggs, I must be getting better.\""
+          "Dextrose was added and the insulin rate lowered. She is hungry, asking for breakfast, and has kept down crackers and juice."
         ],
         "vitals": {
           "temp": 36.9,
@@ -550,8 +545,7 @@
         "at": "Day 2",
         "text": [
           "She was moved from the intensive care unit to the medicine floor this morning. Her glargine was given and the infusion stopped 2 hours later. She ate all her meals with lispro and her glucose stayed between 120 and 190.",
-          "Before discharge, the diabetes educator goes over sick-day rules with her: never stop basal insulin when sick, check glucose and ketones every 3-4 hours, keep sipping fluids, and get help early if she cannot keep fluids down or her ketones are moderate or high.",
-          "On her way out, she asks for a goodbye photo with Gerald."
+          "Before discharge, the diabetes educator goes over sick-day rules with her: never stop basal insulin when sick, check glucose and ketones every 3-4 hours, keep sipping fluids, and get help early if she cannot keep fluids down or her ketones are moderate or high."
         ],
         "vitals": {
           "temp": 36.8,

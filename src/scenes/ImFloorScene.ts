@@ -2,8 +2,6 @@ import * as Phaser from 'phaser';
 import {
   attendingDialogue,
   fill,
-  floorNpcs,
-  floorObjects,
   playerAppearance,
   settings,
   shift,
@@ -22,25 +20,15 @@ import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
 import { ShiftState } from '../systems/ShiftState';
 import type { HudScene } from './HudScene';
 
-/** Someone (or something) the player can talk to or look at by facing it and pressing Space/Enter. */
+/** Someone the player can talk to by facing them and pressing Space/Enter. */
 interface Interactable {
   name: string;
   tiles: { x: number; y: number }[];
-  /** "!" marker; people the player must visit have one, flavor objects don't. */
-  alert?: Phaser.GameObjects.Image;
+  alert: Phaser.GameObjects.Image;
   /** True while the player should come and talk to them (shows the "!" marker). */
   wantsVisit: () => boolean;
-  /** 'look' for objects (changes the on-screen prompt). */
-  verb?: 'talk' | 'look';
   talk: () => Promise<void>;
 }
-
-/** Tiles covered by a map object (people and objects can be more than one tile, e.g. across a counter). */
-const tilesOf = (s: SpawnObject) => {
-  const tiles: { x: number; y: number }[] = [];
-  for (let dy = 0; dy < s.tileH; dy++) for (let dx = 0; dx < s.tileW; dx++) tiles.push({ x: s.tileX + dx, y: s.tileY + dy });
-  return tiles;
-};
 
 const FACINGS: Facing[] = ['down', 'up', 'left', 'right'];
 const asFacing = (v: unknown, fallback: Facing): Facing =>
@@ -62,8 +50,6 @@ export class ImFloorScene extends Phaser.Scene {
   private hud!: HudScene;
   private state!: ShiftState;
   private interactables: Interactable[] = [];
-  /** How many times each kind of object has been looked at (picks the next joke). */
-  private objectLooks: Record<string, number> = {};
   private busy = false;
   /** How far (world px) the camera may currently go below the map; grows while dialogue is open. */
   private extraBelow = 0;
@@ -81,7 +67,6 @@ export class ImFloorScene extends Phaser.Scene {
 
   create(): void {
     this.interactables = [];
-    this.objectLooks = {};
     this.busy = false;
     this.state = new ShiftState(shift);
     this.controls = new Controls(this);
@@ -102,8 +87,6 @@ export class ImFloorScene extends Phaser.Scene {
 
     for (const s of spawns) {
       if (s.type === 'npc' && s.props.npcId === shift.attending.id) this.addAttending(s);
-      else if (s.type === 'npc') this.addNpc(s);
-      if (s.type === 'object') this.addObject(s);
       if (s.type === 'bed') {
         const patient = this.state.patientInRoom(Number(s.props.room));
         if (patient) this.addPatient(s, patient);
@@ -142,8 +125,7 @@ export class ImFloorScene extends Phaser.Scene {
     }
 
     const target = this.facedInteractable();
-    const prompt = target?.verb === 'look' ? ui.lookPrompt : ui.talkPrompt;
-    this.hud.setPrompt(target ? fill(prompt, { name: target.name }) : '');
+    this.hud.setPrompt(target ? fill(ui.talkPrompt, { name: target.name }) : '');
     if (target && confirm) {
       this.busy = true;
       target
@@ -217,7 +199,8 @@ export class ImFloorScene extends Phaser.Scene {
     const y = s.tileY * TILE;
     this.add.image(x, y, key).setOrigin(0.5, 0).setDepth(y + s.tileH * TILE);
 
-    const tiles = tilesOf(s);
+    const tiles: { x: number; y: number }[] = [];
+    for (let dy = 0; dy < s.tileH; dy++) for (let dx = 0; dx < s.tileW; dx++) tiles.push({ x: s.tileX + dx, y: s.tileY + dy });
 
     this.interactables.push({
       name: patient.name,
@@ -243,65 +226,11 @@ export class ImFloorScene extends Phaser.Scene {
     });
   }
 
-  /** Other people on the floor (content/dialogue/npcs.json): each talk shows their next set of lines. */
-  private addNpc(s: SpawnObject): void {
-    const id = String(s.props.npcId);
-    const info = floorNpcs[id];
-    if (!info) {
-      console.warn(`Map npc "${id}" has no entry in content/dialogue/npcs.json`);
-      return;
-    }
-    const homeFacing = asFacing(s.props.facing, 'down');
-    const npc = new Character(this, `char-${id}`, toAppearance(info.appearance), s.tileX, s.tileY, homeFacing);
-    this.grid.occupy(s.tileX, s.tileY);
-    let next = 0;
-    this.interactables.push({
-      name: info.name,
-      tiles: tilesOf(s),
-      wantsVisit: () => false,
-      talk: async () => {
-        const values = { student: ui.studentTitle, attending: shift.attending.shortName };
-        npc.face(OPPOSITE[this.player.facing]);
-        let lines: string[];
-        if (!this.state.assigned && info.beforeAssigned) lines = info.beforeAssigned;
-        else {
-          lines = info.lines[next % info.lines.length] ?? [];
-          next++;
-        }
-        await this.hud.dialogue.show(toLines(lines, info.name, values));
-        npc.face(homeFacing);
-      },
-    });
-  }
-
-  /** Things to look at (content/dialogue/objects.json): each look shows the next set of lines. */
-  private addObject(s: SpawnObject): void {
-    const id = String(s.props.objectId);
-    const info = floorObjects[id];
-    if (!info) {
-      console.warn(`Map object "${id}" has no entry in content/dialogue/objects.json`);
-      return;
-    }
-    // objects with the same id (e.g. every desk computer) share one place in the joke rotation
-    this.objectLooks[id] ??= 0;
-    this.interactables.push({
-      name: info.name,
-      tiles: tilesOf(s),
-      verb: 'look',
-      wantsVisit: () => false,
-      talk: async () => {
-        const n = this.objectLooks[id]++;
-        await this.hud.dialogue.show(toLines(info.lines[n % info.lines.length] ?? [], info.name, {}));
-      },
-    });
-  }
-
   /** "!" over whoever the player should talk to next, plus the objective text in the corner. */
   private refreshMarkers(): void {
     const { state } = this;
     const attending = shift.attending.shortName;
     for (const it of this.interactables) {
-      if (!it.alert) continue;
       const show = it.wantsVisit();
       if (it.alert.visible !== show) it.alert.setVisible(show);
     }

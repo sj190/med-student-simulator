@@ -196,18 +196,6 @@ const spawns = [
   obj('player', 'player', 8, 6, 1, 1, { facing: 'up' }),
   obj('attending', 'npc', 8, 4, 1, 1, { npcId: 'attending', facing: 'down' }),
   ...rooms.map((r) => obj(`bed-${r.room}`, 'bed', r.x0 + 1, 3, 1, 2, { room: r.room })),
-  // nurse behind the station counter; the 2-tile height lets the player talk across the counter
-  obj('nurse', 'npc', 32, 7, 1, 2, { npcId: 'nurse-okafor', facing: 'down' }),
-  // things to look at (text in content/dialogue/objects.json); wall items include the row below them
-  obj('coffee', 'object', 16, 3, 1, 1, { objectId: 'coffee' }),
-  obj('printer', 'object', 2, 3, 1, 1, { objectId: 'printer' }),
-  obj('whiteboard', 'object', 7, 1, 3, 2, { objectId: 'whiteboard' }),
-  obj('clock', 'object', 11, 1, 1, 2, { objectId: 'clock' }),
-  ...[3, 5, 11, 13].map((x) => obj(`computer-${x}`, 'object', x, 4, 1, 1, { objectId: 'computer' })),
-  obj('crash-cart', 'object', 19, 14, 1, 1, { objectId: 'crash-cart' }),
-  obj('wet-floor', 'object', 50, 14, 1, 1, { objectId: 'wet-floor' }),
-  ...[23, 55].map((x) => obj(`wow-${x}`, 'object', x, 14, 1, 1, { objectId: 'wow' })),
-  obj('wheelchairs', 'object', 12, 14, 2, 1, { objectId: 'wheelchairs' }),
 ];
 const labels = [
   ...[workroom, supply, ...rooms].map((a) => label(a.label, a.door - 2, 8)),

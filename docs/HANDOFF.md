@@ -1,24 +1,5 @@
 # Handoff
 
-## Latest (2026-12-02): humor pass
-The designer asked for funny, engaging characters. Tone guide: `docs/DESIGN.md` section 12 (warm,
-witty, a bit absurd; never joke about a patient's illness, body or background; question stems, options,
-values and explanations stay plain; wrong-answer feedback stays kind).
-- Rewrote Dr. Hale (dry and deadpan), the patients' greetings (Room 1 and 3 placeholders too), the
-  "coming soon" note, and the DKA case's patient lines and reveal narration (Dana names her infusion pump
-  Gerald; "6 hours and 3 cups of coffee later"). Clinical facts in the case are unchanged.
-- Encounter feedback now rotates through lists in `content/dialogue/encounter.json` (`correct`,
-  `incorrect`); the line is picked by question number so it stays the same on redraw.
-- **New on the floor:** Nurse Okafor behind the nurses' station counter (talk across the counter) and
-  13 things to look at (coffee machine, printer, whiteboard, clock, 4 desk computers, crash cart, wet
-  floor sign, 2 computers on wheels, wheelchairs). Text in `content/dialogue/objects.json` and
-  `npcs.json`; each look shows the next set of lines, then starts over. Positions are in
-  `scripts/make-im-map.mjs` ('object' and 'npc' spawns); rerun `node scripts/make-im-map.mjs` after
-  moving them (only the Spawns layer changes). `ImFloorScene` has `addNpc` / `addObject`; objects show
-  "SPACE: look at ..." and have no "!" marker.
-- There is no vending machine tile yet, so it wasn't added (a candidate for the art pass).
-- Not done: the one-line pointer to the tone guide in `CLAUDE.md` (left for the designer to add).
-
 ## Last session (2026-12-02): M2 redesigned — question-based encounter + full-body patient
 The designer played the first M2 (seven chart tabs) and found it offered too many options. The encounter
 is now a case told through **5-7 NBME-style questions** that evolve as they are answered, with a

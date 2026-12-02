@@ -153,10 +153,7 @@ export function questionPanel(ctx: PanelContext, q: CaseQuestion): HTMLElement {
       h(
         'div',
         { class: `verdict ${result.correct ? 'ok' : 'no'}`, 'data-key': 'verdict' },
-        // feedback lines rotate by question number, so each question keeps the same line on redraw
-        result.correct
-          ? t.correct[step % t.correct.length]
-          : fill(t.incorrect[step % t.incorrect.length], { letter: LETTERS[right] }),
+        result.correct ? t.correct : fill(t.incorrect, { letter: LETTERS[right] }),
       ),
     );
   }
