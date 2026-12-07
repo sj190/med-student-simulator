@@ -23,14 +23,15 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Per-question results recorded for M3 scoring
 
 ## M3 — Case engine
-- [ ] Case JSON Schema + validator script (formalize the M2 shape; today only a console typo check)
-- [ ] Clinical Evaluation Score from question results + scoring config (weights per question type)
-- [ ] Present-to-attending flow with Dr. Hale, 2-3 extra high-yield debrief questions, shift summary
+- [x] Case JSON Schema + validator script (`content/schema/case.schema.json`, `npm run validate`, runs before every build)
+- [x] Clinical Evaluation Score from question results + scoring config (`content/scoring.json`; harmful-option penalty)
+- [x] Present-to-attending flow with Dr. Hale, 2-3 extra high-yield debrief questions, shift summary with grade
+- [x] Floor/shift/attending logic data-driven (`FloorScene` + shift id; shift file -> attending, dialogue, patients)
 
 ## M4 — Content pipeline
-- [ ] Script: build `content/topic-index.csv` from the topic database
-- [ ] `case-author` and `case-reviewer` agent definitions
-- [ ] First 3 IM cases written, reviewed, playable
+- [x] Script: build `content/topic-index.csv` from the topic database (`npm run topic-index`); `npm run coverage` builds `coverage.csv`
+- [x] `case-author` and `case-reviewer` agent definitions (`.claude/agents/`)
+- [x] First 3 IM cases written, reviewed, playable (DKA, pulmonary embolism, gallstone pancreatitis + cholangitis)
 
 ## M5 — Player
 - [ ] Character creator (skin tone, hair, clothes) with layered sprites

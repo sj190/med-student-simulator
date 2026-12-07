@@ -1,11 +1,13 @@
 {
-  "_help": "One shift on a floor: who the attending is and which patient lies in which room. Rooms match the 'room' numbers of the beds in the map. A patient with a 'caseId' is played from that case file (content/cases/...), which gives the name, age, look and lines; patients without one show a 'case coming soon' note. 'greeting' is what the patient says the first time you talk to them; 'afterEncounter' is what they say on later visits.",
+  "_help": "One shift on a floor: who the attending is (and which file in content/dialogue/ holds their lines) and which patient lies in which room. 'floor' is the map name (public/assets/maps/<floor>.tmj). Rooms match the 'room' numbers of the beds in the map. A patient with a 'caseId' is played from that case file (content/cases/...), which gives the name, age, look and lines; patients without one show a 'case coming soon' note. 'greeting' is what the patient says the first time you talk to them; 'afterEncounter' is what they say on later visits.",
   "id": "im-shift-1",
+  "title": "Internal Medicine, shift 1",
   "floor": "im-floor",
   "attending": {
     "id": "attending",
     "name": "Dr. Imani Hale",
     "shortName": "Dr. Hale",
+    "dialogue": "im-attending",
     "appearance": {
       "skin": "#8d5524",
       "hair": { "style": "bun", "color": "#1b1b1b" },
@@ -19,12 +21,7 @@
     {
       "id": "im-p1",
       "room": 1,
-      "name": "Mr. Tomas Reyes",
-      "age": 58,
-      "sex": "M",
-      "appearance": { "skin": "#c68642", "hair": { "style": "short", "color": "#9a9a9a" } },
-      "greeting": "Morning, doc. They told me a student would come by first. Glad it's you.",
-      "afterEncounter": "Thanks for checking on me. Let me know what the team decides."
+      "caseId": "im-pe-01"
     },
     {
       "id": "im-p2",
@@ -34,12 +31,7 @@
     {
       "id": "im-p3",
       "room": 3,
-      "name": "Mrs. Ruth Calloway",
-      "age": 76,
-      "sex": "F",
-      "appearance": { "skin": "#e0ac69", "hair": { "style": "short", "color": "#e8e8e8" } },
-      "greeting": "Come in, dear. Pull up a chair, I don't bite.",
-      "afterEncounter": "You come back anytime, dear."
+      "caseId": "im-pancreatitis-01"
     }
   ]
 }

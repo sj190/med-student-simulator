@@ -1,66 +1,66 @@
 # Handoff
 
-## Last session (2026-12-02): M2 redesigned — question-based encounter + full-body patient
-The designer played the first M2 (seven chart tabs) and found it offered too many options. The encounter
-is now a case told through **5-7 NBME-style questions** that evolve as they are answered, with a
-**full-body patient** whose visible findings change over the case. Talking to the Room 2 patient (Dana
-Whitfield, 24, DKA) plays it end to end. Tested in the browser (all 7 questions, wrong and right
-answers, mouse and keyboard, Chart, leave and reopen mid-case, end screen), no console errors.
-Committed, **not pushed** (each push redeploys the public site, so ask the designer first).
+## Last session (2026-12-07): M3 case engine + Rooms 1 and 3 written
+A full shift now plays end to end: greet Dr. Hale, see all three patients (each a 7-question case), walk
+back and present each one to her (3 extra questions per patient), then a shift summary with a CES per
+patient, the shift CES and a shelf-style grade. Tested in the browser: all 3 cases, wrong, right and
+harmful answers, presenting, leaving midway, the summary, no console errors. Committed, **not pushed**
+(each push redeploys the public site, so ask the designer first).
 
 **How it fits together**
-- `src/systems/encounter.ts`: unchanged hook. `startEncounter(ctx)` pauses the floor and HUD, launches
-  the `Encounter` scene and resolves when the player leaves. Patients without a `caseId` get the "coming
-  soon" note. First visit = battle transition, later visits = fade, progress kept.
-- `src/scenes/EncounterScene.ts`: draws the patient picture (left, 184x204 game px) from five layered
-  textures and redraws it whenever the case moves on (`onStep`). The upper body scales from the hips to
-  breathe at the current RR (depth from the findings: Kussmaul deep, tachypnea shallow); hands jitter for
-  tremor. Texture keys change on every redraw so images never point at a removed texture.
-- `src/art/patientBodyArt.ts`: the full-body patient (92x102 px, seated on the bed edge, gown, grip
-  socks) from the same `Appearance` as the floor sprite, plus one small drawing function per finding id.
-  Layers: room, equip (IV pole, bag, pump, basin), lower, upper, hands.
-- `src/ui/encounter/EncounterView.ts`: the web-page part over the canvas: name, current vitals and
-  progress dots on the left; question panel or Chart on the right; keyboard (A-E / 1-5 pick, Enter
-  submits then continues, Tab toggles Chart, arrows move, Esc leaves). Selecting is separate from
-  submitting, because there is only one try. `panels.ts` builds the question panel (lead-in = the
-  previous question's reveal, or the opening), the end screen and the Chart (vitals over time, lab
-  flowsheet with one column per time point, exam by system, tests, story, key points).
-- `src/systems/caseEngine.ts`: pure functions: `stagesUpTo` (what has been revealed), `patientAt`
-  (current vitals/findings/mood), lab values with ranges and H/L flags from `labs.json`, calculated values
-  from the latest results, `labFlowsheet`, `vitalsHistory`, `breathingFor`.
-- `src/systems/EncounterState.ts`: `step` (current question), `results` (per question: chosen option,
-  correct option, correct?, kind, level, topicId, seq) and an ordered event log. M3 scores from `results`.
-- `src/content/catalogs.ts`: case types and `checkCase()` (dev-console warnings: unknown lab, test,
-  exam system or finding ids; not exactly one correct option; option count; question count).
-- Removed: the 7 tabs (HPI question bank, exam picker, lab/test ordering, differential, diagnose, treat),
-  `content/catalog/history.json`, the old portrait art. Kept: lab and test catalogs (ranges, names);
-  `exam.json` now only names systems and vital ranges.
+- `content/schema/case.schema.json`: the case shape (JSON Schema 2020-12). `npm run validate`
+  (`scripts/validate.ts`, Node runs TypeScript directly) checks every case against it, then the
+  cross-references in `src/content/caseChecks.ts` (catalog ids, option letters named in text, answer
+  position and longest-answer patterns), shift files and `coverage.csv`. `npm run build` runs it first.
+  The same `checkCase` prints problems in the dev console.
+- `content/scoring.json` + `src/systems/scoring.ts`: points per correct answer (per question type),
+  wrong-answer and `harmful`-option points, presentation points, grade thresholds. Patient CES = earned /
+  possible x 100; shift CES = average. Points are stored on each answer (`QuestionResult.points`).
+- `src/systems/EncounterState.ts`: two tracks per patient, `case` and `present` (each `{ step, results }`).
+- Presenting reuses the encounter screen: `EncounterScene` / `EncounterView` take `track: 'present'`;
+  the left shows the attending (floor sprite scaled up) and how the case went; Chart still works.
+  `panels.ts` has `presentFinishedPanel`; the verdict line shows the points change and running total.
+- `src/scenes/FloorScene.ts` (was `ImFloorScene`): generic. `scene.start('Floor', { shiftId })`; the map
+  is `shift.floor`, the attending's lines come from `content/dialogue/<attending.dialogue>.json`
+  (keys: greeting, reminder, presentAsk, presentResume, afterPresent, allPresented, summaryAgain).
+  All shift and dialogue files are loaded by glob (`src/content/index.ts`: `shifts`, `attendingDialogue()`).
+  `settings.startShift` picks the first shift. A new floor = map + shift file + dialogue file, no code.
+- `src/systems/ShiftState.ts`: caseFinished / presented / readyToPresent / allPresented, and
+  `computeResult()` (kept in `state.result`, in memory until M5).
+- `src/systems/encounter.ts`: `runOverScene(floor, key, data)` pauses the floor + HUD and runs a scene
+  on top (used by the encounter and `SummaryScene`).
+- New findings: `leg-swelling-left` (one swollen leg, DVT) and `heparin-drip` (pump, blue label).
 
 **Content**
-- `content/catalog/findings.json`: 19 reusable findings with a label and how each is drawn. A new id also
-  needs a small drawing function in `patientBodyArt.ts`.
-- `content/cases/im/im-dka-01.json`: rewritten. Opening (seen in the ED after stopping insulin during
-  norovirus), then 7 questions: first tests -> diagnosis -> fluids first -> check K before insulin ->
-  Step 1 K-shift mechanism -> glucose under 250 (add dextrose, keep insulin) -> transition to SC basal with
-  overlap. Reveals add labs at Arrival / Hour 7 / Hour 15, admission to the ICU (severe DKA), and the
-  findings evolve (Kussmaul + dry lips + emesis basin -> IV fluids -> insulin pump -> resolved).
-- The independent medical-accuracy reviewer found nothing unsafe; its must-fix (severe DKA belongs in
-  the ICU, not the floor) and should-fix items (balanced Q1 options, 2024 monitoring and dextrose
-  wording, severity by BHB, AKI wording, bicarbonate/K wording) were applied, plus most nice-to-haves.
+- Room 1: `im-pe-01`, Mr. Tomas Reyes, 58: PE from a left-leg DVT 5 weeks after surgery, becomes
+  high-risk (shock -> alteplase). Presentation: HIT, thrombophilia testing, warfarin skin necrosis.
+- Room 2: `im-dka-01` now has `harmful` marks and presentation questions (saline hyperchloremic
+  acidosis, how glargine lasts, euglycemic DKA on an SGLT2 inhibitor).
+- Room 3: `im-pancreatitis-01`, Mrs. Ruth Calloway, 76: gallstone pancreatitis -> cholangitis on day 2
+  (antibiotics + ERCP) -> same-admission cholecystectomy. Presentation: pseudocyst, zymogen activation,
+  chronic pancreatitis.
+- Both new cases were written by a `case-author` agent and checked by an independent `case-reviewer`:
+  nothing unsafe. Applied: PE sPESI step and heart-rate fix, Wells total, shorter options where the
+  correct one was longest, heparin pump instead of a fluid bag, extra `harmful` marks, V/Q / A-a /
+  respiratory-alkalosis sentence; pancreatitis exam fix (sitting forward), lower calcium so
+  saponification is the single best answer, ERCP-timing wording, ALT > 150 gallstone pearl, more findings.
+  Not done (nice-to-haves): DVT duplex mention, apixaban dosing, a magnesium level, swapping a lower-yield
+  pancreatitis question for an etiology/severity one.
+- `content/topic-index.csv` (local only, git-ignored; rebuild with `npm run topic-index -- "<db folder>"`) and `content/coverage.csv`
+  (`npm run coverage`).
+
+**Agents**: `case-author` and `case-reviewer` are in `.claude/agents/`.
 
 **Testing notes**
-- In dev, `window.game` is the Phaser game. Quickest way in, from the browser console:
-  start `ImFloor`, set `scene.state.assigned = true`, then
-  `(await import('/src/systems/encounter.ts')).startEncounter({ scene, dialogue: scene.hud.dialogue, patient, state: scene.state.encounterFor(patient) })`
-  with `patient = scene.state.patients.find(p => p.caseId)`.
-- When the browser pane is hidden the game runs at 1-15 fps: transitions take several seconds, and
-  instant key presses are missed on the floor (dispatch keydown, wait ~250 ms, keyup). The encounter's
-  keys are DOM events and always work.
+- In dev, `window.game` is the Phaser game. `game.scene.getScene('Floor')` is the floor; its private
+  `talkToAttending()` runs a talk with Dr. Hale; `hud.dialogue.advance()` moves dialogue on. Open an
+  encounter with `(await import('/src/systems/encounter.ts')).startEncounter({ scene, dialogue:
+  scene.hud.dialogue, patient, attending: scene.shift.attending, state: scene.state.encounterFor(patient) })`
+  (add `track: 'present'` to present).
+- When the browser pane is hidden the game runs at 1-15 fps: transitions take several seconds.
 
 ## Next
-**M3: Case engine.** Formal case schema + validator script; Clinical Evaluation Score from `results`
-(scoring config with weights per question type); presenting to Dr. Hale with 2-3 extra high-yield
-debrief questions; shift summary. Open questions for the designer:
-- Should synthesis/mechanism questions be worth more than diagnosis questions?
-- Should the patient be marked "seen" only once the case is finished (today: after the first leave)?
-- Write cases for Rooms 1 and 3 (M4 content pipeline).
+- Designer decisions: points per question type (all 10 now), wrong = 0 / harmful = -5, presentation
+  points counted in the total (not a bonus); should leaving a case midway count as "seen"?
+- Elevator and other floors (another session): reuse `FloorScene` with a new shift file.
+- M5: save `ShiftState` (encounters + result) and the character creator.

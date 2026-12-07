@@ -1,0 +1,707 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "_help": [
+    "Case file. Its shape is defined in content/schema/case.schema.json; run `npm run validate` after editing.",
+    "opening = the first screen: story ('text'), exam lines, vitals, any first results, visible findings ('findings', see content/catalog/findings.json) and the patient's face ('mood': 'unwell' or 'neutral').",
+    "questions = 5-7 multiple-choice questions, played in order. Each has 'kind' (diagnosis, test, management, synthesis, mechanism...), 4-6 'options' (shown as A, B, C... in this order) with exactly one 'correct': true, a 'why' for every option, and a 'keyPoint'. A wrong option that would hurt the patient can be marked 'harmful': true (it costs more points, see content/scoring.json).",
+    "reveal = what happens after that question once the player continues (the case always moves on along the correct path): 'time' (story wording), 'at' (short clock label for the Chart columns), story, new vitals (only the ones that change), labs, test reports, exam changes, findings and mood. It is shown at the top of the next question. The last question's reveal is the ending.",
+    "labs: a list of panels. 'values' uses analyte ids from content/catalog/labs.json (ranges and H/L flags come from there).",
+    "presentation = what the attending asks when the player presents this patient: 2-3 extra questions on connected topics the case did not test. 'lead' is an optional line from the attending before a question.",
+    "Wording is our own. Never copy NBME question text, vignettes or explanations."
+  ],
+  "id": "im-pe-01",
+  "status": "draft",
+  "title": "Pulmonary embolism after surgery that becomes high-risk",
+  "rotation": "im",
+  "guideline": "ESC Guidelines for acute pulmonary embolism (2019); CHEST Antithrombotic Therapy for VTE Disease, 2nd update (2021); ASH VTE treatment guideline (2020)",
+  "topics": [
+    {
+      "topicId": "pulmonary-embolism",
+      "name": "PE: clinical probability (Wells), CT pulmonary angiography, anticoagulation before imaging when suspicion is high",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-embolism",
+      "name": "PE risk classes: intermediate-high risk (monitor, anticoagulate) vs high risk with shock (systemic thrombolysis); avoid large fluid boluses",
+      "level": "step2"
+    },
+    {
+      "topicId": "deep-vein-thrombosis",
+      "name": "Provoked VTE after major surgery: 3 months of anticoagulation",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Alteplase converts plasminogen to plasmin; compared with heparin, warfarin, direct thrombin inhibitors and P2Y12 blockers",
+      "level": "step1"
+    },
+    {
+      "topicId": "heparin-induced-thrombocytopenia",
+      "name": "HIT: platelet fall on day 5-10 of heparin with new clot; stop all heparin, start a non-heparin anticoagulant",
+      "level": "step2"
+    },
+    {
+      "topicId": "factor-v-leiden",
+      "name": "When inherited thrombophilia testing is (not) useful; factor V Leiden resists activated protein C",
+      "level": "step2"
+    },
+    {
+      "topicId": "warfarin-induced-skin-necrosis",
+      "name": "Warfarin skin necrosis from an early fall in protein C; overlap with heparin",
+      "level": "step1"
+    },
+    {
+      "topicId": "warfarin",
+      "name": "Warfarin blocks vitamin K epoxide reductase (factors II, VII, IX, X, proteins C and S)",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Tomas Reyes",
+    "age": 58,
+    "sex": "M",
+    "weightKg": 88,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "I can't... get a full breath. And my right side hurts every time I breathe in.",
+    "afterEncounter": "Thank you. Breathing is a lot easier now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 58-year-old man is seen in the emergency department because of shortness of breath that came on suddenly 3 hours ago while he was walking to the bathroom. He also has a sharp pain on the right side of his chest that is worse when he breathes in. For the past 2 days his left calf has been swollen and achy.",
+      "Five weeks ago he had surgery for a ruptured appendix and stayed in the hospital for 9 days. Since going home he has spent most of each day in bed or on the couch. He has no cough, fever or blood in his sputum. He has high blood pressure treated with lisinopril. He has never had a blood clot, and no one in his family has. He does not smoke."
+    ],
+    "exam": {
+      "general": "Anxious and sweating. Breathing fast and speaking in short sentences.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs. Neck veins not distended.",
+      "pulm": "Breath sounds equal and clear on both sides. No crackles or wheezes.",
+      "abdomen": "Healed scar in the right lower quadrant. Soft, not tender.",
+      "extremities": "Left calf 4 cm larger around than the right, warm, with pitting edema up to the knee and tenderness along the deep veins at the back of the calf. Right leg normal."
+    },
+    "vitals": {
+      "temp": 37.6,
+      "hr": 114,
+      "bp": "134/86",
+      "rr": 26,
+      "spo2": 91,
+      "weight": 88
+    },
+    "findings": [
+      "tachypnea",
+      "diaphoresis",
+      "leg-swelling-left",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "pulmonary-embolism",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Community-acquired pneumonia",
+          "why": "Pneumonia can cause pleuritic pain and low oxygen, but he has no cough, no fever above 38 C and clear lungs. It would not explain the swollen left calf. In PE the lungs often sound clear because the problem is blood flow, not air: blocked vessels leave lung that is ventilated but not perfused (V/Q mismatch), which widens the A-a gradient, and fast breathing usually gives a respiratory alkalosis."
+        },
+        {
+          "text": "Pulmonary embolism",
+          "correct": true,
+          "why": "Sudden shortness of breath with pleuritic chest pain, a fast heart rate and low oxygen, clear lungs, and a swollen, tender calf after weeks of little movement. The calf is the source: a deep vein thrombosis that broke off and travelled to the lungs. His Wells score is 9 (high): signs of DVT (3), PE the most likely diagnosis (3), heart rate over 100 (1.5) and bed rest or immobility in the past 4 weeks (1.5). His surgery 5 weeks ago is outside the Wells window but is still a major risk factor for clots for about 3 months."
+        },
+        {
+          "text": "Acute myocardial infarction",
+          "why": "Heart attack pain is usually pressure-like and not worse with breathing. It would not explain a swollen calf. An ECG and troponin are still part of his workup."
+        },
+        {
+          "text": "Spontaneous pneumothorax",
+          "why": "This causes sudden pleuritic pain and dyspnea, but breath sounds are reduced on the affected side. His breath sounds are equal, and a pneumothorax would not explain the leg."
+        },
+        {
+          "text": "Acute pericarditis",
+          "why": "Pericarditis pain is sharp and pleuritic but typically eases when sitting forward, often with a friction rub. It does not cause low oxygen or a swollen calf."
+        }
+      ],
+      "keyPoint": "Sudden dyspnea, pleuritic chest pain, tachycardia and hypoxemia with clear lungs and a swollen calf after recent surgery or immobility = pulmonary embolism until proven otherwise.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first results are back."
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas (room air)",
+            "values": {
+              "abg-ph": 7.49,
+              "abg-pco2": 31,
+              "abg-po2": 62,
+              "abg-hco3": 23,
+              "abg-sao2": 92
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 16,
+              "cr": 1,
+              "glu": 118
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 14.2,
+              "hct": 42,
+              "plt": 228
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 29
+            }
+          },
+          {
+            "title": "Cardiac markers",
+            "values": {
+              "trop": 0.09,
+              "bnp": 310
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 114. T-wave inversions in V1-V3. No ST elevation."
+          },
+          {
+            "id": "cxr",
+            "result": "No consolidation, effusion or pneumothorax. Normal heart size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pulmonary-embolism",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Serum D-dimer level",
+          "why": "D-dimer is useful only to rule PE out when clinical probability is low or intermediate. With a high Wells score a negative result would not be trusted, and after recent surgery it will almost surely be raised anyway. Go straight to imaging."
+        },
+        {
+          "text": "Ventilation-perfusion lung scan",
+          "why": "A V/Q scan is the alternative when contrast cannot be given (severe kidney disease, contrast allergy) or to lower radiation, for example in pregnancy. His creatinine is normal, so CT angiography is faster and more definitive."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "Echo can show right-ventricular strain but cannot confirm or exclude PE in a stable patient. It is the first test only in a patient in shock who is too unstable to go to the CT scanner."
+        },
+        {
+          "text": "CT pulmonary angiography",
+          "correct": true,
+          "why": "With a high clinical probability, skip the D-dimer and image directly. CT with contrast timed to the pulmonary arteries shows the clots as filling defects, is fast and widely available, and also shows the size of the right ventricle and other causes of his symptoms."
+        },
+        {
+          "text": "Catheter pulmonary angiography",
+          "why": "This invasive test was the old reference standard. It has been replaced by CT angiography and is now used mainly when a catheter treatment is planned."
+        }
+      ],
+      "keyPoint": "Suspected PE: estimate clinical probability first. Low or intermediate: D-dimer, and image only if positive. High: go straight to CT pulmonary angiography (V/Q scan if contrast is not possible).",
+      "reveal": {
+        "text": [
+          "He has no contrast allergy and his creatinine is normal, so the CT is ordered. The scanner is busy with a trauma patient and expects to take him in about an hour. His wound from surgery has fully healed and he has no bleeding problems."
+        ],
+        "vitals": {
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "leg-swelling-left",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q3-anticoagulate-first",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pulmonary-embolism",
+      "ask": "Which of the following is the most appropriate next step in management while he waits for the scan?",
+      "options": [
+        {
+          "text": "Start an intravenous unfractionated heparin infusion now",
+          "correct": true,
+          "why": "When clinical probability is high and bleeding risk is acceptable, anticoagulation starts before the scan: every hour without it lets the clot grow. Low-molecular-weight heparin is the usual choice for most patients, but unfractionated heparin is preferred when he might soon need thrombolysis or a procedure, because it wears off within hours and can be reversed with protamine. His raised troponin and ECG changes suggest strain on the right ventricle, so that may happen."
+        },
+        {
+          "text": "Wait for the CT result before giving any anticoagulant",
+          "why": "Waiting is reasonable when suspicion is low. With a high probability and a low bleeding risk, a delay of even an hour gives the clot time to extend for no benefit."
+        },
+        {
+          "text": "Start oral warfarin alone now",
+          "why": "Warfarin takes about 5 days to work and can briefly make clotting worse in its first days. It is always started together with a heparin or other parenteral anticoagulant, never alone.",
+          "harmful": true
+        },
+        {
+          "text": "Give aspirin and wait for the CT result",
+          "why": "Aspirin blocks platelets, which matter most in arterial clots. It does little against venous clots made mainly of fibrin and red cells, and it is not a treatment for PE."
+        },
+        {
+          "text": "Place an inferior vena cava filter",
+          "why": "A filter is used only when a patient with proximal DVT or PE cannot be anticoagulated, for example because of active bleeding. It does not treat the clot and he can safely take anticoagulants."
+        }
+      ],
+      "keyPoint": "High clinical probability of PE and acceptable bleeding risk: start anticoagulation before imaging. Unfractionated heparin is preferred if thrombolysis may be needed.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "A weight-based heparin bolus and infusion were started. The CT angiogram and a leg ultrasound are done, and a bedside echocardiogram is performed. He has never had a stroke or a bleeding problem."
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "124/80",
+          "rr": 24,
+          "spo2": 94,
+          "o2": "3 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Cardiac markers (repeat)",
+            "values": {
+              "trop": 0.12
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ctpa",
+            "result": "Filling defects in the right main pulmonary artery extending into the right lower lobe arteries, and in the left lower lobe segmental arteries. The right ventricle is enlarged (right-to-left ventricle diameter ratio 1.2) with a flattened septum. No pneumonia or pneumothorax."
+          },
+          {
+            "id": "us-le",
+            "result": "Left common femoral and popliteal veins do not compress and contain clot that extends into the calf veins. Right leg normal."
+          },
+          {
+            "id": "tte",
+            "result": "Right ventricle dilated with reduced function. Left ventricle small and hyperdynamic, ejection fraction about 65%. Estimated pulmonary artery systolic pressure 48 mmHg. No clot seen in the heart."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "leg-swelling-left",
+          "nasal-cannula",
+          "heparin-drip"
+        ]
+      }
+    },
+    {
+      "id": "q4-intermediate-high-risk",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pulmonary-embolism",
+      "ask": "His blood pressure has stayed normal. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give systemic alteplase now",
+          "why": "He has a strained right ventricle and a raised troponin, but his blood pressure is normal. In this intermediate-high-risk group, routine full-dose thrombolysis prevents some collapses but causes more major bleeding and strokes without lowering death. It is reserved for high-risk PE.",
+          "harmful": true
+        },
+        {
+          "text": "Give intravenous furosemide to unload the right ventricle",
+          "why": "A failing right ventricle depends on its filling. Diuresis can lower its output and drop the blood pressure; it does nothing to the clot."
+        },
+        {
+          "text": "Continue heparin with ICU monitoring",
+          "correct": true,
+          "why": "Risk is sorted by blood pressure first. Without shock, a clinical score comes next: his heart rate of 114 on arrival gives a simplified PESI of 1, so he is at least intermediate risk. Then the right ventricle and troponin: he has both right-ventricular dysfunction (on CT and echo) and a raised troponin, so he is intermediate-high risk. Treatment is anticoagulation with close monitoring in the ICU for the first 2-3 days."
+        },
+        {
+          "text": "Switch to oral apixaban and discharge home",
+          "why": "Early discharge with an oral anticoagulant suits low-risk PE (normal right ventricle, normal troponin, stable vitals, no other problems). He has a strained right ventricle and is at real risk of collapse in the next days.",
+          "harmful": true
+        },
+        {
+          "text": "Refer for surgical pulmonary embolectomy",
+          "why": "Surgery to remove the clot is reserved for high-risk PE (shock) when thrombolysis is contraindicated or has failed. He is not in shock."
+        }
+      ],
+      "keyPoint": "Normotensive PE with a positive clinical score (sPESI 1 or more) plus both RV dysfunction and a raised troponin = intermediate-high risk: anticoagulate and monitor closely in the ICU. Routine thrombolysis is not given.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 7",
+        "text": [
+          "He was admitted to the intensive care unit on the heparin infusion, and his aPTT is in the target range. The nurse calls you to his bedside: he has become restless and confused, and his systolic blood pressure has been below 90 for the past 20 minutes. A repeat bedside echo is done."
+        ],
+        "vitals": {
+          "hr": 128,
+          "bp": "82/54",
+          "rr": 32,
+          "spo2": 89,
+          "o2": "6 L nasal cannula"
+        },
+        "exam": {
+          "general": "Restless and confused. Skin cool and clammy.",
+          "cardio": "Tachycardic. Neck veins distended up to the angle of the jaw. Loud second heart sound. Cool hands and feet.",
+          "neuro": "Oriented to person only. Moves all limbs."
+        },
+        "labs": [
+          {
+            "title": "Chemistry and coagulation",
+            "values": {
+              "lactate": 3.8,
+              "trop": 0.31,
+              "ptt": 68
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "name": "Bedside echocardiogram (repeat)",
+            "result": "Right ventricle severely dilated with very poor function. The septum bows into a small, underfilled left ventricle. No pericardial effusion."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "pallor",
+          "cyanosis",
+          "jvd",
+          "leg-swelling-left",
+          "nasal-cannula",
+          "heparin-drip"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-high-risk-lysis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pulmonary-embolism",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Infuse 2 liters of 0.9% saline rapidly",
+          "why": "His right ventricle is already overstretched. A large volume pushes the septum further into the left ventricle and lowers output. At most a small, careful bolus (500 mL or less) is used.",
+          "harmful": true
+        },
+        {
+          "text": "Increase the heparin infusion rate",
+          "why": "Heparin stops the clot from growing but does not dissolve it. His aPTT is already in range; more heparin adds bleeding risk without fixing the blocked arteries."
+        },
+        {
+          "text": "Perform emergency intubation",
+          "why": "He is still breathing on his own with saturations near 90% on oxygen. Sedation and positive-pressure ventilation lower blood return to a failing right ventricle and can cause cardiac arrest; intubate only if truly needed. It also does not treat the cause.",
+          "harmful": true
+        },
+        {
+          "text": "Start norepinephrine and continue heparin alone",
+          "why": "Norepinephrine can support his blood pressure while treatment is set up, but on its own it does not remove the clot. A patient in shock from PE needs the artery opened."
+        },
+        {
+          "text": "Give intravenous alteplase",
+          "correct": true,
+          "why": "Sustained systolic pressure under 90 for 15 minutes or more (or need for vasopressors, or cardiac arrest) makes this high-risk, or massive, PE. Systemic thrombolysis is first-line unless there is a contraindication; he has none (no prior stroke or bleeding, surgery 5 weeks ago, wound healed). The usual dose is alteplase 100 mg over 2 hours. If thrombolysis is contraindicated or fails, surgical embolectomy or catheter-directed treatment are the alternatives."
+        }
+      ],
+      "keyPoint": "PE with shock (systolic BP under 90 for at least 15 minutes, vasopressors or arrest) = high-risk PE: give systemic thrombolysis unless contraindicated. Avoid large fluid boluses.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 9",
+        "text": [
+          "Alteplase 100 mg was given over 2 hours with norepinephrine briefly to support his pressure. The heparin infusion was paused during the alteplase and restarted once his aPTT was below twice the upper limit of normal. His confusion has cleared and the norepinephrine has been stopped."
+        ],
+        "vitals": {
+          "hr": 104,
+          "bp": "108/70",
+          "rr": 22,
+          "spo2": 94,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "general": "Tired but alert and oriented. Skin warm.",
+          "cardio": "Neck veins now flat at 45 degrees. Warm hands and feet.",
+          "neuro": "Oriented to person, place and time."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "lactate": 2
+            }
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "leg-swelling-left",
+          "nasal-cannula",
+          "heparin-drip"
+        ]
+      }
+    },
+    {
+      "id": "q6-alteplase-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "antithrombotic-drugs",
+      "ask": "Which of the following best describes the mechanism of the drug that dissolved his clot?",
+      "options": [
+        {
+          "text": "Inhibits vitamin K epoxide reductase",
+          "why": "This is warfarin. It lowers the vitamin K-dependent clotting factors (II, VII, IX, X) over several days and cannot dissolve an existing clot."
+        },
+        {
+          "text": "Increases antithrombin activity against thrombin and factor Xa",
+          "why": "This is heparin. It prevents new clot from forming and the existing clot from growing; the body's own fibrinolysis slowly clears what is there."
+        },
+        {
+          "text": "Directly binds and blocks the active site of thrombin",
+          "why": "This describes direct thrombin inhibitors such as argatroban, bivalirudin and dabigatran. Like heparin, they stop clot growth but do not break down fibrin."
+        },
+        {
+          "text": "Converts plasminogen to plasmin, which breaks down fibrin",
+          "correct": true,
+          "why": "Alteplase is recombinant tissue plasminogen activator. It works best on plasminogen bound to fibrin inside the clot, and the plasmin it makes cuts fibrin apart, dissolving the clot. Its main risk is bleeding, including bleeding in the brain. Antifibrinolytics such as tranexamic acid or aminocaproic acid, with cryoprecipitate for low fibrinogen, are used to reverse serious bleeding."
+        },
+        {
+          "text": "Irreversibly blocks the platelet P2Y12 ADP receptor",
+          "why": "This is clopidogrel and prasugrel, which reduce platelet clumping in arterial clots. They have no role in breaking down a venous clot."
+        }
+      ],
+      "keyPoint": "Thrombolytics (alteplase, tenecteplase) turn plasminogen into plasmin, which digests fibrin. Anticoagulants (heparin, warfarin, DOACs) only stop clots from growing.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "He was moved from the intensive care unit to the medicine floor yesterday and is walking the halls. The heparin infusion has been switched to oral apixaban. His platelet count has stayed normal. He asks how long he will need to take the blood thinner. His age-appropriate cancer screening is up to date, and the pathology from his appendix surgery showed only inflammation."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 86,
+          "bp": "126/78",
+          "rr": 16,
+          "spo2": 96
+        },
+        "exam": {
+          "general": "Comfortable, talking in full sentences.",
+          "pulm": "Clear on both sides.",
+          "extremities": "Left calf swelling smaller and less tender."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 13.1,
+              "hct": 39,
+              "plt": 214
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 104
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "name": "Echocardiogram (repeat)",
+            "result": "Right ventricle now normal in size with mildly reduced function. Estimated pulmonary artery systolic pressure 32 mmHg. Left ventricle normal."
+          }
+        ],
+        "findings": [
+          "leg-swelling-left",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-duration",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "deep-vein-thrombosis",
+      "ask": "Which of the following is the most appropriate duration of anticoagulation for this patient?",
+      "options": [
+        {
+          "text": "6 weeks, then stop",
+          "why": "Too short. Stopping before 3 months leads to more recurrences, even when the clot had a clear trigger."
+        },
+        {
+          "text": "3 months, then stop",
+          "correct": true,
+          "why": "His clot was provoked by a major temporary risk factor: surgery under general anesthesia, followed by weeks of immobility. That factor is gone, so his risk of another clot after stopping is low, and 3 months of treatment is enough. How large the clot was, or the fact that he needed thrombolysis, does not by itself lengthen treatment; the risk of recurrence does."
+        },
+        {
+          "text": "6 months, then stop",
+          "why": "Longer than needed for a clot with a clear surgical trigger. It adds bleeding risk without lowering his long-term recurrence risk."
+        },
+        {
+          "text": "Indefinitely, with a yearly review",
+          "why": "Extended treatment is for clots with no clear trigger, with a persistent risk factor such as active cancer or antiphospholipid syndrome, or for repeat clots. None applies to him."
+        },
+        {
+          "text": "Until the left leg swelling resolves",
+          "why": "Leg symptoms can last for months (post-thrombotic syndrome) and do not reflect the risk of recurrence. Duration is set by what caused the clot."
+        }
+      ],
+      "keyPoint": "VTE provoked by a major transient risk factor (such as surgery): 3 months of anticoagulation. Unprovoked VTE or a persistent risk factor: consider extended (indefinite) therapy.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 5",
+        "text": [
+          "He goes home on apixaban with a plan to stop after 3 months. He is encouraged to walk every day. A clinic visit is booked in 3 months to review the anticoagulant and to check for ongoing shortness of breath, which after a large PE should prompt an echo to look for chronic thromboembolic pulmonary hypertension."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "124/76",
+          "rr": 14,
+          "spo2": 97
+        },
+        "findings": [
+          "leg-swelling-left"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Reyes's case to Dr. Hale: who he is, how he presented, the diagnosis, and how he was treated.",
+    "questions": [
+      {
+        "id": "p1-hit",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "heparin-induced-thrombocytopenia",
+        "lead": "Good. Now a complication of the drug you started.",
+        "ask": "Suppose he had remained on the heparin infusion. On day 7 his platelet count has fallen from 228,000 to 96,000/uL, and his right arm has become swollen. He has no bleeding and takes no new drugs. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Continue heparin and repeat the platelet count tomorrow",
+            "why": "A platelet fall of more than half, starting 5-10 days into heparin, with a new clot, makes heparin-induced thrombocytopenia very likely. Every hour of more heparin adds to the clotting risk.",
+            "harmful": true
+          },
+          {
+            "text": "Switch the heparin infusion to enoxaparin",
+            "why": "Low-molecular-weight heparin cross-reacts with the same antibodies. All heparin products must stop, including flushes.",
+            "harmful": true
+          },
+          {
+            "text": "Stop heparin and start argatroban",
+            "correct": true,
+            "why": "In HIT, antibodies against platelet factor 4 bound to heparin activate platelets: the count falls, but the danger is new clots, venous and arterial. With a high clinical score, stop all heparin and start a non-heparin anticoagulant (argatroban, bivalirudin, fondaparinux or a DOAC) right away, before the antibody test returns. A PF4-heparin antibody test, confirmed by a functional assay, supports the diagnosis."
+          },
+          {
+            "text": "Stop heparin and start warfarin",
+            "why": "Starting warfarin during active HIT lowers protein C quickly and can cause limb gangrene or skin necrosis. Warfarin waits until platelets recover, and then overlaps with a non-heparin anticoagulant.",
+            "harmful": true
+          },
+          {
+            "text": "Stop heparin and transfuse platelets",
+            "why": "Bleeding is rare in HIT; clotting is the problem. Platelet transfusion may add fuel to the clotting and is avoided unless there is serious bleeding."
+          }
+        ],
+        "keyPoint": "Platelets fall by more than 50% on day 5-10 of heparin, with or without new clot: suspect HIT. Stop all heparin (including LMWH) and start a non-heparin anticoagulant; no warfarin and no platelet transfusion."
+      },
+      {
+        "id": "p2-thrombophilia-testing",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "factor-v-leiden",
+        "lead": "His son asked me whether the family should be tested for a clotting gene.",
+        "ask": "Which of the following is the most appropriate recommendation about testing Mr. Reyes for an inherited thrombophilia, such as factor V Leiden?",
+        "options": [
+          {
+            "text": "No testing, because his clot was provoked by surgery",
+            "correct": true,
+            "why": "After a clot clearly caused by major surgery, testing rarely changes anything: the 3-month duration stays the same whatever the result. Testing is considered mainly when the result would change a decision, for example after an unprovoked clot or a clot in an unusual place, or in a woman from a family with a known strong thrombophilia who is thinking about estrogen or pregnancy."
+          },
+          {
+            "text": "Test for factor V Leiden and the prothrombin gene variant now",
+            "why": "These genetic tests are accurate even during a clot, but a positive result would not change his treatment after a surgically provoked PE."
+          },
+          {
+            "text": "Measure protein C, protein S and antithrombin levels now",
+            "why": "These levels are unreliable right now: an acute clot uses them up, heparin lowers antithrombin, warfarin lowers proteins C and S, and DOACs interfere with some assays. Results would be misleading as well as unhelpful."
+          },
+          {
+            "text": "Test after he stops anticoagulation, and restart it if positive",
+            "why": "A common, mild thrombophilia such as heterozygous factor V Leiden adds little to recurrence risk after a provoked clot and does not justify lifelong anticoagulation."
+          },
+          {
+            "text": "Test his children for factor V Leiden instead",
+            "why": "No thrombophilia is known in this family to look for. Testing relatives is considered only when a strong inherited thrombophilia has been found and the result would change a decision such as estrogen use or pregnancy care."
+          }
+        ],
+        "keyPoint": "Factor V Leiden (the most common inherited thrombophilia in people of European ancestry) makes factor V resistant to cleavage by activated protein C. Don't test after a provoked clot, and don't measure proteins C and S or antithrombin during an acute clot or on anticoagulants."
+      },
+      {
+        "id": "p3-warfarin-skin-necrosis",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "warfarin-induced-skin-necrosis",
+        "lead": "Last one, about the drug we kept him off at the start.",
+        "ask": "Suppose he had been started on warfarin alone, without heparin. On the third day he develops painful, dark purple patches on his thighs and abdomen that turn black. Which of the following best explains this reaction?",
+        "options": [
+          {
+            "text": "Antibodies against platelet factor 4-heparin complexes",
+            "why": "This is heparin-induced thrombocytopenia. He received no heparin in this scenario, and HIT would usually show a falling platelet count."
+          },
+          {
+            "text": "Bleeding into the skin from an excessively high INR",
+            "why": "Over-anticoagulation causes bruising or bleeding, not painful patches that turn black. These lesions are caused by clots in small skin vessels, and the INR is often not very high this early."
+          },
+          {
+            "text": "A drug-induced allergic vasculitis",
+            "why": "Hypersensitivity vasculitis usually gives small raised purple spots on the lower legs. It does not cause large areas of skin death in fatty areas a few days after starting warfarin."
+          },
+          {
+            "text": "Calcium deposits blocking small skin arteries",
+            "why": "This is calciphylaxis, seen mainly in people on dialysis. It develops over weeks to months, not 3 days after starting a drug."
+          },
+          {
+            "text": "A rapid fall in protein C before the clotting factors fall",
+            "correct": true,
+            "why": "Warfarin blocks vitamin K epoxide reductase, so the liver makes less functional factors II, VII, IX and X and the natural anticoagulants protein C and S. Protein C has a short half-life and falls in the first days, while factors II and X fall slowly. For a few days the blood clots more easily, and small veins in fatty skin (thighs, breasts, abdomen) clot off. People with protein C deficiency are at highest risk. Prevent it by overlapping heparin for at least 5 days and until the INR is 2 or more for 24 hours."
+          }
+        ],
+        "keyPoint": "Warfarin skin necrosis: early fall in protein C (short half-life) causes a brief hypercoagulable state with clots in skin vessels. Always overlap warfarin with a parenteral anticoagulant for at least 5 days and until the INR is therapeutic."
+      }
+    ]
+  }
+}

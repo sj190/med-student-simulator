@@ -1,8 +1,9 @@
 // The right-hand panels of the encounter screen: the current question, the end-of-case summary and
 // the read-only Chart. Each function returns fresh elements; EncounterView redraws after each change.
 
-import { encounterText as t, fill, shift } from '../../content';
+import { encounterText as t, fill } from '../../content';
 import type { CaseFile, CaseQuestion, Reveal } from '../../content/catalogs';
+import { maxPoints as maxOf } from '../../systems/scoring';
 import {
   correctIndex,
   examLabel,
@@ -17,12 +18,16 @@ import {
   type LabValue,
 } from '../../systems/caseEngine';
 import type { EncounterState } from '../../systems/EncounterState';
+import { caseScore, questionsFor, signed, type Track } from '../../systems/scoring';
 import { h } from '../dom';
 
 export interface PanelContext {
   c: CaseFile;
   state: EncounterState;
+  /** 'case' = the encounter's questions; 'present' = the attending's questions */
+  track: Track;
   patientName: string;
+  attendingName: string;
   /** option picked but not yet submitted (not saved) */
   selected: number | null;
   select: (i: number) => void;
@@ -100,14 +105,26 @@ export function revealBlock(c: CaseFile, step: number, r: Reveal | undefined): H
 
 // ---------------------------------------------------------------- question
 
+/** Presenting: the presentation intro (first question only) and the attending's line before a question. */
+function presentLead(ctx: PanelContext, q: CaseQuestion, step: number): HTMLElement | null {
+  const intro = step === 0 ? ctx.c.presentation?.intro : undefined;
+  if (!intro && !q.lead) return null;
+  const box = h('div', { class: 'reveal' });
+  if (intro) box.append(h('p', { class: 'muted' }, intro));
+  if (q.lead) box.append(h('p', { class: 'said' }, h('b', {}, `${ctx.attendingName}: `), q.lead));
+  return box;
+}
+
 export function questionPanel(ctx: PanelContext, q: CaseQuestion): HTMLElement {
-  const { c, state } = ctx;
-  const step = state.data.step;
-  const result = state.resultFor(q.id);
+  const { c, state, track } = ctx;
+  const step = state.track(track).step;
+  const result = state.resultFor(track, q.id);
   const right = correctIndex(q);
+  const questions = questionsFor(c, track);
 
   const body = h('div', { class: 'qbody scroll', 'data-scroll': 'q' });
-  const lead = revealBlock(c, step, step === 0 ? c.opening : c.questions[step - 1].reveal);
+  const lead =
+    track === 'present' ? presentLead(ctx, q, step) : revealBlock(c, step, step === 0 ? c.opening : c.questions[step - 1].reveal);
   if (lead) body.append(lead);
   body.append(h('p', { class: 'ask', 'data-key': 'ask' }, q.ask));
 
@@ -149,11 +166,20 @@ export function questionPanel(ctx: PanelContext, q: CaseQuestion): HTMLElement {
   });
   if (result) {
     // verdict first, right under the question, then every option with its explanation
+    const score = caseScore(c, { case: state.data.case.results, present: state.data.present.results });
+    const answered = [...state.data.case.results, ...state.data.present.results].length;
     body.append(
       h(
         'div',
         { class: `verdict ${result.correct ? 'ok' : 'no'}`, 'data-key': 'verdict' },
-        result.correct ? t.correct : fill(t.incorrect, { letter: LETTERS[right] }),
+        h('span', {}, result.correct ? t.correct : fill(t.incorrect, { letter: LETTERS[right] })),
+        result.harmful ? h('span', { class: 'harm' }, ` ${t.harmful}`) : null,
+        h(
+          'span',
+          { class: 'points' },
+          h('span', { class: `chip ${result.points > 0 ? 'up' : result.points < 0 ? 'down' : 'flat'}` }, fill(t.pointsChange, { points: signed(result.points) })),
+          h('span', { class: 'muted' }, fill(t.pointsSoFar, { earned: score.earned, possible: possibleSoFar(ctx, answered) })),
+        ),
       ),
     );
   }
@@ -162,7 +188,7 @@ export function questionPanel(ctx: PanelContext, q: CaseQuestion): HTMLElement {
   let footer: HTMLElement;
   if (result) {
     if (q.keyPoint) body.append(h('div', { class: 'keypoint' }, h('b', {}, `${t.keyPoint}: `), q.keyPoint));
-    const last = step === c.questions.length - 1;
+    const last = step === questions.length - 1;
     footer = h(
       'div',
       { class: 'qfoot' },
@@ -197,10 +223,14 @@ export function finishedPanel(ctx: PanelContext): HTMLElement {
   const body = h('div', { class: 'qbody scroll', 'data-scroll': 'q' });
   const ending = revealBlock(c, c.questions.length, c.questions.at(-1)?.reveal);
   if (ending) body.append(ending);
+  const earned = state.data.case.results.reduce((s, r) => s + r.points, 0);
+  const presented = state.isDone('present', questionsFor(c, 'present').length);
+  const values = { name: ctx.patientName, attending: ctx.attendingName };
   body.append(
-    h('p', { class: 'score' }, fill(t.doneScore, { right: state.correctCount, total: c.questions.length })),
-    keyPointList(ctx),
-    h('p', { class: 'muted' }, fill(t.doneNext, { name: ctx.patientName, attending: shift.attending.shortName })),
+    h('p', { class: 'score' }, fill(t.doneScore, { right: state.correctCount('case'), total: c.questions.length })),
+    h('p', {}, fill(t.donePoints, { earned, possible: possibleFor(ctx, 'case') })),
+    keyPointList(ctx, 'case'),
+    h('p', { class: 'next-step' }, fill(presented ? t.doneNextPresented : t.doneNext, values)),
   );
   const footer = h(
     'div',
@@ -211,9 +241,44 @@ export function finishedPanel(ctx: PanelContext): HTMLElement {
   return h('div', { class: 'qpanel' }, body, footer);
 }
 
-function keyPointList(ctx: PanelContext): HTMLElement {
-  const items = ctx.c.questions
-    .map((q) => ({ q, r: ctx.state.resultFor(q.id) }))
+/** Points possible for one track's questions (all of them). */
+function possibleFor(ctx: PanelContext, track: Track): number {
+  return questionsFor(ctx.c, track).reduce((s, q) => s + maxOf(q, track), 0);
+}
+
+/** Points possible for the questions answered so far (case first, then presentation). */
+function possibleSoFar(ctx: PanelContext, answered: number): number {
+  const all = [
+    ...ctx.c.questions.map((q) => maxOf(q, 'case')),
+    ...questionsFor(ctx.c, 'present').map((q) => maxOf(q, 'present')),
+  ];
+  return all.slice(0, answered).reduce((s, n) => s + n, 0);
+}
+
+// ---------------------------------------------------------------- after presenting
+
+export function presentFinishedPanel(ctx: PanelContext): HTMLElement {
+  const { c, state } = ctx;
+  const body = h('div', { class: 'qbody scroll', 'data-scroll': 'q' });
+  const score = caseScore(c, { case: state.data.case.results, present: state.data.present.results });
+  const values = { name: ctx.patientName, attending: ctx.attendingName };
+  body.append(
+    h('p', { class: 'score' }, fill(t.presentDoneScore, { ...values, right: state.correctCount('present'), total: questionsFor(c, 'present').length })),
+    h('div', { class: 'ces-big' }, fill(t.presentDoneCes, { ...values, ces: score.ces })),
+    keyPointList(ctx, 'present'),
+  );
+  const footer = h(
+    'div',
+    { class: 'qfoot' },
+    h('span', {}),
+    h('button', { class: 'primary', 'data-nav': true, 'data-key': 'done', onclick: () => ctx.leave() }, t.presentDoneBack),
+  );
+  return h('div', { class: 'qpanel' }, body, footer);
+}
+
+function keyPointList(ctx: PanelContext, track: Track = 'case'): HTMLElement {
+  const items = questionsFor(ctx.c, track)
+    .map((q) => ({ q, r: ctx.state.resultFor(track, q.id) }))
     .filter((x) => x.r && x.q.keyPoint);
   if (!items.length) return h('p', { class: 'muted' }, t.chartNone);
   return h(
@@ -227,7 +292,7 @@ function keyPointList(ctx: PanelContext): HTMLElement {
 
 export function chartPanel(ctx: PanelContext): HTMLElement {
   const { c, state } = ctx;
-  const step = state.data.step;
+  const step = state.data.case.step;
   const stages = stagesUpTo(c, step);
   const body = h('div', { class: 'qbody scroll chart-view', 'data-scroll': 'chart' });
 
@@ -334,6 +399,6 @@ export function chartPanel(ctx: PanelContext): HTMLElement {
   }
 
   body.append(story);
-  body.append(h('div', { class: 'section' }, h('h3', {}, t.chartKeyPoints), keyPointList(ctx)));
+  body.append(h('div', { class: 'section' }, h('h3', {}, t.chartKeyPoints), keyPointList(ctx, 'case')));
   return h('div', { class: 'qpanel' }, body);
 }

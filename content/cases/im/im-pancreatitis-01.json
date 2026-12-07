@@ -1,0 +1,757 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-pancreatitis-01",
+  "status": "draft",
+  "title": "Gallstone pancreatitis complicated by acute cholangitis",
+  "rotation": "im",
+  "guideline": "ACG guideline on the management of acute pancreatitis (2024), with Tokyo Guidelines 2018 for acute cholangitis",
+  "topics": [
+    {
+      "topicId": "acute-pancreatitis",
+      "name": "Acute pancreatitis: diagnosis (2 of 3 criteria), finding the cause with right upper quadrant ultrasound, no early CT when the diagnosis is clear",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-pancreatitis",
+      "name": "Early management: moderate goal-directed lactated Ringer's (WATERFALL trial), pain control, early oral feeding, no prophylactic antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-pancreatitis",
+      "name": "Hypocalcemia from saponification in fat necrosis; corrected calcium",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-cholangitis",
+      "name": "Acute cholangitis: Tokyo criteria, antibiotics and ERCP within 24 hours",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-pancreatitis",
+      "name": "Cholecystectomy during the same admission after mild gallstone pancreatitis",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-cholecystitis",
+      "name": "Cholecystitis vs pancreatitis vs cholangitis",
+      "level": "step2"
+    },
+    {
+      "topicId": "pancreatic-pseudocyst",
+      "name": "Pancreatic pseudocyst: watch if silent, endoscopic drainage if symptomatic",
+      "level": "step2"
+    },
+    {
+      "topicId": "protein-digestion",
+      "name": "Zymogen activation: enteropeptidase activates trypsinogen, trypsin activates the rest",
+      "level": "step1"
+    },
+    {
+      "topicId": "chronic-pancreatitis",
+      "name": "Chronic pancreatitis: exocrine insufficiency treated with pancreatic enzyme replacement",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Ruth Calloway",
+    "age": 76,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Oh, hello, doctor. This pain goes straight through to my back. I can't get comfortable no matter how I lie.",
+    "afterEncounter": "Thank you for keeping such a close eye on me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 76-year-old woman is seen in the emergency department with 9 hours of severe, constant pain in the upper middle abdomen that goes through to her back. It started about an hour after a dinner of fried fish. She has vomited 4 times, and sitting up and leaning forward eases the pain a little.",
+      "Over the past year she has had 3 shorter episodes of right upper abdominal pain after meals, each lasting an hour or two and settling on its own. She has hypertension treated with amlodipine and takes acetaminophen as needed for knee arthritis. She has a glass of wine on holidays and has never smoked. She lives alone, drives, and walks 2 miles most days.",
+      "Her first results are back."
+    ],
+    "exam": {
+      "general": "Sitting forward in bed, restless, sweating.",
+      "heent": "Mildly dry mucous membranes. Sclerae white.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Shallow breaths because of pain. Clear to auscultation on both sides.",
+      "abdomen": "Tender in the epigastrium with voluntary guarding. No rebound or rigidity. Murphy sign negative. Bowel sounds reduced. No pulsatile mass.",
+      "skin": "No bruising of the flanks or around the umbilicus.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 37.6,
+      "hr": 108,
+      "bp": "134/78",
+      "rr": 22,
+      "spo2": 96,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Comprehensive metabolic panel",
+        "values": {
+          "na": 137,
+          "k": 3.9,
+          "cl": 100,
+          "hco3": 25,
+          "bun": 22,
+          "cr": 1,
+          "glu": 168,
+          "ca": 8.9,
+          "tp": 7,
+          "alb": 3.8,
+          "ast": 212,
+          "alt": 264,
+          "alp": 188,
+          "tbili": 2
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Other chemistry",
+        "values": {
+          "dbili": 1.2,
+          "lipase": 1840,
+          "tg": 132,
+          "lactate": 1.6,
+          "trop": 0.01
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 13.2,
+          "hgb": 14.2,
+          "hct": 43,
+          "plt": 228
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus tachycardia, rate 106. Normal axis and intervals. No ST-segment or T-wave changes."
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "dry-mucosa",
+      "tachypnea",
+      "emesis-basin",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-pancreatitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute cholecystitis",
+          "why": "Cholecystitis gives steady right upper quadrant pain, fever and a positive Murphy sign. The stone sits in the cystic duct, so lipase stays normal or only slightly raised. Her pain is epigastric and through to the back, Murphy sign is negative, and her lipase is 30 times normal."
+        },
+        {
+          "text": "Acute pancreatitis",
+          "correct": true,
+          "why": "She meets 2 of the 3 criteria: typical pain (sudden, constant epigastric pain going through to the back) and a lipase more than 3 times the upper limit (1840, limit 60). Imaging is not needed to make the diagnosis. The raised ALT, AST and bilirubin, her earlier episodes of pain after meals, and almost no alcohol point to gallstones as the cause. An ALT above about 150 (3 times normal) early in pancreatitis strongly suggests a gallstone cause; alcohol and very high triglycerides (over 1000 mg/dL) are the next most common causes."
+        },
+        {
+          "text": "Perforated peptic ulcer",
+          "why": "A perforation causes sudden severe pain with a rigid, board-like abdomen and free air under the diaphragm. Lipase can rise a little, but not to 30 times normal, and her abdomen has guarding without rigidity."
+        },
+        {
+          "text": "Acute mesenteric ischemia",
+          "why": "Think of it in an older patient with atrial fibrillation or vascular disease whose pain is out of proportion to a soft abdomen, often with a high lactate. Her rhythm is regular, her lactate is normal and her lipase is far too high."
+        },
+        {
+          "text": "Inferior wall myocardial infarction",
+          "why": "Older patients can present with epigastric pain and vomiting from an inferior MI, so an ECG and troponin are always worth doing. Hers show no ST changes and a normal troponin."
+        }
+      ],
+      "keyPoint": "Acute pancreatitis = 2 of 3: typical epigastric pain (often through to the back), lipase or amylase over 3 times the upper limit, or typical imaging findings. In the first days, an ALT over about 150 points to gallstones.",
+      "reveal": {
+        "text": [
+          "The resident agrees: this is acute pancreatitis. She asks which imaging study you would order next."
+        ]
+      }
+    },
+    {
+      "id": "q2-find-cause",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-pancreatitis",
+      "ask": "Which of the following is the most appropriate imaging study at this time?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "The diagnosis is already made by pain and lipase, so CT adds little today. In the first 2-3 days it can miss necrosis that has not yet formed, and it is poor at showing gallstones. Keep it for an unclear diagnosis or a patient who does not improve after 48-72 hours."
+        },
+        {
+          "text": "Magnetic resonance cholangiopancreatography (MRCP)",
+          "why": "MRCP looks for stones in the bile duct when that is uncertain. It comes after the ultrasound, not before it, and is not needed if the ultrasound and liver tests already answer the question."
+        },
+        {
+          "text": "Hepatobiliary iminodiacetic acid (HIDA) scan",
+          "why": "A HIDA scan shows whether the cystic duct is blocked, which helps when acute cholecystitis is suspected and the ultrasound is unclear. It does not find the cause of pancreatitis."
+        },
+        {
+          "text": "Ultrasound of the right upper quadrant",
+          "correct": true,
+          "why": "Every patient with acute pancreatitis should have a right upper quadrant ultrasound to look for gallstones, the most common cause. Finding them changes the plan: the gallbladder must come out to prevent another attack, and a stone in the bile duct may need ERCP. It is quick, safe and uses no contrast or radiation."
+        },
+        {
+          "text": "Upright abdominal x-ray",
+          "why": "An upright film looks for free air or bowel obstruction. It cannot show gallstones reliably or explain the cause of pancreatitis."
+        }
+      ],
+      "keyPoint": "In every patient with acute pancreatitis, get a right upper quadrant ultrasound to look for gallstones. CT is not needed when the diagnosis is already clear.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "The ultrasound is done in the emergency department. Mrs. Calloway is admitted to the medicine floor, and the resident asks you to write the admission orders."
+        ],
+        "tests": [
+          {
+            "id": "us-ruq",
+            "result": "Gallbladder contains many mobile shadowing stones, the largest 1.2 cm, with sludge. Wall 2 mm, no fluid around the gallbladder, sonographic Murphy sign negative. Common bile duct 7 mm; no stone seen, though the lower end of the duct is hidden by bowel gas. Liver normal. Pancreas partly seen, swollen, with a thin rim of fluid around it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-first-orders",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-pancreatitis",
+      "ask": "Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "text": "Lactated Ringer's, 10 mL/kg bolus, then 1.5 mL/kg per hour",
+          "correct": true,
+          "why": "Fluids and pain control are the core of early care. Current guidance favors lactated Ringer's at a moderate rate: a 10 mL/kg bolus if the patient is volume depleted (about 640 mL for her), then 1.5 mL/kg per hour (about 100 mL per hour), checked against heart rate, blood pressure, urine output, BUN and hematocrit at 3, 12, 24, 48 and 72 hours. Pain is treated properly, here with a low dose of an IV opioid suited to her age. Pain control is part of the same first orders."
+        },
+        {
+          "text": "Lactated Ringer's as a 20 mL/kg bolus, then 3 mL/kg per hour",
+          "why": "This aggressive regimen was compared with moderate fluids in the WATERFALL trial (2022). It caused fluid overload about three times as often and did not improve outcomes. A 76-year-old is especially at risk of fluid in the lungs.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous imipenem to prevent infection of the pancreas",
+          "why": "Prophylactic antibiotics do not prevent infected necrosis or death in acute pancreatitis, even severe or necrotizing disease, and they encourage resistant organisms. Antibiotics are for a proven or strongly suspected infection, such as cholangitis or infected necrosis."
+        },
+        {
+          "text": "ERCP within the next 24 hours",
+          "why": "Early ERCP does not help gallstone pancreatitis on its own: most duct stones pass by themselves. Urgent ERCP (within 24 hours) is for pancreatitis with cholangitis. A duct that stays blocked without cholangitis also needs ERCP, but not urgently. She has no fever and her bilirubin is only 2.0."
+        },
+        {
+          "text": "Octreotide infusion to reduce pancreatic secretion",
+          "why": "Drugs that lower pancreatic secretion, such as octreotide, have not changed outcomes in trials and are not recommended."
+        }
+      ],
+      "keyPoint": "Early care of acute pancreatitis: moderate goal-directed fluids with lactated Ringer's (10 mL/kg bolus if dry, then 1.5 mL/kg per hour), good pain control, and no prophylactic antibiotics.",
+      "reveal": {
+        "time": "12 hours later",
+        "at": "Hour 14",
+        "text": [
+          "She received a 640 mL bolus of lactated Ringer's, then about 100 mL per hour, and small doses of IV hydromorphone. Her pain is now 3 out of 10, her nausea has passed and her urine output is good. She asks whether she can have something to eat."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 90,
+          "bp": "128/74",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Resting comfortably.",
+          "heent": "Moist mucous membranes.",
+          "abdomen": "Mild epigastric tenderness without guarding. Bowel sounds present."
+        },
+        "findings": [
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-feeding",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-pancreatitis",
+      "ask": "Which of the following is the most appropriate approach to her nutrition?",
+      "options": [
+        {
+          "text": "Nothing by mouth until her lipase returns to normal",
+          "why": "Lipase does not track recovery and can stay high for days after the patient is well. Keeping her fasting does not rest the pancreas in any useful way and is linked to more infections and a longer stay."
+        },
+        {
+          "text": "Nothing by mouth, with nutrition given intravenously",
+          "why": "Parenteral nutrition is only for patients who cannot be fed through the gut. It causes more line infections and other complications than feeding by mouth or by tube."
+        },
+        {
+          "text": "Feeding through a nasojejunal tube",
+          "why": "Tube feeding is for severe pancreatitis when the patient cannot eat. In trials, nasogastric feeding works as well as nasojejunal. She is hungry and able to eat, so no tube is needed."
+        },
+        {
+          "text": "Nasogastric suction to rest the bowel",
+          "why": "Routine nasogastric suction does not help pancreatitis. It is used only for ongoing vomiting or an ileus, and her nausea has passed."
+        },
+        {
+          "text": "A low-fat solid diet as she tolerates it",
+          "correct": true,
+          "why": "In mild pancreatitis, feeding by mouth within 24-48 hours, as soon as pain and nausea allow, is safe and shortens the hospital stay. She can start directly on a low-fat solid diet; there is no need to begin with clear liquids or wait for the lipase to fall. Feeding the gut also helps keep its lining intact, which may lower the risk of bacteria spreading to the pancreas."
+        }
+      ],
+      "keyPoint": "Mild acute pancreatitis: start a low-fat oral diet within 24-48 hours as tolerated. Do not wait for the lipase to normalize; parenteral nutrition only if the gut cannot be used.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2 AM",
+        "text": [
+          "She ate most of a low-fat breakfast without pain or nausea. Her morning labs are back, and the resident points out the calcium."
+        ],
+        "vitals": {
+          "temp": 37.5,
+          "hr": 86,
+          "bp": "130/76",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.8,
+              "cl": 106,
+              "hco3": 23,
+              "bun": 14,
+              "cr": 0.8,
+              "glu": 128,
+              "ca": 6.8,
+              "tp": 5.8,
+              "alb": 3,
+              "ast": 168,
+              "alt": 226,
+              "alp": 214,
+              "tbili": 2.6
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "dbili": 1.8,
+              "lipase": 920
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.1,
+              "hgb": 12.4,
+              "hct": 37,
+              "plt": 204
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-calcium-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acute-pancreatitis",
+      "ask": "Her serum calcium has fallen to 6.8 mg/dL with an albumin of 3.0 g/dL. Which of the following best explains the fall in calcium?",
+      "options": [
+        {
+          "text": "Lower parathyroid hormone release caused by the illness",
+          "why": "Parathyroid hormone usually rises as calcium falls in pancreatitis; a poor response can add a little in some patients, but it is not the main cause."
+        },
+        {
+          "text": "The fall in albumin, with a normal ionized calcium",
+          "why": "Low albumin lowers the total calcium, so it explains part of the drop. But her corrected calcium (6.8 + 0.8 x [4.0 - 3.0]) is about 7.6 mg/dL, clearly low, so something is removing calcium itself."
+        },
+        {
+          "text": "Calcium binding to fatty acids in areas of fat necrosis",
+          "correct": true,
+          "why": "Lipase released from the injured pancreas breaks down triglycerides in the surrounding fat into free fatty acids. These bind calcium and form insoluble calcium soaps (saponification), seen as chalky white spots of fat necrosis. This takes calcium out of the blood. The lower the calcium, the more severe the pancreatitis tends to be."
+        },
+        {
+          "text": "Increased calcium loss in the urine from IV fluids",
+          "why": "Saline can increase urine calcium a little, but she has had a moderate amount of lactated Ringer's. This does not explain a corrected calcium that is still low."
+        },
+        {
+          "text": "Calcium lost in the vomit",
+          "why": "Vomit contains very little calcium. Vomiting mainly causes loss of hydrogen ions, chloride and potassium."
+        }
+      ],
+      "keyPoint": "Hypocalcemia in acute pancreatitis comes mainly from saponification: fatty acids released in fat necrosis bind calcium. Always correct for albumin (add 0.8 mg/dL for each 1 g/dL of albumin below 4).",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2 PM",
+        "text": [
+          "At 6 pm the nurse calls you. Mrs. Calloway has shaking chills and new pain under the right ribs. Her daughter, who is visiting, says her eyes look yellow. Blood cultures are drawn, and a repeat ultrasound and labs are sent."
+        ],
+        "vitals": {
+          "temp": 39.2,
+          "hr": 114,
+          "bp": "104/62",
+          "rr": 24,
+          "spo2": 94
+        },
+        "exam": {
+          "general": "Shivering and sweating, but answers questions clearly.",
+          "heent": "Yellow sclerae.",
+          "abdomen": "Tender in the right upper quadrant and epigastrium. No rebound or rigidity.",
+          "skin": "Yellow tint to the skin.",
+          "neuro": "Alert and oriented to person, place and time."
+        },
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.7,
+              "cl": 104,
+              "hco3": 20,
+              "bun": 18,
+              "cr": 1.1,
+              "glu": 152,
+              "ca": 7.6,
+              "tp": 5.9,
+              "alb": 2.9,
+              "ast": 296,
+              "alt": 318,
+              "alp": 356,
+              "tbili": 5.4
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "dbili": 4.1,
+              "lipase": 640,
+              "lactate": 2.4
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 18.4,
+              "hgb": 12.2,
+              "hct": 36,
+              "plt": 172,
+              "neut": 78,
+              "bands": 12,
+              "lymph": 6,
+              "mono": 4,
+              "eos": 0
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 13.8,
+              "inr": 1.2
+            }
+          },
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "Drawn, results pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-ruq",
+            "name": "Repeat right upper quadrant ultrasound",
+            "result": "Common bile duct now 10 mm and dilated all the way down, with an echogenic focus near its lower end suspicious for a stone. Mild dilation of the bile ducts inside the liver. Gallbladder unchanged: many stones, normal wall."
+          }
+        ],
+        "findings": [
+          "jaundice",
+          "diaphoresis",
+          "tachypnea",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-cholangitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-cholangitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous antibiotics and a repeat ultrasound in 48 hours",
+          "why": "Antibiotics are needed, but on their own they do not treat a blocked, infected bile duct. She has acute cholangitis, and the duct must be drained; waiting 2 days risks septic shock.",
+          "harmful": true
+        },
+        {
+          "text": "CT scan with contrast to look for infected pancreatic necrosis",
+          "why": "Infected necrosis usually appears 1-2 weeks or more after the attack, not on day 2. New jaundice, a rising bilirubin and a dilated duct point to the bile duct, not the pancreas."
+        },
+        {
+          "text": "Magnetic resonance cholangiopancreatography (MRCP)",
+          "why": "MRCP is for patients whose chance of a duct stone is in between. Cholangitis puts her in the high-probability group, so she should go straight to ERCP, which both finds and removes the stone."
+        },
+        {
+          "text": "Intravenous antibiotics and ERCP within 24 hours",
+          "correct": true,
+          "why": "Fever, jaundice and right upper quadrant pain (Charcot triad), with high bilirubin and a dilated duct, make this acute cholangitis from a stone in the common bile duct. By the Tokyo 2018 criteria it is moderate (grade II), which needs any 2 of: white count over 12, fever of 39 or more, age 75 or more, bilirubin of 5 or more (she has all four), and no organ failure. Give fluids and broad-spectrum antibiotics that cover gut gram-negative bacteria and anaerobes (for example piperacillin-tazobactam) right after blood cultures, and drain the duct by ERCP within 24 hours; sooner if she becomes unstable or confused."
+        },
+        {
+          "text": "Laparoscopic cholecystectomy tonight",
+          "why": "Removing the gallbladder does not clear the stone blocking the common bile duct, and operating on a septic patient before the duct is drained is dangerous. The gallbladder comes out once the cholangitis has settled.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Fever + jaundice + right upper quadrant pain after gallstone pancreatitis = acute cholangitis. Blood cultures, IV antibiotics and fluids, then ERCP within 24 hours (urgent if in shock or confused).",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 3",
+        "text": [
+          "Piperacillin-tazobactam was started within an hour of the blood cultures, with a 500 mL bolus of lactated Ringer's. ERCP was done early this morning, about 12 hours after her fever began. ERCP is a scope passed through the mouth into the duodenum; dye is injected into the bile duct to see it on x-ray. Cloudy, infected bile poured out of a dilated duct. The endoscopist cut the duct's opening (sphincterotomy) and pulled out two 7-mm stones with a balloon; the duct is now clear.",
+          "Both blood cultures are growing Escherichia coli. By this afternoon her fever has broken and she is asking for lunch."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 88,
+          "bp": "126/74",
+          "rr": 18,
+          "spo2": 96
+        },
+        "exam": {
+          "general": "Comfortable.",
+          "heent": "Sclerae still faintly yellow.",
+          "abdomen": "Mild right upper quadrant tenderness. No guarding.",
+          "skin": "Yellow tint fading."
+        },
+        "labs": [
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "ast": 142,
+              "alt": 204,
+              "alp": 268,
+              "tbili": 3.2,
+              "dbili": 2.4,
+              "alb": 3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.6,
+              "hgb": 12,
+              "hct": 36,
+              "plt": 190
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lipase": 310
+            }
+          },
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "Escherichia coli in 2 of 2 bottles; sensitivities pending"
+            }
+          }
+        ],
+        "findings": [
+          "jaundice",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-gallbladder",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-pancreatitis",
+      "ask": "Her cholangitis and pancreatitis are settling and she is eating. Which of the following is the most appropriate plan for her gallbladder?",
+      "options": [
+        {
+          "text": "Laparoscopic cholecystectomy in 6-8 weeks",
+          "why": "Waiting leaves her at risk of another attack of pancreatitis, cholangitis or cholecystitis in the meantime. Delayed surgery is for severe or necrotizing pancreatitis with fluid collections, where the inflammation needs weeks to settle."
+        },
+        {
+          "text": "No surgery, because the sphincterotomy prevents further attacks",
+          "why": "A sphincterotomy lowers the chance of another pancreatitis but does not prevent biliary colic or cholecystitis from the stones still in her gallbladder. It is a reasonable plan only for patients too frail for surgery. She is 76 but fit and independent."
+        },
+        {
+          "text": "Laparoscopic cholecystectomy before she leaves the hospital",
+          "correct": true,
+          "why": "After mild gallstone pancreatitis, removing the gallbladder during the same admission sharply reduces the risk of further gallstone problems compared with waiting several weeks, and is safe. The same applies after cholangitis once the duct has been cleared and the infection is under control. Age alone is not a reason to skip surgery in a fit patient."
+        },
+        {
+          "text": "Ursodeoxycholic acid to dissolve the stones",
+          "why": "Ursodiol slowly dissolves only small cholesterol stones, takes months, works in a minority of patients, and stones come back once it stops. It is not a way to prevent recurrent gallstone pancreatitis."
+        },
+        {
+          "text": "Percutaneous cholecystostomy tube",
+          "why": "A drain through the skin into the gallbladder is a temporary measure for acute cholecystitis in a patient too sick for surgery. Her gallbladder is not inflamed, and she can safely have it removed."
+        }
+      ],
+      "keyPoint": "Mild gallstone pancreatitis: remove the gallbladder during the same admission. Delay surgery only for severe or necrotizing pancreatitis; use sphincterotomy alone only for patients unfit for surgery.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 5",
+        "text": [
+          "She had a laparoscopic cholecystectomy on day 4 without problems. The gallbladder contained many small stones. Her E. coli was sensitive to ceftriaxone, and she goes home on an oral antibiotic chosen from the sensitivities to finish a 7-day course.",
+          "She is eating normally and walking the hallways. Before she leaves, the team reviews the warning signs that should bring her back: fever, yellow eyes or skin, or returning abdominal pain."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "132/78",
+          "rr": 16,
+          "spo2": 97
+        },
+        "exam": {
+          "heent": "Sclerae white.",
+          "abdomen": "Small healing port incisions. Soft, mildly sore around the incisions.",
+          "skin": "Normal color."
+        },
+        "labs": [
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "ast": 48,
+              "alt": 86,
+              "alp": 162,
+              "tbili": 1.3,
+              "dbili": 0.6
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.4
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Calloway's case to Dr. Hale: who she is, how she presented, the diagnosis, the cholangitis on day 2, and how she was treated.",
+    "questions": [
+      {
+        "id": "p1-pseudocyst",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "pancreatic-pseudocyst",
+        "lead": "Good. Let's think about what can happen weeks after an attack.",
+        "ask": "Suppose that 7 weeks after discharge she returned with early fullness, vomiting after meals and 3 kg of weight loss. CT shows a 9-cm round fluid collection with a well-defined wall and no solid parts, pressing on the back of the stomach. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Observation with a repeat CT in 6 weeks",
+            "why": "Most pseudocysts shrink on their own, and one that causes no symptoms is watched whatever its size. This one is causing symptoms by pressing on the stomach, so it needs drainage."
+          },
+          {
+            "text": "CT-guided needle aspiration through the skin",
+            "why": "Aspiration alone usually lets the cyst refill, and a drain through the skin can leave a long-lasting fistula. It is not the preferred first approach."
+          },
+          {
+            "text": "Endoscopic drainage into the stomach",
+            "correct": true,
+            "why": "A pseudocyst is a collection of pancreatic fluid with a fibrous wall (no epithelial lining) that forms 4 or more weeks after pancreatitis. Drainage is for one that causes symptoms, gets infected or blocks something. Endoscopic drainage, usually guided by endoscopic ultrasound, places a stent between the cyst and the stomach; it works as well as surgery with a shorter stay."
+          },
+          {
+            "text": "Distal pancreatectomy",
+            "why": "Removing part of the pancreas is for cystic tumors. A pseudocyst after a clear attack of pancreatitis is not a tumor, and drainage treats it without a major operation."
+          },
+          {
+            "text": "Intravenous antibiotics",
+            "why": "Nothing suggests infection: no fever and no gas in the collection. Antibiotics do not shrink a pseudocyst."
+          }
+        ],
+        "keyPoint": "Pancreatic pseudocyst (walled-off fluid, 4 or more weeks after pancreatitis): watch it if there are no symptoms, whatever its size; drain it endoscopically into the stomach if it causes symptoms or gets infected."
+      },
+      {
+        "id": "p2-zymogen",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "protein-digestion",
+        "lead": "Now some physiology.",
+        "ask": "Acute pancreatitis starts when digestive enzymes become active inside the pancreas instead of in the gut. Under normal conditions, which of the following first activates trypsinogen?",
+        "options": [
+          {
+            "text": "Pepsin carried in from the stomach",
+            "why": "Pepsin digests proteins in the stomach and is inactivated by the higher pH of the duodenum. It does not activate pancreatic enzymes."
+          },
+          {
+            "text": "Cholecystokinin from duodenal I cells",
+            "why": "CCK makes the pancreas release its enzymes and the gallbladder contract. It is a hormone signal, not an enzyme, and it does not cut trypsinogen."
+          },
+          {
+            "text": "Secretin from duodenal S cells",
+            "why": "Secretin makes the pancreatic ducts release bicarbonate to neutralize stomach acid. It does not activate enzymes."
+          },
+          {
+            "text": "Bicarbonate from pancreatic duct cells",
+            "why": "Bicarbonate raises the pH in the duodenum so pancreatic enzymes can work, but it does not convert trypsinogen to trypsin."
+          },
+          {
+            "text": "Enteropeptidase from the duodenal brush border",
+            "correct": true,
+            "why": "Enteropeptidase (enterokinase), made by the duodenal lining, cuts trypsinogen into active trypsin. Trypsin then activates the other pancreatic proenzymes (chymotrypsinogen, proelastase, procarboxypeptidase, prophospholipase) and more trypsinogen. Inside the pancreas, a trypsin inhibitor (SPINK1) blocks early activation; when trypsin becomes active within the gland, it starts the cascade that digests the pancreas. Mutations in trypsinogen (PRSS1) or SPINK1 cause hereditary pancreatitis."
+          }
+        ],
+        "keyPoint": "Enteropeptidase in the duodenum activates trypsinogen to trypsin, which activates the other zymogens. Early activation of trypsin inside the pancreas starts acute pancreatitis."
+      },
+      {
+        "id": "p3-chronic-pancreatitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "chronic-pancreatitis",
+        "lead": "Last one: a different patient with a different pancreas problem.",
+        "ask": "A 52-year-old man who has drunk heavily for 25 years has had epigastric pain after meals for 2 years, bulky, greasy stools that are hard to flush, and an 8-kg weight loss. His lipase is normal. CT shows calcifications throughout the pancreas. Which of the following is the most appropriate treatment for his stools and weight loss?",
+        "options": [
+          {
+            "text": "Oral metronidazole",
+            "why": "Metronidazole treats giardiasis and bacterial overgrowth. His fatty stools come from a pancreas that no longer makes enough lipase, not from an infection."
+          },
+          {
+            "text": "Oral pancreatic enzyme replacement",
+            "correct": true,
+            "why": "Calcifications, years of heavy drinking, pain after meals and fatty stools point to chronic pancreatitis with exocrine insufficiency. Lipase is often normal because little working pancreas is left. Enzyme capsules taken with each meal and snack replace the missing lipase, improve fat absorption and help him regain weight; an acid-suppressing drug can help the enzymes work. Stopping alcohol and smoking slows the disease."
+          },
+          {
+            "text": "Loperamide as needed",
+            "why": "Loperamide slows the gut but does not fix the cause: undigested fat. He would keep losing weight and fat-soluble vitamins."
+          },
+          {
+            "text": "A strict gluten-free diet",
+            "why": "A gluten-free diet treats celiac disease, which damages the small bowel lining. His CT shows a damaged pancreas, and nothing suggests celiac disease."
+          },
+          {
+            "text": "Subcutaneous octreotide",
+            "why": "Octreotide lowers gut and pancreatic secretions and is used for some hormone-secreting tumors and diarrheas. It would make his enzyme shortage worse."
+          }
+        ],
+        "keyPoint": "Chronic pancreatitis: pain, fatty stools, weight loss, calcifications on CT, and often a normal lipase. Treat fatty stools with pancreatic enzymes taken with meals; stop alcohol and smoking."
+      }
+    ]
+  }
+}

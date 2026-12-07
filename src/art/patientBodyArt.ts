@@ -190,7 +190,9 @@ const IV_SITE: [number, number] = [63, 51];
 function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   const { rect, px, line } = p;
   const bag = f.has('iv-bag');
-  const pump = f.has('insulin-drip');
+  // infusion pump with a syringe: insulin (orange label) or heparin (blue label)
+  const pump = f.has('insulin-drip') || f.has('heparin-drip');
+  const syringeLabel = f.has('insulin-drip') ? '#f4a261' : '#4a7fb0';
   if (bag || pump) {
     // pole
     rect(78, 3, 2, 87, '#9aa7b1');
@@ -213,7 +215,7 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   }
   if (pump) {
     rect(72, 31, 14, 3, WHITE); // syringe
-    rect(72, 31, 3, 3, '#f4a261'); // orange insulin label
+    rect(72, 31, 3, 3, syringeLabel); // drug label
     rect(86, 32, 2, 1, '#9aa7b1');
     rect(71, 34, 16, 11, '#c3ced6'); // pump body
     rect(71, 34, 16, 1, '#dfe7ec');
@@ -256,7 +258,9 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
 function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   const { rect, px } = p;
   const t = tones(a, f);
-  const edema = f.has('leg-edema');
+  // leg-edema = both legs swollen; leg-swelling-left = only the patient's left leg (viewer's right), as in a DVT
+  const both = f.has('leg-edema');
+  const swollen = [both, both || f.has('leg-swelling-left')];
   // lap: gown over the thighs, knees at the front edge of the mattress
   rect(32, 61, 28, 9, GOWN);
   rect(33, 70, 11, 1, GOWN);
@@ -265,9 +269,8 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   rect(32, 69, 28, 1, GOWN_DARK);
   for (let x = 34; x < 59; x += 5) px(x, 65, GOWN_DOT);
   // shins
-  const legs = edema ? [34, 48] : [36, 49];
-  const w = edema ? 10 : 7;
-  for (const x of legs) {
+  const legs = [swollen[0] ? 34 : 36, swollen[1] ? 48 : 49].map((x, i) => ({ x, w: swollen[i] ? 10 : 7, edema: swollen[i] }));
+  for (const { x, w, edema } of legs) {
     rect(x, 71, w, 14, t.skin);
     rect(x + w - 2, 71, 2, 14, t.skinShade); // shade on the right
     rect(x, 71, w, 1, t.skinShade); // under the gown hem
@@ -286,9 +289,9 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     }
   }
   // grip socks
-  for (const x of legs) {
-    const sx = edema ? x - 1 : x - 1;
-    const sw = edema ? w + 2 : w + 2;
+  for (const { x, w } of legs) {
+    const sx = x - 1;
+    const sw = w + 2;
     rect(sx, 85, sw, 5, SOCK);
     rect(sx, 85, sw, 1, SOCK_DARK);
     rect(sx, 89, sw, 1, SOCK_DARK);

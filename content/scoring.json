@@ -1,0 +1,35 @@
+{
+  "_help": [
+    "Clinical Evaluation Score (CES). Safe to tweak: save and the game reloads.",
+    "Each patient gets a CES from 0 to 100: points earned / points possible x 100 (never below 0).",
+    "encounter.points: points for a correct answer, by question type ('default' for any type not listed).",
+    "encounter.wrong: points for a wrong answer (0 = nothing; a negative number takes points away).",
+    "encounter.harmful: points for choosing an option the case marks as harmful (\"harmful\": true). Use this instead of 'wrong', not on top of it.",
+    "presentation: the same for the attending's questions when you present the patient. asBonus = true means these points are extra (they can make up for missed case questions, but missing them costs nothing); false means they count toward the points possible like case questions.",
+    "shift CES = average of the patients' CES. grades: the first one whose 'min' the shift CES reaches (list them from highest to lowest)."
+  ],
+  "encounter": {
+    "points": {
+      "default": 10,
+      "diagnosis": 10,
+      "test": 10,
+      "management": 10,
+      "synthesis": 10,
+      "mechanism": 10
+    },
+    "wrong": 0,
+    "harmful": -5
+  },
+  "presentation": {
+    "points": { "default": 5 },
+    "wrong": 0,
+    "harmful": 0,
+    "asBonus": false
+  },
+  "grades": [
+    { "name": "Honors", "min": 90 },
+    { "name": "High Pass", "min": 80 },
+    { "name": "Pass", "min": 65 },
+    { "name": "Fail", "min": 0 }
+  ]
+}

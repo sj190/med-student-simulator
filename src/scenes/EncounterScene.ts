@@ -1,9 +1,11 @@
 import * as Phaser from 'phaser';
-import { toAppearance, type PatientInfo } from '../content';
+import { toAppearance, type AttendingInfo, type PatientInfo } from '../content';
 import type { CaseFile } from '../content/catalogs';
 import { BODY_H, BODY_W, buildPatientBody, HIP_Y, LAYER_NAMES, type LayerName } from '../art/patientBodyArt';
+import { buildCharacterTexture, CHAR_H, CHAR_W } from '../art/characterArt';
 import { breathingFor, patientAt } from '../systems/caseEngine';
 import type { EncounterState } from '../systems/EncounterState';
+import type { Track } from '../systems/scoring';
 import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
 import { EncounterView } from '../ui/encounter/EncounterView';
@@ -12,6 +14,9 @@ export interface EncounterSceneData {
   patient: PatientInfo;
   caseFile: CaseFile;
   state: EncounterState;
+  /** 'case' = the patient encounter; 'present' = presenting the patient to the attending. */
+  track: Track;
+  attending: AttendingInfo;
   /** 'battle' the first time (flash + wipe), 'fade' when reopening. */
   transition: 'battle' | 'fade';
   /** Called once the screen has closed again. */
@@ -52,13 +57,14 @@ export class EncounterScene extends Phaser.Scene {
     this.input.keyboard?.disableGlobalCapture();
 
     this.content = this.buildBackdrop().setVisible(false);
-    this.refreshPatient();
+    if (data.track === 'present') this.drawAttending();
+    else this.refreshPatient();
 
-    data.state.open();
+    data.state.open(data.track);
     this.overlay = new DomOverlay(this.game, 'encounter-overlay');
-    this.view = new EncounterView(data.caseFile, data.state, data.patient, {
+    this.view = new EncounterView(data.caseFile, data.state, data.patient, data.track, data.attending, {
       onLeave: () => void this.close(),
-      onStep: () => this.refreshPatient(),
+      onStep: () => (data.track === 'case' ? this.refreshPatient() : undefined),
     });
     this.overlay.stage.append(this.view.el);
 
@@ -83,7 +89,7 @@ export class EncounterScene extends Phaser.Scene {
   private async close(): Promise<void> {
     if (this.closing) return;
     this.closing = true;
-    this.data_.state.leave();
+    this.data_.state.leave(this.data_.track);
     this.view?.hide();
     await this.transition.cover('fade');
     const done = this.data_.onClose;
@@ -117,10 +123,33 @@ export class EncounterScene extends Phaser.Scene {
     return this.add.container(0, 0, items);
   }
 
+  /** Presenting: the attending, standing in the workroom, instead of the patient. */
+  private drawAttending(): void {
+    const { attending } = this.data_;
+    const key = `portrait-${attending.id}`;
+    buildCharacterTexture(this, key, toAppearance(attending.appearance));
+    const wall = this.add.graphics();
+    wall.fillStyle(0xd9cbb0, 1).fillRect(FRAME.x, FRAME.y, FRAME.w, FRAME.h);
+    wall.fillStyle(0xc4b394, 1).fillRect(FRAME.x, FRAME.y + FRAME.h * 0.62, FRAME.w, FRAME.h * 0.38);
+    wall.fillStyle(0x8fa3ad, 1).fillRect(FRAME.x, FRAME.y + FRAME.h - 22, FRAME.w, 22);
+    // whiteboard behind her
+    wall.fillStyle(0x9aa7b1, 1).fillRect(FRAME.x + 18, FRAME.y + 18, FRAME.w - 36, 62);
+    wall.fillStyle(0xf4f6f8, 1).fillRect(FRAME.x + 21, FRAME.y + 21, FRAME.w - 42, 56);
+    wall.fillStyle(0x4a7fb0, 1).fillRect(FRAME.x + 30, FRAME.y + 32, 50, 3);
+    wall.fillStyle(0x1f6f6b, 1).fillRect(FRAME.x + 30, FRAME.y + 42, 70, 3);
+    wall.fillStyle(0xd94b4b, 1).fillRect(FRAME.x + 30, FRAME.y + 52, 36, 3);
+    const scale = Math.floor(Math.min((FRAME.w - 40) / CHAR_W, (FRAME.h - 30) / CHAR_H));
+    const figure = this.add
+      .sprite(FRAME.x + FRAME.w / 2, FRAME.y + FRAME.h - 10, key, 'down-0')
+      .setOrigin(0.5, 1)
+      .setScale(scale);
+    this.content.addAt([wall, figure], 2);
+  }
+
   /** Redraws the patient for the current point in the case (findings, mood, breathing rate). */
   private refreshPatient(): void {
     const { patient, caseFile, state } = this.data_;
-    const now = patientAt(caseFile, state.data.step);
+    const now = patientAt(caseFile, state.data.case.step);
     const findings = new Set(now.findings);
     const breathing = breathingFor(now);
     const signature = JSON.stringify([[...findings].sort(), now.mood, breathing]);

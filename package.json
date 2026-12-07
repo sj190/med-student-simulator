@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "validate": "node scripts/validate.ts",
+    "build": "node scripts/validate.ts && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "topic-index": "node scripts/make-topic-index.mjs",
+    "coverage": "node scripts/make-coverage.ts"
   },
   "dependencies": {
     "phaser": "^4.2.1"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"
   }

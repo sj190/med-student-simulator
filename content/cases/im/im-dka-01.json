@@ -1,10 +1,12 @@
 {
+  "$schema": "../../schema/case.schema.json",
   "_help": [
-    "Case shape (M2, question-based). M3 turns this into a formal schema with a validator.",
+    "Case file. Its shape is defined in content/schema/case.schema.json; run `npm run validate` after editing.",
     "opening = the first screen: story ('text'), exam lines, vitals, any first results, visible findings ('findings', see content/catalog/findings.json) and the patient's face ('mood': 'unwell' or 'neutral').",
-    "questions = 5-7 multiple-choice questions, played in order. Each has 'kind' (diagnosis, test, management, synthesis, mechanism), 4-6 'options' (shown as A, B, C... in this order) with exactly one 'correct': true, a 'why' for every option, and a 'keyPoint'.",
+    "questions = 5-7 multiple-choice questions, played in order. Each has 'kind' (diagnosis, test, management, synthesis, mechanism...), 4-6 'options' (shown as A, B, C... in this order) with exactly one 'correct': true, a 'why' for every option, and a 'keyPoint'. A wrong option that would hurt the patient can be marked 'harmful': true (it costs more points, see content/scoring.json).",
     "reveal = what happens after that question once the player continues (the case always moves on along the correct path): 'time' (story wording, e.g. '6 hours later'), 'at' (short clock label for the Chart columns, e.g. 'Hour 7'), story, new vitals (only the ones that change), labs, test reports, exam changes, findings and mood. It is shown at the top of the next question. The last question's reveal is the ending.",
     "labs: a list of panels. 'values' uses analyte ids from content/catalog/labs.json (ranges and H/L flags come from there). 'calc' adds calculated values (ag = anion gap, na-corr, osm-calc, osm-eff, osm-gap).",
+    "presentation = what the attending asks when the player presents this patient: 2-3 extra questions on connected topics the case did not test (a drug, a lookalike, a complication). 'lead' is an optional line from the attending before a question.",
     "Wording is our own. Never copy NBME question text, vignettes or explanations."
   ],
   "id": "im-dka-01",
@@ -45,7 +47,7 @@
     },
     {
       "topicId": "type-1-diabetes-mellitus",
-      "name": "Sick-day rules: never stop basal insulin",
+      "name": "Sick-day rules (never stop basal insulin); insulin preparations (glargine, detemir, NPH)",
       "level": "step2"
     },
     {
@@ -56,6 +58,11 @@
     {
       "topicId": "starvation-ketoacidosis",
       "name": "Starvation and alcoholic ketosis as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Euglycemic DKA with SGLT2 inhibitors",
       "level": "step2"
     }
   ],
@@ -273,7 +280,8 @@
         },
         {
           "text": "Intravenous potassium chloride",
-          "why": "Her potassium is 5.4. Potassium is not added while the level is above 5.0; it is added once the level falls below 5.0 and she is making urine."
+          "why": "Her potassium is 5.4. Potassium is not added while the level is above 5.0; it is added once the level falls below 5.0 and she is making urine.",
+          "harmful": true
         }
       ],
       "keyPoint": "First step in DKA: isotonic IV fluids, about 500-1000 mL/h for the first 2-4 hours.",
@@ -433,7 +441,8 @@
       "options": [
         {
           "text": "Stop the insulin infusion until glucose rises above 250 mg/dL",
-          "why": "Stopping insulin lets ketone production start again. The anion gap of 18 and bicarbonate of 14 show the ketoacidosis has not resolved; the goal now is clearing ketones, not lowering glucose."
+          "why": "Stopping insulin lets ketone production start again. The anion gap of 18 and bicarbonate of 14 show the ketoacidosis has not resolved; the goal now is clearing ketones, not lowering glucose.",
+          "harmful": true
         },
         {
           "text": "Stop the infusion and switch to subcutaneous insulin",
@@ -532,7 +541,8 @@
         },
         {
           "text": "Stop the insulin infusion and start oral metformin",
-          "why": "She has type 1 diabetes: she makes almost no insulin and always needs insulin. Metformin cannot replace it."
+          "why": "She has type 1 diabetes: she makes almost no insulin and always needs insulin. Metformin cannot replace it.",
+          "harmful": true
         },
         {
           "text": "Switch to correction-scale rapid-acting insulin only",
@@ -559,5 +569,106 @@
         "mood": "neutral"
       }
     }
-  ]
+  ],
+  "presentation": {
+    "intro": "You present Ms. Whitfield's case to Dr. Hale: who she is, how she presented, the diagnosis, and how she was treated.",
+    "questions": [
+      {
+        "id": "p1-normal-gap-acidosis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "acid-base-disorders",
+        "lead": "Good. Suppose things had gone a little differently overnight.",
+        "ask": "Suppose that the next morning her anion gap had closed to 10, but after 6 liters of 0.9% saline her bicarbonate was still 17 mEq/L and her chloride 113 mEq/L. Which of the following best explains the low bicarbonate?",
+        "options": [
+          {
+            "text": "Ongoing ketoacid production",
+            "why": "Ketoacids are unmeasured anions, so ongoing ketosis keeps the anion gap open. A closed gap means the ketoacids have cleared."
+          },
+          {
+            "text": "Lactic acidosis from poor perfusion",
+            "why": "Lactate is also an unmeasured anion and would raise the anion gap. Her gap is normal and her circulation has recovered."
+          },
+          {
+            "text": "Hyperchloremic acidosis from the saline",
+            "correct": true,
+            "why": "0.9% saline contains 154 mEq/L of chloride, far more than plasma. Large volumes raise chloride and lower bicarbonate, giving a normal-gap (hyperchloremic) acidosis. Ketones lost in the urine during DKA also take with them anions that would otherwise have been turned back into bicarbonate. It is harmless and corrects on its own; it is not a reason to restart the insulin infusion. Balanced fluids such as lactated Ringer’s cause less of it."
+          },
+          {
+            "text": "Distal (type 1) renal tubular acidosis",
+            "why": "Distal RTA is a long-standing problem with an inappropriately high urine pH, low potassium and often kidney stones. A new normal-gap acidosis right after saline resuscitation has a much simpler cause."
+          },
+          {
+            "text": "Compensation for a respiratory alkalosis",
+            "why": "Metabolic compensation for a respiratory alkalosis takes days and would leave the pH high or normal. Her primary problem was a metabolic acidosis."
+          }
+        ],
+        "keyPoint": "As DKA resolves, large volumes of 0.9% saline can leave a normal-gap (hyperchloremic) acidosis. It is self-limited and does not mean the ketoacidosis has returned."
+      },
+      {
+        "id": "p2-glargine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "type-1-diabetes-mellitus",
+        "lead": "Now a pharmacology question.",
+        "ask": "At home she takes insulin glargine once a day, which gives a steady level of basal insulin for about 24 hours with no clear peak. Which property of glargine best explains this?",
+        "options": [
+          {
+            "text": "It forms small precipitates under the skin that dissolve slowly",
+            "correct": true,
+            "why": "Glargine has a few amino acids changed so that it dissolves at the acidic pH of the vial but precipitates at the neutral pH of subcutaneous tissue. The small deposits release insulin slowly and evenly, so there is no clear peak."
+          },
+          {
+            "text": "It binds to albumin, which releases it slowly",
+            "why": "This is how insulin detemir works: a fatty-acid chain lets it bind albumin. Glargine relies on precipitating under the skin."
+          },
+          {
+            "text": "It is mixed with protamine to form crystals",
+            "why": "That is NPH insulin. Protamine slows absorption, but NPH is intermediate-acting with a clear peak about 4-10 hours after the dose."
+          },
+          {
+            "text": "It acts on a different receptor than human insulin",
+            "why": "All insulin analogs act on the same insulin receptor, a receptor tyrosine kinase. They differ in how fast they are absorbed, not in their receptor."
+          },
+          {
+            "text": "It is cleared only by the kidneys rather than the liver",
+            "why": "Insulin and its analogs are cleared by both the liver and the kidneys. Clearance does not explain the long, flat profile."
+          }
+        ],
+        "keyPoint": "Glargine precipitates under the skin and is released slowly (no peak). Detemir binds albumin. NPH = insulin + protamine (peak about 4-10 h). Lispro, aspart and glulisine are rapid-acting."
+      },
+      {
+        "id": "p3-euglycemic-dka",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "type-2-diabetes-mellitus",
+        "lead": "Last one: a lookalike.",
+        "ask": "A 61-year-old man with type 2 diabetes who takes metformin and empagliflozin has had 2 days of vomiting and now breathes deeply. Glucose is 190 mg/dL, bicarbonate 10 mEq/L, anion gap 24 and beta-hydroxybutyrate 5.1 mmol/L. Lactate is 1.6 mmol/L. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Metformin-associated lactic acidosis",
+            "why": "This would show a high lactate, usually with kidney failure. His lactate is normal and his ketones are high."
+          },
+          {
+            "text": "Starvation ketosis",
+            "why": "Fasting alone causes mild ketosis; bicarbonate rarely falls below 18. His acidosis is severe."
+          },
+          {
+            "text": "Hyperosmolar hyperglycemic state",
+            "why": "HHS has a very high glucose (usually over 600 mg/dL) with little ketosis. His glucose is only 190."
+          },
+          {
+            "text": "Alcoholic ketoacidosis",
+            "why": "This follows heavy drinking with poor intake. Nothing in his history suggests alcohol use, and he takes a drug known to cause ketoacidosis."
+          },
+          {
+            "text": "Euglycemic diabetic ketoacidosis",
+            "correct": true,
+            "why": "SGLT2 inhibitors such as empagliflozin make the kidneys pass glucose into the urine, so blood glucose can stay under 250 mg/dL even in severe ketoacidosis. They also lower insulin and raise glucagon, which favors ketone production. Illness, surgery and low intake are common triggers. Treat it as DKA, with dextrose from the start so insulin can run, and stop the drug."
+          }
+        ],
+        "keyPoint": "Someone on an SGLT2 inhibitor with an anion gap acidosis needs ketones checked even if glucose is near normal: euglycemic DKA. Treat as DKA, give dextrose early, and stop the drug."
+      }
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { TitleScene } from './scenes/TitleScene';
-import { ImFloorScene } from './scenes/ImFloorScene';
+import { FloorScene } from './scenes/FloorScene';
+import { SummaryScene } from './scenes/SummaryScene';
 import { HudScene } from './scenes/HudScene';
 import { EncounterScene } from './scenes/EncounterScene';
 
@@ -20,7 +21,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [TitleScene, ImFloorScene, HudScene, EncounterScene],
+  scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene],
 });
 
 // Handy for testing in the browser console during development (not included in the public build).

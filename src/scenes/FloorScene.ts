@@ -4,21 +4,29 @@ import {
   fill,
   playerAppearance,
   settings,
-  shift,
+  shifts,
   toAppearance,
   ui,
+  type AttendingDialogue,
   type Facing,
   type PatientInfo,
+  type ShiftInfo,
 } from '../content';
 import { buildAlertTexture, buildPatientInBedTexture } from '../art/characterArt';
 import { Character } from '../entities/Character';
 import { Player } from '../entities/Player';
 import { Controls, OPPOSITE } from '../systems/Controls';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
-import { startEncounter } from '../systems/encounter';
+import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
 import { ShiftState } from '../systems/ShiftState';
 import type { HudScene } from './HudScene';
+import type { SummarySceneData } from './SummaryScene';
+
+export interface FloorSceneData {
+  /** Shift file id (content/shifts/<id>.json); defaults to settings.startShift. */
+  shiftId?: string;
+}
 
 /** Someone the player can talk to by facing them and pressing Space/Enter. */
 interface Interactable {
@@ -42,8 +50,14 @@ function toLines(texts: string[], speaker: string, values: Record<string, string
   });
 }
 
-/** The Internal Medicine inpatient floor: walk around, talk to the attending and the patients. */
-export class ImFloorScene extends Phaser.Scene {
+/**
+ * A hospital floor during one shift: walk around, see the patients, present them to the attending,
+ * get the shift summary. Everything specific (map, attending, their lines, patients) comes from the
+ * shift file, so another floor reuses this scene with a different shift id.
+ */
+export class FloorScene extends Phaser.Scene {
+  private shift!: ShiftInfo;
+  private lines!: AttendingDialogue;
   private grid!: GridMap;
   private player!: Player;
   private controls!: Controls;
@@ -55,11 +69,19 @@ export class ImFloorScene extends Phaser.Scene {
   private extraBelow = 0;
 
   constructor() {
-    super('ImFloor');
+    super('Floor');
+  }
+
+  init(data: FloorSceneData): void {
+    const id = data?.shiftId ?? settings.startShift;
+    const s = shifts[id];
+    if (!s) throw new Error(`Shift "${id}" not found in content/shifts/`);
+    this.shift = s;
+    this.lines = attendingDialogue(s);
   }
 
   preload(): void {
-    this.load.tilemapTiledJSON('im-floor', 'assets/maps/im-floor.tmj');
+    this.load.tilemapTiledJSON(this.shift.floor, `assets/maps/${this.shift.floor}.tmj`);
     // texture keys = tileset names inside the map
     this.load.image('hospital-structure', 'assets/tiles/hospital-structure.png');
     this.load.image('hospital-props', 'assets/tiles/hospital-props.png');
@@ -68,9 +90,9 @@ export class ImFloorScene extends Phaser.Scene {
   create(): void {
     this.interactables = [];
     this.busy = false;
-    this.state = new ShiftState(shift);
+    this.state = new ShiftState(this.shift);
     this.controls = new Controls(this);
-    this.grid = new GridMap(this, 'im-floor');
+    this.grid = new GridMap(this, this.shift.floor);
     this.grid.addLabels(this, 'Labels');
     buildAlertTexture(this, 'alert');
 
@@ -86,7 +108,7 @@ export class ImFloorScene extends Phaser.Scene {
     );
 
     for (const s of spawns) {
-      if (s.type === 'npc' && s.props.npcId === shift.attending.id) this.addAttending(s);
+      if (s.type === 'npc' && s.props.npcId === this.shift.attending.id) this.addAttending(s);
       if (s.type === 'bed') {
         const patient = this.state.patientInRoom(Number(s.props.room));
         if (patient) this.addPatient(s, patient);
@@ -163,33 +185,77 @@ export class ImFloorScene extends Phaser.Scene {
   }
 
   private addAttending(s: SpawnObject): void {
-    const info = shift.attending;
+    const info = this.shift.attending;
     const homeFacing = asFacing(s.props.facing, 'down');
     const npc = new Character(this, `char-${info.id}`, toAppearance(info.appearance), s.tileX, s.tileY, homeFacing);
     this.grid.occupy(s.tileX, s.tileY);
-    const values = () => ({
-      student: ui.studentTitle,
-      count: this.state.patients.length,
-      remaining: this.state.remainingRoomsText(),
-    });
     this.interactables.push({
       name: info.shortName,
       tiles: [{ x: s.tileX, y: s.tileY }],
       alert: this.makeAlert(npc.sprite.x, npc.sprite.y - 20),
-      wantsVisit: () => !this.state.assigned || this.state.allSeen,
+      wantsVisit: () =>
+        !this.state.assigned || this.state.readyToPresent.length > 0 || (this.state.allPresented && !this.state.result),
       talk: async () => {
         npc.face(OPPOSITE[this.player.facing]);
-        if (!this.state.assigned) {
-          await this.hud.dialogue.show(toLines(attendingDialogue.greeting, info.shortName, values()));
-          this.state.assigned = true;
-        } else if (!this.state.allSeen) {
-          await this.hud.dialogue.show(toLines(attendingDialogue.reminder, info.shortName, values()));
-        } else {
-          await this.hud.dialogue.show(toLines(attendingDialogue.allSeen, info.shortName, values()));
-        }
+        await this.talkToAttending();
         npc.face(homeFacing);
       },
     });
+  }
+
+  /** What happens when the player talks to the attending, depending on how far the shift is. */
+  private async talkToAttending(): Promise<void> {
+    const { state, lines } = this;
+    const info = this.shift.attending;
+    const say = (texts: string[], extra: Record<string, string | number> = {}) =>
+      this.hud.dialogue.show(
+        toLines(texts, info.shortName, {
+          student: ui.studentTitle,
+          count: state.patients.length,
+          remaining: state.remainingRoomsText(),
+          ...extra,
+        }),
+      );
+
+    if (!state.assigned) {
+      await say(lines.greeting);
+      state.assigned = true;
+      return;
+    }
+    const next = state.readyToPresent[0];
+    if (next) {
+      const enc = state.encounterFor(next)!;
+      const started = enc.data.present.results.length > 0;
+      await say(started ? lines.presentResume : lines.presentAsk, { name: next.name });
+      await startEncounter({
+        scene: this,
+        dialogue: this.hud.dialogue,
+        patient: next,
+        attending: info,
+        state: enc,
+        track: 'present',
+      });
+      if (!state.presented(next)) return; // stepped away mid-presentation; pick up next time
+      await say(lines.afterPresent, { name: next.name });
+      if (state.allPresented) {
+        await say(lines.allPresented);
+        await this.showSummary();
+      }
+      return;
+    }
+    if (state.allPresented) {
+      await say(lines.summaryAgain);
+      await this.showSummary();
+      return;
+    }
+    await say(lines.reminder);
+  }
+
+  /** End-of-shift summary (CES per patient, shift CES, grade). Kept in memory in the shift state. */
+  private async showSummary(): Promise<void> {
+    const result = this.state.computeResult();
+    const data: Omit<SummarySceneData, 'onClose'> = { shift: this.shift, result };
+    await runOverScene(this, 'Summary', data);
   }
 
   private addPatient(s: SpawnObject, patient: PatientInfo): void {
@@ -206,10 +272,16 @@ export class ImFloorScene extends Phaser.Scene {
       name: patient.name,
       tiles,
       alert: this.makeAlert(x, y + 2),
-      wantsVisit: () => this.state.assigned && !this.state.hasSeen(patient.id),
+      wantsVisit: () => this.state.assigned && !this.state.caseFinished(patient),
       talk: async () => {
-        const values = { name: patient.name, attending: shift.attending.shortName };
-        const encounter = { scene: this, dialogue: this.hud.dialogue, patient, state: this.state.encounterFor(patient) };
+        const values = { name: patient.name, attending: this.shift.attending.shortName };
+        const encounter = {
+          scene: this,
+          dialogue: this.hud.dialogue,
+          patient,
+          attending: this.shift.attending,
+          state: this.state.encounterFor(patient),
+        };
         if (!this.state.assigned) {
           await this.hud.dialogue.show(toLines(ui.patientBeforeAssigned, patient.name, values));
         } else if (!this.state.hasSeen(patient.id)) {
@@ -229,16 +301,22 @@ export class ImFloorScene extends Phaser.Scene {
   /** "!" over whoever the player should talk to next, plus the objective text in the corner. */
   private refreshMarkers(): void {
     const { state } = this;
-    const attending = shift.attending.shortName;
+    const attending = this.shift.attending.shortName;
     for (const it of this.interactables) {
       const show = it.wantsVisit();
       if (it.alert.visible !== show) it.alert.setVisible(show);
     }
-    const objective = !state.assigned
-      ? fill(ui.objectiveStart, { attending })
-      : state.allSeen
-        ? fill(ui.objectiveDone, { attending })
-        : fill(ui.objective, { seen: state.seenCount, total: state.patients.length });
+    let objective: string;
+    if (!state.assigned) objective = fill(ui.objectiveStart, { attending });
+    else if (state.result) objective = fill(ui.objectiveShiftDone, { ces: state.result.ces, grade: state.result.grade });
+    else if (state.allPresented) objective = fill(ui.objectiveSummary, { attending });
+    else if (state.allFinished) objective = fill(ui.objectiveDone, { attending });
+    else {
+      const total = state.patients.length;
+      objective = fill(ui.objective, { seen: state.finishedCount, presented: state.presentedCount, total });
+      const ready = state.readyToPresent[0];
+      if (ready) objective += `\n${fill(ui.objectivePresent, { name: ready.name, attending })}`;
+    }
     this.hud.setObjective(objective);
   }
 }

@@ -2,11 +2,10 @@
 // The designer edits the JSON; code reads it only through here.
 
 import settingsJson from '../../content/settings.json';
-import shiftJson from '../../content/shifts/im-shift-1.json';
-import attendingDialogueJson from '../../content/dialogue/im-attending.json';
 import uiJson from '../../content/dialogue/ui.json';
 import playerDefaultJson from '../../content/characters/player-default.json';
 import encounterTextJson from '../../content/dialogue/encounter.json';
+import summaryTextJson from '../../content/dialogue/summary.json';
 import { cases } from './catalogs';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
@@ -47,14 +46,40 @@ export interface PatientInfo {
   afterEncounter: string;
 }
 
+export interface AttendingInfo {
+  /** matches the npc spawn's npcId in the floor map */
+  id: string;
+  name: string;
+  shortName: string;
+  appearance: PartialAppearance;
+  /** dialogue file in content/dialogue/ (without .json) */
+  dialogue: string;
+}
+
 export interface ShiftInfo {
   id: string;
+  /** Shown on the shift summary, e.g. "Internal Medicine, shift 1". */
+  title: string;
+  /** Map name: public/assets/maps/<floor>.tmj */
   floor: string;
-  attending: { id: string; name: string; shortName: string; appearance: PartialAppearance };
+  attending: AttendingInfo;
   patients: PatientInfo[];
 }
 
+/** What an attending says (content/dialogue/<attending.dialogue>.json). Each entry is a list of lines. */
+export interface AttendingDialogue {
+  greeting: string[];
+  reminder: string[];
+  presentAsk: string[];
+  presentResume: string[];
+  afterPresent: string[];
+  allPresented: string[];
+  summaryAgain: string[];
+}
+
 export interface Settings {
+  /** The shift (content/shifts/<id>.json) the game starts on. */
+  startShift: string;
   cameraZoom: number;
   walkStepMs: number;
   turnDelayMs: number;
@@ -82,13 +107,34 @@ function toPatient(p: ShiftPatientJson): PatientInfo {
   };
 }
 
-export const shift: ShiftInfo = {
-  ...shiftJson,
-  patients: (shiftJson.patients as ShiftPatientJson[]).map(toPatient),
-};
-export const attendingDialogue: Record<'greeting' | 'reminder' | 'allSeen', string[]> = attendingDialogueJson;
+type ShiftJson = Omit<ShiftInfo, 'patients'> & { patients: ShiftPatientJson[] };
+
+// Every shift file in content/shifts/ and dialogue file in content/dialogue/ is loaded automatically,
+// so a new floor only needs its JSON (shift -> attending + patients), not new code.
+const shiftModules = import.meta.glob<{ default: ShiftJson }>('../../content/shifts/*.json', { eager: true });
+export const shifts: Record<string, ShiftInfo> = {};
+for (const mod of Object.values(shiftModules)) {
+  const s = mod.default;
+  shifts[s.id] = { ...s, patients: s.patients.map(toPatient) };
+}
+
+const dialogueModules = import.meta.glob<{ default: unknown }>('../../content/dialogue/*.json', { eager: true });
+const dialogues: Record<string, unknown> = {};
+for (const [path, mod] of Object.entries(dialogueModules)) {
+  dialogues[path.split('/').pop()!.replace(/\.json$/, '')] = mod.default;
+}
+
+/** The attending's lines for a shift (missing entries become empty lists, so a typo can't crash the game). */
+export function attendingDialogue(s: ShiftInfo): AttendingDialogue {
+  const d = (dialogues[s.attending.dialogue] ?? {}) as Partial<AttendingDialogue>;
+  if (!dialogues[s.attending.dialogue]) console.warn(`Shift ${s.id}: dialogue "${s.attending.dialogue}" not found in content/dialogue/`);
+  const keys: (keyof AttendingDialogue)[] = ['greeting', 'reminder', 'presentAsk', 'presentResume', 'afterPresent', 'allPresented', 'summaryAgain'];
+  return Object.fromEntries(keys.map((k) => [k, d[k] ?? []])) as unknown as AttendingDialogue;
+}
+
 export const ui = uiJson;
 export const encounterText = encounterTextJson;
+export const summaryText = summaryTextJson;
 
 const HAIR_STYLES: HairStyle[] = ['short', 'long', 'bun', 'buzz'];
 const COAT_STYLES: CoatStyle[] = ['short', 'long', 'none'];

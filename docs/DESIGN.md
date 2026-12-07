@@ -55,39 +55,49 @@ Layout:
 7. **Visible findings.** Drawn on the full-body patient from a shared, reusable set
    (`content/catalog/findings.json`): breathing patterns (Kussmaul, tachypnea; animated at the patient's
    current respiratory rate), colour (pallor, jaundice with scleral icterus, cyanosis, flushing), dry
-   mucous membranes, sweating, leg edema, JVD, ascites, malar rash, petechiae, tremor, and equipment
-   (nasal cannula, IV line, IV fluids, insulin infusion, emesis basin). Each case stage lists which are
+   mucous membranes, sweating, leg edema (both legs, or one leg for a DVT), JVD, ascites, malar rash, petechiae, tremor, and equipment
+   (nasal cannula, IV line, IV fluids, insulin or heparin infusion, emesis basin). Each case stage lists which are
    visible, so they appear, change and resolve as the case moves on.
 8. **Results are recorded** per question (chosen option, correct or not, question type, Step level,
-   topic, order) so M3 can score from them.
+   topic, order, points) and scored (section 3).
 9. Patients without a case file yet show a short "case coming soon" note.
 
 Design rules:
 - **No time limits.**
 - Wording is always our own; never NBME text.
-- The end of the encounter shows how the case ended and the key points. Presenting to the attending and
-  the extra high-yield questions come in M3 (section 4).
+- The end of the encounter shows how the case ended, the key points and the case points, then sends the
+  player back to the workroom to present the patient (section 4).
 
 ## 3. Clinical Evaluation Score (CES)
 
-Scored from the encounter's question results, plus the attending's debrief. Tunable numbers live in one
-config file (M3).
+Scored from each patient's recorded answers. All numbers live in `content/scoring.json` (designer-tunable).
 
-| Event | Effect |
+| Event | Default |
 |---|---|
-| Encounter question answered correctly on the first try | earns its points (e.g. equal share of 100) |
-| Encounter question answered incorrectly | no points for that question (explanation still shown) |
-| Harder question types (synthesis, mechanism) | may be weighted higher (tunable) |
-| Debrief questions with the attending answered correctly | small bonus |
+| Case question answered correctly (one try) | +10 (can be set per question type) |
+| Case question answered incorrectly | 0 |
+| Wrong option the case marks `harmful` (would hurt the patient) | -5 instead of 0 |
+| Presentation question correct / wrong | +5 / 0 |
 
-Shift CES = average of the shift's cases. Rotation grade from the average of its shifts:
-**Honors ≥ 90 · High Pass 80–89 · Pass 65–79 · Fail < 65** (tunable).
+- **Patient CES** = points earned / points possible (case + presentation questions) x 100, never below 0.
+  Setting `presentation.asBonus` to true makes presentation points extra instead of part of the total.
+- After every answer the verdict line shows the change ("+10 points", "0 points", "-5 points") and the
+  running "X of Y points so far"; the left panel shows "Points earned / possible". Tone stays neutral.
+- **Shift CES** = average of the shift's patients. **Grade** from the shift CES:
+  **Honors >= 90 · High Pass 80-89 · Pass 65-79 · Fail < 65** (thresholds in `scoring.json`).
+- The shift summary screen appears after the last patient is presented. The result is kept in memory
+  (saving is M5). Later: rotation grade from the average of its shifts.
 
-## 4. Debrief ("pimping" by the attending)
+## 4. Presenting to the attending
 
-After the encounter the player presents the patient to the attending (Dr. Hale), who asks 2–3 extra
-NBME-style questions on high-yield topics connected to the case that the encounter itself did not cover
-(e.g., mechanism of the drug used, a lookalike disease, a complication). Each has an explanation. (M3)
+After finishing a patient's case, the player walks back to the workroom and talks to the attending
+(Dr. Hale), who has a "!" over her head while someone is ready to present. Presenting opens the same
+screen as the encounter: the attending on the left, then 2-3 extra NBME-style questions on high-yield
+topics connected to the case that the case itself did not test (a drug mechanism, a lookalike, a
+complication), each with explanations and a key point. The Chart stays available. Leaving midway keeps
+progress. The questions live in the case file (`presentation`). Patients can be presented in any order,
+one per conversation. Once every patient is presented, the attending opens the **shift summary**:
+CES per patient, shift CES and grade.
 
 ## 5. Teaching content
 

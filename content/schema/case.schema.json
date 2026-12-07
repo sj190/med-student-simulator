@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "case.schema.json",
+  "title": "Med Student Simulator case",
+  "description": "One patient case: an opening stem, 5-7 NBME-style questions whose reveals move the case on, and 2-3 questions the attending asks when the case is presented. Checked by `npm run validate`, which also checks the ids against content/catalog/*.json. Wording is always our own: never copy NBME text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "rotation", "topics", "patient", "opening", "questions", "presentation"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_help": { "description": "Notes for people editing the file; ignored by the game." },
+    "id": {
+      "description": "Unique case id, same as the file name without .json, e.g. im-dka-01.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "status": { "description": "draft, reviewed or final.", "enum": ["draft", "reviewed", "final"] },
+    "title": { "description": "Short case title (shown after the case, so it may name the diagnosis).", "type": "string", "minLength": 3 },
+    "rotation": { "description": "Rotation id; the case file lives in content/cases/<rotation>/.", "enum": ["im", "surgery", "obgyn", "psych", "neuro", "peds", "fm", "em"] },
+    "guideline": { "description": "The main guideline the management follows (name and year).", "type": "string" },
+    "topics": {
+      "description": "Topics this case teaches. topicId comes from content/topic-index.csv.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "topicId": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "level": { "$ref": "#/$defs/level" }
+        }
+      }
+    },
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "age", "sex", "greeting", "afterEncounter"],
+      "properties": {
+        "name": { "type": "string" },
+        "age": { "type": "integer", "minimum": 0, "maximum": 120 },
+        "sex": { "enum": ["F", "M"] },
+        "weightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "appearance": { "$ref": "#/$defs/appearance" },
+        "greeting": { "description": "What the patient says the first time the player talks to them.", "type": "string" },
+        "afterEncounter": { "description": "What the patient says on later visits.", "type": "string" }
+      }
+    },
+    "opening": {
+      "description": "The first screen: the stem. Must include vitals.",
+      "allOf": [{ "$ref": "#/$defs/reveal" }],
+      "required": ["text", "vitals", "findings"]
+    },
+    "questions": {
+      "description": "5-7 questions, played in this order.",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/caseQuestion" }
+    },
+    "presentation": {
+      "description": "Presenting the patient to the attending after the case: 2-3 extra high-yield questions on connected topics the case did not test (a drug mechanism, a lookalike, a complication...).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions"],
+      "properties": {
+        "intro": { "description": "Optional line shown before the first question, e.g. what the attending says after hearing the presentation.", "type": "string" },
+        "questions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/presentQuestion" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "level": { "enum": ["step1", "step2"] },
+    "kind": {
+      "description": "Question type (shown above the question; the scoring config can weight types differently).",
+      "enum": ["diagnosis", "test", "management", "synthesis", "mechanism", "complication", "lookalike", "pharmacology"]
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skin": { "$ref": "#/$defs/color" },
+        "hair": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style": { "enum": ["short", "long", "bun", "buzz"] },
+            "color": { "$ref": "#/$defs/color" }
+          }
+        },
+        "shirt": { "$ref": "#/$defs/color" },
+        "pants": { "$ref": "#/$defs/color" },
+        "shoes": { "$ref": "#/$defs/color" },
+        "coat": { "enum": ["short", "long", "none"] }
+      }
+    },
+    "vitals": {
+      "description": "Only the vitals that are new or changed. bp is \"systolic/diastolic\".",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temp": { "description": "degrees C", "type": "number", "minimum": 25, "maximum": 45 },
+        "hr": { "type": "number", "minimum": 0, "maximum": 300 },
+        "bp": { "type": "string", "pattern": "^\\d{2,3}/\\d{2,3}$" },
+        "rr": { "type": "number", "minimum": 0, "maximum": 80 },
+        "spo2": { "type": "number", "minimum": 30, "maximum": 100 },
+        "o2": { "description": "Oxygen the patient is on, e.g. \"2 L nasal cannula\"; room air if absent.", "type": "string" },
+        "weight": { "description": "kg", "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "labPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "values"],
+      "properties": {
+        "title": { "type": "string" },
+        "values": {
+          "description": "analyte id (content/catalog/labs.json) -> number or text",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": ["number", "string"] }
+        },
+        "calc": {
+          "description": "Calculated values to add (ids from labs.json 'calculated').",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "reveal": {
+      "description": "New information at one point of the case (the opening, or what an answered question leads to).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": { "description": "Story wording, e.g. \"6 hours later\".", "type": "string" },
+        "at": { "description": "Short Chart column label, e.g. \"Hour 7\".", "type": "string" },
+        "text": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "exam": {
+          "description": "exam system id (content/catalog/exam.json) -> finding",
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "vitals": { "$ref": "#/$defs/vitals" },
+        "labs": { "type": "array", "items": { "$ref": "#/$defs/labPanel" } },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "result"],
+            "properties": {
+              "id": { "description": "test id from content/catalog/tests.json", "type": "string" },
+              "name": { "description": "Optional name to show instead of the catalog name.", "type": "string" },
+              "result": { "type": "string" }
+            }
+          }
+        },
+        "findings": {
+          "description": "Visible findings from now on (replaces the previous list); ids from content/catalog/findings.json.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "mood": { "enum": ["unwell", "neutral"] }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "why"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "why": { "description": "Why this option is right or wrong; shown after answering.", "type": "string", "minLength": 1 },
+        "correct": { "const": true },
+        "harmful": {
+          "description": "Wrong option that would harm the patient. Choosing it costs the extra penalty in content/scoring.json.",
+          "const": true
+        }
+      },
+      "not": { "required": ["correct", "harmful"] }
+    },
+    "questionBase": {
+      "type": "object",
+      "required": ["id", "kind", "level", "ask", "options", "keyPoint"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "level": { "$ref": "#/$defs/level" },
+        "topicId": { "$ref": "#/$defs/slug" },
+        "ask": { "type": "string", "minLength": 5 },
+        "options": {
+          "description": "4-6 options, shown as A, B, C... in this order. Exactly one has correct: true.",
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/option" },
+          "contains": { "required": ["correct"] },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "keyPoint": { "type": "string", "minLength": 5 }
+      }
+    },
+    "caseQuestion": {
+      "allOf": [{ "$ref": "#/$defs/questionBase" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "reveal": { "$ref": "#/$defs/reveal" }
+      }
+    },
+    "presentQuestion": {
+      "allOf": [{ "$ref": "#/$defs/questionBase" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "lead": { "description": "Optional line from the attending before this question.", "type": "string" }
+      }
+    }
+  }
+}

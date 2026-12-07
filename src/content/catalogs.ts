@@ -1,11 +1,12 @@
 // Types + loading for the shared catalogs (content/catalog/*.json) and case files (content/cases/**).
-// Draft shapes for M2; M3 turns them into a JSON Schema with a validator.
+// The case shape is formalized in content/schema/case.schema.json (checked by `npm run validate`).
 
 import labsJson from '../../content/catalog/labs.json';
 import testsJson from '../../content/catalog/tests.json';
 import examJson from '../../content/catalog/exam.json';
 import findingsJson from '../../content/catalog/findings.json';
 import type { PartialAppearance } from './index';
+import { checkCase } from './caseChecks';
 
 export type Sex = 'F' | 'M';
 
@@ -148,12 +149,22 @@ export interface Reveal {
   mood?: Mood;
 }
 
-export type QuestionKind = 'diagnosis' | 'test' | 'management' | 'synthesis' | 'mechanism';
+export type QuestionKind =
+  | 'diagnosis'
+  | 'test'
+  | 'management'
+  | 'synthesis'
+  | 'mechanism'
+  | 'complication'
+  | 'lookalike'
+  | 'pharmacology';
 
 export interface QuestionOption {
   text: string;
   why: string;
   correct?: boolean;
+  /** A wrong option that would harm the patient (costs the 'harmful' penalty in content/scoring.json). */
+  harmful?: boolean;
 }
 
 export interface CaseQuestion {
@@ -165,6 +176,14 @@ export interface CaseQuestion {
   options: QuestionOption[];
   keyPoint?: string;
   reveal?: Reveal;
+  /** Presentation questions only: a line from the attending before the question. */
+  lead?: string;
+}
+
+/** Presenting the patient to the attending: 2-3 extra questions on connected topics. */
+export interface Presentation {
+  intro?: string;
+  questions: CaseQuestion[];
 }
 
 export interface CaseFile {
@@ -185,6 +204,7 @@ export interface CaseFile {
   };
   opening: Reveal & { vitals: CaseVitals };
   questions: CaseQuestion[];
+  presentation?: Presentation;
 }
 
 // Every JSON file under content/cases/ is loaded automatically (drop a new file in, it's available).
@@ -196,61 +216,12 @@ for (const mod of Object.values(caseModules)) {
   cases[c.id] = c;
 }
 
-const KINDS: QuestionKind[] = ['diagnosis', 'test', 'management', 'synthesis', 'mechanism'];
-
-/**
- * Friendly typo check: warns in the browser console when a case mentions a lab, test, exam system or
- * finding that doesn't exist, or a question doesn't have exactly one correct option.
- * (M3 replaces this with a full schema validator.)
- */
-export function checkCase(c: CaseFile): string[] {
-  const problems: string[] = [];
-  const findingIds = new Set(findingCatalog.map((f) => f.id));
-  const vitalIds = new Set([...examCatalog.vitals.map((v) => v.id), 'o2']);
-  const checkReveal = (where: string, r: Reveal | undefined) => {
-    if (!r) return;
-    for (const id of Object.keys(r.exam ?? {})) {
-      if (!examCatalog.systems.some((s) => s.id === id)) problems.push(`${where}.exam: unknown system "${id}"`);
-    }
-    for (const id of Object.keys(r.vitals ?? {})) {
-      if (!vitalIds.has(id)) problems.push(`${where}.vitals: unknown vital "${id}"`);
-    }
-    for (const p of r.labs ?? []) {
-      for (const id of Object.keys(p.values)) {
-        if (!labCatalog.analytes[id]) problems.push(`${where}.labs "${p.title}": unknown analyte "${id}"`);
-      }
-      for (const id of p.calc ?? []) {
-        if (!labCatalog.calculated.some((d) => d.id === id)) problems.push(`${where}.labs "${p.title}": unknown calc "${id}"`);
-      }
-    }
-    for (const t of r.tests ?? []) {
-      if (!testCatalog.tests.some((x) => x.id === t.id)) problems.push(`${where}.tests: unknown test "${t.id}"`);
-    }
-    for (const id of r.findings ?? []) {
-      if (!findingIds.has(id)) problems.push(`${where}.findings: unknown finding "${id}"`);
-    }
-  };
-  checkReveal('opening', c.opening);
-  if (c.questions.length < 5 || c.questions.length > 7) problems.push(`has ${c.questions.length} questions (aim for 5-7)`);
-  const seen = new Set<string>();
-  for (const q of c.questions) {
-    if (seen.has(q.id)) problems.push(`question id "${q.id}" is used twice`);
-    seen.add(q.id);
-    if (!KINDS.includes(q.kind)) problems.push(`${q.id}: unknown kind "${q.kind}"`);
-    const correct = q.options.filter((o) => o.correct).length;
-    if (correct !== 1) problems.push(`${q.id}: has ${correct} correct options (needs exactly 1)`);
-    if (q.options.length < 4 || q.options.length > 6) problems.push(`${q.id}: has ${q.options.length} options (use 4-6)`);
-    q.options.forEach((o, i) => {
-      if (!o.why) problems.push(`${q.id}: option ${String.fromCharCode(65 + i)} has no "why"`);
-    });
-    checkReveal(q.id, q.reveal);
-  }
-  return problems;
-}
-
 if (import.meta.env.DEV) {
+  // Same checks as `npm run validate` (minus the schema), shown in the browser console while developing.
+  const catalogs = { labs: labCatalog, tests: testCatalog, exam: examCatalog, findings: findingCatalog };
   for (const c of Object.values(cases)) {
-    const problems = checkCase(c);
-    if (problems.length) console.warn(`Case ${c.id} has problems:\n- ${problems.join('\n- ')}`);
+    const { errors, warnings } = checkCase(c, catalogs);
+    if (errors.length) console.error(`Case ${c.id} has problems:\n- ${errors.join('\n- ')}`);
+    if (warnings.length) console.warn(`Case ${c.id} could be better:\n- ${warnings.join('\n- ')}`);
   }
 }
