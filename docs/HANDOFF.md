@@ -1,66 +1,53 @@
 # Handoff
 
-## Last session (2026-12-07): M3 case engine + Rooms 1 and 3 written
-A full shift now plays end to end: greet Dr. Hale, see all three patients (each a 7-question case), walk
-back and present each one to her (3 extra questions per patient), then a shift summary with a CES per
-patient, the shift CES and a shelf-style grade. Tested in the browser: all 3 cases, wrong, right and
-harmful answers, presenting, leaving midway, the summary, no console errors. Committed, **not pushed**
-(each push redeploys the public site, so ask the designer first).
+## Last session (2026-12-07): elevator, 7 hospital floors, 10-patient shifts
+The game now has one floor per shelf exam, connected by an elevator: Family Medicine (1), Pediatrics (2),
+OB/GYN (3), Surgery (4), Internal Medicine (5, start), Neurology (6), Psychiatry (7). Each floor has its
+own layout and tiles, its own attending, an elevator and 10 beds. Checking in with the attending starts
+a 10-patient shift drawn from that floor's case pool; the student can end a shift early. Only IM has
+cases so far (3), so IM shifts are 3 real patients + 7 "case coming soon"; other floors show 10
+placeholders. Committed, **not pushed** (each push redeploys the public site, so ask the designer first).
 
 **How it fits together**
-- `content/schema/case.schema.json`: the case shape (JSON Schema 2020-12). `npm run validate`
-  (`scripts/validate.ts`, Node runs TypeScript directly) checks every case against it, then the
-  cross-references in `src/content/caseChecks.ts` (catalog ids, option letters named in text, answer
-  position and longest-answer patterns), shift files and `coverage.csv`. `npm run build` runs it first.
-  The same `checkCase` prints problems in the dev console.
-- `content/scoring.json` + `src/systems/scoring.ts`: points per correct answer (per question type),
-  wrong-answer and `harmful`-option points, presentation points, grade thresholds. Patient CES = earned /
-  possible x 100; shift CES = average. Points are stored on each answer (`QuestionResult.points`).
-- `src/systems/EncounterState.ts`: two tracks per patient, `case` and `present` (each `{ step, results }`).
-- Presenting reuses the encounter screen: `EncounterScene` / `EncounterView` take `track: 'present'`;
-  the left shows the attending (floor sprite scaled up) and how the case went; Chart still works.
-  `panels.ts` has `presentFinishedPanel`; the verdict line shows the points change and running total.
-- `src/scenes/FloorScene.ts` (was `ImFloorScene`): generic. `scene.start('Floor', { shiftId })`; the map
-  is `shift.floor`, the attending's lines come from `content/dialogue/<attending.dialogue>.json`
-  (keys: greeting, reminder, presentAsk, presentResume, afterPresent, allPresented, summaryAgain).
-  All shift and dialogue files are loaded by glob (`src/content/index.ts`: `shifts`, `attendingDialogue()`).
-  `settings.startShift` picks the first shift. A new floor = map + shift file + dialogue file, no code.
-- `src/systems/ShiftState.ts`: caseFinished / presented / readyToPresent / allPresented, and
-  `computeResult()` (kept in `state.result`, in memory until M5).
-- `src/systems/encounter.ts`: `runOverScene(floor, key, data)` pauses the floor + HUD and runs a scene
-  on top (used by the encounter and `SummaryScene`).
-- New findings: `leg-swelling-left` (one swollen leg, DVT) and `heparin-drip` (pump, blue label).
-
-**Content**
-- Room 1: `im-pe-01`, Mr. Tomas Reyes, 58: PE from a left-leg DVT 5 weeks after surgery, becomes
-  high-risk (shock -> alteplase). Presentation: HIT, thrombophilia testing, warfarin skin necrosis.
-- Room 2: `im-dka-01` now has `harmful` marks and presentation questions (saline hyperchloremic
-  acidosis, how glargine lasts, euglycemic DKA on an SGLT2 inhibitor).
-- Room 3: `im-pancreatitis-01`, Mrs. Ruth Calloway, 76: gallstone pancreatitis -> cholangitis on day 2
-  (antibiotics + ERCP) -> same-admission cholecystectomy. Presentation: pseudocyst, zymogen activation,
-  chronic pancreatitis.
-- Both new cases were written by a `case-author` agent and checked by an independent `case-reviewer`:
-  nothing unsafe. Applied: PE sPESI step and heart-rate fix, Wells total, shorter options where the
-  correct one was longest, heparin pump instead of a fluid bag, extra `harmful` marks, V/Q / A-a /
-  respiratory-alkalosis sentence; pancreatitis exam fix (sitting forward), lower calcium so
-  saponification is the single best answer, ERCP-timing wording, ALT > 150 gallstone pearl, more findings.
-  Not done (nice-to-haves): DVT duplex mention, apixaban dosing, a magnesium level, swapping a lower-yield
-  pancreatitis question for an etiology/severity one.
-- `content/topic-index.csv` (local only, git-ignored; rebuild with `npm run topic-index -- "<db folder>"`) and `content/coverage.csv`
-  (`npm run coverage`).
-
-**Agents**: `case-author` and `case-reviewer` are in `.claude/agents/`.
+- A floor = `content/floors/<id>.json` (name, level, accent colour, case pool = `rotation`, attending)
+  + `content/dialogue/<id>-attending.json` + a map built by `scripts/floors/<id>.mjs`.
+  `content/floors/elevator.json` lists the floors in the elevator. How to add one: `docs/FLOORS.md`.
+- Map scripts use the floor kit (`scripts/lib/floor-kit.mjs`: rooms, doors, elevator, beds, spawns,
+  shading, write) and `scripts/lib/pixels.mjs` (palette, drawing, PNG). Each floor's own tiles live in
+  its own sheet `public/assets/tiles/<id>-props.png` (tile numbers from 513); the shared sheets
+  (`hospital-structure`, `hospital-props`, from `scripts/tile-catalog.mjs`) are append-only and start
+  at fixed numbers (1, 257). `npm run maps` rebuilds every tileset and map.
+- `scripts/lib/map-check.mjs` checks every map (10 beds numbered 1-10 with place labels, elevator,
+  start/arrival spawns, attending, everything reachable from the elevator). It runs when a map is
+  written and in `npm run validate` (which also checks floor configs and dialogue keys).
+  `node scripts/render-map.mjs <id> <out.png> [scale]` draws a whole map to a PNG.
+- `src/scenes/FloorScene.ts` runs every floor (`scene.start('Floor', { floorId, arrival })`). It loads
+  the map, then the tilesets the map names. Talking to the attending: first meeting = greeting + shift
+  start; during a shift = present (choice: present / end early / not now) or reminder (choice: keep
+  working / end early, then a confirmation); no shift = "start a shift / see last summary / not now".
+- `src/systems/casePool.ts`: `poolFor(floor)`, `pickCases` (unseen first, no repeats), `drawShift`
+  (cases into random beds, placeholders from `content/characters/placeholder-patients.json`),
+  `CaseHistory` (seen case ids; `toJSON`/`load` for M5). A case counts as seen when its patient is
+  first talked to.
+- `src/systems/progress.ts`: everything kept between floors: the case history and, per floor, met
+  attending, shift count, the current/last `ShiftState`, past results. Riding away mid-shift keeps it.
+- `src/systems/ShiftState.ts`: only patients with a case count; `finish(endedEarly)` grades finished
+  patients (partly presented ones on the questions answered; `caseScore(..., presentCount)`).
+- `src/scenes/ElevatorScene.ts`: the floor menu (DOM overlay): Up/Down, number keys, Enter, Esc.
+- `DialogueBox.choose(lines, options, cancelIndex)`: answers shown next to the last line.
+- `PatientInfo` now has `bed` + `place` ("Room 4", "Room 2B", "Exam 3"); shift files are gone.
 
 **Testing notes**
-- In dev, `window.game` is the Phaser game. `game.scene.getScene('Floor')` is the floor; its private
-  `talkToAttending()` runs a talk with Dr. Hale; `hud.dialogue.advance()` moves dialogue on. Open an
-  encounter with `(await import('/src/systems/encounter.ts')).startEncounter({ scene, dialogue:
-  scene.hud.dialogue, patient, attending: scene.shift.attending, state: scene.state.encounterFor(patient) })`
-  (add `track: 'present'` to present).
+- In dev, `window.game` is the Phaser game; `game.scene.getScene('Floor')` is the floor. Its private
+  `talkToAttending()` runs a talk; the dialogue box is `floor.hud.dialogue` (`advance()`, and while
+  answers are showing, `select(i)` then `advance()`).
 - When the browser pane is hidden the game runs at 1-15 fps: transitions take several seconds.
+- Another session's dev server may already hold port 5173; the browser pane can open it directly.
 
 ## Next
-- Designer decisions: points per question type (all 10 now), wrong = 0 / harmful = -5, presentation
-  points counted in the total (not a bonus); should leaving a case midway count as "seen"?
-- Elevator and other floors (another session): reuse `FloorScene` with a new shift file.
-- M5: save `ShiftState` (encounters + result) and the character creator.
+- Designer: play the floors; decide whether opening a case and leaving counts as "seen" (now: yes).
+- M7 case pools (batches of ~10 per floor with `case-author` / `case-reviewer`): targets IM 60, Peds 40,
+  others 30; launch goal 20 per floor.
+- M5: save `progress` (case history + floor shifts) and the character creator.
+- Small: the `case-author` agent description still asks for a "room/patient"; cases now go to a floor's
+  pool and beds are drawn at random, so it only needs the rotation and patient.

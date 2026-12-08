@@ -33,6 +33,13 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] `case-author` and `case-reviewer` agent definitions (`.claude/agents/`)
 - [x] First 3 IM cases written, reviewed, playable (DKA, pulmonary embolism, gallstone pancreatitis + cholangitis)
 
+## M4.5 — Hospital floors
+- [x] Elevator with a floor-select menu; break room next to the IM workroom
+- [x] Data-driven floors (`content/floors/<id>.json` + map script with its own tileset; `docs/FLOORS.md`)
+- [x] 10-bed shifts drawn from each floor's case pool (unseen cases first), placeholders for empty beds
+- [x] End shift early with a partial grade
+- [x] Floors: IM (converted), Surgery (template), OB/GYN, Psychiatry, Neurology, Pediatrics, Family Medicine
+
 ## M5 — Player
 - [ ] Character creator (skin tone, hair, clothes) with layered sprites
 - [ ] Local save/load + save-code export/import
@@ -40,8 +47,16 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 ## M6 — Art pass
 - [ ] Sprites/tiles based on the designer's sketches
 
+## M7 — Case pools (content, in batches)
+Batches of ~10 cases per floor: `case-author` drafts from target topics, `case-reviewer` checks,
+fix, designer spot-checks, `npm run coverage`. Targets: IM 60, Peds 40, OB/GYN 30, Surgery 30,
+Psych 30, Neuro 30, FM 30; launch goal 20 per floor. New findings/catalog entries as cases need them.
+- [ ] Batch 1: 10 per floor (IM: 7 more to reach 10)
+- [ ] Batch 2: 20 per floor (launch goal)
+- [ ] Batch 3+: up to the targets (IM and Peds first)
+
 ## Later
-- Remaining rotations (Surgery, OB/GYN, Psych, Neuro, Peds, FM) and the campus map
+- A campus map outside the hospital (optional)
 - Disease Index, shelf grades + transcript
 - Side characters and storyline
 - Mini-games

@@ -11,14 +11,16 @@ Audience: the public, played from a shared link. Original art, characters and st
 
 ## 1. Core loop
 
-1. Walk the campus and enter a department building.
-2. Start a **shift**: the attending assigns patients in rooms on that floor.
+1. Ride the hospital elevator to a floor: one floor per shelf exam (section 6).
+2. Check in with that floor's attending to start a **shift**: 10 patients are drawn from the floor's
+   case pool and put in its 10 beds (section 6a).
 3. Walk to each room and talk to the patient. The first time, a **battle-style transition** plays
    (screen flash + wipe), then the **Encounter Screen** opens.
 4. Work through the case as a series of NBME-style questions (diagnosis, tests, management, new
    information); the patient and results change as the case moves on.
 5. Return to the attending to **present** each patient and receive feedback + a debrief.
-6. Shift ends: **Clinical Evaluation Score** for the shift. Shifts roll up into a **shelf-style grade**.
+6. Shift ends (all patients presented, or **ended early**): **Clinical Evaluation Score** for the shift.
+   Shifts roll up into a **shelf-style grade**.
 
 ## 2. Encounter Screen
 
@@ -60,7 +62,8 @@ Layout:
    visible, so they appear, change and resolve as the case moves on.
 8. **Results are recorded** per question (chosen option, correct or not, question type, Step level,
    topic, order, points) and scored (section 3).
-9. Patients without a case file yet show a short "case coming soon" note.
+9. Patients without a case file yet ("case coming soon" placeholders that fill empty beds) show a short
+   note. They have no "!" marker and don't count toward the shift.
 
 Design rules:
 - **No time limits.**
@@ -83,7 +86,10 @@ Scored from each patient's recorded answers. All numbers live in `content/scorin
   Setting `presentation.asBonus` to true makes presentation points extra instead of part of the total.
 - After every answer the verdict line shows the change ("+10 points", "0 points", "-5 points") and the
   running "X of Y points so far"; the left panel shows "Points earned / possible". Tone stays neutral.
-- **Shift CES** = average of the shift's patients. **Grade** from the shift CES:
+- **Shift CES** = average of the shift's patients.
+- **Ending a shift early**: only patients whose case is finished are graded. A finished patient who
+  wasn't (fully) presented is scored on the case questions plus the presentation questions answered.
+  Unfinished patients are listed as not counted. If none are finished, the shift has no grade. **Grade** from the shift CES:
   **Honors >= 90 · High Pass 80-89 · Pass 65-79 · Fail < 65** (thresholds in `scoring.json`).
 - The shift summary screen appears after the last patient is presented. The result is kept in memory
   (saving is M5). Later: rotation grade from the average of its shifts.
@@ -91,7 +97,7 @@ Scored from each patient's recorded answers. All numbers live in `content/scorin
 ## 4. Presenting to the attending
 
 After finishing a patient's case, the player walks back to the workroom and talks to the attending
-(Dr. Hale), who has a "!" over her head while someone is ready to present. Presenting opens the same
+(Dr. Hale), who has a "!" over her head while someone is ready to present. The attending offers a choice first (present now, end the shift early, not now). Presenting opens the same
 screen as the encounter: the attending on the left, then 2-3 extra NBME-style questions on high-yield
 topics connected to the case that the case itself did not test (a drug mechanism, a lookalike, a
 complication), each with explanations and a key point. The Chart stays available. Leaving midway keeps
@@ -109,11 +115,31 @@ CES per patient, shift CES and grade.
 
 ## 6. World
 
-- Hospital campus with one building per rotation: **Internal Medicine, Surgery, OB/GYN, Psychiatry,
-  Neurology, Pediatrics, Family Medicine**. All are open to explore from the start.
-- First playable area: **the IM inpatient floor** — player, IM attending, 3 patient rooms.
+- One hospital building with **one floor per shelf exam**, connected by an **elevator** (a floor-select
+  menu; number keys pick a floor). All floors are open from the start. Floors (level · look):
+  1 **Family Medicine** (outpatient clinic) · 2 **Pediatrics** (colourful pediatric ward) ·
+  3 **OB/GYN** (labor & delivery and postpartum) · 4 **Surgery** (post-op ward next to the ORs) ·
+  5 **Internal Medicine** (inpatient ward; the game starts here) · 6 **Neurology** (stroke/neuro unit) ·
+  7 **Psychiatry** (inpatient psychiatric unit).
+- Every floor has its own layout and look (own tiles), its own attending in a workroom (or equivalent),
+  an elevator and **10 patient beds**. The IM floor also has a break room next to the workroom.
+- How a floor is built: `docs/FLOORS.md`. One floor = a map + `content/floors/<id>.json` + the
+  attending's lines; all floors share the same game code.
 - Later: side characters (residents, nurses, classmates), a storyline across the year, mini-games
-  (e.g., suturing, ECG reading, ultrasound).
+  (e.g., suturing, ECG reading, ultrasound), maybe a campus map outside the hospital.
+
+### 6a. Shifts and case pools (designer, 2026-12-07)
+- Each floor has a **case pool**: every case in `content/cases/<floor>/`.
+- Checking in with the attending starts a shift: **10 patients drawn at random** from the pool, no
+  repeats within a shift. The game remembers which cases the student has already opened and **draws
+  unseen cases first**; seen cases repeat only once the pool is used up. Beds left over get "case
+  coming soon" placeholders.
+- A full shift is long (~80-100 questions), so the student can **end the shift early** by talking to
+  the attending (who confirms first); the grade then covers the patients actually finished.
+- Leaving a floor mid-shift keeps that shift; coming back resumes it. After a shift ends the attending
+  offers a new one (and the last summary).
+- **Pool targets** (filled in batches later; `docs/ROADMAP.md` M7): IM 60, Peds 40, OB/GYN 30,
+  Surgery 30, Psych 30, Neuro 30, FM 30. **Launch goal: 20 per floor.**
 
 ## 7. Player character
 
@@ -127,6 +153,10 @@ combine freely.
 - Shelf-style grades per rotation; a transcript screen.
 
 ## 9. Saving
+
+What to save (all in memory now, kept in `src/systems/progress.ts`): which cases have been seen
+(`CaseHistory.toJSON()`), and per floor: met the attending, shifts started, the current shift
+(patients + every encounter's answers) and past shift results.
 
 - **Local save** in the browser (automatic). Players can close the tab and continue later **on the same
   browser and device**. It is lost if they clear site data or switch devices.
