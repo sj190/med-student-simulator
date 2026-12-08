@@ -1,0 +1,720 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-siadh-01",
+  "status": "draft",
+  "title": "SIADH from small cell lung cancer: seizure, hypertonic saline and a safe correction rate",
+  "rotation": "im",
+  "guideline": "US expert panel recommendations on the diagnosis, evaluation and treatment of hyponatremia (2013) with the European clinical practice guideline on hyponatremia (2014); NCCN Guidelines for Small Cell Lung Cancer (2025)",
+  "topics": [
+    {
+      "topicId": "syndrome-of-inappropriate-adh",
+      "name": "SIADH: diagnostic criteria (hypotonic, concentrated urine, urine sodium high, euvolemic, normal thyroid and adrenal function) and fluid restriction",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Work-up of hyponatremia: serum osmolality, urine osmolality, urine sodium and volume status",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Severe symptoms (seizure, obtundation): 100 mL boluses of 3% saline; why 0.9% saline can worsen SIADH",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Correction limits (8 mEq/L per 24 h in high-risk patients) and re-lowering with 5% dextrose and desmopressin after overcorrection",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Osmotic demyelination: loss of brain osmolytes during adaptation, then cell shrinkage with rapid correction",
+      "level": "step1"
+    },
+    {
+      "topicId": "adrenal-insufficiency",
+      "name": "Exclude adrenal insufficiency and hypothyroidism before diagnosing SIADH",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer",
+      "name": "Small cell lung cancer: central mass in a smoker, ectopic ADH, diagnosis and staging by bronchoscopy with endobronchial ultrasound",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypercalcemia-of-malignancy",
+      "name": "PTHrP from squamous cell lung cancer",
+      "level": "step1"
+    },
+    {
+      "topicId": "superior-vena-cava-syndrome",
+      "name": "SVC syndrome: tissue diagnosis first unless there are life-threatening symptoms",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-polydipsia",
+      "name": "Primary polydipsia: maximally dilute urine, lookalike of SIADH",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Walter Brennan",
+    "age": 66,
+    "sex": "M",
+    "weightKg": 72,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My wife says I'm not making sense today. My head's been pounding for three days and I can't keep food down.",
+    "afterEncounter": "My head is clear again. I want to hear straight what the scan shows."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 66-year-old man is brought to the emergency department at 9 AM by his wife. For 3 days he has had a dull headache, nausea and almost no appetite, and he vomited once yesterday. He has eaten little more than crackers and tea for 3 days. This morning he could not work out how to use the coffee maker he has used for years and kept asking what day it was.",
+      "He is a retired tool-and-die maker who still repairs engines in his garage. He has smoked about a pack a day since age 16 (about 50 pack-years). For 2 months he has had a dry cough, once with a streak of blood, and he has lost 6 kg over 3 months without trying. He takes amlodipine for high blood pressure. He takes no diuretics, antidepressants or seizure medicines, and he rarely drinks alcohol.",
+      "His blood pressure and heart rate do not change when he stands. A basic metabolic panel drawn at triage is back."
+    ],
+    "exam": {
+      "general": "Thin, tired-looking man. Awake but slow to answer.",
+      "heent": "Moist mucous membranes.",
+      "cardio": "Regular rhythm, no murmurs. Jugular venous pressure normal. Capillary refill under 2 seconds.",
+      "pulm": "Decreased breath sounds and a faint wheeze over the right upper chest.",
+      "abdomen": "Soft, not tender. No enlarged liver, no ascites.",
+      "extremities": "No edema. Nicotine stains on the right index and middle fingers.",
+      "neuro": "Oriented to person and place but not to date. Unsteady when walking. Strength, sensation and reflexes normal. No focal deficits."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 82,
+      "bp": "134/80",
+      "rr": 16,
+      "spo2": 95,
+      "weight": 72
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 118,
+          "k": 3.1,
+          "cl": 84,
+          "hco3": 25,
+          "bun": 8,
+          "cr": 0.7,
+          "glu": 104,
+          "ca": 9.4
+        },
+        "calc": [
+          "ag",
+          "osm-calc"
+        ]
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 8.6,
+          "hgb": 12.8,
+          "hct": 38,
+          "plt": 372
+        }
+      }
+    ],
+    "findings": [
+      "thin-wasted",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-hyponatremia-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hyponatremia",
+      "ask": "Which of the following is the most appropriate next step in evaluating his low sodium?",
+      "options": [
+        {
+          "text": "Lipid panel and serum protein electrophoresis",
+          "why": "Very high triglycerides or paraproteins can make sodium look falsely low (pseudohyponatremia), but the serum osmolality is normal in that case. Measuring osmolality answers that question first, and nothing in his story suggests either problem."
+        },
+        {
+          "text": "Serum osmolality, urine osmolality and urine sodium",
+          "correct": true,
+          "why": "These three results sort out almost every case. Serum osmolality confirms the hyponatremia is truly hypotonic. Urine osmolality shows whether ADH is acting (over 100 mOsm/kg means the kidney is holding water). Urine sodium, read with the exam, separates low effective blood volume (under 30 mEq/L) from SIADH and salt-wasting causes. Send them before any fluids or drugs are given, because treatment changes the urine."
+        },
+        {
+          "text": "Water deprivation test with desmopressin",
+          "why": "This test is for high sodium with dilute urine (diabetes insipidus). Withholding water cannot clarify hyponatremia and is not done in a confused patient with a sodium of 118.",
+          "harmful": true
+        },
+        {
+          "text": "Plasma antidiuretic hormone (vasopressin) level",
+          "why": "ADH assays are slow, hard to interpret and not needed: a concentrated urine in the face of a low serum osmolality already shows that ADH is acting."
+        },
+        {
+          "text": "24-hour urine collection for sodium and creatinine",
+          "why": "A timed collection delays the answer by a day. A spot urine sodium and osmolality give the information needed now."
+        }
+      ],
+      "keyPoint": "Hyponatremia work-up: serum osmolality (is it hypotonic?), urine osmolality (is ADH acting?), urine sodium plus volume status (why is ADH on?). Send them before treatment.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "Blood and urine were sent before any treatment. He was given ondansetron for nausea and no IV fluids. Thyroid and cortisol levels were added to the first blood sample, drawn at 9:15 AM. A chest x-ray was taken in the department."
+        ],
+        "labs": [
+          {
+            "title": "Osmolality and urine studies",
+            "values": {
+              "sosm": 248,
+              "u-osm": 520,
+              "u-na": 72,
+              "u-k": 15
+            }
+          },
+          {
+            "title": "Other chemistry and endocrine",
+            "values": {
+              "uric": 2.2,
+              "alb": 3.6,
+              "tsh": 2.2,
+              "cortisol": 18
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Lobulated 5-6 cm mass at the right hilum with widening of the right side of the mediastinum. Lungs otherwise clear. No pleural effusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-siadh-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "syndrome-of-inappropriate-adh",
+      "ask": "Which of the following is the most likely cause of his hyponatremia?",
+      "options": [
+        {
+          "text": "Adrenal insufficiency from adrenal metastases",
+          "why": "Lung cancer can spread to the adrenals, and cortisol deficiency does raise ADH. But a cortisol of 18 ug/dL in the morning makes adrenal insufficiency very unlikely, and primary adrenal failure usually brings low blood pressure and high potassium; his pressure is normal and his potassium is low (from 3 days of poor intake, with appropriately low urine potassium)."
+        },
+        {
+          "text": "Hypovolemia from vomiting and poor intake",
+          "why": "When the circulation is low, the kidney holds on to sodium and urine sodium falls below about 30 mEq/L. His is 72, his mucous membranes are moist and he has no orthostatic change. One episode of vomiting does not make him volume depleted."
+        },
+        {
+          "text": "Syndrome of inappropriate antidiuretic hormone secretion",
+          "correct": true,
+          "why": "He meets every criterion: hypotonic serum (248 mOsm/kg), urine that is far too concentrated for that (520 mOsm/kg), urine sodium over 30 on a normal diet, normal volume on exam, normal thyroid and cortisol, and no diuretics. Low BUN and a uric acid under 4 mg/dL fit too, because mild water excess raises their clearance. A long-time smoker with weight loss and a hilar mass points to ectopic ADH from small cell lung cancer. Other common causes of SIADH are drugs (SSRIs, carbamazepine, cyclophosphamide), brain disorders (stroke, hemorrhage, meningitis), lung disease (pneumonia) and nausea, pain or surgery."
+        },
+        {
+          "text": "Primary polydipsia",
+          "why": "Drinking large amounts of water suppresses ADH, so the urine becomes maximally dilute (osmolality under 100 mOsm/kg). His urine is concentrated at 520, so ADH is active."
+        },
+        {
+          "text": "Hypothyroidism",
+          "why": "Only severe hypothyroidism, usually with other clear signs of it, lowers sodium. His TSH of 2.2 mIU/L is normal."
+        }
+      ],
+      "keyPoint": "SIADH = hypotonic hyponatremia + urine osmolality over 100 + urine sodium over 30 + euvolemia + normal thyroid and adrenal function + no diuretics. Low BUN and uric acid support it.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "While you are writing his admission orders, the nurse calls you to the room. He has had a generalized tonic-clonic seizure that stopped on its own after about 90 seconds. He is now breathing on his own but is hard to rouse and does not follow commands. Fingerstick glucose is 112 mg/dL."
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "156/90",
+          "rr": 20,
+          "spo2": 92,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Postictal. Opens eyes to a firm voice, mumbles, does not follow commands.",
+          "neuro": "Moves all four limbs. Pupils equal and reactive. Small bite mark on the side of the tongue."
+        },
+        "findings": [
+          "thin-wasted",
+          "drowsy",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q3-severe-symptoms",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyponatremia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous levetiracetam loading dose",
+          "why": "The seizure was caused by brain swelling from hyponatremia, and it has already stopped. Antiseizure drugs work poorly in this setting and do not treat the cause. Raising the sodium does. A benzodiazepine would be used only if he were still seizing."
+        },
+        {
+          "text": "Fluid restriction to under 800 mL per day",
+          "why": "Fluid restriction is the right long-term treatment for SIADH, but it raises sodium by only 1-2 mEq/L per day. After a seizure, the sodium has to rise within minutes to hours."
+        },
+        {
+          "text": "1 liter of 0.9% saline over 1 hour",
+          "why": "In SIADH the kidney handles salt normally but holds water. The 308 mOsm in a liter of normal saline leaves in about 600 mL of his concentrated urine (osmolality 520), and roughly 400 mL of water stays behind, so his sodium can fall further.",
+          "harmful": true
+        },
+        {
+          "text": "Oral tolvaptan",
+          "why": "Tolvaptan blocks the V2 receptor and lets the kidney excrete water, but it acts over hours, its effect is hard to predict, and it can overcorrect. It is not an emergency treatment and cannot be given safely to a patient who cannot swallow."
+        },
+        {
+          "text": "100 mL of 3% saline over 10 minutes",
+          "correct": true,
+          "why": "Severe symptoms (seizure, obtundation, signs of herniation) need hypertonic saline now, whatever the cause. Give a 100 mL bolus of 3% saline over 10 minutes and repeat it up to two more times, 10 minutes apart, until the symptoms improve. A rise of only 4-6 mEq/L shrinks the swollen brain enough to stop seizures. Check sodium after the boluses."
+        }
+      ],
+      "keyPoint": "Hyponatremia with severe symptoms: 100 mL of 3% saline over 10 minutes, repeated up to 3 times, aiming for a 4-6 mEq/L rise in the first hours.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "He received two 100 mL boluses of 3% saline, 10 minutes apart. Within half an hour he was awake, answering questions and following commands. He has had no further seizures. Potassium chloride, 20 mEq IV and 40 mEq by mouth, was started for his low potassium. He is admitted to the step-down unit with sodium checks every 2 hours. Part of this rise may be brief, because a seizure itself raises serum sodium for a short time."
+        ],
+        "vitals": {
+          "hr": 88,
+          "bp": "136/80",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (30 minutes after the second bolus)",
+            "values": {
+              "na": 122,
+              "k": 3.3,
+              "cl": 88,
+              "hco3": 25,
+              "bun": 8,
+              "cr": 0.7,
+              "glu": 110
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "exam": {
+          "general": "Awake and tired. Answers questions in full sentences.",
+          "neuro": "Oriented to person and place, unsure of the date. No focal deficits."
+        },
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q4-after-symptoms-resolve",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "syndrome-of-inappropriate-adh",
+      "ask": "His symptoms have improved and his sodium has risen by 4 mEq/L. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Restrict fluids to under 1 L per day",
+          "correct": true,
+          "why": "Once severe symptoms resolve, the emergency is over and the remaining correction must be slow. He is at high risk of osmotic demyelination (low potassium, poor nutrition with weight loss), so his sodium must rise no more than 8 mEq/L in any 24 hours. He has already used 4 of those 8. The 3% boluses are finished and no more are needed. Fluid restriction is the first-line treatment for SIADH, with sodium checked every 2-4 hours. His first urine (osmolality 520, urine sodium plus potassium close to his serum sodium) warned that restriction alone might not be enough, but part of that ADH came from nausea, which is now treated. If restriction fails, oral urea or salt tablets come next, then tolvaptan."
+        },
+        {
+          "text": "Start 0.9% saline at 125 mL per hour",
+          "why": "With a urine osmolality well above 300 mOsm/kg, normal saline adds more water than his kidneys can clear and can push his sodium back down.",
+          "harmful": true
+        },
+        {
+          "text": "Continue 3% saline until sodium is 130",
+          "why": "The goal of hypertonic saline is to stop severe symptoms, not to normalize sodium. Raising him from 118 to 130 in a day would exceed the safe limit and risk osmotic demyelination.",
+          "harmful": true
+        },
+        {
+          "text": "Start oral tolvaptan this afternoon",
+          "why": "Tolvaptan is a second-line option when fluid restriction fails. It should not be started within hours of hypertonic saline, because the two together can raise sodium too fast; it is started in hospital with close sodium checks."
+        },
+        {
+          "text": "Start oral demeclocycline this afternoon",
+          "why": "Demeclocycline, a tetracycline, causes a mild nephrogenic diabetes insipidus that helps chronic SIADH. It takes days to work, can harm the kidneys, and is reserved for patients in whom fluid restriction is not enough."
+        }
+      ],
+      "keyPoint": "After severe symptoms stop, stop 3% saline and switch to fluid restriction. Limit the rise to 8 mEq/L in any 24 hours in high-risk patients (sodium 105 or less, low potassium, malnutrition, alcohol use disorder, advanced liver disease).",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 8",
+        "text": [
+          "His nausea has gone and he ate lunch and a bowl of soup. He has had 80 mEq of potassium chloride in total. The nurse reports that he has passed 1,400 mL of urine in the last 4 hours, much more than earlier in the day. The 5 PM results are back."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 78,
+          "bp": "130/78"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 127,
+              "k": 3.9,
+              "cl": 94,
+              "hco3": 25,
+              "bun": 7,
+              "cr": 0.7,
+              "glu": 121
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Urine studies",
+            "values": {
+              "u-osm": 160,
+              "u-na": 45
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, talking easily.",
+          "neuro": "Oriented to person, place and date. No focal deficits."
+        },
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-overcorrection",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyponatremia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue fluid restriction and recheck sodium in 6 hours",
+          "why": "His sodium has already risen 9 mEq/L in 8 hours, past his 24-hour limit of 8, and dilute urine is still pouring out. Waiting lets it climb further. The limit has to be defended now, not at the next check.",
+          "harmful": true
+        },
+        {
+          "text": "Give intravenous furosemide 20 mg",
+          "why": "A loop diuretic makes the kidney excrete even more free water, so it would raise his sodium further. It is used in chronic SIADH, not in overcorrection.",
+          "harmful": true
+        },
+        {
+          "text": "Give the first dose of oral tolvaptan",
+          "why": "Tolvaptan blocks ADH and increases water excretion, which is exactly what is already happening too fast.",
+          "harmful": true
+        },
+        {
+          "text": "Give intravenous 5% dextrose in water and desmopressin",
+          "correct": true,
+          "why": "This is overcorrection in a high-risk patient. Part of his ADH release came from nausea and the stress of the seizure; with those gone, his urine became dilute (osmolality 160) and he is losing water fast. The potassium he was given also raises sodium, because cells take up potassium in exchange for sodium. The tumor still makes some ADH, which is why his urine is 160 and not under 100; the extra ADH from nausea is what made it 520 this morning. The salt in his soup and the 3% saline also gave his kidneys solute to excrete, which carries water out with it. Desmopressin (about 2-4 micrograms IV every 6-8 hours) stops the water loss, and 5% dextrose (free water once the glucose is used, about 3 mL/kg per hour) brings sodium back to 126 or below, within his 8 mEq/L limit. Recheck sodium every 1-2 hours. (The 2014 European guideline allows 10 mEq/L in the first 24 hours; the US limit for high-risk patients is 8.)"
+        },
+        {
+          "text": "Stop the potassium and recheck sodium in 4 hours",
+          "harmful": true,
+          "why": "Potassium replacement did add to the rise, and his potassium is now normal. But stopping it does nothing about the ongoing loss of dilute urine, and the sodium is already over the limit."
+        }
+      ],
+      "keyPoint": "Sodium over the 24-hour limit, or rising fast with dilute urine: give desmopressin to stop the water loss and 5% dextrose to bring sodium back under the limit. Potassium given also raises sodium.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Hour 24",
+        "text": [
+          "He received 2 micrograms of IV desmopressin and 5% dextrose in water at about 200 mL per hour. His urine output fell to 60 mL per hour within 2 hours. Sodium was 126 at 7 PM and 125 at 11 PM, and the infusion was stopped. This morning, 24 hours after arrival, his sodium is 125: a rise of 7 mEq/L over the first day. Desmopressin has been stopped, and fluid restriction to 1 L per day continues with a goal rise of 4-6 mEq/L per day.",
+          "A CT scan of the chest was done overnight."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "128/76",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 125,
+              "k": 4.1,
+              "cl": 92,
+              "hco3": 25,
+              "bun": 7,
+              "cr": 0.7,
+              "glu": 98
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-chest",
+            "result": "5.8 cm right hilar mass narrowing the right upper lobe bronchus. Bulky right paratracheal and subcarinal lymph nodes, up to 3 cm. The superior vena cava is narrowed but open. No other lung nodules and no pleural effusion. Adrenal glands and liver in the upper abdomen appear normal."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-osmotic-demyelination",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hyponatremia",
+      "ask": "The resident explains why the team was strict about his correction limit. Which of the following best explains how a rapid rise in serum sodium injures the brain in chronic hyponatremia?",
+      "options": [
+        {
+          "text": "Water moves into brain cells and causes cerebral edema",
+          "why": "This is what a falling sodium does, and it is why his seizure happened. A rapid rise does the opposite: it pulls water out of brain cells."
+        },
+        {
+          "text": "Adapted brain cells cannot regain lost osmolytes fast enough, so they shrink",
+          "correct": true,
+          "why": "Over 48 hours or more of hyponatremia, brain cells protect themselves from swelling by exporting potassium, chloride and organic osmolytes such as myo-inositol, glutamine and taurine. These solutes are taken back only slowly. If serum sodium rises quickly, water leaves the cells faster than the solutes return; astrocytes and oligodendrocytes shrink and are injured, and myelin breaks down, classically in the central pons. Signs appear 2-6 days later: difficulty speaking and swallowing, weakness of all four limbs, and at worst a locked-in state."
+        },
+        {
+          "text": "Antibodies made against the tumor attack myelin proteins",
+          "why": "Small cell cancer can cause antibody-mediated paraneoplastic syndromes (for example anti-Hu encephalitis or cerebellar degeneration), but they are not caused by the speed of sodium correction."
+        },
+        {
+          "text": "Chloride from hypertonic saline causes an acidosis that damages myelin",
+          "why": "Large volumes of saline can cause a mild normal-gap acidosis, but acidosis does not cause demyelination. He received only 200 mL of 3% saline."
+        },
+        {
+          "text": "Central pontine infarction from a fall in cerebral blood flow",
+          "why": "A pontine stroke can also cause a locked-in state, but it is a sudden vascular event. Raising sodium does not lower blood flow to the brain stem; the injury in osmotic demyelination is to glia and myelin, not from ischemia."
+        }
+      ],
+      "keyPoint": "Osmotic demyelination: brain cells adapted to chronic hyponatremia by shedding osmolytes shrink when sodium rises too fast. Signs come 2-6 days later (dysarthria, dysphagia, quadriparesis, locked-in state).",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "On fluid restriction alone his sodium rose to 128 on day 2 and 130 today, a slow rise of a few mEq/L a day. His speech, swallowing and strength have been checked twice a day and remain normal. He walks the hallway with his wife and asks for a plain answer about the mass. The pulmonology team comes to plan a tissue diagnosis."
+        ],
+        "vitals": {
+          "temp": 36.6,
+          "hr": 72,
+          "bp": "128/74"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 130,
+              "k": 4.2,
+              "cl": 96,
+              "hco3": 25,
+              "bun": 9,
+              "cr": 0.8,
+              "glu": 96
+            }
+          }
+        ],
+        "exam": {
+          "general": "Alert and comfortable.",
+          "neuro": "Fully oriented. Speech clear, swallows water without coughing. Strength normal in all four limbs. Walks steadily."
+        },
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q7-lung-mass-diagnosis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lung-cancer",
+      "ask": "Which of the following is the most appropriate next step to establish the diagnosis of the lung mass?",
+      "options": [
+        {
+          "text": "Cytology of three morning sputum samples",
+          "why": "Sputum cytology is noninvasive but often misses the diagnosis, and even when positive it gives no information about the lymph nodes. A negative result would still need a biopsy."
+        },
+        {
+          "text": "PET-CT scan of the whole body",
+          "why": "PET-CT helps stage lung cancer but cannot tell what kind of tumor it is. Tissue is still needed, and treatment depends on the type."
+        },
+        {
+          "text": "CT-guided needle biopsy through the chest wall",
+          "why": "Needle biopsy through the chest wall suits peripheral nodules. His mass sits at the hilum next to large vessels and airways, where this approach is riskier and less likely to succeed than sampling from inside the airway."
+        },
+        {
+          "text": "Right upper lobectomy with lymph node dissection",
+          "why": "Surgery without a diagnosis is not appropriate, and with bulky mediastinal nodes he would not be a surgical candidate for most lung cancers, and almost never for small cell cancer.",
+          "harmful": true
+        },
+        {
+          "text": "Bronchoscopy with ultrasound-guided needle biopsy of the nodes",
+          "correct": true,
+          "why": "For a central mass with enlarged mediastinal nodes, bronchoscopy with endobronchial ultrasound (EBUS) lets the doctor sample the nodes through the airway wall. One minimally invasive procedure gives the tissue type and the nodal stage. A smoker with a central mass, bulky nodes and SIADH most likely has small cell lung cancer, a neuroendocrine tumor that can also cause ectopic ACTH (Cushing syndrome) and Lambert-Eaton syndrome."
+        }
+      ],
+      "keyPoint": "Suspected lung cancer: choose the least invasive biopsy that also stages the highest site. Central mass with mediastinal nodes means bronchoscopy with EBUS needle sampling.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 5",
+        "tests": [
+          {
+            "id": "bronchoscopy",
+            "name": "Bronchoscopy with endobronchial ultrasound",
+            "result": "The right upper lobe bronchus is narrowed from outside by a mass. Enlarged subcarinal and right paratracheal nodes were sampled with a needle under ultrasound guidance."
+          },
+          {
+            "id": "pathology",
+            "result": "Small cell carcinoma in both nodes. Sheets of small cells with scant cytoplasm, finely granular chromatin, nuclear molding and crush artifact. Stains positive for synaptophysin, chromogranin, INSM1 and TTF-1. Ki-67 about 90%."
+          },
+          {
+            "id": "mri-brain",
+            "result": "No brain metastases. Mild age-related white matter changes. Normal pons."
+          }
+        ],
+        "text": [
+          "A staging PET-CT shows disease only in the right chest and mediastinum: limited-stage small cell lung cancer. The oncology team recommends chemotherapy with a platinum drug and etoposide given together with radiation to the chest, followed by immunotherapy. They explain that the sodium usually improves as the tumor shrinks, and that his sodium will be watched closely during treatment.",
+          "His sodium is 133 on a 1 L daily fluid limit. He goes home with his wife with a written fluid plan, a sodium check in 3 days, and an oncology visit next week. He has agreed to meet with the smoking cessation clinic."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 4.3,
+              "cl": 99,
+              "hco3": 25,
+              "bun": 11,
+              "cr": 0.8,
+              "glu": 94
+            }
+          }
+        ],
+        "findings": [
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Brennan to Dr. Hale: a 66-year-old retired tool-and-die maker and heavy smoker with SIADH from limited-stage small cell lung cancer, who had a seizure at a sodium of 118, was treated with 3% saline, overcorrected in the first day and was brought back within the limit with desmopressin and 5% dextrose.",
+    "questions": [
+      {
+        "id": "p1-pthrp",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "hypercalcemia-of-malignancy",
+        "lead": "Lung cancers make different hormones depending on the type.",
+        "ask": "Suppose his biopsy had shown squamous cell carcinoma, and he had come in confused and constipated with a calcium of 14.2 mg/dL, a low PTH of 8 pg/mL and no bone lesions on imaging. Which substance made by the tumor most likely explains the calcium?",
+        "options": [
+          {
+            "text": "Ectopic parathyroid hormone",
+            "why": "Tumors almost never make true PTH. His PTH is low, which shows the parathyroid glands are appropriately switched off by the high calcium."
+          },
+          {
+            "text": "1,25-dihydroxyvitamin D (calcitriol)",
+            "why": "Calcitriol made outside the kidney causes hypercalcemia in lymphomas and granulomatous diseases such as sarcoidosis, not in squamous cell lung cancer."
+          },
+          {
+            "text": "Parathyroid hormone-related peptide",
+            "correct": true,
+            "why": "Squamous cell lung cancer is the classic source of PTHrP. It acts on the PTH receptor, so it raises bone resorption and renal calcium reabsorption, while the real PTH is suppressed. This humoral hypercalcemia is the most common cause of high calcium in cancer. Treatment is IV fluids, then a bisphosphonate (or denosumab), with calcitonin for a quick short-term effect."
+          },
+          {
+            "text": "Cytokines from bone metastases",
+            "why": "Local bone destruction by metastases (breast cancer, multiple myeloma) also raises calcium, but his imaging shows no bone lesions."
+          },
+          {
+            "text": "Adrenocorticotropic hormone",
+            "why": "Ectopic ACTH, usually from small cell cancer, causes Cushing syndrome with low potassium, high glucose and high blood pressure, not high calcium."
+          }
+        ],
+        "keyPoint": "Squamous cell lung cancer: PTHrP and hypercalcemia with suppressed PTH. Small cell: ADH (SIADH) and ACTH (Cushing). Lymphoma: calcitriol."
+      },
+      {
+        "id": "p2-svc-syndrome",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "superior-vena-cava-syndrome",
+        "lead": "His CT showed the SVC already narrowed. Here is what that can turn into.",
+        "ask": "A 61-year-old man who smokes has 2 weeks of swelling of the face and both arms, worse when lying flat. Veins are dilated over his upper chest. He is alert, speaks normally and has no stridor. CT shows a large right paratracheal mass compressing the superior vena cava. No tissue diagnosis has been made. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Biopsy to establish the tissue diagnosis",
+            "correct": true,
+            "why": "SVC syndrome usually builds over weeks while collateral veins form, so most patients are stable. Treatment depends on the tumor type: small cell cancer and lymphoma respond quickly to chemotherapy, while other tumors may need a stent or radiation. Get tissue first, with the head of the bed raised. Emergency stenting comes first only with stridor, laryngeal swelling, confusion or low blood pressure."
+          },
+          {
+            "text": "Emergency radiation to the mass before biopsy",
+            "why": "Radiation before biopsy can make the tissue impossible to read, and it is not needed in a stable patient. When severe symptoms do require urgent relief, an endovascular stent works faster."
+          },
+          {
+            "text": "High-dose intravenous dexamethasone",
+            "why": "Steroids can shrink a lymphoma enough to hide the diagnosis on biopsy, and they have little effect on most lung cancers. They are not the next step before tissue is obtained."
+          },
+          {
+            "text": "Full-dose anticoagulation with heparin",
+            "why": "Anticoagulation treats clot, such as SVC thrombosis around a catheter or device. Here the vein is compressed by tumor, and the treatment is aimed at the tumor."
+          },
+          {
+            "text": "Furosemide and observation in clinic",
+            "why": "Diuretics give little lasting relief, and sending him away without a diagnosis delays treatment of what is probably a cancer."
+          }
+        ],
+        "keyPoint": "SVC syndrome without airway or brain compromise: obtain a tissue diagnosis before treating. Stent first if stridor, laryngeal edema or confusion."
+      },
+      {
+        "id": "p3-primary-polydipsia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "primary-polydipsia",
+        "lead": "Last one: the urine osmolality tells you a lot.",
+        "ask": "A 38-year-old man drinks 8-10 liters of water a day and eats normally. He comes in after a brief seizure. Sodium is 121 mEq/L, serum osmolality 254 mOsm/kg, urine osmolality 62 mOsm/kg and urine sodium 14 mEq/L. He looks euvolemic. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Syndrome of inappropriate antidiuretic hormone secretion",
+            "why": "In SIADH, ADH keeps the urine concentrated (osmolality over 100 mOsm/kg). His urine is as dilute as a kidney can make it."
+          },
+          {
+            "text": "Central diabetes insipidus",
+            "why": "Central DI also gives dilute urine, but the patient loses water and the sodium runs high or normal, not low."
+          },
+          {
+            "text": "Adrenal insufficiency",
+            "why": "Cortisol deficiency raises ADH, so the urine would be concentrated, not maximally dilute."
+          },
+          {
+            "text": "Primary polydipsia",
+            "correct": true,
+            "why": "He drinks more water than his kidneys can excrete, even with ADH fully switched off: a maximally dilute urine (under 100 mOsm/kg) with low sodium. Because ADH is already suppressed, simply stopping the excess water lets him pass large amounts of dilute urine and his sodium can rise very fast, so he needs the same correction limits and close sodium checks."
+          },
+          {
+            "text": "Hypovolemic hyponatremia",
+            "why": "Volume depletion turns on ADH, so the urine would be concentrated with a very low urine sodium. His urine is dilute and he looks euvolemic."
+          }
+        ],
+        "keyPoint": "Urine osmolality under 100 with hyponatremia means ADH is off: primary polydipsia or very low solute intake. Its sodium can overcorrect quickly once water intake stops."
+      }
+    ]
+  }
+}

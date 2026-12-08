@@ -1,0 +1,554 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-tamponade-01",
+  "status": "draft",
+  "title": "Cardiac tamponade after a stab wound to the chest",
+  "rotation": "surgery",
+  "guideline": "ATLS (American College of Surgeons); EAST practice management guidelines for emergency department thoracotomy (2015) and for screening of blunt cardiac injury (2012); ESC guidelines on pericardial diseases (2015)",
+  "topics": [
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Traumatic tamponade: cardiac box wounds, Beck triad, narrow pulse pressure",
+      "level": "step2"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "FAST pericardial (subxiphoid) view as the bedside test; no CT for an unstable patient",
+      "level": "step2"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Pulsus paradoxus: ventricular interdependence during inspiration",
+      "level": "step1"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Definitive care in the operating room; pericardiocentesis only as a temporizing step; volume as a bridge; avoid positive-pressure ventilation, diuretics and nitrates",
+      "level": "step2"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Emergency department thoracotomy for penetrating chest trauma with loss of pulse",
+      "level": "step2"
+    },
+    {
+      "topicId": "tension-pneumothorax",
+      "name": "Tension pneumothorax as a lookalike in chest trauma (ruled out by breath sounds and percussion)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemothorax",
+      "name": "Massive hemothorax: dull chest, flat neck veins",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Obstructive vs hemorrhagic vs neurogenic shock at the bedside",
+      "level": "step2"
+    },
+    {
+      "topicId": "blunt-cardiac-injury",
+      "name": "Blunt cardiac injury: screen with ECG and troponin; echo if abnormal or unstable",
+      "level": "step2"
+    },
+    {
+      "topicId": "uremic-pericarditis",
+      "name": "Medical tamponade (uremic): echo-guided pericardiocentesis is the treatment; dialysis for uremic pericarditis without tamponade",
+      "level": "step2"
+    },
+    {
+      "topicId": "pericardial-effusion",
+      "name": "Electrical alternans and low voltage in large, slowly accumulating (malignant) effusions",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Javier Montoya",
+    "age": 31,
+    "sex": "M",
+    "weightKg": 80,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "He got me once, right here in the chest... I can't get enough air, and I feel like I'm going to black out.",
+    "afterEncounter": "They told me there was a hole in my heart and you all closed it. My sister says I should thank the whole team, so thank you."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 31-year-old man is brought to the trauma bay by ambulance 20 minutes after being stabbed once in the chest. He is a sous-chef and was walking to his car after closing the restaurant at midnight when a man demanded his phone and stabbed him with a pocketknife. He called 911 himself. He says it hurts to breathe and he feels lightheaded.",
+      "He has no medical problems, takes no medications and has no allergies. He had two beers after his shift. He does not know when he last had a tetanus shot.",
+      "The primary survey has been done: he is talking in full sentences, his oxygen saturation is normal on a non-rebreather mask, and two large-bore intravenous lines are in place. Blood has been sent for type and crossmatch. There is no other wound on log roll."
+    ],
+    "exam": {
+      "general": "Anxious, pale and sweaty. Alert and answering questions.",
+      "heent": "Trachea midline. No facial or neck wounds.",
+      "cardio": "Neck veins distended to the angle of the jaw with the head of the bed at 30 degrees. Heart sounds faint and distant. Regular tachycardia. Radial pulses weak and thready.",
+      "pulm": "Breath sounds present and equal on both sides. Percussion note normal on both sides, neither dull nor hyperresonant.",
+      "skin": "A 2 cm stab wound 2 cm left of the sternum in the fourth intercostal space, oozing slightly. No sucking sound with breathing. Cool, clammy extremities.",
+      "abdomen": "Soft, not distended, not tender.",
+      "neuro": "Glasgow Coma Scale 15. Moves all four limbs."
+    },
+    "vitals": {
+      "temp": 36.5,
+      "hr": 128,
+      "bp": "84/66",
+      "rr": 26,
+      "spo2": 97,
+      "o2": "15 L non-rebreather mask",
+      "weight": 80
+    },
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "jvd",
+      "tachypnea",
+      "face-mask",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-cause-of-shock",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most likely cause of this patient's hypotension?",
+      "options": [
+        {
+          "text": "Tension pneumothorax",
+          "why": "Tension pneumothorax also causes hypotension and distended neck veins after a chest wound. But air trapped under pressure would make breath sounds absent and the percussion note hyperresonant on the injured side. His breath sounds and percussion are normal and equal on both sides."
+        },
+        {
+          "text": "Massive hemothorax",
+          "why": "A large hemothorax causes hemorrhagic shock with absent breath sounds and dullness on the injured side. Because he would have lost blood volume, his neck veins would be flat. His lungs sound normal and his neck veins are full."
+        },
+        {
+          "text": "Cardiac tamponade",
+          "correct": true,
+          "why": "The wound is inside the cardiac box (between the nipples, from the clavicles down to the costal margins), where a blade can reach the heart. The right ventricle, which lies just behind the sternum, is the chamber most often hit. Blood collects in the pericardial sac, and because the pericardium cannot stretch quickly, as little as 100-200 mL stops the heart from filling. He has Beck triad (hypotension, distended neck veins, muffled heart sounds) plus a narrow pulse pressure, and his lungs are normal on both sides. This is obstructive shock."
+        },
+        {
+          "text": "Hemorrhagic shock from an abdominal injury",
+          "why": "A low chest wound can cross the diaphragm into the abdomen, but his wound is in the fourth intercostal space and his abdomen is soft. Bleeding empties the veins, so the neck veins would be flat rather than distended."
+        },
+        {
+          "text": "Neurogenic shock from a spinal cord injury",
+          "why": "Neurogenic shock follows cord injury above about T6 and causes low blood pressure with a slow or normal heart rate and warm, dry skin from lost sympathetic tone. He is tachycardic, cold and sweaty, and moves all four limbs."
+        }
+      ],
+      "keyPoint": "Hypotension + distended neck veins + muffled heart sounds (Beck triad) after a wound in the cardiac box, with normal breath sounds on both sides, is cardiac tamponade until proven otherwise.",
+      "reveal": {
+        "text": [
+          "The trauma surgeon, Dr. Okoye, agrees that tamponade is most likely. She asks how you would confirm it."
+        ]
+      }
+    },
+    {
+      "id": "q2-fast",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Portable anteroposterior chest x-ray",
+          "why": "A portable film is a routine trauma-bay adjunct and shows pneumothorax or hemothorax, but it cannot confirm tamponade. Only 100-200 mL of blood is needed to cause it, so the heart shadow is usually normal in size."
+        },
+        {
+          "text": "CT of the chest with intravenous contrast",
+          "why": "A hypotensive trauma patient should not leave the resuscitation area for the CT scanner. The CT room is a common place for these patients to arrest, and a bedside test answers the question within a minute.",
+          "harmful": true
+        },
+        {
+          "text": "12-lead electrocardiogram with rhythm strip",
+          "why": "The ECG may show sinus tachycardia, low voltage or, less often in acute bleeding, electrical alternans. These signs are neither sensitive nor specific enough to confirm or exclude tamponade."
+        },
+        {
+          "text": "Bedside FAST with a subxiphoid cardiac view",
+          "correct": true,
+          "why": "The pericardial (subxiphoid) view of the FAST examination is fast, repeatable and done during resuscitation. In penetrating chest trauma it detects hemopericardium with high sensitivity. Extending it (eFAST) to look for lung sliding also checks for pneumothorax. One trap: a wound that also opens the pleura can let pericardial blood drain into the chest, so a large left hemothorax can hide a cardiac injury and give a false-negative view."
+        },
+        {
+          "text": "Transesophageal echocardiogram in the trauma bay",
+          "why": "Transesophageal echo is accurate, but it needs sedation or intubation and a specialist operator. Both are dangerous and slow in a patient with tamponade, and the transthoracic view at the bedside is enough."
+        }
+      ],
+      "keyPoint": "In a hypotensive patient with a chest wound, the bedside FAST pericardial view is the test of choice for tamponade. Unstable patients do not go to CT.",
+      "reveal": {
+        "time": "8 minutes later",
+        "at": "Min 8",
+        "text": [
+          "The FAST is done during resuscitation, and the first results come back. Type and crossmatch is still pending. An arterial line is placed in the right radial artery. On its tracing, his systolic pressure falls from 84 to 66 mm Hg each time he breathes in and rises again as he breathes out."
+        ],
+        "vitals": {
+          "hr": 132,
+          "bp": "84/58"
+        },
+        "tests": [
+          {
+            "id": "us-fast",
+            "name": "eFAST (FAST with chest views)",
+            "result": "Subxiphoid view: moderate pericardial fluid collection with echogenic clot around the heart. The right ventricle collapses in early diastole and the right atrium collapses in systole. The inferior vena cava is dilated and does not change with breathing. Right upper quadrant, left upper quadrant and pelvic views: no free fluid. Chest views: lung sliding present on both sides, no pleural fluid."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 132. Normal axis and QRS voltage. QRS height is the same from beat to beat. No ST elevation."
+          },
+          {
+            "id": "cxr",
+            "name": "Portable chest x-ray",
+            "result": "Heart size normal. No pneumothorax, hemothorax or widened mediastinum. No retained foreign body."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 245
+            }
+          },
+          {
+            "title": "Lactate",
+            "values": {
+              "lactate": 4.2
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 13.4,
+              "inr": 1.1,
+              "ptt": 29
+            }
+          },
+          {
+            "title": "Serum ethanol",
+            "values": {
+              "etoh": "38 mg/dL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-pulsus-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "cardiac-tamponade",
+      "ask": "His systolic pressure falls by 18 mm Hg with each inspiration. Which of the following best explains this finding?",
+      "options": [
+        {
+          "text": "Inspiration fills the right ventricle, which pushes the septum into the left ventricle",
+          "correct": true,
+          "why": "This is pulsus paradoxus, an inspiratory fall in systolic pressure of more than 10 mm Hg. Breathing in lowers intrathoracic pressure and draws more blood into the right heart. Normally the free wall of the right ventricle simply expands. In tamponade the tight pericardium leaves a fixed total volume, so the right ventricle can only expand by bowing the septum into the left ventricle. Left ventricular filling and stroke volume fall, and so does the systolic pressure (ventricular interdependence)."
+        },
+        {
+          "text": "Inspiration expands the lungs, which compresses the thoracic aorta",
+          "why": "Lung expansion does not narrow the aorta. The drop comes from reduced left ventricular filling, not from obstruction to outflow."
+        },
+        {
+          "text": "Inspiration fails to lower his intrathoracic pressure",
+          "why": "Intrathoracic pressure still falls normally when he breathes in. That normal fall is what drives extra blood into the right heart and sets off the septal shift."
+        },
+        {
+          "text": "Inspiration expands the pulmonary veins, which hold back blood from the left atrium",
+          "why": "Blood pooling in the expanding pulmonary veins explains the normal, small drop in systolic pressure of less than 10 mm Hg and adds a little to the drop in tamponade. It is a minor contributor; the main cause of the large drop is ventricular interdependence."
+        },
+        {
+          "text": "Inspiration reduces the return of blood to the right ventricle",
+          "why": "It is the opposite. Systemic venous return to the right heart still increases with inspiration in tamponade; it is the left ventricle that loses filling."
+        }
+      ],
+      "keyPoint": "Pulsus paradoxus (inspiratory systolic drop over 10 mm Hg) comes from ventricular interdependence: inspiratory right ventricular filling bows the septum and starves the left ventricle. It also occurs in tension pneumothorax, severe asthma or COPD exacerbations and massive pulmonary embolism.",
+      "reveal": {
+        "text": [
+          "Dr. Okoye looks at the subxiphoid images and the arterial tracing. The diagnosis is confirmed, and she asks you what should happen now."
+        ]
+      }
+    },
+    {
+      "id": "q4-definitive",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Needle pericardiocentesis, then ICU admission if he stabilizes",
+          "why": "The blood in the sac is partly clotted and often cannot be drawn through a needle, and the hole in the heart keeps bleeding. Pericardiocentesis is only a temporizing step when no surgeon can operate right away. Even when it works, the patient still needs the operating room.",
+          "harmful": true
+        },
+        {
+          "text": "Norepinephrine infusion titrated to a mean arterial pressure of 65",
+          "why": "The shock is obstructive: the heart cannot fill. Vasopressors do not relieve the compression, and starting one delays the only treatment that works.",
+          "harmful": true
+        },
+        {
+          "text": "CT angiography of the chest to locate the cardiac injury",
+          "why": "The diagnosis is already made at the bedside, and an unstable patient should not go to the CT scanner. Imaging the wound tract adds nothing that changes the plan.",
+          "harmful": true
+        },
+        {
+          "text": "Subxiphoid pericardial window in the emergency department",
+          "why": "A subxiphoid window is a diagnostic procedure for stable patients with a cardiac box wound when ultrasound is equivocal. His FAST is clearly positive and he is in shock, so he needs repair of the heart, not another diagnostic step."
+        },
+        {
+          "text": "Immediate transfer to the operating room for median sternotomy",
+          "correct": true,
+          "why": "Penetrating trauma with tamponade and shock needs immediate operative decompression and repair. A median sternotomy opens the pericardium and exposes the front of the heart, including the right ventricle, which is most often injured. Fluids or blood and, where no surgeon is available, pericardiocentesis only buy time on the way to the operating room."
+        }
+      ],
+      "keyPoint": "Traumatic tamponade with hypotension: go straight to the operating room (sternotomy or thoracotomy). Pericardiocentesis is a temporizing step only when a surgeon is not immediately available.",
+      "reveal": {
+        "time": "7 minutes later",
+        "at": "Min 15",
+        "text": [
+          "The operating room is being opened and will be ready in about 10 minutes. While the team waits, he becomes restless and says he feels like he is going to pass out. He is still talking, and his oxygen saturation is unchanged."
+        ],
+        "vitals": {
+          "hr": 138,
+          "bp": "74/60",
+          "rr": 28
+        }
+      }
+    },
+    {
+      "id": "q5-bridge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most appropriate step while he waits for the operating room?",
+      "options": [
+        {
+          "text": "Rapid sequence intubation and mechanical ventilation now",
+          "why": "In tamponade, the heart fills only because the patient's own breathing creates negative pressure in the chest. Induction drugs drop vascular tone, and positive-pressure breaths raise intrathoracic pressure and cut venous return. Together they can cause cardiac arrest. He is protecting his airway, so intubation should wait until he is in the operating room, prepped and draped with the surgeon ready to open the chest.",
+          "harmful": true
+        },
+        {
+          "text": "Rapid infusion of blood products through the large-bore lines",
+          "correct": true,
+          "why": "A heart in tamponade fills only while venous pressure stays above the pressure in the pericardial sac. A rapid volume load raises venous pressure and briefly improves filling and cardiac output. Because he is also bleeding from a hole in the heart, red cells and plasma are better than large volumes of crystalloid. This is a bridge to surgery, not a treatment."
+        },
+        {
+          "text": "Intravenous furosemide to relieve the venous congestion",
+          "why": "His distended neck veins are what keep his heart filling. Diuresis lowers preload, and in tamponade that drops cardiac output further.",
+          "harmful": true
+        },
+        {
+          "text": "Left tube thoracostomy to relieve his shortness of breath",
+          "why": "His breathlessness comes from low cardiac output, not from the pleural space. The eFAST shows lung sliding on both sides with no pleural fluid, and the chest x-ray shows no pneumothorax or hemothorax. A chest tube would add a procedure and delay without treating the tamponade."
+        },
+        {
+          "text": "Repeat FAST examination to measure how fast the effusion grows",
+          "why": "The diagnosis and the plan are already settled. A repeat scan would not change management and uses minutes better spent supporting his circulation."
+        }
+      ],
+      "keyPoint": "Tamponade is preload-dependent: give volume (blood in trauma) as a bridge, and avoid diuretics, nitrates and positive-pressure ventilation until the pericardium can be opened.",
+      "reveal": {
+        "time": "6 minutes later",
+        "at": "Min 21",
+        "text": [
+          "Two units of uncrossmatched group O red cells and one unit of plasma run in through the rapid infuser, and his pressure rises briefly to 86/68. Because he cannot recall his vaccine history and has a puncture wound, he is given Tdap and tetanus immune globulin. As the team moves him onto the transport stretcher, he stops answering. There is no carotid pulse. The monitor shows a narrow-complex rhythm at 118 per minute. Chest compressions start within seconds. Dr. Okoye is at the bedside."
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "jvd",
+          "drowsy",
+          "face-mask",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-arrest",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continued chest compressions with epinephrine every 3-5 minutes",
+          "why": "Closed-chest compressions cannot fill a heart squeezed by blood in the pericardium, and epinephrine does not relieve the obstruction. In traumatic arrest from tamponade the cause must be released directly."
+        },
+        {
+          "text": "Defibrillation at the highest available energy",
+          "why": "This is pulseless electrical activity: an organized rhythm with no output. It is not a shockable rhythm, and a shock does nothing for the empty, compressed heart."
+        },
+        {
+          "text": "Left anterolateral thoracotomy in the trauma bay",
+          "correct": true,
+          "why": "He has a penetrating chest wound, known tamponade and a witnessed loss of pulse moments ago in front of a surgeon. That is the strongest indication for emergency department thoracotomy, and stab wounds to the heart with tamponade have the best survival of any group. The surgeon opens the left chest, opens the pericardium in front of the phrenic nerve, removes the clot, controls the cardiac wound with a finger and can cross-clamp the aorta if needed."
+        },
+        {
+          "text": "Needle pericardiocentesis through the subxiphoid approach",
+          "why": "Clotted blood often cannot be aspirated through a needle, and a needle cannot control the bleeding hole. With a surgeon at the bedside, opening the chest is faster and treats the cause."
+        },
+        {
+          "text": "Stopping resuscitation because traumatic arrest is not survivable",
+          "why": "Outcomes after blunt trauma with prolonged arrest are poor, but a witnessed arrest from a stab wound to the heart is the most survivable kind of traumatic arrest.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Penetrating chest trauma with loss of pulse and recent signs of life: emergency department thoracotomy to open the pericardium and control the bleeding. Closed-chest CPR cannot fill a heart in tamponade.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 5",
+        "text": [
+          "Dr. Okoye opened the left chest in the fifth intercostal space, opened the pericardium in front of the phrenic nerve and removed about 250 mL of clot and blood. The heart began to beat strongly within seconds and a pulse returned. A 1 cm laceration of the right ventricle was held closed with a finger while he was taken to the operating room, where it was closed with pledgeted sutures. He received 4 units of red cells, 4 of plasma and 1 of platelets. A left chest tube was placed.",
+          "He was extubated the next morning, awake and following commands with no neurologic deficit. The chest tube came out on day 3. An echocardiogram on day 4 showed normal function of both ventricles with no septal or valve injury.",
+          "He is being discharged today. Before he leaves, the team tells him to return for fever or sharp chest pain that changes with breathing or position in the coming weeks, which can be post-pericardiotomy syndrome, and to come back for a follow-up echocardiogram."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 84,
+          "bp": "122/76",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal left and right ventricular size and function. Ejection fraction about 60%. Trace pericardial fluid. No ventricular septal defect. No valve injury."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count (day 5)",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 10.6,
+              "hct": 32,
+              "plt": 268
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, walking in the hallway.",
+          "cardio": "Neck veins flat. Heart sounds normal, no rub or murmur. Strong radial pulses.",
+          "pulm": "Clear on both sides.",
+          "skin": "Left anterolateral thoracotomy incision healing well. Stab wound clean and dry."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Montoya to Dr. Okoye: the stab wound in the cardiac box, Beck triad and pulsus paradoxus, the positive FAST, the bridge with blood products, the arrest, the thoracotomy and his recovery.",
+    "questions": [
+      {
+        "id": "p1-blunt-cardiac-injury",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "blunt-cardiac-injury",
+        "lead": "His injury was penetrating. Now think about the driver who hits the steering wheel.",
+        "ask": "A 45-year-old man is brought to the emergency department after his car struck a pole at highway speed. He has a bruise across the sternum and chest wall tenderness. His pulse is 104/min and blood pressure 128/80 mm Hg. Chest x-ray shows no pneumothorax and a normal mediastinum. Which of the following is the most appropriate test to screen for blunt cardiac injury?",
+        "options": [
+          {
+            "text": "Transthoracic echocardiography",
+            "why": "Echocardiography is for patients who are hemodynamically unstable or have an abnormal ECG or troponin. It is not a screening test for every stable patient."
+          },
+          {
+            "text": "Electrocardiogram and serum troponin I",
+            "correct": true,
+            "why": "Every patient with suspected blunt cardiac injury gets an ECG. Adding troponin I improves sensitivity. If both are normal, significant injury is effectively ruled out. A new arrhythmia, conduction block or ST change means admission with telemetry, and an echocardiogram is added for hypotension or arrhythmia."
+          },
+          {
+            "text": "Creatine kinase-MB fraction",
+            "why": "CK-MB is released from injured skeletal muscle in a chest-wall injury, so it is neither sensitive nor specific for cardiac injury. It has no role in screening."
+          },
+          {
+            "text": "Coronary angiography",
+            "why": "Coronary artery injury after blunt trauma is rare. Angiography is invasive and is not a screening test."
+          },
+          {
+            "text": "CT angiography of the chest",
+            "why": "CT angiography looks for blunt aortic injury when the mechanism or x-ray suggests it. It does not screen for myocardial contusion."
+          }
+        ],
+        "keyPoint": "Suspected blunt cardiac injury: ECG and troponin I for all. Both normal rules it out; an abnormal ECG means telemetry; hypotension or arrhythmia adds an echocardiogram. The right ventricle is injured most often because it lies behind the sternum."
+      },
+      {
+        "id": "p2-uremic-tamponade",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "uremic-pericarditis",
+        "lead": "Tamponade is not always traumatic. Here is a patient on the medicine service.",
+        "ask": "A 64-year-old man with end-stage kidney disease has missed hemodialysis for 2 weeks. He has had 4 days of chest pain that eases when he leans forward, and today he is short of breath and lightheaded. His pulse is 118/min and blood pressure 88/68 mm Hg; the systolic pressure falls 16 mm Hg with inspiration. Neck veins are distended and a pericardial friction rub is heard. BUN is 142 mg/dL. Echocardiography shows a large circumferential pericardial effusion with right ventricular collapse in diastole. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Echocardiography-guided needle pericardiocentesis",
+            "correct": true,
+            "why": "This is uremic pericarditis that has progressed to tamponade. In medical (non-traumatic) tamponade the fluid is liquid, there is no bleeding wound to repair, and draining it through a needle under echo guidance relieves the obstruction at once. A drain is often left in place. A surgical window is kept for fluid that keeps coming back, is loculated or is purulent. A friction rub can persist even with a large effusion, so a rub does not rule out tamponade."
+          },
+          {
+            "text": "Urgent hemodialysis to clear the uremia",
+            "why": "Intensive dialysis is the treatment for uremic pericarditis without tamponade, and he will need it once drained. With tamponade, dialysis does not remove the pericardial fluid quickly, and ultrafiltration and the fluid shifts of a session can drop his preload and blood pressure further and cause arrest. When dialysis is used for uremic pericarditis, it is run without heparin (or with very little) because of the risk of bleeding into the pericardium.",
+            "harmful": true
+          },
+          {
+            "text": "High-dose ibuprofen with colchicine",
+            "why": "This treats idiopathic or viral pericarditis. It does not drain an effusion that is already compressing the heart, NSAIDs help little in uremic pericarditis, and colchicine is avoided in patients on dialysis because dialysis does not remove it and it can build up to toxic levels."
+          },
+          {
+            "text": "Emergency median sternotomy in the operating room",
+            "why": "Sternotomy is for traumatic tamponade, where a bleeding cardiac wound must be repaired. A medical effusion has no hole to close and can be drained through a needle."
+          },
+          {
+            "text": "Norepinephrine infusion to raise his blood pressure",
+            "why": "The shock is obstructive. A vasopressor does not let the heart fill and only delays drainage.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Non-traumatic tamponade with hypotension: echo-guided pericardiocentesis. Uremic pericarditis without tamponade: intensive dialysis. Traumatic tamponade: operating room, with pericardiocentesis only as a stopgap."
+      },
+      {
+        "id": "p3-electrical-alternans",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "pericardial-effusion",
+        "lead": "His ECG was normal apart from the fast rate, as is usual with a small, fast bleed. Large, slow effusions look different.",
+        "ask": "A 58-year-old woman with metastatic lung cancer has had 3 weeks of increasing shortness of breath. Her ECG shows sinus tachycardia with low-voltage QRS complexes whose height alternates from beat to beat. Echocardiography shows a large pericardial effusion. Which of the following best explains the alternating QRS height?",
+        "options": [
+          {
+            "text": "Fluid insulating the heart from the chest wall",
+            "why": "Fluid around the heart dampens the signal reaching the skin and explains the low voltage. It does not explain why the height changes from one beat to the next."
+          },
+          {
+            "text": "Alternating contractile strength of a failing ventricle",
+            "why": "That is pulsus alternans, a beat-to-beat change in pulse strength seen with severe left ventricular systolic dysfunction. It is a mechanical finding, not an ECG one."
+          },
+          {
+            "text": "Conduction block in one bundle on every other beat",
+            "why": "Intermittent bundle branch block changes the QRS shape and width, not just its height, and it would not explain a large effusion."
+          },
+          {
+            "text": "Swinging of the heart within the fluid-filled sac",
+            "correct": true,
+            "why": "In a large effusion the heart swings back and forth within the fluid, so its electrical axis shifts relative to the chest leads on alternate beats. Electrical alternans is specific for a large effusion, and with sinus tachycardia it strongly suggests tamponade. Effusions that build up slowly, as with cancer, let the pericardium stretch, so they can become very large before tamponade. A rapid traumatic bleed causes tamponade at a small volume and rarely shows alternans."
+          },
+          {
+            "text": "Transmural ischemia of the anterior wall",
+            "why": "Ischemia causes ST and T-wave changes and Q waves, not a beat-to-beat alternation in QRS height."
+          }
+        ],
+        "keyPoint": "Electrical alternans = the heart swinging in a large pericardial effusion (specific; with tachycardia, think tamponade). Low voltage = fluid damping the signal. Slow effusions can grow large before tamponade; fast traumatic bleeds cause tamponade at small volumes."
+      }
+    ]
+  }
+}

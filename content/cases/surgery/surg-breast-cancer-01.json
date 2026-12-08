@@ -1,0 +1,522 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-breast-cancer-01",
+  "status": "draft",
+  "title": "Hormone receptor-positive breast cancer found as a lump",
+  "rotation": "surgery",
+  "guideline": "NCCN Guidelines: Breast Cancer Screening and Diagnosis, and Breast Cancer (2025); ASCO-SSO guideline on germline testing in patients with breast cancer (2024); USPSTF breast cancer screening (2024); ASCO-Cancer Care Ontario adjuvant bone-modifying therapy in early breast cancer (2017)",
+  "topics": [
+    {
+      "topicId": "breast-mass-evaluation",
+      "name": "Palpable breast mass: imaging by age (diagnostic mammogram plus ultrasound from age 30; ultrasound first under 30)",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cancer",
+      "name": "Image-guided core needle biopsy, receptor status, breast conservation with sentinel node biopsy, radiation",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cancer",
+      "name": "Adjuvant endocrine therapy by menopausal status (aromatase inhibitor vs tamoxifen); trastuzumab only for HER2-positive tumors",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cancer",
+      "name": "Histology of invasive ductal vs lobular carcinoma and DCIS; aromatase inhibitor mechanism",
+      "level": "step1"
+    },
+    {
+      "topicId": "hereditary-breast-ovarian-cancer-syndrome",
+      "name": "Who should be referred for genetic counseling and BRCA testing",
+      "level": "step2"
+    },
+    {
+      "topicId": "intraductal-papilloma",
+      "name": "Bloody discharge from a single duct: intraductal papilloma",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cancer-screening",
+      "name": "Average-risk screening: mammography every 2 years from 40 to 74; MRI added for high risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytotoxic-chemotherapy",
+      "name": "Toxicity monitoring: trastuzumab (targeted antibody, reversible cardiac dysfunction, echocardiogram) compared with cytotoxic agents (bleomycin, cisplatin, cyclophosphamide, taxanes, anthracyclines)",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Denise Carter",
+    "age": 52,
+    "sex": "F",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "I found this lump three weeks ago and I haven't slept right since. Whatever it is, I'd rather know.",
+    "afterEncounter": "Thank you for walking me through each step. It's easier when I know what comes next."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 52-year-old woman comes to the breast surgery clinic because of a lump in her right breast. She felt it 3 weeks ago while putting on lotion after a shower. It does not hurt and has not changed in size. She has had no nipple discharge, skin changes, weight loss or bone pain.",
+      "She works as a dispatcher for the city bus service. Her last screening mammogram was 3 years ago and was normal; she missed the next one while caring for her mother after a stroke. Her periods started at age 11 and stopped 2 years ago, at 50. She has two children, the first born when she was 24, and she breastfed both. She never took menopausal hormone therapy.",
+      "She has hypertension treated with lisinopril. Six years ago she had a blood clot in her left calf after knee surgery and took a blood thinner for 3 months. She has never smoked and has a glass of wine on some weekends."
+    ],
+    "exam": {
+      "general": "Well appearing, anxious.",
+      "breast": "Right breast: a firm, nontender, irregular mass about 2 cm across in the upper outer quadrant at 10 o'clock, 6 cm from the nipple. It moves with the breast tissue and is not fixed to the chest wall. No skin dimpling, redness or nipple retraction; no discharge on gentle pressure. Left breast normal.",
+      "lymph": "No axillary, supraclavicular or cervical lymph nodes felt on either side.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. No enlarged liver."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 76,
+      "bp": "134/82",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 82
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "breast-mass-evaluation",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Contrast-enhanced MRI of both breasts",
+          "why": "MRI is very sensitive but not specific, and it is not the first test for a palpable lump. It is used for high-risk screening or to map the extent of a cancer already diagnosed."
+        },
+        {
+          "text": "Ultrasound of the right breast alone",
+          "why": "Ultrasound alone is the first test for women under 30, whose dense breasts hide masses on mammography. At 52 she needs a mammogram too, to look for calcifications and other lesions in both breasts."
+        },
+        {
+          "text": "Repeat breast examination in 2 months",
+          "why": "A new, firm, irregular mass in a 52-year-old needs a work-up now. Waiting to see if it changes only makes sense for a premenopausal woman with a lump that feels benign, and only over a single menstrual cycle.",
+          "harmful": true
+        },
+        {
+          "text": "Diagnostic mammogram and targeted ultrasound",
+          "correct": true,
+          "why": "From age 30 on, a palpable mass is imaged with a diagnostic mammogram (both breasts, extra views of the lump) plus an ultrasound aimed at the lump. The mammogram shows the mass, calcifications and any other lesion; the ultrasound tells a cyst from a solid mass and guides the biopsy. A normal mammogram does not end the work-up of a suspicious lump."
+        },
+        {
+          "text": "Surgical excisional biopsy of the mass",
+          "why": "Tissue will be needed, but imaging comes first: it describes the lump, checks the rest of both breasts and plans a needle biopsy. Open excision is no longer the first way to diagnose a breast mass."
+        }
+      ],
+      "keyPoint": "Palpable breast mass: age 30 or older, diagnostic mammogram plus targeted ultrasound; under 30 (or pregnant), ultrasound first.",
+      "reveal": {
+        "time": "Same day",
+        "at": "Visit 1",
+        "text": [
+          "She has imaging the same afternoon. The radiologist reviews it with her and recommends a biopsy."
+        ],
+        "tests": [
+          {
+            "id": "mammogram",
+            "result": "Right breast, upper outer quadrant at 10 o'clock: 1.8 cm irregular, high-density mass with spiculated margins and nearby fine pleomorphic calcifications, matching the palpable lump. Left breast: no suspicious findings. Scattered fibroglandular density."
+          },
+          {
+            "id": "us-breast",
+            "result": "Right breast 10 o'clock, 6 cm from the nipple: 1.8 x 1.4 x 1.5 cm hypoechoic solid mass with angular margins, taller than wide, with posterior acoustic shadowing. Right axillary lymph nodes have thin cortices and normal fatty hila. BI-RADS 5: highly suggestive of malignancy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-biopsy",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "breast-cancer",
+      "ask": "Which of the following is the most appropriate next step to establish the diagnosis?",
+      "options": [
+        {
+          "text": "Ultrasound-guided core needle biopsy",
+          "correct": true,
+          "why": "An image-guided core needle biopsy is the standard way to diagnose a suspicious breast mass. The cores keep the tissue's structure, so the pathologist can tell invasive cancer from carcinoma in situ and test the tumor for estrogen, progesterone and HER2 receptors. A small clip is left at the site so the surgeon can find it later."
+        },
+        {
+          "text": "Fine-needle aspiration for cytology",
+          "why": "Aspiration gives loose cells, often too few. It cannot show whether a cancer has invaded the stroma and is poor for receptor testing. It still has a role for draining cysts and sampling suspicious lymph nodes."
+        },
+        {
+          "text": "Surgical excisional biopsy",
+          "why": "Kept for when a needle biopsy is not possible, does not give an answer, or does not match the imaging. Diagnosing cancer by open surgery first means a second operation for margins and lymph nodes."
+        },
+        {
+          "text": "Contrast-enhanced MRI of both breasts",
+          "why": "MRI cannot give a tissue diagnosis. A BI-RADS 5 mass needs a biopsy whatever an MRI shows."
+        },
+        {
+          "text": "Repeat diagnostic mammogram in 6 months",
+          "why": "Short-interval follow-up is for BI-RADS 3 (probably benign) findings. A BI-RADS 5 lesion must be biopsied; waiting 6 months lets a cancer grow and spread.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Suspicious breast mass (BI-RADS 4 or 5): image-guided core needle biopsy. It shows invasion and allows receptor testing; excisional biopsy is the backup.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 3",
+        "text": [
+          "An ultrasound-guided core needle biopsy was done with four cores, and a marker clip was left in the mass. Mrs. Carter returns with her husband to hear the result. Receptor stains are still being run."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Core needle biopsy, right breast 10 o'clock",
+            "result": "Irregular glands, cords and solid nests of atypical epithelial cells infiltrate a dense fibrous (desmoplastic) stroma. A p63 stain shows no positive cells around the invasive glands. The tumor cells stick together, and their membranes stain for E-cadherin. Moderate nuclear atypia; occasional mitoses. Receptor studies to follow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-histology",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "breast-cancer",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Invasive lobular carcinoma",
+          "why": "Lobular carcinoma cells lose E-cadherin (CDH1 mutation), so they fall apart from each other and infiltrate in single-file lines rather than forming glands. Her tumor forms glands and keeps E-cadherin."
+        },
+        {
+          "text": "Ductal carcinoma in situ",
+          "why": "In DCIS the malignant cells stay inside ducts that still have their myoepithelial layer and basement membrane. p63 marks myoepithelial cells; its absence around these glands, which sit in a reactive stroma, means invasion."
+        },
+        {
+          "text": "Invasive ductal carcinoma",
+          "correct": true,
+          "why": "Atypical cells forming glands and nests that have broken through into the stroma, with a desmoplastic reaction (the reason the lump feels hard and looks spiculated) and loss of the myoepithelial layer, is invasive carcinoma. Retained E-cadherin and gland formation make it ductal (no special type), the most common type of breast cancer, about three quarters of cases."
+        },
+        {
+          "text": "Fibroadenoma",
+          "why": "A fibroadenoma is a benign, well-circumscribed mix of bland ducts and loose stroma, usually a mobile, rubbery lump in a young woman. It has no cell atypia and no infiltration."
+        },
+        {
+          "text": "Phyllodes tumor",
+          "why": "Phyllodes tumors are fast-growing masses with an overgrown, cellular stroma pushing ducts into leaf-like clefts. The abnormal cells here are epithelial, not stromal."
+        }
+      ],
+      "keyPoint": "Invasive ductal carcinoma: atypical glands in a desmoplastic stroma with no myoepithelial layer; E-cadherin kept. Invasive lobular: single-file, discohesive cells with E-cadherin loss. DCIS: basement membrane and myoepithelial layer intact.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "The receptor results are back. At the surgical consult you take a fuller family history. Her mother is 77 and has never had cancer. Her mother's sister died of ovarian cancer diagnosed at 54. Her own sister is 49 and has had normal screening mammograms. No relatives have had breast, pancreatic or prostate cancer, and she has no Ashkenazi Jewish ancestry."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Receptor studies (immunohistochemistry)",
+            "result": "Invasive ductal carcinoma, Nottingham grade 2. Estrogen receptor positive (95% of cells, strong). Progesterone receptor positive (60%). HER2 negative (immunohistochemistry 1+). Ki-67 12%."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-genetics",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hereditary-breast-ovarian-cancer-syndrome",
+      "ask": "Which of the following is the most appropriate next step regarding her family history?",
+      "options": [
+        {
+          "text": "No genetic evaluation because she is older than 50",
+          "why": "Age over 50 does not rule out testing. A relative with ovarian cancer is a testing criterion at any age, and current guidance offers germline testing to everyone newly diagnosed with breast cancer at age 65 or younger."
+        },
+        {
+          "text": "Germline testing of her unaffected sister first",
+          "why": "Testing starts with the person who has cancer, because she is the most likely carrier. A negative result in an unaffected relative is hard to interpret. If Mrs. Carter carries a variant, her sister can then be tested for that exact variant."
+        },
+        {
+          "text": "Bilateral mastectomy and salpingo-oophorectomy now",
+          "why": "Risk-reducing removal of both breasts and both tubes and ovaries is offered to proven carriers after counseling. Doing it now, before her status is known, removes healthy organs that she may not need to lose.",
+          "harmful": true
+        },
+        {
+          "text": "Pelvic ultrasound and CA-125 every 6 months",
+          "why": "Ovarian cancer screening with ultrasound and CA-125 has not been shown to lower deaths, even in carriers. Her carrier status has to be known first; carriers are offered salpingo-oophorectomy rather than screening."
+        },
+        {
+          "text": "Genetic counseling and germline BRCA1/2 testing",
+          "correct": true,
+          "why": "Her breast cancer plus a close relative with ovarian cancer meets criteria for genetic counseling and germline testing (usually BRCA1, BRCA2 and a panel of other genes); her age alone, 65 or younger, also qualifies under current guidance. Testing before surgery matters: a carrier may choose bilateral mastectomy instead of lumpectomy, will be offered removal of the tubes and ovaries, and may qualify for a PARP inhibitor. Her relatives can then be tested for the same variant."
+        }
+      ],
+      "keyPoint": "Breast cancer at 65 or younger, or at any age with ovarian, pancreatic, metastatic prostate or male breast cancer in the family (or Ashkenazi Jewish ancestry, or triple-negative disease): genetic counseling and germline BRCA1/2 testing, ideally before surgery.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "Genetic counseling was done, and the multigene panel found no pathogenic variant in BRCA1, BRCA2 or the other genes tested. Her sister will keep up with regular screening.",
+          "Mrs. Carter wants to keep her breast if that is safe. The tumor is single and small compared with her breast. On repeat exam and on ultrasound, her right axilla is normal."
+        ]
+      }
+    },
+    {
+      "id": "q5-surgery",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "breast-cancer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Modified radical mastectomy",
+          "why": "Removing the whole breast plus the axillary nodes is not needed. For a single small tumor, lumpectomy followed by radiation gives the same survival as mastectomy, and her axilla is clinically negative, so a full node dissection only adds lymphedema risk."
+        },
+        {
+          "text": "Lumpectomy with sentinel lymph node biopsy",
+          "correct": true,
+          "why": "Breast-conserving surgery removes the tumor with a rim of normal tissue (negative margins). With a clinically negative axilla, the nodes are staged by sentinel node biopsy: tracer (radioactive colloid and/or blue dye) is injected into the breast and the first one to three nodes it drains to are removed. It stages the axilla with much less lymphedema than a full dissection. In a woman her age, lumpectomy is followed by whole-breast radiation."
+        },
+        {
+          "text": "Lumpectomy with axillary lymph node dissection",
+          "why": "Full axillary dissection is for proven node disease that calls for it, such as biopsy-positive nodes before surgery. With a normal axilla on exam and ultrasound, sentinel node biopsy is enough and causes far less arm lymphedema and numbness."
+        },
+        {
+          "text": "Neoadjuvant chemotherapy, then surgery",
+          "why": "Chemotherapy before surgery is used for large or node-positive tumors, HER2-positive or triple-negative disease, or to shrink a tumor for breast conservation. A small, node-negative, strongly ER-positive, HER2-negative tumor goes straight to surgery."
+        },
+        {
+          "text": "PET-CT scan before deciding on surgery",
+          "why": "Body imaging for metastases is not done in early-stage breast cancer without symptoms, abnormal labs or signs of advanced disease. False positives would only delay her surgery."
+        }
+      ],
+      "keyPoint": "Early breast cancer with a clinically negative axilla: lumpectomy (negative margins) plus sentinel node biopsy, then whole-breast radiation. Survival equals mastectomy. Full axillary dissection is not routine.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 6",
+        "text": [
+          "She had a right lumpectomy with sentinel node biopsy 10 days ago and went home the same day. At her post-operative visit she has little pain. The final pathology is back, and a 21-gene recurrence score test was run on the tumor to decide whether chemotherapy would help.",
+          "The radiation oncologist has planned whole-breast radiation to start once the incision heals. She asks you what medicine she will need afterward."
+        ],
+        "exam": {
+          "breast": "Right breast: curved incision in the upper outer quadrant and a small one in the axilla, both healing well. No fluid collection, redness or drainage.",
+          "lymph": "No arm swelling."
+        },
+        "vitals": {
+          "bp": "128/80",
+          "hr": 72
+        },
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Lumpectomy and sentinel nodes",
+            "result": "Invasive ductal carcinoma, grade 2, 1.7 cm. All margins negative (closest 3 mm). No lymphovascular invasion. Sentinel lymph nodes: 0 of 2 involved. Stage pT1c pN0. 21-gene recurrence score: 12 (low)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-endocrine",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "breast-cancer",
+      "ask": "In addition to radiation, which of the following is the most appropriate adjuvant systemic therapy for this patient?",
+      "options": [
+        {
+          "text": "Tamoxifen for 5 years",
+          "why": "Tamoxifen is the usual choice before menopause. After menopause an aromatase inhibitor prevents more recurrences, and tamoxifen raises the risk of blood clots, which matters for a woman who has already had a DVT."
+        },
+        {
+          "text": "Trastuzumab for 1 year",
+          "why": "Trastuzumab is an antibody against HER2 and helps only tumors that overexpress it (immunohistochemistry 3+ or amplified on in situ hybridization). Her tumor is HER2 negative (1+), so it would add heart risk with no benefit."
+        },
+        {
+          "text": "Doxorubicin and cyclophosphamide, then paclitaxel",
+          "why": "For a postmenopausal woman with node-negative, ER-positive, HER2-negative cancer and a recurrence score of 12, chemotherapy adds no benefit over endocrine therapy alone, only toxicity."
+        },
+        {
+          "text": "Anastrozole for at least 5 years",
+          "correct": true,
+          "why": "Her tumor is strongly hormone receptor-positive and she is postmenopausal (no periods for 2 years). An aromatase inhibitor such as anastrozole or letrozole is the preferred endocrine therapy after menopause and lowers recurrence more than tamoxifen. It is taken for 5 to 10 years. It thins bone, so a baseline DEXA scan is done, and joint aches are common."
+        },
+        {
+          "text": "No systemic therapy after radiation",
+          "why": "Radiation lowers local recurrence in the breast but does nothing about cancer cells elsewhere in the body. Endocrine therapy for an ER-positive cancer clearly lowers recurrence and death."
+        }
+      ],
+      "keyPoint": "Hormone receptor-positive breast cancer: postmenopausal, aromatase inhibitor; premenopausal, tamoxifen (with or without ovarian suppression). HER2-positive: add trastuzumab. Chemotherapy is guided by stage and, in node-negative ER-positive disease, the recurrence score.",
+      "reveal": {
+        "time": "2 months later",
+        "at": "Month 3",
+        "text": [
+          "She finished hypofractionated whole-breast radiation over 3 weeks, with mild redness of the skin that has faded. She started anastrozole 1 mg daily 2 weeks ago and has a few hot flashes. Because aromatase inhibitors speed up bone loss, a baseline DEXA scan was done the week she started.",
+          "She asks how a pill can lower her estrogen when her ovaries have already stopped working."
+        ],
+        "exam": {
+          "breast": "Right breast: incisions healed. Mild darkening of the treated skin. No masses."
+        },
+        "tests": [
+          {
+            "id": "dexa",
+            "result": "Lumbar spine T-score -1.7, femoral neck T-score -1.4: low bone mass (osteopenia)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-aromatase",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "breast-cancer",
+      "ask": "Anastrozole lowers this patient's estrogen level mainly by blocking which of the following?",
+      "options": [
+        {
+          "text": "Conversion of androgens to estrogens in peripheral fat",
+          "correct": true,
+          "why": "After menopause, most estrogen is made outside the ovaries: the enzyme aromatase (CYP19) in fat and other tissues converts adrenal androstenedione and testosterone into estrone and estradiol. Anastrozole and letrozole reversibly inhibit aromatase (exemestane binds it permanently). Used alone before menopause they fail, because the drop in estrogen raises FSH and LH and the ovaries make more."
+        },
+        {
+          "text": "Binding of estradiol to estrogen receptors in tumor cells",
+          "why": "Competing with estradiol at the receptor is how tamoxifen and other SERMs work. Aromatase inhibitors leave the receptor alone and remove the hormone."
+        },
+        {
+          "text": "Release of LH and FSH from the pituitary",
+          "why": "Continuous GnRH agonists such as leuprolide shut down LH and FSH release. They are used to suppress the ovaries in premenopausal women; her ovaries are no longer the source of her estrogen."
+        },
+        {
+          "text": "Adrenal androgen synthesis by 17,20-lyase",
+          "why": "Blocking CYP17 (17-alpha-hydroxylase and 17,20-lyase) is how abiraterone works in prostate cancer. Anastrozole acts one step later, on aromatase."
+        },
+        {
+          "text": "Stability of the estrogen receptor protein",
+          "why": "Fulvestrant binds the estrogen receptor and causes its breakdown. It is used for advanced disease, not as first adjuvant therapy here."
+        }
+      ],
+      "keyPoint": "Aromatase inhibitors (anastrozole, letrozole, exemestane) block peripheral conversion of androgens to estrogens, the main estrogen source after menopause. Tamoxifen blocks the receptor; fulvestrant degrades it.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 6",
+        "text": [
+          "Mrs. Carter is back at work and taking anastrozole every day. She has some morning stiffness in her hands, a common side effect of aromatase inhibitors, which eases with walking and stretching.",
+          "Because of her low bone mass on the baseline DEXA scan, her oncologist has added calcium, vitamin D and zoledronic acid every 6 months; in postmenopausal women on an aromatase inhibitor it protects bone and also lowers the chance of cancer returning in bone. Her follow-up plan is a visit with history and exam every 3 to 6 months at first and a mammogram once a year, with no routine tumor markers or body scans."
+        ],
+        "vitals": {
+          "bp": "126/78",
+          "hr": 70
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Carter to the attending surgeon: a 52-year-old postmenopausal woman with a palpable right breast mass, the imaging, the core biopsy and receptor results, her genetic testing, her surgery and her adjuvant plan.",
+    "questions": [
+      {
+        "id": "p1-papilloma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "intraductal-papilloma",
+        "lead": "Not every breast complaint is a lump. Here is a different one.",
+        "ask": "A 41-year-old woman has had spots of blood from her left nipple on her bra for 2 months. Pressing the edge of the areola at 3 o'clock brings out blood from a single duct opening. No mass is felt, and both axillae are normal. A diagnostic mammogram is normal; ultrasound shows a 6 mm solid nodule inside a widened duct just behind the areola. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Mammary duct ectasia",
+            "why": "Duct ectasia causes thick green, brown or black discharge, often from several ducts, in women around menopause, sometimes with a tender area under the areola. It is inflammation and widening of ducts, not a solid nodule inside one."
+          },
+          {
+            "text": "Galactorrhea from hyperprolactinemia",
+            "why": "Galactorrhea is milky discharge from many ducts in both breasts, often with missed periods. It is not bloody and not from a single duct."
+          },
+          {
+            "text": "Paget disease of the breast",
+            "why": "Paget disease shows as a red, scaly, crusted or eroded nipple, from cancer cells spreading into the nipple skin. Her nipple skin is normal."
+          },
+          {
+            "text": "Fibrocystic changes",
+            "why": "Fibrocystic change causes lumpy, tender breasts that worsen before periods, sometimes with green or yellow discharge from several ducts. It does not cause bloody discharge from one duct with an intraductal nodule."
+          },
+          {
+            "text": "Intraductal papilloma",
+            "correct": true,
+            "why": "A papilloma is a benign growth from the wall of a large duct near the nipple. It is the most common cause of bloody discharge from a single duct, and it is often too small to feel or see on mammography. Spontaneous, one-sided, single-duct or bloody discharge needs imaging (mammogram and ultrasound from age 30) and a core biopsy of any lesion seen; the duct is usually excised because a small share contain atypia or carcinoma."
+          }
+        ],
+        "keyPoint": "Bloody discharge from one duct with no mass: intraductal papilloma until proven otherwise. Image, biopsy what is seen, and usually excise the duct to exclude atypia or carcinoma."
+      },
+      {
+        "id": "p2-screening",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "breast-cancer-screening",
+        "lead": "Her cancer was found as a lump after a missed screening mammogram. Let's talk about screening.",
+        "ask": "A 41-year-old woman comes for a routine visit. She has no breast symptoms, no personal history of breast disease or chest radiation, and no relatives with breast, ovarian, pancreatic or prostate cancer. Her breast exam is normal. Which of the following is the most appropriate recommendation for breast cancer screening?",
+        "options": [
+          {
+            "text": "Screening mammography every 2 years, starting at age 50",
+            "why": "This was the older recommendation for average-risk women. Because breast cancer is now being found more often in women in their 40s, the current recommendation starts at 40."
+          },
+          {
+            "text": "Screening mammography every 2 years, starting now",
+            "correct": true,
+            "why": "Current US Preventive Services Task Force guidance (2024) recommends mammography every 2 years for women at average risk from age 40 through 74. Digital mammography with or without tomosynthesis is the screening test; some specialty groups advise yearly screening."
+          },
+          {
+            "text": "Breast MRI every year, starting now",
+            "why": "Yearly MRI, added to mammography, is for high-risk women: BRCA carriers or untested first-degree relatives of carriers, chest radiation before age 30, or a lifetime risk of 20% or more. She is at average risk."
+          },
+          {
+            "text": "Breast ultrasound every year, starting now",
+            "why": "Ultrasound is a supplemental test for some women with dense breasts and the first test for lumps in young women. It is not the primary screening test for an average-risk woman."
+          },
+          {
+            "text": "Monthly self-examination instead of imaging",
+            "why": "Teaching routine self-examination has not lowered breast cancer deaths and leads to more benign biopsies. Women should know how their breasts normally feel and report changes, but this does not replace mammography."
+          }
+        ],
+        "keyPoint": "Average-risk women: screening mammography every 2 years from age 40 to 74 (USPSTF 2024). High risk (BRCA, chest radiation before 30, lifetime risk 20% or more): add yearly breast MRI."
+      },
+      {
+        "id": "p3-trastuzumab",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "cytotoxic-chemotherapy",
+        "lead": "Last one. Her tumor was HER2 negative, but suppose it had not been.",
+        "ask": "If her tumor had been HER2-positive, she would have received trastuzumab with cytotoxic chemotherapy. Unlike the cytotoxic drugs, trastuzumab is a monoclonal antibody against the HER2 receptor, and its main toxicity is different. Which of the following tests should be done before trastuzumab is started and repeated during treatment?",
+        "options": [
+          {
+            "text": "Pulmonary function tests",
+            "why": "These monitor for lung fibrosis from bleomycin (and sometimes busulfan or methotrexate). Trastuzumab does not scar the lungs."
+          },
+          {
+            "text": "Audiometry",
+            "why": "Hearing tests watch for cisplatin ototoxicity. Trastuzumab does not affect hearing."
+          },
+          {
+            "text": "Echocardiogram",
+            "correct": true,
+            "why": "Trastuzumab is a monoclonal antibody against the HER2 receptor (ERBB2). HER2 signaling helps heart muscle cells survive stress, so blocking it can lower the ejection fraction. Left ventricular function is measured before treatment and about every 3 months during it. Unlike the dose-dependent damage from anthracyclines such as doxorubicin, the heart dysfunction from trastuzumab is usually reversible when the drug is paused."
+          },
+          {
+            "text": "Nerve conduction studies",
+            "why": "Peripheral neuropathy is a problem with taxanes, vincristine and platinum drugs, and it is followed by asking about symptoms, not routine nerve studies. It is not the main concern with trastuzumab."
+          },
+          {
+            "text": "Urinalysis for blood",
+            "why": "Checking the urine for blood watches for hemorrhagic cystitis from cyclophosphamide or ifosfamide (prevented with mesna and fluids), not for trastuzumab effects."
+          }
+        ],
+        "keyPoint": "Trastuzumab (anti-HER2 antibody): echocardiogram before and during treatment; its cardiac dysfunction is usually reversible, unlike dose-dependent anthracycline cardiomyopathy. Cytotoxic monitoring: bleomycin, lung function; cisplatin, hearing; cyclophosphamide, urine for blood."
+      }
+    ]
+  }
+}
