@@ -1,0 +1,563 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-endometrial-01",
+  "status": "draft",
+  "title": "Endometrial cancer found by working up postmenopausal spotting",
+  "rotation": "obgyn",
+  "guideline": "ACOG Committee Opinion 734 on transvaginal ultrasound in postmenopausal bleeding (2018, reaffirmed); NCCN Guidelines: Uterine Neoplasms (2025); NCCN Genetic/Familial High-Risk Assessment: Colorectal, Endometrial and Gastric (2025); FIGO 2009/2023 staging",
+  "topics": [
+    {
+      "topicId": "endometrial-cancer",
+      "name": "Postmenopausal bleeding: transvaginal ultrasound or endometrial biopsy first; stripe 4 mm or less is reassuring, thicker needs sampling",
+      "level": "step2"
+    },
+    {
+      "topicId": "endometrial-cancer",
+      "name": "Endometrioid (type 1) vs serous (type 2) carcinoma; atypical hyperplasia vs invasive carcinoma; PTEN vs TP53",
+      "level": "step1"
+    },
+    {
+      "topicId": "endometrial-cancer",
+      "name": "Risk factors and unopposed estrogen: obesity (aromatase makes estrone), chronic anovulation, nulliparity, tamoxifen, Lynch syndrome",
+      "level": "step1"
+    },
+    {
+      "topicId": "endometrial-cancer",
+      "name": "Surgical staging: total hysterectomy, bilateral salpingo-oophorectomy, sentinel lymph node mapping; low-risk stage I needs no adjuvant therapy",
+      "level": "step2"
+    },
+    {
+      "topicId": "lynch-syndrome",
+      "name": "Universal mismatch repair testing of endometrial cancers; MSH2/MSH6 loss -> germline testing; MLH1/PMS2 loss -> promoter methylation testing first",
+      "level": "step2"
+    },
+    {
+      "topicId": "tamoxifen",
+      "name": "Tamoxifen: estrogen antagonist in breast, agonist in endometrium; raloxifene does not stimulate the endometrium",
+      "level": "step1"
+    },
+    {
+      "topicId": "granulosa-cell-tumor",
+      "name": "Granulosa cell tumor: estrogen-secreting ovarian tumor causing postmenopausal bleeding and endometrial hyperplasia; inhibin marker",
+      "level": "step1"
+    },
+    {
+      "topicId": "colorectal-cancer-screening",
+      "name": "Colonoscopy every 1-2 years in Lynch syndrome",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Linda Hargrove",
+    "age": 63,
+    "sex": "F",
+    "weightKg": 104,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "I nearly cancelled this. It's only been a few spots, and I haven't had a period in nine years, so I wasn't sure it was worth your time.",
+    "afterEncounter": "My sister has her genetics appointment next week. I told her she's not getting out of it."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 63-year-old woman comes to the gynecology clinic because of vaginal spotting. Three weeks ago, after a long day helping her sister pack for a move, she noticed pinkish-brown staining on her underwear. It happened again 4 days ago and lasted 2 days. She has no pelvic pain, no discharge and no bleeding after intercourse. Her last menstrual period was at age 54, and she has never taken hormone therapy.",
+      "Her periods began at age 10 and were irregular throughout her adult life, often 2-4 months apart; in her 30s she was told she had polycystic ovaries. She and her husband tried for years to have children but she never conceived. She has type 2 diabetes, hypertension and high cholesterol, treated with metformin, lisinopril and atorvastatin. She worked 31 years as a dispatcher at a city bus depot and retired last year. She does not smoke.",
+      "Her mother was treated for colon cancer at age 49. Her cervical screening has always been normal, most recently an HPV and Pap co-test 3 years ago. Her last colonoscopy, at 58, was normal. She is 159 cm tall (BMI 41)."
+    ],
+    "exam": {
+      "general": "Well appearing, obese, in no distress.",
+      "abdomen": "Obese, soft, nontender. No masses palpable.",
+      "pelvic": "Labia thin and pale. Speculum: vaginal walls pale and thin with few folds; a small amount of dark blood at the cervical os; cervix smooth with no visible lesion. Bimanual: uterus normal size, mobile and nontender; no adnexal mass felt, though the exam is limited by body habitus.",
+      "lymph": "No inguinal lymphadenopathy."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 78,
+      "bp": "142/86",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 104
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-step",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "endometrial-cancer",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Serum CA-125 level",
+          "why": "CA-125 is a marker used mainly to follow epithelial ovarian cancer. It is neither sensitive nor specific for an endometrial cause of bleeding and cannot replace looking at the endometrium."
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "CT shows the endometrium poorly and is used for staging once a cancer is known, not to evaluate the bleeding itself."
+        },
+        {
+          "text": "Transvaginal ultrasound",
+          "correct": true,
+          "why": "Any bleeding after menopause must be evaluated for endometrial cancer, which is found in roughly 1 in 10 women with postmenopausal bleeding and more often when risk factors like hers are present. Transvaginal ultrasound measures the thickness of the endometrial stripe: 4 mm or less makes cancer very unlikely, while a thicker stripe needs tissue. An office endometrial biopsy is an equally acceptable first step, and many clinicians go straight to it in a woman with this many risk factors."
+        },
+        {
+          "text": "Vaginal estrogen cream and reassessment in 3 months",
+          "why": "Atrophy is the most common cause of postmenopausal bleeding and her exam shows it, but cancer must be excluded first. Treating presumed atrophy without evaluating the endometrium can delay the diagnosis of a cancer by months.",
+          "harmful": true
+        },
+        {
+          "text": "Repeat cervical cytology with HPV testing",
+          "why": "Her cervix looks normal and her screening is up to date. Cervical cytology is a screening test for cervical disease; it misses most endometrial cancers. A visible cervical lesion would be biopsied directly."
+        }
+      ],
+      "keyPoint": "Postmenopausal bleeding = endometrial cancer until proven otherwise. First step: transvaginal ultrasound (stripe thickness) or endometrial biopsy; both are acceptable.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Visit 1",
+        "text": [
+          "The ultrasound is done in the clinic before she leaves."
+        ],
+        "tests": [
+          {
+            "id": "us-tv",
+            "result": "Uterus 8.4 x 4.6 x 4.2 cm, normal size, no fibroids. Endometrial stripe 14 mm (double-layer thickness), heterogeneous, with no discrete polyp and no fluid in the cavity. Both ovaries small and atrophic; no adnexal mass. No free fluid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-thick-stripe",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "endometrial-cancer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat transvaginal ultrasound in 6 months",
+          "why": "A stripe over 4 mm in a woman with postmenopausal bleeding needs tissue now. Waiting 6 months could let a cancer grow and spread.",
+          "harmful": true
+        },
+        {
+          "text": "Oral progestin and repeat ultrasound in 3 months",
+          "why": "Progestins are used to treat hyperplasia once it is diagnosed. Starting one blindly treats an unknown lesion and can partly mask a cancer without excluding it."
+        },
+        {
+          "text": "Serum CA-125 level",
+          "why": "A normal CA-125 would not exclude endometrial cancer and a high one would not confirm it. Only tissue gives the diagnosis."
+        },
+        {
+          "text": "Total hysterectomy without prior sampling",
+          "why": "Surgery planning depends on the tissue type and grade: a high-grade or serous cancer needs fuller staging than hyperplasia. Get the diagnosis first."
+        },
+        {
+          "text": "Office endometrial biopsy",
+          "correct": true,
+          "why": "Her stripe is 14 mm, well above the 4 mm cutoff, so the endometrium must be sampled. An office biopsy with a thin suction catheter detects most endometrial cancers. If it is nondiagnostic or bleeding continues despite a benign result, the next step is hysteroscopy with dilation and curettage. A stripe that cannot be seen clearly, or bleeding that keeps returning even with a thin stripe, also calls for sampling."
+        }
+      ],
+      "keyPoint": "Postmenopausal bleeding with a stripe over 4 mm (or a stripe that can't be measured, or persistent bleeding) needs endometrial sampling. Nondiagnostic biopsy: hysteroscopy with D&C.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Visit 2",
+        "text": [
+          "The biopsy was done in the clinic that afternoon. She had cramping that settled with ibuprofen and light spotting for 2 days. She returns for the result."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Endometrial biopsy",
+            "result": "Fragments of endometrium with crowded glands growing back to back with little or no stroma between them, forming confluent and cribriform sheets surrounded by fibrotic (desmoplastic) stroma. Glands lined by tall columnar cells resembling proliferative-phase endometrium, with focal squamous differentiation. Nuclei mildly enlarged with small nucleoli; solid growth under 5%. No papillary architecture and no marked nuclear pleomorphism. Immunostains: estrogen and progesterone receptors strongly positive; p53 wild-type (normal) pattern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "endometrial-cancer",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Endometrial hyperplasia with atypia",
+          "why": "Atypical hyperplasia (endometrial intraepithelial neoplasia) shows crowded glands with atypical cells but the stroma between glands is still present and not invaded. Confluent and cribriform sheets of glands with desmoplastic stroma mean the tumor has invaded. Management of hyperplasia: without atypia, a progestin (a levonorgestrel IUD is preferred) with repeat sampling; with atypia, hysterectomy, because up to about 40% already contain cancer."
+        },
+        {
+          "text": "Endometrioid adenocarcinoma",
+          "correct": true,
+          "why": "Back-to-back, confluent glands that resemble proliferative endometrium, with squamous differentiation, little solid growth, mild atypia, strong estrogen and progesterone receptor staining and normal p53 describe a low-grade (FIGO grade 1) endometrioid adenocarcinoma, the classic type 1 tumor. It arises from estrogen-driven atypical hyperplasia, usually in women with obesity or other sources of unopposed estrogen, and often carries loss-of-function mutations in the tumor suppressor PTEN. It tends to be found early because it bleeds early."
+        },
+        {
+          "text": "Serous carcinoma of the endometrium",
+          "why": "Serous carcinoma (type 2) forms papillae of highly atypical cells, has aberrant p53 staining from TP53 mutation, arises on an atrophic endometrium in older, often thin women, and does not depend on estrogen. Her tumor has none of these features."
+        },
+        {
+          "text": "Benign endometrial polyp",
+          "why": "Polyps are a common cause of postmenopausal bleeding and a thick stripe, but they show benign glands within a fibrous stroma with thick-walled vessels, not confluent atypical glands."
+        },
+        {
+          "text": "Uterine leiomyosarcoma",
+          "why": "Leiomyosarcoma is a malignant smooth muscle tumor of the myometrium with spindle cells, necrosis and many mitoses, usually presenting as a growing uterine mass. This biopsy shows glands, not smooth muscle."
+        }
+      ],
+      "keyPoint": "Type 1 (endometrioid): estrogen-driven, from atypical hyperplasia, PTEN loss, low grade, good prognosis. Type 2 (serous): atrophic endometrium, TP53 mutation, papillae, aggressive.",
+      "reveal": {
+        "text": [
+          "You sit with her while the gynecologist explains that the biopsy shows an early-looking, slow-growing type of uterine cancer and that she will see a gynecologic oncologist next week. She asks quietly how this could happen when she never took any hormones."
+        ]
+      }
+    },
+    {
+      "id": "q4-estrogen-source",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "endometrial-cancer",
+      "ask": "Which of the following was the main source of the estrogen that stimulated her endometrium after menopause?",
+      "options": [
+        {
+          "text": "Estradiol secreted by remaining ovarian follicles",
+          "why": "After menopause the ovaries have almost no follicles left, so they make very little estradiol. An ovary that keeps making estrogen at this age suggests an estrogen-secreting tumor, and her ovaries are small and atrophic."
+        },
+        {
+          "text": "Estradiol secreted directly by the adrenal cortex",
+          "why": "The adrenal cortex makes androgen precursors such as androstenedione and DHEA, not meaningful amounts of estrogen. Those precursors become estrogen elsewhere."
+        },
+        {
+          "text": "Estrone made from androstenedione in the liver",
+          "why": "The liver mainly breaks down and conjugates estrogens and makes sex hormone-binding globulin; it is not the main site of aromatization. That happens mostly in adipose tissue."
+        },
+        {
+          "text": "Aromatase in fat tissue converting androstenedione to estrone",
+          "correct": true,
+          "why": "After menopause most estrogen is made outside the ovary: aromatase in adipose tissue converts adrenal (and ovarian stromal) androstenedione to estrone. The more fat tissue, the more estrone. With no ovulation there is no corpus luteum and no progesterone to oppose it, so the endometrium keeps proliferating. High insulin levels also lower sex hormone-binding globulin, leaving more estrogen free and active. This leads to hyperplasia and, through mutations such as PTEN loss, to cancer. Her decades of anovulation from polycystic ovaries, nulliparity, early menarche and diabetes added to the same unopposed-estrogen exposure. Other risk factors to know: estrogen-only hormone therapy, tamoxifen and Lynch syndrome. Combined oral contraceptives and smoking lower the risk."
+        },
+        {
+          "text": "Conversion of testosterone to dihydrotestosterone in the skin",
+          "why": "5-alpha-reductase makes dihydrotestosterone, a potent androgen. It explains hirsutism and acne, not estrogen excess."
+        }
+      ],
+      "keyPoint": "Obesity raises endometrial cancer risk because adipose aromatase turns androstenedione into estrone, and without ovulation nothing opposes it. Unopposed estrogen -> hyperplasia -> endometrioid cancer.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Visit 3",
+        "text": [
+          "She meets the gynecologic oncologist. The biopsy slides are reviewed and the diagnosis is confirmed. Her exam shows no sign of spread outside the uterus, and her preoperative tests are back. She is fit for surgery and wants the cancer treated."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.8,
+              "hgb": 12.1,
+              "hct": 36.8,
+              "mcv": 86,
+              "plt": 284
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 0.8,
+              "glu": 148,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Diabetes control",
+            "values": {
+              "a1c": 7.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No nodules, consolidation or effusion. Normal heart size."
+          },
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 76. Normal axis and intervals. No ST-segment or T-wave changes."
+          }
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "138/84"
+        }
+      }
+    },
+    {
+      "id": "q5-surgery",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "endometrial-cancer",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Total hysterectomy, bilateral salpingo-oophorectomy and sentinel lymph node mapping",
+          "correct": true,
+          "why": "Surgery both treats and stages endometrial cancer confined to the uterus. The uterus, cervix, tubes and ovaries are removed (the ovaries can hold spread, and she is postmenopausal), and sentinel lymph node mapping samples the first draining nodes with fewer complications than a full lymph node dissection. A minimally invasive (laparoscopic or robotic) approach is preferred: same survival, fewer wound problems and a faster recovery, which matters with her BMI and diabetes."
+        },
+        {
+          "text": "Levonorgestrel intrauterine device and repeat biopsy in 3 months",
+          "why": "Progestin therapy is reserved for young women with a grade 1 tumor confined to the endometrium who want to keep their fertility, or for women too ill for surgery. She is fit for surgery, so it would only delay definitive treatment."
+        },
+        {
+          "text": "External-beam pelvic radiation and vaginal brachytherapy without surgery",
+          "why": "Primary radiation is for women who cannot safely have surgery. It gives no surgical staging and controls disease less well than hysterectomy."
+        },
+        {
+          "text": "Carboplatin and paclitaxel chemotherapy followed by total hysterectomy",
+          "why": "Chemotherapy is used for advanced or high-risk disease, usually after surgery has shown the stage. Nothing suggests spread beyond the uterus."
+        },
+        {
+          "text": "Supracervical hysterectomy with both ovaries left in place and no node sampling",
+          "why": "Leaving the cervix and ovaries can leave tumor behind and makes staging incomplete. Endometrial cancer needs a total hysterectomy with removal of the tubes and ovaries in a postmenopausal woman."
+        }
+      ],
+      "keyPoint": "Endometrial cancer confined to the uterus: total hysterectomy + bilateral salpingo-oophorectomy + sentinel lymph node mapping, preferably minimally invasive. Final pathology sets the stage and any adjuvant therapy.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Post-op day 1",
+        "text": [
+          "Yesterday she had a robotic total hysterectomy, bilateral salpingo-oophorectomy and sentinel lymph node mapping. The dye mapped one node on each side of the pelvis and both were removed. Blood loss was 50 mL. She walked the hallway last evening, is passing urine and eating, and is planned for discharge this afternoon. The surgical specimens are being processed."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 82,
+          "bp": "134/80"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 11.4,
+              "hct": 34.5,
+              "plt": 262
+            }
+          }
+        ],
+        "exam": {
+          "abdomen": "Five small port-site incisions covered with dressings, clean and dry. Soft, mildly tender near the incisions, bowel sounds present."
+        },
+        "findings": [
+          "iv-line",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-tumor-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lynch-syndrome",
+      "ask": "The pathologist calls to ask whether any additional studies should be run on her tumor. Which of the following is the most appropriate test to request?",
+      "options": [
+        {
+          "text": "HER2 immunohistochemistry",
+          "why": "HER2 testing is recommended for serous carcinoma and carcinosarcoma, where anti-HER2 therapy can be added for advanced disease. It is not a routine test for a low-grade endometrioid tumor."
+        },
+        {
+          "text": "BRCA1 and BRCA2 sequencing",
+          "why": "BRCA mutations mainly cause hereditary breast, ovarian, pancreatic and prostate cancer; they are not linked to endometrioid endometrial cancer. Her family history of early colon cancer points elsewhere."
+        },
+        {
+          "text": "Estrogen and progesterone receptor immunohistochemistry",
+          "why": "Already done on her biopsy, which was strongly positive for both. Receptor status matters mainly when choosing hormonal therapy for advanced or recurrent disease; it does not screen for an inherited syndrome."
+        },
+        {
+          "text": "High-risk HPV testing of the tumor",
+          "why": "HPV drives cervical cancer, not endometrial cancer. An HPV-positive uterine adenocarcinoma would suggest an endocervical origin rather than an endometrial one."
+        },
+        {
+          "text": "Mismatch repair protein immunohistochemistry",
+          "correct": true,
+          "why": "Every endometrial cancer should be tested for mismatch repair deficiency, by staining for MLH1, MSH2, MSH6 and PMS2 or by microsatellite instability testing, whatever the patient's age or family history. About 3% of endometrial cancers are caused by Lynch syndrome, and endometrial cancer is often the first cancer in women who carry it. Her mother's colon cancer at 49 makes it more pressing. The result also matters for treatment: mismatch repair-deficient tumors respond well to immune checkpoint inhibitors if the cancer is advanced or comes back. Current guidelines also sort every endometrial cancer into one of four molecular groups (POLE-mutated, mismatch repair-deficient, p53-abnormal, or no specific profile), which refine prognosis."
+        }
+      ],
+      "keyPoint": "Test every endometrial cancer for mismatch repair deficiency (immunohistochemistry or MSI): it screens for Lynch syndrome and guides immunotherapy.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 6",
+        "text": [
+          "She returns for her post-operative visit. The incisions have healed and she is back to walking her dog. The final pathology puts her cancer at FIGO stage IA (IA2 under the 2023 FIGO system): confined to the uterus and invading less than half of the myometrium. Because it is low grade with no lymphovascular invasion and negative nodes, her risk of recurrence is low: no radiation or chemotherapy is needed, and she will be seen every 3-6 months for the next 2-3 years. The tumor staining is also back."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Hysterectomy specimen: final pathology",
+            "result": "Uterus 96 g. Endometrioid adenocarcinoma, FIGO grade 1, 3.1 cm, invading 5 of 16 mm of myometrial thickness (31%). No lymphovascular space invasion. Cervical stroma, both fallopian tubes and both ovaries free of tumor. Sentinel lymph nodes: 0 of 2 involved, including ultrastaging. Mismatch repair immunohistochemistry: MLH1 retained, PMS2 retained, MSH2 lost, MSH6 lost (internal controls stain normally). p53 wild-type pattern."
+          }
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 74,
+          "bp": "136/82",
+          "weight": 102
+        },
+        "exam": {
+          "abdomen": "Port-site incisions well healed. Soft, nontender.",
+          "pelvic": "Vaginal cuff intact and healing, no bleeding or discharge."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-mmr-loss",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lynch-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Test the tumor for MLH1 promoter hypermethylation",
+          "why": "Methylation testing is the next step when MLH1 and PMS2 are lost: most of those tumors are sporadic, silenced by methylation of the MLH1 promoter. Her tumor kept MLH1 and PMS2 and lost MSH2 and MSH6, a pattern that methylation does not explain."
+        },
+        {
+          "text": "Referral for genetic counseling and germline testing",
+          "correct": true,
+          "why": "Loss of MSH2 and MSH6 strongly suggests a germline MSH2 (or MSH6, or EPCAM) mutation, which is Lynch syndrome. Germline testing after counseling confirms it, and a confirmed result changes care for her (colon and other cancer surveillance) and for her relatives, who can be offered testing. If germline testing is negative, the tumor can be sequenced to look for two acquired hits instead."
+        },
+        {
+          "text": "No further testing, since mismatch repair loss is usually sporadic",
+          "why": "That is true mainly for MLH1/PMS2 loss from promoter methylation. MSH2/MSH6 loss is rarely sporadic, and with her mother's early colon cancer, missing Lynch syndrome would leave her and her family without surveillance."
+        },
+        {
+          "text": "Adjuvant pelvic radiation because the tumor is mismatch repair deficient",
+          "why": "Adjuvant therapy is decided by stage, grade, depth of invasion and lymphovascular invasion. Her stage IA, grade 1 tumor without lymphovascular invasion needs no radiation; mismatch repair status does not change that."
+        },
+        {
+          "text": "Immune checkpoint inhibitor therapy starting now",
+          "why": "Checkpoint inhibitors work well in mismatch repair-deficient endometrial cancer, but they are used for advanced or recurrent disease. Her cancer has been fully removed, so they would add side effects without benefit."
+        }
+      ],
+      "keyPoint": "Tumor MMR loss: MLH1/PMS2 lost -> check MLH1 promoter methylation (usually sporadic); MSH2/MSH6 (or isolated MSH6 or PMS2) lost -> genetic counseling and germline testing for Lynch syndrome.",
+      "reveal": {
+        "time": "1 month later",
+        "at": "Week 10",
+        "text": [
+          "Germline testing finds a pathogenic variant in MSH2: she has Lynch syndrome. The genetic counselor explains that her sister has a 1 in 2 chance of carrying it; if she does, each of her sons has a 1 in 2 chance. Her sister has booked her own testing. Mrs. Hargrove is referred to gastroenterology to plan colon surveillance, and her primary care doctor will follow her diabetes and weight.",
+          "She has had no further bleeding. Her next visit with gynecologic oncology is in 3 months."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Hargrove to Dr. Hale: postmenopausal spotting in a woman with obesity and lifelong anovulation, a 14 mm endometrial stripe, a biopsy showing low-grade endometrioid adenocarcinoma, minimally invasive staging surgery with stage IA disease, and MSH2/MSH6 loss leading to a diagnosis of Lynch syndrome.",
+    "questions": [
+      {
+        "id": "p1-tamoxifen",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "tamoxifen",
+        "lead": "You listed tamoxifen among the risk factors. Explain it.",
+        "ask": "A 57-year-old woman has taken tamoxifen for 3 years after treatment of estrogen receptor-positive breast cancer. The drug lowers her risk of breast cancer recurrence but raises her risk of endometrial cancer. Which of the following best explains these opposite effects?",
+        "options": [
+          {
+            "text": "It inhibits aromatase in breast tissue but not in the endometrium",
+            "why": "That describes aromatase inhibitors such as anastrozole and letrozole, which lower estrogen everywhere and do not stimulate the endometrium."
+          },
+          {
+            "text": "It is converted to estradiol inside endometrial cells",
+            "why": "Tamoxifen is metabolized by the liver (CYP2D6) to active forms such as endoxifen, which still act as receptor modulators, not as estradiol."
+          },
+          {
+            "text": "It blocks progesterone receptors in the endometrium",
+            "why": "Blocking progesterone receptors describes mifepristone and ulipristal. Tamoxifen acts on the estrogen receptor."
+          },
+          {
+            "text": "It blocks estrogen receptors in breast but activates them in endometrium",
+            "correct": true,
+            "why": "Tamoxifen is a selective estrogen receptor modulator: its effect depends on the tissue's mix of receptor co-activators and co-repressors. It blocks estrogen in breast tissue but stimulates the endometrium (and bone), causing polyps, hyperplasia, endometrial cancer and, rarely, uterine sarcoma. It also raises the risk of venous thromboembolism. Raloxifene blocks the endometrium and does not raise endometrial cancer risk. Women on tamoxifen do not need routine screening ultrasounds, but any bleeding must be evaluated."
+          },
+          {
+            "text": "It raises ovarian estradiol output by suppressing FSH",
+            "why": "Suppressing FSH would lower, not raise, ovarian estrogen production, and a postmenopausal woman's ovaries make little estradiol either way."
+          }
+        ],
+        "keyPoint": "Tamoxifen: estrogen antagonist in breast, agonist in endometrium and bone -> endometrial hyperplasia and cancer, plus VTE. Raloxifene: antagonist in endometrium, no added endometrial cancer risk, still VTE."
+      },
+      {
+        "id": "p2-granulosa",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "granulosa-cell-tumor",
+        "lead": "Her ovaries were small. Here is a patient whose ovary was the problem.",
+        "ask": "A 66-year-old woman has had 2 months of vaginal bleeding. She has a normal BMI and has never used hormone therapy. Ultrasound shows a 9 cm solid right ovarian mass and an endometrial stripe of 11 mm. Endometrial biopsy shows hyperplasia without atypia. Serum inhibin B is elevated. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Granulosa cell tumor",
+            "correct": true,
+            "why": "This sex cord-stromal tumor contains aromatase and makes estrogen, which stimulates the endometrium and causes postmenopausal bleeding, hyperplasia and sometimes endometrial cancer. Inhibin is its tumor marker. On histology, look for Call-Exner bodies (small follicle-like spaces) and coffee-bean nuclei. The adult type occurs mainly around and after menopause; the juvenile type can cause early puberty in girls."
+          },
+          {
+            "text": "Sertoli-Leydig cell tumor",
+            "why": "Also a sex cord-stromal tumor, but it makes androgens, causing deepening voice, hirsutism and clitoromegaly, not estrogen effects."
+          },
+          {
+            "text": "High-grade serous carcinoma of the ovary",
+            "why": "The most common ovarian cancer usually presents with bloating, ascites and a high CA-125, and it does not make hormones. Inhibin and an estrogen-stimulated endometrium point to a granulosa cell tumor."
+          },
+          {
+            "text": "Mature cystic teratoma",
+            "why": "A dermoid cyst occurs mostly in younger women, contains fat, hair and teeth on imaging, and does not make estrogen."
+          },
+          {
+            "text": "Dysgerminoma",
+            "why": "This germ cell tumor occurs in adolescents and young women and is marked by LDH (sometimes hCG), not inhibin, and it does not make estrogen."
+          }
+        ],
+        "keyPoint": "Postmenopausal bleeding + thick endometrium + solid ovarian mass + high inhibin = granulosa cell tumor (estrogen-secreting; Call-Exner bodies)."
+      },
+      {
+        "id": "p3-lynch-colon",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "colorectal-cancer-screening",
+        "lead": "Last one: what does Lynch syndrome mean for the rest of her care?",
+        "ask": "Mrs. Hargrove's germline testing confirms Lynch syndrome from an MSH2 variant. Her last colonoscopy, 5 years ago, was normal. Which of the following is the most appropriate plan for colorectal cancer surveillance?",
+        "options": [
+          {
+            "text": "Fecal immunochemical test every year",
+            "why": "Stool tests are options only for average-risk screening. Lynch-associated cancers grow quickly from flat or small polyps, so direct visual examination is required."
+          },
+          {
+            "text": "Colonoscopy every 10 years",
+            "why": "This is the average-risk interval. In Lynch syndrome an adenoma can become a cancer within 2-3 years, so 10 years is far too long."
+          },
+          {
+            "text": "Colonoscopy every 1-2 years",
+            "correct": true,
+            "why": "People with Lynch syndrome need colonoscopy every 1-2 years, starting at age 20-25 for MLH1 and MSH2 carriers (later for MSH6 and PMS2). Lack of mismatch repair speeds the step from adenoma to carcinoma, so short intervals are needed. MSH2 carriers also have a higher risk of urinary tract cancers, and upper endoscopy every few years is often added for gastric and small bowel cancer. Daily aspirin may be discussed to lower colorectal cancer risk."
+          },
+          {
+            "text": "CT colonography every 5 years",
+            "why": "CT colonography misses flat and small lesions and cannot remove polyps. It is not used for surveillance in Lynch syndrome."
+          },
+          {
+            "text": "Prophylactic total colectomy now",
+            "why": "Prophylactic colectomy is standard in familial adenomatous polyposis, where hundreds of polyps form. In Lynch syndrome frequent colonoscopy with polyp removal is the standard; colectomy is considered only once a colon cancer develops."
+          }
+        ],
+        "keyPoint": "Lynch syndrome: colonoscopy every 1-2 years (from age 20-25 for MLH1/MSH2). Hysterectomy with salpingo-oophorectomy is offered after childbearing to prevent endometrial and ovarian cancer."
+      }
+    ]
+  }
+}

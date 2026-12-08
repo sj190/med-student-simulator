@@ -1,0 +1,691 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-tension-ptx-01",
+  "status": "draft",
+  "title": "Tension pneumothorax and hemothorax after a side-impact car crash",
+  "rotation": "surgery",
+  "guideline": "ATLS (American College of Surgeons); EAST practice management guidelines on pain control in blunt thoracic trauma (2016) and on traumatic hemothorax (2021)",
+  "topics": [
+    {
+      "topicId": "tension-pneumothorax",
+      "name": "Tension pneumothorax: clinical diagnosis, immediate needle decompression, then a chest tube",
+      "level": "step2"
+    },
+    {
+      "topicId": "tension-pneumothorax",
+      "name": "Why tension causes shock: one-way air leak, mediastinal shift, less venous return (obstructive shock)",
+      "level": "step1"
+    },
+    {
+      "topicId": "trauma-airway-management",
+      "name": "Primary survey order (ABCDE) and its adjuncts: eFAST before leaving the bay for CT",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemothorax",
+      "name": "Traumatic hemothorax: chest tube, output thresholds for thoracotomy, retained hemothorax",
+      "level": "step2"
+    },
+    {
+      "topicId": "rib-fracture",
+      "name": "Rib fractures: multimodal and regional analgesia, incentive spirometry, no rib binders",
+      "level": "step2"
+    },
+    {
+      "topicId": "atelectasis",
+      "name": "Atelectasis from splinting after chest wall injury",
+      "level": "step2"
+    },
+    {
+      "topicId": "thoracentesis",
+      "name": "Intercostal neurovascular bundle under each rib; triangle of safety for chest tubes",
+      "level": "step1"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Tamponade vs tension pneumothorax (breath sounds, heart sounds, trachea)",
+      "level": "step2"
+    },
+    {
+      "topicId": "blunt-splenic-injury",
+      "name": "Hemorrhagic vs obstructive shock after blunt trauma (neck veins, FAST)",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-spine-injury",
+      "name": "Spinal motion restriction and CT clearance of the cervical spine",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-contusion",
+      "name": "Pulmonary contusion and flail chest: delayed hypoxemia, supportive care",
+      "level": "step2"
+    },
+    {
+      "topicId": "blunt-aortic-injury",
+      "name": "Blunt aortic injury: widened mediastinum, CT angiography, isthmus",
+      "level": "step2"
+    },
+    {
+      "topicId": "spontaneous-pneumothorax",
+      "name": "Primary spontaneous pneumothorax: ruptured apical blebs",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Tyrone Jackson",
+    "age": 24,
+    "sex": "M",
+    "weightKg": 80,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "A truck ran the light and hit my door... My left side, I can't get a full breath.",
+    "afterEncounter": "The nerve block made a big difference. I can finally take a deep breath without feeling it in my ribs."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 24-year-old man is brought to the trauma bay by ambulance 35 minutes after a car crash. He is an apprentice electrician and was driving his work van to a job site at 6:40 this morning when a pickup truck ran a red light and struck his door at an estimated 40 mph. He was wearing a seat belt and the side airbags deployed. The driver's door was pushed in about a foot, and firefighters needed 20 minutes to get him out. He did not lose consciousness. He has sharp pain in the left side of his chest that is worse when he breathes in.",
+      "Paramedics placed a cervical collar, a non-rebreather mask and an 18-gauge IV. In the bay he answers questions in short sentences and his airway is clear. A second large-bore IV is placed and blood is sent, including a type and crossmatch. He takes no medications, has no allergies, does not smoke and drinks a few beers on weekends."
+    ],
+    "exam": {
+      "general": "Awake and anxious. Speaks in short phrases. Glasgow Coma Scale 15.",
+      "heent": "No blood in the mouth. Cervical collar in place.",
+      "cardio": "Tachycardic, regular rhythm, normal heart sounds. With the front of the collar opened briefly while his head is held still, the neck veins are not distended. Radial pulses strong and equal.",
+      "pulm": "Trachea midline. Breath sounds decreased over the left chest, normal on the right. Exquisite tenderness over the left lateral ribs with a crackling feel under the skin when pressed. The chest wall moves normally with breathing; no segment moves inward on inspiration.",
+      "abdomen": "Soft, not distended, not tender. No seat-belt mark across the abdomen.",
+      "skin": "Seat-belt bruise running from the left shoulder across the chest. Large bruise over the left lateral chest wall where the door struck.",
+      "msk": "Pelvis stable to gentle pressure. No limb deformities.",
+      "neuro": "Moves all four limbs on command. Sensation intact."
+    },
+    "vitals": {
+      "temp": 36.6,
+      "hr": 114,
+      "bp": "124/80",
+      "rr": 26,
+      "spo2": 93,
+      "o2": "15 L non-rebreather mask",
+      "weight": 80
+    },
+    "findings": [
+      "cervical-collar",
+      "face-mask",
+      "iv-line",
+      "tachypnea"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-primary-survey-adjunct",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "trauma-airway-management",
+      "ask": "His airway is open and protected. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT of the chest, abdomen and pelvis with contrast",
+          "why": "CT gives the full picture of his injuries, but it means leaving the trauma bay. That is done only after the primary survey and its bedside adjuncts are complete and life threats are treated. He is tachycardic and hypoxic on high-flow oxygen with an untreated chest problem, so the scanner is not a safe place for him yet.",
+          "harmful": true
+        },
+        {
+          "text": "Arterial blood gas analysis",
+          "why": "A blood gas would confirm the low oxygen the pulse oximeter already shows. It does not tell you why he is hypoxic or which side of the chest needs treatment."
+        },
+        {
+          "text": "Extended FAST ultrasound at the bedside",
+          "correct": true,
+          "why": "The extended FAST is an adjunct to the primary survey and is done in the bay within minutes. The chest views look for lung sliding on each side (absent sliding means pneumothorax) and for fluid above the diaphragm (hemothorax). The standard views look for blood around the heart and in the abdomen. It is more sensitive than a supine chest X-ray for pneumothorax and answers his breathing and circulation questions at once."
+        },
+        {
+          "text": "Diagnostic peritoneal lavage",
+          "why": "An invasive test for blood in the abdomen that has been largely replaced by FAST. It says nothing about his chest, which is where his signs point."
+        },
+        {
+          "text": "CT of the cervical spine",
+          "why": "He does need neck imaging: a painful distracting injury means the spine cannot be cleared on exam alone. But the collar protects his spine for now, and the primary survey goes in order: airway, breathing, circulation. Breathing is the problem in front of you."
+        }
+      ],
+      "keyPoint": "Primary survey: control catastrophic external bleeding first, then airway (with spine protection), breathing, circulation, disability and exposure, using bedside adjuncts such as the eFAST and chest X-ray. Patients leave the bay for CT only after life threats are found and treated.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Min 10",
+        "text": [
+          "The ultrasound is finished. Then, over about two minutes, he becomes agitated, says he cannot breathe and tries to pull off the mask. His skin is sweaty and his lips look dusky."
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "name": "Extended FAST (eFAST) ultrasound",
+            "result": "Right chest: normal lung sliding. Left anterior chest: no lung sliding; a lung point is seen near the anterior axillary line (pneumothorax). A band of fluid above the left diaphragm (left pleural fluid). No pericardial fluid; the heart squeezes well. No free fluid around the liver, around the spleen or in the pelvis."
+          }
+        ],
+        "vitals": {
+          "hr": 136,
+          "bp": "82/56",
+          "rr": 36,
+          "spo2": 84
+        },
+        "exam": {
+          "general": "Agitated and gasping. Can say only one or two words at a time.",
+          "cardio": "Tachycardic. Heart sounds clearly heard, not muffled. Neck veins now distended. Radial pulses weak.",
+          "pulm": "Trachea shifted to the right. No breath sounds over the left chest, which is hyperresonant to percussion and barely moves with breathing. Breath sounds normal on the right."
+        },
+        "findings": [
+          "cervical-collar",
+          "face-mask",
+          "iv-line",
+          "tachypnea",
+          "diaphoresis",
+          "jvd",
+          "cyanosis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-cause-of-collapse",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "tension-pneumothorax",
+      "ask": "Which of the following best explains his sudden deterioration?",
+      "options": [
+        {
+          "text": "Tension pneumothorax",
+          "correct": true,
+          "why": "A rib fragment has torn the lung, and the tear acts like a one-way valve: air enters the pleural space with each breath but cannot leave. Pressure builds, the left lung collapses, and the mediastinum is pushed to the right. That pressure squeezes and kinks the great veins, so less blood returns to the heart and output falls (obstructive shock). Absent breath sounds, a hyperresonant chest, a trachea pushed away from the injured side, distended neck veins and hypotension together make the diagnosis at the bedside."
+        },
+        {
+          "text": "Cardiac tamponade",
+          "why": "Tamponade also causes hypotension with distended neck veins, but breath sounds stay normal on both sides, the heart sounds become muffled, and the trachea stays midline. His eFAST showed no pericardial fluid minutes ago, and his heart sounds are clear."
+        },
+        {
+          "text": "Massive hemothorax",
+          "why": "He does have some blood in the left chest, but a large hemothorax makes the chest dull to percussion, not hyperresonant. Because it comes from blood loss, the neck veins are usually flat."
+        },
+        {
+          "text": "Hemorrhage from a splenic laceration",
+          "why": "Lower left rib fractures (ninth to eleventh) raise concern for the spleen, but his FAST showed no free fluid. Bleeding causes flat neck veins, and it does not shift the trachea or make one side of the chest hyperresonant."
+        },
+        {
+          "text": "Blunt cardiac injury",
+          "why": "A bruised heart can cause arrhythmias or pump failure, usually after a blow to the sternum. It would not explain one silent, hyperresonant hemithorax with the trachea pushed to the other side."
+        }
+      ],
+      "keyPoint": "Chest trauma with hypotension, absent breath sounds, hyperresonance, distended neck veins and the trachea pushed away = tension pneumothorax. Tamponade keeps breath sounds and muffles heart sounds; massive hemothorax is dull with flat neck veins.",
+      "reveal": {
+        "text": [
+          "The attending agrees: tension pneumothorax on the left. His oxygen saturation is now 81% and his systolic pressure is in the 70s."
+        ],
+        "vitals": {
+          "hr": 142,
+          "bp": "74/50",
+          "spo2": 81
+        }
+      }
+    },
+    {
+      "id": "q3-decompression",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "tension-pneumothorax",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Portable chest X-ray to confirm the diagnosis",
+          "why": "Tension pneumothorax is diagnosed at the bedside. Waiting for an X-ray costs minutes he does not have; patients can go into cardiac arrest while the film is being taken.",
+          "harmful": true
+        },
+        {
+          "text": "Rapid-sequence intubation and ventilation",
+          "why": "His airway is open. Positive-pressure ventilation pushes even more air through the lung tear into the pleural space and further lowers venous return, which can turn severe shock into cardiac arrest. Decompress first; intubate later only if still needed.",
+          "harmful": true
+        },
+        {
+          "text": "Rapid infusion of 2 L of crystalloid",
+          "why": "Fluids may raise his preload a little, but they do not relieve the pressure in his chest that is blocking venous return. Obstructive shock is fixed by removing the obstruction. Pouring in fluid while waiting delays decompression, and large crystalloid volumes in trauma dilute clotting factors and worsen bleeding."
+        },
+        {
+          "text": "Needle decompression of the left chest",
+          "correct": true,
+          "why": "Decompress immediately. In adults, ATLS recommends a long needle-catheter in the fourth or fifth intercostal space just in front of the midaxillary line, where the chest wall is thinner; the second intercostal space in the midclavicular line is the traditional alternative. A skilled operator may instead do a finger thoracostomy at the same lateral site. This turns a tension pneumothorax into a simple one within seconds. A chest tube must follow."
+        },
+        {
+          "text": "Tube thoracostomy in the left chest",
+          "why": "A chest tube is the definitive treatment and he will need one next. But preparing the field, making the incision and dissecting into the chest takes several minutes. In a patient this close to arrest, needle (or finger) decompression comes first because it takes seconds."
+        }
+      ],
+      "keyPoint": "Tension pneumothorax: decompress at once without imaging (adults: fourth or fifth intercostal space just anterior to the midaxillary line, or second intercostal space midclavicular), then place a chest tube.",
+      "reveal": {
+        "time": "Moments later",
+        "at": "Min 14",
+        "text": [
+          "A long needle-catheter is placed in the left fifth intercostal space just in front of the midaxillary line. Air hisses out. Within a minute his color improves and he can speak in full sentences again.",
+          "The blood work drawn on arrival has come back."
+        ],
+        "vitals": {
+          "hr": 118,
+          "bp": "106/70",
+          "rr": 28,
+          "spo2": 91
+        },
+        "exam": {
+          "general": "Calmer. Speaks in full sentences.",
+          "cardio": "Tachycardic, regular. Neck veins flat. Radial pulses stronger.",
+          "pulm": "Trachea midline. Breath sounds still decreased on the left."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.4,
+              "hgb": 14.6,
+              "hct": 44,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 3.8,
+              "cl": 105,
+              "hco3": 21,
+              "bun": 14,
+              "cr": 1,
+              "glu": 148,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other",
+            "values": {
+              "lactate": 3.4,
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 29,
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative",
+              "etoh": "Not detected",
+              "uds": "Negative for all drugs tested"
+            }
+          }
+        ],
+        "findings": [
+          "cervical-collar",
+          "face-mask",
+          "iv-line",
+          "tachypnea"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-after-needle",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hemothorax",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Observation with a repeat chest X-ray in 6 hours",
+          "why": "A needle-catheter is only a temporary vent. It kinks, clogs and slips out of muscular chest walls, while the lung tear keeps leaking, so tension can return. It also cannot drain the blood that the eFAST showed."
+        },
+        {
+          "text": "Tube thoracostomy in the left chest",
+          "correct": true,
+          "why": "Every decompressed tension pneumothorax needs a chest tube right away. It drains air and blood continuously, re-expands the lung, and lets the team measure how much he is bleeding into the chest. It goes in at the fifth intercostal space between the anterior and midaxillary lines."
+        },
+        {
+          "text": "Removal of the catheter once saturation is normal",
+          "why": "Better oxygen saturation means the pressure has been released, not that the lung has healed. The leak is still there, and removing the vent lets tension build again."
+        },
+        {
+          "text": "Emergency department thoracotomy",
+          "why": "Opening the chest in the bay is reserved mainly for penetrating trauma with recent loss of pulses. He has a pulse, his pressure has recovered, and a chest tube treats his problem.",
+          "harmful": true
+        },
+        {
+          "text": "Bronchoscopy to locate the air leak",
+          "why": "Bronchoscopy looks for a torn airway when a chest tube shows a very large, persistent air leak or the lung will not re-expand. It is not a first step, and it does not drain the pleural space."
+        }
+      ],
+      "keyPoint": "Needle decompression only buys time: place a chest tube immediately afterward. The tube also drains any hemothorax and lets you measure the bleeding.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Min 25",
+        "text": [
+          "The senior resident preps the left chest for the tube. The site lies in the triangle of safety: behind the lateral edge of the pectoralis major, in front of the latissimus dorsi, and above a line level with the nipple. Under local anesthetic, an incision is made over the sixth rib and a clamp is pushed through the fifth intercostal space while staying right on the upper edge of the sixth rib.",
+          "The resident turns to you while dissecting."
+        ]
+      }
+    },
+    {
+      "id": "q5-rib-anatomy",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "thoracentesis",
+      "ask": "Passing the clamp directly over the upper border of the sixth rib mainly protects which of the following?",
+      "options": [
+        {
+          "text": "Long thoracic nerve",
+          "why": "This nerve runs down the outer surface of the serratus anterior near the midaxillary line. An incision placed too far back can injure it and cause a winged scapula, but hugging the top of the rib does not protect it."
+        },
+        {
+          "text": "Internal thoracic artery",
+          "why": "This artery runs down the inside of the anterior chest wall about 1 cm from the edge of the sternum. It is at risk with needles placed too close to the sternum, not with a lateral chest tube."
+        },
+        {
+          "text": "Phrenic nerve",
+          "why": "The phrenic nerve runs through the mediastinum on the pericardium to the diaphragm. It is not in the chest wall."
+        },
+        {
+          "text": "Thoracodorsal nerve",
+          "why": "This nerve supplies the latissimus dorsi along the back wall of the axilla. It is behind the triangle of safety and is not related to the rib margin."
+        },
+        {
+          "text": "Intercostal vessels and nerve",
+          "correct": true,
+          "why": "The intercostal vein, artery and nerve (top to bottom) run in the costal groove along the lower border of each rib. Passing a tube or needle just over the upper border of the rib below the space keeps it away from the bundle. A torn intercostal artery can bleed heavily into the chest."
+        }
+      ],
+      "keyPoint": "The intercostal vein, artery and nerve run under the lower border of each rib, so chest tubes and thoracentesis needles go over the upper border of the rib below the space.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 4",
+        "text": [
+          "When the pleura was opened there was a rush of air followed by 450 mL of dark blood. Since then the tube has drained 140 mL, 90 mL and 60 mL in each of the three hours. The water-seal chamber bubbles only when he coughs. He received 1 liter of crystalloid in the bay and no blood.",
+          "Once stable, he went to CT. With his cervical spine CT normal and no neck pain or tenderness on exam, the collar was removed. He is admitted to the trauma intensive care unit."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "128/78",
+          "rr": 20,
+          "spo2": 97,
+          "o2": "3 L nasal cannula"
+        },
+        "exam": {
+          "general": "Awake, in pain with deep breaths.",
+          "cardio": "Regular rhythm, rate in the 90s. Neck veins flat.",
+          "pulm": "Trachea midline. Breath sounds present on the left, slightly decreased at the base. Left chest tube in place, dressing dry."
+        },
+        "tests": [
+          {
+            "id": "cxr",
+            "name": "Portable chest X-ray (after the chest tube)",
+            "result": "Left chest tube with its tip toward the apex. Left lung re-expanded; no visible pneumothorax. Mild blunting of the left costophrenic angle. Fractures of the left fourth through seventh ribs laterally. Some air in the soft tissues of the left chest wall. Normal mediastinal width."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Nondisplaced fractures of the left fourth through seventh ribs laterally, each broken in one place. Left chest tube in good position. About 150 mL of residual blood in the left pleural space. Small contusion in the left lower lobe. No pneumothorax. Normal aorta and mediastinum. No sternal fracture."
+          },
+          {
+            "id": "ct-abd-contrast",
+            "result": "Normal liver, spleen and kidneys. No free fluid or free air."
+          },
+          {
+            "id": "ct-spine",
+            "result": "No fracture or malalignment."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Repeat blood work (hour 4)",
+            "values": {
+              "hgb": 12.8,
+              "hct": 39,
+              "plt": 241,
+              "lactate": 1.5
+            }
+          }
+        ],
+        "findings": [
+          "chest-tube",
+          "nasal-cannula",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-hemothorax-output",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hemothorax",
+      "ask": "Which of the following is the most appropriate next step in management of his hemothorax?",
+      "options": [
+        {
+          "text": "Thoracotomy in the operating room",
+          "why": "Surgery is for ongoing bleeding: about 1500 mL drained right away, more than 200 mL per hour for 2-4 hours, or a patient who stays unstable or keeps needing blood. He drained 450 mL, the hourly output is falling, his vital signs are normal and his lactate has cleared."
+        },
+        {
+          "text": "Placement of a second left chest tube",
+          "why": "A second tube is used when the first one is blocked or poorly placed and blood is collecting. His tube is draining, it is in good position and the lung is expanded."
+        },
+        {
+          "text": "Continued drainage with hourly output checks",
+          "correct": true,
+          "why": "The initial 450 mL and a steadily falling hourly output fit bleeding from the fractures and the torn lung that is stopping on its own. Keep the tube to suction or water seal, record the output every hour, and recheck his hemoglobin. The drop from 14.6 to 12.8 g/dL fits the blood drained plus dilution from IV fluids. Act if the output rises past the surgical thresholds or he becomes unstable. If a CT a few days later shows a sizable retained collection (roughly 300 mL or more) despite a working tube, early video-assisted thoracoscopic surgery (VATS), ideally within the first 3-5 days, is preferred, before the clot organizes or becomes infected."
+        },
+        {
+          "text": "Fibrinolytic drug instilled through the tube",
+          "why": "Intrapleural fibrinolytics are sometimes used days later to break up a clotted, retained hemothorax. Given within hours of active bleeding, they could restart it.",
+          "harmful": true
+        },
+        {
+          "text": "Removal of the chest tube",
+          "why": "Too early. The tube still has an air leak (bubbling with coughs) and is still draining blood. It comes out once the air leak has stopped, the daily output is low (often under about 200 mL per day) and the lung stays expanded."
+        }
+      ],
+      "keyPoint": "Hemothorax after a chest tube: operate if about 1500 mL drains at once, more than 200 mL per hour for 2-4 hours, or the patient stays unstable or needs ongoing transfusion. Otherwise keep draining and measure hourly.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "The chest tube drained 170 mL of thin, pink fluid overnight and the air leak has stopped. He has been receiving intravenous morphine as needed for pain. This morning the nurse reports that he is taking only shallow breaths, holding his left side and avoiding coughing. His pain is 8 out of 10 with breathing. On the incentive spirometer he reaches only 750 mL."
+        ],
+        "vitals": {
+          "temp": 37.7,
+          "hr": 104,
+          "bp": "132/80",
+          "rr": 24,
+          "spo2": 92,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "general": "Lying still, guarding his left side. Drowsy for a few minutes after each morphine dose.",
+          "pulm": "Shallow breaths. Decreased breath sounds with a few crackles at the left base. Weak, painful cough."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.6,
+              "hgb": 12.3,
+              "hct": 37,
+              "plt": 228
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Left chest tube in place. Left lung expanded, no pneumothorax. Linear opacity at the left base consistent with atelectasis. Left costophrenic angle slightly blunted, unchanged. Known left rib fractures."
+          }
+        ],
+        "findings": [
+          "chest-tube",
+          "nasal-cannula",
+          "iv-line",
+          "tachypnea"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-rib-pain",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "rib-fracture",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Elastic rib binder wrapped around the chest",
+          "why": "Binding the chest may ease pain a little, but it stops the ribs from moving and the lungs from expanding. That worsens the atelectasis he already has and raises his risk of pneumonia."
+        },
+        {
+          "text": "Empiric antibiotics for early pneumonia",
+          "why": "A low-grade temperature and basal crackles on day 2 fit atelectasis from shallow breathing. He has no infiltrate, no purulent sputum and only a mild white count. Antibiotics would not fix the cause, which is pain that stops him breathing deeply."
+        },
+        {
+          "text": "Surgical fixation of the fractured ribs",
+          "why": "Rib fixation is considered for a flail chest or badly displaced fractures, especially in patients who cannot come off a ventilator. His four fractures are nondisplaced and each broken in only one place."
+        },
+        {
+          "text": "Regional nerve block with scheduled acetaminophen",
+          "correct": true,
+          "why": "His problem is pain-limited breathing. A regional technique (a serratus anterior plane or paravertebral catheter, or a thoracic epidural) numbs the chest wall without sedating him. Combined with scheduled non-opioid pain relievers, it lets him breathe deeply, cough and use the incentive spirometer, which re-opens the collapsed lung and prevents pneumonia. Opioids are kept for breakthrough pain."
+        },
+        {
+          "text": "Higher doses of as-needed IV morphine",
+          "why": "He is already drowsy after each dose. Larger opioid doses sedate him and blunt his drive to breathe and cough, and as-needed dosing leaves painful gaps. Opioids alone are not enough for rib fractures.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Rib fractures: the main danger is pain-limited breathing leading to atelectasis and pneumonia. Use multimodal, opioid-sparing analgesia with a regional block or epidural, plus incentive spirometry and early walking. Do not bind the chest.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "Anesthesia placed a serratus anterior plane catheter on day 2, and he was started on scheduled acetaminophen. His pain fell to 3 out of 10 with breathing. By day 3 he was walking the hallway and reaching 2200 mL on the incentive spirometer, and the atelectasis cleared on the next X-ray.",
+          "On day 4 the chest tube was removed after a day without an air leak and with only 90 mL of drainage. A chest X-ray 6 hours later showed no pneumothorax. The catheter was removed this morning, and his pain is controlled with oral medicines.",
+          "He is going home today. The team tells him to return for sudden shortness of breath or fever, to avoid flying for at least 2 weeks after his lung is confirmed fully expanded, and to stay off ladders and heavy lifting until he is seen in the trauma clinic in 1-2 weeks with a repeat chest X-ray."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "124/76",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, walking without help.",
+          "pulm": "Breath sounds equal on both sides. Clean, dry dressing over the old chest tube site."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Jackson to Dr. Okoye: the side-impact crash, the left pneumothorax that turned into a tension pneumothorax in the bay, needle decompression, the chest tube and his hemothorax, and how his rib fracture pain was controlled.",
+    "questions": [
+      {
+        "id": "p1-pulmonary-contusion",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "pulmonary-contusion",
+        "lead": "His CT showed a small lung contusion. Here is a patient where the contusion is the main problem.",
+        "ask": "A 46-year-old woman is admitted after a rollover crash with fractures of the right third through eighth ribs, three of them broken in two places. Her first chest X-ray shows only the fractures. She receives no blood products. Over the next 24 hours her oxygen saturation falls to 87% on 6 L of oxygen, and a new X-ray shows patchy opacities under the fractured ribs that do not follow lobar borders. There is no pneumothorax or effusion, and she is afebrile. Which of the following is the most likely cause of her hypoxemia?",
+        "options": [
+          {
+            "text": "Aspiration pneumonia",
+            "why": "Aspiration needs a reason she could not protect her airway (low consciousness, vomiting) and usually involves dependent lung segments, often with fever. Her opacities sit directly under the injured chest wall."
+          },
+          {
+            "text": "Pulmonary contusion",
+            "correct": true,
+            "why": "A blow to the chest bruises the lung: blood and edema fill the alveoli under the injury, causing hypoxemia and opacities that ignore lobar borders. It often worsens over the first 24-48 hours, so the first X-ray can look normal. Her three ribs broken in two places form a flail segment, and the contusion beneath it, more than the flail itself, drives the hypoxemia. Treatment is supportive: oxygen, strong pain control, pulmonary hygiene, avoiding fluid overload, and ventilation if needed. Steroids and antibiotics do not help."
+          },
+          {
+            "text": "Transfusion-related acute lung injury",
+            "why": "This causes bilateral pulmonary edema within 6 hours of a transfusion. She received no blood products, and her opacities are on one side, under the fractures."
+          },
+          {
+            "text": "Pulmonary embolism",
+            "why": "Trauma patients are at high risk of blood clots, but embolism in the first day is uncommon and would not produce new opacities right under the broken ribs."
+          },
+          {
+            "text": "Fat embolism syndrome",
+            "why": "Follows long-bone or pelvic fractures by 24-72 hours, with hypoxemia, confusion and a petechial rash, and the lung changes are diffuse and bilateral. She has only rib fractures and one-sided findings."
+          }
+        ],
+        "keyPoint": "Pulmonary contusion: hypoxemia with non-lobar opacities under the injury that worsen over 24-48 hours. Treat with oxygen, analgesia, pulmonary hygiene and careful fluids. Flail chest (three or more adjacent ribs broken in two or more places) usually comes with one."
+      },
+      {
+        "id": "p2-blunt-aortic-injury",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "blunt-aortic-injury",
+        "lead": "His mediastinum was normal. Now a crash where it was not.",
+        "ask": "A 31-year-old restrained driver hits a concrete pillar head-on at highway speed. She has chest pain that goes through to her back. Pulse is 108/min and blood pressure 112/70 mm Hg in both arms. Breath sounds are equal and FAST is negative. A supine chest X-ray shows a widened mediastinum and a blurred aortic knob. Which of the following is the most appropriate next step in diagnosis?",
+        "options": [
+          {
+            "text": "Transthoracic echocardiography",
+            "why": "Transthoracic views of the descending aorta, where these tears happen, are poor. Echo through the esophagus can be used in an unstable patient already going to the operating room, but she is stable."
+          },
+          {
+            "text": "Conventional aortography",
+            "why": "Catheter angiography was once the standard, but it is invasive and slower. CT angiography has replaced it for diagnosis."
+          },
+          {
+            "text": "MRI of the chest",
+            "why": "MRI takes too long and keeps a trauma patient away from monitoring and resuscitation. It has no role in the acute work-up."
+          },
+          {
+            "text": "Repeat chest X-ray in the upright position",
+            "why": "An upright film can make a mediastinum look less wide, but a normal-looking X-ray does not rule out an aortic tear. A high-energy deceleration with a wide mediastinum needs definitive imaging."
+          },
+          {
+            "text": "CT angiography of the chest",
+            "correct": true,
+            "why": "CT angiography is fast, widely available and accurate for blunt aortic injury. Tears happen most often at the isthmus, just past the left subclavian artery at the ligamentum arteriosum, where the mobile arch meets the fixed descending aorta during sudden deceleration. If confirmed, heart rate and blood pressure are lowered (for example with esmolol) to reduce stress on the wall, and most tears are repaired with an endovascular stent graft."
+          }
+        ],
+        "keyPoint": "High-speed deceleration with a widened mediastinum: CT angiography of the chest. Blunt aortic injury usually occurs at the isthmus; control heart rate and blood pressure, then repair (usually endovascular)."
+      },
+      {
+        "id": "p3-spontaneous-ptx",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "spontaneous-pneumothorax",
+        "lead": "Last one. Not every pneumothorax needs a crash.",
+        "ask": "A 20-year-old tall, thin man who smokes has sudden sharp right-sided chest pain and mild shortness of breath while sitting in a lecture. Pulse is 92/min, blood pressure 124/78 mm Hg and oxygen saturation 96% on room air. Breath sounds are decreased at the right apex, and a chest X-ray shows a thin rim of air at the right apex. He has no previous lung disease. Which of the following is the most likely underlying cause?",
+        "options": [
+          {
+            "text": "Rupture of small apical subpleural blebs",
+            "correct": true,
+            "why": "Primary spontaneous pneumothorax occurs in people with no known lung disease, classically tall, thin young men, and smoking raises the risk. Small air blebs just under the pleura at the lung apex rupture and let air into the pleural space. Small, minimally symptomatic ones can be watched or aspirated; quitting smoking lowers the chance of recurrence."
+          },
+          {
+            "text": "Panlobular emphysema from alpha-1 antitrypsin deficiency",
+            "why": "This causes emphysema at the lung bases, usually in adults in their 30s to 50s, and a pneumothorax in that setting would be secondary to known lung disease. He has no lung disease."
+          },
+          {
+            "text": "Smooth-muscle cell cysts of lymphangioleiomyomatosis",
+            "why": "This rare cystic lung disease affects almost only women of childbearing age, often with tuberous sclerosis. It is a cause of secondary pneumothorax."
+          },
+          {
+            "text": "Necrotizing staphylococcal pneumonia",
+            "why": "Cavitating pneumonia can rupture into the pleura, but he has no fever, cough or infiltrate."
+          },
+          {
+            "text": "Pneumocystis jirovecii pneumonia",
+            "why": "This causes cystic changes and pneumothorax in people with advanced HIV or other immune suppression, along with fever and bilateral infiltrates. He is otherwise healthy."
+          }
+        ],
+        "keyPoint": "Primary spontaneous pneumothorax: tall, thin young men who smoke, from ruptured apical subpleural blebs. Secondary pneumothorax comes from known lung disease (COPD, cystic fibrosis, Pneumocystis, cystic lung diseases)."
+      }
+    ]
+  }
+}

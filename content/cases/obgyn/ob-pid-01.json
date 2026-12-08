@@ -1,0 +1,713 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-pid-01",
+  "status": "draft",
+  "title": "Pelvic inflammatory disease with a tubo-ovarian abscess",
+  "rotation": "obgyn",
+  "guideline": "CDC Sexually Transmitted Infections Treatment Guidelines (2021), including the 2020 gonorrhea treatment update",
+  "topics": [
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "PID: pregnancy test first, minimum clinical criteria, supporting findings, Fitz-Hugh-Curtis perihepatitis",
+      "level": "step2"
+    },
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "Transvaginal ultrasound for suspected tubo-ovarian abscess; laparoscopy as the most accurate test",
+      "level": "step2"
+    },
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "Admission criteria and the inpatient regimen (ceftriaxone + doxycycline + metronidazole)",
+      "level": "step2"
+    },
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "Tubo-ovarian abscess not improving after 48-72 hours of antibiotics: image-guided drainage; rupture: surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "gonorrhea",
+      "name": "Neisseria gonorrhoeae: pilus antigenic variation, no lasting immunity, frequent reinfection",
+      "level": "step1"
+    },
+    {
+      "topicId": "gonorrhea",
+      "name": "Gonorrhea: ceftriaxone, partner treatment, retesting at 3 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "chlamydia",
+      "name": "PID regimens always cover Chlamydia, even when the cervical test is negative",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-appendicitis",
+      "name": "Appendicitis and ovarian torsion as lookalikes of PID",
+      "level": "step2"
+    },
+    {
+      "topicId": "ovarian-torsion",
+      "name": "Ovarian torsion: sudden one-sided pain, usually without fever or cervical discharge",
+      "level": "step2"
+    },
+    {
+      "topicId": "tetracyclines",
+      "name": "Doxycycline: 30S subunit, blocks aminoacyl-tRNA binding; counseling",
+      "level": "step1"
+    },
+    {
+      "topicId": "infertility",
+      "name": "Tubal factor infertility after PID: hysterosalpingography",
+      "level": "step2"
+    },
+    {
+      "topicId": "gonococcal-arthritis",
+      "name": "Disseminated gonococcal infection: tenosynovitis, dermatitis, polyarthralgia",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Jasmine Torres",
+    "age": 21,
+    "sex": "F",
+    "weightKg": 62,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "Hi. Sorry, I can't sit up, it hurts too much down low. I threw up the ibuprofen I took this morning.",
+    "afterEncounter": "Thanks for explaining all of it. I'll finish every pill this time, and he's getting tested too."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 21-year-old woman comes to the emergency department with 4 days of lower abdominal pain. The pain began 2 days after her period ended, started as a dull ache low in the middle and has spread to both sides, worse on the left. She has noticed a yellow vaginal discharge and some spotting after sex. Since yesterday she has had fever and chills, and today she vomited three times and could not keep ibuprofen down. Since last night she also has an ache under her right ribs when she takes a deep breath.",
+      "She works as a veterinary technician and takes evening accounting classes. She has had one male partner for the past 3 months and uses condoms most of the time, but not always. She takes a combined oral contraceptive pill and vomited this morning's dose. She was treated for gonorrhea at a campus clinic 2 years ago. Her last menstrual period began 11 days ago and was normal. No urinary symptoms or diarrhea. No previous surgery."
+    ],
+    "exam": {
+      "general": "Flushed and sweaty. Lies still on her side with her knees drawn up and moves carefully.",
+      "heent": "Mucous membranes slightly dry.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides. Deep breaths cause pain under the right ribs.",
+      "abdomen": "Tender across the lower abdomen, worst on the left, with voluntary guarding and mild rebound in the left lower quadrant. Mild tenderness under the right costal margin; no Murphy sign. Bowel sounds normal. No costovertebral angle tenderness.",
+      "pelvic": "Yellow mucopurulent discharge from the cervical os; the cervix bleeds easily when swabbed. Marked cervical motion tenderness and uterine tenderness. The left adnexa is tender and feels full; the right adnexa is mildly tender."
+    },
+    "vitals": {
+      "temp": 38.9,
+      "hr": 112,
+      "bp": "114/70",
+      "rr": 18,
+      "spo2": 99,
+      "weight": 62
+    },
+    "findings": [
+      "flushing",
+      "diaphoresis",
+      "dry-mucosa",
+      "emesis-basin",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-pregnancy-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pelvic-inflammatory-disease",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "CT can show appendicitis or an abscess, but it is not the first step in a woman of reproductive age with pelvic pain. Her pregnancy status must be known before deciding on imaging that uses radiation and contrast."
+        },
+        {
+          "text": "Urine pregnancy test",
+          "correct": true,
+          "why": "Every woman of reproductive age with pelvic pain or abnormal bleeding gets a pregnancy test first, even if she uses contraception. A positive test makes ectopic pregnancy the first concern. If she were pregnant and still had PID, pregnancy would itself be a reason to admit her, and doxycycline is generally avoided in pregnancy. The result shapes every next step, and it takes minutes."
+        },
+        {
+          "text": "Diagnostic laparoscopy",
+          "why": "Laparoscopy can see inflamed tubes directly, but it is an operation. It is kept for cases where the diagnosis stays unclear or treatment fails, not used as a first test."
+        },
+        {
+          "text": "Urinalysis and urine culture",
+          "why": "Reasonable to send, but she has no urinary symptoms or flank tenderness, and a few white cells in the urine are common in PID. It does not answer the first question in any woman of reproductive age with pelvic pain: is she pregnant?"
+        },
+        {
+          "text": "Transvaginal ultrasound of the pelvis",
+          "why": "She will need an ultrasound soon because of the left adnexal fullness, but the pregnancy test comes first. A positive result changes what the ultrasound is looking for (an intrauterine or ectopic pregnancy)."
+        }
+      ],
+      "keyPoint": "Any woman of reproductive age with pelvic pain: pregnancy test first. It rules ectopic pregnancy in or out and changes PID management (pregnant patients are admitted).",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The pregnancy test is negative. The first results are back. Swabs for gonorrhea, chlamydia and trichomonas were sent with the pelvic exam, along with HIV and syphilis screening; those results will take about a day."
+        ],
+        "labs": [
+          {
+            "title": "Urine pregnancy test",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 16.8,
+              "hgb": 12.6,
+              "hct": 38,
+              "mcv": 86,
+              "plt": 342,
+              "neut": 80,
+              "bands": 7,
+              "lymph": 10,
+              "mono": 2,
+              "eos": 1
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 3.7,
+              "cl": 100,
+              "hco3": 23,
+              "bun": 16,
+              "cr": 0.8,
+              "glu": 104,
+              "ca": 9.2,
+              "tp": 7.4,
+              "alb": 3.9,
+              "ast": 26,
+              "alt": 21,
+              "alp": 82,
+              "tbili": 0.7
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "crp": 11.2,
+              "esr": 46
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Yellow, slightly cloudy",
+              "ua-sg": 1.026,
+              "ua-ph": 6,
+              "ua-protein": "Trace",
+              "ua-glucose": "Negative",
+              "ua-ketones": "1+",
+              "ua-blood": "Small",
+              "ua-le": "Trace",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "5-10 /hpf",
+              "ua-rbc": "3-5 /hpf",
+              "ua-casts": "None seen"
+            }
+          },
+          {
+            "title": "Vaginal fluid",
+            "values": {
+              "wet-mount": "pH 4.5; many white blood cells (more than one per epithelial cell); no clue cells, trichomonads or yeast"
+            }
+          },
+          {
+            "title": "Sent, pending",
+            "values": {
+              "gc-ct": "Pending",
+              "trich": "Pending",
+              "hiv": "Pending",
+              "rpr": "Pending"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "pelvic-inflammatory-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute appendicitis",
+          "why": "Appendicitis is the main surgical lookalike and causes fever, leukocytosis and lower abdominal pain. But her pain is worse on the left, and appendicitis does not cause a purulent cervical discharge, cervical motion tenderness or white cells in the vaginal fluid."
+        },
+        {
+          "text": "Acute cholecystitis",
+          "why": "Her right upper quadrant ache on deep breathing could suggest the gallbladder, but there is no Murphy sign, her liver tests are normal, and most of her pain and tenderness are in the pelvis. Gallbladder disease does not explain the cervical findings."
+        },
+        {
+          "text": "Ovarian torsion",
+          "why": "Torsion causes sudden, severe one-sided pain, often with vomiting, usually in a patient with an ovarian cyst or mass. Fever, a purulent cervical discharge and pain that built up over days after a period point to infection instead."
+        },
+        {
+          "text": "Pelvic inflammatory disease",
+          "correct": true,
+          "why": "A sexually active young woman with pelvic pain and cervical motion, uterine or adnexal tenderness, and no better explanation, meets the minimum criteria to treat for PID. Her fever over 38.3 C, mucopurulent cervical discharge, many white cells on the wet mount and high CRP and ESR make the diagnosis more specific. Pain starting just after a period is typical, because menstruation helps bacteria climb from the cervix. The right upper quadrant pain on deep breathing with normal liver tests fits Fitz-Hugh-Curtis perihepatitis: inflammation of the liver capsule from spread of the infection, treated as part of PID."
+        },
+        {
+          "text": "Acute pyelonephritis",
+          "why": "Pyelonephritis causes fever with flank pain and costovertebral angle tenderness, and the urine shows many white cells, often with nitrites. She has no urinary symptoms or flank tenderness, and only a few white cells in the urine, which is common in PID."
+        }
+      ],
+      "keyPoint": "Sexually active young woman with pelvic pain plus cervical motion, uterine or adnexal tenderness and no other cause: treat as PID. Fever, mucopurulent discharge, white cells on wet mount and a high CRP or ESR make it more specific. Right upper quadrant pain with normal liver tests suggests Fitz-Hugh-Curtis perihepatitis (\"violin-string\" adhesions between the liver capsule and abdominal wall at laparoscopy).",
+      "reveal": {
+        "text": [
+          "She is given intravenous ondansetron and a liter of lactated Ringer's. The senior resident agrees with PID and points out the full, tender left adnexa you felt on exam."
+        ],
+        "findings": [
+          "flushing",
+          "diaphoresis",
+          "dry-mucosa",
+          "emesis-basin",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pelvic-inflammatory-disease",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Transvaginal ultrasound of the pelvis",
+          "correct": true,
+          "why": "An adnexal fullness in a patient this sick raises concern for a tubo-ovarian abscess, which changes where and how she is treated. Transvaginal ultrasound is fast, has no radiation and shows the tubes and ovaries well: an abscess looks like a thick-walled, complex, multilocular adnexal mass with debris. It also checks the ovaries' blood flow, which helps exclude torsion."
+        },
+        {
+          "text": "Hysterosalpingography",
+          "why": "Injecting contrast through the cervix into infected tubes can spread the infection, so this test is not done during active PID. It is used later to check whether the tubes are open.",
+          "harmful": true
+        },
+        {
+          "text": "Diagnostic laparoscopy",
+          "why": "Laparoscopy is the most accurate way to confirm PID, but it is an operation under general anesthesia. It is kept for cases where the diagnosis remains unclear or she fails to improve on treatment."
+        },
+        {
+          "text": "MRI of the pelvis",
+          "why": "MRI shows adnexal disease well but is slower, costlier and harder to get in the emergency department. Ultrasound answers the question first."
+        },
+        {
+          "text": "Endometrial biopsy",
+          "why": "Plasma cells in the endometrium (endometritis) support PID, but a biopsy cannot detect an abscess, takes days to report and would not change today's plan."
+        }
+      ],
+      "keyPoint": "Suspected tubo-ovarian abscess (adnexal mass or fullness, or a very ill patient with PID): transvaginal ultrasound. Laparoscopy is the most accurate test for PID but is kept for unclear cases or failed treatment.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "tests": [
+          {
+            "id": "us-tv",
+            "result": "Uterus normal in size; endometrium 7 mm with no fluid in the cavity. Left adnexa: thick-walled, multilocular complex mass, 5.8 x 4.9 x 4.6 cm, with internal debris and no blood flow inside; increased flow in its wall. The left ovary cannot be separated from it. The left tube is dilated and fluid-filled with a thickened wall. Right ovary and tube normal, with normal blood flow. Small amount of complex free fluid behind the uterus. Impression: left tubo-ovarian abscess."
+          }
+        ],
+        "vitals": {
+          "temp": 38.7,
+          "hr": 106,
+          "bp": "112/68"
+        }
+      }
+    },
+    {
+      "id": "q4-admit-regimen",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pelvic-inflammatory-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Ceftriaxone 500 mg IM once, then oral doxycycline and metronidazole at home",
+          "why": "This is the right outpatient regimen for mild to moderate PID, but she cannot go home. She has a tubo-ovarian abscess, a fever over 38.5 C and vomiting that stops her from taking pills. Each of these on its own is a reason to admit her."
+        },
+        {
+          "text": "Oral azithromycin and metronidazole at home, with a check-up in 3 days",
+          "why": "This pair does not reliably cover Neisseria gonorrhoeae, a leading cause of PID, and she cannot keep pills down. She also has an abscess, which needs inpatient care.",
+          "harmful": true
+        },
+        {
+          "text": "Admission for IV ceftriaxone, doxycycline and metronidazole",
+          "correct": true,
+          "why": "She meets several admission criteria: a tubo-ovarian abscess, fever over 38.5 C with vomiting, and inability to take oral medicines. (Others: pregnancy, a surgical emergency such as appendicitis that cannot be excluded, and failure of oral treatment.) The preferred inpatient regimen is ceftriaxone 1 g IV every 24 hours for gonorrhea, doxycycline 100 mg every 12 hours for chlamydia, and metronidazole 500 mg every 12 hours for anaerobes, which matter most in an abscess. Doxycycline is given by mouth as soon as she can swallow it; it is absorbed as well as the IV form, which hurts on infusion."
+        },
+        {
+          "text": "Admission for laparoscopic removal of the left tube and ovary",
+          "why": "Most tubo-ovarian abscesses in a stable patient respond to antibiotics alone, especially those under about 7-8 cm. Removing her tube and ovary now would cost her fertility without need. Surgery is for rupture, sepsis or failure of antibiotics and drainage.",
+          "harmful": true
+        },
+        {
+          "text": "Admission for IV vancomycin and piperacillin-tazobactam",
+          "why": "This broad combination covers many hospital pathogens but misses Chlamydia trachomatis, which beta-lactams do not treat. PID regimens are chosen to cover gonorrhea, chlamydia and anaerobes."
+        }
+      ],
+      "keyPoint": "Admit PID for: tubo-ovarian abscess, pregnancy, possible surgical emergency, severe illness (high fever, vomiting), inability to take oral drugs, or failed oral treatment. Inpatient: IV ceftriaxone + doxycycline + metronidazole.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 1",
+        "text": [
+          "She was admitted to the gynecology floor and started on ceftriaxone 1 g IV daily, doxycycline 100 mg IV every 12 hours and metronidazole 500 mg IV every 12 hours, with ondansetron for nausea. Her highest temperature overnight was 39.0 C.",
+          "This morning the nucleic acid amplification test (NAAT) from her cervical swab is back: positive for gonorrhea, negative for chlamydia. When you tell her, she is surprised: she was treated for gonorrhea 2 years ago and thought she could not catch it again."
+        ],
+        "labs": [
+          {
+            "title": "Cervical swab",
+            "values": {
+              "gc-ct": "Neisseria gonorrhoeae DETECTED; Chlamydia trachomatis not detected"
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 104,
+          "bp": "110/68",
+          "rr": 18
+        },
+        "exam": {
+          "heent": "Mucous membranes moist.",
+          "abdomen": "Lower abdominal tenderness unchanged, worst on the left, with voluntary guarding."
+        },
+        "findings": [
+          "flushing",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-gonococcal-pili",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "gonorrhea",
+      "ask": "Which of the following best explains why her earlier infection gave her no lasting protection against this organism?",
+      "options": [
+        {
+          "text": "A polysaccharide capsule that blocks phagocytosis",
+          "why": "Neisseria gonorrhoeae has no polysaccharide capsule; Neisseria meningitidis does, which is why there is a meningococcal vaccine and no gonococcal one."
+        },
+        {
+          "text": "Lipooligosaccharide that triggers strong inflammation",
+          "why": "Lipooligosaccharide acts as an endotoxin and drives the inflammation that damages the tubes. It explains tissue injury, not why immunity does not last."
+        },
+        {
+          "text": "Growth only inside host cells, out of reach of antibody",
+          "why": "This describes Chlamydia trachomatis, an obligate intracellular organism. Gonococci are often seen inside neutrophils on a Gram stain, but they grow outside cells as well."
+        },
+        {
+          "text": "An inherited deficiency of the late complement proteins",
+          "why": "Deficiency of C5-C9 causes repeated, often disseminated Neisseria infections. A second, localized infection after a new exposure in a healthy young woman is the usual pattern and does not suggest an immune defect."
+        },
+        {
+          "text": "Pili that keep changing their surface antigens",
+          "correct": true,
+          "why": "Gonococcal pili let the organism attach to the cervical and urethral epithelium. By recombining its pilin genes, the organism keeps changing the pilus proteins (and its Opa outer-membrane proteins), so antibodies made during one infection do not recognize the next strain. That is why reinfection is common and there is no vaccine. It is also why she needs retesting 3 months after treatment."
+        }
+      ],
+      "keyPoint": "Neisseria gonorrhoeae changes its pilus (and Opa) antigens, so infection gives no lasting immunity and reinfection is common. It has no polysaccharide capsule, unlike N. meningitidis.",
+      "reveal": {
+        "time": "1 day later",
+        "at": "Day 2",
+        "text": [
+          "She is keeping down liquids and pills, so doxycycline has been switched to oral tablets. Her pain is about the same. The rest of the results from admission are back."
+        ],
+        "labs": [
+          {
+            "title": "Infection tests",
+            "values": {
+              "trich": "Negative",
+              "hiv": "Nonreactive",
+              "rpr": "Nonreactive"
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 100,
+          "bp": "112/70"
+        },
+        "findings": [
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-keep-doxycycline",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "The intern suggests narrowing her antibiotics now that the results are back. Which of the following is the most appropriate plan for her antibiotics?",
+      "options": [
+        {
+          "text": "Stop doxycycline, since chlamydia was not detected",
+          "why": "A negative cervical test does not rule out Chlamydia in the tubes, and PID is usually polymicrobial (gonorrhea, chlamydia, Mycoplasma genitalium, anaerobes and other vaginal bacteria). Every recommended PID regimen includes chlamydial coverage whatever the test results."
+        },
+        {
+          "text": "Continue ceftriaxone, doxycycline and metronidazole",
+          "correct": true,
+          "why": "PID is treated as a polymicrobial infection. Ceftriaxone treats gonorrhea, doxycycline covers chlamydia (which may be in the upper tract even with a negative cervical swab) and Mycoplasma in part, and metronidazole covers the anaerobes that fill a tubo-ovarian abscess. Test results do not narrow the regimen. Her fever and heart rate are coming down slowly, which is acceptable in the first 48-72 hours."
+        },
+        {
+          "text": "Stop metronidazole, since the main organism has been found",
+          "why": "Anaerobes are the main bacteria inside a tubo-ovarian abscess, even when gonorrhea started the infection. Stopping anaerobic coverage would leave the abscess undertreated."
+        },
+        {
+          "text": "Switch to oral cefixime and discharge her today",
+          "why": "She has a tubo-ovarian abscess and is still febrile on day 2. She needs at least 24 hours of clear improvement in hospital before switching to oral treatment, and cefixime alone covers neither chlamydia nor anaerobes.",
+          "harmful": true
+        },
+        {
+          "text": "Add azithromycin as a second drug for gonorrhea",
+          "why": "Since 2020, US guidelines treat gonorrhea with ceftriaxone alone, adding a drug for chlamydia only when chlamydia has not been excluded. Her ceftriaxone already treats the gonorrhea, and doxycycline already covers chlamydia."
+        }
+      ],
+      "keyPoint": "PID is polymicrobial: keep gonorrhea, chlamydia and anaerobic coverage for the full course whatever the cervical test results.",
+      "reveal": {
+        "time": "1 day later, 72 hours after antibiotics began",
+        "at": "Day 3",
+        "text": [
+          "Her antibiotics were continued unchanged. Today she feels worse. The pain in her left lower abdomen is sharper, and she has had chills again. Blood cultures drawn last night show no growth so far."
+        ],
+        "vitals": {
+          "temp": 38.8,
+          "hr": 112,
+          "bp": "106/64",
+          "rr": 20
+        },
+        "exam": {
+          "general": "Sweaty and uncomfortable, lying very still.",
+          "abdomen": "More tender in the left lower quadrant, with voluntary guarding. No rigidity. Bowel sounds present.",
+          "pelvic": "Not repeated; tenderness on gentle bimanual exam is worse on the left."
+        },
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 19.4,
+              "hgb": 11.8,
+              "hct": 35,
+              "plt": 388,
+              "neut": 86,
+              "bands": 8,
+              "lymph": 4,
+              "mono": 2,
+              "eos": 0
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "crp": 18.6,
+              "lactate": 1.4,
+              "bcx": "No growth at 24 hours"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-tv",
+            "name": "Repeat transvaginal ultrasound",
+            "result": "Left complex adnexal collection now 8.2 x 6.9 x 6.4 cm (5.8 cm on admission), thick-walled with septations and internal debris. No new free fluid; the small amount behind the uterus is unchanged. No signs of rupture. Right ovary normal."
+          }
+        ],
+        "findings": [
+          "flushing",
+          "diaphoresis",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-drainage",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pelvic-inflammatory-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue the current antibiotics for another 72 hours",
+          "why": "She has had 72 hours of correct antibiotics and is worse: fever, rising white count and CRP, and an abscess that has grown from 5.8 to 8.2 cm. Waiting longer risks rupture and sepsis."
+        },
+        {
+          "text": "Switch the antibiotics to clindamycin and gentamicin",
+          "why": "This is an accepted alternative regimen, but her drugs are not the problem. Antibiotics penetrate a large walled-off collection of pus poorly, and changing them does not remove the pus."
+        },
+        {
+          "text": "Laparotomy with hysterectomy and removal of both ovaries",
+          "why": "Far too radical for a 21-year-old whose abscess has not ruptured and whose blood pressure is holding. Removing the uterus and ovaries ends her fertility and causes early menopause. Emergency surgery is for a ruptured abscess or sepsis that drainage cannot control, and even then it aims to save as much as possible.",
+          "harmful": true
+        },
+        {
+          "text": "Image-guided drainage of the abscess, continuing IV antibiotics",
+          "correct": true,
+          "why": "A tubo-ovarian abscess that does not improve after 48-72 hours of antibiotics, or that grows, needs drainage. Image-guided drainage (transvaginal or percutaneous, by ultrasound or CT) removes the pus with a high success rate and spares the tube and ovary more often than surgery. Larger abscesses (over about 7-8 cm) are the ones most likely to need it. Laparoscopic drainage is the alternative if the collection cannot be reached."
+        },
+        {
+          "text": "Discharge on oral doxycycline and metronidazole",
+          "why": "She is getting worse with an enlarging abscess and a fever. Oral treatment at home is only for patients who have clearly improved for at least 24 hours.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Tubo-ovarian abscess not improving after 48-72 hours of IV antibiotics (or growing): image-guided drainage plus continued antibiotics. Suspected rupture (sudden worse pain, peritonitis, shock) is a surgical emergency.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 6",
+        "text": [
+          "Interventional radiology drained the abscess through the vaginal wall under ultrasound guidance, removing 90 mL of thick pus and leaving a small catheter for 2 days. Her fever broke within a day and her pain eased steadily. Her blood cultures stayed negative.",
+          "After more than 24 hours without fever and with clear improvement, she was switched to oral doxycycline 100 mg and metronidazole 500 mg twice a day to complete at least 14 days, with a clinic visit and repeat ultrasound in 1-2 weeks. Her partner of the past 3 months is being tested and treated, and she was told to avoid sex until both have finished treatment and her symptoms are gone. If he cannot come in, expedited partner therapy (medication or a prescription she brings to him) is an option where state law allows. She will be retested for gonorrhea and chlamydia in 3 months because reinfection is common. She restarted her combined pill once she could keep tablets down; PID does not require stopping it, but because she missed more than one dose she should use condoms as backup for 7 days. She was told that PID, especially with an abscess, raises her later risk of chronic pelvic pain, infertility and ectopic pregnancy, so any future pregnancy needs an early ultrasound to confirm where it is."
+        ],
+        "labs": [
+          {
+            "title": "Abscess fluid culture",
+            "values": {
+              "wound-cx": "Mixed anaerobes (Bacteroides and Peptostreptococcus species) and Escherichia coli. No Neisseria gonorrhoeae grown."
+            }
+          },
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 11.6,
+              "hct": 35,
+              "plt": 402
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "crp": 4.1
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "116/72",
+          "rr": 14
+        },
+        "exam": {
+          "general": "Comfortable, sitting up and walking the hallway.",
+          "abdomen": "Soft. Mild left lower quadrant tenderness without guarding.",
+          "pulm": "Clear. No pain with deep breaths."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Torres to Dr. Hale: a 21-year-old veterinary technician with pelvic inflammatory disease and a left tubo-ovarian abscess, admitted for fever, vomiting and the abscess, with gonorrhea on her cervical test, an abscess that grew despite 72 hours of antibiotics, and image-guided drainage.",
+    "questions": [
+      {
+        "id": "p1-doxycycline",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "tetracyclines",
+        "lead": "She goes home on doxycycline and metronidazole. Start with the doxycycline.",
+        "ask": "Which of the following is the mechanism of action of doxycycline?",
+        "options": [
+          {
+            "text": "Binds penicillin-binding proteins and blocks cell wall cross-linking",
+            "why": "This is how beta-lactams such as ceftriaxone work. Chlamydia has almost no peptidoglycan cell wall, which is why beta-lactams do not treat it."
+          },
+          {
+            "text": "Inhibits DNA gyrase and topoisomerase IV",
+            "why": "This is the fluoroquinolone mechanism. Fluoroquinolones are no longer used for gonorrhea in the US because resistance is widespread."
+          },
+          {
+            "text": "Binds the 30S subunit and blocks aminoacyl-tRNA from the A site",
+            "correct": true,
+            "why": "Tetracyclines bind the 30S ribosomal subunit and stop charged tRNA from attaching at the acceptor (A) site, so the peptide chain cannot grow. They are bacteriostatic and reach high levels inside cells, which suits intracellular organisms such as Chlamydia."
+          },
+          {
+            "text": "Binds the 50S subunit and blocks translocation",
+            "why": "This is how macrolides such as azithromycin work."
+          },
+          {
+            "text": "Forms toxic free radicals that damage bacterial DNA",
+            "why": "This is metronidazole, her other drug. It is activated inside anaerobes and protozoa, which is why it covers the anaerobes in her abscess."
+          }
+        ],
+        "keyPoint": "Doxycycline binds the 30S subunit and blocks aminoacyl-tRNA at the A site. Counsel: take it with a full glass of water and stay upright (pill esophagitis), keep it apart from calcium, iron and antacids (chelation), and avoid strong sun (photosensitivity); avoid in pregnancy. In children under 8, avoid other tetracyclines and long courses (tooth staining), but a short course of doxycycline is acceptable."
+      },
+      {
+        "id": "p2-tubal-infertility",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "infertility",
+        "lead": "Now think about her future.",
+        "ask": "Four years later, Ms. Torres is 25 and has been trying to conceive for 14 months. Her periods come every 28 days, a mid-luteal progesterone level confirms ovulation, and her partner's semen analysis is normal. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Hysterosalpingography",
+            "correct": true,
+            "why": "After PID with a tubo-ovarian abscess, tubal damage is the most likely cause of her infertility: scarring can block the tubes or leave a fluid-filled, closed tube (hydrosalpinx). Hysterosalpingography shows whether contrast passes through both tubes. It is done after her period ends and before ovulation, now that the infection is long gone; antibiotic cover is given if a tube is found dilated. If both tubes are blocked, IVF is the treatment, and hydrosalpinges are removed or blocked first because their fluid lowers IVF success."
+          },
+          {
+            "text": "Serum anti-Mullerian hormone level",
+            "why": "AMH estimates ovarian reserve. It is useful in older women or before IVF, but at 25 with regular ovulatory cycles her ovaries are unlikely to be the problem; her history points to the tubes."
+          },
+          {
+            "text": "Ovulation induction with letrozole",
+            "why": "Letrozole helps women who do not ovulate, such as many with polycystic ovary syndrome. She already ovulates, and more eggs will not help if the tubes are blocked."
+          },
+          {
+            "text": "Referral for in vitro fertilization now",
+            "why": "IVF may be where she ends up if both tubes are damaged, but the tubes must be assessed first; if they are open, simpler options remain."
+          },
+          {
+            "text": "MRI of the pelvis",
+            "why": "MRI can show a large hydrosalpinx but does not test whether the tubes are open. It is not a routine infertility test."
+          }
+        ],
+        "keyPoint": "After PID, tubal damage causes infertility and raises the risk of ectopic pregnancy. Ovulating woman with a normal semen analysis: check tubal patency with hysterosalpingography."
+      },
+      {
+        "id": "p3-dgi",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "gonococcal-arthritis",
+        "lead": "Last one. Gonorrhea does not always stay in the pelvis.",
+        "ask": "A 23-year-old woman has had 3 days of fever and joint pain that moved from her left knee to her right wrist and ankle. The back of her right hand is swollen, and moving her fingers hurts along the tendons. There are four small pustules on red bases on her forearms and fingers. She has no back pain, eye symptoms or diarrhea. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Reactive arthritis",
+            "why": "Reactive arthritis follows a genital or gut infection by weeks and causes an asymmetric arthritis of the legs, often with conjunctivitis, urethritis and back pain. Its skin lesions are on the palms and soles (keratoderma blennorrhagicum); it does not cause scattered pustules on the arms and fingers or tenosynovitis of the hand."
+          },
+          {
+            "text": "Acute rheumatic fever",
+            "why": "Rheumatic fever follows strep throat and causes a migratory arthritis of large joints, with carditis, nodules or erythema marginatum. Pustules and tenosynovitis are not part of it."
+          },
+          {
+            "text": "Systemic lupus erythematosus",
+            "why": "Lupus causes a symmetric, non-erosive arthritis with a malar rash or other organ involvement. It does not cause pustules or an acute febrile tenosynovitis."
+          },
+          {
+            "text": "Staphylococcus aureus septic arthritis",
+            "why": "S. aureus usually infects one large joint, which becomes hot, swollen and full of fluid. A migratory pattern across several joints with tenosynovitis and pustules is typical of gonococcal spread instead."
+          },
+          {
+            "text": "Disseminated gonococcal infection",
+            "correct": true,
+            "why": "Gonorrhea that spreads through the blood causes a typical triad: tenosynovitis, a few painless or mildly tender pustules on the limbs, and migratory joint pain. Some patients instead have a single purulent septic joint. Blood and joint cultures are often negative, so NAAT of the cervix, urethra, throat and rectum is key. Treat with ceftriaxone 1 g IV daily, and test for chlamydia, HIV and syphilis."
+          }
+        ],
+        "keyPoint": "Young sexually active patient with tenosynovitis, scattered pustules and migratory joint pain: disseminated gonococcal infection. Do mucosal NAATs (cultures are often negative) and give IV ceftriaxone 1 g daily."
+      }
+    ]
+  }
+}

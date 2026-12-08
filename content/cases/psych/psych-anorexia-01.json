@@ -1,0 +1,631 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-anorexia-01",
+  "status": "draft",
+  "title": "Anorexia nervosa with bradycardia: admission and refeeding",
+  "rotation": "psych",
+  "guideline": "APA Practice Guideline for the Treatment of Patients With Eating Disorders (2023); Society for Adolescent Health and Medicine position paper on medical management of restrictive eating disorders in adolescents and young adults (2022)",
+  "topics": [
+    {
+      "topicId": "anorexia-nervosa",
+      "name": "Anorexia nervosa: DSM-5-TR criteria, restricting vs binge-eating/purging type, and the medical work-up (ECG and electrolytes first)",
+      "level": "step2"
+    },
+    {
+      "topicId": "anorexia-nervosa",
+      "name": "Admission criteria: heart rate under 50, low blood pressure, orthostasis, temperature under 35.6 C, syncope, weight 75% of median BMI or less",
+      "level": "step2"
+    },
+    {
+      "topicId": "anorexia-nervosa",
+      "name": "Family-based treatment is first-line for adolescents; medications do not restore weight",
+      "level": "step2"
+    },
+    {
+      "topicId": "functional-hypothalamic-amenorrhea",
+      "name": "Amenorrhea from low GnRH pulsatility: low FSH, LH and estradiol",
+      "level": "step1"
+    },
+    {
+      "topicId": "refeeding-syndrome",
+      "name": "Starting nutrition: oral meals advanced stepwise with daily electrolytes and cardiac monitoring; avoid full calories at once",
+      "level": "step2"
+    },
+    {
+      "topicId": "refeeding-syndrome",
+      "name": "Refeeding edema (insulin-driven sodium and water retention) vs refeeding heart failure; no diuretics",
+      "level": "step2"
+    },
+    {
+      "topicId": "bulimia-nervosa",
+      "name": "Bulimia nervosa as a lookalike: normal weight, binge-purge cycles, hypokalemic metabolic alkalosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "Low bone density in anorexia: weight restoration and return of menses, not the oral contraceptive pill",
+      "level": "step2"
+    },
+    {
+      "topicId": "bupropion-induced-seizure",
+      "name": "Bupropion is contraindicated in eating disorders (seizure risk)",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Emily Sato",
+    "age": 17,
+    "sex": "F",
+    "weightKg": 40.2,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hi. I honestly don't think I need to be here. I just stood up too fast during my test.",
+    "afterEncounter": "The meals are really hard. I'm still doing them, though."
+  },
+  "opening": {
+    "time": "In clinic",
+    "at": "Clinic",
+    "text": [
+      "A 17-year-old girl is brought to the adolescent medicine clinic by her father. This morning she stood up to hand in a calculus test, her vision went gray, and she slid to the floor for a few seconds before coming around. The school nurse counted a pulse of 40 and called her father.",
+      "She is a high school senior and captain of the cross-country team. Last winter a stress fracture of her left foot kept her from running for 2 months. She says she was worried about gaining weight while she could not train, so she began cutting out foods. Over the past 11 months her weight has fallen from 53 kg to 40 kg. She now eats an apple and plain yogurt during the day and a salad without dressing at night, logs every calorie in a phone app, and runs about 15 km a day. She says she eats plenty and that her thighs are still too big. She denies binge eating, making herself vomit, and using laxatives, diuretics or diet pills.",
+      "Her father adds that she cooks large dinners for the family but eats on her own in her room, wears two sweatshirts even indoors, and has been more irritable. Her periods started at age 12 and were regular; her last one was 8 months ago. She feels cold all the time, is constipated, and has noticed more hair in her brush. She takes no medications and does not use alcohol or drugs.",
+      "Her height is 163 cm, so her BMI is 15.1 kg/m2, about 73% of the median BMI for a girl her age. Orthostatic check: lying, heart rate 42 and blood pressure 84/50; after 2 minutes standing, heart rate 72 and blood pressure 76/46, and she feels lightheaded."
+    ],
+    "exam": {
+      "general": "Very thin girl wearing two sweatshirts. Polite, alert, sitting upright.",
+      "heent": "Thinning scalp hair. No swelling of the parotid glands. Tooth enamel intact.",
+      "cardio": "Slow, regular rhythm. No murmur. Cool hands and feet; capillary refill 3 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Scaphoid, soft, not tender.",
+      "skin": "Dry skin. Fine, downy hair (lanugo) on the back and forearms. Yellow-orange tint to the palms.",
+      "extremities": "No edema. No calluses or scars on the knuckles.",
+      "neuro": "Alert and oriented. Strength and reflexes normal.",
+      "mental": "Calm but guarded. Says her legs look big and that she is afraid of gaining any weight. Becomes anxious and tearful when meals are discussed. Thought process logical. Denies suicidal thoughts."
+    },
+    "vitals": {
+      "temp": 35.5,
+      "hr": 42,
+      "bp": "84/50",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 40.2
+    },
+    "findings": [
+      "thin-wasted"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "anorexia-nervosa",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain with pituitary views",
+          "why": "A hypothalamic or pituitary mass can cause amenorrhea, but she has a clear explanation (severe weight loss from restriction), no headache or visual change, and no neurologic signs. Imaging is not the priority while her heart rate is 42 after a faint."
+        },
+        {
+          "text": "DEXA scan of the spine and hip",
+          "why": "Bone density testing is recommended for amenorrhea lasting 6 months or more in anorexia, and her stress fracture makes it reasonable. It is done once she is stable; it does not tell you whether she is safe right now."
+        },
+        {
+          "text": "Serum FSH, LH and estradiol levels",
+          "why": "These belong to the amenorrhea work-up and will likely show a hypothalamic pattern, but they do not change what must happen today. The immediate danger is her heart and electrolytes."
+        },
+        {
+          "text": "ECG with electrolytes, magnesium and phosphate",
+          "correct": true,
+          "why": "She fainted with a heart rate of 42, low blood pressure and orthostasis. An ECG checks the rhythm and the QTc (starvation and low potassium or magnesium can prolong it), and a metabolic panel with magnesium and phosphate looks for electrolyte problems and sets the baseline before feeding starts. Glucose, a CBC, liver tests and a pregnancy test complete the first panel."
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "Long starvation can thin the heart muscle and cause a small pericardial effusion, but an echo is a later test if there are signs of heart failure or a murmur. The ECG comes first."
+        }
+      ],
+      "keyPoint": "Suspected anorexia with bradycardia or fainting: start with an ECG (rhythm, QTc) and electrolytes including magnesium and phosphate, plus glucose, CBC, liver tests and a pregnancy test.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Clinic",
+        "text": [
+          "The first results are back. The clinic also sent an amenorrhea panel with the blood work. The lab notes that her FSH, LH and estradiol are all low for a girl past puberty."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 3.7,
+              "cl": 101,
+              "hco3": 25,
+              "bun": 23,
+              "cr": 0.6,
+              "glu": 64,
+              "ca": 9.1,
+              "tp": 6.6,
+              "alb": 4,
+              "ast": 64,
+              "alt": 81,
+              "alp": 62,
+              "tbili": 0.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Magnesium and phosphate",
+            "values": {
+              "mg": 1.8,
+              "phos": 3.1
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 3.1,
+              "hgb": 11.4,
+              "hct": 34,
+              "mcv": 90,
+              "plt": 142
+            }
+          },
+          {
+            "title": "Thyroid and reproductive hormones",
+            "values": {
+              "tsh": 1.9,
+              "ft4": 0.9,
+              "t3": 58,
+              "prolactin": 8,
+              "fsh": 2.1,
+              "lh": 0.4,
+              "estradiol": 8,
+              "hcg-urine": "Negative"
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.026,
+              "ua-ketones": "Small (1+)",
+              "ua-protein": "Negative",
+              "ua-glucose": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 41. Normal axis. PR 0.18 s, narrow QRS, low voltage. QTc 448 ms. Flattened T waves, no U waves, no ST changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "anorexia-nervosa",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Anorexia nervosa, restricting type",
+          "correct": true,
+          "why": "She restricts intake to a significantly low weight, is intensely afraid of gaining weight, and sees her body as larger than it is (DSM-5-TR criteria). For 3 months she has lost weight only through dieting and exercise, with no binge eating or purging, so this is the restricting type. Amenorrhea is no longer required for the diagnosis but is common. Her slow pulse, low temperature, lanugo, orange palms (carotenemia), low white count, mildly raised liver enzymes and low T3 with a normal TSH are all effects of starvation."
+        },
+        {
+          "text": "Anorexia nervosa, binge-eating/purging type",
+          "why": "This type includes recurrent binge eating or purging (vomiting, laxatives, diuretics) in the last 3 months. She denies these, and she has no parotid swelling, enamel erosion, knuckle calluses or hypokalemic alkalosis."
+        },
+        {
+          "text": "Bulimia nervosa",
+          "why": "Bulimia means recurrent binges followed by compensation, at a normal or high weight. She does not binge, and her weight is far below normal; at a low weight the diagnosis would be anorexia even if she purged."
+        },
+        {
+          "text": "Avoidant/restrictive food intake disorder",
+          "why": "ARFID also causes restriction and weight loss, but it is driven by fear of choking or vomiting, sensory dislike of foods or lack of interest in eating, not by fear of weight gain or a distorted body image. Her restriction is clearly about weight and shape."
+        },
+        {
+          "text": "Major depressive disorder",
+          "why": "Depression can cut appetite and cause weight loss, and she is irritable. It does not explain her fear of gaining weight, calorie counting, excessive running or belief that her thighs are too big."
+        }
+      ],
+      "keyPoint": "Anorexia nervosa = restriction to a significantly low weight + intense fear of weight gain + disturbed body image. Restricting type has no binging or purging for 3 months; amenorrhea is no longer a criterion.",
+      "reveal": {
+        "text": [
+          "You explain the diagnosis to Emily and her father. Emily insists she is fine and asks whether she can still race at the regional meet in 2 weeks. Her father asks why her periods stopped."
+        ]
+      }
+    },
+    {
+      "id": "q3-amenorrhea-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "functional-hypothalamic-amenorrhea",
+      "ask": "Her FSH, LH and estradiol are all low, and her prolactin and TSH are normal. Which of the following best explains her amenorrhea?",
+      "options": [
+        {
+          "text": "Loss of ovarian follicles from early ovarian failure",
+          "why": "Primary ovarian insufficiency removes estrogen's negative feedback, so FSH and LH rise to high levels. Her gonadotropins are low."
+        },
+        {
+          "text": "Prolactin excess suppressing hypothalamic GnRH",
+          "why": "High prolactin does suppress GnRH, but her prolactin is normal."
+        },
+        {
+          "text": "Decreased pulsatile GnRH release from the hypothalamus",
+          "correct": true,
+          "why": "Energy deficit lowers leptin and raises cortisol, and both slow the pulsatile release of GnRH from the hypothalamus. Without GnRH pulses the pituitary releases little FSH and LH, the ovaries make little estradiol, and ovulation and menses stop. This is functional hypothalamic amenorrhea: everything below the hypothalamus is intact and recovers with weight restoration."
+        },
+        {
+          "text": "Destruction of the anterior pituitary gland",
+          "why": "Pituitary damage (tumor, infarction) would usually affect other axes too and has no reason to occur here. Her low hormones reflect reduced signaling from above the pituitary, which recovers with nutrition."
+        },
+        {
+          "text": "Excess ovarian androgen production",
+          "why": "Polycystic ovary syndrome causes irregular periods with high androgens (acne, hirsutism) and normal or high LH. Her estradiol and LH are low and she has no signs of androgen excess."
+        }
+      ],
+      "keyPoint": "Low energy availability (low leptin, high cortisol) reduces GnRH pulsatility: low FSH, LH and estradiol with normal prolactin and TSH. This is functional hypothalamic amenorrhea, reversed by restoring weight.",
+      "reveal": {
+        "text": [
+          "The attending reviews her vital signs, orthostatic check, ECG and labs, and asks you how she should be cared for from here."
+        ]
+      }
+    },
+    {
+      "id": "q4-level-of-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anorexia-nervosa",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Outpatient family-based treatment with weekly weight checks",
+          "why": "Family-based treatment is the first-line outpatient therapy for adolescents, but it is for patients who are medically stable. She fainted and has a heart rate of 42, low blood pressure, orthostasis and a temperature of 35.5 C."
+        },
+        {
+          "text": "Fluoxetine and weekly individual psychotherapy",
+          "why": "Fluoxetine does not help an underweight patient with anorexia gain weight or avoid relapse, and outpatient therapy does not address her unstable vital signs."
+        },
+        {
+          "text": "Cardiology referral for pacemaker evaluation",
+          "why": "Her slow heart rate is an adaptation to starvation (high vagal tone and a lower metabolic rate), not disease of the conduction system. It resolves with nutrition; a pacemaker has no role."
+        },
+        {
+          "text": "Continued running with a dietitian-designed meal plan",
+          "harmful": true,
+          "why": "She fainted today with severe bradycardia and orthostasis. Running burns calories she cannot spare and risks another faint or an arrhythmia. Exercise is stopped until she is medically stable."
+        },
+        {
+          "text": "Hospital admission for medical stabilization and refeeding",
+          "correct": true,
+          "why": "She meets several criteria for admission: daytime heart rate under 50, systolic blood pressure under 90, symptomatic orthostasis (lightheaded on standing), temperature under 35.6 C, fainting, and weight at or below 75% of the median BMI. Admission allows cardiac monitoring, supervised refeeding with electrolyte checks, and psychiatric and family care to start together. Treatment against the patient's wishes is possible: she is a minor, and her father can consent."
+        }
+      ],
+      "keyPoint": "Anorexia with unstable vital signs (heart rate under 50, systolic BP under 90, orthostasis, temperature under 35.6 C), fainting, electrolyte problems or weight 75% or less of median BMI needs hospital admission for medical stabilization.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 1",
+        "text": [
+          "Emily is admitted to the adolescent medicine unit with continuous cardiac monitoring. She cried when she heard she could not race, but she agreed to stay after her father signed the consent. Psychiatry and a dietitian will see her in the morning. Exercise is on hold and she is on bed rest with warm blankets.",
+          "Overnight her heart rate drops to 36 while she sleeps. The team now has to decide how to start feeding her."
+        ],
+        "vitals": {
+          "temp": 35.8,
+          "hr": 40,
+          "bp": "88/54"
+        },
+        "tests": [
+          {
+            "id": "tele",
+            "result": "Sinus bradycardia, 36-46 per minute, lowest during sleep. No pauses longer than 2 seconds. No ectopic beats or arrhythmias."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-start-feeding",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "refeeding-syndrome",
+      "ask": "Which of the following is the most appropriate plan for starting her nutrition?",
+      "options": [
+        {
+          "text": "Hold all feeding until her heart rate stays above 50",
+          "why": "Her bradycardia is caused by starvation and improves only with nutrition. Holding food prolongs the danger and the hospital stay."
+        },
+        {
+          "text": "Supervised oral meals, increased stepwise, with daily electrolytes",
+          "correct": true,
+          "why": "Food by mouth is the first choice. Current adolescent guidance supports starting at a moderate level (roughly 1400-2000 kcal a day) and increasing every day or two, which restores weight faster than older very-low-calorie plans without more refeeding syndrome, as long as she is watched closely: phosphate, potassium, magnesium and glucose daily in the first week, cardiac monitoring, daily weights and checks for edema. Patients at highest risk (very low weight, almost no intake for many days, low electrolytes before feeding) start lower. Give thiamine and a multivitamin, and replace electrolytes as soon as they fall. Staff supervise meals."
+        },
+        {
+          "text": "Total parenteral nutrition through a central venous line",
+          "why": "Parenteral nutrition is rarely needed in anorexia: she has a working gut. A central line adds infection and clot risk, and intravenous feeding carries a higher risk of refeeding problems."
+        },
+        {
+          "text": "Clear liquids only for the first several days",
+          "why": "Clear liquids supply almost no protein or calories. Underfeeding is now recognized as a problem of its own, slowing recovery and lengthening the stay."
+        },
+        {
+          "text": "Nasogastric feeding at her full calorie goal from day one",
+          "harmful": true,
+          "why": "Giving full calories at once to a starved patient causes a surge of insulin that drives phosphate, potassium and magnesium into cells and makes the kidneys hold sodium and water. That is the setting for refeeding syndrome: heart failure, arrhythmias, breathing muscle weakness and seizures. A tube is used if she cannot finish her meals, but feeding is still built up in steps."
+        }
+      ],
+      "keyPoint": "Refeed by mouth with supervised meals, start at a moderate level and increase every day or two; check phosphate, potassium, magnesium and glucose daily in the first week, monitor the heart, and give thiamine. Never give full calories at once.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "Her meals were advanced from 1600 kcal on day 1 to 2000 kcal a day by day 3. She finishes most meals with a staff member at the table, though she has been found hiding bread in her napkin. Her phosphate dipped to 2.7 on day 2 and was replaced by mouth.",
+          "This morning she is upset: her ankles and feet are puffy and her weight has gone up 2.4 kg in 3 days. \"I knew this would happen. I'm getting fat.\" She has no shortness of breath, cough or chest pain and lies flat comfortably.",
+          "On exam, she has soft pitting edema of both feet and ankles up to the lower shins. Her neck veins are not distended, her lungs are clear, and there is no third heart sound."
+        ],
+        "vitals": {
+          "temp": 36.3,
+          "hr": 56,
+          "bp": "94/58",
+          "weight": 42.6
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 3.6,
+              "cl": 100,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.6,
+              "glu": 84,
+              "ca": 9
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.8,
+              "phos": 3,
+              "alb": 3.8,
+              "bnp": 42
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-protein": "Negative",
+              "ua-ketones": "Negative"
+            }
+          }
+        ],
+        "exam": {
+          "cardio": "Regular rhythm, rate 56. No murmur or third heart sound. Neck veins flat.",
+          "pulm": "Clear to auscultation on both sides.",
+          "extremities": "Soft pitting edema of both feet and ankles to the lower shins. Calves not tender, equal in size."
+        },
+        "findings": [
+          "thin-wasted",
+          "iv-line",
+          "leg-edema"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-refeeding-edema",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "refeeding-syndrome",
+      "ask": "Which of the following is the most likely cause of her leg swelling?",
+      "options": [
+        {
+          "text": "Heart failure from loss of heart muscle mass",
+          "why": "Starvation does shrink the heart, and refeeding heart failure is the dangerous complication to watch for. It brings shortness of breath, raised neck veins, crackles, resting tachycardia and a high BNP. She has none of these."
+        },
+        {
+          "text": "Low oncotic pressure from hypoalbuminemia",
+          "why": "Her albumin is 3.8 g/dL. Albumin is often normal in restricting anorexia, and this level is far too high to cause edema."
+        },
+        {
+          "text": "Clots in the deep veins of both legs",
+          "why": "Deep vein thrombosis is usually one-sided, with a tender, larger calf. Swelling of both ankles that appears with refeeding, with equal non-tender calves, points elsewhere."
+        },
+        {
+          "text": "Sodium and water retention driven by insulin release",
+          "correct": true,
+          "why": "This is refeeding edema. Carbohydrate in the meals raises insulin after months of low levels, and insulin makes the kidneys reabsorb more sodium and water. It is common in the first 1-2 weeks, is harmless and fades on its own. Elevate the legs, keep feeding, and reassure her that this is water, not fat. Diuretics are avoided: they cause rebound edema and low potassium and can become a way to purge."
+        },
+        {
+          "text": "Protein loss in the urine from nephrotic syndrome",
+          "why": "Nephrotic syndrome needs heavy proteinuria with low albumin. Her urine protein is negative and her albumin is normal."
+        }
+      ],
+      "keyPoint": "Refeeding edema: insulin-driven renal sodium and water retention in the first weeks of refeeding. Elevate the legs, continue feeding, no diuretics. Watch for refeeding heart failure (dyspnea, raised neck veins, crackles, resting tachycardia).",
+      "reveal": {
+        "time": "8 days later",
+        "at": "Day 12",
+        "text": [
+          "The swelling peaked on day 6 and faded over the next week with leg elevation; no diuretic was given. She now eats 3000 kcal a day and finishes every meal. Part of her early weight gain was fluid, from rehydration and the edema. Her electrolytes have been normal for 5 days. Her heart rate stays above 50 while awake and above 45 asleep, orthostatic checks are normal, and her temperature is normal.",
+          "Psychiatry has met with Emily and her father three times. The team is planning her discharge."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 62,
+          "bp": "102/64",
+          "weight": 43.8
+        },
+        "exam": {
+          "cardio": "Regular rhythm, rate 62. Warm hands and feet.",
+          "extremities": "No edema."
+        },
+        "findings": [
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-outpatient-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anorexia-nervosa",
+      "ask": "Which of the following is the most appropriate treatment after discharge?",
+      "options": [
+        {
+          "text": "Family-based treatment, with her parents in charge of meals",
+          "correct": true,
+          "why": "Family-based treatment is the best-supported therapy for adolescents with anorexia who live with an involved caregiver. In the first phase the parents plan and supervise meals to restore weight; control over eating is handed back to the teen as she recovers. It is combined with regular medical visits for weight and vital signs."
+        },
+        {
+          "text": "Fluoxetine as the main treatment",
+          "why": "SSRIs do not restore weight or prevent relapse in underweight anorexia. They may be used for a coexisting depressive or anxiety disorder, but not as the main treatment."
+        },
+        {
+          "text": "Olanzapine as the main treatment",
+          "why": "Olanzapine can be added for some patients to ease anxiety about eating and help modest weight gain, but no medication is the main treatment for anorexia. Psychotherapy with nutritional rehabilitation is."
+        },
+        {
+          "text": "Weekly individual therapy with parents kept out",
+          "why": "Individual therapy is an option when family treatment is not possible, but excluding the parents of a 17-year-old who lives at home removes the most effective tool for an adolescent."
+        },
+        {
+          "text": "Monthly weight checks with no therapy",
+          "why": "Anorexia relapses often after discharge, especially in the first year. Weight checks alone do not treat the illness."
+        }
+      ],
+      "keyPoint": "Adolescents with anorexia: family-based treatment is first-line (parents take charge of meals at first). No medication restores weight; SSRIs do not help an underweight patient.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 7",
+        "text": [
+          "Emily is seen in clinic after 6 weeks of family-based treatment. Her parents plan and sit with her at every meal, and she has a weekly session with the family therapist. She has gained 3.3 kg; her BMI is now 17.7 kg/m2. Her period has not yet returned. She is not running yet; the team will allow a gradual return to training once she keeps gaining weight and her vital signs stay normal.",
+          "\"It's still hard to look at my plate. But I'm not dizzy anymore, and I'm not cold all the time.\""
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 64,
+          "bp": "104/66",
+          "weight": 47.1
+        },
+        "findings": [
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Emily's case to the attending: how she presented, why she was admitted, how refeeding went, and her plan after discharge.",
+    "questions": [
+      {
+        "id": "p1-bulimia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "bulimia-nervosa",
+        "lead": "A different eating disorder from the same clinic.",
+        "ask": "A 20-year-old college student has a BMI of 22 kg/m2 and regular periods. About three times a week she eats large amounts of food in secret, feels unable to stop, then makes herself vomit. She has swelling in front of both ears and calluses on the backs of two knuckles. Potassium is 3.0 mEq/L and bicarbonate 33 mEq/L. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Anorexia nervosa, binge-eating/purging type",
+            "why": "This type requires a significantly low body weight. Her BMI of 22 is normal."
+          },
+          {
+            "text": "Binge-eating disorder",
+            "why": "Binge-eating disorder has recurrent binges with distress but no regular compensating behavior such as vomiting."
+          },
+          {
+            "text": "Bulimia nervosa",
+            "correct": true,
+            "why": "Recurrent binges with a sense of lost control, followed by compensation (vomiting), at least once a week for 3 months, at a normal weight, with self-worth tied to shape and weight. Vomiting causes parotid swelling, knuckle calluses from the teeth, enamel erosion and a hypochloremic, hypokalemic metabolic alkalosis."
+          },
+          {
+            "text": "Avoidant/restrictive food intake disorder",
+            "why": "ARFID is restriction without concern about weight or shape, and it does not involve binge eating or purging."
+          },
+          {
+            "text": "Body dysmorphic disorder",
+            "why": "Body dysmorphic disorder is a preoccupation with a perceived flaw in appearance. When the concern is weight and shape with disordered eating, an eating disorder is diagnosed instead."
+          }
+        ],
+        "keyPoint": "Weight separates them: binging and purging at a normal weight is bulimia; at a significantly low weight it is anorexia, binge-eating/purging type. Vomiting gives parotid swelling, knuckle calluses and hypokalemic metabolic alkalosis."
+      },
+      {
+        "id": "p2-bone-density",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "osteoporosis",
+        "lead": "Remember her stress fracture last winter.",
+        "ask": "A DEXA scan shows a lumbar spine Z-score of -2.3, low bone density for her age. Which of the following is the most effective way to improve her bone density?",
+        "options": [
+          {
+            "text": "A combined oral contraceptive pill",
+            "why": "The pill does not improve bone density in anorexia, partly because oral estrogen lowers IGF-1, and the withdrawal bleeds hide whether her own cycles have returned. If amenorrhea persists despite nutrition, transdermal estradiol with cyclic progestin may be considered."
+          },
+          {
+            "text": "Weight restoration with return of menses",
+            "correct": true,
+            "why": "Bone loss in anorexia comes from low estrogen, high cortisol and low IGF-1, all caused by starvation. Restoring weight and spontaneous periods is the main treatment; adolescence is when peak bone mass is built, so the sooner the better. Adequate calcium and vitamin D support it. In athletes the same picture (low energy availability, menstrual dysfunction, low bone density) is called the female athlete triad, now part of relative energy deficiency in sport (RED-S), and her stress fracture fits it."
+          },
+          {
+            "text": "Oral alendronate once a week",
+            "why": "Bisphosphonates are not routine in adolescents: they stay in bone for years, effects on the growing skeleton and on a future pregnancy are a concern, and they do not treat the cause."
+          },
+          {
+            "text": "High-dose calcium and vitamin D alone",
+            "why": "She should get enough calcium and vitamin D, but supplements alone do not reverse bone loss while she remains underweight and estrogen-deficient."
+          },
+          {
+            "text": "High-impact training to load the bones",
+            "why": "Weight-bearing exercise helps healthy bones, but extra training in an energy-deficient athlete deepens the deficit and raises the risk of more stress fractures."
+          }
+        ],
+        "keyPoint": "Low bone density in anorexia is treated by restoring weight and natural periods. The oral contraceptive pill does not help bone and masks the return of menses; bisphosphonates are not routine in adolescents."
+      },
+      {
+        "id": "p3-bupropion",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "bupropion-induced-seizure",
+        "lead": "Last one, about medications.",
+        "ask": "Two months later she develops low mood with poor sleep that persists despite steady weight gain, and an antidepressant is considered. Which of the following drugs should be avoided?",
+        "options": [
+          {
+            "text": "Fluoxetine",
+            "why": "An SSRI is a reasonable choice for depression in an eating disorder once she is medically stable."
+          },
+          {
+            "text": "Venlafaxine",
+            "why": "An SNRI. It is usually a second choice in young people and can raise blood pressure, but it is not contraindicated in eating disorders."
+          },
+          {
+            "text": "Escitalopram",
+            "why": "Also an SSRI and an acceptable choice once she is medically stable."
+          },
+          {
+            "text": "Mirtazapine",
+            "why": "Mirtazapine increases appetite and weight, which is not a problem here, and it helps sleep. It is not contraindicated."
+          },
+          {
+            "text": "Bupropion",
+            "correct": true,
+            "why": "Bupropion inhibits reuptake of norepinephrine and dopamine and lowers the seizure threshold. Seizure risk is higher in patients with anorexia or bulimia (electrolyte shifts, low weight), so it is contraindicated in eating disorders."
+          }
+        ],
+        "keyPoint": "Bupropion (norepinephrine-dopamine reuptake inhibitor) lowers the seizure threshold: avoid it in eating disorders, seizure disorders and abrupt alcohol or benzodiazepine withdrawal."
+      }
+    ]
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-dka-01",
+  "status": "draft",
+  "title": "New-onset type 1 diabetes in diabetic ketoacidosis, complicated by cerebral edema",
+  "rotation": "peds",
+  "guideline": "ISPAD Clinical Practice Consensus Guidelines 2022: Diabetic ketoacidosis and hyperglycemic hyperosmolar state in children and adolescents; ADA Standards of Care in Diabetes 2025, Section 14 (Children and Adolescents)",
+  "topics": [
+    {
+      "topicId": "diabetic-ketoacidosis",
+      "name": "Pediatric DKA: diagnosis and severity, a measured fluid bolus then slow deficit replacement, insulin infusion with no bolus",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-ketoacidosis",
+      "name": "Cerebral edema in pediatric DKA: risk factors, warning signs, and immediate treatment with mannitol or hypertonic saline",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypokalemia",
+      "name": "Low potassium in DKA: replace potassium before starting insulin",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-1-diabetes-mellitus",
+      "name": "New-onset type 1 diabetes in a child: thirst, polyuria, new bedwetting, weight loss; DKA mistaken for a stomach virus",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-1-diabetes-mellitus",
+      "name": "Autoimmune T-cell destruction of beta cells; islet autoantibodies; HLA-DR3 and DR4",
+      "level": "step1"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "Anion gap metabolic acidosis with appropriate respiratory compensation",
+      "level": "step1"
+    },
+    {
+      "topicId": "increased-intracranial-pressure",
+      "name": "Cushing reflex: falling heart rate, rising blood pressure and irregular breathing",
+      "level": "step1"
+    },
+    {
+      "topicId": "celiac-disease",
+      "name": "Celiac screening (tTG-IgA with total IgA) soon after a type 1 diabetes diagnosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypoglycemia-in-diabetes",
+      "name": "Severe hypoglycemia outside the hospital: glucagon when the child cannot swallow safely",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Type 2 diabetes in youth: features and first-line metformin",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mateo Silva",
+    "age": 10,
+    "sex": "M",
+    "weightKg": 30,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Mateo: My stomach hurts and I can't stop breathing hard. I just want to sleep. (His mother:) The urgent care said it was a stomach bug. But he's been drinking water nonstop for weeks. His coach said he runs to the fountain at every break.",
+    "afterEncounter": "Mateo: I did my own shot before lunch and counted the carbs on my tray. (His mother:) We have the glucagon in his soccer bag and one at school. His coach wants us to show him how to use it."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 10-year-old boy is brought to the emergency department by his mother because of 2 days of vomiting and abdominal pain. An urgent care clinic saw him yesterday, diagnosed a stomach virus and sent him home with an antiemetic. Since then he has kept nothing down. This morning his mother noticed he was breathing fast and seemed unusually tired in the car.",
+      "For about 3 weeks he has been thirsty all the time, refilling his water bottle several times a school day and getting up at night to urinate. He has wet the bed twice, which had not happened since he was 5. He plays goalkeeper on a youth soccer team, and his shorts have become loose: he weighed 33 kg at a sports check-up 2 months ago and weighs 30 kg today. He has no fever, diarrhea or sick contacts. He takes no medicines and has been healthy. No one in the family has diabetes."
+    ],
+    "exam": {
+      "general": "Thin, tired boy who answers questions but closes his eyes between them. Breathing deeply and rapidly. Fruity odor on the breath.",
+      "heent": "Dry lips and mucous membranes. Eyes slightly sunken.",
+      "cardio": "Tachycardic, regular rhythm, no murmur. Capillary refill 3 seconds. Pulses easy to feel.",
+      "pulm": "Clear to auscultation on both sides. Deep, rapid breaths without retractions.",
+      "abdomen": "Soft, mild diffuse tenderness around the umbilicus. No guarding, rebound or right lower quadrant focus.",
+      "neuro": "Sleepy but oriented and follows commands. Pupils equal and reactive. Moves all limbs normally."
+    },
+    "vitals": {
+      "temp": 37.1,
+      "hr": 132,
+      "bp": "104/66",
+      "rr": 34,
+      "spo2": 99,
+      "weight": 30
+    },
+    "findings": [
+      "thin-wasted",
+      "kussmaul",
+      "dry-mucosa",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "diabetic-ketoacidosis",
+      "ask": "Which of the following is the most appropriate initial test?",
+      "options": [
+        {
+          "text": "Ultrasound of the abdomen",
+          "why": "Ultrasound is the first study for suspected appendicitis or intussusception. His tenderness is mild and diffuse with no right lower quadrant focus or guarding, and weeks of thirst, frequent urination and weight loss point to a metabolic cause."
+        },
+        {
+          "text": "Fingerstick blood glucose",
+          "correct": true,
+          "why": "A child with vomiting and abdominal pain who also has weeks of thirst, frequent urination, new bedwetting, weight loss and deep rapid breathing needs a glucose check right away. A fingerstick takes a minute at the bedside. If it is high, the next steps are blood or urine ketones, electrolytes and a venous blood gas. Diabetic ketoacidosis in children is often first mistaken for a stomach virus, as it was yesterday."
+        },
+        {
+          "text": "Stool pathogen PCR panel",
+          "why": "Stool testing looks for infectious diarrhea. He has no diarrhea, and an infection would not explain 3 weeks of thirst and frequent urination."
+        },
+        {
+          "text": "Serum lipase",
+          "why": "Pancreatitis is uncommon in children and does not explain the thirst, frequent urination and weight loss. Lipase can also be mildly raised in diabetic ketoacidosis, so it would not settle the question."
+        },
+        {
+          "text": "Upright and supine abdominal x-ray",
+          "why": "Plain films look for bowel obstruction or free air. His abdomen is soft and not distended, and he has no signs of obstruction or perforation."
+        }
+      ],
+      "keyPoint": "A child with vomiting, abdominal pain and fast deep breathing needs a fingerstick glucose, especially with a history of thirst, frequent urination or weight loss. Pediatric DKA is often first called a stomach virus.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The fingerstick glucose reads 548 mg/dL. An IV is placed and blood is sent. His urine dipstick is strongly positive for glucose and ketones. He is placed on a cardiac monitor."
+        ],
+        "labs": [
+          {
+            "title": "Bedside",
+            "values": {
+              "poc-glu": 548
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 131,
+              "k": 2.9,
+              "cl": 99,
+              "hco3": 4,
+              "bun": 30,
+              "cr": 0.8,
+              "glu": 548,
+              "ca": 9.0,
+              "phos": 4.4,
+              "mg": 1.8
+            },
+            "calc": [
+              "ag",
+              "na-corr",
+              "osm-eff"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.05,
+              "vbg-pco2": 15,
+              "vbg-hco3": 4
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "bhb": 6.8,
+              "lactate": 1.9
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 17.2,
+              "hgb": 15.1,
+              "hct": 45,
+              "plt": 410
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-glucose": "4+",
+              "ua-ketones": "Large (3+)"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 130. Normal axis. Flattened T waves with prominent U waves. QRS normal width."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "kussmaul",
+          "dry-mucosa",
+          "iv-line",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "diabetic-ketoacidosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Hyperosmolar hyperglycemic state",
+          "why": "This state needs glucose over 600 mg/dL and a very high osmolality, with little ketosis or acidosis. His effective osmolality is about 292, his ketones are very high and his pH is 7.05."
+        },
+        {
+          "text": "Viral gastroenteritis with starvation ketosis",
+          "why": "Fasting during a stomach virus causes mild ketosis with normal or low glucose, and bicarbonate rarely falls below 18. His glucose is 548 and his bicarbonate is 4."
+        },
+        {
+          "text": "Salicylate poisoning",
+          "why": "Salicylates cause an anion gap acidosis with an early respiratory alkalosis, ringing in the ears and fever, and glucose is usually not very high. Nothing suggests an ingestion, and it would not explain 3 weeks of thirst and urination."
+        },
+        {
+          "text": "Diabetic ketoacidosis from new-onset type 1 diabetes",
+          "correct": true,
+          "why": "He meets all three criteria: glucose over 200 mg/dL, acidosis (venous pH under 7.3 or bicarbonate under 18) and ketosis (beta-hydroxybutyrate 3 mmol/L or more, or large urine ketones). The anion gap is 28. His PCO2 of 15 is the expected respiratory compensation (1.5 x 4 + 8 = 14, plus or minus 2), so there is no second acid-base problem. A pH under 7.1 or bicarbonate under 5 makes it severe. Weeks of thirst, frequent urination, new bedwetting and weight loss in a thin 10-year-old fit new type 1 diabetes, and in the US roughly a third or more of children are diagnosed only when they arrive in DKA. His white count of 17.2 is common in DKA from stress hormones and does not by itself mean infection."
+        },
+        {
+          "text": "Diabetic ketoacidosis from type 2 diabetes",
+          "why": "Type 2 diabetes in youth can present with DKA, but it typically affects adolescents with obesity and signs of insulin resistance such as acanthosis nigricans. He is 10, thin, and has lost weight."
+        }
+      ],
+      "keyPoint": "Pediatric DKA = glucose over 200 + venous pH under 7.3 or bicarbonate under 18 + ketones. Severity by pH or bicarbonate: mild under 7.3 or under 18, moderate under 7.2 or under 10, severe under 7.1 or under 5.",
+      "reveal": {
+        "text": [
+          "The pediatric intensive care unit accepts him. The plan is a cardiac monitor, glucose and neurologic checks every hour, electrolytes every 2 hours, and strict intake and output. The resident asks you to start the fluid orders."
+        ]
+      }
+    },
+    {
+      "id": "q3-fluids",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "diabetic-ketoacidosis",
+      "ask": "Which of the following is the most appropriate initial fluid therapy?",
+      "options": [
+        {
+          "text": "0.9% saline bolus of 10-20 mL/kg, then deficit replaced over 24-48 hours",
+          "correct": true,
+          "why": "He is dry but not in shock: his blood pressure is normal and his pulses are easy to feel. Start with an isotonic bolus of 10-20 mL/kg (here 10 mL/kg, 300 mL) over 20-30 minutes to restore circulation, repeated only if perfusion stays poor. Then replace the remaining deficit (assume about 7-10% of body weight in severe DKA) plus maintenance evenly over 24-48 hours. This is slower than in adults, who often receive about 1 liter per hour at first. A large pediatric trial found no difference in brain injury between faster and slower rates within the ranges studied, but guidelines still advise even replacement rather than repeated large boluses. Cerebral edema is now thought to come mainly from the DKA itself (poor brain blood flow and inflammation) rather than from the fluid rate."
+        },
+        {
+          "text": "0.9% saline boluses of 20 mL/kg, repeated until the heart rate is normal",
+          "why": "Repeated large boluses are for shock. Deep breathing, acidosis and stress keep his heart rate high even once his circulation recovers, so chasing a normal heart rate would give far more fluid than he needs."
+        },
+        {
+          "text": "5% dextrose in 0.45% saline at 1.5 times the maintenance rate",
+          "why": "Hypotonic fluid does a poor job of refilling the circulation and lets osmolality fall quickly, and adding dextrose at a glucose of 548 makes no sense. Dextrose is added later, once glucose falls to about 250-300 mg/dL."
+        },
+        {
+          "text": "Oral rehydration solution in small sips after a dose of ondansetron",
+          "why": "Oral fluids suit mild dehydration from a stomach virus. He is vomiting, drowsy and severely acidotic: he needs intravenous fluids and, soon, an insulin infusion."
+        },
+        {
+          "text": "Sodium bicarbonate 2 mEq/kg intravenously over 1 hour",
+          "harmful": true,
+          "why": "Bicarbonate does not speed recovery in pediatric DKA. It drives potassium into cells (his is already 2.9) and has been linked to cerebral edema in children. It is reserved for a pH under 6.9 with poor heart function or life-threatening hyperkalemia."
+        }
+      ],
+      "keyPoint": "Children with DKA who are not in shock get a 10-20 mL/kg isotonic bolus, then the deficit is replaced evenly over 24-48 hours, more slowly than in adults. No bicarbonate.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "A 300 mL bolus of 0.9% saline ran in over 30 minutes, and 0.9% saline now runs at about 115 mL per hour to replace an estimated 8% deficit plus maintenance over 48 hours. His capillary refill is 2 seconds, and he has just passed urine for the first time, 180 mL. The resident has the insulin infusion ready and shows you the repeat panel."
+        ],
+        "vitals": {
+          "hr": 122,
+          "bp": "106/64",
+          "rr": 32
+        },
+        "exam": {
+          "cardio": "Tachycardic, regular. Capillary refill 2 seconds."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 2.8,
+              "cl": 102,
+              "hco3": 5,
+              "bun": 28,
+              "cr": 0.7,
+              "glu": 470
+            },
+            "calc": [
+              "ag",
+              "na-corr"
+            ]
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "kussmaul",
+          "dry-mucosa",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q4-potassium-first",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypokalemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start the insulin infusion at 0.1 units/kg per hour now",
+          "harmful": true,
+          "why": "Insulin drives potassium into cells. Starting it at a potassium of 2.8, with U waves already on his ECG, could drop his potassium low enough to cause arrhythmias or weakness of the breathing muscles."
+        },
+        {
+          "text": "Give an insulin bolus of 0.1 units/kg, then start the infusion",
+          "harmful": true,
+          "why": "Children with DKA never get an insulin bolus: it adds hypoglycemia and hypokalemia risk, may raise the risk of cerebral edema, and does not speed recovery. Here it would also push his already low potassium lower."
+        },
+        {
+          "text": "Add potassium to the IV fluids and hold insulin until potassium rises",
+          "correct": true,
+          "why": "His total-body potassium is very low after weeks of osmotic diuresis and 2 days of vomiting, and insulin will drive what is left in the blood into cells. When potassium is low, start replacing it with the fluids and delay insulin until it rises. ISPAD sets no fixed level; many protocols, like the adult guidelines (3.5), wait until potassium is about 3.3-3.5. Use about 40 mEq/L in the fluids (for example half potassium chloride, half potassium phosphate) with no more than 0.5 mEq/kg per hour, keep him on a cardiac monitor and recheck every 1-2 hours. Ideally potassium goes into the fluids right after the bolus, once he is passing urine; he now is, so it is safe to give. In the more usual case of a normal potassium, it is added as the insulin starts."
+        },
+        {
+          "text": "Switch to subcutaneous insulin glargine and lispro",
+          "why": "Subcutaneous insulin also drives potassium into cells, so it does not avoid the problem. Severe DKA is treated with an intravenous insulin infusion once potassium allows."
+        },
+        {
+          "text": "Recheck potassium in 4 hours before adding any potassium",
+          "why": "His potassium is 2.8 with ECG changes and he keeps losing it in his urine. Waiting lets it fall further and delays the insulin he needs to stop making ketones."
+        }
+      ],
+      "keyPoint": "Potassium before insulin: if potassium is low in DKA, start replacing it with the fluids and hold insulin until it rises. Children get insulin as an infusion (0.05-0.1 units/kg per hour) with no bolus.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 4",
+        "text": [
+          "Potassium chloride and potassium phosphate (20 mEq/L each) were added to his fluids. His potassium has risen slowly to 3.4 and the U waves are smaller on the monitor. The insulin infusion starts at 0.1 units/kg per hour (3 units per hour), with no bolus, about 4 hours after fluids began. Potassium replacement continues. Glucose and neurologic checks continue every hour.",
+          "His mother has been sitting by the bed the whole time. She asks you a question."
+        ],
+        "vitals": {
+          "hr": 116,
+          "bp": "108/66",
+          "rr": 30
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 3.4,
+              "cl": 104,
+              "hco3": 5,
+              "bun": 26,
+              "cr": 0.7,
+              "glu": 420
+            },
+            "calc": [
+              "ag",
+              "na-corr"
+            ]
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "kussmaul",
+          "dry-mucosa",
+          "iv-bag",
+          "insulin-drip",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q5-autoimmunity",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "type-1-diabetes-mellitus",
+      "ask": "His mother asks why he developed diabetes when no one in the family has it. Which of the following best explains the cause of his diabetes?",
+      "options": [
+        {
+          "text": "Insulin resistance in muscle and liver with gradual beta-cell failure",
+          "why": "This is type 2 diabetes. It usually affects adolescents and adults with obesity and acanthosis nigricans, develops slowly, and rarely starts with weight loss and severe ketoacidosis at age 10."
+        },
+        {
+          "text": "A glucokinase gene mutation that raises the glucose set point",
+          "why": "This form of monogenic diabetes (MODY) causes a mild, stable rise in fasting glucose that runs in families and does not cause ketoacidosis."
+        },
+        {
+          "text": "Damage to the pancreas from thick secretions blocking its ducts",
+          "why": "This describes cystic fibrosis-related diabetes, which develops in adolescents and adults with known cystic fibrosis and lung and digestive disease. He has none of these."
+        },
+        {
+          "text": "Excess cortisol opposing the action of insulin",
+          "why": "Cushing syndrome or steroid treatment can raise glucose, but he takes no steroids and has no central obesity, striae or slowed growth. Cortisol excess does not cause this degree of insulin deficiency."
+        },
+        {
+          "text": "T-cell-mediated autoimmune destruction of pancreatic beta cells",
+          "correct": true,
+          "why": "Type 1 diabetes is a cell-mediated (type IV) autoimmune attack on the beta cells of the islets. It is linked to HLA-DR3 and HLA-DR4, and islet autoantibodies (GAD65, IA-2, ZnT8, insulin) can appear years before symptoms. Symptoms start once most of the beta-cell mass is gone. Most children with new type 1 diabetes have no affected parent or sibling, so a negative family history does not argue against it."
+        }
+      ],
+      "keyPoint": "Type 1 diabetes = T-cell-mediated autoimmune destruction of beta cells (HLA-DR3/DR4, islet autoantibodies). Most children have no family history of it.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 7",
+        "text": [
+          "Mateo had been talking more and asked for a drink. Over the last 30 minutes he complains that his head is pounding, vomits once, and then becomes hard to wake. The nurse calls you to the bedside. His heart rate has fallen from the 110s to the 60s over the past hour, though his fluids have not changed and he was not asleep.",
+          "The latest panel was drawn just before this change."
+        ],
+        "vitals": {
+          "hr": 62,
+          "bp": "134/86",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Drowsy and irritable. Opens eyes only to a loud voice.",
+          "heent": "Mucous membranes moist.",
+          "cardio": "Slow, regular rhythm.",
+          "pulm": "Breathing slower and irregular, with short pauses.",
+          "neuro": "Confused about where he is and says only random words. Localizes to pain. Glasgow Coma Scale 11 (eyes 3, verbal 3, motor 5). Pupils 4 mm, equal and reactive. No neck stiffness."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 132,
+              "k": 3.9,
+              "cl": 106,
+              "hco3": 8,
+              "bun": 22,
+              "cr": 0.6,
+              "glu": 290
+            },
+            "calc": [
+              "ag",
+              "na-corr",
+              "osm-eff"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.18,
+              "vbg-pco2": 22,
+              "vbg-hco3": 8
+            }
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "drowsy",
+          "iv-bag",
+          "insulin-drip",
+          "emesis-basin"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-cerebral-edema",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "diabetic-ketoacidosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "CT scan of the head before any treatment",
+          "harmful": true,
+          "why": "Cerebral edema in DKA is a bedside diagnosis, and treatment must not wait for imaging; an early CT can even look normal. A CT is done after treatment has started and he is stable, to look for other causes such as bleeding or venous sinus thrombosis."
+        },
+        {
+          "text": "Intravenous mannitol 0.5-1 g/kg over 10-15 minutes",
+          "correct": true,
+          "why": "Headache, vomiting, a falling level of consciousness and a heart rate that drops without another cause, 4-12 hours into treatment, mean cerebral edema until proven otherwise. The slow pulse, rising blood pressure and irregular breathing are the Cushing reflex of raised intracranial pressure. Treat at once with mannitol, or 3% saline 2.5-5 mL/kg over 10-15 minutes as an equal alternative. Also raise the head of the bed, cut the fluid rate by about a third, and call for airway help; intubate only if breathing fails, and avoid aggressive hyperventilation. His risk factors were new-onset diabetes, severe acidosis, a very low PCO2, a high BUN, and a corrected sodium that fell (from about 138 to 135) instead of rising as glucose came down."
+        },
+        {
+          "text": "Lumbar puncture to look for meningitis",
+          "harmful": true,
+          "why": "A lumbar puncture with raised intracranial pressure can cause brain herniation. He has no fever or neck stiffness, and the timing during DKA treatment points to cerebral edema."
+        },
+        {
+          "text": "0.9% saline bolus of 20 mL/kg for the slow heart rate",
+          "harmful": true,
+          "why": "His heart rate is slow from raised intracranial pressure, not from low volume: his blood pressure is high and his circulation is restored. Extra fluid can worsen brain swelling; fluids should be reduced, not increased."
+        },
+        {
+          "text": "Intravenous dexamethasone 0.15 mg/kg",
+          "why": "Steroids reduce the swelling around brain tumors and some infections. They have no role in DKA-related cerebral edema and would push his glucose up."
+        }
+      ],
+      "keyPoint": "Headache, falling consciousness or an unexplained drop in heart rate during pediatric DKA treatment = cerebral edema. Give mannitol (0.5-1 g/kg) or 3% saline (2.5-5 mL/kg) right away, raise the head and reduce fluids; image only after treatment starts.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Within 15 minutes of the mannitol, Mateo opened his eyes and asked for his mother. His heart rate rose to 98 and his blood pressure settled. The head of the bed was raised and his fluid rate cut by a third. He did not need a second dose or a breathing tube. Once he was stable, a head CT showed mild diffuse swelling with no bleeding or clot.",
+          "Dextrose was added to his fluids when glucose fell below 300 mg/dL, so the insulin could keep running. His ketoacidosis resolved by Hour 22: the anion gap has closed and beta-hydroxybutyrate is normal. His bicarbonate is still 18 because of the extra chloride from the saline (a normal-gap acidosis), not because of ketones. The next morning he ate breakfast; subcutaneous basal insulin and a mealtime dose were given, and the infusion was stopped after an overlap.",
+          "By day 3 his neurologic exam is normal. A diabetes educator has taught Mateo and his parents glucose checks, insulin doses, carbohydrate counting and ketone checks on sick days. He will go home on insulin glargine and lispro with a glucose sensor, a glucagon kit, and a plan for school and soccer."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 90,
+          "bp": "106/64",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Alert, sitting up and talking with his mother.",
+          "cardio": "Regular rate and rhythm.",
+          "pulm": "Breathing normally.",
+          "abdomen": "Soft, not tender.",
+          "neuro": "Awake and oriented. Glasgow Coma Scale 15. No focal deficits."
+        },
+        "labs": [
+          {
+            "title": "Hour 22 chemistry",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 110,
+              "hco3": 18,
+              "bun": 10,
+              "cr": 0.5,
+              "glu": 186,
+              "bhb": 0.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Hour 22 venous blood gas",
+            "values": {
+              "vbg-ph": 7.32,
+              "vbg-pco2": 36,
+              "vbg-hco3": 18
+            }
+          },
+          {
+            "title": "Sent on admission",
+            "values": {
+              "a1c": 11.8,
+              "c-peptide": 0.2,
+              "islet-ab": "GAD65 positive, IA-2 positive, ZnT8 positive, insulin autoantibodies negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Mild diffuse swelling of the brain with narrowed sulci and slightly small ventricles. No bleeding, infarct, mass or venous sinus thrombosis."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mateo to Dr. Nwosu: a 10-year-old with weeks of thirst and weight loss, sent home with a stomach-bug diagnosis, who arrived in severe DKA with a potassium of 2.9, had his potassium replaced before insulin, and developed cerebral edema at Hour 7 that responded to mannitol.",
+    "questions": [
+      {
+        "id": "p1-celiac-screen",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "celiac-disease",
+        "lead": "Good. Let's talk about his follow-up care.",
+        "ask": "Which of the following screening tests should Mateo have soon after his diabetes diagnosis?",
+        "options": [
+          {
+            "text": "Urine albumin-to-creatinine ratio",
+            "why": "Kidney screening in type 1 diabetes starts at puberty or age 10, whichever comes first, once the child has had diabetes for 5 years. It is not needed at diagnosis."
+          },
+          {
+            "text": "Dilated eye examination",
+            "why": "The first eye exam is due at puberty or age 11, whichever comes first, once diabetes has been present for 3-5 years. Retinopathy is very rare at diagnosis in children."
+          },
+          {
+            "text": "Tissue transglutaminase IgA with a total IgA level",
+            "correct": true,
+            "why": "Celiac disease is more common in children with type 1 diabetes and is often silent. Screen soon after diagnosis with tTG-IgA, and check total IgA because IgA deficiency (also more common) makes the test falsely negative. Repeat within 2 years and again at 5 years, or sooner with symptoms such as poor growth, diarrhea or unexplained low glucose. A TSH for autoimmune thyroid disease is also checked soon after diagnosis."
+          },
+          {
+            "text": "Small-bowel biopsy by upper endoscopy",
+            "why": "Biopsy confirms celiac disease after a positive blood test. It is not a screening test for a child without symptoms."
+          },
+          {
+            "text": "Morning serum cortisol",
+            "why": "Adrenal insufficiency is linked to type 1 diabetes but is rare. It is tested only when there are symptoms such as fatigue, darkened skin or repeated low glucose, not routinely at diagnosis."
+          }
+        ],
+        "keyPoint": "Soon after a type 1 diabetes diagnosis in a child, screen for celiac disease (tTG-IgA plus total IgA) and thyroid disease (TSH). Kidney and eye screening start years later."
+      },
+      {
+        "id": "p2-glucagon",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hypoglycemia-in-diabetes",
+        "lead": "Now think ahead to school.",
+        "ask": "A month after discharge, the school nurse is called to the gym after soccer practice. Mateo is sweaty, confused and cannot swallow safely. His meter reads 41 mg/dL. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Glucagon by nasal spray or intramuscular injection",
+            "correct": true,
+            "why": "Severe hypoglycemia with confusion or inability to swallow is treated with glucagon, which anyone trained can give without an IV. Glucagon binds a G protein-coupled (Gs) receptor on liver cells, raising cAMP, which breaks down glycogen and boosts gluconeogenesis. Doses: nasal glucagon 3 mg from age 4; intramuscular glucagon 0.5 mg under 25 kg, 1 mg at 25 kg or more (Mateo weighs 30 kg). Glucose rises within about 10-15 minutes. Turn him on his side because vomiting is common, and give oral carbohydrate once he can swallow. Exercise is a common trigger."
+          },
+          {
+            "text": "Glucose gel rubbed between the cheek and gum",
+            "why": "Oral glucose is for a child who is awake and can swallow. In a confused child it can be aspirated, and it is absorbed too slowly from the mouth to rescue him."
+          },
+          {
+            "text": "A small correction dose of rapid-acting insulin",
+            "harmful": true,
+            "why": "Insulin lowers glucose further. His symptoms come from low glucose, not high glucose."
+          },
+          {
+            "text": "Waiting for paramedics to give intravenous dextrose",
+            "why": "Emergency services should be called, but waiting leaves his brain without glucose. Glucagon is in his school kit so the nurse can treat right away."
+          },
+          {
+            "text": "Orange juice poured slowly into his mouth",
+            "why": "Juice works well for a child who is alert and can swallow. A confused child may choke on it or aspirate it."
+          }
+        ],
+        "keyPoint": "Severe hypoglycemia (confused, unable to swallow): give glucagon (intranasal or intramuscular) and place the child on his side. Oral glucose only when he can swallow safely."
+      },
+      {
+        "id": "p3-youth-type-2",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "type-2-diabetes-mellitus",
+        "lead": "Last one: a different kind of diabetes in a child.",
+        "ask": "A 13-year-old girl with a BMI above the 97th percentile has dark, velvety skin on the back of her neck and mild thirst. Random glucose is 236 mg/dL and hemoglobin A1c is 7.9%. Blood and urine ketones are negative, and diabetes autoantibodies are negative. Kidney function is normal. In addition to lifestyle changes, which of the following is the most appropriate initial treatment?",
+        "options": [
+          {
+            "text": "Insulin glargine once daily",
+            "why": "Insulin is started first in youth with type 2 diabetes when A1c is 8.5% or higher, ketosis or ketoacidosis is present, or type 1 diabetes has not been ruled out. None of these applies to her."
+          },
+          {
+            "text": "Glipizide once daily",
+            "why": "Sulfonylureas are not approved for children, cause weight gain and hypoglycemia, and do not slow the loss of beta-cell function."
+          },
+          {
+            "text": "Pioglitazone once daily",
+            "why": "Thiazolidinediones are not approved for children and cause weight gain and fluid retention."
+          },
+          {
+            "text": "Metformin, increased gradually",
+            "correct": true,
+            "why": "Obesity, acanthosis nigricans (a sign of insulin resistance), no ketosis and negative autoantibodies point to type 2 diabetes. With an A1c under 8.5% and normal kidney function, metformin plus lifestyle changes is first-line. A GLP-1 receptor agonist or an SGLT2 inhibitor (empagliflozin, dapagliflozin) can be added if targets are not met."
+          },
+          {
+            "text": "No medicine; recheck the A1c in 3 months",
+            "why": "Youth with type 2 diabetes lose beta-cell function faster than adults. Medicine starts at diagnosis alongside lifestyle changes rather than after a trial of lifestyle changes alone."
+          }
+        ],
+        "keyPoint": "Youth type 2 diabetes (obesity, acanthosis nigricans, negative autoantibodies): metformin plus lifestyle if A1c under 8.5% without ketosis; start insulin first if A1c is 8.5% or higher or ketosis is present."
+      }
+    ]
+  }
+}

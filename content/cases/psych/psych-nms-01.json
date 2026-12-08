@@ -1,0 +1,726 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-nms-01",
+  "status": "draft",
+  "title": "Neuroleptic malignant syndrome after rapid haloperidol escalation",
+  "rotation": "psych",
+  "guideline": "APA Practice Guideline for the Treatment of Patients With Schizophrenia, 3rd edition (2020), with the international expert consensus diagnostic criteria for neuroleptic malignant syndrome (2011)",
+  "topics": [
+    {
+      "topicId": "neuroleptic-malignant-syndrome",
+      "name": "NMS: recognition, work-up, stopping the drug, supportive care, dantrolene for severe cases",
+      "level": "step2"
+    },
+    {
+      "topicId": "neuroleptic-malignant-syndrome",
+      "name": "NMS pathophysiology: D2 blockade in the hypothalamus (fever, autonomic instability) and nigrostriatal pathway (rigidity)",
+      "level": "step1"
+    },
+    {
+      "topicId": "neuroleptic-malignant-syndrome",
+      "name": "Restarting an antipsychotic after NMS: wait, choose a lower-potency drug, go low and slow",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Rhabdomyolysis: pigment kidney injury, heme-positive urine without red cells, high-volume isotonic fluids",
+      "level": "step2"
+    },
+    {
+      "topicId": "serotonin-syndrome",
+      "name": "Serotonin syndrome vs NMS (clonus and hyperreflexia vs lead-pipe rigidity); cyproheptadine",
+      "level": "step2"
+    },
+    {
+      "topicId": "catatonia",
+      "name": "Catatonia: lorazepam challenge; ECT if no response; avoid antipsychotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "anticholinergic-toxicity",
+      "name": "Anticholinergic toxicity as a lookalike (hot dry skin, no rigidity)",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacterial-meningitis",
+      "name": "Fever with confusion: exclude CNS infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Hyperkalemia with ECG changes: calcium first",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Darnell Hayes",
+    "age": 38,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "...Stiff. Everything's stiff. So hot... can't get up.",
+    "afterEncounter": "The stiffness is gone. My sister says the nurses kept packing me in ice for two days. I'm glad somebody noticed in time."
+  },
+  "opening": {
+    "time": "Hospital day 4, morning",
+    "at": "Hour 0",
+    "text": [
+      "A 38-year-old man with schizophrenia is on day 4 of an involuntary admission to the inpatient psychiatric unit. He has stocked shelves on the night shift at a hardware store for 10 years. Three months ago he stopped his medication, became convinced that his neighbors were poisoning the building's water supply, and for the past 2 weeks drank almost nothing but small cartons of juice. His older sister brought him in after he barricaded his apartment door.",
+      "On the first day he received intramuscular haloperidol 5 mg three times for severe agitation. Oral haloperidol was then started and raised to 10 mg twice daily by day 3. He takes no other medications, and his sister says he does not drink alcohol or use drugs. Yesterday evening the nurses noticed he was stiff, sweating and barely speaking. Overnight he was incontinent of urine, and his blood pressure ranged from 118/70 to 176/100 mm Hg. This morning he cannot get out of bed, and you are asked to see him."
+    ],
+    "exam": {
+      "general": "Lying rigid in bed, drenched in sweat, staring at the ceiling. Answers with one or two words after long pauses.",
+      "mental": "Oriented to his name only. Attention drifts in and out. Mostly mute.",
+      "heent": "Pupils 4 mm and reactive to light. Drooling saliva.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Bowel sounds quiet.",
+      "neuro": "Severe lead-pipe rigidity of the neck and all four limbs, with the same resistance through the whole range of motion. Fine tremor of both hands. Reflexes 2+ and symmetric, hard to judge through the rigidity. No ankle clonus. Moves all limbs slowly.",
+      "skin": "Hot and wet with sweat. No rash. No needle marks."
+    },
+    "vitals": {
+      "temp": 39.6,
+      "hr": 126,
+      "bp": "172/98",
+      "rr": 24,
+      "spo2": 96,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 112
+        }
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "drowsy",
+      "tremor"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Serotonin syndrome",
+          "why": "Serotonin syndrome needs a serotonergic drug and comes on within about 24 hours of starting or combining one. It causes clonus, hyperreflexia (worse in the legs), dilated pupils, diarrhea and loud bowel sounds. He takes only haloperidol, his rigidity is lead-pipe with no clonus, his bowel sounds are quiet and the picture built up over a day or more."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome",
+          "correct": true,
+          "why": "He has the four core features: altered mental status, generalized lead-pipe rigidity, fever and autonomic instability (fast pulse, swinging blood pressure, heavy sweating, incontinence, drooling). They developed over 1-2 days after a dopamine D2 blocker was given in high, quickly rising doses, partly by injection, to a dehydrated, agitated man: the classic risk factors. High-potency first-generation drugs such as haloperidol carry the highest risk, but any antipsychotic can cause it."
+        },
+        {
+          "text": "Malignant catatonia",
+          "why": "Malignant catatonia can look almost identical (mutism, rigidity, fever, unstable vital signs), and some see NMS as a drug-induced form of it. It usually grows out of catatonic signs such as posturing, waxy flexibility or echolalia before any antipsychotic is given. Here the syndrome began right after a rapid rise in haloperidol, which points to NMS."
+        },
+        {
+          "text": "Anticholinergic toxicity",
+          "why": "Anticholinergic poisoning makes the skin hot and dry, the pupils widely dilated and the bladder full, with confusion but no rigidity. He is soaked in sweat, drooling and incontinent, with normal pupils and severe rigidity."
+        },
+        {
+          "text": "Bacterial meningitis",
+          "why": "Fever with confusion always raises this concern, and his neck is stiff. But his stiffness involves every muscle group, not just the neck, and the timing fits the haloperidol. Infection still needs to be excluded, usually with a lumbar puncture, but it is not the most likely cause."
+        }
+      ],
+      "keyPoint": "NMS = altered mental status + generalized lead-pipe rigidity + fever + autonomic instability after a dopamine blocker (or after stopping a dopamine agonist such as levodopa). It builds over 1-3 days, usually in the first weeks or after a dose increase.",
+      "reveal": {
+        "text": [
+          "The psychiatry attending agrees that this is a medical emergency and calls the medicine team. A peripheral IV is placed and blood is drawn. You are asked which result will best support the diagnosis."
+        ],
+        "findings": [
+          "diaphoresis",
+          "drowsy",
+          "tremor",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-ck",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "Which of the following laboratory studies best supports this diagnosis and helps track its severity?",
+      "options": [
+        {
+          "text": "Serum prolactin",
+          "why": "Prolactin rises with almost any D2 blocker, with or without NMS, because dopamine normally holds prolactin release down. A high level shows he is taking the drug, not that he has NMS."
+        },
+        {
+          "text": "Serum thyroid-stimulating hormone",
+          "why": "Thyroid storm causes fever, tachycardia and agitation, so TSH is a reasonable add-on, but it causes tremor and weakness rather than lead-pipe rigidity. A normal TSH would not confirm NMS or tell you how severe it is."
+        },
+        {
+          "text": "Urine drug screen",
+          "why": "Worth sending to look for stimulants such as cocaine or amphetamines, which can cause fever and agitation. A negative screen does not confirm NMS, and the result cannot be followed over time to judge severity."
+        },
+        {
+          "text": "Serum creatine kinase",
+          "correct": true,
+          "why": "Constant muscle contraction breaks down muscle and releases creatine kinase. A level at least 4 times the upper limit of normal is one of the consensus criteria for NMS, and levels in the thousands to over 100,000 U/L are common. Repeated measurements show whether the muscle breakdown is getting worse and warn of kidney injury from myoglobin. A low serum iron is another supportive finding, though not specific."
+        },
+        {
+          "text": "Blood cultures",
+          "why": "Reasonable to send because fever with confusion could be infection, but positive or negative cultures say nothing for or against NMS, and they take a day or more."
+        }
+      ],
+      "keyPoint": "Creatine kinase is the key lab in NMS: usually more than 4 times normal, often in the thousands. Follow it to track muscle breakdown and kidney risk.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "Because fever and confusion could also mean a brain infection, a head CT and a lumbar puncture are done. Blood cultures are drawn and pending. The first results are back.",
+          "The nurse tells you his next scheduled dose of haloperidol is due now and asks whether to give it."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 147,
+              "k": 4.9,
+              "cl": 110,
+              "hco3": 20,
+              "bun": 34,
+              "cr": 1.7,
+              "glu": 118,
+              "ca": 8.6,
+              "tp": 7.6,
+              "alb": 4.4,
+              "ast": 248,
+              "alt": 82,
+              "alp": 70,
+              "tbili": 0.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Muscle and other chemistry",
+            "values": {
+              "ck": 9850,
+              "ldh": 520,
+              "phos": 5.1,
+              "lactate": 2.6,
+              "tsh": 1.6
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 15.6,
+              "hgb": 15.8,
+              "hct": 47,
+              "plt": 260
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark amber, clear",
+              "ua-sg": 1.03,
+              "ua-protein": "Trace",
+              "ua-blood": "Moderate (2+)",
+              "ua-rbc": "0-2 /hpf",
+              "ua-wbc": "0-2 /hpf"
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "uds": "Negative for all drugs tested",
+              "etoh": "Not detected"
+            }
+          },
+          {
+            "title": "Cerebrospinal fluid",
+            "values": {
+              "csf-wbc": 2,
+              "csf-rbc": 0,
+              "csf-prot": 38,
+              "csf-glu": 70,
+              "csf-gram": "No organisms seen; culture pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No bleeding, mass, swelling or stroke. Normal study."
+          },
+          {
+            "id": "lp",
+            "result": "Clear, colorless CSF. Opening pressure 17 cm H2O. Cell count and chemistry normal (see labs)."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 124. Normal axis. QRS 92 ms, QTc 446 ms. T waves normal, not peaked. No ST changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-stop-the-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop haloperidol and start IV fluids and external cooling",
+          "correct": true,
+          "why": "The first and most important step is stopping the dopamine blocker, along with any other dopamine-blocking drug (including antiemetics such as metoclopramide and prochlorperazine). Then support: isotonic IV fluids for dehydration and muscle breakdown, cooling blankets and ice packs, close monitoring in a high-level care setting, and a benzodiazepine such as lorazepam for agitation and rigidity. His creatine kinase is about 50 times normal and his creatinine is already raised, so fluids are urgent."
+        },
+        {
+          "text": "Lower the haloperidol dose and give scheduled acetaminophen",
+          "why": "Any continued D2 blockade keeps the syndrome going, even at a lower dose. Antipyretics also do little here, because the heat comes from rigid muscle and a disturbed hypothalamus rather than a raised temperature set point.",
+          "harmful": true
+        },
+        {
+          "text": "Give intramuscular benztropine and continue haloperidol",
+          "why": "Benztropine treats dystonia and drug-induced parkinsonism, not NMS. As an anticholinergic it reduces sweating, which makes hyperthermia worse, and continuing haloperidol keeps feeding the syndrome.",
+          "harmful": true
+        },
+        {
+          "text": "Switch haloperidol to intramuscular olanzapine",
+          "why": "Olanzapine is also a D2 blocker, and second-generation antipsychotics can cause NMS too. All antipsychotics are stopped until the syndrome has fully resolved.",
+          "harmful": true
+        },
+        {
+          "text": "Start oral cyproheptadine and continue haloperidol",
+          "why": "Cyproheptadine is a serotonin antagonist used for serotonin syndrome. It has no role in NMS, and continuing haloperidol keeps the cause in place.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "NMS: stop every dopamine blocker at once, then supportive care: IV fluids, active cooling, benzodiazepines, ICU-level monitoring.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "Haloperidol is stopped and listed as an adverse reaction in his chart. He receives 2 liters of 0.9% saline, then 200 mL per hour, with a cooling blanket and ice packs at the neck, armpits and groin. Lorazepam 1 mg IV is given for agitation and rigidity. A urinary catheter is placed to measure urine output, and he is moved to the step-down unit."
+        ],
+        "vitals": {
+          "temp": 39.3,
+          "hr": 118,
+          "bp": "158/92",
+          "rr": 22
+        },
+        "findings": [
+          "diaphoresis",
+          "drowsy",
+          "tremor",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q4-hypothalamus",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "Blockade of dopamine D2 receptors in which of the following brain areas best explains his high temperature and unstable blood pressure?",
+      "options": [
+        {
+          "text": "Nucleus accumbens",
+          "why": "The nucleus accumbens is the main target of the mesolimbic pathway. D2 blockade here is what treats positive psychotic symptoms such as delusions and hallucinations; it does not control body temperature."
+        },
+        {
+          "text": "Striatum",
+          "why": "The striatum receives the nigrostriatal pathway. Blockade here causes the movement effects: rigidity, tremor, dystonia and parkinsonism. That explains his lead-pipe rigidity, and rigid muscle adds heat, but the loss of temperature control and the autonomic swings come from the hypothalamus."
+        },
+        {
+          "text": "Anterior pituitary",
+          "why": "Dopamine from the tuberoinfundibular pathway acts on D2 receptors of pituitary lactotrophs to hold prolactin release down. Blockade causes high prolactin (galactorrhea, low libido, sexual problems), not fever."
+        },
+        {
+          "text": "Prefrontal cortex",
+          "why": "The prefrontal cortex receives the mesocortical pathway. Low dopamine activity here is linked to the negative and cognitive symptoms of schizophrenia. It is not involved in temperature control."
+        },
+        {
+          "text": "Anterior hypothalamus",
+          "correct": true,
+          "why": "The preoptic anterior hypothalamus sets body temperature and drives heat loss through sweating and widening of skin blood vessels; dopamine takes part in that control. Blocking it there disturbs thermoregulation and autonomic control, giving fever, a swinging pulse and blood pressure and heavy sweating. Rigid, constantly contracting muscle (striatal blockade) adds extra heat on top."
+        }
+      ],
+      "keyPoint": "NMS mechanism: D2 blockade in the hypothalamus causes hyperthermia and autonomic instability; D2 blockade in the nigrostriatal pathway causes rigidity.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 8",
+        "text": [
+          "He has received 3 liters of saline so far. His lungs are clear and he has no edema. Over the last 3 hours his urine output has been 35 mL per hour, and the urine in the bag has turned the color of dark tea. The repeat results are back."
+        ],
+        "vitals": {
+          "temp": 39.5,
+          "hr": 122,
+          "bp": "164/96",
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 145,
+              "k": 5.3,
+              "cl": 112,
+              "hco3": 19,
+              "bun": 36,
+              "cr": 2.1,
+              "glu": 110,
+              "ca": 7.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Muscle chemistry",
+            "values": {
+              "ck": 22400,
+              "phos": 5.8
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark brown, tea-colored",
+              "ua-sg": 1.025,
+              "ua-ph": 5.5,
+              "ua-protein": "1+",
+              "ua-blood": "Large (3+)",
+              "ua-rbc": "0-2 /hpf",
+              "ua-wbc": "0-2 /hpf",
+              "ua-casts": "Pigmented (muddy brown) granular casts"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-rhabdo-fluids",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "rhabdomyolysis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give intravenous furosemide to increase the urine flow",
+          "why": "A loop diuretic in a patient who is still volume-depleted lowers kidney blood flow further, and it acidifies the urine, which helps myoglobin form casts. Diuretics are only for fluid overload once volume is restored.",
+          "harmful": true
+        },
+        {
+          "text": "Arrange emergent hemodialysis for the kidney injury",
+          "why": "Dialysis is for complications that fluids and medicines cannot control: dangerous hyperkalemia, severe acidosis, fluid overload or uremia. His potassium is 5.3, his bicarbonate 19 and his lungs clear, so dialysis is not needed now."
+        },
+        {
+          "text": "Increase isotonic fluids to a urine output of 200-300 mL/h",
+          "correct": true,
+          "why": "His urine is dark brown, positive for blood on the dipstick with no red cells on microscopy, and full of pigmented casts: myoglobin from muscle breakdown is injuring his kidneys. High-volume isotonic fluid dilutes the myoglobin, keeps it flowing through the tubules and prevents casts from blocking them. Aim for a urine output of about 200-300 mL per hour while watching closely for fluid overload; he is young with clear lungs and a healthy heart."
+        },
+        {
+          "text": "Switch the fluids to an isotonic sodium bicarbonate infusion",
+          "why": "Alkalinizing the urine makes sense in theory, but studies have not shown it works better than saline alone, and it can lower ionized calcium further. Volume is what protects the kidneys."
+        },
+        {
+          "text": "Give intravenous calcium gluconate for the low calcium",
+          "why": "Calcium falls early in rhabdomyolysis because it is deposited in damaged muscle, and it often rises too high later as that calcium is released. Replace it only for symptoms (tetany, seizures) or for hyperkalemia with ECG changes. He has neither."
+        }
+      ],
+      "keyPoint": "Rhabdomyolysis (heme-positive urine without red cells, very high CK): high-volume isotonic fluids, aiming for a urine output of about 200-300 mL/h. Bicarbonate and diuretics are not routine; replace calcium only if symptomatic.",
+      "reveal": {
+        "time": "8 hours later",
+        "at": "Hour 16",
+        "text": [
+          "On higher-rate fluids his urine output has risen to 250-300 mL per hour and the urine is lighter brown. His creatinine has started to fall.",
+          "But despite the cooling blanket, ice packs and two more doses of lorazepam, his temperature has climbed to 40.3 C. He is more rigid, no longer follows commands, and his blood pressure swings between 124/70 and 184/108 mm Hg. He is transferred to the intensive care unit."
+        ],
+        "vitals": {
+          "temp": 40.3,
+          "hr": 134,
+          "bp": "184/108",
+          "rr": 26,
+          "spo2": 95
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 143,
+              "k": 4.6,
+              "cl": 112,
+              "hco3": 20,
+              "bun": 30,
+              "cr": 1.8,
+              "glu": 104,
+              "ca": 8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Muscle and liver chemistry",
+            "values": {
+              "ck": 31600,
+              "ast": 410,
+              "alt": 118
+            }
+          }
+        ],
+        "exam": {
+          "general": "Rigid, unresponsive to questions, skin burning hot and wet.",
+          "mental": "Opens eyes to voice but does not follow commands or speak.",
+          "neuro": "Rigidity worse than this morning in all four limbs and the jaw. No clonus."
+        }
+      }
+    },
+    {
+      "id": "q6-dantrolene",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give intravenous phenytoin",
+          "why": "His staring and stiffness are not seizures: he has sustained lead-pipe rigidity with no rhythmic jerking. Phenytoin does not relax muscle or lower heat production, and it does nothing for NMS."
+        },
+        {
+          "text": "Give intravenous dantrolene",
+          "correct": true,
+          "why": "He has severe NMS that is getting worse after the drug was stopped and supportive care was given: temperature over 40 C, worsening rigidity and rising creatine kinase. Dantrolene relaxes skeletal muscle directly by blocking the ryanodine receptor (RyR1), which stops calcium release from the sarcoplasmic reticulum; which cuts heat production and muscle breakdown. Typical dosing is 1-2.5 mg/kg IV, repeated as needed. A dopamine agonist (bromocriptine) or amantadine can be used alongside it to restore dopamine tone. It is the same drug used for malignant hyperthermia, the RyR1 disorder triggered by inhaled anesthetics or succinylcholine during surgery."
+        },
+        {
+          "text": "Begin electroconvulsive therapy",
+          "why": "ECT works in NMS and in malignant catatonia, but it is kept for patients who do not improve after several days of drug treatment, or when catatonia cannot be told apart. Drug treatment has not been tried yet."
+        },
+        {
+          "text": "Give scheduled intravenous acetaminophen",
+          "why": "Antipyretics lower a raised hypothalamic set point, as in infection. In NMS the heat comes from rigid muscle and failed heat loss, so acetaminophen does little; muscle relaxation and physical cooling do the work."
+        },
+        {
+          "text": "Apply four-point physical restraints",
+          "why": "Restrained patients fight the restraints, which increases muscle activity, heat and muscle breakdown. Agitation in NMS is managed with benzodiazepines.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Severe or worsening NMS despite stopping the drug and supportive care: add dantrolene (muscle relaxant) and/or bromocriptine (dopamine agonist). ECT if it still does not respond.",
+      "reveal": {
+        "time": "8 days later",
+        "at": "Day 12",
+        "text": [
+          "Dantrolene 2 mg/kg IV was given and repeated over the next 2 days. Within 6 hours his temperature was 38.6 C and his rigidity began to ease. He has had no fever since hospital day 6. His creatine kinase peaked at 36,800 U/L on hospital day 5, and his kidneys recovered without dialysis. By hospital day 10 his rigidity was gone and he was alert and oriented. Blood and CSF cultures never grew anything.",
+          "He is eating and walking the unit, but he has started to tell the nurses again that he will only drink from sealed bottles because the tap water is poisoned. His psychiatrist wants a plan for his antipsychotic treatment."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "126/78",
+          "rr": 14,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 1,
+              "glu": 94,
+              "ca": 9.1
+            }
+          },
+          {
+            "title": "Muscle chemistry",
+            "values": {
+              "ck": 1350
+            }
+          }
+        ],
+        "exam": {
+          "general": "Calm, sitting in a chair, dressed in his own clothes.",
+          "mental": "Alert and oriented. Guarded. Believes his building's water is being poisoned.",
+          "heent": "Pupils normal. No drooling.",
+          "neuro": "Normal tone in all limbs. No tremor. Reflexes 2+ and symmetric.",
+          "skin": "Warm and dry."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-rechallenge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "neuroleptic-malignant-syndrome",
+      "ask": "His neuroleptic malignant syndrome has resolved, but his psychotic symptoms are returning. Which of the following is the most appropriate plan for his antipsychotic treatment?",
+      "options": [
+        {
+          "text": "Restart oral haloperidol now at half the previous dose",
+          "why": "Restarting too soon, and with the same high-potency drug, carries the highest risk that NMS comes back.",
+          "harmful": true
+        },
+        {
+          "text": "Avoid all antipsychotics and treat with lorazepam alone",
+          "why": "Most patients can take an antipsychotic again safely with care, and untreated schizophrenia carries serious risks of its own. Lorazepam can calm agitation but does not treat psychosis."
+        },
+        {
+          "text": "Give monthly haloperidol decanoate injections instead",
+          "why": "A long-acting injection cannot be removed if NMS returns, so the drug would keep acting for weeks. Depot forms are avoided right after NMS, and this is the same high-potency drug.",
+          "harmful": true
+        },
+        {
+          "text": "Two weeks after recovery, start low-dose quetiapine and titrate slowly",
+          "correct": true,
+          "why": "After NMS, wait at least 2 weeks after full recovery (longer after a depot drug), then restart with a lower-potency antipsychotic such as quetiapine at a low dose, raised slowly. Keep him well hydrated, avoid giving other dopamine blockers at the same time, and check temperature, vital signs, muscle tone and creatine kinase often during the first weeks. Most patients who are rechallenged this way do not have NMS again."
+        },
+        {
+          "text": "Start lithium as his only long-term treatment",
+          "why": "Lithium is a mood stabilizer, not an antipsychotic, and does not treat schizophrenia on its own. Lithium given with an antipsychotic also appears to raise the risk of NMS."
+        }
+      ],
+      "keyPoint": "Rechallenge after NMS: wait at least 2 weeks after recovery, use a lower-potency antipsychotic (not a depot), start low, go slow, keep the patient hydrated and monitor closely.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Day 33",
+        "text": [
+          "Quetiapine was started at a low dose on hospital day 24, 2 weeks after his symptoms resolved, and raised slowly while the nurses checked his temperature, vital signs and muscle tone every shift and his creatine kinase twice a week. NMS did not return. His fear about the water has faded, and he is drinking from the tap again.",
+          "He goes home to stay with his sister. His chart and discharge papers list haloperidol with neuroleptic malignant syndrome as a serious reaction. He and his sister know to seek care right away for fever with stiffness or confusion, to avoid dehydration and heat at work, and to remind any doctor that dopamine-blocking anti-nausea drugs such as metoclopramide carry the same risk. He has a follow-up appointment at the outpatient clinic in 1 week."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "124/76",
+          "rr": 14
+        },
+        "exam": {
+          "mental": "Calm and organized. No longer voices beliefs about poisoned water. Good insight into why he needs treatment."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Hayes to Dr. Hale: the rapid haloperidol increase in a dehydrated man, the rigidity, fever and autonomic swings, the work-up that excluded infection, the rhabdomyolysis, the response to dantrolene and the slow restart of quetiapine.",
+    "questions": [
+      {
+        "id": "p1-serotonin-syndrome",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "serotonin-syndrome",
+        "lead": "Let's look at the condition most often confused with NMS.",
+        "ask": "A 52-year-old woman who takes escitalopram for depression is started on intravenous linezolid for an infected leg wound. Eighteen hours later she is agitated and sweating, with a temperature of 38.7 C, pulse 120/min and blood pressure 160/94 mm Hg. Her pupils are dilated, she has diarrhea with loud bowel sounds, and she has brisk reflexes with sustained clonus at both ankles. Both drugs are stopped and she receives IV fluids and lorazepam, but 2 hours later she remains agitated with ongoing clonus. Which of the following is the most appropriate next step in pharmacotherapy?",
+        "options": [
+          {
+            "text": "Oral bromocriptine",
+            "why": "Bromocriptine is a dopamine agonist used in NMS. It has some serotonin-raising effects and can make serotonin syndrome worse.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous dantrolene",
+            "why": "Dantrolene relaxes muscle in NMS and malignant hyperthermia. It has not been shown to help serotonin syndrome, where the problem is excess serotonin activity in the brain and spinal cord."
+          },
+          {
+            "text": "Intramuscular haloperidol",
+            "why": "Antipsychotics are poor choices for agitation here: they impair heat loss, can cause NMS, and some lower the seizure threshold. Benzodiazepines are used for agitation.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous propranolol",
+            "why": "Beta-blockers can hide the rising heart rate that shows the syndrome is worsening and can drop the blood pressure in a patient whose autonomic tone is unstable. They are not recommended."
+          },
+          {
+            "text": "Oral cyproheptadine",
+            "correct": true,
+            "why": "Linezolid is a weak MAO inhibitor, and combined with an SSRI it caused serotonin syndrome: clonus and hyperreflexia, dilated pupils, diarrhea and autonomic overactivity within a day. After stopping the drugs and giving supportive care and benzodiazepines, persistent symptoms are treated with cyproheptadine, a 5-HT2A antagonist given by mouth or nasogastric tube."
+          }
+        ],
+        "keyPoint": "Serotonin syndrome vs NMS: serotonin syndrome starts within about a day of a serotonergic drug, with clonus, hyperreflexia, dilated pupils and diarrhea; NMS builds over days after a dopamine blocker, with lead-pipe rigidity and normal or decreased reflexes (bradyreflexia). Serotonin syndrome antidote: cyproheptadine."
+      },
+      {
+        "id": "p2-catatonia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "catatonia",
+        "lead": "Malignant catatonia came up in your differential. What about catatonia without the fever?",
+        "ask": "A 29-year-old woman with bipolar I disorder is brought in by her partner because for 3 days she has not spoken, eaten or left her chair. When the examiner raises her arm, she keeps it in the air for minutes. She repeats the last words said to her. Temperature is 37.0 C, pulse 88/min and blood pressure 124/78 mm Hg. Creatine kinase is normal. She has taken no medication for 6 months. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Intravenous lorazepam",
+            "correct": true,
+            "why": "She has catatonia: mutism, stupor, refusal to eat, posturing with waxy flexibility and echolalia. A lorazepam challenge (1-2 mg IV) both confirms the diagnosis, often with rapid improvement, and starts treatment. Catatonia occurs with mood disorders as often as with schizophrenia, and with medical illness."
+          },
+          {
+            "text": "Intramuscular haloperidol",
+            "why": "Antipsychotics, especially high-potency ones, can worsen catatonia and raise the risk of turning it into NMS or malignant catatonia. They are avoided until the catatonia has lifted.",
+            "harmful": true
+          },
+          {
+            "text": "Electroconvulsive therapy",
+            "why": "ECT is the next step if benzodiazepines fail, and it is used early for malignant catatonia with fever and unstable vital signs. She is stable and has not had lorazepam yet."
+          },
+          {
+            "text": "Intramuscular benztropine",
+            "why": "Benztropine treats antipsychotic-induced dystonia and parkinsonism. She is not taking an antipsychotic, and her posturing is catatonic, not a drug-induced movement problem."
+          },
+          {
+            "text": "Nasogastric feeding and observation",
+            "why": "She may need nutrition support, but waiting without treating leaves her at risk of dehydration, blood clots and pressure injuries. Catatonia usually responds quickly to treatment."
+          }
+        ],
+        "keyPoint": "Catatonia (mutism, stupor, posturing, waxy flexibility, echolalia): give IV lorazepam as a challenge and treatment; ECT if it fails or if catatonia turns malignant. Avoid antipsychotics during the episode."
+      },
+      {
+        "id": "p3-hyperkalemia",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hyperkalemia",
+        "lead": "Last one: a complication of his muscle breakdown.",
+        "ask": "Suppose that at hour 8 his potassium had been 7.1 mEq/L and the ECG had shown peaked T waves and a widening QRS complex. Which of the following is the most appropriate first step in management?",
+        "options": [
+          {
+            "text": "Intravenous insulin with dextrose",
+            "why": "Insulin shifts potassium into cells within 15-30 minutes and should follow right after, but it does not protect the heart from the potassium already present."
+          },
+          {
+            "text": "An oral potassium binder",
+            "why": "Binders such as sodium zirconium cyclosilicate or patiromer remove potassium through the gut over hours. They are too slow when the ECG is already changing."
+          },
+          {
+            "text": "Intravenous calcium gluconate",
+            "correct": true,
+            "why": "With ECG changes, calcium comes first: it stabilizes the heart muscle membrane within minutes and lowers the risk of a fatal arrhythmia, although it does not lower potassium. Then shift potassium into cells (insulin with dextrose, nebulized albuterol) and remove it (fluids and urine, binders, dialysis if needed). In rhabdomyolysis calcium is otherwise held back, but dangerous hyperkalemia is the exception."
+          },
+          {
+            "text": "Intravenous furosemide",
+            "why": "Loop diuretics can lower potassium through the urine, but slowly, and they would dry out a patient who needs large volumes of fluid for rhabdomyolysis."
+          },
+          {
+            "text": "Emergent hemodialysis",
+            "why": "Dialysis removes potassium reliably and may be needed if it keeps rising with kidney injury, but setting it up takes time. The heart must be protected first."
+          }
+        ],
+        "keyPoint": "Hyperkalemia with ECG changes: IV calcium first (protects the heart), then shift potassium into cells (insulin plus dextrose, albuterol), then remove it (diuresis, binders, dialysis)."
+      }
+    ]
+  }
+}
