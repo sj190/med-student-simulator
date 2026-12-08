@@ -50,6 +50,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] People on every floor who stand, pace or wander and say a line (`content/dialogue/<floor>-world.json`)
 - [x] Things to look at (boards, windows, locked doors); lit floor-number display over each elevator
 - [x] Surgery OR viewing gallery and surgical family waiting
+- [x] Signature spaces on every ward: OB/GYN nursery window, Peds aquarium, Psych Quiet Garden, Neuro scan wall and EEG screen, FM community board and eye chart, IM city window and thank-you board; lobby Information sign
 - [ ] Designer: write/replace the people's lines (and any humour) in the world files
 - [ ] Open the School of Medicine and the library (classes, studying)
 

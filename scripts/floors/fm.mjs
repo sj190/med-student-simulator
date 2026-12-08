@@ -12,6 +12,7 @@
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, faceLower, faceUpper, plate, rand, deskTop } from '../lib/pixels.mjs';
+import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Family Medicine's own tiles (fm-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -64,6 +65,9 @@ const TILES = [
   ['vax-fridge-upper', true],
   ['vax-fridge-lower', true],
   ['aquarium', true],
+  // waiting room community board (3x1) and the triage eye chart
+  ...pictureTiles('community-board', 3, 1, true),
+  ['face-eye-chart', true],
 ];
 
 // warm gold (the floor's accent), sage (clinical rooms), honey wood, exam-table vinyl
@@ -504,7 +508,36 @@ const ART = {
     d.r(1, 10, 14, 4, '#d9dde2'); d.r(3, 11, 10, 1, '#9aa6b2'); d.r(3, 12, 10, 1, '#9aa6b2'); // vent grille
     d.r(1, 14, 14, 1, C.steelDark);
   },
+  ...pictureArt('community-board', 3, 1, communityBoard, (d) => faceUpper(d)),
+  'face-eye-chart': (d) => {
+    faceUpper(d);
+    d.r(4, 1, 9, 14, '#000000', 0.15);
+    d.r(3, 0, 9, 14, '#ffffff'); d.r(3, 0, 9, 1, '#d9dde2'); d.r(11, 0, 1, 14, '#d9dde2');
+    d.r(6, 1, 3, 3, '#1f2633'); d.r(7, 2, 2, 1, '#ffffff'); // the big letter at the top
+    for (const [y, n] of [[5, 2], [7, 3], [9, 4], [11, 5]]) for (let i = 0; i < n; i++) d.r(4 + Math.round(i * (7 / n)) + (n < 4 ? 1 : 0), y, n < 4 ? 2 : 1, 1, '#1f2633');
+    d.r(4, 12, 7, 1, '#e85d5d', 0.6); // the line to read down to
+  },
 };
+
+/**
+ * The community board in the waiting room (48x16 px): a cork board of flyers. A walking group, a
+ * farmers' market, blood pressure checks, a quit-smoking class.
+ */
+function communityBoard(P) {
+  P.r(2, 1, 45, 13, '#000000', 0.15);
+  P.r(1, 0, 46, 13, '#8a6545'); P.r(2, 1, 44, 11, '#c9a77c');
+  const rnd = rand(83);
+  for (let i = 0; i < 40; i++) P.p(2 + Math.floor(rnd() * 44), 1 + Math.floor(rnd() * 11), '#b8956a');
+  const flyers = [[4, 2, 8, 9, '#ffffff', '#5a9a48'], [14, 3, 7, 8, '#fdf3c4', '#e9a53a'], [23, 2, 9, 7, '#ffffff', '#e85d5d'],
+    [34, 3, 9, 8, '#e4f3fa', '#4a7fb0']];
+  for (const [x, y, w, h, paper, ink] of flyers) {
+    P.r(x + 1, y + 1, w, h, '#000000', 0.12);
+    P.r(x, y, w, h, paper); P.r(x, y, w, 2, ink);
+    for (let k = y + 3; k < y + h - 1; k += 2) P.r(x + 1, k, w - 2 - (k % 3), 1, '#9aa3ad');
+    P.p(x + Math.floor(w / 2), y, '#e85d5d'); // pin
+  }
+  P.r(24, 3, 3, 3, '#ffffff'); P.r(25, 3, 1, 3, '#e85d5d'); P.r(24, 4, 3, 1, '#e85d5d'); // a red cross on the BP flyer
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
@@ -574,7 +607,7 @@ deco(3, 2, F('entry-ll')); deco(4, 2, F('entry-lr'));
 for (const x of [6, 7]) { deco(x, 1, 'window-upper'); deco(x, 2, 'window-lower'); }
 deco(9, 1, F('face-tv'));
 deco(11, 1, 'face-clock');
-deco(13, 1, 'face-board');
+picture(f, 'community-board', 3, 1, 12, 1); // community board (x 12-14)
 deco(15, 1, F('face-poster'));
 // provider workroom
 deco(18, 1, 'whiteboard-l'); deco(19, 1, 'whiteboard-m'); deco(20, 1, 'whiteboard-r');
@@ -600,7 +633,7 @@ for (const [i, r] of southExams.entries()) {
   deco(a + 6, 26, 'face-sanitizer');
 }
 // triage, lab
-deco(2, 26, F('face-growth')); deco(3, 27, F('face-bp')); deco(5, 26, F('face-gloves')); deco(6, 26, 'face-picture'); deco(7, 26, 'face-sanitizer');
+deco(2, 26, F('face-growth')); deco(3, 27, F('face-bp')); deco(5, 26, F('face-eye-chart')); deco(1, 26, F('face-gloves')); deco(6, 26, 'face-picture'); deco(7, 26, 'face-sanitizer');
 deco(9, 26, F('face-gloves')); deco(10, 27, F('face-sharps')); deco(11, 26, F('face-poster')); deco(14, 26, 'face-picture'); deco(15, 26, 'face-sanitizer');
 // core
 deco(19, 14, 'face-board'); deco(20, 15, F('face-sharps')); deco(23, 14, 'face-clock');
@@ -763,5 +796,8 @@ f.person(5, 4, 'visitor', { facing: 'down' });
 f.person(3, 20, 'visitor-2', { facing: 'right', walk: [8, 0] });
 f.look(9, 2, 'waiting-tv');
 f.look(3, 2, 'clinic-entrance', { w: 2 });
+f.person(11, 16, 'health-worker', { facing: 'down' });
+f.look(12, 2, 'community-board', { w: 3 });
+f.look(5, 26, 'eye-chart', { h: 2 });
 
 f.write();

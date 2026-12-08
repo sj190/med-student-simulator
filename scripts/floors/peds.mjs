@@ -13,6 +13,7 @@
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { aquariumScene, picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Pediatrics' own tiles (peds-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -73,6 +74,8 @@ const TILES = [
   ['book-bin', true],
   ['rocker', true],
   ['balloons', true],
+  // freestanding aquarium (2x2: top row drawn over people, bottom row blocks)
+  ...pictureTiles('fish-tank', 2, 2, true),
 ];
 
 // pediatric accents (soft, same brightness family as the shared palette)
@@ -509,6 +512,7 @@ const ART = {
     d.ellipse(11, 5.5, 2.8, 3.3, K.sky); d.p(10, 4, K.skyLight);
     d.ellipse(8, 3.5, 2.8, 3.3, K.lemon); d.p(7, 2, K.lemonLight);
   },
+  ...pictureArt('fish-tank', 2, 2, aquariumScene),
 };
 
 /** Half of a rainbow arc on the sky wall; cx = 16 for the left half, 0 for the right. */
@@ -648,6 +652,9 @@ prop(25, 7, F('rocker'));
 prop(29, 5, F('kid-chair-a')); prop(30, 5, F('kid-table')); prop(31, 5, F('kid-chair-b'));
 prop(30, 7, F('kid-chair-a'));
 prop(28, 3, 'plant');
+// aquarium near the playroom's open side, where children can watch it from the hallway
+picture(f, 'fish-tank', 2, 1, 30, 8, 'above');
+prop(30, 9, F('fish-tank-0-1')); prop(31, 9, F('fish-tank-1-1'));
 prop(32, 9, F('wagon'));
 
 // patient rooms (one bed or crib, a parent sleeper chair, a toy)
@@ -725,5 +732,8 @@ f.person(40, 27, 'parent', { facing: 'right', walk: [15, 0] });
 f.person(11, 7, 'student', { facing: 'up' });
 f.look(20, 2, 'mural', { w: 8 });
 f.look(57, 3, 'height-chart');
+f.person(20, 4, 'volunteer', { facing: 'left' });
+f.look(30, 9, 'fish-tank', { w: 2 });
+f.look(18, 3, 'book-bins', { w: 2 });
 
 f.write();

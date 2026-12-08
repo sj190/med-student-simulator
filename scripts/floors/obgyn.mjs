@@ -13,6 +13,7 @@
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // OB/GYN's own tiles (obgyn-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -52,6 +53,8 @@ const TILES = [
   ['baby-scale', true],
   ['ultrasound-cart', true],
   ['ob-curtain', true],
+  // the nursery window seen from the hallway: one 4x2-tile picture
+  ...pictureTiles('nursery-glass', 4, 2, true),
 ];
 
 // rose accents (the floor colour) and warm neutrals
@@ -368,7 +371,40 @@ const ART = {
     d.r(3, 13, 10, 1, '#c98aa1');
     d.r(4, 14, 1, 1, '#c98aa1'); d.r(9, 14, 1, 1, '#c98aa1');
   },
+  ...pictureArt('nursery-glass', 4, 2, nurseryScene),
 };
+
+/**
+ * The nursery seen through its hallway window (64x32 px): a row of bassinets, each baby swaddled in a
+ * striped blanket with a knit cap and a name card on the end of the bassinet.
+ */
+function nurseryScene(P) {
+  P.r(0, 0, 64, 32, '#efe3e5'); // floor
+  P.r(0, 0, 64, 9, '#f8eef0'); P.r(0, 8, 64, 2, '#e8b4c0'); P.r(0, 10, 64, 1, '#d9a3b6'); // back wall, rose rail
+  P.r(4, 2, 10, 5, '#ffffff'); P.r(4, 2, 10, 1, '#e8b4c0'); P.r(6, 4, 6, 1, '#c98aa1'); // baby board
+  P.ellipse(52, 4, 3, 3, '#ffffff'); P.ellipse(52, 4, 2, 2, '#f8eef0'); P.p(52, 3, '#4a5568'); P.p(53, 4, '#4a5568'); // clock
+  const caps = ['#f2a7bd', '#9fc8ec', '#f2d675', '#b8e0b0'];
+  const stripes = ['#e88aa5', '#7cb0de', '#e88aa5', '#7cb0de'];
+  const skins = ['#f1c27d', '#8d5524', '#ffdbac', '#c68642'];
+  [8, 24, 40, 56].forEach((x, i) => {
+    P.ellipse(x + 1, 29, 7, 1.5, '#000000', 0.12);
+    P.r(x - 5, 23, 1, 6, '#9aa3ad'); P.r(x + 4, 23, 1, 6, '#9aa3ad'); P.r(x - 5, 27, 10, 1, '#9aa3ad'); // cart
+    P.r(x - 6, 13, 12, 10, '#e4f3fa'); P.r(x - 6, 13, 12, 1, '#ffffff'); // clear bassinet
+    P.r(x - 6, 22, 12, 1, '#9fc4d4'); P.r(x - 6, 13, 1, 10, '#b9d8e4'); P.r(x + 5, 13, 1, 10, '#9fc4d4');
+    P.ellipse(x, 18.5, 4, 3, '#ffffff'); // swaddle
+    for (const dy of [-1, 1]) P.r(x - 3, 18 + dy, 7, 1, stripes[i], 0.9);
+    P.ellipse(x, 14.8, 2.4, 2.2, skins[i]); // face
+    P.r(x - 2, 12, 5, 2, caps[i]); P.p(x, 11, caps[i]); // knit cap
+    P.p(x - 1, 15, '#3b2a20'); P.p(x + 1, 15, '#3b2a20');
+    P.r(x - 3, 23, 6, 3, '#ffffff'); P.r(x - 3, 23, 6, 1, caps[i]); P.r(x - 2, 25, 4, 1, '#9aa3ad'); // name card
+  });
+  // glass: tint, reflections, frame and sill
+  P.r(0, 0, 64, 32, '#d3eef9', 0.16);
+  for (const [x, w] of [[6, 3], [11, 1], [38, 4], [44, 1]]) for (let y = 0; y < 32; y++) P.r(x + Math.floor(y / 2), y, w, 1, '#ffffff', 0.14);
+  P.r(0, 0, 64, 2, '#c98aa1'); P.r(0, 0, 64, 1, '#e8b4c0');
+  P.r(0, 0, 1, 32, '#c98aa1'); P.r(63, 0, 1, 32, '#a8768a'); P.r(31, 0, 2, 29, '#c98aa1');
+  P.r(0, 29, 64, 3, '#c98aa1'); P.r(0, 29, 64, 1, '#e8b4c0'); P.r(0, 31, 64, 1, '#a8768a');
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
@@ -451,7 +487,7 @@ deco(supply.x0, 18, 'face-board');
 deco(lounge.x0 + 3, 18, 'face-picture');
 // hallway wall
 deco(work.door - 1, 10, 'face-sign'); deco(work.door + 1, 10, 'face-sanitizer');
-for (let x = 21; x <= 23; x++) { deco(x, 10, F('nursery-win-upper')); deco(x, 11, F('nursery-win-lower')); }
+picture(f, 'nursery-glass', 4, 2, nursery.x0, 10); // the nursery window (x 20-23)
 deco(nursery.door - 1, 10, 'face-sign');
 deco(16, 10, F('face-babyboard'));
 for (const r of ldr) {
@@ -590,6 +626,10 @@ f.person(14, 16, 'resident', { facing: 'right', walk: [11, 0] });
 f.person(50, 13, 'partner', { facing: 'right', walk: [8, 0] });
 f.person(15, 22, 'lactation', { facing: 'down' });
 f.person(6, 22, 'triage-nurse', { facing: 'up' });
-f.look(21, 11, 'nursery-window', { w: 3 });
+f.look(nursery.x0, 11, 'nursery-window', { w: 4 });
+f.person(21, 12, 'grandparent', { facing: 'up' });
+f.person(50, 6, 'ld-nurse', { facing: 'down', wander: 1 });
+f.look(ldr[0].x0 + 1, 3, 'infant-warmer');
+f.look(14, 2, 'fhr-board', { w: 3 });
 
 f.write();

@@ -12,6 +12,7 @@
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, cartBody, deskTop, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Neurology's own tiles (neuro-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -58,6 +59,9 @@ const TILES = [
   ['steps-r', true],
   ['therapy-ball', true],
   ['plinth', true],
+  // wall pictures: the reading room's scan wall (4x2) and the EEG lab's wall screen (3x2)
+  ...pictureTiles('scan-wall', 4, 2, true),
+  ...pictureTiles('eeg-wall', 3, 2, true),
 ];
 
 // neuro blues
@@ -456,7 +460,63 @@ const ART = {
     d.r(2, 14, 2, 2, C.woodDeep); d.r(12, 14, 2, 2, C.woodDeep);
     d.r(9, 5, 4, 3, '#ffffff', 0.9); d.r(9, 7, 4, 1, '#d5dbe2'); // folded towel
   },
+  ...pictureArt('scan-wall', 4, 2, scanWall, wallBehind),
+  ...pictureArt('eeg-wall', 3, 2, eegWall, wallBehind),
 };
+
+/** The plain wall face behind a wall picture: upper face on the top row, this floor's lower face below. */
+function wallBehind(d, c, r) {
+  if (r === 0) faceUpper(d);
+  else ART['neuro-face-lower'](d);
+}
+
+/** A dark screen with a bezel (picture px). */
+function screen(P, x, y, w, h) {
+  P.r(x + 1, y + 1, w, h, '#000000', 0.2);
+  P.r(x, y, w, h, '#20252e'); P.r(x + 1, y + 1, w - 2, h - 2, '#0b0f14');
+}
+
+/**
+ * The reading room's scan wall (64x32 px): four screens of brain images. Axial CT, axial MRI, a
+ * sagittal MRI (side view) and a second CT, with a keyboard shelf below.
+ */
+function scanWall(P) {
+  const xs = [2, 17, 32, 47];
+  for (const x of xs) screen(P, x, 2, 15, 17);
+  const cx = (i) => xs[i] + 7;
+  // 1: CT, axial: bright skull, grey brain, dark fluid spaces
+  P.ellipse(cx(0), 10.5, 5.5, 6.5, '#e8e8e8'); P.ellipse(cx(0), 10.5, 4.5, 5.5, '#80868e');
+  P.r(cx(0) - 2, 9, 1, 3, '#2a2f36'); P.r(cx(0) + 1, 9, 1, 3, '#2a2f36'); P.r(cx(0), 14, 1, 1, '#2a2f36');
+  // 2: MRI, axial: dark skull, brighter brain, bright fluid in the middle
+  P.ellipse(cx(1), 10.5, 5.5, 6.5, '#4a4f57'); P.ellipse(cx(1), 10.5, 4.5, 5.5, '#a8aeb6');
+  for (const [dx, dy] of [[-3, -3], [2, -4], [-3, 2], [3, 1], [0, 4]]) P.p(cx(1) + dx, 10 + dy, '#d6dce4');
+  P.r(cx(1) - 2, 9, 1, 3, '#eef3f8'); P.r(cx(1) + 1, 9, 1, 3, '#eef3f8');
+  // 3: MRI, side view: brain, cerebellum at the back, brainstem
+  P.ellipse(cx(2) - 0.5, 9.5, 6, 5, '#9aa0a8'); P.ellipse(cx(2) - 0.5, 9.5, 5, 4, '#b8bec6');
+  P.ellipse(cx(2) + 3, 14, 2.5, 2, '#8a9098'); P.r(cx(2), 13, 2, 4, '#8a9098');
+  P.r(cx(2) - 4, 9, 6, 1, '#80868e');
+  // 4: CT again, a lower slice
+  P.ellipse(cx(3), 10.5, 5.5, 6, '#e8e8e8'); P.ellipse(cx(3), 10.5, 4.5, 5, '#80868e');
+  P.ellipse(cx(3), 11.5, 1.5, 2, '#2a2f36');
+  // labels under each screen, a long shelf with keyboards
+  for (const x of xs) { P.r(x + 2, 16, 6, 1, '#7cc4ff'); P.r(x + 9, 16, 3, 1, '#5d6773'); }
+  P.r(1, 21, 62, 3, C.woodLight); P.r(1, 21, 62, 1, '#e8d2ae'); P.r(1, 24, 62, 1, C.woodDark);
+  for (const x of [6, 36]) { P.r(x, 21, 10, 2, '#3b4455'); P.r(x + 1, 21, 8, 1, '#5d6773'); }
+  P.r(28, 21, 3, 2, '#e8e8e8'); // mouse
+}
+
+/** The EEG lab's wall screen (48x32 px): eight brain-wave traces on a wide monitor. */
+function eegWall(P) {
+  screen(P, 2, 2, 44, 20);
+  const cols = ['#44d17a', '#44d17a', '#f2c94c', '#f2c94c', '#7cc4ff', '#7cc4ff', '#e07aa0', '#e07aa0'];
+  for (let k = 0; k < 8; k++) {
+    const y0 = 4.5 + k * 2;
+    P.p(4, Math.round(y0), '#5d6773');
+    for (let x = 6; x < 44; x++) P.p(x, Math.round(y0 + Math.sin(x * (0.9 + k * 0.17) + k) * 0.7), cols[k]);
+  }
+  P.r(30, 3, 1, 18, '#e85d5d', 0.8); // time marker
+  P.r(2, 23, 44, 2, '#3b4455'); P.r(22, 22, 4, 2, '#3b4455'); // wall mount
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
@@ -513,7 +573,7 @@ f.elevator(2, 10);
 
 // ---- Wall decorations ---------------------------------------------------------------------
 // reading room: film lightbox, clock
-deco(4, 1, F('lightbox-l')); deco(5, 1, F('lightbox-m')); deco(6, 1, F('lightbox-r'));
+picture(f, 'scan-wall', 4, 2, 3, 1); // the scan wall (x 3-6)
 deco(8, 1, 'face-board');
 deco(10, 1, 'face-clock');
 // stroke unit: monitor + gas + bed alarm at every bay, windows, the stroke alert light, neuro board
@@ -529,7 +589,7 @@ deco(12, 1, 'face-sanitizer'); deco(33, 1, 'face-sanitizer');
 // EEG lab
 deco(36, 1, F('face-eeg-screen'));
 deco(38, 1, 'face-board');
-deco(40, 1, 'window-upper'); deco(40, 2, 'window-lower');
+picture(f, 'eeg-wall', 3, 2, 39, 1); // the EEG wall screen (x 39-41)
 deco(42, 1, 'face-sanitizer');
 // rehab gym: wall mirror behind the parallel bars
 deco(45, 1, 'face-clock');
@@ -672,5 +732,8 @@ f.person(20, 14, 'resident', { facing: 'right', walk: [16, 0] });
 f.person(8, 6, 'student', { facing: 'up' });
 f.look(36, 3, 'eeg-machine');
 f.look(22, 2, 'stroke-board', { w: 2 });
+f.person(6, 3, 'neuroradiologist', { facing: 'up' });
+f.look(3, 2, 'scan-wall', { w: 4 });
+f.look(39, 2, 'eeg-wall', { w: 3 });
 
 f.write();

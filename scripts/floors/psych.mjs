@@ -6,12 +6,14 @@
 // Layout, west -> east. North side: Elevator lobby (outside the locked unit door) | Treatment team room
 // (Dr. Cole) | Day room (wide opening onto the hallway) | Group room (circle of chairs) | Rooms 1-3.
 // South side: Comfort room | Rooms 4-5 | Nurses' station (behind a glass counter) | Rooms 6-10.
-// All patient rooms are singles.
+// All patient rooms are singles. East end: the Quiet Garden, a walled courtyard through glass doors at the
+// end of the hallway (grass, a path loop, raised beds, a bird bath, trees and benches).
 // Rows: 0 cap, 1-2 north faces, 3-8 north rooms, 9 cap, 10-11 hallway wall face, 12-15 hallway,
 //       16 cap, 17-18 south room faces, 19-23 south rooms, 24 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { OUTDOOR_ART, tree } from '../lib/outdoor-art.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Psychiatry's own tiles (psych-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -58,6 +60,15 @@ const TILES = [
   ['conf-table-l', true], ['conf-table-m', true], ['conf-table-r', true],
   ['lockers-upper', true], ['lockers-lower', true],
   ['glass-pane', true], ['glass-pane-end', true],
+  // quiet garden (shared outdoor tiles + its own)
+  ['grass', false], ['grass-b', false], ['grass-flowers', false], ['path', false],
+  ['trunk-l', true], ['trunk-r', true], ['crown-tl', false], ['crown-tr', false], ['crown-bl', false], ['crown-br', false],
+  ['bush', true], ['flowerbed', true], ['flowerbed-b', true], ['bench-l', true], ['bench-r', true],
+  ['vine-upper', true], ['vine-lower', true],
+  ['garden-sign', true],
+  ['raised-bed', true], ['raised-bed-b', true],
+  ['bird-bath', true],
+  ['garden-door', false],
 ];
 
 // soft lavender (the floor's accent), sage, plum, birch wood
@@ -563,12 +574,73 @@ const ART = {
   'lockers-lower': (d) => lockers(d, false),
   'glass-pane': (d) => glassPane(d, false),
   'glass-pane-end': (d) => glassPane(d, true),
+  ...OUTDOOR_ART,
+  'vine-upper': (d) => gardenWall(d, true),
+  'vine-lower': (d) => gardenWall(d, false),
+  'garden-sign': (d) => {
+    d.shadow(9, 14.5, 4, 1);
+    d.r(7, 8, 2, 7, C.woodDark);
+    d.r(2, 1, 12, 8, C.woodDark); d.r(3, 2, 10, 6, '#c9a77c');
+    for (const y of [3, 5]) d.r(4, y, 8, 1, '#6b4a30');
+    d.r(4, 7, 5, 1, '#6b4a30');
+  },
+  'raised-bed': (d) => raisedBed(d, false),
+  'raised-bed-b': (d) => raisedBed(d, true),
+  'bird-bath': (d) => {
+    d.shadow(9, 14.5, 5, 1.3);
+    d.r(6, 9, 4, 5, '#9aa3ad'); d.r(6, 9, 1, 5, '#b8c0c9'); d.r(4, 13, 8, 2, '#7d8794');
+    d.ellipse(8, 6, 7, 3.5, '#7d8794'); d.ellipse(8, 5.5, 6.5, 3, '#b8c0c9');
+    d.ellipse(8, 5.5, 5, 2, '#5fb0d8'); d.ellipse(6.5, 5, 1.5, 0.7, '#d3eef9');
+    d.r(10, 2, 2, 2, '#8a5a3a'); d.p(12, 2, '#e9a53a'); d.p(10, 1, '#8a5a3a'); // a small bird on the rim
+  },
+  'garden-door': (d) => {
+    d.r(0, 0, 16, 16, '#9aa3ad'); d.r(0, 0, 16, 1, '#b8c0c9');
+    d.r(2, 2, 12, 12, '#5d6773'); d.r(3, 3, 10, 10, '#6b7480');
+    for (let y = 4; y < 13; y += 2) d.r(3, y, 10, 1, '#5d6773');
+  },
 };
+
+/** The garden's walls: the building's outside wall (warm stucco) with ivy climbing it. */
+function gardenWall(d, upper) {
+  d.r(0, 0, 16, 16, '#e6dccb');
+  for (let y = upper ? 4 : 0; y < 16; y += 6) d.r(0, y, 16, 1, '#d4c8b3');
+  if (!upper) { d.r(0, 12, 16, 4, '#b8a98f'); d.r(0, 12, 16, 1, '#cfc2aa'); }
+  const rnd = rand(upper ? 61 : 67);
+  for (const x0 of [2, 9, 13]) {
+    let x = x0;
+    for (let y = upper ? 3 + Math.floor(rnd() * 4) : 0; y < (upper ? 16 : 12); y++) {
+      d.p(x, y, '#357a43');
+      if (rnd() < 0.55) d.r(x + (rnd() < 0.5 ? -1 : 1), y, 2, 2, rnd() < 0.5 ? '#3f8f4f' : '#62b06f');
+      if (rnd() < 0.25) x += rnd() < 0.5 ? -1 : 1;
+    }
+  }
+}
+
+/** A wooden raised bed: herbs, or tomatoes on stakes. */
+function raisedBed(d, tomatoes) {
+  d.shadow(9, 14.5, 7.5, 1.2);
+  d.r(0, 6, 16, 8, '#8a6545'); d.r(0, 6, 16, 1, '#a57d58'); d.r(0, 13, 16, 1, '#5d3f2a');
+  d.r(1, 7, 14, 3, '#5d4532');
+  if (tomatoes) {
+    for (const x of [3, 8, 13]) {
+      d.r(x, 0, 1, 8, '#c9a77c');
+      d.ellipse(x, 4, 2.5, 3.5, '#3f8f4f'); d.ellipse(x - 0.5, 3.5, 1.5, 2, '#62b06f');
+      d.ellipse(x + 1, 5, 1, 1, '#e85d5d'); d.ellipse(x - 1, 3, 1, 1, '#e85d5d');
+    }
+  } else {
+    for (let i = 0; i < 5; i++) {
+      const x = 2 + i * 3;
+      d.ellipse(x, 6, 2, 2.5, ['#3f8f4f', '#62b06f', '#86c26c'][i % 3]);
+      d.p(x, 4, '#b3d3bb');
+    }
+  }
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
 // ---------------------------------------------------------------------------------------------
-const f = createFloor({ id: 'psych', W: 62, H: 25, tiles: TILES, art: ART });
+const HALL_END = 60; // the hallway's last column; the garden lies east of the wall at x = 61
+const f = createFloor({ id: 'psych', W: 76, H: 25, tiles: TILES, art: ART });
 const { F, deco, prop } = f;
 f.solid();
 
@@ -594,8 +666,8 @@ f.room({ ...comfort, y0: 17, y1: 23, floor: F('comfort-mat'), lower: LOWER });
 for (const r of south) f.room({ ...r, y0: 17, y1: 23, floor: WOOD, lower: LOWER });
 
 // hallway: calm-blue vinyl with a few lavender-flecked tiles
-f.faces(1, f.W - 2, 10, 'face-upper', LOWER);
-for (let x = 1; x <= f.W - 2; x++) {
+f.faces(1, HALL_END, 10, 'face-upper', LOWER);
+for (let x = 1; x <= HALL_END; x++) {
   for (let y = 12; y <= 15; y++) f.open(x, y, x, y, (x * 5 + y * 11) % 13 === 0 ? F('psych-hall-fleck') : HALL);
 }
 // day room: wide opening onto the hallway
@@ -760,9 +832,34 @@ for (const [x, y, name] of [
   [42, 15, 'linen-cart'], [60, 12, 'plant'], [60, 15, 'plant'],
 ]) prop(x, y, name);
 
+// ---- Quiet garden: a walled courtyard east of the hallway --------------------------------------
+const garden = { x0: 62, x1: 74, y0: 1, y1: 23 };
+f.room({ ...garden, floor: F('grass'), upper: F('vine-upper'), lower: F('vine-lower') });
+for (let y = 3; y <= garden.y1; y++) for (let x = garden.x0; x <= garden.x1; x++) {
+  const n = (x * 7 + y * 13) % 17;
+  f.put('floor', x, y, F(n === 0 ? 'grass-flowers' : n % 5 === 0 ? 'grass-b' : 'grass'));
+}
+// glass doors through the end wall of the hallway
+for (const y of [13, 14]) f.open(61, y, 61, y, F('garden-door'));
+deco(HALL_END, 10, 'face-sign');
+const pave = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) f.put('floor', x, y, F('path')); };
+pave(62, 13, 65, 14); // in from the doors
+pave(65, 7, 71, 7); pave(65, 19, 71, 19); pave(65, 7, 65, 19); pave(71, 7, 71, 19); // the loop
+pave(66, 13, 70, 13); pave(67, 12, 69, 14); // the middle, around the bird bath
+prop(68, 13, F('bird-bath'));
+// raised beds along the north wall, flower beds along the south wall
+for (const x of [63, 64, 65, 66]) prop(x, 3, F('raised-bed'));
+for (const x of [70, 71, 72, 73]) prop(x, 3, F('raised-bed-b'));
+for (let x = 63; x <= 73; x++) if (x !== 68) prop(x, 23, F(x % 2 ? 'flowerbed' : 'flowerbed-b'));
+tree(f, 62, 9); tree(f, 73, 9); tree(f, 62, 18); tree(f, 73, 17);
+const bench = (x, y) => { prop(x, y, F('bench-l')); prop(x + 1, y, F('bench-r')); };
+bench(67, 10); bench(67, 16); bench(73, 13);
+for (const [x, y] of [[74, 5], [62, 21], [74, 21], [68, 5]]) prop(x, y, F('bush'));
+prop(62, 11, F('garden-sign'));
+
 // ---- Light, spawns, labels ----------------------------------------------------------------
 f.autoShade();
-f.lights(13, 3, f.W - 2);
+f.lights(13, 3, HALL_END);
 
 f.start(12, 7, 'up');
 f.attending(12, 4, 'down');
@@ -775,6 +872,7 @@ for (const r of north) f.label(`Room ${r.room}`, r.x0 + 2.5, 0, 5);
 f.label('Comfort Room', 4, 24, 6);
 for (const r of south) f.label(`Room ${r.room}`, r.x0 + 2.5, 24, 5);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 24, 8);
+f.label('Quiet Garden', (garden.x0 + garden.x1 + 1) / 2, 0, 8);
 
 // ---- People who work here and things to look at (content/dialogue/psych-world.json) ------------
 f.person(23, 18, 'charge-nurse', { facing: 'up', counter: true });
@@ -784,5 +882,11 @@ f.person(35, 13, 'tech', { facing: 'right', walk: [20, 0] });
 f.person(8, 13, 'resident', { facing: 'down', walk: [0, 2] });
 f.person(13, 6, 'student', { facing: 'up' });
 f.look(37, 2, 'group-board', { w: 3 });
+f.person(66, 5, 'gardener', { facing: 'up', wander: 1 });
+f.person(71, 9, 'garden-visitor', { facing: 'down', walk: [0, 8] });
+f.look(63, 3, 'herb-beds', { w: 4 });
+f.look(70, 3, 'tomato-beds', { w: 4 });
+f.look(68, 13, 'bird-bath');
+f.look(62, 11, 'garden-sign');
 
 f.write();

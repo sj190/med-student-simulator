@@ -10,6 +10,7 @@
 
 import { createFloor } from '../lib/floor-kit.mjs';
 import { C, faceLower, faceUpper, plate, rand, chairBack } from '../lib/pixels.mjs';
+import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Lobby tiles (lobby-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -69,6 +70,8 @@ const TILES = [
   ['podium', true],
   ['stanchion', true],
   ['umbrella-stand', true],
+  // the hanging sign over the information desk (5x1, on the Above layer; the word is a map label)
+  ...pictureTiles('info-sign', 5, 1, false),
 ];
 
 const L = { stone: '#e4ddd0', stoneB: '#d9d0c0', vein: '#c8bda9', gold: '#c9a24a', navy: '#2d4a6b', navyLight: '#46698f' };
@@ -394,7 +397,16 @@ const ART = {
     d.r(5, 1, 1, 7, '#2f5f8a'); d.r(8, 0, 1, 8, '#a83a3a'); d.r(10, 2, 1, 6, '#3f8f4f');
     d.r(4, 1, 2, 2, '#2f5f8a'); d.r(8, 0, 2, 1, '#a83a3a');
   },
+  ...pictureArt('info-sign', 5, 1, infoSign),
 };
+
+/** A sign hanging from the ceiling on two wires (80x16 px), with an "i" badge; the word is a map label. */
+function infoSign(P) {
+  for (const x of [10, 69]) P.r(x, 0, 1, 3, '#7d8794');
+  P.r(3, 4, 76, 11, '#000000', 0.18);
+  P.r(2, 3, 76, 11, '#1f3550'); P.r(3, 4, 74, 9, '#2d4a6b'); P.r(3, 4, 74, 1, '#4a6d94');
+  P.ellipse(9, 8.5, 3.5, 3.5, '#f4f1de'); P.r(9, 6, 1, 1, '#2d4a6b'); P.r(9, 8, 1, 3, '#2d4a6b');
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
@@ -517,6 +529,7 @@ f.lights(19, 4, W - 2, 6);
 f.label('Gift Shop', gift.door - 2, 7, 5);
 f.label('Elevators', (lifts.x0 + lifts.x1 + 1) / 2, 0, 6);
 f.label('Café', (cafe.x0 + cafe.x1 + 1) / 2, 0, 4);
-f.label('Information', 14.5, 16, 6);
+picture(f, 'info-sign', 5, 1, 12, 12, 'above');
+f.label('Information', 14.8, 12, 5);
 
 f.write();

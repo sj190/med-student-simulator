@@ -1,6 +1,8 @@
-// Internal Medicine floor (the floor the game starts on).
-// Run:  node scripts/floors/im.mjs        Output: public/assets/maps/im-floor.tmj
-// Uses only the shared tilesets (no IM-only tiles yet).
+// Internal Medicine floor.
+// Run:  node scripts/floors/im.mjs
+// Output: public/assets/maps/im-floor.tmj and public/assets/tiles/im-props.png
+// Mostly shared tiles; IM's own are two wall pictures: the workroom's city-view window and the
+// thank-you board in the hallway.
 //
 // Layout, west -> east. North side: Elevator | Break room | Workroom (start, Dr. Hale) | Supply |
 // Nurses' station (open alcove) | Rooms 1-3. South side: Family waiting (open) | Rooms 4-10.
@@ -8,8 +10,62 @@
 //       15 cap, 16-17 south room faces, 18-22 south rooms, 23 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
+import { C, faceLower, faceUpper, rand } from '../lib/pixels.mjs';
+import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
 
-const f = createFloor({ id: 'im', W: 79, H: 24 });
+// IM's own tiles (im-props.png). APPEND ONLY once the map uses them. [name, blocks?]
+const TILES = [
+  ...pictureTiles('city-window', 3, 2, true),
+  ...pictureTiles('thanks-board', 3, 1, true),
+];
+
+/** The workroom window (48x32 px): the city in the afternoon, a park and the river below. */
+function cityWindow(P) {
+  const top = 2;
+  const bottom = 26;
+  // sky
+  for (let y = top; y < bottom; y++) P.r(3, y, 42, 1, y < 9 ? '#9fd3f0' : y < 14 ? '#b8e0f5' : '#d3eef9');
+  P.ellipse(12, 6, 4, 1.5, '#ffffff', 0.9); P.ellipse(16, 5.5, 3, 1.5, '#ffffff', 0.9); P.ellipse(35, 8, 4, 1.3, '#ffffff', 0.8);
+  // skyline: [x, w, top, colour]
+  const towers = [[3, 6, 14, '#8a9bb0'], [8, 5, 10, '#7a8aa0'], [13, 7, 16, '#9aa9bc'], [19, 4, 8, '#6f7f96'], [23, 8, 13, '#8a9bb0'],
+    [31, 5, 11, '#7a8aa0'], [36, 9, 15, '#9aa9bc']];
+  const rnd = rand(53);
+  for (const [x, w, t, c] of towers) {
+    P.r(x, t, w, 20 - t, c); P.r(x, t, 1, 20 - t, '#ffffff', 0.15);
+    for (let y = t + 2; y < 19; y += 2) for (let i = x + 1; i < x + w - 1; i += 2) if (rnd() < 0.6) P.p(i, y, '#d3eef9');
+  }
+  P.r(21, 5, 1, 3, '#6f7f96'); // antenna
+  // park, river
+  P.r(3, 19, 42, 3, '#6fae5a');
+  for (const x of [5, 11, 17, 29, 38, 43]) P.ellipse(x, 19, 2.5, 2, '#3f8f4f');
+  P.r(3, 22, 42, 4, '#5f9fc8'); P.r(8, 23, 6, 1, '#d3eef9', 0.7); P.r(28, 24, 8, 1, '#d3eef9', 0.7);
+  // glass shine, frame, sill
+  for (const [x, w] of [[6, 2], [30, 3]]) for (let y = top; y < bottom; y++) P.r(x + Math.floor((y - top) / 2), y, w, 1, '#ffffff', 0.12);
+  P.r(2, 1, 44, 1, '#d9dde2'); P.r(2, 1, 1, 26, '#d9dde2'); P.r(45, 1, 1, 26, '#b8c0c9'); P.r(23, 2, 2, 24, '#d9dde2');
+  P.r(1, 26, 46, 3, '#e8ecef'); P.r(1, 26, 46, 1, '#ffffff'); P.r(1, 28, 46, 1, '#b8c0c9');
+}
+
+/** The thank-you board in the hallway (48x16 px): cards and notes from patients and families. */
+function thanksBoard(P) {
+  P.r(2, 1, 45, 13, '#000000', 0.15);
+  P.r(1, 0, 46, 13, C.woodDark); P.r(2, 1, 44, 11, '#c9a77c');
+  P.r(15, 1, 18, 3, '#ffffff'); P.r(16, 2, 16, 1, '#4a7fb0'); // header strip
+  const cards = [[3, 2, 9, 7, '#fdf3c4'], [5, 6, 7, 5, '#ffffff'], [16, 5, 8, 6, '#e4f3fa'], [26, 5, 7, 6, '#fbe3ea'], [35, 2, 9, 8, '#ffffff'], [36, 8, 6, 3, '#e8f4e4']];
+  for (const [x, y, w, h, paper] of cards) {
+    P.r(x + 1, y + 1, w, h, '#000000', 0.12);
+    P.r(x, y, w, h, paper);
+    for (let k = y + 2; k < y + h - 1; k += 2) P.r(x + 1, k, w - 3, 1, '#9aa3ad');
+  }
+  P.r(38, 3, 3, 2, '#e85d5d'); P.p(39, 5, '#e85d5d'); // a drawn heart
+  P.r(28, 6, 2, 2, '#f2c94c'); // a sticker
+}
+
+const ART = {
+  ...pictureArt('city-window', 3, 2, cityWindow, (d, c, r) => (r === 0 ? faceUpper(d) : faceLower(d))),
+  ...pictureArt('thanks-board', 3, 1, thanksBoard, (d) => faceUpper(d)),
+};
+
+const f = createFloor({ id: 'im', W: 79, H: 24, tiles: TILES, art: ART });
 const { P } = f;
 f.solid();
 
@@ -54,7 +110,7 @@ deco(8, 1, 'face-clock'); deco(11, 1, 'face-board');
 deco(16, 1, 'face-board');
 deco(20, 1, 'whiteboard-l'); deco(21, 1, 'whiteboard-m'); deco(22, 1, 'whiteboard-r');
 deco(24, 1, 'face-clock');
-for (const x of [26, 27]) { deco(x, 1, 'window-upper'); deco(x, 2, 'window-lower'); }
+picture(f, 'city-window', 3, 2, 25, 1); // the big window (x 25-27)
 // nurses' station
 deco(40, 1, 'face-clock');
 deco(42, 1, 'face-board');
@@ -78,6 +134,7 @@ deco(workroom.door + 1, 9, 'face-sanitizer');
 deco(30, 9, 'face-arrow');
 deco(21, 9, 'face-picture');
 deco(17, 9, 'face-board');
+picture(f, 'thanks-board', 3, 1, 13, 9); // thank-you board (x 13-15)
 deco(38, 9, 'face-arrow');
 deco(60, 9, 'face-picture');
 deco(69, 9, 'face-clock');
@@ -169,5 +226,8 @@ f.person(10, 17, 'visitor-2', { facing: 'down', walk: [0, 3] });
 f.look(20, 2, 'team-board', { w: 3 });
 f.look(45, 2, 'station-board', { w: 3 });
 f.look(6, 3, 'vending');
+f.person(7, 5, 'break-nurse', { facing: 'right' });
+f.look(25, 2, 'city-window', { w: 3 });
+f.look(13, 10, 'thanks-board', { w: 3 });
 
 f.write();
