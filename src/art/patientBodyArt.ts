@@ -466,7 +466,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
 
   // torso in a gown
-  const belly = f.has('ascites');
+  const belly = f.has('ascites') || f.has('distended-abdomen'); // fluid or gas-filled bowel: same round, swollen belly
   rect(33, 34, 26, 2, GOWN); // shoulders
   rect(31, 36, 30, 27, GOWN);
   if (belly) {
@@ -1240,6 +1240,14 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 1, 59, shade(t.skin, -0.45));
       p.px(x + 3, 58, shade(t.skin, -0.45));
       p.px(x + 4, 59, shade(t.skin, -0.45));
+    }
+    if (f.has('clubbing')) {
+      // rounded, bulging fingertips with shiny bluish-pink nail beds
+      p.rect(x, 61, 6, 2, t.fingertips);
+      p.px(x + 1, 61, blend(t.fingertips, '#c07a9a', 0.35));
+      p.px(x + 3, 61, blend(t.fingertips, '#c07a9a', 0.35));
+      p.px(x + 5, 62, t.skinShade);
+      p.px(x, 62, t.skinShade);
     }
     if (x === 26 && f.has('knuckle-calluses')) {
       // patient's right hand: thick pale calluses and small dark scars over the knuckles
