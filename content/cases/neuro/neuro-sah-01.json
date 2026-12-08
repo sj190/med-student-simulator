@@ -1,0 +1,623 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-sah-01",
+  "status": "draft",
+  "title": "Thunderclap headache: ruptured anterior communicating artery aneurysm and delayed vasospasm",
+  "rotation": "neuro",
+  "guideline": "AHA/ASA guideline for the management of patients with aneurysmal subarachnoid hemorrhage (2023)",
+  "topics": [
+    {
+      "topicId": "subarachnoid-hemorrhage",
+      "name": "Aneurysmal SAH: thunderclap headache, sentinel headache and red flags",
+      "level": "step2"
+    },
+    {
+      "topicId": "subarachnoid-hemorrhage",
+      "name": "Workup: noncontrast head CT first (LP for xanthochromia if CT is negative after 6 hours), then CT angiography to find the aneurysm",
+      "level": "step2"
+    },
+    {
+      "topicId": "subarachnoid-hemorrhage",
+      "name": "Before repair: blood pressure control with a titratable IV agent; early aneurysm repair (coiling or clipping) to prevent rebleeding",
+      "level": "step2"
+    },
+    {
+      "topicId": "subarachnoid-hemorrhage",
+      "name": "Delayed cerebral ischemia from vasospasm (days 4-14): induced hypertension with euvolemia, endovascular rescue",
+      "level": "step2"
+    },
+    {
+      "topicId": "calcium-channel-blockers",
+      "name": "Nimodipine: dihydropyridine L-type calcium channel blocker that improves outcome after SAH",
+      "level": "step1"
+    },
+    {
+      "topicId": "migraine",
+      "name": "Migraine and other lookalikes of a thunderclap headache; a new or different headache in a migraineur with a normal CT after 6 hours needs a lumbar puncture",
+      "level": "step2"
+    },
+    {
+      "topicId": "adpkd",
+      "name": "ADPKD (PKD1, polycystin-1) and saccular (berry) aneurysms",
+      "level": "step1"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Cerebral salt wasting vs SIADH after SAH: replace salt and volume, do not restrict fluids",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Olivia Grant",
+    "age": 44,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Could you keep the lights down? It came on all at once, like something burst at the back of my head.",
+    "afterEncounter": "Thank you. The headache is finally fading. I have already thrown out my cigarettes."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 44-year-old woman who manages a public library branch is brought to the emergency department by ambulance. Two hours ago she was lifting crates of donated books onto a shelf when a severe headache struck the back of her head. It reached full strength within a few seconds and is the worst she has ever had. A coworker found her sitting on the floor; she did not answer for about a minute, then said her head was splitting. She has vomited twice and says her neck feels stiff and the light hurts her eyes.",
+      "Ten days ago she had a sudden, sharp headache that lasted most of a day and eased with ibuprofen; she did not seek care. She otherwise gets only occasional mild headaches at the end of long workdays. She has smoked about 10 cigarettes a day for 25 years. A pharmacy blood pressure machine read high last year, but she never followed up. She takes no prescription medicines and no blood thinners. Her mother died suddenly at age 51 of what the family was told was a bleed in the brain."
+    ],
+    "exam": {
+      "general": "Lying still with her eyes closed and an arm over her face. Awake and answers questions, but clearly in pain.",
+      "heent": "Pupils equal, 3 mm, reactive to light. Eye movements full. Neck stiff: passive flexion is painful and limited.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "pulm": "Clear on both sides.",
+      "neuro": "Glasgow Coma Scale 15. Oriented. Speech normal. Strength 5/5 in all limbs, no drift. Sensation and coordination normal.",
+      "skin": "No rash."
+    },
+    "vitals": {
+      "temp": 37.2,
+      "hr": 92,
+      "bp": "172/98",
+      "rr": 18,
+      "spo2": 98,
+      "weight": 68
+    },
+    "findings": [
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Migraine without aura",
+          "why": "Migraine builds over minutes to hours and is usually one of a series of similar attacks. A first-ever headache that peaks within seconds, with a brief loss of responsiveness and a stiff neck, is a red-flag headache that must not be labeled migraine."
+        },
+        {
+          "text": "Reversible cerebral vasoconstriction syndrome",
+          "why": "This causes recurrent thunderclap headaches over days to weeks, often after vasoactive drugs or childbirth. It can cause small bleeds over the surface of the brain, but it is recurrent, and a single thunderclap with neck stiffness and collapse points first to subarachnoid bleeding."
+        },
+        {
+          "text": "Acute bacterial meningitis",
+          "why": "Meningitis also causes neck stiffness and light sensitivity, but it develops over hours with fever. Her headache began in an instant and she has no fever."
+        },
+        {
+          "text": "Aneurysmal subarachnoid hemorrhage",
+          "correct": true,
+          "why": "A sudden headache that peaks within seconds (thunderclap), described as the worst ever, with vomiting, a stiff neck, light sensitivity and a brief loss of responsiveness, is the classic picture. Exertion often triggers rupture. The day-long headache 10 days ago was likely a small warning (sentinel) leak. Smoking, high blood pressure and a first-degree relative with a brain bleed all raise the risk of a saccular aneurysm."
+        },
+        {
+          "text": "Hypertensive intracerebral hemorrhage",
+          "why": "Bleeding into the brain from long-standing hypertension usually causes a focal deficit (weakness, numbness, speech trouble) that worsens over minutes. Her exam is nonfocal, and her raised blood pressure fits pain and the bleed itself."
+        }
+      ],
+      "keyPoint": "Thunderclap headache (maximal within a minute), especially with neck stiffness, vomiting or a brief loss of consciousness, is subarachnoid hemorrhage until proven otherwise.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The emergency physician agrees that bleeding must be ruled out at once. Blood was drawn when the IV was placed. She was given IV acetaminophen and ondansetron. A urine pregnancy test is negative."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.9,
+              "cl": 103,
+              "hco3": 23,
+              "bun": 14,
+              "cr": 0.8,
+              "glu": 142,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 13.6,
+              "hct": 41,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 12.1,
+              "inr": 1,
+              "ptt": 29
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 90. Normal axis. QTc 468 ms. Flattened T waves in leads V4-V6. No ST elevation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Lumbar puncture for cell count and xanthochromia",
+          "why": "A lumbar puncture is the next step only when a CT is normal and suspicion remains, mainly when the CT is done more than 6 hours after onset. Xanthochromia takes up to 12 hours to appear. Done first, it delays the diagnosis and gives no picture of the bleed or of a mass."
+        },
+        {
+          "text": "Noncontrast CT scan of the head",
+          "correct": true,
+          "why": "Noncontrast CT is the first test for suspected subarachnoid hemorrhage: fast, widely available, and close to 100% sensitive when done within 6 hours of onset on a modern scanner and read by an experienced radiologist. Fresh blood looks bright (hyperdense) in the cisterns and sulci. Its sensitivity falls with each day after onset."
+        },
+        {
+          "text": "MRI of the brain with gadolinium",
+          "why": "MRI can show blood but takes longer, is less available at night, and is hard to do safely in a patient who is vomiting and may get worse. It is not the first test for acute bleeding."
+        },
+        {
+          "text": "Erythrocyte sedimentation rate and C-reactive protein",
+          "why": "These screen for giant cell arteritis, which causes a subacute temporal headache with jaw pain or visual loss, usually after age 50. They do not help with a sudden, severe headache."
+        },
+        {
+          "text": "Electroencephalography",
+          "why": "An EEG looks for seizure activity. Her minute of unresponsiveness came with the headache and fits a sudden rise in intracranial pressure from bleeding; the bleed has to be found first."
+        }
+      ],
+      "keyPoint": "Suspected SAH: noncontrast head CT first. Normal CT within 6 hours of onset essentially rules it out; after 6 hours, a normal CT is followed by lumbar puncture (xanthochromia, red cells that do not clear).",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The CT is read right away. Her clinical grade is Hunt and Hess 2 (severe headache and stiff neck, no deficit) and WFNS 1 (GCS 15, no deficit). Because the blood is thick and there is blood in the ventricles (modified Fisher grade 4), the radiologist notes a high risk of vasospasm in the coming days."
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Thick, bright (hyperdense) blood fills the basal cisterns and the front of the interhemispheric fissure and extends into both Sylvian fissures. A small layer of blood in the back (occipital) horns of both lateral ventricles. Ventricles normal in size. No bleeding into the brain tissue and no midline shift."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-find-source",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Carotid duplex ultrasonography",
+          "why": "Duplex ultrasound looks for narrowing of the carotid arteries in the neck, a cause of ischemic stroke. It cannot see the arteries inside the skull, where saccular aneurysms form."
+        },
+        {
+          "text": "Lumbar puncture for xanthochromia",
+          "why": "The CT already shows subarachnoid blood. A lumbar puncture would add nothing and delays the search for the source."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "An echo looks for a heart source of emboli in ischemic stroke. It does not find the source of a subarachnoid bleed. (It can be useful later if a large bleed stuns the heart muscle.)"
+        },
+        {
+          "text": "MRI of the brain without contrast",
+          "why": "Standard MRI shows the brain tissue but does not reliably show an aneurysm. The question now is which vessel bled, so the arteries must be imaged."
+        },
+        {
+          "text": "CT angiography of the head",
+          "correct": true,
+          "why": "About 85% of nontraumatic subarachnoid bleeds come from a ruptured saccular aneurysm. CT angiography can be done right after the plain CT, detects most aneurysms over 3 mm, and shows their shape for treatment planning. If it is negative, catheter (digital subtraction) angiography, the most accurate test, is done next."
+        }
+      ],
+      "keyPoint": "Once SAH is confirmed, image the intracranial arteries to find the aneurysm: CT angiography first; catheter angiography if CTA is negative or to plan treatment.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "She is moved to the neurocritical care unit with the head of the bed raised to 30 degrees and neurologic checks every hour. Neurosurgery and neurointerventional radiology review the images. Her headache is still severe, and she is restless with pain."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "184/102"
+        },
+        "tests": [
+          {
+            "id": "cta-head-neck",
+            "result": "A 7-mm saccular aneurysm arises from the anterior communicating artery, pointing forward, with a small bleb on its dome. Its neck is narrow. No other aneurysms. No arteriovenous malformation. Neck arteries normal."
+          }
+        ],
+        "findings": [
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q4-blood-pressure",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "The aneurysm has not yet been treated. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start a titratable IV nicardipine infusion",
+          "correct": true,
+          "why": "Until the aneurysm is secured, very high blood pressure is linked to rebleeding. Lower it with a titratable IV drug such as nicardipine or labetalol, avoiding sudden drops that could starve the brain of blood. The 2023 guideline sets no exact target; a systolic pressure under 160 mm Hg is widely used. Pain control helps too."
+        },
+        {
+          "text": "Give immediate-release nifedipine by mouth every 4 hours",
+          "why": "Immediate-release nifedipine lowers blood pressure suddenly and unpredictably, which can cause brain ischemia. It cannot be adjusted minute to minute like an infusion."
+        },
+        {
+          "text": "Start a heparin infusion to prevent venous thromboembolism",
+          "harmful": true,
+          "why": "Full-dose anticoagulation in a patient with an unsecured ruptured aneurysm invites rebleeding, which is often fatal. Until repair, clots are prevented with compression devices on the legs; low-dose heparin under the skin can start about 24 hours after the aneurysm is secured."
+        },
+        {
+          "text": "Give IV dexamethasone to reduce swelling around the bleed",
+          "why": "Steroids have no proven benefit in subarachnoid hemorrhage and add hyperglycemia and infection risk."
+        },
+        {
+          "text": "Give IV mannitol to lower intracranial pressure",
+          "why": "Osmotic therapy is for signs of high intracranial pressure or herniation, such as falling consciousness or a blown pupil. She is awake with normal-sized ventricles."
+        }
+      ],
+      "keyPoint": "Before the aneurysm is secured: lower severe hypertension with a titratable IV drug (nicardipine, labetalol), avoid hypotension, and no anticoagulation. No exact target is set by the 2023 guideline; systolic under 160 is widely used.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 3",
+        "text": [
+          "On a nicardipine infusion and IV fentanyl for pain, her systolic pressure settles in the 140s. Compression devices are placed on her legs and a urinary catheter is inserted. The team also starts oral nimodipine 60 mg every 4 hours, to continue for 21 days."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "146/84"
+        },
+        "findings": [
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-nimodipine",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "calcium-channel-blockers",
+      "ask": "Nimodipine is given to all patients with aneurysmal subarachnoid hemorrhage because it improves neurologic outcome. Which of the following best describes its mechanism of action?",
+      "options": [
+        {
+          "text": "Blocks beta-1 adrenergic receptors in the heart",
+          "why": "This describes beta-blockers such as metoprolol (labetalol also blocks alpha-1). They lower blood pressure but are not the drug given to every patient to improve outcome after SAH."
+        },
+        {
+          "text": "Blocks endothelin-A receptors on vascular smooth muscle",
+          "why": "Endothelin antagonists such as clazosentan reduce narrowing seen on angiography but did not clearly improve outcomes in trials and are not part of standard US care."
+        },
+        {
+          "text": "Blocks L-type calcium channels, mainly in vascular smooth muscle",
+          "correct": true,
+          "why": "Nimodipine is a dihydropyridine calcium channel blocker: it blocks voltage-gated L-type channels, acting mainly on arterial smooth muscle with little effect on the heart's conduction. It is fat-soluble and crosses into the brain. In trials it reduced poor outcomes and delayed ischemia, even though it does not reliably widen narrowed arteries, so part of its benefit may be protection of neurons. It is given by mouth or tube; low blood pressure is the main side effect."
+        },
+        {
+          "text": "Blocks L-type calcium channels, mainly in the heart's nodal tissue",
+          "why": "This is the profile of the non-dihydropyridines verapamil and diltiazem, which slow the heart rate and AV conduction. Nimodipine acts mainly on blood vessels."
+        },
+        {
+          "text": "Releases nitric oxide to raise cyclic GMP in smooth muscle",
+          "why": "This is how nitroprusside and nitrates work. They dilate veins and arteries and can raise intracranial pressure; they are not used to improve outcome after SAH."
+        }
+      ],
+      "keyPoint": "Nimodipine (dihydropyridine L-type calcium channel blocker, crosses into the brain) 60 mg by mouth every 4 hours for 21 days improves outcome after aneurysmal SAH.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 1",
+        "text": [
+          "She slept in short stretches. Her headache is down to a dull ache with acetaminophen and small doses of fentanyl, and her exam is unchanged. Neurosurgery and neurointerventional radiology meet to plan treatment of the aneurysm, which is suitable for either an open or an endovascular approach."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 78,
+          "bp": "142/82"
+        },
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-secure-aneurysm",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in management of the aneurysm?",
+      "options": [
+        {
+          "text": "Repeat CT angiography in 6 months and treat it if it has grown",
+          "harmful": true,
+          "why": "A ruptured aneurysm is the one most likely to bleed again. Rebleeding is most common in the first day and kills about half of those it affects, so a ruptured aneurysm is never watched."
+        },
+        {
+          "text": "Clip the aneurysm surgically after day 14, once vasospasm risk has passed",
+          "why": "Late surgery was an older practice. Waiting 2 weeks leaves her exposed during the period of highest rebleeding risk, and an unsecured aneurysm also makes it unsafe to raise her blood pressure if vasospasm develops."
+        },
+        {
+          "text": "Place a ventriculoperitoneal shunt",
+          "why": "A shunt treats chronic hydrocephalus, which some patients develop weeks after SAH. Her ventricles are normal, and a shunt does nothing to stop the aneurysm from bleeding again."
+        },
+        {
+          "text": "Occlude the aneurysm with endovascular coils within 24 hours",
+          "correct": true,
+          "why": "The ruptured aneurysm should be secured as early as possible, ideally within 24 hours, to prevent rebleeding. When an aneurysm suits both methods, coiling is preferred because in trials more patients were independent a year later than with clipping. Clipping is chosen for some aneurysms (wide neck, many middle cerebral artery aneurysms) or when a large blood clot must be removed."
+        },
+        {
+          "text": "Give a 2-week course of tranexamic acid instead of repair",
+          "why": "Antifibrinolytic drugs can reduce early rebleeding but did not improve outcomes in trials, and long courses increase ischemic and venous clot complications. They never replace repair."
+        }
+      ],
+      "keyPoint": "Secure a ruptured aneurysm as early as feasible (ideally within 24 hours). Coiling is preferred when the aneurysm suits both coiling and clipping.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 6",
+        "text": [
+          "Later that morning (day 1, under 24 hours after the bleed), the aneurysm was fully occluded with coils without complications. The nicardipine was stopped, and low-dose heparin under the skin was started the next day. Her headache eased, and on days 2 to 5 she was alert and walking with help. She has had daily transcranial Doppler checks.",
+          "This morning her nurse finds her sleepy and confused about the date. She is not using her left arm and the left side of her face droops. Her sodium, glucose and oxygen levels are normal, and there has been no seizure activity. Urgent imaging is done."
+        ],
+        "exam": {
+          "general": "Drowsy but opens her eyes to voice. Confused about the date and the hospital name.",
+          "neuro": "GCS 13 (eyes 3, verbal 4, motor 6). Left lower facial weakness. Left arm strength 2/5, left leg 4/5. Right side normal.",
+          "heent": "Pupils equal and reactive. Neck less stiff than on arrival."
+        },
+        "vitals": {
+          "temp": 37.6,
+          "hr": 90,
+          "bp": "134/76"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 12,
+              "cr": 0.7,
+              "glu": 118,
+              "ca": 9
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 12.4,
+              "hct": 37,
+              "plt": 262
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No new bleeding. Coil mass at the anterior communicating artery. Less subarachnoid blood than on admission. Ventricles unchanged in size. No established infarct."
+          },
+          {
+            "id": "tcd",
+            "result": "Right middle cerebral artery mean velocity 210 cm/s (90 cm/s on day 2), Lindegaard ratio 6.1. Left middle cerebral artery 135 cm/s. Both anterior cerebral arteries raised."
+          },
+          {
+            "id": "cta-head-neck",
+            "result": "New severe narrowing of the right middle cerebral artery (M1 segment) and moderate narrowing of both anterior cerebral arteries (A1 segments). Coiled aneurysm remains closed."
+          },
+          {
+            "id": "ct-perfusion",
+            "result": "Slowed blood flow and delayed transit across the right middle cerebral artery territory, with preserved blood volume: tissue at risk, not yet infarcted."
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "facial-droop-left",
+          "arm-weakness-left",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-vasospasm",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "subarachnoid-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give 3 liters of IV fluid to make her hypervolemic",
+          "why": "Deliberate hypervolemia (the old triple-H approach) did not improve blood flow or outcomes and causes pulmonary edema and low sodium. The goal is to keep her euvolemic, not overloaded."
+        },
+        {
+          "text": "Start IV norepinephrine to raise blood pressure",
+          "correct": true,
+          "why": "Her new deficit on day 6, with high Doppler velocities, narrowed arteries and slowed perfusion but no new bleed, hydrocephalus, low sodium or seizure, is delayed cerebral ischemia from vasospasm (peak risk days 4 to 14). Now that the aneurysm is secured, blood pressure is raised step by step with a vasopressor while watching for the deficit to improve, and normal fluid volume (euvolemia) is maintained. The 2023 AHA/ASA guideline rates the evidence for this as weak, but raising blood pressure is still the usual first step; angioplasty or a vasodilator injected into the artery follows if she does not improve quickly. Nimodipine continues."
+        },
+        {
+          "text": "Restart nicardipine to bring systolic pressure below 140",
+          "harmful": true,
+          "why": "Flow through narrowed arteries depends on pressure. Lowering her blood pressure now would turn tissue at risk into infarct. The coiled aneurysm no longer needs a low blood pressure."
+        },
+        {
+          "text": "Give IV alteplase for acute ischemic stroke",
+          "harmful": true,
+          "why": "The ischemia comes from narrowed arteries, not a clot. She also had a brain bleed and an arterial puncture within the past week and is on heparin, so thrombolysis would carry a high risk of serious bleeding."
+        },
+        {
+          "text": "Place an external ventricular drain",
+          "why": "A drain treats acute hydrocephalus, another cause of new drowsiness after SAH. Her ventricles are unchanged, and the imaging explains the deficit."
+        }
+      ],
+      "keyPoint": "New deficit days 4-14 after SAH with no rebleed or hydrocephalus: delayed cerebral ischemia from vasospasm. Keep euvolemia, raise blood pressure with a vasopressor (usual first step, though the 2023 guideline rates the evidence as weak), continue nimodipine, and use endovascular therapy if she does not improve.",
+      "reveal": {
+        "time": "9 days later",
+        "at": "Day 15",
+        "text": [
+          "Within an hour of her systolic pressure reaching the 170s on norepinephrine, she was more alert and could lift her left arm. Her strength was fully back by the next day. The norepinephrine was weaned over 4 days as her Doppler speeds fell, and no endovascular treatment was needed.",
+          "Her strength and walking are normal, but she is slow on tests of attention and short-term memory, which is common after a bleed from an anterior communicating artery aneurysm. Today she is discharged to inpatient rehabilitation for cognitive therapy, with a mild headache and slight fatigue. She will finish the 21 days of nimodipine, start lisinopril for her blood pressure, and has begun nicotine replacement to stop smoking. A follow-up angiogram is planned in 6 months to make sure the coils still close the aneurysm."
+        ],
+        "exam": {
+          "general": "Alert, comfortable, talking easily.",
+          "neuro": "GCS 15. Oriented. Face symmetric. Strength 5/5 in all limbs. Walks with a steady gait.",
+          "mental": "Attention slowed (makes errors on serial 7s). Recalls 1 of 3 words at 5 minutes."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 74,
+          "bp": "132/78"
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Grant's case to Dr. Hale: her thunderclap headache and sentinel leak, the CT and CT angiogram, blood pressure control, nimodipine, coiling on day 1, and the vasospasm on day 6.",
+    "questions": [
+      {
+        "id": "p1-migraineur-normal-ct",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "migraine",
+        "lead": "Her CT was positive because she came in early. Many patients do not.",
+        "ask": "A 29-year-old woman who has had migraine with visual aura since her teens comes to the emergency department 13 hours after a headache that reached full strength within a minute while she was lifting weights. She says it is unlike her usual attacks, which build over an hour after the aura. She is afebrile and has no focal deficits. A noncontrast CT of the head is normal. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Give subcutaneous sumatriptan and observe",
+            "harmful": true,
+            "why": "Treating this as migraine skips the workup for bleeding. Triptans constrict blood vessels and are avoided when SAH or reversible vasoconstriction is still possible, and relief after treatment does not rule out a bleed."
+          },
+          {
+            "text": "Perform a lumbar puncture",
+            "correct": true,
+            "why": "CT sensitivity falls after the first 6 hours as blood is cleared and diluted, so a normal CT at 13 hours does not exclude SAH. Lumbar puncture looks for xanthochromia (yellow CSF from breakdown of red cells, present from about 12 hours to 2 weeks after a bleed) and red cells that stay high from the first to the last tube; a traumatic tap clears. If it is positive, CT angiography follows. A first-ever or different headache in a person with migraine is not called migraine until bleeding is excluded."
+          },
+          {
+            "text": "Repeat the noncontrast CT in 24 hours",
+            "why": "A later CT is even less sensitive than the first, and waiting a day exposes her to rebleeding if an aneurysm has leaked."
+          },
+          {
+            "text": "Check erythrocyte sedimentation rate",
+            "why": "This screens for giant cell arteritis, which causes a subacute headache after age 50 with jaw pain or visual loss. It does not address a thunderclap headache in a young woman."
+          },
+          {
+            "text": "Discharge with neurology follow-up",
+            "why": "A thunderclap headache with a CT done after 6 hours has not been cleared. Sending her home risks missing a sentinel leak before a larger, often fatal, rupture."
+          }
+        ],
+        "keyPoint": "Thunderclap headache with a normal CT done more than 6 hours after onset: lumbar puncture for xanthochromia and red cells that do not clear. A new or different headache in someone with migraine needs the same workup."
+      },
+      {
+        "id": "p2-adpkd",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "adpkd",
+        "lead": "Saccular aneurysms run with certain inherited conditions.",
+        "ask": "A 36-year-old man is admitted with aneurysmal subarachnoid hemorrhage. He has had high blood pressure since age 28 and two episodes of blood in his urine. Both flanks have large, irregular, nontender masses. His father started dialysis at age 52. Serum creatinine is 1.7 mg/dL. A mutation in which of the following genes most likely explains his condition?",
+        "options": [
+          {
+            "text": "PKD1, encoding polycystin-1",
+            "correct": true,
+            "why": "Autosomal dominant polycystic kidney disease: enlarged cystic kidneys, early hypertension, hematuria, flank pain and kidney failure by middle age, with an affected parent. Most cases are PKD1 mutations (chromosome 16); PKD2 (polycystin-2, chromosome 4) causes milder disease. Extrarenal findings include liver cysts, mitral valve prolapse and saccular brain aneurysms. Screening for aneurysms is advised in ADPKD patients with a family history of aneurysm or SAH."
+          },
+          {
+            "text": "PKHD1, encoding fibrocystin",
+            "why": "This causes autosomal recessive polycystic kidney disease, which presents in infancy with huge kidneys, lung underdevelopment and liver fibrosis. It does not pass from an affected parent to a child."
+          },
+          {
+            "text": "FBN1, encoding fibrillin-1",
+            "why": "This causes Marfan syndrome: tall stature, lens dislocation and aortic root dilation and dissection. It does not cause cystic kidneys."
+          },
+          {
+            "text": "COL3A1, encoding type III collagen",
+            "why": "This causes vascular Ehlers-Danlos syndrome, with arterial and bowel rupture and thin skin. It can cause brain aneurysms but not enlarged cystic kidneys."
+          },
+          {
+            "text": "NF1, encoding neurofibromin",
+            "why": "Neurofibromatosis type 1 causes cafe-au-lait spots, neurofibromas and Lisch nodules. It can cause renal artery stenosis but not bilateral cystic kidneys."
+          }
+        ],
+        "keyPoint": "ADPKD (PKD1 polycystin-1 on chromosome 16, PKD2 on chromosome 4): bilateral cystic kidneys, hypertension, hematuria, liver cysts, mitral valve prolapse and saccular (berry) aneurysms."
+      },
+      {
+        "id": "p3-csw-vs-siadh",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hyponatremia",
+        "lead": "Last one. Her sodium stayed normal, but it often does not.",
+        "ask": "Suppose that on day 8 her sodium had fallen from 138 to 127 mEq/L. She is passing about 4 liters of urine a day, her weight is down 2 kg, her heart rate is 104/min, and urine sodium is 120 mEq/L. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Restrict free water intake to 1 liter per day",
+            "harmful": true,
+            "why": "Fluid restriction treats SIADH, but she is losing volume, and after SAH even a patient with SIADH should not be fluid-restricted: low blood volume makes delayed cerebral ischemia more likely during the vasospasm period."
+          },
+          {
+            "text": "Give oral tolvaptan 15 mg daily",
+            "why": "Tolvaptan blocks ADH receptors and makes the kidneys pass more free water. In a patient who is already losing volume it would worsen hypovolemia and can raise the sodium too fast."
+          },
+          {
+            "text": "Give IV isotonic or hypertonic saline",
+            "correct": true,
+            "why": "High urine output, weight loss, a fast heart rate and a high urine sodium point to cerebral salt wasting: after brain injury the kidneys lose sodium (likely from natriuretic peptides and reduced sympathetic drive), and the volume loss then triggers ADH release. Treatment is to replace salt and water with isotonic or hypertonic saline; fludrocortisone can reduce the sodium loss. Correct no faster than about 8 mEq/L in 24 hours."
+          },
+          {
+            "text": "Give intranasal desmopressin",
+            "why": "Desmopressin treats central diabetes insipidus, which causes a high sodium with dilute urine. Here it would hold onto free water and lower the sodium further."
+          },
+          {
+            "text": "Give IV furosemide with salt tablets",
+            "why": "A loop diuretic with salt is sometimes used for SIADH. She is already volume-depleted, and a diuretic would worsen that."
+          }
+        ],
+        "keyPoint": "Low sodium after SAH: cerebral salt wasting (volume depleted, high urine output) and SIADH (euvolemic) both have high urine sodium. Treat with saline (with or without fludrocortisone); never fluid-restrict after SAH."
+      }
+    ]
+  }
+}

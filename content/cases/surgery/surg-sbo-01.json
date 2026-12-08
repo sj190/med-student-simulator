@@ -1,0 +1,654 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-sbo-01",
+  "status": "draft",
+  "title": "Adhesive small-bowel obstruction years after a hysterectomy, progressing to strangulation",
+  "rotation": "surgery",
+  "guideline": "Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (WSES, 2017 update), with the ACR Appropriateness Criteria for suspected small-bowel obstruction (2020)",
+  "topics": [
+    {
+      "topicId": "small-bowel-obstruction",
+      "name": "Adhesive SBO: causes (adhesions first, hernias second), presentation and CT with IV contrast",
+      "level": "step2"
+    },
+    {
+      "topicId": "small-bowel-obstruction",
+      "name": "Nonoperative management: nothing by mouth, nasogastric decompression, IV fluids and electrolytes",
+      "level": "step2"
+    },
+    {
+      "topicId": "small-bowel-obstruction",
+      "name": "Signs of strangulation (fever, tachycardia, constant pain, peritonitis, rising WBC and lactate) mean emergency surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "chloride-responsive-metabolic-alkalosis",
+      "name": "Vomiting and NG suction: hypochloremic, hypokalemic metabolic alkalosis treated with 0.9% saline plus potassium",
+      "level": "step2"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "Paradoxical aciduria: aldosterone-driven H+ secretion in the collecting duct keeps the alkalosis going",
+      "level": "step1"
+    },
+    {
+      "topicId": "femoral-hernia",
+      "name": "Always examine the groin (including below the inguinal ligament) in a woman with SBO",
+      "level": "step2"
+    },
+    {
+      "topicId": "inguinal-hernia",
+      "name": "Direct vs indirect inguinal hernia and the inferior epigastric vessels; femoral and obturator hernias",
+      "level": "step1"
+    },
+    {
+      "topicId": "sigmoid-volvulus",
+      "name": "Lookalike: sigmoid volvulus treated with endoscopic detorsion, then elective sigmoid resection",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-mesenteric-ischemia",
+      "name": "Lookalike: pain out of proportion to exam; CT angiography is the test of choice",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Patricia Dunn",
+    "age": 64,
+    "sex": "F",
+    "weightKg": 70,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#7a3b22"
+      }
+    },
+    "greeting": "I can't keep anything down, not even water. The cramps come in waves every few minutes, and my stomach just keeps swelling up.",
+    "afterEncounter": "The surgeon says a band of old scar tissue from my hysterectomy twisted around my bowel. I'm sipping broth today, and my husband is already asking when I'll be back at the bakery."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 64-year-old woman comes to the emergency department with abdominal pain and vomiting that began about 20 hours ago. She was closing up the bakery counter she manages at a grocery store yesterday evening when cramping started around her navel. The cramps come in waves every 5 to 10 minutes and ease in between. She has vomited 7 times: first her dinner, then green-yellow fluid. Her abdomen has become steadily more swollen. Her last bowel movement was yesterday morning, and she has not passed gas since last night.",
+      "She had an open abdominal hysterectomy through a lower midline incision 11 years ago for a large fibroid uterus. She has had no other operations. She takes atorvastatin for high cholesterol. She has no fever, blood in the stool or vomit, or change in bowel habits before this, and a screening colonoscopy 4 years ago was normal. Her husband drove her in. In triage, an IV was placed and a liter of 0.9% saline was started."
+    ],
+    "exam": {
+      "general": "Uncomfortable, drawing up her knees with each wave of cramping, still between waves.",
+      "heent": "Dry mucous membranes.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Distended and tympanic. Well-healed lower midline scar. High-pitched, tinkling bowel sounds with rushes that match the cramps. Mild diffuse tenderness without guarding or rebound. No bulge or tenderness at the umbilicus, the incision, or either inguinal or femoral region, standing or lying.",
+      "rectal": "Empty rectal vault. No mass. No blood."
+    },
+    "vitals": {
+      "temp": 37.3,
+      "hr": 106,
+      "bp": "116/74",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 70
+    },
+    "findings": [
+      "dry-mucosa",
+      "iv-bag",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "small-bowel-obstruction",
+      "ask": "Which of the following is the most likely cause of her symptoms?",
+      "options": [
+        {
+          "text": "Incarcerated femoral hernia",
+          "why": "Femoral hernias are more common in women and often present as obstruction, so the groin below the inguinal ligament must always be examined. Hers shows no bulge or tenderness on either side, and she has a much more common explanation."
+        },
+        {
+          "text": "Postoperative adhesions",
+          "correct": true,
+          "why": "Crampy periumbilical pain in waves, bilious vomiting, distention, high-pitched bowel sounds and no gas or stool point to a small-bowel obstruction. In an adult with a previous abdominal or pelvic operation (her open hysterectomy), adhesions are by far the most common cause; they can form years or decades after the surgery. Hernias are the second most common cause."
+        },
+        {
+          "text": "Gallstone ileus",
+          "why": "A large gallstone erodes into the duodenum and lodges near the ileocecal valve, usually in an older woman with gallbladder disease. It is a rare cause, she has no biliary history, and her prior pelvic surgery makes adhesions far more likely."
+        },
+        {
+          "text": "Sigmoid volvulus",
+          "why": "Volvulus of the sigmoid colon is a large-bowel obstruction, typically in an older person with chronic constipation. It causes massive distention with vomiting only late. Her early, repeated bilious vomiting fits a small-bowel cause."
+        },
+        {
+          "text": "Primary small-bowel adenocarcinoma",
+          "why": "Small-bowel tumors are rare and usually cause weeks of intermittent symptoms, weight loss or bleeding. Her sudden onset after a previous laparotomy makes adhesions much more likely."
+        }
+      ],
+      "keyPoint": "Small-bowel obstruction in an adult with prior abdominal or pelvic surgery: adhesions are the most common cause, hernias second. Always examine the inguinal, femoral, umbilical and incisional hernia sites. With no prior surgery, think hernia or tumor until proven otherwise.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "Supine and upright abdominal films taken in triage and the first blood and urine results are back."
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "result": "Several dilated loops of small bowel up to 3.8 cm in the central abdomen, stacked in a step-ladder pattern, with multiple air-fluid levels at different heights on the upright film. Very little gas in the colon. No free air under the diaphragm."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 3,
+              "cl": 89,
+              "hco3": 33,
+              "bun": 34,
+              "cr": 1.3,
+              "glu": 121,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.49,
+              "vbg-pco2": 46,
+              "vbg-hco3": 33
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.8,
+              "lactate": 1.4,
+              "lipase": 38
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 14.8,
+              "hct": 45,
+              "plt": 296
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.028,
+              "ua-ph": 5.5,
+              "ua-ketones": "Small (1+)",
+              "ua-protein": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative"
+            }
+          },
+          {
+            "title": "Urine electrolytes",
+            "values": {
+              "u-na": 12,
+              "u-k": 35,
+              "u-cl": 8,
+              "u-cr": 160
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "small-bowel-obstruction",
+      "ask": "The films support a small-bowel obstruction. Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Abdominal ultrasound",
+          "why": "Ultrasound can show fluid-filled dilated loops in skilled hands, but gas-filled bowel blocks the view. It does not reliably show the transition point or signs of ischemia."
+        },
+        {
+          "text": "Upper GI series with small-bowel follow-through",
+          "why": "Barium studies are slow and add little in an acute obstruction, and barium is avoided when perforation is possible. A water-soluble contrast study has a role later, if the obstruction does not settle with decompression, but not as the main diagnostic test."
+        },
+        {
+          "text": "CT of the abdomen and pelvis without contrast",
+          "why": "A noncontrast CT can show dilated loops and a transition point, but without IV contrast it cannot show whether the bowel wall is still being perfused, which is the most important question for deciding on surgery."
+        },
+        {
+          "text": "CT of the abdomen and pelvis with IV contrast",
+          "correct": true,
+          "why": "CT with IV contrast confirms the obstruction, shows the transition point, suggests the cause (an adhesive band, hernia or mass) and looks for signs of strangulation: poor wall enhancement, a closed loop, a swirled mesentery, free fluid, pneumatosis or free air. Oral contrast is not needed; the fluid already in the dilated bowel outlines it."
+        },
+        {
+          "text": "Contrast enema",
+          "why": "An enema examines the colon. It helps when a large-bowel obstruction or sigmoid volvulus is suspected, not a small-bowel obstruction with a nearly empty colon."
+        }
+      ],
+      "keyPoint": "Suspected small-bowel obstruction: CT of the abdomen and pelvis with IV contrast confirms it, locates the transition point and looks for signs of strangulation.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "The CT is done. Mrs. Dunn has vomited again, a large amount of bilious fluid."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "Fluid-filled, dilated jejunum and proximal ileum up to 3.9 cm, with an abrupt transition point in the right lower pelvis next to the vaginal cuff. No mass or hernia at the transition point, consistent with an adhesive band. Distal ileum and colon are collapsed. The bowel wall enhances normally. No closed-loop configuration, mesenteric swirl, free fluid, pneumatosis or free air."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-initial-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "small-bowel-obstruction",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Nothing by mouth, nasogastric suction and IV isotonic fluids",
+          "correct": true,
+          "why": "Her obstruction has no clinical or CT signs of strangulation (no fever, no peritonitis, normal lactate, normal wall enhancement), so she gets a trial of nonoperative management. A nasogastric tube to suction empties the stomach and proximal bowel, relieves vomiting and distention and lowers the risk of aspiration. IV isotonic fluids replace what she has lost by vomiting and into the bowel lumen, and a urinary catheter tracks urine output. Most adhesive obstructions without strangulation resolve this way, and she is examined repeatedly for signs of strangulation."
+        },
+        {
+          "text": "Emergency exploratory laparotomy",
+          "why": "Immediate surgery is for peritonitis, signs of strangulation on exam or CT, or a closed loop. She has none of these, and every operation creates new adhesions. Her obstruction is complete (no gas, collapsed colon), which makes nonoperative care less likely to succeed, but under current guidelines a complete obstruction alone is not a reason to operate. Surgery is planned if she worsens or the obstruction does not settle."
+        },
+        {
+          "text": "IV metoclopramide to restore bowel motility",
+          "harmful": true,
+          "why": "Prokinetic drugs are contraindicated in a mechanical obstruction: pushing the bowel harder against a fixed blockage increases pain and the pressure in the bowel wall, and can lead to ischemia or perforation."
+        },
+        {
+          "text": "IV broad-spectrum antibiotics",
+          "why": "Antibiotics are not routine in an uncomplicated small-bowel obstruction. They are given when strangulation, perforation or sepsis is suspected and before an operation for compromised bowel."
+        },
+        {
+          "text": "Colonoscopy to decompress the bowel",
+          "why": "Colonoscopic decompression treats colonic problems such as colonic pseudo-obstruction, and endoscopic detorsion treats sigmoid volvulus. A colonoscope cannot reach or relieve an obstruction in the small bowel."
+        }
+      ],
+      "keyPoint": "Small-bowel obstruction without signs of strangulation: nothing by mouth, nasogastric decompression, IV fluids with electrolyte correction, and serial exams. Operate for peritonitis or strangulation, or if it has not resolved by about 72 hours. Water-soluble contrast reaching the colon within 24 hours predicts resolution.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "A nasogastric tube was placed to low intermittent suction and immediately drained 1,100 mL of bilious fluid. She has had no more vomiting and says the pressure in her abdomen is better. The first liter of 0.9% saline has finished. A urinary catheter was placed and drained 45 mL of concentrated urine in the first hour. She is admitted to the surgical service, and the resident asks you to write the orders for ongoing fluids."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "120/76"
+        },
+        "exam": {
+          "general": "More comfortable; cramps milder and less frequent.",
+          "abdomen": "Less distended. Still tympanic with high-pitched bowel sounds. Mild diffuse tenderness, no guarding or rebound."
+        },
+        "findings": [
+          "dry-mucosa",
+          "ng-tube",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q4-fluid-choice",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chloride-responsive-metabolic-alkalosis",
+      "ask": "Considering her arrival laboratory results and her ongoing nasogastric losses, which of the following is the most appropriate IV fluid?",
+      "options": [
+        {
+          "text": "5% dextrose in water",
+          "why": "Dextrose in water is free water once the glucose is used. It does not stay in the circulation, does not replace the sodium, chloride or potassium she has lost, and can lower her sodium further."
+        },
+        {
+          "text": "0.45% saline with added potassium chloride",
+          "why": "Half-normal saline is hypotonic. It restores volume poorly and gives only half the chloride she needs to correct a hypochloremic alkalosis. Volume repletion in a dry, vomiting patient uses isotonic fluid."
+        },
+        {
+          "text": "0.9% saline, holding potassium until urine output is normal",
+          "why": "She is already making urine, so potassium is safe to give. Leaving a potassium of 3.0 untreated while suction continues risks arrhythmias, worsens ileus, and keeps the kidney excreting acid, so the alkalosis does not correct."
+        },
+        {
+          "text": "IV acetazolamide with maintenance fluid",
+          "harmful": true,
+          "why": "Acetazolamide makes the kidney waste bicarbonate, but it also causes sodium and potassium loss. In a volume-depleted patient with a potassium of 3.0, it would worsen both. It is reserved for alkalosis in patients with too much volume, such as heart failure."
+        },
+        {
+          "text": "0.9% saline with added potassium chloride",
+          "correct": true,
+          "why": "Vomiting and nasogastric suction remove hydrochloric acid, leaving a hypochloremic metabolic alkalosis (chloride 89, bicarbonate 33, pH 7.49). A urine chloride of 8 confirms it is chloride-responsive: volume depletion and low chloride make the kidney hold on to bicarbonate, and potassium is lost in the urine through aldosterone (urine potassium 35 despite a serum level of 3.0). Isotonic saline restores volume and chloride so the kidney can excrete the extra bicarbonate, and potassium chloride replaces the potassium. Nasogastric output is replaced milliliter for milliliter with the same fluid, and magnesium is replaced if low, since low magnesium makes potassium hard to correct."
+        }
+      ],
+      "keyPoint": "Vomiting or nasogastric suction causes a hypochloremic, hypokalemic metabolic alkalosis (chloride-responsive, urine chloride under 20). Treat with 0.9% saline plus potassium chloride.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 9",
+        "text": [
+          "0.9% saline with 20 mEq/L of potassium chloride is running, with extra potassium by IV and nasogastric losses replaced volume for volume. The tube drained 600 mL over the last 6 hours, and urine output is now 50-60 mL per hour. Her cramps are milder. It is close to midnight, and the resident pulls up the arrival urinalysis and asks you a question about it."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 88,
+          "bp": "124/76"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 3.4,
+              "cl": 97,
+              "hco3": 30,
+              "bun": 26,
+              "cr": 1,
+              "glu": 104,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Magnesium",
+            "values": {
+              "mg": 2.1
+            }
+          }
+        ],
+        "exam": {
+          "heent": "Mucous membranes moist."
+        },
+        "findings": [
+          "ng-tube",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-paradoxical-aciduria",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acid-base-disorders",
+      "ask": "Her urine pH on arrival was 5.5 even though she had a metabolic alkalosis. Which of the following best explains the acidic urine?",
+      "options": [
+        {
+          "text": "Increased bicarbonate secretion by beta-intercalated cells",
+          "why": "Secreting bicarbonate into the urine is how a healthy kidney corrects an alkalosis, and it would make the urine alkaline. In her, volume depletion and low chloride blunt this response, which is why the alkalosis persists."
+        },
+        {
+          "text": "Increased ADH release from volume depletion",
+          "why": "ADH explains her concentrated urine (specific gravity 1.028) and low sodium, but it acts on water reabsorption and does not change how much acid the kidney secretes."
+        },
+        {
+          "text": "Aldosterone-driven hydrogen ion secretion in the collecting duct",
+          "correct": true,
+          "why": "Volume depletion activates the renin-angiotensin-aldosterone system. The kidney puts holding on to sodium ahead of fixing the pH: aldosterone increases sodium reabsorption by principal cells and hydrogen ion secretion by alpha-intercalated cells, while potassium is lost through principal cells. Low potassium drives hydrogen ions into cells and further increases hydrogen ion secretion. The result is an acidic urine despite a high blood pH, which corrects once volume, chloride and potassium are replaced."
+        },
+        {
+          "text": "Inhibition of carbonic anhydrase in the proximal tubule",
+          "why": "Carbonic anhydrase inhibition (as with acetazolamide) blocks bicarbonate reabsorption and makes the urine alkaline. In volume depletion, angiotensin II does the opposite and increases proximal bicarbonate reabsorption."
+        },
+        {
+          "text": "Excretion of lactic acid from underperfused bowel",
+          "why": "Her lactate was normal on arrival (1.4), and lactate does not explain a persistently acidic urine in a patient whose blood is alkalotic."
+        }
+      ],
+      "keyPoint": "Paradoxical aciduria in vomiting: volume depletion raises aldosterone, which drives hydrogen ion and potassium secretion in the collecting duct. The alkalosis persists until volume, chloride and potassium are replaced.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 14",
+        "text": [
+          "Early in the morning the nurse calls. Mrs. Dunn says the pain has changed: it no longer comes in waves but is constant and severe, worst in the right lower abdomen. She is sweating and does not want to move. The nasogastric tube is still draining bilious fluid. Urgent labs are drawn."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 124,
+          "bp": "100/62",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Lying still, diaphoretic, in obvious pain.",
+          "abdomen": "More distended than at the midnight check. Bowel sounds now quiet. Marked tenderness in the right lower quadrant with involuntary guarding and rebound tenderness."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.7,
+              "cl": 101,
+              "hco3": 20,
+              "bun": 23,
+              "cr": 1.1,
+              "glu": 142,
+              "ca": 8.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 18.2,
+              "neut": 82,
+              "bands": 14,
+              "hgb": 13.1,
+              "hct": 40,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 4.2
+            }
+          }
+        ],
+        "findings": [
+          "diaphoresis",
+          "ng-tube",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-strangulation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "small-bowel-obstruction",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue nasogastric suction and repeat labs in 6 hours",
+          "harmful": true,
+          "why": "Watchful waiting is only for an obstruction without signs of strangulation. Hers now has them, and every hour of delay lets more bowel die, raising the risk of perforation, sepsis, a longer resection and death."
+        },
+        {
+          "text": "IV antibiotics and emergency exploratory laparotomy",
+          "correct": true,
+          "why": "The change from crampy to constant pain, fever, tachycardia, falling blood pressure, peritoneal signs, a rising white count with bands, and a lactate of 4.2 with a new anion gap (16) mean the bowel is strangulated: its blood supply is cut off. This is a surgical emergency. Give fluid boluses and broad-spectrum IV antibiotics covering gut organisms, and take her to the operating room now to release the obstruction and remove any dead bowel."
+        },
+        {
+          "text": "Water-soluble contrast challenge through the nasogastric tube",
+          "why": "Water-soluble contrast helps predict (and may speed) resolution of an adhesive obstruction that is not settling, but only when there are no signs of strangulation. Using it now would only delay surgery."
+        },
+        {
+          "text": "Repeat CT of the abdomen and pelvis with IV contrast",
+          "why": "Imaging adds nothing when peritonitis and sepsis are clear on examination. A normal-looking CT would not change the decision, and the trip delays the operation she needs."
+        },
+        {
+          "text": "IV antibiotics alone and admission to intensive care",
+          "why": "Antibiotics and ICU-level care support her, but they cannot restore blood flow to strangulated bowel. Source control means an operation."
+        }
+      ],
+      "keyPoint": "Fever, tachycardia, constant pain, peritonitis, leukocytosis and a rising lactate in small-bowel obstruction mean strangulation: give antibiotics and resuscitate, then operate right away. No more imaging, no more waiting.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Post-op day 4",
+        "text": [
+          "At emergency laparotomy, the surgeons found a single adhesive band running from the vaginal cuff to the ileal mesentery. A loop of ileum had twisted around it, cutting off its blood supply. After the band was divided and the loop untwisted and warmed, a 30 cm segment stayed dark, without peristalsis or mesenteric pulses, so it was removed and the ends joined. The rest of the bowel was healthy.",
+          "Antibiotics were stopped 24 hours after surgery because the bowel had not perforated. Her urinary catheter came out on the first day after surgery and the nasogastric tube on the third, once she was passing gas. She is now tolerating a soft diet and walking the hallway with her husband."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 80,
+          "bp": "124/78",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Comfortable, walking on her own.",
+          "abdomen": "Soft, not distended, appropriately tender around a clean, dry midline incision. Normal bowel sounds."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.8,
+              "glu": 98,
+              "ca": 9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 11.9,
+              "plt": 302
+            }
+          }
+        ],
+        "findings": [
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Dunn's case to Dr. Hale: her obstruction after a hysterectomy, the nonoperative trial, her metabolic alkalosis, and the strangulated loop found at surgery.",
+    "questions": [
+      {
+        "id": "p1-hernia-anatomy",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "inguinal-hernia",
+        "lead": "Hernias are the second most common cause of small-bowel obstruction, so let's talk anatomy.",
+        "ask": "A 67-year-old man has a reducible right groin bulge that appears when he stands and strains. At elective repair, the sac pushes straight forward through the floor of the inguinal canal, medial to the inferior epigastric vessels and above the inguinal ligament. Which of the following best describes this hernia?",
+        "options": [
+          {
+            "text": "Indirect inguinal hernia",
+            "why": "An indirect hernia enters the deep inguinal ring lateral to the inferior epigastric vessels and follows the spermatic cord, often into the scrotum, through a patent processus vaginalis. It is the most common hernia in both sexes and in children."
+          },
+          {
+            "text": "Femoral hernia",
+            "why": "A femoral hernia passes below the inguinal ligament through the femoral canal, medial to the femoral vein. It is more common in women and has the highest risk of strangulation, so it is always repaired."
+          },
+          {
+            "text": "Direct inguinal hernia",
+            "correct": true,
+            "why": "A direct hernia bulges through a weak floor of the inguinal canal inside Hesselbach triangle (inferior epigastric vessels laterally, rectus sheath medially, inguinal ligament below). It is acquired, typical of older men, and rarely enters the scrotum."
+          },
+          {
+            "text": "Spigelian hernia",
+            "why": "A Spigelian hernia passes through the aponeurosis along the lateral edge of the rectus muscle, usually at or below the arcuate line, well above the groin."
+          },
+          {
+            "text": "Obturator hernia",
+            "why": "An obturator hernia passes through the obturator canal deep in the pelvis, usually in thin, older women. It rarely causes a visible bulge and may cause pain down the inner thigh (Howship-Romberg sign)."
+          }
+        ],
+        "keyPoint": "Relative to the inferior epigastric vessels: direct hernias are medial (Hesselbach triangle), indirect hernias are lateral (deep ring). Femoral hernias are below the inguinal ligament, medial to the femoral vein."
+      },
+      {
+        "id": "p2-sigmoid-volvulus",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "sigmoid-volvulus",
+        "lead": "Now a large-bowel obstruction that can look similar at first.",
+        "ask": "An 81-year-old man in a nursing home with Parkinson disease and chronic constipation has had 2 days of massive abdominal distention and has passed no stool or gas. He is not vomiting. His abdomen is tympanic and mildly tender without guarding or rebound. Vital signs and lactate are normal. An abdominal X-ray shows a hugely dilated, inverted U-shaped loop of colon rising out of the pelvis toward the right upper quadrant. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Flexible sigmoidoscopy to untwist the colon",
+            "correct": true,
+            "why": "This is sigmoid volvulus without signs of gangrene or perforation. Endoscopic detorsion untwists the loop, a rectal tube is often left to keep it decompressed, and the mucosa is checked for ischemia. Because the volvulus usually recurs, a sigmoid colectomy is then planned during the same admission once he is stable."
+          },
+          {
+            "text": "Emergency sigmoid colectomy",
+            "why": "Immediate surgery is for peritonitis, gangrene or perforation, or when endoscopic detorsion fails. In a stable patient, detorsion first allows a safer, planned operation."
+          },
+          {
+            "text": "Nasogastric tube and observation alone",
+            "why": "A twisted sigmoid loop will not untwist reliably on its own, and waiting risks ischemia and perforation of a massively dilated colon."
+          },
+          {
+            "text": "Barium enema to confirm the twist",
+            "why": "A contrast enema can show a bird's-beak narrowing, but CT is used when the diagnosis is unclear, and barium is avoided if perforation is possible. It does not reliably treat the volvulus."
+          },
+          {
+            "text": "IV neostigmine to stimulate the colon",
+            "why": "Neostigmine treats acute colonic pseudo-obstruction (Ogilvie syndrome), in which there is no mechanical blockage. It is contraindicated in a mechanical obstruction such as volvulus."
+          }
+        ],
+        "keyPoint": "Sigmoid volvulus (older, constipated, institutionalized patient; bent inner-tube or coffee-bean loop): endoscopic detorsion first, then elective sigmoid colectomy in the same admission. Operate right away if there is peritonitis or gangrene."
+      },
+      {
+        "id": "p3-mesenteric-ischemia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-mesenteric-ischemia",
+        "lead": "Last one. Not every older patient with sudden abdominal pain has an obstruction.",
+        "ask": "A 72-year-old woman with atrial fibrillation who stopped her anticoagulant a month ago has sudden, severe periumbilical pain that began 3 hours ago. She vomited once and had one loose bowel movement. She is writhing in pain, but her abdomen is soft and only mildly tender, without guarding. Her lactate is 3.8 mmol/L. Which of the following is the most appropriate next step in diagnosis?",
+        "options": [
+          {
+            "text": "Supine and upright abdominal X-rays",
+            "why": "Plain films are often normal early in mesenteric ischemia. Late findings such as bowel-wall gas or free air mean the bowel has already died."
+          },
+          {
+            "text": "Colonoscopy",
+            "why": "Colonoscopy helps diagnose ischemic colitis, a milder, nonocclusive problem of the colon. It cannot show the mesenteric arteries and is risky if the bowel is ischemic."
+          },
+          {
+            "text": "Mesenteric duplex ultrasound",
+            "why": "Duplex ultrasound is a screening test for chronic mesenteric ischemia. In an acute abdomen, bowel gas limits it and it delays the diagnosis."
+          },
+          {
+            "text": "Serial abdominal exams over 6 hours",
+            "why": "A soft abdomen early in the course is typical of acute mesenteric ischemia, not reassuring. By the time peritoneal signs appear, the bowel is usually dead."
+          },
+          {
+            "text": "CT angiography of the abdomen",
+            "correct": true,
+            "why": "Pain out of proportion to a soft abdomen in a patient with atrial fibrillation off anticoagulation suggests an embolus to the superior mesenteric artery. CT angiography is fast and shows the occluded vessel and the state of the bowel. Start heparin and fluids, and move quickly to revascularization and resection of dead bowel."
+          }
+        ],
+        "keyPoint": "Acute mesenteric ischemia: severe pain out of proportion to a soft abdomen, often with atrial fibrillation. CT angiography is the test of choice; start heparin and arrange urgent revascularization."
+      }
+    ]
+  }
+}

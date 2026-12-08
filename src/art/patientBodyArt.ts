@@ -6,7 +6,7 @@ import type { Mood } from '../content/catalogs';
 // grip socks. Placeholder pixel art drawn in code from the same Appearance as the floor sprite.
 //
 // Visible findings (content/catalog/findings.json) are drawn as small overlays on top of the plain
-// body: each finding id has one function below. A case lists the ids visible at each point, so a
+// body: each finding id has one function or block below. A case lists the ids visible at each point, so a
 // finding can appear, change or go away as the case moves on.
 //
 // The picture is split into layers so parts can move on their own:
@@ -16,6 +16,8 @@ import type { Mood } from '../content/catalogs';
 //   upper (torso, arms, neck, head)         rises and falls with breathing (scaled from the hips)
 //   hands                                   shakes when "tremor" is visible
 // Every layer is a BODY_W x BODY_H canvas with the same origin, so they line up exactly.
+//
+// Sides: the patient faces the viewer, so the patient's LEFT is on the viewer's RIGHT (larger x).
 
 export const BODY_W = 92;
 export const BODY_H = 102;
@@ -85,6 +87,24 @@ function painter(ctx: CanvasRenderingContext2D): Painter {
   return { rect, px, line };
 }
 
+/** A painter that draws every pixel moved by `move` (used to bow or tilt the head). */
+function movedPainter(p: Painter, move: (x: number, y: number) => [number, number]): Painter {
+  const px = (x: number, y: number, color: string) => {
+    const [mx, my] = move(x, y);
+    p.px(mx, my, color);
+  };
+  const rect: Rect = (x, y, w, h, color) => {
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(x + i, y + j, color);
+  };
+  const line = (points: [number, number][], color: string) => p.line(points.map(([x, y]) => move(x, y)), color);
+  return { rect, px, line };
+}
+
+/** Draws one pixel of `color` at each point. */
+function dots(p: Painter, points: number[][], color: string): void {
+  for (const [x, y] of points) p.px(x, y, color);
+}
+
 // ---------------------------------------------------------------- palette
 
 const OUT = '#1c2230';
@@ -96,6 +116,12 @@ const SOCK = '#e9c46a';
 const SOCK_DARK = '#c9a54e';
 const TUBE = '#f2fbff';
 const TUBE_SHADE = '#a9cbd6';
+const O2_TUBE = '#cfeee6';
+const TAPE = '#efe6d0';
+const GAUZE_SHADE = '#d3dae0';
+const WIRE = '#4a5560';
+const BLOODY_TUBE = '#e6b8b8';
+const URINE_TUBE = '#efe3b0';
 
 /** Skin, lip and eye colours after colour-changing findings. */
 interface Tones {
@@ -125,6 +151,8 @@ function tones(a: Appearance, f: ReadonlySet<string>): Tones {
     lips = '#6e70a6';
   }
   if (f.has('dry-mucosa')) lips = blend(lips, '#d8b7ae', 0.45);
+  if (f.has('red-cracked-lips')) lips = '#cc2f35'; // bright red (cracks are drawn in paintFace)
+  if (f.has('conjunctival-injection')) eyeWhite = blend(eyeWhite, '#e0605a', 0.45); // pink-red whites
   return {
     skin,
     skinShade: shade(skin, -0.14),
@@ -134,6 +162,11 @@ function tones(a: Appearance, f: ReadonlySet<string>): Tones {
     eyeWhite,
     fingertips: f.has('cyanosis') ? '#8287bd' : shade(skin, -0.06),
   };
+}
+
+/** True when that arm hangs limp (x = where the arm is drawn; the patient's left arm is on the viewer's right). */
+function limpArm(f: ReadonlySet<string>, x: number): boolean {
+  return x > 45 ? f.has('arm-weakness-left') : f.has('arm-weakness-right');
 }
 
 // ---------------------------------------------------------------- room
@@ -246,11 +279,59 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
     rect(17, 54, 3, 1, '#c27088'); // the dip in the kidney shape
     rect(12, 57, 13, 1, '#b25f77');
   }
-  if (f.has('nasal-cannula')) {
+  if (f.has('nasal-cannula') || f.has('face-mask')) {
     // oxygen tubing from the patient to the wall outlet behind the bed
-    line([[33, 56], [26, 50], [22, 44], [21, 40]], '#cfeee6');
+    line([[33, 56], [26, 50], [22, 44], [21, 40]], O2_TUBE);
     rect(19, 38, 5, 3, '#4ade80');
   }
+  if (f.has('fetal-monitor')) paintFetalMonitorCart(p);
+  if (f.has('foley-catheter')) paintUrineBag(p);
+  if (f.has('chest-tube')) paintChestDrain(p);
+}
+
+/** fetal-monitor: a small monitor on a wheeled stand beside the bed, with a paper strip; the belt wires run to it. */
+function paintFetalMonitorCart({ rect, px, line }: Painter): void {
+  rect(8, 69, 2, 21, '#9aa7b1'); // stand
+  rect(3, 89, 13, 2, '#7d8b96'); // base and wheels
+  px(3, 91, '#2b3440');
+  px(15, 91, '#2b3440');
+  rect(2, 57, 15, 12, '#dfe3e6'); // monitor box
+  rect(2, 68, 15, 1, '#b4bec6');
+  rect(3, 58, 9, 6, '#13211e'); // screen: baby's heart rate (green) and contractions (orange)
+  line([[4, 60], [6, 59], [7, 60], [9, 59], [10, 60]], '#4ade80');
+  line([[4, 62], [6, 62], [8, 61], [10, 62]], '#f4a261');
+  px(14, 59, '#4ade80'); // buttons
+  px(14, 61, '#9aa7b1');
+  rect(4, 69, 7, 4, WHITE); // paper strip with a trace
+  line([[4, 70], [6, 71], [8, 70], [10, 71]], '#d98aa0');
+  line([[31, 62], [24, 64], [17, 63]], WIRE); // wires from the belts
+}
+
+/** foley-catheter: a urine bag hanging from the bed frame (its tubing from the patient is on the lower layer). */
+function paintUrineBag({ rect, px }: Painter): void {
+  rect(66, 69, 1, 3, '#2b3440'); // hook on the frame
+  rect(63, 72, 10, 12, TUBE_SHADE);
+  rect(64, 73, 8, 10, '#eef4f6');
+  rect(64, 76, 8, 7, '#e3c75a'); // urine
+  rect(64, 76, 8, 1, '#efd87a');
+  rect(65, 79, 3, 2, WHITE); // label
+  px(67, 84, '#9aa7b1'); // drain spout
+}
+
+/** chest-tube: a drainage box standing on the floor beside the bed (tubing up to the chest). */
+function paintChestDrain({ rect, line }: Painter): void {
+  line([[29, 63], [24, 70], [19, 78]], BLOODY_TUBE);
+  line([[30, 63], [25, 70], [20, 78]], '#c98f8f');
+  rect(14, 77, 8, 2, '#9aa7b1'); // handle
+  rect(11, 79, 14, 15, '#9aa7b1');
+  rect(12, 80, 12, 13, '#eef2f5');
+  rect(12, 82, 3, 10, '#d9e2e8'); // three chambers: collection (blood), water seal, suction
+  rect(12, 87, 3, 5, '#b23b3b');
+  rect(16, 82, 3, 10, '#d9e2e8');
+  rect(16, 88, 3, 4, '#7cc4ff');
+  rect(20, 82, 3, 10, '#d9e2e8');
+  rect(20, 85, 3, 7, '#a7d3f5');
+  rect(11, 94, 14, 1, '#7f939d'); // shadow on the floor
 }
 
 // ---------------------------------------------------------------- lower body
@@ -260,7 +341,7 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   const t = tones(a, f);
   // leg-edema = both legs swollen; leg-swelling-left = only the patient's left leg (viewer's right), as in a DVT
   const both = f.has('leg-edema');
-  const swollen = [both, both || f.has('leg-swelling-left')];
+  const swollen = [both, both || f.has('leg-swelling-left') || f.has('cellulitis-leg-left')];
   // lap: gown over the thighs, knees at the front edge of the mattress
   rect(32, 61, 28, 9, GOWN);
   rect(33, 70, 11, 1, GOWN);
@@ -282,22 +363,87 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     } else {
       rect(x + 1, 82, w - 2, 2, t.skinShade); // ankle
     }
+    if (f.has('thin-wasted') && !edema) rect(x, 72, 1, 10, t.skinShade); // thin shins: shadow on both edges
   }
+  if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
+  if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
   if (f.has('petechiae')) {
     for (const [x, y] of [[37, 74], [40, 77], [38, 80], [41, 73], [50, 75], [53, 78], [51, 81], [54, 73], [52, 76]]) {
       px(x, y, '#b3262b');
     }
   }
-  // grip socks
-  for (const { x, w } of legs) {
+  if (f.has('ecchymoses')) {
+    // bruises of different sizes and ages on both shins
+    const bruise = blend(t.skin, '#5b3f86', 0.55);
+    const core = blend(t.skin, '#3f2a66', 0.7);
+    const old = blend(t.skin, '#9a9a3a', 0.4);
+    rect(37, 74, 3, 2, bruise);
+    px(38, 74, core);
+    rect(39, 80, 2, 2, old);
+    rect(50, 77, 3, 3, bruise);
+    px(51, 78, core);
+    px(53, 82, bruise);
+  }
+  // grip socks (podagra: the patient's right foot is bare)
+  legs.forEach(({ x, w }, i) => {
     const sx = x - 1;
     const sw = w + 2;
+    if (i === 0 && f.has('podagra')) {
+      paintPodagraFoot(p, t, sx, sw);
+      return;
+    }
     rect(sx, 85, sw, 5, SOCK);
     rect(sx, 85, sw, 1, SOCK_DARK);
     rect(sx, 89, sw, 1, SOCK_DARK);
     px(sx + 2, 87, WHITE);
     px(sx + 5, 87, WHITE);
+  });
+  if (f.has('foley-catheter')) {
+    // catheter tubing from under the gown to the bag on the bed frame
+    p.line([[59, 68], [62, 71], [66, 72]], URINE_TUBE);
   }
+}
+
+/** cellulitis-leg-left: the patient's left shin red, swollen and shiny, the redness ending in a clear edge. */
+function paintCellulitis({ rect, px }: Painter, t: Tones, leg: { x: number; w: number }): void {
+  const red = blend(t.skin, '#d0453a', 0.4);
+  const redShade = blend(t.skinShade, '#b0302a', 0.4);
+  const edge = [0, 1, 1, 0, -1, 0, 1, 0, -1, 0]; // wavy but sharp upper border
+  for (let i = 0; i < leg.w; i++) {
+    const top = 75 + edge[i % edge.length];
+    rect(leg.x + i, top, 1, 85 - top, i >= leg.w - 2 ? redShade : red);
+    px(leg.x + i, top, blend(t.skin, '#a82a24', 0.5));
+  }
+  rect(leg.x - 1, 82, leg.w + 1, 3, red); // swollen ankle
+  rect(leg.x + leg.w - 1, 82, 2, 3, redShade);
+  for (let y = 78; y < 82; y++) px(leg.x + 2, y, blend(red, '#ffffff', 0.3)); // shine
+}
+
+/** knee-swelling-right: the patient's right knee swollen and red, pushing the gown hem up. */
+function paintSwollenKnee({ rect }: Painter, t: Tones, leg: { x: number; w: number }): void {
+  const kx = leg.x - 2;
+  const kw = leg.w + 4;
+  const red = blend(t.skin, '#d0453a', 0.25);
+  const redShade = blend(t.skinShade, '#b0302a', 0.25);
+  rect(kx + 1, 65, kw - 2, 1, GOWN_DARK); // gown hem riding up
+  rect(kx + 2, 66, kw - 4, 1, red);
+  rect(kx + 1, 67, kw - 2, 4, red);
+  rect(kx + 2, 71, kw - 4, 1, redShade);
+  rect(kx + kw - 3, 67, 2, 4, redShade);
+  rect(kx + 3, 67, 3, 1, blend(red, '#ffffff', 0.3)); // shine
+}
+
+/** podagra: bare right foot with a red, swollen big-toe joint (big toe on the inner side, toward the other foot). */
+function paintPodagraFoot({ rect, px }: Painter, t: Tones, sx: number, sw: number): void {
+  rect(sx, 85, sw, 4, t.skin);
+  rect(sx, 85, 1, 4, t.skinShade);
+  rect(sx, 89, sw, 1, t.skin); // toes
+  for (const dx of [1, 3, 5]) px(sx + dx, 89, t.skinShade);
+  const red = blend(t.skin, '#d0453a', 0.6);
+  rect(sx + sw - 3, 86, 3, 3, red);
+  px(sx + sw, 87, red); // joint bulging out
+  px(sx + sw - 2, 86, blend(red, '#ffffff', 0.35));
+  px(sx + sw - 2, 89, shade(t.skin, 0.3)); // toenail
 }
 
 // ---------------------------------------------------------------- upper body
@@ -310,6 +456,8 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   const hairDark = shade(hair, -0.3);
   const hairLight = shade(hair, 0.18);
   const style = a.hair.style;
+  // drowsy bows the head, head-tilt tilts it; everything on the head is drawn with these painters
+  const { head, face } = headPainters(p, f);
 
   // long hair hangs behind the shoulders
   if (style === 'long') {
@@ -329,6 +477,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     rect(45, 53, 2, 1, GOWN_DARK); // umbilicus pushing through
   }
   rect(31, 62, 30, 1, GOWN_DARK);
+  if (f.has('gravid-abdomen')) paintGravidBelly(p);
   for (let y = 40; y < 60; y += 5) for (let x = 34 + ((y / 5) % 2) * 2; x < 59; x += 5) px(x, y, GOWN_DOT);
   // neckline
   rect(42, 34, 8, 2, t.skinShade);
@@ -340,23 +489,44 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     rect(42, 34, 8, 2, blend(t.skinShade, '#d9534f', 0.4));
     rect(43, 36, 6, 1, blend(t.skinShade, '#d9534f', 0.4));
   }
+  if (f.has('unkempt')) paintUnevenGown(p);
+  if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
+  if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
+  if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
-  // arms: gown sleeves, then bare forearms reaching down to the mattress
+  // arms: gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower)
   for (const x of [27, 60]) {
-    rect(x, 35, 5, 10, GOWN);
-    rect(x, 44, 5, 1, GOWN_DARK);
-    rect(x, 45, 5, 13, t.skin);
-    rect(x === 27 ? x : x + 4, 45, 1, 13, t.skinShade);
+    const limp = limpArm(f, x);
+    const drop = limp ? 1 : 0;
+    const len = limp ? 16 : 13;
+    rect(x, 35 + drop, 5, 10, GOWN);
+    rect(x, 44 + drop, 5, 1, GOWN_DARK);
+    rect(x, 45 + drop, 5, len, t.skin);
+    rect(x === 27 ? x : x + 4, 45 + drop, 1, len, t.skinShade);
   }
   rect(31, 36, 1, 22, GOWN_DARK); // arm / body edges
   rect(60, 36, 1, 22, GOWN_DARK);
+  if (f.has('thin-wasted')) {
+    px(33, 34, GOWN_DARK); // bony shoulder tips
+    px(58, 34, GOWN_DARK);
+  }
   if (f.has('petechiae')) {
     for (const [x, y] of [[28, 48], [30, 52], [29, 55], [61, 47], [63, 54]]) px(x, y, '#b3262b');
   }
+  paintArmFindings(p, t, f);
+  if (f.has('forearm-bandage')) paintForearmBandage(p);
+  if (f.has('cast-arm')) paintCast(p, limpArm(f, 60) ? 62 : 58);
   if (f.has('iv-line') || f.has('iv-bag') || f.has('insulin-drip')) {
     rect(60, 49, 5, 4, '#e9f1f5'); // clear dressing
     rect(61, 50, 3, 2, WHITE);
     px(64, 51, '#7cc4ff'); // hub
+  }
+  if (f.has('chest-tube')) {
+    // tube out of a dressing on the side of the chest, down past the hand to the drain on the floor
+    rect(32, 46, 4, 4, WHITE);
+    rect(32, 49, 4, 1, GAUZE_SHADE);
+    p.line([[33, 50], [33, 57], [30, 62]], BLOODY_TUBE);
+    p.line([[34, 50], [34, 57], [31, 62]], '#c98f8f');
   }
 
   // neck
@@ -367,62 +537,380 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     p.line([[43, 34], [43, 31], [44, 28]], '#7d6aa8');
     px(42, 33, shade(t.skinShade, -0.15));
   }
+  paintNeckFindings(p, t, f);
 
   // head
-  rect(41, 11, 10, 1, t.skin);
-  rect(39, 12, 14, 1, t.skin);
-  rect(38, 13, 16, 14, t.skin);
-  rect(39, 27, 14, 1, t.skin);
-  rect(40, 28, 12, 1, t.skin);
-  rect(52, 14, 2, 13, t.skinShade); // shade on the far side
-  rect(41, 28, 10, 1, t.skinShade);
-  rect(37, 18, 1, 4, t.skinShade); // ears
-  rect(54, 18, 1, 4, t.skinShade);
-  rect(40, 13, 4, 2, t.skinLight); // forehead highlight
+  head.rect(41, 11, 10, 1, t.skin);
+  head.rect(39, 12, 14, 1, t.skin);
+  head.rect(38, 13, 16, 14, t.skin);
+  head.rect(39, 27, 14, 1, t.skin);
+  head.rect(40, 28, 12, 1, t.skin);
+  head.rect(52, 14, 2, 13, t.skinShade); // shade on the far side
+  head.rect(41, 28, 10, 1, t.skinShade);
+  head.rect(37, 18, 1, 4, t.skinShade); // ears
+  head.rect(54, 18, 1, 4, t.skinShade);
+  head.rect(40, 13, 4, 2, t.skinLight); // forehead highlight
 
-  paintFace(p, t, look, hairDark);
+  paintFace(face, t, look, hairDark);
+
+  if (f.has('neck-lymph-nodes')) {
+    // lumps under the jaw along both sides of the neck
+    for (const [x, y] of [[41, 29], [41, 32]]) {
+      rect(x, y, 2, 2, t.skin);
+      px(x, y, t.skinLight);
+    }
+    for (const [x, y] of [[49, 29], [49, 32]]) {
+      rect(x, y, 2, 2, t.skinShade);
+      px(x + 1, y + 1, t.skinDark);
+    }
+  }
+  if (f.has('cervical-collar')) paintCollar(p);
 
   // hair on top
   if (style === 'buzz') {
-    rect(40, 10, 12, 2, hair);
-    rect(38, 12, 16, 2, hair);
-    rect(37, 14, 1, 3, hair);
-    rect(54, 14, 1, 3, hair);
+    head.rect(40, 10, 12, 2, hair);
+    head.rect(38, 12, 16, 2, hair);
+    head.rect(37, 14, 1, 3, hair);
+    head.rect(54, 14, 1, 3, hair);
   } else {
-    rect(40, 8, 12, 2, hair);
-    rect(38, 10, 16, 4, hair);
-    rect(37, 12, 2, 6, hair);
-    rect(53, 12, 2, 6, hair);
-    rect(39, 14, 5, 1, hair); // fringe
-    rect(48, 14, 5, 1, hair);
-    rect(42, 9, 6, 1, hairLight);
-    px(38, 13, hairDark);
+    head.rect(40, 8, 12, 2, hair);
+    head.rect(38, 10, 16, 4, hair);
+    head.rect(37, 12, 2, 6, hair);
+    head.rect(53, 12, 2, 6, hair);
+    head.rect(39, 14, 5, 1, hair); // fringe
+    head.rect(48, 14, 5, 1, hair);
+    head.rect(42, 9, 6, 1, hairLight);
+    head.px(38, 13, hairDark);
     if (style === 'bun') {
-      rect(42, 3, 8, 5, hair);
-      rect(43, 2, 6, 1, hair);
-      rect(44, 3, 3, 1, hairLight);
+      head.rect(42, 3, 8, 5, hair);
+      head.rect(43, 2, 6, 1, hair);
+      head.rect(44, 3, 3, 1, hairLight);
     }
     if (style === 'long') {
-      rect(36, 12, 3, 26, hair); // falls over the shoulders, in front
-      rect(53, 12, 3, 26, hair);
-      rect(36, 36, 3, 2, hairDark);
-      rect(53, 36, 3, 2, hairDark);
-      rect(36, 16, 1, 18, hairDark);
-      rect(55, 16, 1, 18, hairDark);
+      head.rect(36, 12, 3, 26, hair); // falls over the shoulders, in front
+      head.rect(53, 12, 3, 26, hair);
+      head.rect(36, 36, 3, 2, hairDark);
+      head.rect(53, 36, 3, 2, hairDark);
+      head.rect(36, 16, 1, 18, hairDark);
+      head.rect(55, 16, 1, 18, hairDark);
     }
   }
+  if (f.has('unkempt')) {
+    // messy, uncombed hair: stray tufts sticking out
+    const top = style === 'buzz' ? 9 : 7;
+    for (const [x, y] of [[41, top], [46, top], [50, top + 1], [36, 13], [55, 15]]) head.px(x, y, hair);
+    head.px(45, top, hairDark);
+  }
+  if (f.has('facial-soot')) {
+    // singed fringe: charred tips and frizzled ends
+    const y = style === 'buzz' ? 13 : 14;
+    dots(head, [[40, y], [42, y], [49, y], [51, y]], '#2a211c');
+    dots(head, [[41, y + 1], [50, y + 1]], '#8a5a2e');
+  }
+  if (f.has('parotid-swelling')) paintParotids(head, t);
+  if (f.has('head-bandage')) paintHeadBandage(head);
 
+  // tubes and masks on the face
+  if (f.has('ng-tube')) {
+    // tube out of one nostril, taped to the nose, over the cheek and the shoulder
+    face.rect(45, 21, 3, 2, TAPE);
+    face.line([[47, 23], [49, 24], [51, 26], [53, 29], [56, 33], [58, 35]], '#e3dcb2');
+  }
+  if (f.has('face-mask')) paintFaceMask(face, p);
+  if (f.has('endotracheal-tube')) paintBreathingTube(face, p);
   if (f.has('nasal-cannula')) {
-    const c = '#cfeee6';
-    rect(44, 23, 4, 1, c); // prongs under the nose
-    p.line([[44, 23], [40, 22], [38, 21]], c); // over the cheeks to the ears
-    p.line([[48, 23], [52, 22], [54, 21]], c);
-    p.line([[37, 22], [38, 27], [42, 32], [45, 36]], c); // down to the chin slider
-    p.line([[55, 22], [53, 27], [49, 32], [46, 36]], c);
-    rect(44, 36, 3, 2, '#9fd8c9');
-    p.line([[45, 38], [40, 46], [34, 56]], c);
+    const c = O2_TUBE;
+    face.rect(44, 23, 4, 1, c); // prongs under the nose
+    face.line([[44, 23], [40, 22], [38, 21]], c); // over the cheeks to the ears
+    face.line([[48, 23], [52, 22], [54, 21]], c);
+    face.line([[37, 22], [38, 27], [42, 32], [45, 36]], c); // down to the chin slider
+    face.line([[55, 22], [53, 27], [49, 32], [46, 36]], c);
+    face.rect(44, 36, 3, 2, '#9fd8c9');
+    face.line([[45, 38], [40, 46], [34, 56]], c);
   }
 }
+
+/** Painters for the head (outline, hair) and the face; plain painters unless drowsy or head-tilt is visible. */
+function headPainters(p: Painter, f: ReadonlySet<string>): { head: Painter; face: Painter } {
+  const bow = f.has('drowsy') ? 1 : 0;
+  const tilt = f.has('head-tilt') ? 1 : 0;
+  if (!bow && !tilt) return { head: p, face: p };
+  // tilt: one pixel to the viewer's right, sloping down toward that side
+  const head = movedPainter(p, (x, y) => [x + tilt, y + bow + tilt * Math.round((x - 46) * 0.15)]);
+  // bowed: the face sits one pixel lower again (more forehead shows); tilted: the face turns back toward the viewer's left
+  const face = movedPainter(head, (x, y) => [x - tilt, y + bow]);
+  return { head, face };
+}
+
+/** gravid-abdomen: a large, round, low pregnant belly under the gown (bigger and lower than ascites). */
+function paintGravidBelly({ px }: Painter): void {
+  // an oval dome: light on the upper left, shade on the right, a dark rim along the bottom over the lap
+  const cx = 46;
+  const cy = 53;
+  const rx = 16.5;
+  const ry = 12.5;
+  const side = blend(GOWN, GOWN_DARK, 0.6);
+  for (let y = 41; y <= 66; y++) {
+    for (let x = 29; x <= 63; x++) {
+      const dx = (x - cx) / rx;
+      const dy = (y - cy) / ry;
+      const d = dx * dx + dy * dy;
+      if (d > 1) continue;
+      let c = GOWN;
+      if (dy > 0.25 && d > 0.72) c = GOWN_DARK;
+      else if (dx > 0.62) c = side;
+      else if ((x - 38) ** 2 / 9 + (y - 48) ** 2 / 12 < 1) c = GOWN_DOT;
+      px(x, y, c);
+    }
+  }
+  px(46, 57, GOWN_DARK); // umbilicus pushing through
+  px(47, 57, GOWN_DARK);
+}
+
+/** fetal-monitor: two belts around the belly, each with a round transducer; wires lead off to the monitor. */
+function paintFetalBelts({ rect, px, line }: Painter, gravid: boolean): void {
+  const x0 = gravid ? 28 : 31;
+  const w = gravid ? 36 : 30;
+  for (const y of [50, 57]) {
+    rect(x0, y, w, 2, '#f0c6cf');
+    rect(x0, y + 1, w, 1, '#d79aa8');
+  }
+  for (const [x, y] of [[38, 49], [49, 56]]) {
+    rect(x + 1, y, 2, 1, '#eef2f5');
+    rect(x, y + 1, 4, 2, '#eef2f5');
+    rect(x + 1, y + 3, 2, 1, '#c3ced6');
+    px(x + 1, y + 1, '#9aa7b1');
+  }
+  line([[39, 53], [35, 58], [32, 62]], WIRE);
+  line([[50, 60], [42, 62], [33, 62]], WIRE);
+}
+
+/** unkempt: gown buttoned unevenly; one side of the collar rides higher than the other. */
+function paintUnevenGown({ rect, px, line }: Painter): void {
+  rect(50, 32, 2, 3, GOWN); // one side of the collar sticks up
+  px(51, 32, GOWN_DARK);
+  line([[48, 37], [43, 50]], GOWN_DARK); // the front closes crooked
+  rect(47, 41, 2, 1, GOWN_DARK); // ties done up at mismatched heights
+  rect(42, 47, 2, 1, GOWN_DARK);
+}
+
+/** rash-vesicular-band: the gown is pulled aside on the patient's right flank to show a band of blisters on red skin. */
+function paintZosterBand(p: Painter, t: Tones): void {
+  const { rect, px, line } = p;
+  const rows: [number, number][] = [[40, 4], [41, 5], [42, 6], [43, 7], [44, 8], [45, 8], [46, 8], [47, 8], [48, 7], [49, 6], [50, 5]];
+  for (const [y, w] of rows) {
+    rect(32, y, w, 1, t.skin);
+    px(32 + w, y, GOWN_DARK); // edge of the gown
+  }
+  rect(32, 40, 1, 11, t.skinShade);
+  const red = blend(t.skin, '#d0453a', 0.5);
+  line([[32, 42], [38, 46]], red);
+  line([[32, 43], [39, 47]], red);
+  line([[32, 44], [38, 48]], red);
+  dots(p, [[33, 43], [35, 44], [36, 46], [38, 47], [34, 45]], '#fbf1d6');
+}
+
+/** abdominal-dressing: the gown edge is lifted a little, showing a white dressing taped on the belly. */
+function paintAbdominalDressing({ rect }: Painter, t: Tones): void {
+  rect(38, 57, 16, 5, t.skin);
+  rect(37, 56, 18, 1, GOWN_DARK); // gown edge
+  rect(41, 57, 10, 4, WHITE);
+  rect(41, 60, 10, 1, GAUZE_SHADE);
+  rect(40, 57, 1, 3, TAPE);
+  rect(51, 57, 1, 3, TAPE);
+  rect(38, 61, 16, 1, t.skinShade);
+}
+
+// ---------------------------------------------------------------- arms (upper layer)
+
+/** The bare skin of each forearm as it shows: x of its 4-pixel strip, inner (body-side) and outer edge. */
+const FOREARMS = [
+  { x: 27, inner: 30, outer: 27 }, // patient's right
+  { x: 61, inner: 61, outer: 64 }, // patient's left
+];
+
+function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
+  const { rect, px } = p;
+  if (f.has('thin-wasted')) {
+    // thin forearms: a shadow down the inner edge makes them narrower
+    for (const a of FOREARMS) rect(a.inner, 46, 1, 11, t.skinShade);
+  }
+  if (f.has('burns-arms')) {
+    // red, blistered skin with white patches on both forearms
+    const burn = blend(t.skin, '#d0453a', 0.55);
+    for (const a of FOREARMS) {
+      rect(a.x, 47, 4, 9, burn);
+      rect(a.outer, 47, 1, 9, blend(t.skinShade, '#a8302a', 0.55));
+      rect(a.x + 1, 49, 2, 1, '#f1ebe2');
+      px(a.x + 2, 53, '#f1ebe2');
+      px(a.x + 1, 54, '#f1ebe2');
+      px(a.x + 2, 51, '#f6e6bd'); // blister
+    }
+  }
+  if (f.has('track-marks')) {
+    // dark marks and scabs along the vein on the inside of each forearm
+    for (const a of FOREARMS) {
+      rect(a.inner, 46, 1, 11, blend(t.skin, '#5d6fa3', 0.3));
+      dots(p, [[a.inner, 47], [a.inner, 50], [a.inner, 53], [a.inner, 55]], '#5a3b33');
+      px(a.inner, 52, '#8a3a2a');
+      px(a.x + 1, 48, '#8a3a2a');
+    }
+  }
+  if (f.has('rash-maculopapular')) {
+    const red = blend(t.skin, '#c84a4a', 0.55);
+    dots(p, [[28, 46], [29, 46], [30, 48], [29, 51], [28, 54], [28, 55], [30, 56], [62, 46], [64, 48], [63, 53], [62, 55], [63, 55], [61, 57]], red);
+  }
+  if (f.has('urticaria')) {
+    for (const [x, y] of [[27, 47], [28, 53], [61, 46], [62, 54]]) paintWelt(p, t, x, y);
+  }
+  if (f.has('ecchymoses')) {
+    const bruise = blend(t.skin, '#5b3f86', 0.55);
+    rect(28, 48, 3, 3, bruise);
+    px(29, 49, blend(t.skin, '#3f2a66', 0.7));
+    rect(29, 55, 2, 1, bruise);
+    rect(61, 46, 2, 2, blend(t.skin, '#9a9a3a', 0.4)); // an older, yellow-green one
+    rect(62, 54, 3, 2, bruise);
+    px(63, 54, blend(t.skin, '#3f2a66', 0.7));
+  }
+}
+
+/** One hive: a raised red welt with a pale centre. */
+function paintWelt({ rect, px }: Painter, t: Tones, x: number, y: number): void {
+  rect(x, y, 3, 3, blend(t.skin, '#d9534f', 0.45));
+  px(x + 1, y + 1, blend(t.skin, '#ffffff', 0.4));
+}
+
+/** forearm-bandage: white bandage wrapped around the patient's left forearm. */
+function paintForearmBandage({ rect, line }: Painter): void {
+  rect(60, 46, 6, 10, WHITE);
+  rect(65, 46, 1, 10, GAUZE_SHADE);
+  for (const y of [48, 51, 54]) line([[60, y + 1], [65, y]], GAUZE_SHADE); // the wraps
+}
+
+/** cast-arm: white cast on the patient's left forearm and wrist, down to `bottom`. */
+function paintCast({ rect, px }: Painter, bottom: number): void {
+  rect(60, 46, 6, 1, '#d9cfb9'); // padding at the top edge
+  rect(60, 47, 6, bottom - 47, '#f3f1ea');
+  rect(64, 47, 2, bottom - 47, '#d9d6cc');
+  px(62, 50, '#e2dfd6');
+  px(61, 54, '#e2dfd6');
+}
+
+// ---------------------------------------------------------------- neck (upper layer)
+
+function paintNeckFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
+  const { rect, px, line } = p;
+  if (f.has('thin-wasted')) {
+    rect(44, 29, 1, 4, t.skinShade); // neck tendons
+    rect(47, 29, 1, 4, t.skinShade);
+    rect(42, 35, 2, 1, t.skin); // collarbones showing
+    rect(48, 35, 2, 1, t.skin);
+  }
+  if (f.has('goiter')) {
+    // smooth swelling across the front of the lower neck
+    rect(42, 29, 8, 1, t.skin);
+    rect(41, 30, 10, 4, t.skin);
+    rect(49, 30, 2, 4, t.skinShade);
+    rect(42, 34, 8, 1, t.skinShade);
+    rect(43, 30, 4, 1, t.skinLight);
+    px(45, 33, t.skinShade); // faint dip between the two lobes
+  }
+  if (f.has('head-tilt')) {
+    // tight neck muscle running from behind the ear down to the breastbone
+    line([[48, 29], [48, 30], [47, 32], [46, 34]], t.skinLight);
+    line([[49, 29], [49, 30], [48, 32], [47, 34]], t.skinDark);
+  }
+  if (f.has('rash-maculopapular')) {
+    dots(p, [[43, 30], [47, 29], [46, 32], [43, 35], [44, 35], [47, 36], [45, 37]], blend(t.skin, '#c84a4a', 0.55));
+  }
+  if (f.has('urticaria')) {
+    paintWelt(p, t, 45, 29);
+    paintWelt(p, t, 44, 35);
+  }
+}
+
+/** cervical-collar: rigid neck brace from under the chin to the collarbones, with a front opening. */
+function paintCollar({ rect }: Painter): void {
+  rect(41, 28, 10, 1, '#a8987a'); // chin rest
+  rect(39, 29, 14, 6, '#ece4cf');
+  rect(38, 31, 16, 4, '#ece4cf');
+  rect(39, 29, 14, 1, '#d8ccb0');
+  rect(50, 29, 3, 6, '#cdbf9e'); // shade on the far side
+  rect(52, 31, 2, 4, '#cdbf9e');
+  rect(38, 35, 16, 1, '#a8987a');
+  rect(44, 31, 4, 2, '#4a4a52'); // front opening
+  rect(38, 32, 1, 2, '#5d7fa8'); // straps
+  rect(53, 32, 1, 2, '#5d7fa8');
+}
+
+// ---------------------------------------------------------------- head extras (upper layer)
+
+/** parotid-swelling: puffy swelling in front of and below both ears. */
+function paintParotids({ rect, px }: Painter, t: Tones): void {
+  rect(37, 21, 1, 7, t.skin); // patient's right
+  rect(36, 23, 1, 3, t.skin);
+  px(38, 27, t.skin);
+  px(37, 23, t.skinLight);
+  rect(54, 21, 1, 7, t.skinShade); // patient's left
+  rect(55, 23, 1, 3, t.skinShade);
+  px(53, 27, t.skinShade);
+  px(55, 25, t.skinDark);
+  rect(37, 18, 1, 3, shade(t.skinShade, -0.1)); // ears pushed out a little
+  rect(54, 18, 1, 3, shade(t.skinShade, -0.1));
+}
+
+/** head-bandage: white gauze wrapped around the head. */
+function paintHeadBandage({ rect, px }: Painter): void {
+  rect(38, 11, 16, 1, WHITE);
+  rect(37, 12, 18, 3, WHITE);
+  rect(37, 14, 18, 1, GAUZE_SHADE);
+  for (let x = 38; x < 54; x += 3) {
+    px(x, 12, GAUZE_SHADE); // gauze weave
+    px(x + 1, 13, GAUZE_SHADE);
+  }
+  rect(55, 13, 1, 3, WHITE); // loose end
+  px(55, 15, GAUZE_SHADE);
+  px(41, 13, '#d9a0a0'); // a little blood showing through
+}
+
+/** face-mask: clear mask over nose and mouth (on the face), reservoir bag and tubing below the chin (on the body). */
+function paintFaceMask(face: Painter, body: Painter): void {
+  const rows: [number, number, number][] = [[20, 44, 47], [21, 43, 48], [22, 42, 49], [23, 41, 50], [24, 41, 50], [25, 41, 50], [26, 41, 50], [27, 42, 49], [28, 43, 48]];
+  for (const [y, x0, x1] of rows) {
+    face.rect(x0, y, x1 - x0 + 1, 1, 'rgba(214, 240, 246, 0.5)'); // see-through plastic
+    face.px(x0, y, '#9fc9d4');
+    face.px(x1, y, '#9fc9d4');
+  }
+  face.rect(44, 20, 4, 1, '#9fc9d4');
+  face.rect(43, 28, 6, 1, '#9fc9d4');
+  face.px(41, 24, '#7d8b96'); // side valves
+  face.px(50, 24, '#7d8b96');
+  face.line([[41, 22], [38, 20]], '#7d8b96'); // elastic strap
+  face.line([[50, 22], [53, 20]], '#7d8b96');
+  // reservoir bag hanging under the chin, oxygen tubing down to the wall outlet
+  body.rect(45, 29, 2, 2, '#9fc9d4');
+  body.rect(43, 31, 6, 1, '#bfe6cf');
+  body.rect(42, 32, 8, 6, '#bfe6cf');
+  body.rect(43, 38, 6, 1, '#a3d3b8');
+  body.rect(48, 32, 2, 6, '#a3d3b8');
+  body.rect(43, 32, 2, 2, '#dcf3e5');
+  body.line([[42, 37], [38, 46], [34, 56]], O2_TUBE);
+}
+
+/** endotracheal-tube: tube taped at the mouth (on the face), ventilator tubing over the shoulder (on the body). */
+function paintBreathingTube(face: Painter, body: Painter): void {
+  face.rect(40, 24, 12, 2, TAPE); // tape over the upper lip and cheeks
+  face.rect(45, 24, 2, 4, TUBE); // tube out of the mouth
+  face.rect(46, 24, 1, 4, TUBE_SHADE);
+  face.rect(44, 28, 4, 2, '#d9e2e8'); // connector
+  face.rect(44, 28, 4, 1, '#4a7fb0');
+  face.line([[47, 26], [50, 29]], '#cfe8f5'); // cuff line and pilot balloon
+  face.px(50, 30, '#7cc4ff');
+  // corrugated ventilator tubing, away over the patient's right shoulder
+  for (let i = 0; i < 8; i++) body.rect(44 - i * 2, 30 + Math.round(i * 0.75), 2, 2, i % 2 ? '#a8c8e8' : '#7fa6cc');
+}
+
+// ---------------------------------------------------------------- face
 
 function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   const { rect, px } = p;
@@ -442,9 +930,38 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(49, 23, 2, 1, red);
     rect(44, 20, 4, 1, red);
   }
+  paintSkinMarks(p, t, f);
 
   // eyes
-  if (unwell) {
+  if (f.has('drowsy') || f.has('endotracheal-tube')) {
+    for (const x of [41, 48]) {
+      rect(x, 16, 3, 1, brow);
+      rect(x, 18, 3, 1, t.skinShade); // closed lids
+      rect(x, 19, 3, 1, blend(t.skinDark, OUT, 0.5)); // lash line
+    }
+  } else if (f.has('ptosis')) {
+    for (const x of [41, 48]) {
+      rect(x, 15, 3, 1, brow); // brows lifted, trying to raise the lids
+      rect(x, 17, 3, 1, t.skinShade); // lids hang over the top half of the eyes
+      rect(x, 18, 3, 1, blend(t.skinShade, OUT, 0.35));
+      rect(x, 19, 3, 1, t.eyeWhite);
+      px(x + 1, 19, OUT);
+    }
+  } else if (f.has('proptosis')) {
+    for (const x of [41, 48]) {
+      rect(x, 15, 3, 1, brow);
+      rect(x, 16, 3, 1, t.skinShade); // lids pulled back
+      rect(x, 17, 3, 3, t.eyeWhite); // wide eyes, white showing above the iris
+      rect(x + 1, 18, 1, 2, OUT);
+    }
+  } else if (f.has('flat-affect')) {
+    for (const x of [41, 48]) {
+      rect(x, 16, 3, 1, brow);
+      rect(x, 17, 3, 2, t.skinShade); // heavy lids, looking down
+      rect(x, 19, 3, 1, t.eyeWhite);
+      px(x + 1, 19, OUT);
+    }
+  } else if (unwell) {
     rect(41, 17, 1, 1, brow); // worried brows: inner ends raised
     rect(42, 17, 1, 1, brow);
     rect(43, 16, 1, 1, brow);
@@ -469,6 +986,16 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(41, 17, 3, 1, t.skinShade);
     rect(48, 17, 3, 1, t.skinShade);
   }
+  if (f.has('periorbital-edema')) {
+    // puffy upper lids and bags under both eyes
+    const lid = f.has('proptosis') ? 16 : 17;
+    const puff = shade(t.skin, 0.22);
+    for (const x of [40, 47]) {
+      rect(x, lid, 5, 1, puff);
+      rect(x, 20, 5, 1, puff);
+      rect(x + 1, 21, 3, 1, t.skinDark);
+    }
+  }
   // nose
   rect(45, 20, 1, 3, t.skinShade);
   rect(45, 23, 2, 1, t.skinDark);
@@ -479,7 +1006,7 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(44, 25, 4, 2, '#4a2222'); // open, breathing hard
     rect(44, 24, 4, 1, t.lips);
     rect(44, 27, 4, 1, t.lips);
-  } else if (unwell) {
+  } else if (unwell || f.has('flat-affect')) {
     rect(44, 25, 4, 1, t.lips);
     px(43, 26, t.lips);
     px(48, 26, t.lips);
@@ -488,11 +1015,42 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     px(43, 24, t.lips);
     px(48, 24, t.lips);
   }
-  if (f.has('dry-mucosa')) {
+  if (f.has('angioedema')) {
+    // swollen lips and puffy cheeks bulging past the outline of the face
+    rect(43, 24, 6, 3, t.lips);
+    px(42, 25, t.lips);
+    px(49, 25, t.lips);
+    rect(43, 25, 6, 1, breathingHard ? '#4a2222' : lipsDark);
+    rect(44, 24, 2, 1, shade(t.lips, 0.25));
+    rect(37, 22, 1, 5, t.skin);
+    rect(54, 22, 1, 5, t.skinShade);
+    px(38, 27, t.skin);
+    px(53, 27, t.skinShade);
+    rect(40, 22, 2, 1, t.skinLight);
+    rect(49, 22, 2, 1, t.skinLight);
+  }
+  if (f.has('dry-mucosa') || f.has('red-cracked-lips')) {
     // dry, cracked lips
     px(45, breathingHard ? 24 : 25, lipsDark);
     px(47, breathingHard ? 27 : 25, lipsDark);
     px(46, breathingHard ? 24 : 26, shade(t.lips, 0.25));
+  }
+  if (f.has('facial-droop-left')) paintFacialDroop(p, t, 'left', breathingHard);
+  if (f.has('facial-droop-right')) paintFacialDroop(p, t, 'right', breathingHard);
+  if (f.has('facial-hair')) {
+    // dark hair on the upper lip and chin
+    const h = blend(blend(brow, '#1d1510', 0.4), t.skin, 0.35);
+    const lipY = breathingHard ? 23 : 24;
+    rect(44, lipY, 4, 1, h);
+    if (!breathingHard) rect(44, 26, 4, 1, blend(h, t.skin, 0.5));
+    rect(breathingHard ? 42 : 43, 27, breathingHard ? 2 : 6, 1, h);
+    if (breathingHard) rect(48, 27, 2, 1, h);
+    rect(43, 28, 6, 1, blend(h, t.skinShade, 0.3));
+  }
+  if (f.has('unkempt')) {
+    // stubble on the upper lip, jaw and chin
+    const stubble = blend(t.skin, brow, 0.35);
+    dots(p, [[43, 24], [48, 24], [40, 25], [51, 25], [39, 26], [41, 26], [50, 26], [52, 26], [40, 27], [42, 27], [44, 27], [46, 27], [48, 27], [50, 27], [43, 28], [47, 28]], stubble);
   }
 
   if (f.has('diaphoresis')) {
@@ -507,6 +1065,45 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     px(44, 30, drop); // on the neck
     px(44, 31, edge);
   }
+  if (f.has('facial-soot')) {
+    // soot around the nostrils and mouth
+    dots(p, [[44, 23], [47, 23]], '#2b2b2b');
+    dots(p, [[44, 22], [47, 22], [43, 23], [42, 25], [49, 25], [45, 26], [46, 27], [41, 24], [50, 23]], blend(t.skin, '#2b2b2b', 0.55));
+  }
+}
+
+/** Spots and shading on the skin of the face: thin-wasted, acne, rash-maculopapular. */
+function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
+  if (f.has('thin-wasted')) {
+    dots(p, [[40, 23], [40, 24], [40, 25], [51, 23], [51, 24], [51, 25], [39, 15], [39, 16]], t.skinShade); // hollow cheeks, temples
+    dots(p, [[52, 15], [52, 16]], t.skinDark);
+    dots(p, [[40, 21], [51, 21]], t.skinLight); // cheekbones
+  }
+  if (f.has('acne')) {
+    dots(p, [[43, 15], [49, 15], [46, 14], [40, 22], [42, 23], [50, 23], [51, 21], [44, 27], [47, 27], [39, 24]], blend(t.skin, '#c0453f', 0.6));
+    dots(p, [[40, 21], [50, 22]], blend(t.skin, '#f4e6c8', 0.5)); // whiteheads
+  }
+  if (f.has('rash-maculopapular')) {
+    dots(p, [[44, 14], [40, 15], [50, 15], [51, 15], [39, 22], [42, 22], [50, 21], [52, 24], [40, 26], [41, 26], [49, 27]], blend(t.skin, '#c84a4a', 0.55));
+  }
+}
+
+/** Facial droop: drawn for the patient's left (viewer's right) and mirrored for the right. */
+function paintFacialDroop({ px }: Painter, t: Tones, side: 'left' | 'right', open: boolean): void {
+  const m = (x: number) => (side === 'left' ? x : 91 - x);
+  if (open) {
+    px(m(47), 24, t.skin);
+    px(m(48), 27, t.lips);
+  } else {
+    px(m(48), 24, t.skin); // no lift on this side
+    px(m(47), 25, t.skin);
+    px(m(47), 26, t.lips); // the corner sags
+    px(m(48), 26, t.lips);
+  }
+  px(m(50), 25, t.skinShade); // the cheek hangs a little lower
+  px(m(50), 26, t.skinShade);
+  px(m(42), 23, t.skinShade); // the other side keeps its smile line
+  px(m(42), 24, t.skinShade);
 }
 
 // ---------------------------------------------------------------- hands
@@ -514,10 +1111,30 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
 function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   const t = tones(a, f);
   for (const x of [26, 60]) {
+    if (limpArm(f, x)) {
+      paintLimpHand(p, t, x);
+      continue;
+    }
     p.rect(x, 58, 6, 3, t.skin);
     p.rect(x, 61, 6, 1, t.fingertips);
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
   }
+}
+
+/** arm-weakness: an open hand hanging limp below the mattress edge, fingers down. */
+function paintLimpHand(p: Painter, t: Tones, x: number): void {
+  const { rect, px } = p;
+  const hx = x === 26 ? 27 : 60;
+  rect(hx, 62, 5, 5, t.skin);
+  rect(x === 26 ? hx : hx + 4, 62, 1, 5, t.skinShade);
+  px(hx + 1, 65, t.skinShade); // gaps between the fingers
+  px(hx + 3, 65, t.skinShade);
+  px(hx + 1, 66, t.skinShade);
+  px(hx + 3, 66, t.skinShade);
+  dots(p, [[hx, 67], [hx + 2, 67], [hx + 4, 67]], t.fingertips);
+  const thumb = x === 26 ? hx + 5 : hx - 1; // thumb on the side toward the body
+  px(thumb, 63, t.skin);
+  px(thumb, 64, t.fingertips);
 }
 
 // ---------------------------------------------------------------- build

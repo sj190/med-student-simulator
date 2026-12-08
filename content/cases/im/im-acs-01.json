@@ -1,0 +1,686 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-acs-01",
+  "status": "draft",
+  "title": "Inferior STEMI with right ventricular infarction",
+  "rotation": "im",
+  "guideline": "ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (2025)",
+  "topics": [
+    {
+      "topicId": "acute-coronary-syndrome",
+      "name": "STEMI: ECG within 10 minutes, recognizing an inferior STEMI, primary PCI within 90 minutes",
+      "level": "step2"
+    },
+    {
+      "topicId": "coronary-artery-anatomy",
+      "name": "Inferior wall, SA and AV nodes and right ventricle supplied by the right coronary artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "right-ventricular-infarction",
+      "name": "Right ventricular infarction: right-sided leads, avoid nitrates and diuretics, give fluids",
+      "level": "step2"
+    },
+    {
+      "topicId": "nitrates",
+      "name": "Nitrates lower preload: dangerous in a preload-dependent right ventricle",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-coronary-syndrome",
+      "name": "Medications after MI: DAPT, high-intensity statin, beta-blocker, ACE inhibitor when EF 40% or less, diabetes or hypertension; eplerenone when EF 40% or less with heart failure or diabetes",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-pericarditis",
+      "name": "Early post-infarction pericarditis: aspirin; avoid other NSAIDs and glucocorticoids",
+      "level": "step2"
+    },
+    {
+      "topicId": "drug-eluting-stents",
+      "name": "Drug-eluting stents block smooth muscle proliferation (neointima); DAPT covers the stent until it is endothelialized",
+      "level": "step1"
+    },
+    {
+      "topicId": "stable-angina",
+      "name": "Stable angina: choosing a stress test when the patient cannot exercise",
+      "level": "step2"
+    },
+    {
+      "topicId": "papillary-muscle-rupture",
+      "name": "Posteromedial papillary muscle rupture after inferior MI",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Rajesh Kapoor",
+    "age": 56,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "It started while I was lifting flour sacks at the bakery. It's a heavy weight in the middle of my chest, and I can't stop sweating.",
+    "afterEncounter": "The pain is gone. My son has already planned evening walks for the two of us."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 56-year-old man is brought to the emergency department by his son 50 minutes after heavy, squeezing pressure began in the center of his chest. He owns a small bakery and was carrying sacks of flour at 5 a.m. when it started. The pressure spreads to his jaw and has not eased with rest. He feels sick to his stomach, vomited once in the car and feels lightheaded.",
+      "For the past 2 months he has had brief chest tightness when walking uphill to the bus stop, always gone within a few minutes of stopping. He thought it was indigestion. He has type 2 diabetes treated with metformin. A pharmacy blood pressure check last year was high, but he never followed up. He has smoked a pack of cigarettes a day for 35 years. His father died suddenly at 61. He takes no other medications and does not use cocaine or other drugs."
+    ],
+    "exam": {
+      "general": "Pale, sweating, anxious. Holds a fist over the middle of his chest.",
+      "cardio": "Slow, regular rhythm. No murmurs or rubs. Blood pressure 102/66 in the right arm and 100/64 in the left. Radial and femoral pulses equal on both sides.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender.",
+      "extremities": "Hands cool and clammy. No leg edema."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 58,
+      "bp": "102/66",
+      "rr": 20,
+      "spo2": 96,
+      "weight": 82
+    },
+    "findings": [
+      "diaphoresis",
+      "pallor",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Serum troponin, with further testing once the result is back",
+          "why": "Troponin should be drawn, but it can still be normal in the first hours of an infarction, and waiting for it delays the one test that identifies a STEMI. Treatment of a STEMI never waits for troponin."
+        },
+        {
+          "text": "Chest X-ray",
+          "why": "A chest film can show pulmonary edema, a pneumothorax or a wide mediastinum, but it cannot show an infarction. It should not come before the ECG."
+        },
+        {
+          "text": "12-lead ECG",
+          "correct": true,
+          "why": "Anyone with chest pain that could be ischemic needs a 12-lead ECG read within 10 minutes of arrival. It separates STEMI, which needs immediate reperfusion, from other acute coronary syndromes and from other causes of chest pain."
+        },
+        {
+          "text": "CT angiography of the chest",
+          "why": "CT angiography looks for aortic dissection or pulmonary embolism. He has pressure-type pain with equal pulses and blood pressures in both arms, so neither is the leading concern, and a scan should not come before a 10-minute ECG."
+        },
+        {
+          "text": "Exercise treadmill stress test",
+          "why": "Stress testing is for stable symptoms. Exercising a patient with ongoing chest pain at rest, which may be an evolving infarction, can extend the infarct or trigger a fatal arrhythmia.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Chest pain that could be ischemic: 12-lead ECG within 10 minutes of arrival. Never wait for troponin to diagnose a STEMI.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 5",
+        "text": [
+          "The ECG is recorded 5 minutes after he arrives. He chews 325 mg of aspirin, blood is drawn and he is placed on a cardiac monitor."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 56. ST elevation of 3 mm in III and 2 mm in II and aVF. ST depression of 2 mm in aVL and 1 mm in I. ST elevation of 1 mm in V1. No Q waves yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute inferior ST-elevation myocardial infarction",
+          "correct": true,
+          "why": "ST elevation in two or more contiguous leads (II, III and aVF) with mirror-image ST depression in I and aVL is an inferior STEMI. ST elevation larger in III than in II, with ST depression in I, points to the right coronary artery. The slow heart rate fits too: the right coronary artery supplies the SA node in most people and the AV node in about 85-90%."
+        },
+        {
+          "text": "Acute pericarditis",
+          "why": "Pericarditis causes widespread concave ST elevation in many territories with PR depression, and no reciprocal ST depression (except in aVR and V1). The pain is sharp and changes with breathing and position. His changes are limited to one territory with reciprocal depression."
+        },
+        {
+          "text": "Non-ST-elevation myocardial infarction",
+          "why": "NSTEMI shows ST depression or T-wave inversion, or no ECG change, with a rising troponin. His ECG meets ST-elevation criteria, which means a blocked artery that needs opening now."
+        },
+        {
+          "text": "Acute aortic dissection",
+          "why": "A dissection can extend into the right coronary artery and cause inferior ST elevation, so it is worth thinking about. Clues would be tearing pain into the back, a pulse or blood pressure difference between the arms, a new aortic regurgitation murmur or a neurologic deficit. He has none of these."
+        },
+        {
+          "text": "Vasospastic (Prinzmetal) angina",
+          "why": "Coronary spasm causes brief episodes of ST elevation at rest, often at night, that resolve within minutes, often with nitroglycerin. His pain has lasted 50 minutes and came on with exertion. Persistent ST elevation must be treated as a blocked artery."
+        }
+      ],
+      "keyPoint": "ST elevation in II, III and aVF with reciprocal depression in I and aVL = inferior STEMI, usually from the right coronary artery (ST elevation in III greater than in II).",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Minute 15",
+        "text": [
+          "The first blood results are back. The hospital has a cardiac catheterization laboratory staffed around the clock. The resident asks for your plan."
+        ],
+        "labs": [
+          {
+            "title": "Cardiac",
+            "values": {
+              "trop": 0.09
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 23,
+              "bun": 18,
+              "cr": 1,
+              "glu": 212,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 10.8,
+              "hgb": 15.1,
+              "hct": 45,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 29
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-reperfusion",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "Which of the following is the most appropriate reperfusion strategy?",
+      "options": [
+        {
+          "text": "Tenecteplase now, then angiography within 24 hours",
+          "why": "Fibrinolysis is the choice when primary PCI cannot be done within 120 minutes of first medical contact; it should then be given within 30 minutes of arrival. Here a cath lab is available within 90 minutes, and PCI opens the artery more reliably with less bleeding into the brain."
+        },
+        {
+          "text": "Admission, serial troponins, angiography within 24 hours",
+          "why": "This is the approach for a stable NSTEMI. A STEMI means a fully blocked artery, and every minute of delay costs heart muscle."
+        },
+        {
+          "text": "Emergency coronary artery bypass grafting",
+          "why": "Emergency bypass surgery is for anatomy PCI cannot treat, failed PCI, or mechanical complications such as papillary muscle or septal rupture. It is not the first reperfusion strategy for a single blocked artery."
+        },
+        {
+          "text": "Primary PCI with a door-to-balloon time under 90 minutes",
+          "correct": true,
+          "why": "Primary PCI is the preferred reperfusion for STEMI when it can be done promptly: within 90 minutes of first medical contact at a PCI-capable hospital (120 minutes if transfer is needed). His symptoms began less than 12 hours ago, so he clearly benefits. Aspirin, a P2Y12 inhibitor and an anticoagulant such as heparin are given around the procedure."
+        },
+        {
+          "text": "Heparin and antiplatelet drugs, then a stress test",
+          "why": "Drugs alone leave the artery blocked. Skipping reperfusion in a STEMI within 12 hours of onset leads to a larger infarct, heart failure and death, and stress testing someone with an evolving infarct is dangerous.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "STEMI within 12 hours of onset: primary PCI within 90 minutes of first medical contact (120 if transferred). If PCI cannot be done within 120 minutes, give a fibrinolytic within 30 minutes of arrival.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 20",
+        "text": [
+          "The cath lab team is called in and expected within 25 minutes. He receives a weight-based bolus of unfractionated heparin; a prasugrel loading dose will be given in the cath lab.",
+          "He still rates his pain 7 out of 10. The nurse has sublingual nitroglycerin ready. You re-examine him with the head of the bed at 45 degrees: his neck veins are distended almost to the angle of the jaw and rise further when he breathes in. His lungs are clear."
+        ],
+        "vitals": {
+          "hr": 56,
+          "bp": "94/60"
+        },
+        "exam": {
+          "cardio": "Slow, regular rhythm. Jugular venous pressure about 12 cm, rising with inspiration. No murmurs or rubs.",
+          "pulm": "Clear to auscultation on both sides, no crackles."
+        },
+        "findings": [
+          "diaphoresis",
+          "pallor",
+          "jvd",
+          "iv-line",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q4-right-sided-leads",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "right-ventricular-infarction",
+      "ask": "The nurse asks whether to give the nitroglycerin. Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Sublingual nitroglycerin now",
+          "why": "Nitroglycerin dilates veins and lowers preload. Inferior STEMI with low blood pressure, distended neck veins and clear lungs suggests right ventricular infarction, where the weak right ventricle depends on filling pressure. A nitrate can cause sudden, severe hypotension. Nitrates are also avoided with a systolic pressure under 90 mmHg or a PDE-5 inhibitor (such as sildenafil) taken in the past 24-48 hours.",
+          "harmful": true
+        },
+        {
+          "text": "Right-sided precordial ECG leads",
+          "correct": true,
+          "why": "Every inferior STEMI should be checked for right ventricular involvement with right-sided leads (V3R-V6R): ST elevation of 1 mm or more in V4R is the most useful sign. His clues are the classic triad of hypotension, raised neck veins and clear lungs, plus ST elevation in V1. It takes a minute with the ECG machine at the bedside and decides whether nitrates must be avoided."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "The neck veins are full because the right ventricle cannot pump blood forward, not because he is overloaded; his lungs are clear. A diuretic lowers preload and would worsen the hypotension.",
+          "harmful": true
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "Echo can show a dilated, poorly moving right ventricle, but it takes longer and is not needed to make this decision. Right-sided leads answer the question faster, and nothing should delay the trip to the cath lab."
+        },
+        {
+          "text": "Repeat troponin in 3 hours",
+          "why": "The STEMI diagnosis is already made on the ECG. A repeat troponin will not tell you whether the right ventricle is involved or whether nitroglycerin is safe."
+        }
+      ],
+      "keyPoint": "Inferior STEMI: get right-sided leads (V4R). Hypotension + raised neck veins + clear lungs = right ventricular infarction until proven otherwise; avoid nitrates and diuretics.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 25",
+        "text": [
+          "Right ventricular involvement is confirmed, and the nitroglycerin is held. A few minutes later he says he feels faint whenever he lifts his head."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "name": "Right-sided ECG (V3R-V6R)",
+            "result": "ST elevation of 1.5 mm in V4R and 1 mm in V5R and V6R. Inferior ST elevation unchanged."
+          }
+        ],
+        "vitals": {
+          "hr": 54,
+          "bp": "84/52",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Pale and sweating. Lightheaded when he raises his head.",
+          "pulm": "Still clear on both sides, no crackles."
+        },
+        "findings": [
+          "diaphoresis",
+          "pallor",
+          "jvd",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-rv-hypotension",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "right-ventricular-infarction",
+      "ask": "Which of the following is the most appropriate next step in management of his hypotension?",
+      "options": [
+        {
+          "text": "Intravenous metoprolol",
+          "why": "Beta-blockers lower heart rate and contractility. In a hypotensive, bradycardic patient with right ventricular infarction they can bring on shock or heart block. Beta-blockers are started later, by mouth, once he is stable.",
+          "harmful": true
+        },
+        {
+          "text": "Dobutamine infusion",
+          "why": "An inotrope such as dobutamine is the next step if hypotension persists after the right ventricle has enough filling. It is not the first step while he still responds to volume."
+        },
+        {
+          "text": "Intravenous nitroglycerin infusion",
+          "why": "Lowering preload is exactly what a failing right ventricle cannot tolerate. A nitrate infusion would worsen the hypotension.",
+          "harmful": true
+        },
+        {
+          "text": "Intra-aortic balloon pump",
+          "why": "A balloon pump helps a failing left ventricle (lower afterload, better coronary filling) and is used for mechanical complications. It does not fix low right ventricular filling, and routine use in shock after MI is not recommended."
+        },
+        {
+          "text": "Intravenous bolus of 0.9% saline",
+          "correct": true,
+          "why": "An infarcted right ventricle is stiff and weak, so it needs higher filling pressure to push enough blood through the lungs to the left heart. With clear lungs, a fluid bolus is the first step. Give it in measured boluses (for example 250-500 mL) and reassess, because overfilling can stretch the right ventricle and push the septum into the left ventricle. The definitive treatment is opening the artery."
+        }
+      ],
+      "keyPoint": "Hypotension in right ventricular infarction: IV fluid boluses first (preload-dependent), then an inotrope if needed, while reperfusion proceeds. Avoid nitrates, diuretics and beta-blockers.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 2",
+        "text": [
+          "A 500 mL bolus of 0.9% saline over 15 minutes raised his blood pressure to 104/66 with his lungs still clear. In the cath lab, through the radial artery at the left wrist, the artery was opened 64 minutes after he walked into the emergency department. He received a 60 mg loading dose of prasugrel. His pain was gone within minutes of the artery opening, and the ST elevation fell by more than half.",
+          "He spent the night in the cardiac care unit with no arrhythmias and no further hypotension. This morning, with a stable blood pressure and heart rate and no heart block, he is taking aspirin 81 mg, prasugrel 10 mg, atorvastatin 80 mg and metoprolol succinate 25 mg daily. The overnight and morning results are back."
+        ],
+        "tests": [
+          {
+            "id": "coronary-angio",
+            "result": "Right-dominant circulation. Proximal right coronary artery 100% blocked by thrombus, before its right ventricular branches. One drug-eluting stent placed, with normal (TIMI 3) flow afterward. Left anterior descending artery 30% narrowing; circumflex artery mild irregularities only."
+          },
+          {
+            "id": "tte",
+            "result": "Left ventricular ejection fraction about 38%. Hypokinesis of the inferior and inferoseptal walls. Right ventricle mildly dilated with mildly reduced function. No left ventricular thrombus. Mitral valve normal, no regurgitation. No pericardial effusion."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 68. Residual ST elevation of 1 mm in III and aVF with early Q waves in III and aVF. Reciprocal changes resolved."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Troponin I (peak, overnight)",
+            "values": {
+              "trop": 38.4
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.4,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 16,
+              "cr": 1,
+              "glu": 148,
+              "ca": 9.1
+            }
+          },
+          {
+            "title": "Fasting lipid panel",
+            "values": {
+              "chol": 232,
+              "ldl": 152,
+              "hdl": 36,
+              "tg": 220
+            }
+          },
+          {
+            "title": "Hemoglobin A1c",
+            "values": {
+              "a1c": 7.6
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 68,
+          "bp": "122/76",
+          "rr": 14,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Comfortable, sitting up and talking.",
+          "cardio": "Regular rhythm, no murmurs or rubs. Jugular venous pressure about 7 cm.",
+          "extremities": "Left wrist dressing dry, radial pulse strong. Hands warm."
+        },
+        "findings": [
+          "forearm-bandage",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-post-mi-drug",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "He is taking aspirin, prasugrel, atorvastatin 80 mg and metoprolol succinate. Which of the following is the most appropriate addition to his regimen?",
+      "options": [
+        {
+          "text": "Warfarin",
+          "why": "Anticoagulation on top of dual antiplatelet therapy is for a separate indication such as atrial fibrillation or a left ventricular thrombus. He has neither, so warfarin would only add serious bleeding risk.",
+          "harmful": true
+        },
+        {
+          "text": "Isosorbide mononitrate",
+          "why": "Long-acting nitrates relieve angina but do not lower death or reinfarction after MI. He has no chest pain now that the artery is open."
+        },
+        {
+          "text": "Lisinopril",
+          "correct": true,
+          "why": "ACE inhibitors lower death and heart failure after MI by limiting harmful remodeling of the left ventricle. They are clearly indicated with an ejection fraction of 40% or less, diabetes, hypertension or chronic kidney disease: his ejection fraction is 38% and he has diabetes (and a possible untreated high blood pressure). Start a low dose once blood pressure is stable, raise it as tolerated, and check potassium and creatinine. An ARB is used if an ACE inhibitor causes cough."
+        },
+        {
+          "text": "Immediate-release nifedipine",
+          "why": "Short-acting dihydropyridines cause abrupt vasodilation and a reflex rise in heart rate, which increases cardiac oxygen demand. They have been linked to higher mortality in acute coronary syndromes.",
+          "harmful": true
+        },
+        {
+          "text": "Digoxin",
+          "why": "Digoxin can ease heart failure symptoms or slow atrial fibrillation, but it does not improve survival after MI. He has neither indication."
+        }
+      ],
+      "keyPoint": "After MI: aspirin + a P2Y12 inhibitor (12 months), high-intensity statin, beta-blocker, and an ACE inhibitor (ARB if intolerant) when EF is 40% or less or with diabetes, hypertension or CKD. Then add a mineralocorticoid antagonist (eplerenone) if EF is 40% or less with heart failure or diabetes.",
+      "reveal": {
+        "time": "The next day",
+        "at": "Day 3",
+        "text": [
+          "Lisinopril 2.5 mg daily was started. Early on day 3 he calls the nurse for a new pain on the left side of his chest. It is sharp, worse when he lies flat or takes a deep breath, and eases when he sits up and leans forward. He says it feels nothing like the pressure he had on arrival."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 86,
+          "bp": "118/72",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Sitting up and leaning forward, uncomfortable.",
+          "cardio": "Scratchy, three-part rub at the left lower sternal border, loudest when he leans forward. No new murmur. Jugular venous pressure about 7 cm."
+        },
+        "labs": [
+          {
+            "title": "Troponin I",
+            "values": {
+              "trop": 21.6
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 14.6,
+              "hct": 43,
+              "plt": 236
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 84. Q waves and inverted T waves in III and aVF, as expected after the infarct. New PR depression in II, aVF and V4-V6. No new ST elevation compared with yesterday."
+          },
+          {
+            "id": "tte",
+            "result": "Small pericardial effusion with no signs of tamponade. Wall motion and ejection fraction (about 38%) unchanged from yesterday. Mitral valve normal, no regurgitation. Ventricular septum intact."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-post-mi-pericarditis",
+      "kind": "complication",
+      "level": "step2",
+      "topicId": "acute-pericarditis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Ibuprofen 600 mg three times daily",
+          "why": "NSAIDs other than aspirin are avoided early after MI: they impair healing of the infarct scar, which raises the risk of wall thinning and rupture, and they increase further cardiovascular events.",
+          "harmful": true
+        },
+        {
+          "text": "High-dose aspirin for 1-2 weeks",
+          "correct": true,
+          "why": "This is early post-infarction pericarditis: inflammation of the pericardium over a full-thickness infarct, usually 1-3 days after MI, with pleuritic, positional pain, a rub, PR depression and a small effusion. Aspirin is the preferred anti-inflammatory after MI because it also protects the coronaries; give it in divided doses (for example 650 mg every 8 hours) with stomach protection, then taper back to 81 mg. His P2Y12 inhibitor matters here: aspirin above 100 mg a day weakens ticagrelor, but not prasugrel (prasugrel is avoided after a stroke or TIA). It differs from Dressler syndrome, an autoimmune pericarditis that appears weeks later."
+        },
+        {
+          "text": "Prednisone 40 mg daily",
+          "why": "Glucocorticoids early after MI slow scar formation and have been linked to thinning and rupture of the ventricular wall. In pericarditis they also make recurrence more likely.",
+          "harmful": true
+        },
+        {
+          "text": "Urgent repeat coronary angiography",
+          "why": "Stent thrombosis would cause new pressure-type pain with new ST elevation and a rising troponin. His pain is sharp and positional, there is no new ST elevation, and the troponin is falling from its peak."
+        },
+        {
+          "text": "Intravenous heparin infusion",
+          "why": "Nothing here calls for full anticoagulation, and anticoagulation in pericarditis risks bleeding into the pericardial sac, which can cause tamponade."
+        }
+      ],
+      "keyPoint": "Sharp, positional chest pain with a rub 1-3 days after MI = early post-infarction pericarditis: treat with aspirin. Avoid other NSAIDs and glucocorticoids early after MI.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 5",
+        "text": [
+          "He took aspirin 650 mg every 8 hours with pantoprazole. The pain eased within a day, the rub was gone by day 5, and the aspirin will be tapered back to 81 mg over the next 2 weeks.",
+          "He goes home on aspirin and prasugrel together for 12 months, atorvastatin 80 mg with a lipid recheck in 4-8 weeks, metoprolol succinate, lisinopril, eplerenone 25 mg (added on day 4 for an ejection fraction of 38% with diabetes; potassium 4.5, creatinine 1.0) with potassium and creatinine checked within 1 week, his metformin plus empagliflozin for diabetes with heart disease, and sublingual nitroglycerin for any chest pain. He is referred to cardiac rehabilitation and starts varenicline to stop smoking. A repeat echocardiogram about 3 months after the stent will show whether his ejection fraction has recovered; if it stays at 35% or less, a defibrillator will be considered."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 64,
+          "bp": "116/72",
+          "rr": 14
+        },
+        "exam": {
+          "general": "Comfortable, walking the hallway without symptoms.",
+          "cardio": "Regular rhythm. No rub or murmur."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Kapoor to Dr. Hale: a 56-year-old baker who smokes and has diabetes, with an inferior STEMI and right ventricular infarction, treated with fluids and a stent in the right coronary artery, whose course was complicated by early post-infarction pericarditis.",
+    "questions": [
+      {
+        "id": "p1-drug-eluting-stent",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "drug-eluting-stents",
+        "lead": "Let's talk about the stent itself.",
+        "ask": "The stent in his right coronary artery slowly releases everolimus over several months. Which of the following processes does this drug mainly prevent?",
+        "options": [
+          {
+            "text": "Platelet aggregation on the stent struts",
+            "why": "Everolimus has no antiplatelet effect. Clotting on the stent is prevented by aspirin plus a P2Y12 inhibitor, which is why dual antiplatelet therapy is essential after stenting."
+          },
+          {
+            "text": "Smooth muscle proliferation forming neointima in the stent",
+            "correct": true,
+            "why": "The stent injures the artery wall, and smooth muscle cells migrate and multiply inside it, laying down matrix (neointimal hyperplasia). This in-stent restenosis causes angina to return months later. Everolimus and sirolimus inhibit mTOR and stop cells moving from G1 to S phase; paclitaxel, used in older stents, stabilizes microtubules. The trade-off is slower endothelial coverage of the struts, which keeps them exposed to platelets longer."
+          },
+          {
+            "text": "Oxidation of LDL in the remaining plaque",
+            "why": "The drug acts locally on cell division in the stented segment. Lowering LDL and stabilizing plaque throughout the coronary tree is the job of the high-intensity statin."
+          },
+          {
+            "text": "Spasm of the stented coronary segment",
+            "why": "Coronary spasm is treated with calcium channel blockers and nitrates. Antiproliferative drugs do not relax vascular smooth muscle."
+          },
+          {
+            "text": "Elastic recoil of the artery after balloon inflation",
+            "why": "Immediate recoil is what the metal scaffold itself prevents, which is why stents replaced balloon angioplasty alone. The drug coating targets the slower healing response over the following months."
+          }
+        ],
+        "keyPoint": "Drug-eluting stents release antiproliferative drugs (everolimus or sirolimus: mTOR inhibitors; paclitaxel: microtubule stabilizer) that prevent neointimal hyperplasia (in-stent restenosis). Stent thrombosis is prevented by dual antiplatelet therapy."
+      },
+      {
+        "id": "p2-stable-angina-test",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "stable-angina",
+        "lead": "He had two months of exertional chest tightness before this. Here is a different patient with the same story.",
+        "ask": "A 63-year-old woman has 3 months of chest pressure when she climbs stairs, which goes away within 5 minutes of rest. She cannot walk on a treadmill because of severe knee osteoarthritis. Her resting ECG is normal. Which of the following is the most appropriate test?",
+        "options": [
+          {
+            "text": "Exercise treadmill ECG test",
+            "why": "A good first test when the patient can exercise to a useful workload and the resting ECG can be read. She cannot exercise, so the test would be inconclusive."
+          },
+          {
+            "text": "Invasive coronary angiography",
+            "why": "Invasive angiography is for acute coronary syndromes, high-risk findings on noninvasive testing, or angina that persists despite full medical therapy. It is not the first test for stable symptoms."
+          },
+          {
+            "text": "Resting transthoracic echocardiogram",
+            "why": "A resting echo shows pump function and valves, but a coronary narrowing that only limits flow during exertion leaves the heart normal at rest. It does not test for inducible ischemia."
+          },
+          {
+            "text": "Coronary artery calcium score",
+            "why": "A calcium score helps estimate risk in people without symptoms. It shows calcified plaque, not whether a narrowing causes ischemia, so it cannot explain her symptoms."
+          },
+          {
+            "text": "Pharmacologic stress test with myocardial perfusion imaging",
+            "correct": true,
+            "why": "When a patient cannot exercise, stress is created with drugs: a vasodilator such as regadenoson or adenosine with nuclear perfusion imaging, or dobutamine with echocardiography. Imaging is also needed when the resting ECG cannot be read for ischemia (left bundle branch block, paced rhythm, digoxin, marked baseline ST changes). Coronary CT angiography is an equally accepted first test in current guidelines for intermediate- to high-risk stable chest pain."
+          }
+        ],
+        "keyPoint": "Stable angina testing: can exercise and readable ECG -> exercise ECG; abnormal resting ECG -> exercise with imaging; cannot exercise -> pharmacologic stress (regadenoson or adenosine perfusion imaging, or dobutamine echo). Coronary CT angiography is an accepted alternative first test."
+      },
+      {
+        "id": "p3-papillary-muscle",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "papillary-muscle-rupture",
+        "lead": "Last one: a complication he was lucky to avoid.",
+        "ask": "Suppose that on day 4 he had suddenly become very short of breath, with crackles at both lung bases and a new holosystolic murmur at the apex radiating to the axilla. Which of the following structures most likely failed?",
+        "options": [
+          {
+            "text": "Posteromedial papillary muscle",
+            "correct": true,
+            "why": "The posteromedial papillary muscle usually has a single blood supply from the posterior descending artery, a branch of the right coronary artery in right-dominant hearts, so it is the one that ruptures after an inferior MI. Rupture causes sudden severe mitral regurgitation and pulmonary edema, typically 2-7 days after the infarct. Diagnose with echo and treat with afterload reduction, mechanical support as a bridge, and urgent surgery."
+          },
+          {
+            "text": "Anterolateral papillary muscle",
+            "why": "The anterolateral papillary muscle has a dual blood supply from the left anterior descending and circumflex arteries, so it rarely ruptures, and not after a right coronary occlusion."
+          },
+          {
+            "text": "Interventricular septum",
+            "why": "A septal rupture also causes a new holosystolic murmur and acute heart failure, but the murmur is loudest at the left lower sternal border, often with a thrill, and right heart blood shows a step-up in oxygen saturation. An apical murmur radiating to the axilla is mitral."
+          },
+          {
+            "text": "Left ventricular free wall",
+            "why": "Free wall rupture bleeds into the pericardium and causes tamponade: hypotension, raised neck veins, muffled heart sounds and often sudden death. It does not cause a new murmur."
+          },
+          {
+            "text": "Wall of a left ventricular aneurysm",
+            "why": "A ventricular aneurysm forms weeks to months after MI and causes heart failure, arrhythmias or a clot that can embolize, often with persistent ST elevation. Its fibrous wall rarely ruptures, and it does not produce a sudden apical holosystolic murmur."
+          }
+        ],
+        "keyPoint": "After an inferior MI, sudden pulmonary edema with a new apical holosystolic murmur = posteromedial papillary muscle rupture (single supply from the posterior descending artery), usually 2-7 days after the infarct."
+      }
+    ]
+  }
+}

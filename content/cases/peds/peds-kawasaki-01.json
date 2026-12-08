@@ -1,0 +1,722 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-kawasaki-01",
+  "status": "draft",
+  "title": "Kawasaki disease after five days of fever",
+  "rotation": "peds",
+  "guideline": "AHA scientific statement: Update on diagnosis and management of Kawasaki disease (2024); ACIP General Best Practice Guidelines for Immunization (spacing of live vaccines after immune globulin)",
+  "topics": [
+    {
+      "topicId": "kawasaki-disease",
+      "name": "Kawasaki disease: clinical criteria, incomplete Kawasaki disease, echocardiography, IVIG + aspirin, IVIG resistance, aspirin step-down",
+      "level": "step2"
+    },
+    {
+      "topicId": "kawasaki-disease",
+      "name": "Kawasaki disease as a medium-vessel vasculitis that damages the coronary artery wall",
+      "level": "step1"
+    },
+    {
+      "topicId": "scarlet-fever",
+      "name": "Scarlet fever, measles, adenovirus and Stevens-Johnson syndrome as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "reactive-thrombocytosis",
+      "name": "Thrombocytosis in the subacute phase (weeks 2-3); ESR raised by IVIG itself",
+      "level": "step2"
+    },
+    {
+      "topicId": "childhood-immunizations",
+      "name": "Delay measles- and varicella-containing vaccines 11 months after high-dose IVIG; inactivated, not live, influenza vaccine while on aspirin",
+      "level": "step2"
+    },
+    {
+      "topicId": "toxic-shock-syndrome",
+      "name": "Toxic shock syndrome as a Kawasaki lookalike; superantigen mechanism",
+      "level": "step2"
+    },
+    {
+      "topicId": "reye-syndrome",
+      "name": "Reye syndrome: aspirin plus influenza or varicella; mitochondrial injury with microvesicular fatty liver",
+      "level": "step1"
+    },
+    {
+      "topicId": "arachidonic-acid-metabolism",
+      "name": "Aspirin irreversibly acetylates platelet COX-1; ibuprofen blocks this effect",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Kenji Watanabe",
+    "age": 3,
+    "sex": "M",
+    "weightKg": 14,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "His mother: Five days now and the fever keeps coming back. This morning he wouldn't stand up, and his hands are so puffy he can't hold his cup. (Kenji, from her lap:) Feet hurt.",
+    "afterEncounter": "His mother: He asked for rice this morning, the first time all week he has wanted to eat. His grandmother cried when he walked to her."
+  },
+  "opening": {
+    "time": "Day 5 of fever",
+    "at": "Day 5",
+    "text": [
+      "A 3-year-old boy is brought to the emergency department by his mother because of fever for 5 days. The fever reaches 39.5-40.0 C every day and returns within a few hours of acetaminophen or ibuprofen. Two days ago an urgent care clinic found a negative rapid strep test and diagnosed a viral illness. Since then both of his eyes have turned red without any discharge, his lips have cracked and bled, and a rash has spread over his trunk and diaper area. This morning his hands and feet were swollen and he refused to walk.",
+      "He has had no cough, runny nose, vomiting or diarrhea. He goes to preschool three mornings a week, and his grandmother looks after him in the afternoons while his mother works at a print shop. His immunizations are up to date, including the first doses of the measles-mumps-rubella and varicella vaccines at 12 months. He takes no medicines other than the fever reducers and has no drug allergies. There has been no travel and no new foods, soaps or medicines."
+    ],
+    "exam": {
+      "general": "Very irritable; cries when moved and settles only briefly in his mother's arms. Drinking poorly.",
+      "heent": "Both conjunctivae are red with no discharge; the redness spares the narrow ring around each iris. Lips bright red, dry and cracked with small fissures. Tongue red with prominent papillae. Throat diffusely red without exudate or tonsillar swelling. No white spots on the inner cheeks.",
+      "lymph": "One firm, slightly tender node, 2 cm across, in the left anterior neck. No other enlarged nodes.",
+      "cardio": "Tachycardic, regular rhythm, soft systolic flow murmur. Capillary refill 2 seconds.",
+      "pulm": "Clear on both sides. No increased work of breathing.",
+      "abdomen": "Soft, not tender. No enlarged liver or spleen.",
+      "skin": "Blanching red macules and papules over the trunk, more confluent in the groin, with early peeling of the skin in the diaper area. No vesicles, blisters, petechiae or target lesions.",
+      "extremities": "Hands and feet swollen and firm; palms and soles bright red. Will not bear weight. No joint effusions.",
+      "neuro": "Irritable but alert. Neck supple. Moves all limbs."
+    },
+    "vitals": {
+      "temp": 39.7,
+      "hr": 162,
+      "bp": "92/54",
+      "rr": 30,
+      "spo2": 98,
+      "weight": 14
+    },
+    "findings": [
+      "conjunctival-injection",
+      "red-cracked-lips",
+      "rash-maculopapular",
+      "neck-lymph-nodes",
+      "flushing"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "kawasaki-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Scarlet fever",
+          "why": "Scarlet fever follows group A streptococcal pharyngitis and gives a rough, sandpaper-like rash and a red tongue. It does not cause red eyes, cracked bleeding lips or swollen hands and feet, and it is uncommon under age 5. His rapid strep test was negative."
+        },
+        {
+          "text": "Measles",
+          "why": "Measles begins with cough, runny nose and red eyes, then a rash that starts on the face and spreads downward; white spots may appear on the inner cheeks. He has no cough or runny nose, no spots, the rash started on his trunk, and he has had a dose of measles vaccine."
+        },
+        {
+          "text": "Kawasaki disease",
+          "correct": true,
+          "why": "He has fever for 5 days plus all 5 principal features: red eyes without discharge that spare the rim around the iris, changes of the lips and mouth (red cracked lips, red tongue, red throat), a rash that is worse in the groin, red swollen hands and feet, and one neck node of 1.5 cm or more. Fever for 5 days with at least 4 of the 5 features is complete Kawasaki disease. With only 2-3 features and persistent fever, check CRP and ESR (incomplete Kawasaki disease, more common in infants)."
+        },
+        {
+          "text": "Adenovirus infection",
+          "why": "Adenovirus causes fever, sore throat and red eyes and can look like Kawasaki disease, but the conjunctivitis usually has discharge, there are often cold symptoms, and it does not cause cracked lips or swollen, red hands and feet."
+        },
+        {
+          "text": "Stevens-Johnson syndrome",
+          "why": "Usually triggered by a drug or by Mycoplasma. It causes painful blisters, skin sloughing and erosions of the mouth and eyes with crusting. His lips are cracked and red but not ulcerated, and his rash has no blisters or target lesions."
+        }
+      ],
+      "keyPoint": "Kawasaki disease: fever for 5 days or more plus 4 of 5 features (eyes red without discharge, lip and mouth changes, rash, red swollen hands and feet, a neck node of 1.5 cm or more). Fewer features with persistent fever: check CRP and ESR; if CRP is 3.0 mg/dL or more or ESR 40 mm/h or more, treat as incomplete Kawasaki disease when 3 or more supplementary labs are abnormal (low albumin, anemia, high ALT, high WBC, urine WBCs, platelets 450,000 or more after day 7) or the echocardiogram is abnormal.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 5",
+        "text": [
+          "The first results are back. Blood and urine cultures are pending. The throat culture from the urgent care visit grew no group A streptococcus."
+        ],
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 18.4,
+              "hgb": 10.4,
+              "hct": 31,
+              "mcv": 78,
+              "plt": 412,
+              "neut": 74,
+              "bands": 6,
+              "lymph": 14,
+              "mono": 5,
+              "eos": 1
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 4.1,
+              "cl": 100,
+              "hco3": 21,
+              "bun": 12,
+              "cr": 0.3,
+              "glu": 98,
+              "ca": 9,
+              "tp": 6.4,
+              "alb": 2.9,
+              "ast": 54,
+              "alt": 96,
+              "alp": 210,
+              "tbili": 0.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 82,
+              "crp": 11.2
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.026,
+              "ua-protein": "Trace",
+              "ua-le": "Trace",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "15-20 /hpf",
+              "ua-rbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "findings": [
+          "conjunctival-injection",
+          "red-cracked-lips",
+          "rash-maculopapular",
+          "neck-lymph-nodes",
+          "flushing",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-echo",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "kawasaki-disease",
+      "ask": "Which of the following is the most appropriate test to evaluate for the most serious complication of his illness?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiogram",
+          "correct": true,
+          "why": "The feared complication is coronary artery aneurysm. Echocardiography measures each coronary artery and reports it as a Z-score for body size, and it also shows ventricular function, valve leaks and pericardial effusion. It is done at diagnosis, along with an ECG, but it must not delay treatment. It is repeated 1-2 weeks and 4-6 weeks after treatment."
+        },
+        {
+          "text": "CT coronary angiography",
+          "why": "It needs contrast, radiation and usually sedation in a toddler. It is kept for later follow-up of large or complex aneurysms that echocardiography cannot see well."
+        },
+        {
+          "text": "Cardiac catheterization with angiography",
+          "why": "Invasive and not needed at diagnosis. Angiography is used months later in children with large aneurysms to look for narrowing or signs of ischemia."
+        },
+        {
+          "text": "Serum troponin and BNP levels",
+          "why": "These can suggest myocarditis or strain on the heart, but they say nothing about the size of the coronary arteries."
+        },
+        {
+          "text": "Antistreptolysin O titer",
+          "why": "Shows a recent group A streptococcal infection, which supports acute rheumatic fever. It does not evaluate the coronary arteries."
+        }
+      ],
+      "keyPoint": "In Kawasaki disease, get an echocardiogram (and ECG) at diagnosis to measure the coronary arteries, then repeat it 1-2 weeks and 4-6 weeks after treatment. Do not delay treatment waiting for it.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 5",
+        "text": [
+          "Pediatric cardiology performs the echocardiogram at the bedside. The blood and urine cultures show no growth so far."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 148. PR interval 0.13 s, normal for age. Normal QRS and QT intervals. No ST-segment or T-wave changes."
+          },
+          {
+            "id": "tte",
+            "result": "Left main coronary artery 2.7 mm (Z-score +1.3). Proximal left anterior descending artery 2.3 mm (Z-score +2.2) with bright walls; no aneurysm. Right coronary artery 2.1 mm (Z-score +1.0). Normal left ventricular size and function, ejection fraction 64%. Trivial mitral regurgitation. Small pericardial effusion without signs of tamponade. Impression: dilation of the left anterior descending artery (Z-score 2 to under 2.5)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-ivig-aspirin",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "kawasaki-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous methylprednisolone without other therapy",
+          "why": "Corticosteroids are added to IVIG for children at high risk of aneurysms (coronary Z-score of 2.5 or more at diagnosis, age under 6 months, or shock) or used when IVIG fails. They do not replace IVIG as first-line treatment."
+        },
+        {
+          "text": "Intravenous ceftriaxone plus vancomycin",
+          "why": "Nothing points to a bacterial infection: the strep culture is negative, the urine white cells are a known Kawasaki finding, and the other cultures show no growth. Antibiotics do nothing to protect the coronary arteries."
+        },
+        {
+          "text": "Ibuprofen and a repeat echocardiogram in 1 week",
+          "harmful": true,
+          "why": "Waiting lets the arteritis keep damaging the coronary arteries. Treatment works best within the first 10 days of fever, and he is already on day 5 with a dilated artery. Ibuprofen also blocks the antiplatelet effect of aspirin."
+        },
+        {
+          "text": "Intravenous immune globulin plus oral aspirin",
+          "correct": true,
+          "why": "IVIG 2 g/kg as a single infusion over 10-12 hours, given within the first 10 days of fever, lowers the rate of coronary aneurysms from about 25% to about 4%. Aspirin is given with it at a moderate (30-50 mg/kg per day) or high (80-100 mg/kg per day) dose. He has none of the high-risk features used in US guidelines (coronary Z-score of 2.5 or more, age under 6 months, or shock), so steroids are not added."
+        },
+        {
+          "text": "Low-dose oral aspirin without other therapy",
+          "why": "Low-dose aspirin prevents clots but does not treat the vasculitis. Without IVIG the risk of aneurysms stays high."
+        }
+      ],
+      "keyPoint": "Kawasaki disease: IVIG 2 g/kg over 10-12 hours plus aspirin, ideally within the first 10 days of fever. Still treat after day 10 if fever or inflammation persists or the coronaries are abnormal.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 6",
+        "text": [
+          "IVIG 2 g/kg (28 g) ran over 12 hours, from the afternoon of day 5 until 3 a.m., with no reaction, and he started aspirin 20 mg/kg every 6 hours (80 mg/kg per day). His last fever, 38.6 C, was early in the infusion. This morning he is calmer and drinking well. His eyes are less red and his hands and feet less swollen."
+        ],
+        "vitals": {
+          "temp": 37.3,
+          "hr": 116,
+          "bp": "96/58",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Calmer, sitting up and drinking from a cup.",
+          "extremities": "Swelling of the hands and feet improving. Palms and soles still pink."
+        },
+        "findings": [
+          "conjunctival-injection",
+          "red-cracked-lips",
+          "rash-maculopapular",
+          "neck-lymph-nodes",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-vasculitis-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "kawasaki-disease",
+      "ask": "His echocardiogram showed a dilated left anterior descending artery. Which of the following best describes the process that injures his coronary arteries?",
+      "options": [
+        {
+          "text": "Immune-complex inflammation of capillaries and small venules",
+          "why": "This is small-vessel vasculitis such as IgA vasculitis (Henoch-Schonlein purpura), which causes palpable purpura, joint pain, belly pain and kidney involvement, not coronary aneurysms."
+        },
+        {
+          "text": "Inflammation of medium-sized muscular arteries that damages the wall",
+          "correct": true,
+          "why": "Kawasaki disease is a medium-vessel vasculitis with a strong preference for the coronary arteries. In the first 2 weeks, a neutrophil-rich necrotizing arteritis destroys the intima, the internal elastic lamina and the media, so the weakened wall bulges into an aneurysm. Later, chronic inflammation and scarring of the lumen can narrow the artery. Polyarteritis nodosa is the other classic medium-vessel vasculitis."
+        },
+        {
+          "text": "Granulomatous inflammation of the aorta and its main branches",
+          "why": "This is large-vessel vasculitis: Takayasu arteritis in young women, or giant cell arteritis in adults over 50. Neither fits a 3-year-old with mucocutaneous findings."
+        },
+        {
+          "text": "Lipid-laden plaque building up within the arterial intima",
+          "why": "Atherosclerosis takes decades and causes narrowing, not acute dilation in a toddler."
+        },
+        {
+          "text": "Loss of elastic fibers in the media from a fibrillin defect",
+          "why": "This is cystic medial degeneration in Marfan syndrome, which dilates the aortic root, not the coronary arteries, and has no fever or rash."
+        }
+      ],
+      "keyPoint": "Kawasaki disease is a medium-vessel vasculitis: necrotizing arteritis of the coronary arteries destroys the wall and causes aneurysms, which can later clot or narrow.",
+      "reveal": {
+        "time": "The next evening",
+        "at": "Day 7",
+        "text": [
+          "He had no fever for almost two days. Then, in the evening, about 40 hours after the IVIG infusion ended, his temperature climbs to 39.4 C, and it is still 39.0 C four hours later despite acetaminophen. His eyes are red again and he is irritable. Blood and urine cultures show no growth at 48 hours."
+        ],
+        "vitals": {
+          "temp": 39.4,
+          "hr": 156,
+          "bp": "94/56",
+          "rr": 28
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 14.6,
+              "hgb": 9.9,
+              "hct": 30,
+              "plt": 486
+            }
+          },
+          {
+            "title": "Chemistry and inflammatory markers",
+            "values": {
+              "na": 134,
+              "alb": 2.7,
+              "ast": 46,
+              "alt": 74,
+              "crp": 8.1
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "No growth at 48 hours",
+              "ucx": "No growth at 48 hours"
+            }
+          }
+        ],
+        "exam": {
+          "general": "Irritable again, crying when examined.",
+          "heent": "Conjunctivae red again without discharge. Lips red and cracked."
+        },
+        "findings": [
+          "conjunctival-injection",
+          "red-cracked-lips",
+          "rash-maculopapular",
+          "neck-lymph-nodes",
+          "flushing",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-ivig-resistance",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "kawasaki-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous vancomycin plus ceftriaxone",
+          "why": "His cultures are negative and the returning fever comes with the same Kawasaki features. This is ongoing vasculitis, not a new bacterial infection."
+        },
+        {
+          "text": "Replace aspirin with scheduled ibuprofen",
+          "why": "Ibuprofen does not treat the vasculitis, and once he moves to low-dose aspirin it would block aspirin's antiplatelet effect."
+        },
+        {
+          "text": "Continue current treatment and recheck in 1 week",
+          "harmful": true,
+          "why": "Fever that returns 36 hours or more after IVIG means the inflammation is not controlled, and these children have a higher risk of coronary aneurysms. Waiting a week leaves the arteries exposed."
+        },
+        {
+          "text": "Intravenous cyclophosphamide",
+          "why": "A toxic drug kept for the rare child who fails several rounds of treatment. It is not the next step after a first IVIG dose fails."
+        },
+        {
+          "text": "A second infusion of intravenous immune globulin",
+          "correct": true,
+          "why": "Persistent or returning fever 36 hours or more after the end of the IVIG infusion defines IVIG resistance, seen in about 10-20% of children. The usual next step is a second dose of IVIG 2 g/kg. High-dose corticosteroids or infliximab are acceptable alternatives. Aspirin continues."
+        }
+      ],
+      "keyPoint": "Fever 36 hours or more after the IVIG infusion ends = IVIG-resistant Kawasaki disease: give a second dose of IVIG 2 g/kg (or steroids or infliximab). These children have a higher aneurysm risk.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 10",
+        "text": [
+          "A second IVIG infusion of 2 g/kg ran overnight on day 7. His last fever was early on day 8, and he has now been without fever for more than 48 hours. He is eating, playing and walking the hallway with his grandmother. He is still taking aspirin 80 mg/kg per day. The team is planning discharge and reviews this morning's results."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 108,
+          "bp": "98/60",
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 10.4,
+              "hgb": 9.8,
+              "hct": 29,
+              "plt": 624
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 96,
+              "crp": 1.6
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "alb": 3.2,
+              "alt": 38
+            }
+          }
+        ],
+        "exam": {
+          "general": "Playful and interactive.",
+          "heent": "Conjunctivae clear. Lips healing, still dry.",
+          "lymph": "The left neck node is now under 1 cm.",
+          "skin": "Rash has faded.",
+          "extremities": "Swelling of the hands and feet has resolved. Walks without a limp."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-aspirin-step-down",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "kawasaki-disease",
+      "ask": "Which of the following is the most appropriate change to his treatment before discharge?",
+      "options": [
+        {
+          "text": "Stop aspirin because the fever has resolved",
+          "why": "Low-dose aspirin is continued after the fever ends to prevent clots in inflamed coronary arteries, especially while the platelet count climbs. It stops only once the 4-6 week echocardiogram shows normal coronaries."
+        },
+        {
+          "text": "Add clopidogrel because of the rising platelet count",
+          "why": "A platelet count that rises in weeks 2-3 is the expected subacute phase of Kawasaki disease and settles by itself. A second antiplatelet drug is reserved for some children with larger aneurysms, not for dilation only."
+        },
+        {
+          "text": "Lower aspirin to a low antiplatelet dose and continue it",
+          "correct": true,
+          "why": "After 48-72 hours without fever, aspirin is lowered to 3-5 mg/kg once a day, a dose that blocks platelet thromboxane but is too low to reduce inflammation. It continues until the echocardiogram 4-6 weeks after onset is normal. Children with aneurysms stay on it longer. His platelet count is rising as expected in the subacute phase."
+        },
+        {
+          "text": "Give a third dose of IVIG because the ESR has risen",
+          "why": "IVIG itself raises the ESR by adding large amounts of protein to the blood, so the ESR cannot be used to judge activity after IVIG. His CRP has fallen from 11.2 to 1.6 and he has no fever, so the inflammation is settling."
+        },
+        {
+          "text": "Start warfarin in addition to aspirin",
+          "why": "Anticoagulation plus low-dose aspirin is used for giant aneurysms (Z-score of 10 or more, or 8 mm or larger). His only finding was mild dilation."
+        }
+      ],
+      "keyPoint": "Once fever has been gone 48-72 hours, lower aspirin to 3-5 mg/kg per day until the 4-6 week echocardiogram is normal. Thrombocytosis in weeks 2-3 is expected; after IVIG follow the CRP, not the ESR.",
+      "reveal": {
+        "time": "6 days later",
+        "at": "Day 16",
+        "text": [
+          "Kenji went home on day 10 on low-dose aspirin, 3-5 mg/kg once a day. He has had no fever at home. At his cardiology clinic visit his mother shows you the skin peeling from the tips of his fingers and toes, starting just under the nails.",
+          "She asks about his vaccines. His 4-year checkup is in 2 months, when his second measles-mumps-rubella and varicella doses would be due, and he has not had an influenza vaccine this season."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 102,
+          "bp": "98/62",
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 8.9,
+              "hgb": 10.6,
+              "hct": 32,
+              "plt": 782
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 54,
+              "crp": 0.4
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Left main coronary artery 2.6 mm (Z-score +1.1). Proximal left anterior descending artery 2.1 mm (Z-score +1.5); no aneurysm. Right coronary artery 2.0 mm (Z-score +0.8). Normal ventricular function. Mitral valve competent. No pericardial effusion."
+          }
+        ],
+        "exam": {
+          "general": "Well appearing, running around the exam room.",
+          "heent": "Conjunctivae clear. Lips healed.",
+          "extremities": "Skin peeling in sheets from the fingertips and toes, beginning under the nail folds. No swelling or redness."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-vaccines",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "childhood-immunizations",
+      "ask": "Which of the following is the most appropriate plan for his immunizations?",
+      "options": [
+        {
+          "text": "Give the live attenuated nasal influenza vaccine today",
+          "harmful": true,
+          "why": "The live nasal influenza vaccine is contraindicated in children taking aspirin because influenza virus with aspirin is linked to Reye syndrome."
+        },
+        {
+          "text": "Inactivated influenza now; MMR and varicella 11 months after IVIG",
+          "correct": true,
+          "why": "IVIG contains antibodies against measles and varicella that neutralize the live vaccine viruses, so the vaccines would not take. After 2 g/kg of IVIG, measles- and varicella-containing vaccines wait 11 months, counted from his last dose. Inactivated vaccines are not affected and stay on schedule, and the inactivated influenza vaccine matters more while he takes aspirin. Avoid aspirin for 6 weeks after a varicella vaccine."
+        },
+        {
+          "text": "Inactivated influenza now; MMR and varicella at his 4-year visit",
+          "why": "The influenza part is right, but two months after high-dose IVIG the donor antibodies in his blood would neutralize the vaccine viruses and he would likely not be protected."
+        },
+        {
+          "text": "Hold every vaccine, live or inactivated, for 11 months",
+          "why": "Immune globulin does not interfere with inactivated vaccines such as influenza, DTaP or polio. Delaying them leaves him unprotected for no reason."
+        },
+        {
+          "text": "Measure measles antibody titers to decide on MMR timing",
+          "why": "Antibodies from the IVIG will show up in the test, so a positive titer would not reflect his own immunity. The decision is based on the time since IVIG."
+        }
+      ],
+      "keyPoint": "After high-dose IVIG (2 g/kg), wait 11 months before measles- and varicella-containing vaccines; inactivated vaccines stay on schedule. Children on aspirin get the inactivated influenza vaccine, never the live nasal one.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 6",
+        "text": [
+          "Kenji received the inactivated influenza vaccine at the day-16 visit. His measles-mumps-rubella and varicella doses are set for 11 months after the second IVIG infusion; his other 4-year vaccines will be given on time.",
+          "At 6 weeks the peeling has finished and his echocardiogram is normal, so the aspirin is stopped. The cardiologist will see him once more at 12 months. His mother says he is back at preschool and asking for rice at every meal."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 98,
+          "bp": "96/60",
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "CBC and inflammatory markers",
+            "values": {
+              "hgb": 11.8,
+              "hct": 35,
+              "plt": 348,
+              "esr": 12,
+              "crp": 0.3
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal coronary arteries: left main Z-score +0.6, left anterior descending Z-score +0.9, right coronary Z-score +0.5. Normal ventricular function. No pericardial effusion."
+          }
+        ],
+        "exam": {
+          "extremities": "Peeling has resolved. Nails show faint transverse lines."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Kenji to Dr. Nwosu: who he is, how he presented, the diagnosis, the echocardiogram, the IVIG and aspirin, the fever that came back, and his follow-up.",
+    "questions": [
+      {
+        "id": "p1-toxic-shock",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "toxic-shock-syndrome",
+        "lead": "Good. In an older child, a different illness can look like this at first.",
+        "ask": "A 15-year-old girl is brought in on day 3 of her menstrual period with 1 day of high fever, vomiting and watery diarrhea. She has used tampons this cycle. Temperature is 39.9 C, blood pressure 78/40 mm Hg and pulse 142/min. She has a diffuse red rash like a sunburn, including the palms, red eyes and a red throat. Creatinine is 2.0 mg/dL and platelets 82,000/uL. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Kawasaki disease",
+            "why": "Kawasaki disease mostly affects children under 5 and develops over at least 5 days of fever. It rarely causes shock, and it is not linked to tampon use or rapid kidney failure."
+          },
+          {
+            "text": "Meningococcemia",
+            "why": "Meningococcal sepsis causes shock with a petechial or purpuric rash, not a diffuse sunburn-like redness with red eyes and throat."
+          },
+          {
+            "text": "Scarlet fever",
+            "why": "Scarlet fever follows strep throat with a sandpaper-like rash. It does not cause shock or kidney failure."
+          },
+          {
+            "text": "Toxic shock syndrome",
+            "correct": true,
+            "why": "Fever, a diffuse sunburn-like rash, low blood pressure and injury to several organs (gut, kidney, platelets) after tampon use point to staphylococcal toxic shock syndrome. The toxin TSST-1 is a superantigen: it links MHC class II to the T-cell receptor outside the antigen groove, switching on huge numbers of T cells and causing a cytokine storm. Treatment: remove the tampon, give fluids, and give an anti-staphylococcal antibiotic plus clindamycin to stop toxin production. The palms and soles peel 1-2 weeks later."
+          },
+          {
+            "text": "Staphylococcal scalded skin syndrome",
+            "why": "This affects mainly infants and young children, with tender skin that forms flaccid blisters and peels at a light touch. The mucous membranes are spared and shock is uncommon."
+          }
+        ],
+        "keyPoint": "Toxic shock syndrome = fever + diffuse sunburn-like rash + hypotension + multi-organ injury, with peeling later. The toxin is a superantigen that activates T cells without normal antigen processing."
+      },
+      {
+        "id": "p2-reye",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "reye-syndrome",
+        "lead": "He will be on aspirin for several weeks. That carries one risk we watch for.",
+        "ask": "Suppose that while still on aspirin Kenji catches influenza at preschool. Five days later he starts vomiting repeatedly, then becomes confused and lethargic. His liver is enlarged, AST and ALT are 10 times normal, ammonia is high, glucose is low and bilirubin is normal. Which of the following best describes the injury in his liver?",
+        "options": [
+          {
+            "text": "Mitochondrial injury with small fat droplets in hepatocytes",
+            "correct": true,
+            "why": "This is Reye syndrome: aspirin taken during a viral illness, most often influenza or varicella, injures mitochondria and blocks fatty acid oxidation. Hepatocytes fill with small fat droplets (microvesicular steatosis) and the liver cannot make urea, so ammonia rises and the brain swells. Jaundice is usually absent. Children with Kawasaki disease on aspirin should get the inactivated influenza vaccine, and if they catch influenza or varicella, aspirin is usually swapped for another antiplatelet drug for a while."
+          },
+          {
+            "text": "Centrilobular necrosis from a toxic drug metabolite",
+            "why": "This is acetaminophen injury from its metabolite NAPQI. It does not depend on a viral infection and usually comes with jaundice later in the course."
+          },
+          {
+            "text": "Lymphocytic inflammation of the portal tracts",
+            "why": "This fits an autoimmune or viral hepatitis pattern, which does not explain the low glucose, high ammonia and normal bilirubin after influenza and aspirin."
+          },
+          {
+            "text": "Large fat droplets from insulin resistance",
+            "why": "Large-droplet (macrovesicular) fatty liver comes with obesity, diabetes or alcohol and develops over years, not days."
+          },
+          {
+            "text": "Obstruction of the bile ducts by stones",
+            "why": "Bile duct blockage raises bilirubin and alkaline phosphatase and causes jaundice. It does not cause encephalopathy with a normal bilirubin."
+          }
+        ],
+        "keyPoint": "Reye syndrome: aspirin during influenza or varicella causes mitochondrial injury, microvesicular fatty liver, high ammonia, low glucose and cerebral edema, usually without jaundice. Kawasaki disease is one of the few reasons a child takes aspirin."
+      },
+      {
+        "id": "p3-ibuprofen-aspirin",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "arachidonic-acid-metabolism",
+        "lead": "One more about the aspirin.",
+        "ask": "His mother used ibuprofen at home for his fevers. Why should regular ibuprofen be avoided while he takes low-dose aspirin for its antiplatelet effect?",
+        "options": [
+          {
+            "text": "Ibuprofen speeds the kidney's clearance of aspirin",
+            "why": "Ibuprofen does not meaningfully change how fast the kidney clears salicylate. The problem is at the platelet enzyme."
+          },
+          {
+            "text": "Ibuprofen displaces aspirin from albumin and causes toxicity",
+            "why": "Displacement from albumin is not a significant interaction here, and the concern is a lost antiplatelet effect, not salicylate toxicity."
+          },
+          {
+            "text": "Ibuprofen irreversibly blocks thromboxane synthase in platelets",
+            "why": "Ibuprofen is a reversible COX inhibitor; it does not act on thromboxane synthase, and blocking that enzyme would add to aspirin's effect, not cancel it."
+          },
+          {
+            "text": "Ibuprofen raises prostacyclin and makes platelets stickier",
+            "why": "Ibuprofen lowers prostacyclin, if anything, by inhibiting COX in the vessel wall. That does not explain a loss of aspirin's effect."
+          },
+          {
+            "text": "Ibuprofen occupies the COX-1 site so aspirin cannot acetylate it",
+            "correct": true,
+            "why": "Aspirin works by irreversibly acetylating a serine in platelet COX-1, which stops thromboxane A2 production for the platelet's whole life (7-10 days), because platelets have no nucleus to make new enzyme. Ibuprofen binds the same channel reversibly. If it is there first, aspirin cannot reach its target, and when the ibuprofen wears off the platelet is unprotected."
+          }
+        ],
+        "keyPoint": "Aspirin irreversibly acetylates platelet COX-1, blocking thromboxane A2 for the platelet's lifespan. Ibuprofen competes for the same site and can cancel the antiplatelet effect, so avoid it in children taking aspirin for Kawasaki disease."
+      }
+    ]
+  }
+}
