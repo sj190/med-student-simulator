@@ -1,0 +1,745 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-nephrotic-01",
+  "status": "draft",
+  "title": "Nephrotic syndrome (presumed minimal change disease) in a preschooler, with pneumococcal peritonitis and a relapse",
+  "rotation": "peds",
+  "guideline": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases (pediatric nephrotic syndrome) with IPNA 2022 recommendations for steroid-sensitive nephrotic syndrome; CDC/ACIP immunization guidance for immunocompromised children",
+  "topics": [
+    {
+      "topicId": "nephrotic-syndrome",
+      "name": "Nephrotic syndrome in a young child: edema, heavy proteinuria (UPCR 2 mg/mg or more), low albumin and high lipids; the urinalysis comes first",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrotic-syndrome",
+      "name": "Presumed minimal change disease: daily oral prednisone without a biopsy; remission, steroid sensitivity, relapse and steroid resistance",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrotic-syndrome",
+      "name": "Why nephrotic children get pneumococcal infections: urinary loss of IgG and complement factor B; diuretics alone risk hypovolemia and clots",
+      "level": "step1"
+    },
+    {
+      "topicId": "focal-segmental-glomerulosclerosis",
+      "name": "FSGS and membranous nephropathy as other nephrotic causes; when a biopsy is needed",
+      "level": "step1"
+    },
+    {
+      "topicId": "iga-nephropathy",
+      "name": "IgA nephropathy: hematuria a day or two after a respiratory infection",
+      "level": "step1"
+    },
+    {
+      "topicId": "spontaneous-bacterial-peritonitis",
+      "name": "Primary (spontaneous) bacterial peritonitis in nephrotic syndrome: cultures, ascitic fluid sampling and IV ceftriaxone",
+      "level": "step2"
+    },
+    {
+      "topicId": "childhood-immunizations",
+      "name": "Vaccines during high-dose steroids: inactivated vaccines on time, live vaccines 1 month after prednisone stops",
+      "level": "step2"
+    },
+    {
+      "topicId": "pneumococcal-vaccination",
+      "name": "Extra pneumococcal vaccine for children with nephrotic syndrome",
+      "level": "step2"
+    },
+    {
+      "topicId": "poststreptococcal-glomerulonephritis",
+      "name": "The nephritic lookalike: hematuria, hypertension and low C3 after strep; supportive treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "deep-vein-thrombosis",
+      "name": "Hypercoagulability in nephrotic syndrome: urinary loss of antithrombin; venous and renal vein thrombosis",
+      "level": "step1"
+    },
+    {
+      "topicId": "glucocorticoids",
+      "name": "Glucocorticoid mechanism and the steroid-sparing drugs used in nephrotic syndrome",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ethan Cruz",
+    "age": 4,
+    "sex": "M",
+    "weightKg": 18.7,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "His father: Every morning his eyes are swollen almost shut, and by lunch they look better. Now his sneakers won't go on, and he's swollen down below too. Urgent care told us it was allergies.",
+    "afterEncounter": "His father: We test his urine every morning before preschool and write it in the notebook. He likes to read the color on the strip himself."
+  },
+  "opening": {
+    "time": "On admission",
+    "at": "Day 1",
+    "text": [
+      "A 4-year-old boy is admitted to the pediatric ward from his doctor's office. For about 2 weeks his eyelids have been puffy every morning, some days so swollen he can barely open his eyes, and they improve by the afternoon. His father, who works the early shift at a bus depot, first noticed it while dressing him for preschool. An urgent care clinic 10 days ago thought it was an allergy and suggested an antihistamine, which did not help.",
+      "Over the past week his feet and legs have swollen, his sneakers no longer fit, and since yesterday his scrotum has been swollen. His father has noticed a lot of froth in the toilet after he urinates. He had a runny nose and cough about 3 weeks ago that cleared on its own. No sore throat, skin sores, rash, joint pain or fever, and his urine has never looked red or brown.",
+      "He was born at term and has been healthy. His vaccines are up to date; his 4-year vaccines are due this month. He weighed 16.9 kg at the urgent care visit. He takes no medicines."
+    ],
+    "exam": {
+      "general": "Playful but tired. Puffy face. No distress.",
+      "heent": "Both eyelids markedly swollen. No eye redness. Throat normal.",
+      "cardio": "Regular rhythm, no murmur. Warm hands and feet, capillary refill under 2 seconds.",
+      "pulm": "Clear on both sides. Normal work of breathing.",
+      "abdomen": "Distended and soft, not tender. Shifting dullness present. Liver and spleen not enlarged.",
+      "gu": "Scrotum swollen with soft, pitting edema; not red or tender. Both testes descended.",
+      "extremities": "Pitting edema of both feet and legs up to the knees.",
+      "skin": "No rash, petechiae, purpura or skin sores."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 104,
+      "bp": "98/62",
+      "rr": 22,
+      "spo2": 99,
+      "weight": 18.7
+    },
+    "findings": [
+      "periorbital-edema",
+      "leg-edema",
+      "ascites"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "nephrotic-syndrome",
+      "ask": "Which of the following is the most appropriate initial test?",
+      "options": [
+        {
+          "text": "Serum IgE level",
+          "why": "IgE helps in allergic and parasitic conditions, but allergy does not cause swelling of the legs, scrotum and abdomen that keeps growing over a week. Labeling morning eyelid puffiness as allergy is a common way this diagnosis is delayed."
+        },
+        {
+          "text": "Urinalysis",
+          "correct": true,
+          "why": "Swelling that starts around the eyes in the morning and then settles in the legs, scrotum and belly in a young child is nephrotic syndrome until proven otherwise, and the urine dipstick answers the question in minutes: heavy protein (3+ or 4+) with little or no blood. The microscopy also checks for red cells and red cell casts, which would point to a nephritic process instead. A spot urine protein-to-creatinine ratio then measures how much protein is being lost."
+        },
+        {
+          "text": "Echocardiography",
+          "why": "Heart failure can cause edema, but he has no murmur, no fast breathing, clear lungs and no enlarged liver. A failing heart is a rare cause of edema at this age compared with a leaky kidney."
+        },
+        {
+          "text": "Ultrasound of the kidneys",
+          "why": "Kidney size and structure are usually normal in nephrotic syndrome. Ultrasound does not show protein loss and would not explain his swelling."
+        },
+        {
+          "text": "Serum albumin level",
+          "why": "His albumin will be low, but a low albumin alone does not say where the protein went (urine, gut or a failing liver). The urine test shows directly that the kidney is the source, and it is quicker and cheaper."
+        }
+      ],
+      "keyPoint": "Edema in a child (often starting as morning eyelid puffiness): check a urinalysis first. Heavy protein without blood points to nephrotic syndrome.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 1",
+        "text": [
+          "The urine and blood results are back."
+        ],
+        "labs": [
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Pale yellow, foamy",
+              "ua-sg": 1.028,
+              "ua-ph": 6,
+              "ua-protein": "4+",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Hyaline casts and oval fat bodies; no red cell casts"
+            }
+          },
+          {
+            "title": "Spot urine",
+            "values": {
+              "upcr": 6.8
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 133,
+              "k": 4.4,
+              "cl": 104,
+              "hco3": 22,
+              "bun": 14,
+              "cr": 0.3,
+              "glu": 92,
+              "ca": 7.9,
+              "tp": 4,
+              "alb": 1.6
+            }
+          },
+          {
+            "title": "Lipid panel",
+            "values": {
+              "chol": 392,
+              "ldl": 292,
+              "hdl": 48,
+              "tg": 260
+            }
+          },
+          {
+            "title": "Complement",
+            "values": {
+              "c3": 118,
+              "c4": 26
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 13.9,
+              "hct": 41,
+              "plt": 512
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "nephrotic-syndrome",
+      "ask": "Which of the following is the most likely cause of his findings?",
+      "options": [
+        {
+          "text": "Focal segmental glomerulosclerosis",
+          "why": "FSGS can cause nephrotic syndrome in children, but it is more often seen in older children and adolescents, frequently with high blood pressure, blood in the urine or reduced kidney function, and it often does not respond to steroids. Secondary forms are linked to HIV, sickle cell disease, obesity and heroin. Ethan has none of these features."
+        },
+        {
+          "text": "Membranous nephropathy",
+          "why": "This is a common cause of nephrotic syndrome in adults (often with anti-PLA2R antibodies). In children it is uncommon and usually tied to a cause such as hepatitis B or lupus."
+        },
+        {
+          "text": "Poststreptococcal glomerulonephritis",
+          "why": "PSGN is nephritic: dark urine with blood and red cell casts, high blood pressure and a low C3, 1-3 weeks after a strep throat or several weeks after impetigo. Ethan's urine has no blood, his blood pressure is normal and his C3 is normal."
+        },
+        {
+          "text": "Minimal change disease",
+          "correct": true,
+          "why": "He has nephrotic syndrome: edema, heavy proteinuria (4+ on dipstick, protein-to-creatinine ratio 6.8 mg/mg; 2 or more is nephrotic range in children), albumin 1.6 g/dL and high cholesterol and triglycerides (the liver makes more lipoproteins as oncotic pressure falls). At age 4, with no blood in the urine, normal blood pressure, normal creatinine and normal C3, minimal change disease is by far the most likely cause. Light microscopy is normal; electron microscopy shows effacement of the podocyte foot processes. A recent cold is a common trigger. His low total calcium reflects the low albumin that carries it, his mildly low sodium is dilutional (a low effective blood volume drives ADH release and water retention), and his high platelet count is common in nephrotic syndrome."
+        },
+        {
+          "text": "IgA nephropathy",
+          "why": "IgA nephropathy typically causes episodes of visible blood in the urine starting within a day or two of a respiratory infection. Ethan's urine has no blood, and heavy nephrotic-range protein loss would be unusual."
+        }
+      ],
+      "keyPoint": "A child aged about 1-10 with nephrotic syndrome, no hematuria, normal blood pressure, normal kidney function and normal C3: presume minimal change disease.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Ethan has typical nephrotic syndrome with nothing that suggests another cause. His tuberculosis risk screen is negative, and his record shows one dose of varicella vaccine at 12 months."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "nephrotic-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Daily oral prednisone for 4 weeks, then every other day for 4 weeks",
+          "correct": true,
+          "why": "Typical childhood nephrotic syndrome is treated with steroids first, without a biopsy, because about 80-90% of children respond. The dose is 60 mg/m2 per day (maximum 60 mg) for 4 weeks, then 40 mg/m2 every other day for 4 weeks. His body surface area at his dry weight is about 0.7 m2, so he takes about 40 mg once daily. Add a no-added-salt diet and daily weights. Most children are protein-free within 2 weeks. The response itself is the most useful prognostic information."
+        },
+        {
+          "text": "Kidney biopsy before starting any treatment",
+          "why": "A biopsy is not needed for a typical child aged about 1-12 with nephrotic syndrome. It is done when features are atypical (hematuria with high blood pressure, low C3, kidney failure, age under 1 or adolescence) or when there is no remission after 4 weeks of daily prednisone (steroid resistance)."
+        },
+        {
+          "text": "Intravenous furosemide alone to remove the edema",
+          "harmful": true,
+          "why": "Children with nephrotic syndrome often have a low circulating volume even while they are swollen, because fluid has leaked out of the vessels. Diuretics alone can tip them into hypovolemia, kidney injury and blood clots. Diuretics are used cautiously, sometimes with albumin, only for severe edema, and they do not treat the disease."
+        },
+        {
+          "text": "Oral cyclophosphamide for 8 weeks",
+          "why": "Cyclophosphamide is a steroid-sparing drug for children who relapse frequently or depend on steroids. It is not first-line therapy, and it has serious toxicity (infertility, bladder injury, marrow suppression)."
+        },
+        {
+          "text": "Lisinopril alone, with weekly urine checks",
+          "why": "ACE inhibitors lower protein loss in steroid-resistant disease and chronic kidney disease. They do not induce remission of minimal change disease and are not used alone as first treatment."
+        }
+      ],
+      "keyPoint": "Typical childhood nephrotic syndrome: start daily oral prednisone (60 mg/m2) without a biopsy. Biopsy is for atypical features or steroid resistance.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Ethan has had 3 daily doses of prednisone 40 mg, a no-added-salt diet and daily weights. His urine dipstick is still 4+.",
+          "At 10 p.m. the nurse calls you. Over the past 2 hours he has developed a fever, vomited twice, and now screams when anyone touches his belly. He has no diarrhea and no cough. An IV is placed and blood is sent."
+        ],
+        "vitals": {
+          "temp": 39.4,
+          "hr": 156,
+          "bp": "86/54",
+          "rr": 32,
+          "spo2": 97,
+          "weight": 18.9
+        },
+        "exam": {
+          "general": "Lethargic. Lies still and cries when moved.",
+          "cardio": "Tachycardic, regular. Cool hands and feet, capillary refill 3 seconds.",
+          "abdomen": "More distended. Diffusely tender with guarding and rebound tenderness. Bowel sounds quiet."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 23.6,
+              "neut": 82,
+              "bands": 9,
+              "hgb": 15.4,
+              "hct": 47,
+              "plt": 540
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 132,
+              "k": 4.6,
+              "cl": 101,
+              "hco3": 19,
+              "bun": 24,
+              "cr": 0.5,
+              "glu": 124,
+              "ca": 7.6,
+              "alb": 1.4
+            }
+          },
+          {
+            "title": "Inflammation",
+            "values": {
+              "crp": 16.4
+            }
+          }
+        ],
+        "findings": [
+          "periorbital-edema",
+          "leg-edema",
+          "ascites",
+          "iv-line",
+          "emesis-basin"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-peritonitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "spontaneous-bacterial-peritonitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral amoxicillin and a repeat examination in the morning",
+          "harmful": true,
+          "why": "He has fever, peritoneal signs, a high white count with bands and signs of poor perfusion. This needs intravenous antibiotics tonight, not oral treatment and a wait."
+        },
+        {
+          "text": "CT of the abdomen with contrast before any treatment",
+          "why": "CT delays antibiotics in a child who already has signs of sepsis, adds radiation and contrast in a child whose kidneys are under strain, and is not needed to diagnose peritonitis. A bedside ultrasound can confirm the fluid and guide a tap."
+        },
+        {
+          "text": "Blood culture, ascitic fluid sampling and IV ceftriaxone",
+          "correct": true,
+          "why": "Fever and a tender, rigid belly in a child with nephrotic ascites is primary (spontaneous) bacterial peritonitis until proven otherwise, most often from Streptococcus pneumoniae, less often from gram-negative bacteria. Draw a blood culture, sample the ascitic fluid if it can be done quickly and safely (ultrasound guidance helps), and give a third-generation cephalosporin without delay. His fast heart rate, cool hands, rising hematocrit and creatinine also show hypovolemia, so he needs an isotonic fluid bolus. His prednisone is continued."
+        },
+        {
+          "text": "Exploratory laparotomy for a perforated bowel",
+          "harmful": true,
+          "why": "Primary peritonitis is treated with antibiotics. Surgery is for secondary peritonitis (a perforation or abscess), suggested by free air, several organisms in the fluid or failure to improve on antibiotics. An unnecessary operation in a septic, hypoalbuminemic child carries real risk."
+        },
+        {
+          "text": "Stop prednisone until the fever has resolved",
+          "why": "Stopping steroids does not treat the infection, which needs antibiotics now. Prednisone is usually continued during treatment of infection, and he would lose the progress toward remission."
+        }
+      ],
+      "keyPoint": "Fever and abdominal pain in a child with nephrotic syndrome and ascites: think spontaneous bacterial peritonitis (usually pneumococcus). Blood culture, ascitic fluid sample if safe, and IV ceftriaxone or cefotaxime right away.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 4",
+        "text": [
+          "Overnight he received a 20 mL/kg bolus of 0.9% saline. A bedside ultrasound confirmed the fluid, the blood culture and an ultrasound-guided sample of the abdominal fluid were taken, and the first dose of IV ceftriaxone ran within the hour. His prednisone was continued.",
+          "This morning he is still sore but drinking a little juice."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 124,
+          "bp": "96/60",
+          "rr": 26
+        },
+        "exam": {
+          "general": "Sleepy but wakes easily and answers.",
+          "cardio": "Warm hands and feet, capillary refill under 2 seconds.",
+          "abdomen": "Distended and tender, with less guarding than last night."
+        },
+        "labs": [
+          {
+            "title": "Ascitic fluid",
+            "values": {
+              "asc-pmn": 2850,
+              "asc-cx": "Gram stain: gram-positive diplococci. Culture pending."
+            }
+          },
+          {
+            "title": "Blood culture",
+            "values": {
+              "bcx": "1 of 2 bottles growing gram-positive cocci in pairs at 12 hours"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-abd",
+            "result": "Moderate free fluid throughout the abdomen with a few fine strands. No abscess, no free air seen. Appendix not enlarged. Kidneys normal in size and appearance."
+          }
+        ],
+        "findings": [
+          "periorbital-edema",
+          "leg-edema",
+          "ascites",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-infection-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "nephrotic-syndrome",
+      "ask": "Which of the following best explains why Ethan was susceptible to this infection?",
+      "options": [
+        {
+          "text": "Impaired neutrophil oxidative burst",
+          "why": "This is chronic granulomatous disease, a defect in NADPH oxidase that causes recurrent infections with catalase-positive organisms such as Staphylococcus aureus and Aspergillus. Nephrotic syndrome does not affect the oxidative burst."
+        },
+        {
+          "text": "Loss of splenic function",
+          "why": "Asplenia (for example in sickle cell disease) also predisposes to encapsulated bacteria, but Ethan's spleen is normal. His defect is in the opsonins, not in the organ that clears opsonized bacteria."
+        },
+        {
+          "text": "Low C3 from complement consumption",
+          "why": "Low C3 from consumption is seen in poststreptococcal glomerulonephritis and lupus. Ethan's C3 was normal."
+        },
+        {
+          "text": "Loss of T cells caused by prednisone",
+          "why": "Steroids do lower lymphocyte counts and add to infection risk, but T-cell defects mainly cause viral, fungal and Pneumocystis infections. He had taken only 3 doses, and his specific risk for encapsulated bacteria comes from his kidney."
+        },
+        {
+          "text": "Urinary loss of IgG and complement factor B",
+          "correct": true,
+          "why": "The damaged glomerular barrier leaks not only albumin but other small to medium plasma proteins. In minimal change disease the leak is mostly albumin (selective proteinuria), but some IgG and factor B (a part of the alternative complement pathway) are lost too, and IgG is also made more slowly and broken down faster. Low IgG and factor B weaken opsonization, which the body depends on to clear encapsulated bacteria such as Streptococcus pneumoniae. Ascitic fluid that is low in protein and opsonins also gives bacteria a good place to grow."
+        }
+      ],
+      "keyPoint": "Nephrotic syndrome raises the risk of encapsulated bacterial infection (pneumococcal peritonitis, sepsis, cellulitis) through urinary loss of IgG and complement factor B, which weakens opsonization.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 11",
+        "text": [
+          "Both cultures grew Streptococcus pneumoniae, sensitive to ceftriaxone. His fever settled on Day 5 and his belly is now soft. He will finish 10 days of IV ceftriaxone tomorrow.",
+          "On Days 9, 10 and 11 his urine dipstick showed no protein. He is in complete remission after 11 days of prednisone, which means his disease is steroid-sensitive. The swelling is almost gone."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 100,
+          "bp": "98/60",
+          "rr": 22,
+          "weight": 17.2
+        },
+        "exam": {
+          "general": "Playing with blocks in bed. Round, full cheeks from the prednisone.",
+          "heent": "Eyelids no longer swollen.",
+          "cardio": "Regular rhythm. Warm hands and feet.",
+          "abdomen": "Soft, not tender, not distended. No shifting dullness.",
+          "gu": "Scrotal swelling gone.",
+          "extremities": "Trace edema at the ankles."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 138,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 12,
+              "cr": 0.3,
+              "glu": 104,
+              "ca": 8.6,
+              "alb": 2.8
+            }
+          },
+          {
+            "title": "Spot urine",
+            "values": {
+              "upcr": 0.12
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-vaccines",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "childhood-immunizations",
+      "ask": "Ethan goes home on Day 12 on prednisone 40 mg daily to complete 4 weeks, then about 28 mg every other day for 4 weeks. His father asks about the vaccines due at his 4-year visit (DTaP, polio, MMR and varicella). Which of the following is the most appropriate plan?",
+      "options": [
+        {
+          "text": "DTaP, polio, MMR and varicella today, before he goes home",
+          "harmful": true,
+          "why": "MMR and varicella are live vaccines. In a child taking high-dose steroids (2 mg/kg or more, or 20 mg/day or more, for 14 days or longer), the vaccine viruses can multiply unchecked and cause serious disease. They must wait."
+        },
+        {
+          "text": "DTaP, polio and a pneumococcal vaccine now; MMR and varicella 1 month after prednisone stops",
+          "correct": true,
+          "why": "Inactivated vaccines are safe during steroid treatment and should stay on schedule (the response may be somewhat weaker). Nephrotic syndrome is an immunocompromising condition, so he also needs an extra pneumococcal dose (PCV20, or PPSV23 at least 8 weeks after his last conjugate dose) and a yearly inactivated flu vaccine. Live vaccines wait until at least 1 month after high-dose prednisone ends. Unlike after IVIG, the concern with steroids is safety (a live virus in an immunosuppressed child), not a vaccine that fails to take. His household contacts can receive all their routine vaccines, including MMR and varicella."
+        },
+        {
+          "text": "DTaP, polio and a pneumococcal vaccine now; MMR and varicella 11 months after prednisone stops",
+          "why": "An 11-month wait is the interval after high-dose IVIG (2 g/kg), whose antibodies would neutralize the live vaccine viruses. Prednisone contains no antibodies; once the immunosuppression wears off, about 1 month after high-dose steroids stop, the vaccines are safe and work. Waiting 11 months leaves him unprotected against measles and chickenpox for no reason."
+        },
+        {
+          "text": "No vaccines of any kind until 1 month after the prednisone stops",
+          "why": "Only live vaccines need to wait. Delaying inactivated vaccines, including the pneumococcal vaccine, leaves him unprotected at the time his infection risk is highest."
+        },
+        {
+          "text": "DTaP and polio now; varicella zoster immune globulin instead of the varicella vaccine",
+          "why": "Varicella zoster immune globulin is for a susceptible immunocompromised child after a real exposure to chickenpox or shingles. It gives only weeks of protection and is not a replacement for vaccination."
+        }
+      ],
+      "keyPoint": "Child on high-dose steroids (2 mg/kg/day or 20 mg/day or more for 14 days or longer): give inactivated vaccines on schedule, add pneumococcal and yearly flu vaccines, and wait at least 1 month after steroids stop for live vaccines.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 4",
+        "text": [
+          "Ethan finished prednisone 8 weeks after starting it. DTaP, polio and PCV20 were given at discharge and the flu vaccine at his next visit; MMR and varicella were given 5 weeks after his last prednisone dose.",
+          "Last week he caught a cold from his preschool class. For the past 4 days his father's morning home dipstick readings have been 3+, and today his eyelids were puffy again. His urine has not looked red. He is seen in clinic."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 100,
+          "bp": "96/58",
+          "rr": 22,
+          "weight": 18.3
+        },
+        "exam": {
+          "general": "Well-appearing. Mild facial puffiness.",
+          "heent": "Mild swelling of both eyelids. Clear nasal discharge.",
+          "abdomen": "Soft, not tender. No shifting dullness.",
+          "gu": "Normal, no scrotal swelling.",
+          "extremities": "Mild pitting edema at the ankles."
+        },
+        "labs": [
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-protein": "3+",
+              "ua-blood": "Negative",
+              "ua-rbc": "0-2 /hpf"
+            }
+          },
+          {
+            "title": "Spot urine",
+            "values": {
+              "upcr": 3.4
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "cr": 0.3,
+              "alb": 2.5
+            }
+          }
+        ],
+        "findings": [
+          "periorbital-edema"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-relapse",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "nephrotic-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Kidney biopsy before any more steroids",
+          "why": "He responded fully to steroids the first time. A relapse is expected in most children and does not change the presumed diagnosis. Biopsy is for steroid resistance or atypical features."
+        },
+        {
+          "text": "Oral cyclophosphamide for 8 weeks",
+          "why": "Steroid-sparing drugs are added for frequent relapses or steroid dependence, to limit steroid side effects. This is his first relapse, so he does not meet those criteria."
+        },
+        {
+          "text": "Furosemide and intravenous albumin without steroids",
+          "why": "This only moves fluid and does nothing to stop the protein leak. His edema is mild, and the relapse itself needs treatment."
+        },
+        {
+          "text": "Daily prednisone until remission, then every other day for 4 weeks",
+          "correct": true,
+          "why": "A relapse is 3+ or more protein on the dipstick for 3 days in a row (or a protein-to-creatinine ratio of 2 or more) after a remission, often triggered by a respiratory infection. Treat with prednisone 60 mg/m2 daily until the dipstick is negative or trace for 3 days in a row, then 40 mg/m2 every other day for at least 4 weeks. Steroid-sensitive children usually respond again within 1-2 weeks. (IPNA 2022 allows waiting a few days in a well child without edema whose relapse came with an infection, since some clear on their own; Ethan already has edema and an albumin of 2.5, so he is treated now.)"
+        },
+        {
+          "text": "Lisinopril alone, with urine checks every month",
+          "why": "ACE inhibitors reduce protein loss in steroid-resistant disease and chronic kidney disease. They do not bring a steroid-sensitive relapse into remission."
+        }
+      ],
+      "keyPoint": "Relapse of steroid-sensitive nephrotic syndrome: daily prednisone until the urine is protein-free for 3 days, then every other day for 4 weeks. Frequent relapses or steroid dependence call for a steroid-sparing drug; steroid resistance calls for a biopsy.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Month 5",
+        "text": [
+          "Ethan's urine was protein-free by the sixth day of daily prednisone. He then took it every other day for 4 weeks and has now stopped. He is back at preschool and his swelling is gone.",
+          "The nephrologist explains the plan for the years ahead. Most children with steroid-sensitive disease relapse at least once. If relapses become frequent (2 or more in the 6 months after the first response, or 4 or more in any year) or come back as soon as the dose is lowered, a steroid-sparing medicine such as mycophenolate, a calcineurin inhibitor, cyclophosphamide or rituximab is added to limit the side effects of repeated steroid courses (growth delay, weight gain, high blood pressure, mood changes, cataracts). If his urine had not cleared after 4 weeks of daily prednisone, a kidney biopsy and genetic testing would have been next. Most children with steroid-sensitive disease outgrow it by adolescence with normal kidney function.",
+          "His father keeps the dipstick notebook and knows to call for 3 days in a row of 3+ protein, for swelling, or for fever with belly pain."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 96,
+          "bp": "96/58",
+          "rr": 22,
+          "weight": 17.6
+        },
+        "exam": {
+          "general": "Active and well.",
+          "heent": "No eyelid swelling.",
+          "extremities": "No edema."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ethan to Dr. Nwosu: a 4-year-old with morning eyelid swelling that was called an allergy, nephrotic syndrome with normal C3 and no hematuria, prednisone without a biopsy, pneumococcal peritonitis on Day 3, remission by Day 11, his vaccine plan and his first relapse after a cold.",
+    "questions": [
+      {
+        "id": "p1-psgn-lookalike",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "poststreptococcal-glomerulonephritis",
+        "lead": "Puffy eyelids in a child are not always nephrotic syndrome. Here is the other pattern.",
+        "ask": "A 7-year-old girl has had puffy eyelids and dark, cola-colored urine for 2 days. Three weeks ago she had a sore throat that cleared without treatment. Her blood pressure is 134/88 mm Hg, high for her age. Urinalysis shows 3+ blood, 1+ protein and red cell casts. Creatinine is 0.9 mg/dL, C3 is low, C4 is normal and the antistreptolysin O titer is high. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Oral prednisone at 2 mg/kg per day",
+            "why": "Steroids help minimal change disease but do not change the course of poststreptococcal glomerulonephritis, which heals on its own in most children."
+          },
+          {
+            "text": "Kidney biopsy within the next day",
+            "why": "A typical case does not need a biopsy. It is considered if the course is atypical: kidney function keeps worsening, C3 stays low beyond about 8 weeks, or heavy proteinuria or blood in the urine persists for months."
+          },
+          {
+            "text": "Salt and fluid restriction with a loop diuretic",
+            "correct": true,
+            "why": "This is acute nephritic syndrome after a strep throat: blood and red cell casts in the urine, high blood pressure and edema from salt and water retention, a mildly raised creatinine and a low C3 from immune complexes activating complement. Treatment is supportive: limit salt and fluid, use a loop diuretic for edema and high blood pressure (adding an antihypertensive if needed), and follow kidney function. C3 usually returns to normal within 6-8 weeks, and most children recover fully."
+          },
+          {
+            "text": "Intravenous cyclophosphamide and plasma exchange",
+            "why": "This is treatment for severe rapidly progressive glomerulonephritis, such as anti-GBM disease or ANCA vasculitis. Her presentation is typical and self-limited."
+          },
+          {
+            "text": "Intravenous penicillin for 10 days to treat the nephritis",
+            "why": "The kidney injury is caused by immune complexes, not by bacteria in the kidney. Antibiotics are given only if a strep infection is still present (and to protect close contacts), and they do not change the course of the nephritis."
+          }
+        ],
+        "keyPoint": "PSGN is nephritic: hematuria with red cell casts, hypertension, edema and low C3 (normal C4) 1-3 weeks after strep throat or 3-6 weeks after impetigo. Treatment is supportive (salt and fluid restriction, loop diuretic); C3 normalizes within about 8 weeks."
+      },
+      {
+        "id": "p2-hypercoagulability",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "deep-vein-thrombosis",
+        "lead": "Infection was the complication he had. Here is another one we watch for.",
+        "ask": "Suppose that in his second week Ethan had developed sudden swelling and pain of his left leg, and a venous duplex had shown a clot in the left femoral vein. Urinary loss of which of the following proteins most directly contributes to this complication?",
+        "options": [
+          {
+            "text": "Antithrombin",
+            "correct": true,
+            "why": "Antithrombin is a small protein, close to albumin in size, so it leaks through the damaged glomerulus. Losing it removes a main brake on thrombin and factor Xa. At the same time the liver makes more fibrinogen and other large clotting factors, platelets rise and stick more easily, and the blood is concentrated by fluid leaking into the tissues. Deep vein and renal vein thrombosis (sudden flank pain, blood in the urine, a larger kidney) are the classic results. Because heparin works through antithrombin, higher doses may be needed."
+          },
+          {
+            "text": "Fibrinogen",
+            "why": "Fibrinogen is too large to be filtered. Its level actually rises in nephrotic syndrome because the liver increases protein production, which adds to clotting risk."
+          },
+          {
+            "text": "Factor VIII",
+            "why": "Factor VIII is a large protein that stays in the blood; its level is often high in nephrotic syndrome. Its loss would cause bleeding, as in hemophilia A, not clotting."
+          },
+          {
+            "text": "Von Willebrand factor",
+            "why": "Von Willebrand factor forms very large multimers that cannot pass the glomerulus. Its loss would also cause bleeding, not clotting."
+          },
+          {
+            "text": "Factor V",
+            "why": "Factor V is large and is not lost in the urine. A clotting tendency linked to factor V comes from the inherited factor V Leiden mutation, which resists breakdown by activated protein C."
+          }
+        ],
+        "keyPoint": "Nephrotic syndrome is hypercoagulable: urinary loss of antithrombin, more fibrinogen and clotting factors from the liver, active platelets and hemoconcentration. Watch for deep vein and renal vein thrombosis; avoid over-diuresis."
+      },
+      {
+        "id": "p3-steroid-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "glucocorticoids",
+        "lead": "Last one, on the drug that put him into remission.",
+        "ask": "Which of the following best describes how prednisone produces its anti-inflammatory and immunosuppressive effects?",
+        "options": [
+          {
+            "text": "It inhibits calcineurin and blocks IL-2 transcription in T cells",
+            "why": "This is how tacrolimus and cyclosporine work. They are steroid-sparing options in nephrotic syndrome, with kidney toxicity as a main side effect."
+          },
+          {
+            "text": "It cross-links guanine bases in the DNA of dividing cells",
+            "why": "This describes alkylating agents such as cyclophosphamide, another steroid-sparing drug, which can cause hemorrhagic cystitis and infertility."
+          },
+          {
+            "text": "It blocks IMP dehydrogenase to stop lymphocyte purine synthesis",
+            "why": "This is mycophenolate, which starves lymphocytes of guanine nucleotides. It is used to reduce relapses in steroid-dependent disease."
+          },
+          {
+            "text": "It binds CD20 on B cells and causes their destruction",
+            "why": "This is rituximab, a monoclonal antibody used for steroid-dependent or frequently relapsing nephrotic syndrome."
+          },
+          {
+            "text": "It binds a cytoplasmic receptor that alters gene transcription",
+            "correct": true,
+            "why": "Prednisone is converted in the liver to prednisolone, which crosses the cell membrane and binds the cytoplasmic glucocorticoid receptor. The complex moves to the nucleus and changes gene transcription: it blocks NF-kB, lowering cytokines such as IL-1, IL-2 and TNF, and induces annexin A1 (lipocortin), which inhibits phospholipase A2 and so reduces prostaglandins and leukotrienes."
+          }
+        ],
+        "keyPoint": "Glucocorticoids act through an intracellular receptor that changes gene transcription (NF-kB inhibition, annexin A1 induction). Steroid-sparing drugs in nephrotic syndrome: calcineurin inhibitors, mycophenolate, cyclophosphamide and rituximab."
+      }
+    ]
+  }
+}

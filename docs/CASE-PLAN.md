@@ -52,7 +52,7 @@ Hair styles: short, long, bun, buzz.
 | surg-splenic-injury-01 | blunt-splenic-injury, hypovolemic-shock, asplenia | Bike crash; FAST; splenectomy; post-splenectomy vaccines | Mr. Connor Walsh, 17 M, #ffdbac, short #a8461e | reviewed |
 | surg-breast-cancer-01 | breast-cancer, intraductal-papilloma | Breast mass work-up: imaging, core biopsy, receptors | Mrs. Denise Carter, 52 F, #8d5524, short #141414 | reviewed |
 | surg-crc-01 | colorectal-cancer | Obstructing left-sided colon cancer; CEA; screening | Mr. Arthur Kim, 66 M, #f1c27d, short #555555 | reviewed |
-| surg-diverticulitis-01 | diverticular-disease | Diverticulitis with abscess; drainage; colonoscopy later | Mrs. Barbara Nowak, 69 F, #ffdbac, short #c9b28a | planned |
+| surg-diverticulitis-01 | diverticular-disease | Diverticulitis with abscess; drainage; colonoscopy later | Mrs. Barbara Nowak, 69 F, #ffdbac, short #c9b28a | reviewed |
 | surg-volvulus-01 | sigmoid-volvulus | Elderly nursing-home patient; endoscopic detorsion | Mr. Edwin Pryor, 83 M, #e0ac69, short #e8e8e8 | planned |
 | surg-mesenteric-01 | acute-mesenteric-ischemia, atrial-fibrillation | Pain out of proportion in AF; lactate; CT angiography | Mrs. Irene Vasquez, 77 F, #e0ac69, bun #9a9a9a | planned |
 | surg-limb-ischemia-01 | acute-limb-ischemia, compartment-syndrome, peripheral-artery-disease | Embolic limb ischemia; heparin; reperfusion compartment syndrome | Mr. Raymond Holt, 70 M, #f1c27d, short #9a9a9a | planned |
@@ -157,7 +157,7 @@ Hair styles: short, long, bun, buzz.
 | peds-volvulus-01 | malrotation-with-midgut-volvulus | Newborn with bilious vomiting; upper GI series; surgery | Amir Rahimi, 6 days (age 0), M, #e0ac69, short #141414 | planned |
 | peds-scfe-01 | slipped-capital-femoral-epiphysis, transient-synovitis | Obese preteen with knee pain; no weight bearing; pinning | Dante Rivers, 12 M, #8d5524, buzz #141414 | reviewed |
 | peds-all-01 | acute-lymphoblastic-leukemia, tumor-lysis-syndrome | Pallor, bruising, bone pain; blasts; tumor lysis | Maya Lindholm, 5 F, #ffdbac, long #a0522d | planned |
-| peds-nephrotic-01 | nephrotic-syndrome, poststreptococcal-glomerulonephritis | Puffy eyes and edema; minimal change; steroids | Ethan Cruz, 4 M, #c68642, short #141414 | planned |
+| peds-nephrotic-01 | nephrotic-syndrome, poststreptococcal-glomerulonephritis | Puffy eyes and edema; minimal change; steroids | Ethan Cruz, 4 M, #c68642, short #141414 | reviewed |
 | peds-cah-01 | congenital-adrenal-hyperplasia | Salt-wasting crisis in a 2-week-old boy | Gabriel Esposito, 2 weeks (age 0), M, #f1c27d, short #6b4a2f | planned |
 | peds-fb-aspiration-01 | foreign-body-aspiration | Toddler with sudden cough and one-sided wheeze; bronchoscopy | Henry Lam, 2 M, #f1c27d, short #141414 | planned |
 | peds-nat-01 | child-physical-abuse, child-abuse-reporting | Infant fracture with a story that doesn't fit; skeletal survey; reporting | Jayden Miller, 7 months (age 0), M, #ffdbac, short #6b4a2f | planned |

@@ -495,6 +495,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('flank-bruise')) paintFlankBruise(p, t);
   if (f.has('chest-dressing')) paintChestDressing(p, t);
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
+  if (f.has('percutaneous-drain')) paintPercutaneousDrain(p, t);
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
   // arms: gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower)
@@ -752,6 +753,20 @@ function paintColostomyBag({ rect, px }: Painter, t: Tones): void {
   rect(56, 55, 1, 6, '#cbbf9f');
   rect(51, 55, 3, 2, '#d9c9a3'); // round flange where it sticks to the skin
   px(52, 56, '#b98a6a');
+}
+
+/** percutaneous-drain: a small dressing low on the patient's left belly with a thin tube running out to a collection bulb. */
+function paintPercutaneousDrain({ rect, px, line }: Painter, t: Tones): void {
+  rect(47, 56, 8, 5, t.skin);
+  rect(46, 55, 10, 1, GOWN_DARK); // gown edge
+  rect(48, 57, 4, 3, WHITE); // small square dressing
+  rect(48, 59, 4, 1, GAUZE_SHADE);
+  px(50, 58, '#c9b98e'); // tube exits through the dressing
+  line([[51, 58], [55, 60], [57, 64]], '#d8d2b8');
+  rect(55, 64, 5, 6, '#e9dfb8'); // collection bulb
+  rect(56, 66, 3, 3, '#c9a65a'); // cloudy fluid inside
+  rect(59, 64, 1, 6, '#cbbf9f');
+  rect(55, 69, 5, 1, '#cbbf9f');
 }
 
 /** chest-dressing: a square white dressing high on the patient's left chest, edge showing at the gown's neckline. */
