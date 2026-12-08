@@ -1,0 +1,612 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-parkinson-01",
+  "status": "draft",
+  "title": "Parkinson disease from first tremor to late psychosis",
+  "rotation": "neuro",
+  "guideline": "AAN practice guideline: dopaminergic therapy for motor symptoms in early Parkinson disease (2021); MDS clinical diagnostic criteria for Parkinson disease (2015)",
+  "topics": [
+    {
+      "topicId": "parkinson-disease",
+      "name": "Parkinson disease: clinical diagnosis, first treatment with carbidopa-levodopa, wearing-off and impulse-control disorders with dopamine agonists",
+      "level": "step2"
+    },
+    {
+      "topicId": "parkinson-disease",
+      "name": "Loss of dopaminergic neurons in the substantia nigra pars compacta with alpha-synuclein Lewy bodies",
+      "level": "step1"
+    },
+    {
+      "topicId": "levodopa-carbidopa",
+      "name": "Carbidopa blocks peripheral DOPA decarboxylase; mechanisms of COMT and MAO-B inhibitors, dopamine agonists and amantadine",
+      "level": "step1"
+    },
+    {
+      "topicId": "dopamine-agonist-induced-psychosis",
+      "name": "Psychosis in Parkinson disease: reduce add-on drugs, then pimavanserin, low-dose quetiapine or clozapine; never haloperidol",
+      "level": "step2"
+    },
+    {
+      "topicId": "lewy-body-dementia",
+      "name": "Dementia with Lewy bodies vs Parkinson disease: timing of cognitive decline",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-tremor",
+      "name": "Essential tremor: action tremor, family history, propranolol or primidone",
+      "level": "step2"
+    },
+    {
+      "topicId": "antipsychotic-induced-parkinsonism",
+      "name": "Drug-induced parkinsonism from dopamine blockers as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "normal-pressure-hydrocephalus",
+      "name": "Normal pressure hydrocephalus as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "wilson-disease",
+      "name": "Check ceruloplasmin only in young-onset parkinsonism or tremor",
+      "level": "step2"
+    },
+    {
+      "topicId": "progressive-supranuclear-palsy",
+      "name": "Progressive supranuclear palsy: early backward falls, vertical gaze palsy, poor levodopa response",
+      "level": "step2"
+    },
+    {
+      "topicId": "orthostatic-hypotension",
+      "name": "Neurogenic orthostatic hypotension in Parkinson disease: remove offending drugs first",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Howard Klein",
+    "age": 70,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Good morning. My wife made the appointment. It's this right hand: it shakes when I'm doing nothing at all.",
+    "afterEncounter": "Thank you for explaining everything. My wife will want to hear it from you too."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Clinic",
+    "text": [
+      "A 70-year-old man is seen in the neurology clinic, referred by his primary care physician for a shaking right hand. He is a retired high school chemistry teacher who keeps the accounts for his church's food pantry. Eight months ago his wife noticed his right hand trembling while he sat watching television. The hand shakes when it lies in his lap and settles when he reaches for something. The pantry volunteers have pointed out that his ledger entries start at a normal size and shrink toward the end of each line. Buttoning his shirt cuffs now takes him several minutes. His wife says his voice has grown quieter and that he no longer swings his right arm when they walk.",
+      "For several years he has had constipation and has lost most of his sense of smell. For at least 5 years he has shouted and punched during dreams; once he knocked the lamp off the nightstand. His memory and thinking are unchanged: he still does the pantry's accounts and the weekend crossword without help. He has had no falls, no hallucinations, no urinary incontinence and no lightheadedness on standing. A glass of wine does not change the tremor. No one in his family has had a tremor.",
+      "He takes lisinopril for hypertension and omeprazole for heartburn. He takes no other prescription or over-the-counter medicines."
+    ],
+    "exam": {
+      "general": "Soft-spoken, with little facial expression and infrequent blinking. Sits very still in the chair.",
+      "heent": "Eye movements full in all directions, including normal-speed upward and downward saccades.",
+      "cardio": "Regular rhythm, no murmurs. Blood pressure 136/80 lying and 132/78 after 3 minutes standing; heart rate 70 to 74.",
+      "neuro": "Rest tremor of the right hand at about 4-5 per second, with the thumb rolling across the fingertips. It grows when he counts backward from 100, stops when he reaches for a cup, and returns after a few seconds of holding his arms out. Ratchet-like (cogwheel) rigidity at the right wrist and elbow, increased when he opens and closes his left hand. Finger and foot taps on the right become slower and smaller with each repetition; the left side is slightly slow. Strength, sensation and reflexes normal; plantar responses flexor. Finger-to-nose accurate. Gait: slightly stooped, short steps, reduced right arm swing, turns in 3 steps. On the pull test he recovers with 1 step.",
+      "mental": "Alert and oriented. Mood 'fine'. Speech soft but clear. Montreal Cognitive Assessment 28/30."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 70,
+      "bp": "136/80",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Primary care labs, last month",
+        "values": {
+          "tsh": 1.8,
+          "b12": 520
+        }
+      }
+    ],
+    "findings": [
+      "tremor",
+      "masked-face"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "parkinson-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Essential tremor",
+          "why": "Essential tremor is an action tremor: it appears when the hands hold a posture or move (holding a cup, writing) and is usually present in both hands from the start. It often runs in families and improves with alcohol. It does not cause rigidity, slowness or small handwriting. His tremor is at rest, one-sided and comes with rigidity and bradykinesia."
+        },
+        {
+          "text": "Drug-induced parkinsonism",
+          "why": "Dopamine-blocking drugs (antipsychotics, metoclopramide, prochlorperazine) can cause parkinsonism, usually within weeks to months of starting, often on both sides, and it fades after the drug is stopped. Lisinopril and omeprazole do not block dopamine, and years of loss of smell, constipation and dream enactment point to a disease that began long before his tremor."
+        },
+        {
+          "text": "Parkinson disease",
+          "correct": true,
+          "why": "Parkinsonism means bradykinesia plus rest tremor and/or rigidity. He has all three, and they began on one side, which is typical. His normal eye movements, absence of early falls and no early autonomic failure (no drop in blood pressure on standing, no incontinence) argue against the atypical parkinsonian disorders. Years of constipation, loss of smell and acting out dreams (REM sleep behavior disorder) are classic early (prodromal) features. The cause is loss of dopamine-producing neurons in the substantia nigra pars compacta, with Lewy bodies made of alpha-synuclein."
+        },
+        {
+          "text": "Dementia with Lewy bodies",
+          "why": "Dementia with Lewy bodies shares dream enactment and parkinsonism, but dementia is its main feature: the thinking problems come first or within a year of the parkinsonism, with fluctuating attention and detailed visual hallucinations. His cognition is normal (MoCA 28/30) and he has no hallucinations."
+        },
+        {
+          "text": "Normal pressure hydrocephalus",
+          "why": "Normal pressure hydrocephalus causes a wide-based, 'magnetic' gait with feet that seem stuck to the floor, urinary urgency or incontinence and slowed thinking. It does not cause a one-sided rest tremor or cogwheel rigidity, and he has no incontinence or memory loss."
+        }
+      ],
+      "keyPoint": "Parkinson disease = bradykinesia plus rest tremor and/or rigidity, usually starting on one side, from loss of dopamine neurons in the substantia nigra pars compacta (alpha-synuclein Lewy bodies). Loss of smell, constipation and REM sleep behavior disorder can precede it by years; early falls or vertical gaze palsy suggest another disorder.",
+      "reveal": {
+        "text": [
+          "The attending agrees with Parkinson disease and asks what testing you would order before discussing treatment."
+        ]
+      }
+    },
+    {
+      "id": "q2-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "parkinson-disease",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Brain MRI with and without contrast",
+          "why": "The MRI is normal in Parkinson disease, so it does not confirm it. It is ordered when there are atypical features: early falls, abnormal eye movements, brisk reflexes or upgoing toes, early autonomic failure, cerebellar signs, stepwise or very rapid worsening, or onset at a young age. He has none of these."
+        },
+        {
+          "text": "Dopamine transporter SPECT scan",
+          "why": "This scan shows reduced dopamine nerve terminals in the striatum. It helps only when the picture is unclear, for example essential tremor or drug-induced parkinsonism vs Parkinson disease, and it cannot separate Parkinson disease from progressive supranuclear palsy or multiple system atrophy. His examination is typical, so it adds nothing."
+        },
+        {
+          "text": "Serum ceruloplasmin level",
+          "why": "Ceruloplasmin screens for Wilson disease, which is checked in anyone with tremor or parkinsonism before about age 40-50, especially with liver disease or psychiatric symptoms. It is not useful at 70."
+        },
+        {
+          "text": "Lumbar puncture with CSF drainage",
+          "why": "Removing CSF (a tap test) is used when normal pressure hydrocephalus is suspected, to see whether the gait improves. He has a one-sided rest tremor and rigidity, not the gait, bladder and memory triad of that disorder."
+        },
+        {
+          "text": "No further testing is needed at this time",
+          "correct": true,
+          "why": "Parkinson disease is a clinical diagnosis made from the history and examination. His thyroid and B12 results are already normal. A clear, lasting improvement on levodopa supports the diagnosis; little or no response should make you reconsider it and look for an atypical parkinsonian disorder."
+        }
+      ],
+      "keyPoint": "Parkinson disease is diagnosed clinically. Imaging is reserved for atypical features or an unclear picture, and a good response to levodopa supports the diagnosis.",
+      "reveal": {
+        "text": [
+          "Mr. Klein asks whether he should start medicine now. The tremor embarrasses him when he hands out food at the pantry, his ledger is getting hard to read, and dressing takes him twice as long as it used to. He wants treatment."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "parkinson-disease",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Carbidopa-levodopa",
+          "correct": true,
+          "why": "Levodopa is the most effective drug for the motor symptoms, and current guidance recommends it as the first treatment for most people with early Parkinson disease whose symptoms limit daily life. At 70 he is also at higher risk of the side effects of dopamine agonists. Starting levodopa early does not make it stop working sooner; dyskinesias depend mainly on how long the disease has lasted and the dose. Start low (25/100 mg, half a tablet three times a day) and increase over a few weeks."
+        },
+        {
+          "text": "Pramipexole",
+          "why": "Dopamine agonists are less effective than levodopa. They are sometimes chosen first in younger patients (under about 60), who are at higher risk of levodopa dyskinesias. In older adults they more often cause sleepiness and sudden sleep attacks, hallucinations, confusion, leg swelling and impulse-control disorders."
+        },
+        {
+          "text": "Rasagiline",
+          "why": "MAO-B inhibitors give only a small benefit. They are an option for mild symptoms that do not yet interfere with daily life. His symptoms already limit dressing, writing and his volunteer work."
+        },
+        {
+          "text": "Trihexyphenidyl",
+          "why": "Anticholinergics can lessen tremor in younger patients, but they do little for slowness and stiffness. In older adults they cause confusion, memory loss, urinary retention and constipation, which he already has. They are on the list of drugs to avoid in older adults."
+        },
+        {
+          "text": "Propranolol",
+          "why": "Propranolol treats essential tremor. It does not help the bradykinesia and rigidity that are limiting him, and it does little for a parkinsonian rest tremor."
+        }
+      ],
+      "keyPoint": "Early Parkinson disease that limits daily life, especially in older adults: start carbidopa-levodopa. Agonists are an option in younger patients; MAO-B inhibitors for mild symptoms; avoid anticholinergics in older adults.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "He started carbidopa-levodopa 25/100 mg, half a tablet three times a day with a small snack, and increased it to 1 tablet three times a day over 3 weeks. He was mildly nauseated in the first week; that has passed. His tremor now shows only when he is stressed, his ledger entries are back to normal size and he buttons his cuffs without help. His wife says his voice is stronger. This clear, lasting response supports the diagnosis.",
+          "He asks why his tablet contains two drugs."
+        ],
+        "exam": {
+          "general": "More facial expression. Speaks at normal volume.",
+          "neuro": "Slight rest tremor of the right hand, only while counting backward. Mild rigidity at the right wrist. Finger taps faster, with little slowing on repetition. Normal arm swing on both sides."
+        },
+        "vitals": {
+          "hr": 72,
+          "bp": "130/78"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-carbidopa",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "levodopa-carbidopa",
+      "ask": "Which of the following best describes the action of the carbidopa in his tablet?",
+      "options": [
+        {
+          "text": "Inhibits catechol-O-methyltransferase in the periphery",
+          "why": "This is how entacapone and tolcapone work. Blocking COMT slows the breakdown of levodopa and lengthens each dose; it is used later for wearing-off. Tolcapone also enters the brain and can injure the liver."
+        },
+        {
+          "text": "Inhibits monoamine oxidase type B in the brain",
+          "why": "This is how selegiline, rasagiline and safinamide work: they slow the breakdown of dopamine in the brain. They give a modest benefit alone or extend levodopa's effect."
+        },
+        {
+          "text": "Directly stimulates dopamine receptors in the striatum",
+          "why": "This is how dopamine agonists work (pramipexole, ropinirole, rotigotine, apomorphine). They act on the receptors themselves and do not need to be converted to dopamine."
+        },
+        {
+          "text": "Inhibits DOPA decarboxylase outside the brain",
+          "correct": true,
+          "why": "Carbidopa blocks aromatic L-amino acid (DOPA) decarboxylase, but it cannot cross the blood-brain barrier. Without it, most levodopa is turned into dopamine in the gut and blood, where it cannot reach the brain and causes nausea and vomiting (by stimulating the area postrema, which lies outside the barrier) and low blood pressure. With carbidopa, more levodopa crosses into the brain on the large neutral amino acid transporter and is converted to dopamine there, so a smaller dose works with fewer side effects."
+        },
+        {
+          "text": "Blocks NMDA receptors and increases dopamine release",
+          "why": "This is amantadine. It is used mainly to reduce levodopa-induced dyskinesias. Side effects include livedo reticularis and ankle swelling, and the dose must be lowered in kidney disease."
+        }
+      ],
+      "keyPoint": "Carbidopa inhibits peripheral DOPA decarboxylase and does not enter the brain: more levodopa reaches the brain, and nausea and hypotension are reduced.",
+      "reveal": {
+        "time": "4 years later",
+        "at": "Year 4",
+        "text": [
+          "Mr. Klein, now 74, returns for a scheduled visit. He takes carbidopa-levodopa 25/100 mg, 1 1/2 tablets 4 times a day, at 7 AM, 11 AM, 3 PM and 7 PM. For the past 3 months each dose works well for about 2 1/2 hours. Then his right hand starts shaking again, he slows down, his feet feel stuck when he starts walking, and he waits for the next dose, which brings him back within 30-40 minutes. He has had no writhing or twisting movements at any time of day.",
+          "He is examined at 2:30 PM, about 3 1/2 hours after his last dose."
+        ],
+        "exam": {
+          "general": "Little facial expression. Soft voice.",
+          "neuro": "Rest tremor of the right hand and a slight rest tremor of the left. Cogwheel rigidity in both arms, right more than left. Finger taps slow and small on both sides. Stooped, shuffling gait with hesitation at the start; reduced arm swing on both sides. Recovers with 2 steps on the pull test. No involuntary writhing movements."
+        },
+        "findings": [
+          "tremor",
+          "masked-face"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-wearing-off",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "parkinson-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop carbidopa-levodopa for a one-week drug holiday",
+          "why": "Drug holidays were abandoned because they do not restore the response. Stopping levodopa suddenly can leave him rigid and unable to move and can trigger a dangerous reaction like neuroleptic malignant syndrome, with fever, rigidity and muscle breakdown.",
+          "harmful": true
+        },
+        {
+          "text": "Give carbidopa-levodopa doses more often",
+          "correct": true,
+          "why": "This is wearing-off: symptoms return before the next dose is due. As the disease progresses, fewer dopamine nerve terminals remain to store dopamine, so his response follows the blood level of levodopa, which has a half-life of only about 90 minutes. Giving doses closer together (for example every 3 hours) keeps the level steadier. Other options if this is not enough are adding a COMT inhibitor (entacapone), an MAO-B inhibitor, a dopamine agonist, or an extended-release levodopa."
+        },
+        {
+          "text": "Add amantadine to the current doses",
+          "why": "Amantadine is used mainly for peak-dose dyskinesias, the writhing movements that appear when levodopa levels are highest. He has none. An extended-release form can be added for off periods, but it is a less direct fix for wearing-off than giving levodopa doses closer together."
+        },
+        {
+          "text": "Add trihexyphenidyl to the current doses",
+          "why": "An anticholinergic will not fill the gap at the end of each dose, and at 74 it risks confusion, urinary retention and worse constipation."
+        },
+        {
+          "text": "Refer now for deep brain stimulation",
+          "why": "Deep brain stimulation helps people with good levodopa response whose fluctuations or dyskinesias stay disabling despite optimized medicines. His dosing has not yet been adjusted, so it is too early."
+        }
+      ],
+      "keyPoint": "Wearing-off (symptoms return before the next dose): first shorten the interval between levodopa doses, then consider adding a COMT inhibitor, MAO-B inhibitor or dopamine agonist. Peak-dose dyskinesias: smaller doses or amantadine.",
+      "reveal": {
+        "time": "1 1/2 years later",
+        "at": "Year 5",
+        "text": [
+          "His same dose was moved to every 3 hours, 5 times a day, and his off periods shrank to a few minutes. A year later they returned, and his neurologist added ropinirole, increased over 2 months to 3 mg three times a day. His movement has been well controlled since.",
+          "Today Mr. Klein, now 75, comes in with his wife, who asked for the visit. Over the past 4 months he has lost about $23,000 of their retirement savings on online casino games, often playing through the night. He hid the credit card statements and opened a new card. He had never gambled before. He has also bought several expensive garden tools he does not need. He is ashamed and says the urge 'comes over me like hunger'. He denies low mood, racing thoughts or feeling unusually energetic."
+        ],
+        "exam": {
+          "general": "Well groomed, looks embarrassed. Moves easily.",
+          "mental": "Calm, speech normal in rate. Mood 'ashamed'. No grandiose ideas. Insight intact.",
+          "neuro": "Minimal rest tremor of the right hand. Mild rigidity. Near-normal gait with good arm swing."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-impulse-control",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "parkinson-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start citalopram and keep the current drugs",
+          "why": "Antidepressants have little evidence for impulse-control disorders, and he has no signs of depression. The drug driving the behavior would continue."
+        },
+        {
+          "text": "Stop carbidopa-levodopa and keep the ropinirole",
+          "why": "This keeps the drug most likely to cause the gambling and removes his most effective treatment. Levodopa carries a much lower risk of impulse-control disorders, and stopping it suddenly can cause severe rigidity and a reaction like neuroleptic malignant syndrome.",
+          "harmful": true
+        },
+        {
+          "text": "Add quetiapine at bedtime to the current drugs",
+          "why": "Antipsychotics do not reliably treat impulse-control disorders and add sedation, falls and low blood pressure. He is not psychotic."
+        },
+        {
+          "text": "Refer to a gambling support group without drug changes",
+          "why": "Counseling, family support and financial safeguards help, but the behavior is caused by the drug. While he keeps taking ropinirole, the urges are likely to continue."
+        },
+        {
+          "text": "Taper and stop the ropinirole",
+          "correct": true,
+          "why": "Dopamine agonists cause impulse-control disorders (gambling, compulsive shopping, binge eating, hypersexuality, repetitive purposeless tasks) in up to about 1 in 6 users, likely through stimulation of D3 receptors in the brain's reward pathway. The new behavior began after ropinirole was added. Taper it over weeks rather than stopping at once, to avoid dopamine agonist withdrawal (anxiety, panic, low mood, pain, craving), and raise levodopa a little if movement worsens. Warn patients about these behaviors before starting an agonist and ask at every visit."
+        }
+      ],
+      "keyPoint": "New gambling, shopping, eating or sexual behavior on a dopamine agonist is an impulse-control disorder: taper the agonist gradually and cover motor symptoms with levodopa.",
+      "reveal": {
+        "time": "2 years later",
+        "at": "Year 7",
+        "text": [
+          "Ropinirole was tapered over 6 weeks and his levodopa dose raised slightly. The urges faded within a month. Entacapone 200 mg was later added to each levodopa dose for returning off periods.",
+          "Two years after that visit, Mr. Klein, now 77, is admitted to the neurology floor. Last night his wife found him in the backyard at 3 AM with a flashlight, searching the shed for children he was sure were living there. For 4 months he has seen small children and a gray cat in the house, mostly in the evening; at first he knew they were not real. For the past 3 weeks he has been convinced they are real and has accused his wife of letting strangers in. Over the past 2 years his memory and planning have slowly declined, and his wife now manages their money and his medicines. Because his movement problems began years before his thinking changed, this is Parkinson disease dementia rather than dementia with Lewy bodies.",
+          "He takes carbidopa-levodopa 25/100 mg, 1 1/2 tablets 5 times a day, and entacapone 200 mg with each dose. No new medicines. No fever, cough, urinary symptoms or recent falls. Tests for infection and metabolic causes are negative. Entacapone was stopped on admission. Over the next 3 days the hallucinations and delusions did not change. On day 3 each levodopa dose was lowered to 1 tablet; by evening he was frozen in bed and needed 2 people to stand, so the previous dose was restored. On day 4 he still sees the children and insists that strangers are in the house."
+        ],
+        "exam": {
+          "general": "Elderly man in bed, soft voice, little facial expression, drooling slightly.",
+          "mental": "Alert and attentive; says the months backward without error. Oriented to place and year, not to the date. Points to children he sees by the window and insists they are real. No thoughts of harming himself or others.",
+          "neuro": "Rest tremor in both hands, right more than left. Rigidity in all limbs. Slow, shuffling gait with freezing at the doorway. Vertical and horizontal eye movements full."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "124/72",
+          "rr": 16,
+          "spo2": 96,
+          "weight": 72
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 13.6,
+              "hct": 41,
+              "plt": 230
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 18,
+              "cr": 1,
+              "glu": 96,
+              "ca": 9.2
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "tsh": 2.1
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Mild generalized volume loss appropriate for age. No hemorrhage, mass, infarct or enlarged ventricles."
+          },
+          {
+            "id": "cam",
+            "result": "Negative. Attention intact, no acute onset or fluctuating course, thinking organized."
+          },
+          {
+            "id": "moca",
+            "result": "23/30. Points lost on delayed recall, cube copy, clock drawing and serial 7s."
+          }
+        ],
+        "findings": [
+          "tremor",
+          "masked-face",
+          "drooling",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-psychosis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "dopamine-agonist-induced-psychosis",
+      "ask": "Which of the following is the most appropriate pharmacotherapy for his psychotic symptoms?",
+      "options": [
+        {
+          "text": "Haloperidol",
+          "why": "Haloperidol is a potent D2 blocker. In Parkinson disease it worsens rigidity and freezing, raises the risk of falls and can cause a reaction like neuroleptic malignant syndrome. It should not be used.",
+          "harmful": true
+        },
+        {
+          "text": "Lorazepam",
+          "why": "A benzodiazepine does not treat hallucinations or delusions. In an older man with dementia and parkinsonism it adds confusion, falls and oversedation."
+        },
+        {
+          "text": "Pimavanserin",
+          "correct": true,
+          "why": "Psychosis persists after delirium and infection were excluded, the add-on drug (entacapone) was stopped, and a lower levodopa dose left him unable to move. Pimavanserin blocks (as an inverse agonist) serotonin 5-HT2A receptors and does not block dopamine, so it treats hallucinations and delusions without worsening movement. It is approved for Parkinson disease psychosis; benefit builds over about 4-6 weeks. Check an ECG first because it can prolong the QT interval. Low-dose quetiapine is a common alternative and acts faster, which some prefer when a patient is unsafe right now; clozapine works well but needs blood count monitoring. In Parkinson disease dementia, a cholinesterase inhibitor such as rivastigmine can also reduce hallucinations. Pimavanserin, like all antipsychotics, carries a warning of higher mortality in older adults with dementia, so the benefit is weighed and the dose kept low."
+        },
+        {
+          "text": "Higher carbidopa-levodopa doses",
+          "why": "More dopamine stimulation tends to worsen hallucinations in Parkinson disease. His movement is acceptable on the current dose; raising it would make the psychosis worse."
+        },
+        {
+          "text": "Risperidone",
+          "why": "Although atypical, risperidone blocks D2 receptors strongly at usual doses and worsens parkinsonism. Risperidone, olanzapine and aripiprazole are avoided in Parkinson disease.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Psychosis in Parkinson disease: exclude delirium and infection, stop add-on drugs (anticholinergics, amantadine, agonists, MAO-B and COMT inhibitors), use the lowest levodopa dose that keeps him moving, then add pimavanserin, low-dose quetiapine or clozapine (and consider rivastigmine if dementia is present). Never haloperidol or risperidone.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "An ECG before pimavanserin was normal. He went home on day 6 with door alarms, a night light and a home physical therapist to work on freezing and fall prevention. Rivastigmine was started for his Parkinson disease dementia.",
+          "At his 6-week visit the children appear only once or twice a week, he again recognizes that they are not real, and he no longer searches the house at night. His movement is unchanged from admission. His wife says he greeted the pantry volunteers by name when they visited last weekend."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 74. Normal axis. QTc 432 ms. No ST or T-wave changes."
+          }
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "126/74"
+        },
+        "exam": {
+          "mental": "Calm. Says he still sometimes sees a cat by the door but knows it is not there. Oriented to place and year."
+        },
+        "findings": [
+          "tremor",
+          "masked-face",
+          "drooling"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Klein's course to Dr. Liu: his first symptoms, how the diagnosis was made, and each change in treatment over 7 years.",
+    "questions": [
+      {
+        "id": "p1-psp",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "progressive-supranuclear-palsy",
+        "lead": "Not every slow, stiff older patient has Parkinson disease.",
+        "ask": "A 67-year-old woman has fallen backward 6 times in the past year, starting a few months after her symptoms began. She stands very upright with her neck extended, speaks with slurred speech and has no tremor. She cannot look down on command, but her eyes move down fully when the examiner tilts her head back. Carbidopa-levodopa gave almost no benefit. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Parkinson disease",
+            "why": "Parkinson disease usually starts on one side, often with rest tremor, responds well to levodopa and causes falls only years later. Vertical gaze palsy does not occur."
+          },
+          {
+            "text": "Progressive supranuclear palsy",
+            "correct": true,
+            "why": "Early backward falls, axial rigidity with an extended neck, slurred speech and a vertical gaze palsy (worst for looking down) that is overcome by the head-tilt maneuver are its hallmarks. The problem is above the eye-movement nuclei, so reflex eye movements are spared. It is a tauopathy; MRI may show midbrain atrophy (the 'hummingbird' sign), and levodopa helps little. Care is supportive: physical and speech therapy, fall prevention and advance care planning."
+          },
+          {
+            "text": "Multiple system atrophy",
+            "why": "Multiple system atrophy combines parkinsonism or cerebellar ataxia with early, severe autonomic failure (orthostatic hypotension, urinary incontinence, erectile dysfunction). Vertical gaze palsy is not a feature."
+          },
+          {
+            "text": "Normal pressure hydrocephalus",
+            "why": "It causes a wide-based, shuffling 'magnetic' gait with urinary incontinence and slowed thinking. Eye movements are normal."
+          },
+          {
+            "text": "Corticobasal degeneration",
+            "why": "Corticobasal degeneration is another tauopathy with poor levodopa response, but it is strongly one-sided: rigidity and jerks of one limb, limb apraxia (cannot perform learned movements despite normal strength), cortical sensory loss and an 'alien limb' that moves on its own. Her signs are axial and symmetric, with a vertical gaze palsy."
+          }
+        ],
+        "keyPoint": "Parkinsonism with early backward falls, axial rigidity and downward gaze palsy that the head-tilt maneuver overcomes = progressive supranuclear palsy; poor levodopa response."
+      },
+      {
+        "id": "p2-essential-tremor",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "essential-tremor",
+        "lead": "A different tremor came through the same clinic last week.",
+        "ask": "A 66-year-old man has had shaking of both hands for 10 years when he holds a cup or signs his name. It is absent at rest and lessens after a glass of wine. His late father had the same tremor. Tone, speed of movement and gait are normal. He has moderate persistent asthma treated with an inhaled corticosteroid and a long-acting beta-agonist. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Propranolol",
+            "why": "Propranolol is a first-line drug for essential tremor, but it is a nonselective beta-blocker. In someone with asthma it can trigger severe bronchospasm and blunt his rescue inhaler.",
+            "harmful": true
+          },
+          {
+            "text": "Carbidopa-levodopa",
+            "why": "Levodopa treats Parkinson disease. He has an action tremor of both hands with a family history and no rigidity or bradykinesia, which is essential tremor; levodopa does not help it."
+          },
+          {
+            "text": "Trihexyphenidyl",
+            "why": "Anticholinergics are not effective for essential tremor and cause confusion, urinary retention and dry mouth in older adults."
+          },
+          {
+            "text": "Primidone",
+            "correct": true,
+            "why": "Primidone and propranolol are the two first-line drugs for essential tremor and work about equally well. With asthma, primidone is the better choice. It is an anticonvulsant converted to phenobarbital and phenylethylmalonamide; start at a low bedtime dose because sedation, dizziness and nausea are common at first."
+          },
+          {
+            "text": "Alprazolam",
+            "why": "Benzodiazepines are second-line at best for essential tremor. In a 66-year-old they bring sedation, falls and dependence."
+          }
+        ],
+        "keyPoint": "Essential tremor (action tremor, family history, better with alcohol): propranolol or primidone. Use primidone when a beta-blocker is unsafe, such as with asthma."
+      },
+      {
+        "id": "p3-orthostatic",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "orthostatic-hypotension",
+        "lead": "Last one: a common complication later in the disease.",
+        "ask": "Suppose that at 76 he reported lightheadedness each time he stood up, worst after breakfast. Lying down his blood pressure is 142/84 mm Hg with a pulse of 68/min; after 3 minutes standing it is 106/66 mm Hg with a pulse of 72/min. He still takes lisinopril, and 2 months ago tamsulosin was started for urinary hesitancy. Which of the following is the most appropriate first step?",
+        "options": [
+          {
+            "text": "Stop tamsulosin and review his other medicines",
+            "correct": true,
+            "why": "His systolic pressure falls 36 mm Hg with almost no rise in heart rate, which points to neurogenic orthostatic hypotension from autonomic failure, common in Parkinson disease. The first step is removing drugs that lower blood pressure: tamsulosin (an alpha-1 blocker) is the likely trigger, and his lisinopril and levodopa doses are also reviewed. His lying pressure of 142/84 shows the supine hypertension that often accompanies this problem, which limits how far antihypertensives can be cut and pressor drugs pushed. Add non-drug measures: 2-2.5 L of fluid a day, more salt, compression stockings, rising slowly, smaller meals and raising the head of the bed."
+          },
+          {
+            "text": "Start midodrine three times a day",
+            "why": "Midodrine (an alpha-1 agonist) is used when symptoms persist after offending drugs are removed and non-drug measures are tried. It can cause high blood pressure when lying down, so it is not taken near bedtime."
+          },
+          {
+            "text": "Start fludrocortisone every morning",
+            "why": "Fludrocortisone expands blood volume but causes low potassium, swelling and lying-down hypertension. It is a later option, not the first step while a likely culprit drug is still being taken."
+          },
+          {
+            "text": "Stop carbidopa-levodopa until he improves",
+            "why": "Levodopa can lower blood pressure somewhat, but stopping it would leave him rigid and immobile and risks a reaction like neuroleptic malignant syndrome. Doses can be adjusted, not stopped.",
+            "harmful": true
+          },
+          {
+            "text": "Advise a low-salt diet and fluid limits",
+            "why": "Restricting salt and fluid lowers blood volume and makes orthostatic hypotension worse. Patients are usually advised the opposite."
+          }
+        ],
+        "keyPoint": "Orthostatic hypotension in Parkinson disease: stop drugs that lower blood pressure first (alpha-blockers, antihypertensives), add fluids, salt and compression, then consider midodrine, droxidopa or fludrocortisone."
+      }
+    ]
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-alzheimer-01",
+  "status": "draft",
+  "title": "Alzheimer disease in a retired piano teacher: work-up, planning, donepezil bradycardia and evening agitation",
+  "rotation": "neuro",
+  "guideline": "NIA-AA clinical criteria for probable Alzheimer disease dementia (2011); AAN practice parameter on diagnosis of dementia (2001, reaffirmed) for B12, TSH and imaging; Alzheimer's Association clinical practice guideline (2024); APA practice guideline on antipsychotics in dementia (2016); AGS Beers Criteria (2023)",
+  "topics": [
+    {
+      "topicId": "cognitive-impairment-evaluation",
+      "name": "Memory complaint: objective cognitive screen first (MoCA), then B12, TSH, depression screen and brain imaging",
+      "level": "step2"
+    },
+    {
+      "topicId": "alzheimer-disease",
+      "name": "Probable Alzheimer disease: gradual memory-first decline, loss of independence, hippocampal atrophy",
+      "level": "step2"
+    },
+    {
+      "topicId": "alzheimer-disease",
+      "name": "Treatment: cholinesterase inhibitor first, memantine at the moderate stage; anti-amyloid antibodies need biomarker confirmation",
+      "level": "step2"
+    },
+    {
+      "topicId": "alzheimer-disease",
+      "name": "Agitation and sundowning: nonpharmacologic care first; antipsychotic boxed warning; avoid benzodiazepines",
+      "level": "step2"
+    },
+    {
+      "topicId": "alzheimer-disease",
+      "name": "Loss of basal forebrain cholinergic neurons as the basis for cholinesterase inhibitor therapy",
+      "level": "step1"
+    },
+    {
+      "topicId": "acetylcholinesterase-inhibitors",
+      "name": "Vagal side effects of cholinesterase inhibitors: bradycardia, heart block, syncope; GI effects and vivid dreams",
+      "level": "step1"
+    },
+    {
+      "topicId": "advance-directives",
+      "name": "Dementia does not remove capacity by itself: plan health care agent, advance directive and finances early",
+      "level": "step2"
+    },
+    {
+      "topicId": "mild-cognitive-impairment",
+      "name": "Mild cognitive impairment vs dementia: daily function is the dividing line",
+      "level": "step2"
+    },
+    {
+      "topicId": "vascular-dementia",
+      "name": "Vascular dementia: stepwise decline, focal signs, infarcts on MRI; prevent further strokes",
+      "level": "step2"
+    },
+    {
+      "topicId": "frontotemporal-dementia",
+      "name": "Frontotemporal dementia as a lookalike: early behavior or language change, memory spared",
+      "level": "step2"
+    },
+    {
+      "topicId": "lewy-body-dementia",
+      "name": "Dementia with Lewy bodies as a lookalike: fluctuations, visual hallucinations, parkinsonism",
+      "level": "step2"
+    },
+    {
+      "topicId": "vitamin-b12-deficiency",
+      "name": "B12 deficiency as a reversible contributor to cognitive impairment",
+      "level": "step2"
+    },
+    {
+      "topicId": "major-depressive-disorder",
+      "name": "Cognitive impairment from depression (pseudodementia): treat the depression",
+      "level": "step2"
+    },
+    {
+      "name": "Memantine: NMDA receptor antagonist for moderate to severe Alzheimer disease",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Beatrice Holloway",
+    "age": 78,
+    "sex": "F",
+    "weightKg": 61,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "bun",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Ellen insists I need my memory checked. I misplace my reading glasses now and then, but who doesn't at seventy-eight?",
+    "afterEncounter": "Ellen tells me you've been looking after us. Thank you, dear."
+  },
+  "opening": {
+    "time": "Memory clinic, first visit",
+    "at": "Week 0",
+    "text": [
+      "A 78-year-old woman is brought to the neurology memory clinic by her daughter, Ellen, for 2 years of slowly worsening memory. She taught piano for over 40 years and kept giving a few lessons at home until last spring, when she stopped after missing several students' appointments. Ellen says her mother now asks the same question three or four times in one phone call. Last month she set out to drive to her sister's house, a route she has driven for decades, and was found 40 minutes later in a grocery store parking lot in the next town, unsure how she had got there. Two weeks ago the electric company sent a disconnection notice after 3 months of unpaid bills, while her checkbook showed the water bill paid twice.",
+      "Ellen cannot point to a day when things suddenly got worse; it has been a gradual slide. Mrs. Holloway still dresses, bathes and feeds herself, and cooks simple meals. She has had no strokes, falls, tremor, hallucinations, acting out of dreams, change in walking or urinary incontinence. Her personality is unchanged. She says her mood is fine, she sleeps well and she still enjoys playing hymns at church. She has been widowed for 6 years and lives alone; Ellen lives 20 minutes away.",
+      "She has hypertension and hyperlipidemia and takes amlodipine and atorvastatin. She drinks a glass of wine on holidays and has never smoked. Her mother became forgetful in her late 80s."
+    ],
+    "exam": {
+      "general": "Well groomed and pleasant. When asked about recent events, she turns to her daughter to answer.",
+      "heent": "Normal.",
+      "cardio": "Regular rate and rhythm. No murmurs. No carotid bruits.",
+      "neuro": "Cranial nerves normal. Strength 5/5 throughout. Reflexes 2+ and symmetric, plantar responses flexor. No rigidity, tremor or slowness of movement. Normal stride and arm swing; tandem walk steady.",
+      "mental": "Alert and attentive. Speech fluent. Cannot recall what she ate for breakfast. Says her memory is 'about what you'd expect at my age'. Mood 'fine', affect full and appropriate."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "136/78",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 61
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-cognitive-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "cognitive-impairment-evaluation",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Lumbar puncture for CSF amyloid and tau levels",
+          "why": "CSF biomarkers can support Alzheimer pathology, but they come later: after impairment has been documented, and only when the cause is uncertain or anti-amyloid antibody therapy is being considered. The first step is to measure the impairment itself."
+        },
+        {
+          "text": "A standardized cognitive screening test such as the MoCA",
+          "correct": true,
+          "why": "Her family describes a decline that affects daily life, so the first step is an objective, structured screen such as the Montreal Cognitive Assessment (MoCA), Mini-Cog or MMSE. The MoCA takes about 10 minutes and tests short-term recall, executive function, visuospatial skills, attention, language, abstraction and orientation; a score under 26 out of 30 is abnormal. Combined with a history from someone who knows her well, it confirms impairment and shows which areas are affected."
+        },
+        {
+          "text": "Apolipoprotein E (APOE) genotyping",
+          "why": "The APOE e4 allele raises the risk of Alzheimer disease, but many carriers never develop dementia and many patients carry no e4. It neither makes nor excludes the diagnosis. It is checked mainly before anti-amyloid antibody therapy, because e4 carriers have more brain swelling and bleeding on those drugs."
+        },
+        {
+          "text": "Amyloid PET scan of the brain",
+          "why": "Amyloid PET shows plaques, but plaques are also found in many cognitively normal older adults. It is expensive and reserved for selected patients after the clinical evaluation, usually when anti-amyloid therapy is being considered or the diagnosis is unclear."
+        },
+        {
+          "text": "Reassurance and a repeat history in 6 months",
+          "why": "Getting lost on a route driven for decades and losing track of bills are not normal aging. In normal aging, recall of names may be slower, but people stay independent. A concern raised by family, with loss of function, needs evaluation now."
+        }
+      ],
+      "keyPoint": "A memory concern from the patient or family is first assessed with a brief standardized cognitive test (MoCA, Mini-Cog, MMSE) plus a history of daily function from someone who knows the patient.",
+      "reveal": {
+        "text": [
+          "You give the MoCA in the clinic room while Ellen waits outside. Afterward Ellen confirms that she now pays her mother's bills and fills her weekly pillbox, because her mother was taking some pills twice and skipping others. Her mother still bathes, dresses and eats without help."
+        ],
+        "tests": [
+          {
+            "id": "moca",
+            "result": "Score 18/30 (she has a college degree, so no education point is added). Visuospatial/executive 2/5: clock with the numbers crowded to one side and hands set wrongly; could not copy the cube. Naming 3/3. Attention 5/6. Language 2/3: named 7 words beginning with F in 1 minute. Abstraction 2/2. Delayed recall 0/5, with only 1 more word recalled after category cues. Orientation 4/6: wrong date and day of the week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-reversible-causes",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "cognitive-impairment-evaluation",
+      "ask": "A depression questionnaire and an MRI of the brain are ordered. Which of the following laboratory studies is also most appropriate to look for a treatable contributor to her cognitive impairment?",
+      "options": [
+        {
+          "text": "Serum ammonia and lactate levels",
+          "why": "These look for hepatic encephalopathy and metabolic crises, which cause fluctuating confusion, sleepiness and asterixis in someone who is acutely ill or has liver disease. She has no liver disease and a steady 2-year decline."
+        },
+        {
+          "text": "Serum ceruloplasmin and 24-hour urine copper",
+          "why": "These test for Wilson disease, which presents in children and young adults (usually under 40) with liver disease, tremor or other movement problems, or psychiatric change. It is not a cause to look for at 78."
+        },
+        {
+          "text": "Antinuclear antibody titer and ESR",
+          "why": "Autoimmune or inflammatory brain disease comes with other signs, such as rash, joint pain, kidney involvement or a fast course. A positive ANA and a mildly raised ESR are common in healthy older adults and would mislead more than help here."
+        },
+        {
+          "text": "Serum vitamin B12 and TSH levels",
+          "correct": true,
+          "why": "Guidelines advise checking vitamin B12 and thyroid function in everyone evaluated for cognitive decline, along with a blood count, a metabolic panel (sodium, calcium, glucose, kidney and liver function), a depression screen and brain imaging. Both B12 deficiency and hypothyroidism are common in older adults, impair memory and are treatable. Syphilis and HIV tests are added only when risk factors are present."
+        },
+        {
+          "text": "Blood lead and zinc protoporphyrin levels",
+          "why": "Lead poisoning in adults follows exposure at work or during home renovation and causes abdominal pain, anemia and neuropathy. Nothing in her history suggests exposure."
+        }
+      ],
+      "keyPoint": "Once a cognitive screen is abnormal, look for treatable contributors: B12, TSH, CBC, metabolic panel, a depression screen and brain imaging (MRI or CT).",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 2",
+        "text": [
+          "Mrs. Holloway and Ellen return to go over the results. Her blood pressure has been well controlled at home."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 13.1,
+              "hct": 39,
+              "mcv": 91,
+              "plt": 238
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 16,
+              "cr": 0.9,
+              "glu": 96,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Other studies",
+            "values": {
+              "b12": 488,
+              "tsh": 2.1,
+              "alb": 4.1,
+              "ast": 22,
+              "alt": 18
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "phq9",
+            "result": "Score 3 (minimal). Denies low mood, loss of interest or thoughts of death."
+          },
+          {
+            "id": "mri-brain",
+            "result": "Moderate atrophy of both hippocampi and the medial temporal lobes, more than expected for age, with mild atrophy of both parietal lobes. A few small white matter hyperintensities consistent with mild small-vessel change. No infarcts, microbleeds, hemorrhage or mass. Ventricles enlarged only in proportion to the widened sulci."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "alzheimer-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Mild cognitive impairment",
+          "why": "In mild cognitive impairment, testing shows a decline, but the person still manages daily life independently, even if with more effort. She can no longer handle bills, her medications or a familiar drive, so she meets the criteria for dementia (major neurocognitive disorder)."
+        },
+        {
+          "text": "Vascular dementia",
+          "why": "Vascular dementia tends to worsen in steps after strokes, with focal signs on exam, early slowing and trouble planning, and infarcts or extensive white matter damage on MRI. Her decline was gradual, her exam is normal and her MRI shows only mild small-vessel change."
+        },
+        {
+          "text": "Frontotemporal dementia",
+          "why": "Frontotemporal dementia usually starts before 65 with personality change, disinhibition, apathy, compulsive habits or loss of language, while memory is fairly spared early. Imaging shows frontal or anterior temporal atrophy. Her personality is unchanged and memory went first."
+        },
+        {
+          "text": "Cognitive impairment due to depression",
+          "why": "Depression can impair concentration and memory in older adults, usually with low mood, poor effort, many 'I don't know' answers, and recall that improves with cues. Her PHQ-9 is 3, she plays down her problems instead of dwelling on them, and cues did not help her recall."
+        },
+        {
+          "text": "Alzheimer disease",
+          "correct": true,
+          "why": "Everything fits probable Alzheimer disease at the mild dementia stage: a slow, steady decline over 2 years; trouble storing new memories first (0 of 5 words recalled, barely helped by cues), then visuospatial problems (getting lost, clock drawing) and executive problems (bills); enough loss to affect independence; a normal neurologic exam; hippocampal and medial temporal atrophy on MRI; and no reversible cause found. Age is the strongest risk factor. It is the most common cause of dementia. Under the microscope, Alzheimer disease shows extracellular amyloid-beta plaques and intracellular neurofibrillary tangles of hyperphosphorylated tau. Amyloid-beta comes from amyloid precursor protein (APP), coded on chromosome 21, which is why people with Down syndrome develop it early; rare early-onset familial cases involve APP or presenilin 1 and 2 mutations, and APOE e4 raises the risk of late-onset disease."
+        },
+        {
+          "text": "Dementia with Lewy bodies",
+          "why": "Lewy body dementia brings fluctuating attention and alertness, recurrent detailed visual hallucinations, parkinsonism and acting out dreams, with attention and visuospatial skills hit harder than memory early on. She has none of these."
+        }
+      ],
+      "keyPoint": "Alzheimer disease: insidious, progressive loss of new learning first, then language, visuospatial and executive function, with a normal neurologic exam and hippocampal atrophy. Dementia (not MCI) once daily independence is lost.",
+      "reveal": {
+        "text": [
+          "The neurologist explains the diagnosis of probable Alzheimer disease at the mild dementia stage. She also describes anti-amyloid antibody infusions such as lecanemab: they modestly slow decline in early disease but would first need amyloid confirmed by PET or CSF testing, APOE testing, and repeated MRIs to watch for brain swelling or bleeding. After talking it over, Mrs. Holloway decides against them.",
+          "Mrs. Holloway listens closely. When the neurologist asks her to sum up what she has heard, she explains in her own words that she has Alzheimer disease, that it will slowly get worse, and that medicines can help a little but cannot stop it. Then she asks what she should be doing now to prepare."
+        ]
+      }
+    },
+    {
+      "id": "q4-advance-planning",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "advance-directives",
+      "ask": "In response to her question, which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Help her name a health care agent and complete an advance directive now",
+          "correct": true,
+          "why": "A dementia diagnosis does not by itself remove decision-making capacity. Capacity is judged for each decision: can she understand the information, appreciate how it applies to her, reason about the options and state a consistent choice? She can, so now is the best time for her to name a health care agent (durable power of attorney for health care), record her wishes for future care, and set up a financial power of attorney. Later in the illness these choices would fall to others guessing what she wanted."
+        },
+        {
+          "text": "Postpone planning until her dementia reaches the moderate stage",
+          "why": "Alzheimer disease progresses. By the moderate stage she may no longer have capacity for these decisions, and the chance to record her own wishes would be lost."
+        },
+        {
+          "text": "Ask her daughter to make her medical decisions from now on",
+          "why": "She still has capacity for these decisions, so they remain hers. A surrogate decides only when the patient lacks capacity, and should then follow what the patient would have wanted, ideally as written in her own documents."
+        },
+        {
+          "text": "Petition the court to appoint her daughter as legal guardian",
+          "why": "Guardianship is a court process that removes legal rights. It is a last resort for people who lack capacity and have no valid agent. She can appoint her own agent, which keeps her in control."
+        },
+        {
+          "text": "Obtain a psychiatry capacity evaluation before she signs documents",
+          "why": "Any physician can assess decision-making capacity; a psychiatrist is consulted only when the answer is genuinely unclear, for example with psychosis or severe depression. She has just shown she understands her diagnosis and its course, so a referral would only delay planning while her capacity may decline."
+        }
+      ],
+      "keyPoint": "Dementia is not the same as incapacity. Capacity is decision-specific; plan early (health care agent, advance directive, financial power of attorney) while the patient can still take part.",
+      "reveal": {
+        "text": [
+          "Mrs. Holloway names Ellen as her health care agent and signs a financial power of attorney. In her advance directive she writes that if she can no longer recognize her family or swallow safely, she wants care focused on comfort and no feeding tube.",
+          "Because she got lost while driving, she is advised to stop driving; she gives Ellen her car keys. Her bills are set to automatic payment with Ellen checking the accounts, Ellen fills a locked pill dispenser each week, an automatic shut-off is fitted to her stove, and she starts wearing a medical ID bracelet. A social worker connects Ellen with a caregiver education program and a local support group.",
+          "Her pulse is 70 and regular, and a baseline ECG shows sinus rhythm at 70 with a PR interval of 168 ms. They turn to medication."
+        ]
+      }
+    },
+    {
+      "id": "q5-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "alzheimer-disease",
+      "ask": "Which of the following is the most appropriate pharmacotherapy for her cognitive symptoms?",
+      "options": [
+        {
+          "text": "Memantine",
+          "why": "Memantine, an NMDA receptor antagonist, is approved for moderate to severe Alzheimer disease, alone or added to a cholinesterase inhibitor. In mild dementia it has not shown a meaningful benefit."
+        },
+        {
+          "text": "Sertraline",
+          "why": "An SSRI treats depression, which often accompanies Alzheimer disease. Her PHQ-9 is 3 with no depressive symptoms, and an SSRI does not improve memory."
+        },
+        {
+          "text": "Donepezil",
+          "correct": true,
+          "why": "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) are first-line for mild to moderate Alzheimer disease. The disease destroys acetylcholine-producing neurons in the basal forebrain (nucleus basalis of Meynert); blocking acetylcholinesterase raises acetylcholine at the remaining synapses. The benefit on thinking and daily function is modest and does not stop progression. Donepezil starts at 5 mg daily and goes up to 10 mg after 4-6 weeks. Common side effects are nausea, diarrhea, poor appetite, weight loss and vivid dreams; by increasing vagal tone it can also cause bradycardia, heart block and fainting, so check the pulse first."
+        },
+        {
+          "text": "Ginkgo biloba extract",
+          "why": "Large trials found no benefit for preventing or treating dementia, and ginkgo can increase bleeding risk with antiplatelet drugs."
+        },
+        {
+          "text": "Risperidone",
+          "why": "Antipsychotics do not improve memory, and in older adults with dementia they raise the risk of stroke and death (boxed warning). She has no psychosis or agitation."
+        }
+      ],
+      "keyPoint": "Mild to moderate Alzheimer disease: start a cholinesterase inhibitor (donepezil, rivastigmine, galantamine). Memantine is for moderate to severe disease. Neither changes the course.",
+      "reveal": {
+        "time": "9 weeks later",
+        "at": "Week 11",
+        "text": [
+          "Donepezil 5 mg was started at bedtime. In the first week she had vivid dreams, which stopped after the dose was moved to the morning, and 10 days of mild nausea and loose stools that settled on their own. Three weeks ago, at week 8, the dose was raised to 10 mg.",
+          "Ellen brings her in today because twice this week her mother became lightheaded, her vision 'went gray' and she had to sit down on the kitchen floor. She did not lose consciousness or hit her head, and each spell passed within a minute. She has had no chest pain or shortness of breath. Her other medications have not changed. Lying, her blood pressure is 124/72 with a pulse of 46; standing, 120/70 with a pulse of 48."
+        ],
+        "vitals": {
+          "hr": 46,
+          "bp": "124/72"
+        },
+        "exam": {
+          "general": "Sitting comfortably, alert and talking normally.",
+          "cardio": "Slow, regular rhythm. No murmurs. Extremities warm."
+        },
+        "labs": [
+          {
+            "title": "Electrolytes",
+            "values": {
+              "na": 138,
+              "k": 4.2,
+              "cr": 0.9,
+              "mg": 2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 46. PR 196 ms, QRS 92 ms, QTc 446 ms. No AV block, pauses or ST changes."
+          }
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-bradycardia",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acetylcholinesterase-inhibitors",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give intravenous atropine",
+          "why": "Atropine is for bradycardia with signs of poor perfusion, such as low blood pressure, shock, chest pain or new confusion. She is stable at rest with a normal blood pressure, and the cause is a drug that can simply be stopped."
+        },
+        {
+          "text": "Stop donepezil",
+          "correct": true,
+          "why": "Cholinesterase inhibitors raise acetylcholine at cardiac muscarinic (M2) receptors, slowing the sinus node and AV conduction, much like extra vagal tone. Her spells began after the dose increase, her blood pressure does not fall on standing, and nothing else explains the slow rate (no beta-blocker or other rate-slowing drug, normal potassium, normal TSH). Stopping the drug lets the heart rate recover over several days to 2 weeks (donepezil's half-life is about 70 hours). Symptomatic bradycardia or fainting is a reason not to continue any cholinesterase inhibitor."
+        },
+        {
+          "text": "Switch to a rivastigmine skin patch",
+          "why": "Rivastigmine works the same way and has the same vagal effects. The patch lowers nausea and vomiting compared with the capsules, not the risk of bradycardia. After symptomatic bradycardia, the whole class is generally avoided."
+        },
+        {
+          "text": "Refer for a permanent pacemaker",
+          "why": "Permanent pacing is for symptomatic bradycardia without a reversible cause. A drug cause is reversible. Pacing would be reconsidered only if the slow rate persisted after the drug had worn off."
+        },
+        {
+          "text": "Start midodrine",
+          "why": "Midodrine treats orthostatic hypotension. Her blood pressure barely changes on standing; her spells come from the slow heart rate."
+        }
+      ],
+      "keyPoint": "Cholinesterase inhibitors increase vagal tone: bradycardia, AV block and syncope. Check the pulse before starting; with symptomatic bradycardia, stop the drug.",
+      "reveal": {
+        "time": "About 10 months later",
+        "at": "Month 12",
+        "text": [
+          "Donepezil was stopped. Ten days later her pulse was 66 and she had no more spells. No other cholinesterase inhibitor was started.",
+          "Over the following months her memory slowly worsened. After she twice left a pan burning on the stove, she moved in with Ellen's family at month 8. At month 9 her MoCA was 15/30 and she needed reminders to bathe and help choosing clothes, so memantine was started and increased over 4 weeks to 10 mg twice daily.",
+          "Ellen now brings her in for 3 weeks of evening agitation. From about 5 p.m. her mother paces, insists she must go home because her piano students are waiting, and accuses Ellen of hiding her purse. Four days ago she walked out the front door at dusk, tripped on the curb and scraped her left forearm; a neighbor brought her back. She naps for about 3 hours most afternoons. She has no fever, cough, pain or burning on urination, and her bowels are regular. No medications have changed in 3 months; she takes amlodipine, atorvastatin and memantine. Mornings are calm."
+        ],
+        "vitals": {
+          "temp": 36.6,
+          "hr": 68,
+          "bp": "132/76"
+        },
+        "exam": {
+          "general": "Calm and pleasant this morning. Greets you warmly but does not remember meeting you.",
+          "cardio": "Regular rate and rhythm.",
+          "abdomen": "Soft, not tender. Bladder not palpable; bladder scan after voiding shows 40 mL.",
+          "skin": "Healing 4 cm abrasion on the left forearm under a clean dressing. No signs of infection.",
+          "neuro": "No focal deficits. No rigidity or tremor. Gait steady.",
+          "mental": "Alert. Names the days of the week backward without error, and her attention stays steady through the visit. Oriented to herself only. No hallucinations."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 15,
+              "cr": 0.9,
+              "glu": 94,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-blood": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "moca",
+            "result": "Score 15/30 (at month 9, when memantine was started). Delayed recall 0/5, orientation 2/6."
+          }
+        ],
+        "findings": [
+          "forearm-bandage"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-agitation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "alzheimer-disease",
+      "ask": "Which of the following is the most appropriate next step in management of her evening agitation?",
+      "options": [
+        {
+          "text": "Quetiapine 25 mg each evening before the usual agitation",
+          "why": "Antipsychotics carry a boxed warning for more strokes and deaths in older adults with dementia, and their benefit for agitation is small. They are kept for agitation or psychosis that is dangerous or very distressing after nonpharmacologic measures have failed, at the lowest dose for the shortest time, with regular attempts to stop. (Brexpiprazole is FDA-approved for agitation in Alzheimer dementia under the same warning.) It is not the first step."
+        },
+        {
+          "text": "Lorazepam 0.5 mg each evening before the usual agitation",
+          "harmful": true,
+          "why": "Benzodiazepines worsen confusion, can cause paradoxical agitation, and increase falls and fractures; she has just fallen. Older adults with dementia should avoid them (Beers Criteria)."
+        },
+        {
+          "text": "Diphenhydramine 25 mg at bedtime to help her sleep",
+          "harmful": true,
+          "why": "Diphenhydramine is strongly anticholinergic. In a brain already short of acetylcholine it worsens confusion, can cause delirium, urinary retention and constipation, and raises the risk of falls. The Beers Criteria advise avoiding it in older adults, especially those with dementia."
+        },
+        {
+          "text": "Daily routine, morning light and activity, and calm redirection",
+          "correct": true,
+          "why": "Evening agitation in dementia (sundowning) without a medical trigger is managed first without drugs, and she has none: no infection, pain, constipation, urinary retention, electrolyte problem or new medication, and steady attention argues against delirium. Measures include a predictable daily schedule, a walk and daylight in the morning, shorter daytime naps, good lighting before dusk, activities she still enjoys (playing the piano), and reassurance and redirection rather than arguing or correcting. Door alarms and an ID bracelet reduce the danger of wandering. Caregiver training, adult day programs and respite support Ellen."
+        },
+        {
+          "text": "Admission to an inpatient geriatric psychiatry unit",
+          "why": "Her agitation is limited to the evening and can be managed at home. Moving a person with dementia to an unfamiliar hospital usually worsens confusion and can trigger delirium."
+        }
+      ],
+      "keyPoint": "Agitation in dementia: look for and treat triggers (pain, infection, retention, constipation, drugs), then use nonpharmacologic measures first. Antipsychotics carry a boxed warning; avoid benzodiazepines and anticholinergics.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Month 13",
+        "text": [
+          "Ellen set up a daily routine: a walk outside after breakfast, half an hour at the piano after lunch, naps limited to 30 minutes, and the lamps switched on before dusk. When her mother asks about her students, Ellen tells her the lessons are covered today and invites her to fold laundry or have tea, instead of correcting her. A chime now sounds when the front door opens. Mrs. Holloway attends an adult day program 3 days a week, and Ellen joins a caregiver support group.",
+          "The evening episodes have gone from nightly to about once a week, are shorter, and she has not left the house again. Her forearm has healed. The care team plans to review her advance directive with Ellen at each visit, and to discuss hospice when the disease reaches its advanced stage."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Holloway to Dr. Liu: a retired piano teacher with 2 years of gradual memory loss, a MoCA of 18, normal B12 and TSH, hippocampal atrophy on MRI, early advance care planning, symptomatic bradycardia on donepezil, memantine at the moderate stage, and evening agitation managed without drugs.",
+    "questions": [
+      {
+        "id": "p1-vascular-dementia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vascular-dementia",
+        "lead": "Good. Let's compare her with a different kind of decline.",
+        "ask": "A 74-year-old man with hypertension, type 2 diabetes and atrial fibrillation, who stopped his anticoagulant 2 years ago, is brought by his wife for worsening thinking. After an episode of slurred speech 18 months ago, he could no longer keep the accounts for his hardware store. After a spell of right leg weakness 6 months ago, he became slow, apathetic and unable to plan a simple errand. He has a mild right pronator drift, brisk right-sided reflexes, an upgoing right plantar response and a short-stepped gait. MRI shows an old cortical infarct in the left medial frontal lobe, several old small infarcts in both basal ganglia and the left thalamus, and widespread white matter lesions. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Alzheimer disease",
+            "why": "Alzheimer disease declines gradually, memory first, with a normal neurologic exam. His decline came in steps after strokes, with focal signs and infarcts on MRI."
+          },
+          {
+            "text": "Normal pressure hydrocephalus",
+            "why": "Normal pressure hydrocephalus causes a wide-based, magnetic gait, urinary incontinence and slowed thinking, with ventricles enlarged out of proportion to the sulci. His MRI shows infarcts, and he has one-sided upper motor neuron signs."
+          },
+          {
+            "text": "Vascular dementia",
+            "correct": true,
+            "why": "Stepwise decline linked to strokes, focal upper motor neuron signs, early slowing, apathy and poor planning, vascular risk factors and multiple infarcts on MRI all point to vascular dementia, the second most common dementia. No drug reverses it; the aim is to prevent further strokes: blood pressure, diabetes and lipid control, stopping smoking, and here restarting anticoagulation for atrial fibrillation. Cholinesterase inhibitors give at most a small benefit."
+          },
+          {
+            "text": "Frontotemporal dementia",
+            "why": "Frontotemporal dementia begins with personality and behavior change or loss of language, usually between 45 and 65, without focal motor signs or infarcts."
+          },
+          {
+            "text": "Creutzfeldt-Jakob disease",
+            "why": "Prion disease causes a rapid decline over weeks to months with myoclonus, with cortical ribbons on diffusion MRI and periodic sharp waves on EEG. His course is long and stepwise."
+          }
+        ],
+        "keyPoint": "Vascular dementia: stepwise decline after strokes, focal neurologic signs and infarcts on imaging. Treatment is prevention of further strokes through vascular risk factor control."
+      },
+      {
+        "id": "p2-memantine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "lead": "Now some pharmacology.",
+        "ask": "Mrs. Holloway started memantine once her dementia reached the moderate stage. Which of the following best describes the mechanism of action of memantine?",
+        "options": [
+          {
+            "text": "Blocks the ion channel of overactive NMDA glutamate receptors",
+            "correct": true,
+            "why": "Memantine is a low-affinity blocker that enters the open channel of the NMDA receptor. It damps the constant, low-level glutamate stimulation thought to drive calcium overload and neuron injury (excitotoxicity), while leaving brief normal signals largely intact. Side effects include dizziness, headache, confusion and constipation; the dose is lowered in severe kidney disease."
+          },
+          {
+            "text": "Reversibly inhibits acetylcholinesterase in the brain",
+            "why": "This is how donepezil, rivastigmine and galantamine work. Memantine acts on glutamate receptors, which is why it caused no bradycardia."
+          },
+          {
+            "text": "Directly stimulates muscarinic acetylcholine receptors",
+            "why": "Direct muscarinic agonists such as bethanechol and pilocarpine act on the bladder, gut or eye. They have no role in Alzheimer disease."
+          },
+          {
+            "text": "Selectively inhibits monoamine oxidase type B",
+            "why": "Selegiline and rasagiline inhibit MAO-B to slow dopamine breakdown in Parkinson disease. They are not treatments for Alzheimer disease."
+          },
+          {
+            "text": "Binds aggregated amyloid-beta and clears plaques",
+            "why": "This describes the anti-amyloid monoclonal antibodies lecanemab and donanemab, which are given by infusion in early disease and can cause brain swelling or bleeding (ARIA)."
+          }
+        ],
+        "keyPoint": "Memantine is an NMDA receptor antagonist used in moderate to severe Alzheimer disease, alone or with a cholinesterase inhibitor; cholinesterase inhibitors raise synaptic acetylcholine."
+      },
+      {
+        "id": "p3-pseudodementia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "major-depressive-disorder",
+        "lead": "Last one: a patient who looks like dementia but is not.",
+        "ask": "A 71-year-old retired bus mechanic whose wife died 4 months ago is brought by his son for 2 months of forgetfulness. He has lost 5 kg, wakes at 4 a.m. and has stopped going to his woodworking club. He says his memory is 'gone' and that he is 'no use to anyone now', but denies thoughts of suicide. On cognitive testing he answers 'I don't know' to many items and gives up quickly, yet recalls 4 of 5 words when encouraged. His neurologic exam, TSH and B12 are normal. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Begin donepezil",
+            "why": "Donepezil treats Alzheimer dementia. His fast onset after a loss, prominent mood and sleep symptoms, poor effort, and recall that improves with encouragement point to depression instead."
+          },
+          {
+            "text": "Reassure him that this is normal grief",
+            "why": "Grief can bring sadness and poor sleep, but 2 months of lost interest, weight loss, early waking and feelings of worthlessness meet the criteria for major depressive disorder, even after a bereavement. It needs treatment, not waiting."
+          },
+          {
+            "text": "Order an amyloid PET scan",
+            "why": "Amyloid imaging does not diagnose depression, and plaques are common in older adults without dementia. A positive scan here would mislead."
+          },
+          {
+            "text": "Refer for neuropsychological testing before treatment",
+            "why": "Testing during an untreated depression mostly measures the depression: poor effort and 'I don't know' answers lower the scores. Treat the depression first, then retest cognition if problems remain."
+          },
+          {
+            "text": "Begin sertraline",
+            "correct": true,
+            "why": "Cognitive impairment caused by depression (pseudodementia) improves when the depression is treated. An SSRI such as sertraline or escitalopram is first-line in older adults, ideally with psychotherapy. Ask about suicide at every visit: older widowed men have a high risk. Recheck cognition once mood improves, because some of these patients later develop dementia."
+          }
+        ],
+        "keyPoint": "Pseudodementia: older adult with depression, poor effort ('I don't know'), complaints about memory and recall that improves with cues. Treat the depression (SSRI) and recheck cognition."
+      }
+    ]
+  }
+}
