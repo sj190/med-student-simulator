@@ -1,0 +1,594 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-as-01",
+  "status": "draft",
+  "title": "Exertional syncope from severe aortic stenosis",
+  "rotation": "im",
+  "guideline": "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease (with the 2018 ACC/AHA/HRS bradycardia and conduction delay guideline)",
+  "topics": [
+    {
+      "topicId": "aortic-stenosis",
+      "name": "Severe aortic stenosis: murmur, echo criteria, symptoms that call for valve replacement, TAVR vs surgical replacement",
+      "level": "step2"
+    },
+    {
+      "topicId": "aortic-stenosis",
+      "name": "Preload dependence in aortic stenosis: avoid nitrates, diuretics and dehydration",
+      "level": "step2"
+    },
+    {
+      "topicId": "aortic-stenosis",
+      "name": "Calcific (dystrophic) degeneration of a trileaflet valve vs bicuspid and rheumatic disease",
+      "level": "step1"
+    },
+    {
+      "topicId": "third-degree-av-block",
+      "name": "Complete heart block after TAVR: permanent pacemaker",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypertrophic-cardiomyopathy",
+      "name": "HCM vs aortic stenosis: dynamic maneuvers",
+      "level": "step1"
+    },
+    {
+      "topicId": "bicuspid-aortic-valve",
+      "name": "Bicuspid aortic valve: Turner syndrome, coarctation, aortic dilation",
+      "level": "step1"
+    },
+    {
+      "topicId": "angiodysplasia",
+      "name": "Heyde syndrome: aortic stenosis, acquired von Willebrand deficiency and angiodysplasia bleeding",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Frank Delgado",
+    "age": 82,
+    "sex": "M",
+    "weightKg": 80,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "I was carrying folding chairs up the stairs at the parish hall and everything went gray. I'll be honest, I've been slowing down on those stairs for months.",
+    "afterEncounter": "Thank you. I'd like to be back setting up chairs before the spring fair."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "An 82-year-old retired machinist is brought to the emergency department by his daughter after he passed out. He volunteers at his parish hall, and this morning he was carrying a stack of folding chairs up a flight of stairs when his vision grayed out and he fell. Another volunteer says he was unresponsive for under a minute and knew where he was as soon as he woke. There was no jerking, no incontinence and no tongue biting. He felt no palpitations beforehand.",
+      "For about 6 months he has had chest tightness when he walks up the hill to his mailbox, which goes away within a few minutes of resting, and he now stops halfway up the parish stairs to catch his breath. Three years ago his primary care doctor heard a heart murmur and ordered an ultrasound of the heart, which he never scheduled.",
+      "He has hypertension and high cholesterol and takes lisinopril, hydrochlorothiazide and atorvastatin. He stopped smoking 25 years ago and drinks a glass of wine on Sundays. Lying and standing blood pressures in the emergency department are 114/80 and 110/78, with heart rates of 72 and 76."
+    ],
+    "exam": {
+      "general": "Alert and talkative, comfortable at rest.",
+      "heent": "A 2 cm cut over the right eyebrow, closed with adhesive strips and covered with a gauze dressing. No other signs of head injury.",
+      "cardio": "Regular rhythm. Harsh grade 3/6 crescendo-decrescendo systolic murmur that peaks late in systole, loudest at the right upper sternal border and radiating to both carotid arteries. The second heart sound is soft and single. An S4 is heard at the apex. Carotid pulses are weak and slow to rise. The apical impulse is sustained but not displaced.",
+      "pulm": "Clear to auscultation on both sides.",
+      "extremities": "No edema.",
+      "neuro": "Oriented to person, place and time. No focal deficits."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 74,
+      "bp": "112/80",
+      "rr": 16,
+      "spo2": 96,
+      "weight": 80
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 138,
+          "k": 4.4,
+          "cl": 103,
+          "hco3": 24,
+          "bun": 26,
+          "cr": 1.3,
+          "egfr": 55,
+          "glu": 112,
+          "ca": 9.4
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 7.4,
+          "hgb": 13.8,
+          "hct": 41,
+          "mcv": 88,
+          "plt": 214
+        }
+      },
+      {
+        "title": "Cardiac markers",
+        "values": {
+          "trop": 0.03,
+          "bnp": 380
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus rhythm, rate 74. PR 190 ms, QRS 104 ms. Tall QRS voltage meeting criteria for left ventricular hypertrophy, with downsloping ST depression and T-wave inversion in I, aVL, V5 and V6 (strain pattern). Left atrial enlargement. No ST elevation. No heart block."
+      }
+    ],
+    "findings": [
+      "head-bandage",
+      "iv-line"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-cause-of-syncope",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "aortic-stenosis",
+      "ask": "Which of the following is the most likely cause of this patient's loss of consciousness?",
+      "options": [
+        {
+          "text": "Vasovagal syncope",
+          "why": "Vasovagal syncope follows a trigger such as standing for a long time, pain or fear, and usually comes with warmth, nausea and sweating first. It happens at rest or just after exertion, not in the middle of it. Syncope during exertion with a murmur points to a heart problem."
+        },
+        {
+          "text": "Orthostatic hypotension from his antihypertensive drugs",
+          "why": "His lying and standing pressures barely change, and he fainted while climbing stairs, not on standing up. Orthostatic hypotension needs a fall of at least 20 systolic or 10 diastolic within 3 minutes of standing."
+        },
+        {
+          "text": "Hypertrophic cardiomyopathy with outflow obstruction",
+          "why": "Obstructive HCM also causes exertional syncope and a systolic murmur, but its murmur is loudest at the left lower sternal border, does not radiate to the carotids, and comes with a brisk carotid upstroke and a normal second heart sound. His weak, delayed carotid pulses and soft single S2 fit a fixed valve obstruction, and calcific valve disease is far more common at 82."
+        },
+        {
+          "text": "Severe calcific aortic stenosis",
+          "correct": true,
+          "why": "Every finding fits: a late-peaking crescendo-decrescendo murmur at the right upper sternal border radiating to the carotids, a soft single S2 (the stiff valve barely closes, so A2 fades), an S4 from a stiff hypertrophied ventricle, weak and delayed carotid pulses (pulsus parvus et tardus), and LVH with strain on the ECG. During exertion the leg muscles' vessels dilate but a narrowed valve cannot raise cardiac output to match, so blood pressure and brain flow fall. His months of exertional chest tightness and breathlessness are the other two classic symptoms."
+        },
+        {
+          "text": "Generalized tonic-clonic seizure",
+          "why": "Seizures cause rhythmic jerking, tongue biting, incontinence and a period of confusion afterward. He had none of these and was oriented as soon as he woke."
+        }
+      ],
+      "keyPoint": "Exertional syncope with a late-peaking crescendo-decrescendo murmur at the right upper sternal border radiating to the carotids, a soft single S2 and pulsus parvus et tardus = severe aortic stenosis.",
+      "reveal": {
+        "text": [
+          "The resident agrees and admits him to a telemetry bed. Before anyone talks about treatment, the team needs to confirm what is narrowing his outflow and how severe it is."
+        ]
+      }
+    },
+    {
+      "id": "q2-confirm-and-grade",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "aortic-stenosis",
+      "ask": "Which of the following is the most appropriate next step to confirm the diagnosis and grade its severity?",
+      "options": [
+        {
+          "text": "Exercise treadmill stress test",
+          "harmful": true,
+          "why": "Exercise testing is contraindicated in aortic stenosis that is already causing symptoms: it can provoke syncope, ischemia or a fatal arrhythmia. It is used only in severe stenosis without symptoms, to unmask hidden ones."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "correct": true,
+          "why": "Echo shows the valve itself and grades the stenosis with Doppler: peak jet velocity, mean pressure gradient and valve area. It also measures wall thickness and ejection fraction, and it separates aortic stenosis from obstructive HCM. It is both the first test and the test that defines severity. If the valve area is small but the gradient is low with a weak ventricle, a low-dose dobutamine echo separates true severe stenosis from a valve that only looks narrow because flow is low."
+        },
+        {
+          "text": "Coronary angiography",
+          "why": "Angiography looks for coronary disease and is done before valve replacement, but it does not grade the valve. Crossing a severely narrowed valve with a catheter to measure the gradient is reserved for cases where echo results are unclear."
+        },
+        {
+          "text": "Transesophageal echocardiography",
+          "why": "A transesophageal echo needs sedation and a probe in the esophagus. It is used when the transthoracic images are poor or to look for vegetations or clot. The transthoracic study comes first."
+        },
+        {
+          "text": "24-hour ambulatory ECG monitoring",
+          "why": "An ambulatory monitor looks for intermittent arrhythmias. His syncope already has a likely structural cause, which must be confirmed with imaging first."
+        }
+      ],
+      "keyPoint": "Suspected aortic stenosis: transthoracic echo confirms it and grades it. Severe = peak velocity 4.0 m/s or more, mean gradient 40 mmHg or more, valve area 1.0 cm2 or less. Never exercise-test symptomatic severe stenosis.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "The echo was done yesterday evening. Cardiology has been consulted to plan valve replacement.",
+          "This morning the admission order set gave his usual lisinopril and hydrochlorothiazide, and he has had nothing to eat or drink since midnight in case a procedure was scheduled. At 9 AM he stands up to walk to the bathroom, becomes lightheaded with chest tightness, and the nurse helps him back to bed. Lying flat, he is still lightheaded."
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Heavily calcified trileaflet aortic valve with severely reduced leaflet opening. Peak velocity 4.6 m/s, mean gradient 51 mmHg, valve area 0.7 cm2 (indexed 0.36 cm2/m2). Concentric left ventricular hypertrophy (septum 1.4 cm) with grade 2 diastolic dysfunction. Ejection fraction 60%. No systolic anterior motion of the mitral valve and no obstruction below the valve. Left atrium moderately enlarged. Mild mitral regurgitation. Ascending aorta 3.6 cm."
+          },
+          {
+            "id": "ecg",
+            "name": "12-lead ECG (repeat)",
+            "result": "Sinus rhythm, rate 98. Left ventricular hypertrophy with lateral strain pattern, unchanged from arrival. No new ST elevation or depression."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.6,
+              "cl": 102,
+              "hco3": 26,
+              "bun": 36,
+              "cr": 1.6,
+              "glu": 98,
+              "ca": 9.5
+            }
+          },
+          {
+            "title": "Cardiac markers",
+            "values": {
+              "trop": 0.03
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 98,
+          "bp": "86/60",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Pale and lightheaded, with chest tightness rated 4 out of 10.",
+          "heent": "Dry mucous membranes. Neck veins flat while lying at 30 degrees.",
+          "cardio": "Same murmur. No new murmur.",
+          "pulm": "Clear to auscultation on both sides."
+        },
+        "findings": [
+          "head-bandage",
+          "pallor",
+          "dry-mucosa",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-hypotension",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "aortic-stenosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Sublingual nitroglycerin for the chest tightness",
+          "harmful": true,
+          "why": "Nitrates dilate veins and lower preload. With a fixed narrow valve the heart cannot raise its output to compensate, so blood pressure can fall sharply and coronary flow with it. Nitrates are avoided in severe aortic stenosis, especially when the patient is already hypotensive."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "harmful": true,
+          "why": "His lungs are clear, his neck veins are flat and his BUN and creatinine have risen: he is dry, not overloaded. A diuretic would lower preload further and deepen the hypotension."
+        },
+        {
+          "text": "Intravenous isotonic saline bolus",
+          "correct": true,
+          "why": "A thick, stiff ventricle pushing through a narrow valve needs a full tank. Fasting, a thiazide and an ACE inhibitor have left him underfilled, so his output and pressure have dropped (BUN/creatinine ratio over 20 fits this). Give a 250-500 mL bolus of isotonic fluid, reassess, and hold the lisinopril and hydrochlorothiazide. If a vasopressor were needed, phenylephrine (pure alpha agonist) raises pressure without speeding the heart and is preferred in aortic stenosis."
+        },
+        {
+          "text": "Urgent balloon aortic valvuloplasty",
+          "why": "Balloon valvuloplasty is a bridge for patients in shock from aortic stenosis who are too unstable for valve replacement. His hypotension has a simple, reversible cause that should be corrected first."
+        },
+        {
+          "text": "CT pulmonary angiography",
+          "why": "Sudden lightheadedness can come from a pulmonary embolism, but here the cause is clear (no intake, a diuretic and an ACE inhibitor) and his oxygen is normal. Contrast would also add risk to kidneys that are already underperfused."
+        }
+      ],
+      "keyPoint": "Severe aortic stenosis is preload dependent: avoid nitrates, aggressive diuresis, vasodilators and dehydration. Hypotension from low volume is treated with careful fluid; phenylephrine is the pressor of choice.",
+      "reveal": {
+        "time": "1 day later",
+        "at": "Day 3",
+        "text": [
+          "After 500 mL of saline his pressure rose to 116/78 and the lightheadedness and chest tightness went away. His lisinopril and hydrochlorothiazide are on hold and he is drinking normally.",
+          "Today the heart team (a cardiologist and a cardiac surgeon) completes his evaluation. His estimated risk of death with open surgery is 4.2%. He walks without a cane, lives with his wife, and wants to get back to his volunteering."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "118/80",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 22,
+              "cr": 1.2,
+              "glu": 104,
+              "ca": 9.3
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "coronary-angio",
+            "result": "40% narrowing of the mid left anterior descending artery. No other significant coronary disease. No stent needed."
+          },
+          {
+            "id": "cta-cap",
+            "result": "Aortic annulus 24 mm across. Coronary artery openings 14-15 mm above the annulus. Ascending aorta 3.6 cm, no heavy calcification of the aortic wall. Iliac and femoral arteries 7-8 mm across on both sides with mild calcification, no significant narrowing."
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, color returned.",
+          "heent": "Moist mucous membranes. Cut over the eyebrow healing under its dressing."
+        },
+        "findings": [
+          "head-bandage",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-valve-replacement",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "aortic-stenosis",
+      "ask": "Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "text": "Transfemoral transcatheter aortic valve replacement",
+          "correct": true,
+          "why": "Severe aortic stenosis with symptoms (angina, syncope, breathlessness) needs valve replacement: without it, average survival after syncope is about 3 years, and after heart failure about 2. He is over 80 and his CT shows wide, mildly calcified femoral arteries and a suitable annulus, so the guideline recommends a transfemoral catheter valve over open surgery: similar survival, faster recovery and no chest incision. Between 65 and 80, surgical or catheter replacement is chosen together with the patient; under 65 (or with a life expectancy over 20 years), surgical replacement is usually favored."
+        },
+        {
+          "text": "Surgical aortic valve replacement with a mechanical valve",
+          "why": "A mechanical valve lasts the longest but needs lifelong warfarin, which carries real bleeding risk at 82. Mechanical valves are generally chosen for patients under about 50; above 65, a tissue (bioprosthetic) valve is preferred."
+        },
+        {
+          "text": "Surgical aortic valve replacement with a bioprosthetic valve",
+          "why": "A tissue valve is the right kind of valve at his age, and open surgery is an acceptable choice for him. But over 80 with good femoral access, the catheter valve is recommended first: it avoids opening the chest and the heart-lung machine and gets him home sooner. Open surgery is preferred when the anatomy is unsuitable for a catheter valve or when other heart surgery is needed at the same time."
+        },
+        {
+          "text": "Balloon aortic valvuloplasty",
+          "why": "Stretching a calcified valve with a balloon gives only modest relief, and the valve narrows again within 6-12 months. It is a short-term bridge for unstable patients, not a definitive treatment."
+        },
+        {
+          "text": "Medical therapy with a repeat echocardiogram in 6 months",
+          "harmful": true,
+          "why": "No drug relieves a fixed valve obstruction. Once severe stenosis causes symptoms, the risk of sudden death and heart failure is high, and waiting 6 months exposes him to it. Watchful waiting is for severe stenosis without symptoms and with a normal ejection fraction."
+        },
+        {
+          "text": "High-intensity statin therapy to slow valve narrowing",
+          "why": "Calcific valve disease shares risk factors with atherosclerosis, but trials showed that statins do not slow its progression. He should stay on his statin for his coronary disease, not as treatment for the valve."
+        }
+      ],
+      "keyPoint": "Severe aortic stenosis plus angina, syncope, heart failure or an ejection fraction under 50% = valve replacement. Over 80, or life expectancy under 10 years, with suitable access: transfemoral TAVR. 65-80: SAVR or transfemoral TAVR after shared decision-making. Under 65: usually SAVR.",
+      "reveal": {
+        "text": [
+          "He and his wife choose the catheter valve, which is scheduled for the day after tomorrow. While signing the consent, his daughter asks why his valve narrowed now, when a coworker of hers needed a new valve at 45."
+        ]
+      }
+    },
+    {
+      "id": "q5-calcific-degeneration",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "aortic-stenosis",
+      "ask": "His echocardiogram showed a heavily calcified valve with three leaflets, and his serum calcium is normal. Which of the following best describes the process that narrowed his valve?",
+      "options": [
+        {
+          "text": "Fibrosis and fusion of the commissures after streptococcal infection",
+          "why": "This is rheumatic valve disease. It fuses the leaflet edges where they meet and almost always involves the mitral valve as well. His mitral valve shows only mild regurgitation without stenosis, and rheumatic disease is now uncommon in the US."
+        },
+        {
+          "text": "Early wear of a congenitally fused two-leaflet valve",
+          "why": "A bicuspid valve calcifies decades early and is the usual cause of aortic stenosis before about 65, which fits the daughter's coworker. His valve has three leaflets."
+        },
+        {
+          "text": "Myxomatous degeneration with leaflet thickening",
+          "why": "Myxomatous change (accumulation of proteoglycan ground substance) makes valves floppy and leaky, as in mitral valve prolapse. It causes regurgitation, not calcified stenosis."
+        },
+        {
+          "text": "Metastatic calcification from high serum calcium",
+          "why": "Metastatic calcification deposits calcium in normal tissue when serum calcium or phosphate is high, for example in hyperparathyroidism or kidney failure. His calcium is normal."
+        },
+        {
+          "text": "Dystrophic calcification after years of leaflet injury",
+          "correct": true,
+          "why": "Age-related calcific stenosis is the most common cause of aortic stenosis in older adults. Decades of mechanical stress injure the leaflet surface; lipids (LDL, lipoprotein(a)) enter, inflammation follows, and valve cells take on bone-forming behavior and lay down calcium. Because calcium is deposited in damaged tissue with a normal serum calcium, this is dystrophic calcification. It shares risk factors with atherosclerosis: age, hypertension, smoking, high LDL."
+        }
+      ],
+      "keyPoint": "Aortic stenosis by age: over about 65, dystrophic calcification of a trileaflet valve; under 65, a bicuspid valve; rheumatic disease (commissural fusion) nearly always involves the mitral valve too.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "Two days ago he had a 26 mm transcatheter valve placed through the right femoral artery under light sedation. The echo afterward showed a mean gradient of 9 mmHg with a trace leak around the valve. The temporary pacing wire was removed 6 hours later; his ECG then showed sinus rhythm with a new left bundle branch block.",
+          "Yesterday afternoon he felt lightheaded walking in the hallway, and telemetry showed complete heart block. A temporary pacing wire was placed through the right internal jugular vein and his symptoms resolved. Today, 24 hours later, when pacing is paused for a few seconds, the complete heart block is still there with an escape rate of 36."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "name": "12-lead ECG (before temporary pacing)",
+            "result": "P waves at a regular rate of 84 with no relationship to the QRS complexes. Regular wide-complex escape rhythm at 38 with a left bundle branch block shape. Complete (third-degree) heart block."
+          },
+          {
+            "id": "tele",
+            "result": "Ventricular paced rhythm at 70 from the temporary wire. On a brief pause of pacing, complete heart block persists with an escape rate of 36."
+          }
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "128/72"
+        },
+        "exam": {
+          "cardio": "Regular paced rhythm. Soft grade 1/6 systolic flow murmur at the right upper sternal border, no longer radiating to the carotids. Carotid upstrokes now brisk.",
+          "extremities": "Right groin puncture site clean, no hematoma or bruit."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-heart-block",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "third-degree-av-block",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous atropine whenever his heart rate falls",
+          "why": "Atropine works on vagal tone at the AV node. Block below the node, shown by his wide escape rhythm, does not respond, and as-needed doses are no plan for a block that persists."
+        },
+        {
+          "text": "Intravenous glucocorticoids to reduce swelling around the valve",
+          "why": "Swelling around the new valve may contribute early on, but steroids have no proven role in reversing heart block after TAVR. Persistent complete block needs a permanent solution."
+        },
+        {
+          "text": "Permanent pacemaker placement before discharge",
+          "correct": true,
+          "why": "The His bundle runs through the septum just below the aortic valve, where the new valve frame presses against it. Conduction problems (new left bundle branch block, or heart block needing a pacemaker) are among the most common complications of TAVR; a pre-existing right bundle branch block is the strongest risk factor. Complete heart block that persists after the procedure, here more than 24 hours with a slow wide escape, is an indication for a permanent pacemaker before he goes home."
+        },
+        {
+          "text": "Remove the temporary wire and recheck an ECG in 1 month",
+          "harmful": true,
+          "why": "With a wide escape rhythm at 36 he would be at risk of syncope, a fall or sudden death at home. Persistent complete block after TAVR is not left untreated."
+        },
+        {
+          "text": "Surgical removal of the transcatheter valve",
+          "why": "The new valve is working well (mean gradient 9 mmHg). Heart block is treated with pacing; taking out the valve would bring back severe stenosis and add the risks of open surgery."
+        }
+      ],
+      "keyPoint": "Conduction block is among the most common complications of TAVR because the His bundle lies just beneath the aortic valve. Complete heart block that persists after the procedure needs a permanent pacemaker.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 9",
+        "text": [
+          "A dual-chamber permanent pacemaker was placed under the left collarbone and the temporary wire removed. He has walked the length of the hallway twice today without chest tightness or lightheadedness.",
+          "He goes home on low-dose aspirin and his atorvastatin. His lisinopril is restarted; the hydrochlorothiazide is stopped. He will have an echo in 30 days to check the new valve and then yearly, and he will take an antibiotic before dental procedures because he now has a prosthetic valve. He plans to leave the chair-carrying to the younger volunteers until his cardiologist clears him."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "132/74"
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "name": "12-lead ECG (discharge)",
+            "result": "Sinus rhythm at 72 with atrial sensing and ventricular pacing. No ST elevation."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Delgado to Dr. Hale: exertional syncope and angina from severe calcific aortic stenosis, a hypotensive episode from volume loss, transfemoral valve replacement, and a pacemaker for complete heart block afterward.",
+    "questions": [
+      {
+        "id": "p1-hcm-maneuvers",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "hypertrophic-cardiomyopathy",
+        "lead": "You separated his murmur from hypertrophic cardiomyopathy. Let's test that at the bedside.",
+        "ask": "A 23-year-old woman who rows competitively fainted at the end of a race. She has a harsh systolic murmur at the left lower sternal border that does not radiate to the neck, and her carotid upstroke is brisk. Echocardiography shows an asymmetrically thick septum with obstruction below the aortic valve. Which of the following maneuvers would make her murmur softer?",
+        "options": [
+          {
+            "text": "Straining during the Valsalva maneuver",
+            "why": "Straining cuts venous return, so the ventricle is smaller and the septum and mitral leaflet come closer together. The obstruction and the murmur increase. The murmur of aortic stenosis does the opposite and gets softer."
+          },
+          {
+            "text": "Standing quickly from a squat",
+            "why": "Standing pools blood in the legs, lowering preload. A smaller ventricle worsens the obstruction, so the murmur gets louder."
+          },
+          {
+            "text": "Inhaling amyl nitrite",
+            "why": "Amyl nitrite dilates arterioles and lowers afterload. The ventricle empties further, worsening the obstruction and making the murmur louder."
+          },
+          {
+            "text": "Squeezing a handgrip for one minute",
+            "correct": true,
+            "why": "Sustained handgrip raises afterload. The ventricle stays fuller, which holds the septum and mitral leaflet apart and reduces the obstruction, so the murmur softens. Squatting and passive leg raise (more preload) also soften it. In aortic stenosis, handgrip lessens flow across the valve and softens that murmur too, so the clearest separator is Valsalva or standing, which make HCM louder and aortic stenosis softer."
+          },
+          {
+            "text": "Taking sublingual nitroglycerin",
+            "why": "Nitroglycerin lowers preload by dilating veins. The ventricle shrinks and the outflow obstruction worsens, so the murmur gets louder, and the drop in pressure can cause syncope."
+          }
+        ],
+        "keyPoint": "Obstructive HCM murmur: louder with less preload or afterload (Valsalva, standing, nitrates, amyl nitrite); softer with more (squatting, leg raise, handgrip). The aortic stenosis murmur softens with Valsalva and standing."
+      },
+      {
+        "id": "p2-bicuspid-turner",
+        "kind": "diagnosis",
+        "level": "step1",
+        "topicId": "bicuspid-aortic-valve",
+        "lead": "His valve had three leaflets. Younger patients with aortic stenosis usually have two.",
+        "ask": "A 15-year-old girl is evaluated for short stature and absent breast development. She has a broad chest with widely spaced nipples and a low posterior hairline. Blood pressure is higher in her arms than her legs. Which of the following valve abnormalities is most likely in this patient?",
+        "options": [
+          {
+            "text": "Bicuspid aortic valve",
+            "correct": true,
+            "why": "Her features point to Turner syndrome (45,X), and the higher arm pressure suggests coarctation of the aorta. A bicuspid aortic valve is the most common heart defect in Turner syndrome and often occurs together with coarctation. A bicuspid valve tends to calcify and narrow by the 50s or 60s, can leak, and comes with a weak aortic wall that dilates and can dissect, so these patients need lifelong imaging of the valve and the aorta."
+          },
+          {
+            "text": "Mitral valve prolapse",
+            "why": "Prolapse is linked to Marfan and Ehlers-Danlos syndromes, which cause tall or hypermobile builds, not short stature with a low hairline."
+          },
+          {
+            "text": "Supravalvular aortic stenosis",
+            "why": "Narrowing just above the aortic valve is typical of Williams syndrome (7q11.23 deletion), which also has elfin facies, an outgoing personality and high calcium."
+          },
+          {
+            "text": "Pulmonary valve stenosis",
+            "why": "Pulmonary stenosis is the classic valve lesion of Noonan syndrome, which can look like Turner syndrome but has normal chromosomes and affects boys and girls."
+          },
+          {
+            "text": "Common atrioventricular valve",
+            "why": "A single valve between atria and ventricles (atrioventricular septal defect) is the typical defect of Down syndrome."
+          }
+        ],
+        "keyPoint": "Turner syndrome: bicuspid aortic valve and coarctation of the aorta. Bicuspid valves stenose early (often before 65) and carry a risk of aortic dilation and dissection."
+      },
+      {
+        "id": "p3-heyde",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "angiodysplasia",
+        "lead": "Last one: a complication of the same valve disease outside the heart.",
+        "ask": "A 77-year-old woman with severe aortic stenosis has had three episodes of painless dark-red blood in her stool over a year and has iron-deficiency anemia. Platelet count and coagulation tests are normal, and she takes no blood thinners. Colonoscopy shows several small, flat, bright red vascular lesions in the cecum. Which of the following best explains why her valve disease makes these lesions bleed?",
+        "options": [
+          {
+            "text": "Destruction of platelets as they pass the narrowed valve",
+            "why": "Her platelet count is normal. The shear stress of a narrow valve damages a clotting protein, not the platelets themselves."
+          },
+          {
+            "text": "Loss of large von Willebrand factor multimers from shear stress",
+            "correct": true,
+            "why": "This is Heyde syndrome. High-speed flow through the narrowed valve unfolds the largest von Willebrand factor multimers so that the enzyme ADAMTS13 cleaves them. These large multimers are the ones that help platelets stick in fast-flowing small vessels, so fragile angiodysplasias in the gut bleed (acquired von Willebrand disease type 2A). Replacing the valve restores the multimers and usually stops the bleeding."
+          },
+          {
+            "text": "Vitamin K deficiency from poor intake",
+            "why": "Vitamin K deficiency would prolong the PT/INR. Her coagulation tests are normal."
+          },
+          {
+            "text": "Red cell fragmentation causing hemolytic anemia",
+            "why": "Turbulent flow can fragment red cells, but hemolysis causes anemia without bleeding. Her anemia is from iron loss through the gut."
+          },
+          {
+            "text": "Inherited deficiency of factor VIII",
+            "why": "Hemophilia A starts in childhood with joint and muscle bleeds and a prolonged PTT. Her bleeding began late in life alongside her valve disease."
+          }
+        ],
+        "keyPoint": "Heyde syndrome: aortic stenosis + bleeding angiodysplasia (often right colon) from acquired loss of large von Willebrand multimers. Valve replacement usually stops the bleeding."
+      }
+    ]
+  }
+}

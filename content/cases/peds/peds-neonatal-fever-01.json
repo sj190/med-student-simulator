@@ -1,0 +1,685 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-neonatal-fever-01",
+  "status": "draft",
+  "title": "Febrile 3-week-old: late-onset group B streptococcal meningitis",
+  "rotation": "peds",
+  "guideline": "AAP clinical practice guideline for well-appearing febrile infants 8-60 days old (2021); AAP Red Book (group B streptococcal infections); ACOG Committee Opinion 797 on GBS prevention in newborns (2020)",
+  "topics": [
+    {
+      "topicId": "neonatal-sepsis",
+      "name": "Fever in an infant 8-21 days old: blood culture, catheter urine studies, CSF, IV antibiotics and admission for every one",
+      "level": "step2"
+    },
+    {
+      "topicId": "neonatal-sepsis",
+      "name": "Empiric neonatal regimen: ampicillin (Listeria, enterococcus) plus ceftazidime or cefepime; why ceftriaxone is avoided in neonates",
+      "level": "step2"
+    },
+    {
+      "topicId": "neonatal-sepsis",
+      "name": "GBS virulence: sialic acid capsule and low maternal antibody in young infants",
+      "level": "step1"
+    },
+    {
+      "topicId": "neonatal-herpes-simplex",
+      "name": "When to add acyclovir in a febrile neonate (seizures, vesicles, ill appearance, maternal HSV, CSF pleocytosis without organisms, high ALT)",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacterial-meningitis",
+      "name": "Neonatal meningitis organisms by Gram stain; neonatal CSF norms; GBS laboratory identification",
+      "level": "step1"
+    },
+    {
+      "topicId": "bacterial-meningitis",
+      "name": "GBS meningitis: narrowing to ampicillin or penicillin G, 14-day course, hearing evaluation before discharge",
+      "level": "step2"
+    },
+    {
+      "topicId": "group-b-streptococcus-in-pregnancy",
+      "name": "Intrapartum prophylaxis prevents early-onset but not late-onset GBS disease; a prior infant with GBS disease means prophylaxis in every later labor",
+      "level": "step2"
+    },
+    {
+      "topicId": "aminoglycosides",
+      "name": "Beta-lactam and aminoglycoside synergy; aminoglycoside toxicity",
+      "level": "step1"
+    },
+    {
+      "topicId": "syndrome-of-inappropriate-adh",
+      "name": "SIADH as a complication of meningitis, versus cerebral salt wasting and salt-wasting CAH",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Isaac Levi",
+    "age": 0,
+    "ageLabel": "3 weeks",
+    "sex": "M",
+    "weightKg": 3.9,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "His mother: He fell asleep at the breast after two minutes at the 3 a.m. feed, and he was hot against my skin. The thermometer under his arm said 38.4. His sister has had a runny nose all week, so we thought he caught her cold.",
+    "afterEncounter": "His mother: He stayed awake for a whole feed today. The nurse showed us how to take his temperature in his bottom so we know what we are reading."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 21-day-old boy is brought to the emergency department at 5 a.m. by his parents because of fever. Since the evening before he has been fussier than usual and has fed for shorter times at the breast. At 3 a.m. his mother measured an underarm temperature of 38.4 °C. He has had no vomiting, cough, diarrhea or rash, and he has had 4 wet diapers in the last 12 hours. His 4-year-old sister has had a runny nose for a week. In the emergency department his rectal temperature is 38.6 °C.",
+      "He was born at 39 weeks by an uncomplicated vaginal delivery and went home on day 2. His mother's anovaginal culture at 36 weeks grew group B streptococcus, and she received intravenous penicillin starting 6 hours before delivery. Membranes were ruptured for 5 hours, and she had no fever in labor. He passed his newborn hearing screen before going home. She has no history of genital herpes and had no lesions at delivery. He is exclusively breastfed and has regained his birth weight of 3.5 kg."
+    ],
+    "exam": {
+      "general": "Fussy when handled but consolable in his mother's arms. Opens his eyes and looks at faces. Good tone.",
+      "heent": "Anterior fontanelle soft and flat. Moist mucous membranes. Clear nasal passages. Tympanic membranes normal. No oral lesions.",
+      "cardio": "Regular rhythm, no murmur. Capillary refill 2 seconds. Femoral pulses normal.",
+      "pulm": "Clear to auscultation on both sides. No grunting or retractions.",
+      "abdomen": "Soft, not distended. Umbilical stump has separated and the area is dry.",
+      "skin": "Warm and pink. No rash, vesicles or petechiae, including the scalp.",
+      "neuro": "Strong suck when offered a finger. Symmetric movements. Normal Moro reflex."
+    },
+    "vitals": {
+      "temp": 38.6,
+      "hr": 172,
+      "bp": "78/46",
+      "rr": 46,
+      "spo2": 98,
+      "weight": 3.9
+    },
+    "findings": [
+      "flushing"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-febrile-neonate-workup",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "neonatal-sepsis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Bag urine for urinalysis, then discharge home with a clinic recheck in 24 hours",
+          "harmful": true,
+          "why": "No febrile infant under 22 days goes home before cultures and antibiotics. A bag specimen is also often contaminated by skin flora and cannot be used for a culture. Sending him home risks missing bacteremia or meningitis that can worsen within hours."
+        },
+        {
+          "text": "Acetaminophen and oral fluids, then reassess once the fever has come down",
+          "why": "Whether the fever falls with an antipyretic does not tell bacterial from viral infection. Treating the number only delays the work-up that his age requires."
+        },
+        {
+          "text": "Blood culture, catheter urine studies and lumbar puncture, then IV antibiotics and admission",
+          "correct": true,
+          "why": "A temperature of 38.0 °C or more in an infant 8-21 days old calls for the full evaluation even if he looks well: blood culture, urinalysis and urine culture from a catheter (or suprapubic) sample, and CSF studies, followed by parenteral antibiotics and admission. Roughly 1 in 10 febrile infants this young has a serious bacterial infection, and meningitis cannot be excluded by examination. Inflammatory markers are usually sent with the blood culture, but at this age they do not decide whether the lumbar puncture is done. If the lumbar puncture is delayed, antibiotics should not wait."
+        },
+        {
+          "text": "CBC, CRP and procalcitonin first, with lumbar puncture only if any are abnormal",
+          "why": "This is close to the 2021 approach for well-appearing infants 22-28 days old, where normal inflammatory markers can allow the lumbar puncture to be deferred in selected cases. At 8-21 days old, every febrile infant has CSF obtained, whatever the markers show."
+        },
+        {
+          "text": "Chest x-ray and respiratory viral PCR, then decide on further testing",
+          "why": "His sister's cold is a tempting explanation, but a positive viral test does not lower the risk of bacteremia or meningitis enough at this age to skip cultures. His lungs are clear, so a chest x-ray adds little."
+        }
+      ],
+      "keyPoint": "Fever of 38.0 °C or more in an infant 8-21 days old: blood culture, catheterized urinalysis and culture, lumbar puncture, IV antibiotics and admission, even if the infant looks well.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "An IV line is placed and a blood culture drawn. A catheter urine sample is sent for urinalysis and culture. The lumbar puncture is done on the first attempt, and the fluid looks slightly cloudy. CSF cell count, protein, glucose and Gram stain are expected within the hour; the culture takes longer. The first blood and urine results are back."
+        ],
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 4.6,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 162,
+              "neut": 52,
+              "bands": 16,
+              "lymph": 26,
+              "mono": 6
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "crp": 4.8,
+              "procal": 3.6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.8,
+              "cl": 104,
+              "hco3": 21,
+              "bun": 6,
+              "cr": 0.3,
+              "glu": 84,
+              "ca": 9.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Urinalysis (catheter sample)",
+            "values": {
+              "ua-color": "Yellow, clear",
+              "ua-sg": 1.012,
+              "ua-ph": 6,
+              "ua-protein": "Negative",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "findings": [
+          "flushing",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-empiric-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "neonatal-sepsis",
+      "ask": "His white cell count is low with many bands, his procalcitonin and CRP are high, and his CSF looks cloudy. Which of the following is the most appropriate empiric antibiotic regimen?",
+      "options": [
+        {
+          "text": "Intravenous ampicillin plus ceftazidime",
+          "correct": true,
+          "why": "In the first month the likely bacteria are group B streptococcus, E. coli and other gram-negative rods, and, less often, Listeria and enterococci. Ampicillin covers GBS, Listeria and enterococci; ceftazidime (or cefepime, used at many centers instead) covers gram-negative rods, including ampicillin-resistant E. coli, and reaches the CSF well. Both are given at meningitis doses because his CSF and markers suggest meningitis. Ampicillin with gentamicin is an option for 8-21-day-olds when meningitis is not suspected, but gentamicin enters the CSF poorly."
+        },
+        {
+          "text": "Intravenous ceftriaxone alone",
+          "why": "No cephalosporin covers Listeria or enterococci. Ceftriaxone is also avoided in young neonates: it displaces bilirubin from albumin, which raises the risk of kernicterus, and it can form fatal precipitates with calcium-containing IV fluids. It is contraindicated in neonates with jaundice or needing IV calcium, and under 22 days ceftazidime or cefepime is used instead. (AAP 2021 allows ceftriaxone for well-appearing infants 22-28 days old without meningitis.)"
+        },
+        {
+          "text": "Intravenous vancomycin plus ceftriaxone",
+          "why": "This is the empiric meningitis regimen for older infants and children, where resistant pneumococcus is the concern. In a 3-week-old it misses Listeria, and ceftriaxone carries the neonatal risks of bilirubin displacement and calcium precipitation."
+        },
+        {
+          "text": "Intravenous ampicillin alone",
+          "why": "Ampicillin covers GBS and Listeria, but a large share of E. coli, the second most common cause of neonatal sepsis and meningitis, is ampicillin-resistant. A drug with reliable gram-negative coverage must be added."
+        },
+        {
+          "text": "Intravenous cefotaxime plus gentamicin",
+          "why": "Cefotaxime was once a standard neonatal cephalosporin (it is no longer marketed in the US), but no cephalosporin covers Listeria or enterococci, and gentamicin enters the CSF poorly. Without ampicillin, this pair leaves a meningitis-causing organism uncovered."
+        }
+      ],
+      "keyPoint": "Febrile neonate with possible meningitis: ampicillin plus ceftazidime or cefepime at meningitis doses. Avoid ceftriaxone in young neonates, especially under 22 days, with jaundice or with IV calcium (bilirubin displacement, calcium precipitates); cephalosporins never cover Listeria or enterococci.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "Ampicillin and ceftazidime are running when the nurse calls you to the bedside. Isaac has had rhythmic jerking of his right arm and right leg with his eyes deviated to the right. It lasted about 90 seconds and stopped on its own. He is now sleepy and rouses only briefly when stimulated. A bedside glucose is 82 mg/dL.",
+          "The CSF results are still pending."
+        ],
+        "vitals": {
+          "temp": 38.9,
+          "hr": 188,
+          "bp": "74/44",
+          "rr": 54,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Bedside",
+            "values": {
+              "poc-glu": 82
+            }
+          }
+        ],
+        "exam": {
+          "general": "Drowsy, rouses briefly to stimulation, weak cry.",
+          "heent": "Anterior fontanelle now full but not tense.",
+          "cardio": "Tachycardic, regular. Capillary refill 3 seconds.",
+          "neuro": "Decreased tone overall. Moves all limbs. No ongoing rhythmic movements.",
+          "skin": "Still no vesicles, rash or petechiae."
+        },
+        "findings": [
+          "drowsy",
+          "flushing",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-add-acyclovir",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "neonatal-herpes-simplex",
+      "ask": "In addition to the current antibiotics, which of the following medications should be started now?",
+      "options": [
+        {
+          "text": "Intravenous dexamethasone",
+          "why": "Adjunctive dexamethasone reduces hearing loss in Haemophilus influenzae type b meningitis in older infants and children. It has no proven benefit in neonatal meningitis and is not recommended under about 6 weeks of age."
+        },
+        {
+          "text": "Intravenous vancomycin",
+          "why": "Vancomycin is added when resistant pneumococcus or staphylococci are likely, such as in older infants with meningitis or infants with a central line. Neither applies, and ampicillin already covers the streptococci expected at this age."
+        },
+        {
+          "text": "Intravenous fluconazole",
+          "why": "Invasive candidiasis affects mainly very low-birth-weight NICU infants with central lines and prolonged antibiotics. A term infant at home has no such risk."
+        },
+        {
+          "text": "Intravenous immune globulin",
+          "why": "Trials of immune globulin for suspected or proven neonatal sepsis showed no benefit in death or disability. It is not part of empiric treatment."
+        },
+        {
+          "text": "Intravenous acyclovir",
+          "correct": true,
+          "why": "A seizure in a febrile infant under 3 weeks old is a reason to treat for herpes simplex until it is ruled out. CNS disease from neonatal HSV usually appears in the second or third week of life, often without any skin vesicles, and most mothers of affected infants have no known history of genital herpes. Start acyclovir 60 mg/kg/day divided every 8 hours, and send CSF and blood HSV PCR, surface swabs (mouth, eyes, nasopharynx, rectum) and ALT. Other reasons to add it: vesicles, ill appearance, hypothermia, maternal lesions, CSF pleocytosis with a negative Gram stain, leukopenia (as he had, with a WBC of 4.6), low platelets or a high ALT. Neonatal HSV takes three forms: skin, eye and mouth disease; CNS disease; and disseminated disease with hepatitis and coagulopathy."
+        }
+      ],
+      "keyPoint": "Febrile neonate with a seizure, vesicles, ill appearance, leukopenia, high ALT or maternal HSV lesions: add IV acyclovir and send HSV PCR of CSF and blood plus surface swabs. Neonatal HSV often has no skin lesions.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Acyclovir is started and the HSV studies are sent. He is moved to the NICU on cardiorespiratory monitoring and continuous EEG, and he receives a loading dose of phenobarbital. He has no further seizures. The first CSF results are back; his serum glucose at the time of the tap was 84 mg/dL. The CSF cell count is 85% neutrophils."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 176,
+          "bp": "76/46",
+          "rr": 48,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "CSF analysis",
+            "values": {
+              "csf-wbc": 1850,
+              "csf-rbc": 30,
+              "csf-prot": 220,
+              "csf-glu": 21,
+              "csf-gram": "Gram-positive cocci in pairs and chains; culture pending"
+            }
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-organism",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "bacterial-meningitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Listeria monocytogenes meningitis",
+          "why": "Listeria is a gram-positive rod, often described as tumbling and sometimes mistaken for diphtheroids, not a coccus in chains. It is acquired from the mother, often after foods such as unpasteurized cheese or deli meats, and is less common than GBS or E. coli."
+        },
+        {
+          "text": "Group B streptococcal meningitis",
+          "correct": true,
+          "why": "His CSF is clearly bacterial even by neonatal standards: normal newborn CSF can have up to about 20 white cells and a protein up to about 100 mg/dL, but he has 1,850 cells (mostly neutrophils), a protein of 220 and a CSF-to-serum glucose ratio of about 0.25. Gram-positive cocci in pairs and chains in a 3-week-old point to Streptococcus agalactiae. His mother's GBS colonization fits: adequate intrapartum penicillin (4 hours or more before delivery) prevents most early-onset disease (first week, usually within 24-48 hours, mostly sepsis and pneumonia; risks include membranes ruptured 18 hours or more, intrapartum fever and prematurity), but it does not prevent late-onset disease (7-89 days), which more often presents as meningitis or bacteremia, and sometimes as bone, joint or soft-tissue infection."
+        },
+        {
+          "text": "Escherichia coli meningitis",
+          "why": "E. coli, especially strains with the K1 capsule, is the second major cause of neonatal meningitis, but it is a gram-negative rod on Gram stain."
+        },
+        {
+          "text": "Herpes simplex meningoencephalitis",
+          "why": "HSV causes a milder, mostly lymphocytic pleocytosis, often with red cells and a near-normal glucose, and no organisms on Gram stain. A CSF glucose of 21 with bacteria on the smear is a bacterial infection, though acyclovir continues until the HSV PCR results are back."
+        },
+        {
+          "text": "Enteroviral meningitis",
+          "why": "Enterovirus is a common cause of fever in young infants in summer and fall, but it gives a modest, often lymphocytic pleocytosis with normal glucose and no organisms on Gram stain."
+        }
+      ],
+      "keyPoint": "Neonatal meningitis: GBS (gram-positive cocci in chains), E. coli (gram-negative rods), Listeria (gram-positive rods). Intrapartum prophylaxis prevents early-onset GBS disease, not late-onset disease.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Isaac's fever broke on day 2. He is awake for feeds and breastfeeding for 10 minutes at a time. Continuous EEG has shown no further seizures. A repeat lumbar puncture was done at 48 hours to confirm that the CSF has been sterilized. The culture and HSV results are back."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 152,
+          "bp": "80/48",
+          "rr": 40,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Cultures from admission",
+            "values": {
+              "bcx": "Streptococcus agalactiae (group B): beta-hemolytic, bacitracin-resistant, CAMP test positive. Susceptible to penicillin and ampicillin",
+              "ucx": "No growth",
+              "csf-gram": "Streptococcus agalactiae (group B). Susceptible to penicillin and ampicillin"
+            }
+          },
+          {
+            "title": "HSV studies",
+            "values": {
+              "csf-hsv": "Not detected",
+              "hsv-pcr": "Negative (mouth, eye, nasopharynx and rectal swabs); blood HSV PCR not detected",
+              "alt": 22
+            }
+          },
+          {
+            "title": "Repeat CSF (48 hours)",
+            "values": {
+              "csf-wbc": 240,
+              "csf-rbc": 10,
+              "csf-prot": 150,
+              "csf-glu": 38,
+              "csf-gram": "No organisms seen; no growth so far"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "eeg",
+            "name": "Continuous EEG (48 hours)",
+            "result": "No electrographic seizures after admission to the NICU. Mild diffuse background slowing, consistent with encephalopathy from meningitis."
+          }
+        ],
+        "exam": {
+          "general": "Awake, alert for feeds, consolable.",
+          "heent": "Anterior fontanelle soft and flat.",
+          "cardio": "Regular rhythm. Capillary refill under 2 seconds.",
+          "neuro": "Tone improving. Strong suck. Symmetric movements."
+        },
+        "findings": [
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-narrow-therapy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "bacterial-meningitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue ampicillin, ceftazidime and acyclovir for 21 days",
+          "why": "Once the organism and its susceptibility are known, broad coverage adds side effects and resistance pressure without benefit. Acyclovir can stop now that the CSF and blood HSV PCR, surface swabs and ALT are all normal."
+        },
+        {
+          "text": "Switch to oral amoxicillin to finish 10 days at home",
+          "harmful": true,
+          "why": "Bacterial meningitis in a young infant is treated with intravenous antibiotics for the whole course. Oral amoxicillin does not reliably reach bactericidal levels in the CSF, and 10 days is too short for GBS meningitis."
+        },
+        {
+          "text": "Add vancomycin to cover penicillin-resistant streptococci",
+          "why": "Group B streptococci remain almost uniformly susceptible to penicillin and ampicillin, and this isolate is confirmed susceptible. Vancomycin would add toxicity without benefit."
+        },
+        {
+          "text": "Narrow to intravenous ampicillin alone and stop acyclovir",
+          "correct": true,
+          "why": "With GBS confirmed, susceptible to penicillin, and the repeat CSF sterile, treatment narrows to high-dose intravenous ampicillin (or penicillin G). Uncomplicated GBS meningitis is treated for at least 14 days; complications such as ventriculitis or brain abscess need longer courses. Acyclovir stops because HSV has been excluded."
+        },
+        {
+          "text": "Stop all antimicrobials once afebrile for 24 hours",
+          "harmful": true,
+          "why": "Fever fades long before the CSF infection is fully cured. Stopping now risks relapse of the meningitis."
+        }
+      ],
+      "keyPoint": "GBS meningitis: once the organism and susceptibility are known, narrow to IV ampicillin or penicillin G for at least 14 days (uncomplicated), and stop acyclovir when HSV studies are negative.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "Ampicillin alone continues through a peripherally inserted central catheter. He has been afebrile since day 2, is feeding well, and has gained weight. Because he had a seizure, an MRI of the brain was done to look for complications."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 148,
+          "rr": 38,
+          "weight": 4.0
+        },
+        "labs": [
+          {
+            "title": "Follow-up labs",
+            "values": {
+              "wbc": 9.8,
+              "plt": 310,
+              "crp": 0.9,
+              "na": 138
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "Thin, smooth leptomeningeal enhancement. No brain abscess, subdural empyema, infarct, ventriculitis or hydrocephalus."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-gbs-virulence",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "neonatal-sepsis",
+      "ask": "Which of the following bacterial features is most responsible for this organism's ability to survive in the bloodstream of a young infant?",
+      "options": [
+        {
+          "text": "A polysaccharide capsule rich in sialic acid",
+          "correct": true,
+          "why": "The GBS capsule is coated with sialic acid, which mimics host cell surfaces and blocks deposition of complement C3b through the alternative pathway, so neutrophils cannot opsonize and kill the bacteria. Protection depends on IgG against the capsule, and young infants have little: maternal IgG crosses the placenta mostly late in pregnancy, and many colonized mothers have low anti-capsular levels to pass on. Vaccines against GBS capsular types are being studied for this reason."
+        },
+        {
+          "text": "M protein on the cell surface",
+          "why": "M protein is the main antiphagocytic factor of group A streptococcus (Streptococcus pyogenes) and is linked to rheumatic fever through molecular mimicry. It is not the key virulence factor of group B streptococcus."
+        },
+        {
+          "text": "Lipooligosaccharide in the outer membrane",
+          "why": "Lipooligosaccharide is the endotoxin of Neisseria species. Gram-positive bacteria such as GBS have no outer membrane and no endotoxin."
+        },
+        {
+          "text": "An IgA protease that cleaves mucosal antibody",
+          "why": "IgA protease helps Streptococcus pneumoniae, Neisseria and Haemophilus influenzae colonize mucosal surfaces. It does not explain survival in the bloodstream of an infant who has little mucosal IgA."
+        },
+        {
+          "text": "Protein A that binds the Fc portion of IgG",
+          "why": "Protein A is a virulence factor of Staphylococcus aureus. Binding the Fc portion blocks opsonization by IgG, but GBS does not make it."
+        }
+      ],
+      "keyPoint": "GBS survives in the blood through its sialic acid capsule, which blocks complement C3b deposition. Young infants lack protective anti-capsular IgG. Lab ID: beta-hemolytic, bacitracin-resistant, CAMP-positive, hippurate-positive.",
+      "reveal": {
+        "time": "6 days later",
+        "at": "Day 13",
+        "text": [
+          "Isaac is feeding well, gaining weight and has normal tone and movements. He will finish 14 days of ampicillin tomorrow, and the team is planning his discharge. Phenobarbital was stopped on day 5, since he had only one seizure early in the illness and a normal neurologic exam, and he has had no seizures since."
+        ],
+        "vitals": {
+          "hr": 144,
+          "rr": 36,
+          "weight": 4.2
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-hearing-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "bacterial-meningitis",
+      "ask": "Which of the following should be done before he is discharged?",
+      "options": [
+        {
+          "text": "Repeat lumbar puncture at the end of therapy",
+          "why": "His CSF was already sterile at 48 hours and he has recovered well. An end-of-therapy lumbar puncture is not routinely needed for GBS meningitis with a good response."
+        },
+        {
+          "text": "Electroencephalogram before discharge",
+          "why": "He had a single seizure early in the illness and no seizures on continuous monitoring. A repeat EEG is not needed unless new events occur; neurodevelopmental follow-up matters more."
+        },
+        {
+          "text": "Auditory brainstem response hearing test",
+          "correct": true,
+          "why": "Sensorineural hearing loss is the most common lasting complication of bacterial meningitis, from inflammation reaching the cochlea. Every infant who has had bacterial meningitis needs a formal audiologic evaluation, in infants an auditory brainstem response, before discharge or soon after. His newborn screen pass does not count, because it was done before the infection. Early detection allows hearing aids or cochlear implants before scarring of the cochlea makes implantation harder."
+        },
+        {
+          "text": "Serum immunoglobulin levels and complement studies",
+          "why": "A single episode of GBS disease in a young infant is explained by the organism and normal neonatal immaturity. Immune testing is for recurrent or unusual infections."
+        },
+        {
+          "text": "Follow-up MRI of the brain",
+          "why": "His Day 7 MRI showed no abscess, infarct or hydrocephalus, and he has recovered fully. Repeat imaging is for new seizures, a growing head, persistent fever or new neurologic signs. Parents are taught to bring him back for any fever, poor feeding or lethargy, because late-onset GBS can rarely recur."
+        }
+      ],
+      "keyPoint": "After bacterial meningitis, every child needs a formal hearing evaluation (auditory brainstem response in infants) before or soon after discharge: sensorineural hearing loss is the most common lasting complication.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 14",
+        "text": [
+          "Isaac finishes 14 days of ampicillin and the central catheter is removed. His auditory brainstem response is normal in both ears. He goes home breastfeeding well, with a pediatrician visit in 2 days, a neurodevelopmental follow-up clinic appointment, and a repeat hearing check in a few months.",
+          "His parents leave with a working rectal thermometer and a clear plan: any temperature of 38.0 °C or more, poor feeding or unusual sleepiness means calling the pediatrician the same day."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 142,
+          "rr": 36,
+          "weight": 4.2
+        },
+        "tests": [
+          {
+            "id": "audiometry",
+            "name": "Auditory brainstem response",
+            "result": "Normal responses in both ears at standard screening and threshold levels."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Isaac to Dr. Nwosu: a 21-day-old with fever whose mother had received intrapartum penicillin for GBS colonization, the full work-up, the seizure that led to acyclovir, the CSF with gram-positive cocci, late-onset GBS meningitis on culture, and his 14 days of ampicillin.",
+    "questions": [
+      {
+        "id": "p1-next-pregnancy",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "group-b-streptococcus-in-pregnancy",
+        "lead": "His mother asked the nurse about having another baby. Let's make sure you can answer her.",
+        "ask": "Isaac's mother plans another pregnancy. Which of the following is the most appropriate plan for group B streptococcus in that pregnancy?",
+        "options": [
+          {
+            "text": "Anovaginal GBS culture at 36-37 weeks, with prophylaxis only if positive",
+            "why": "This is the plan for most pregnant patients. It does not apply to her: a previous infant with invasive GBS disease means she receives prophylaxis no matter what a new culture shows."
+          },
+          {
+            "text": "Intravenous penicillin during labor, whatever her culture result",
+            "correct": true,
+            "why": "A previous infant with invasive GBS disease is an indication for intrapartum prophylaxis in every later labor, so screening is not needed. GBS bacteriuria at any point in the pregnancy is the other indication that skips screening. Penicillin is preferred; for penicillin allergy, cefazolin is used if the risk of anaphylaxis is low, and clindamycin (if the isolate is susceptible) or vancomycin if the risk is high."
+          },
+          {
+            "text": "Oral amoxicillin for 7 days at 36 weeks to clear colonization",
+            "why": "Antibiotics before labor do not prevent newborn infection, because GBS often recolonizes the genital tract before delivery. Prophylaxis works only when given intravenously during labor."
+          },
+          {
+            "text": "Planned cesarean delivery at 39 weeks to avoid exposure",
+            "why": "GBS is not an indication for cesarean delivery. A planned cesarean before labor with intact membranes carries little GBS risk, but the surgery itself has more maternal complications than a vaginal birth with intrapartum prophylaxis."
+          },
+          {
+            "text": "No prophylaxis, because his infection was late-onset",
+            "why": "The indication covers a previous infant with any invasive GBS disease. Prophylaxis does not prevent late-onset disease, but it reliably prevents early-onset disease, which a sibling of an affected infant is at higher risk for."
+          }
+        ],
+        "keyPoint": "Screen for GBS with an anovaginal culture at 36 0/7 to 37 6/7 weeks. Give intrapartum IV penicillin without screening if a previous infant had invasive GBS disease or GBS bacteriuria occurred in this pregnancy. Prophylaxis is adequate if started 4 hours or more before delivery."
+      },
+      {
+        "id": "p2-ampicillin-gentamicin",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "aminoglycosides",
+        "lead": "Now some pharmacology.",
+        "ask": "For suspected sepsis in the first week of life, the usual empiric regimen is ampicillin plus gentamicin. Which of the following best explains why the two drugs work better together against streptococci?",
+        "options": [
+          {
+            "text": "Gentamicin inhibits the beta-lactamase that breaks down ampicillin",
+            "why": "Aminoglycosides have no effect on beta-lactamases. Beta-lactamase inhibitors are drugs such as clavulanate, sulbactam and tazobactam."
+          },
+          {
+            "text": "Ampicillin blocks the efflux pumps that expel gentamicin",
+            "why": "Efflux pumps are one way bacteria resist aminoglycosides, but ampicillin does not block them. Its effect is on the cell wall."
+          },
+          {
+            "text": "Gentamicin increases binding of ampicillin to its target proteins",
+            "why": "Gentamicin acts on the ribosome. It does not change how penicillin-binding proteins bind beta-lactams."
+          },
+          {
+            "text": "Ampicillin damages the cell wall, letting more gentamicin enter",
+            "correct": true,
+            "why": "Streptococci and enterococci are partly protected from aminoglycosides by their thick cell wall. Ampicillin inhibits peptidoglycan cross-linking, and the weakened wall lets gentamicin reach the 30S ribosomal subunit, where it causes misreading of mRNA and kills the cell. Aminoglycoside uptake also needs oxygen-dependent transport, so they do not work against anaerobes. Main toxicities: nephrotoxicity, ototoxicity (cochlear and vestibular) and neuromuscular blockade, so levels are monitored."
+          },
+          {
+            "text": "Both drugs bind the same ribosomal subunit at different sites",
+            "why": "Only gentamicin acts on the ribosome. Ampicillin binds penicillin-binding proteins and blocks cell wall synthesis."
+          }
+        ],
+        "keyPoint": "Beta-lactam plus aminoglycoside synergy: the beta-lactam weakens the cell wall so the aminoglycoside can reach the 30S subunit. Aminoglycosides cause nephrotoxicity, ototoxicity and neuromuscular blockade and are inactive against anaerobes."
+      },
+      {
+        "id": "p3-siadh",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "syndrome-of-inappropriate-adh",
+        "lead": "Last one: a complication he was lucky to avoid.",
+        "ask": "Suppose that on day 2 Isaac's sodium had fallen to 127 mEq/L with a potassium of 4.4 mEq/L. He is well perfused with a soft fontanelle and moist mucous membranes, his weight is up 60 g, and his urine output is low. Serum osmolality is 262 mOsm/kg, urine osmolality 480 mOsm/kg, and urine sodium 64 mEq/L. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Cerebral salt wasting",
+            "why": "Cerebral salt wasting also gives hyponatremia with a high urine sodium, but the patient is volume depleted with a large urine output and weight loss. He is euvolemic with low urine output and a small weight gain."
+          },
+          {
+            "text": "Salt-wasting congenital adrenal hyperplasia",
+            "why": "This classically presents in boys at 1-3 weeks with vomiting, dehydration, low sodium and high potassium. His potassium is normal and he is not dehydrated."
+          },
+          {
+            "text": "Excess free water from diluted feeds",
+            "why": "Water intoxication suppresses ADH, so the kidneys make very dilute urine (osmolality under 100). His urine is concentrated."
+          },
+          {
+            "text": "Hypovolemia from poor feeding",
+            "why": "Volume depletion would show dry mucous membranes, poor perfusion, weight loss and a low urine sodium as the kidneys hold on to salt."
+          },
+          {
+            "text": "Syndrome of inappropriate antidiuretic hormone secretion",
+            "correct": true,
+            "why": "Meningitis can stimulate ADH release regardless of the body's water needs. The picture is hypotonic hyponatremia with inappropriately concentrated urine (over 100 mOsm/kg), a urine sodium over 30, euvolemia and normal potassium. Treatment is limiting free water while avoiding underfilling a septic infant; isotonic maintenance fluids are used, and hypertonic saline is reserved for seizures or severe symptoms. Sodium must not be corrected faster than about 8-10 mEq/L in 24 hours."
+          }
+        ],
+        "keyPoint": "Meningitis can cause SIADH: euvolemic hypotonic hyponatremia with urine osmolality over 100 and urine sodium over 30. Cerebral salt wasting looks similar in the urine but the patient is volume depleted."
+      }
+    ]
+  }
+}

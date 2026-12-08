@@ -1,0 +1,692 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-status-01",
+  "status": "draft",
+  "title": "Status epilepticus after missed levetiracetam doses: benzodiazepine, second-line drug, nonconvulsive status and refractory status",
+  "rotation": "neuro",
+  "guideline": "American Epilepsy Society guideline on convulsive status epilepticus (2016), with the ESETT trial (2019) for second-line drug choice; Neurocritical Care Society guideline on status epilepticus (2012) for nonconvulsive and refractory status",
+  "topics": [
+    {
+      "topicId": "status-epilepticus",
+      "name": "Status epilepticus: the 5-minute definition and the timed treatment steps (benzodiazepine, then levetiracetam, fosphenytoin or valproate, then an anesthetic infusion)",
+      "level": "step2"
+    },
+    {
+      "topicId": "status-epilepticus",
+      "name": "Nonconvulsive status epilepticus after convulsions stop: not waking up, subtle twitching, eye deviation; continuous EEG",
+      "level": "step2"
+    },
+    {
+      "topicId": "status-epilepticus",
+      "name": "Refractory status epilepticus: secure the airway, continuous midazolam or propofol infusion with EEG monitoring",
+      "level": "step2"
+    },
+    {
+      "topicId": "status-epilepticus",
+      "name": "Antiseizure drug mechanisms: phenytoin and the inactivated sodium channel; benzodiazepines, barbiturates, levetiracetam, ethosuximide",
+      "level": "step1"
+    },
+    {
+      "topicId": "epilepsy",
+      "name": "Breakthrough seizure from missed doses and lost sleep: glucose and electrolytes first; when head imaging is and is not needed",
+      "level": "step2"
+    },
+    {
+      "topicId": "focal-seizure",
+      "name": "Frontal lobe focus: head and eyes turn away from the focus, twitching on the opposite side of the face; focal to bilateral tonic-clonic spread",
+      "level": "step1"
+    },
+    {
+      "topicId": "focal-seizure",
+      "name": "Todd (postictal) paralysis versus stroke after a focal motor seizure; Jacksonian march",
+      "level": "step2"
+    },
+    {
+      "topicId": "conversion-disorder",
+      "name": "Psychogenic nonepileptic (functional) seizures: features and video-EEG confirmation",
+      "level": "step2"
+    },
+    {
+      "topicId": "phenytoin-toxicity",
+      "name": "Phenytoin toxicity from a drug that blocks its metabolism; saturable (zero-order) kinetics",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Dmitri Volkov",
+    "age": 40,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "buzz",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Sorry, I'm still foggy and my tongue hurts. They said I went down at the bakery. I ran out of my seizure pills a few days ago.",
+    "afterEncounter": "My wife told me what happened that morning. I don't remember any of it. My refills are set to come automatically now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 40-year-old man is brought to the emergency department by ambulance from the commercial bakery where he supervises the night shift. Near the end of his shift, coworkers saw him stop talking in the middle of a sentence and turn his head to the right. He then slumped against a coworker, who lowered him to the floor, and his arms and legs stiffened and jerked for about 2 minutes. He did not hit his head. He was incontinent of urine. Paramedics found him confused, with a fingerstick glucose of 112 mg/dL.",
+      "He has had epilepsy since a fall from a ladder 8 years ago bruised the left frontal lobe of his brain. His seizures always start with his head turning to the right and sometimes spread to his whole body. On levetiracetam 1,000 mg twice daily he had been seizure-free for 3 years. Four days ago he ran out: the refill needed a new prescription, and his neurologist's office was closed for the holiday week. He has also slept 3-4 hours a day this week while covering extra shifts. He does not drink alcohol or use drugs and takes no other medicines.",
+      "Twenty minutes after arrival he is waking up steadily and answering questions."
+    ],
+    "exam": {
+      "general": "Sleepy but rouses to voice. Answers questions slowly.",
+      "heent": "Fresh bite wound on the right side of the tongue. No scalp swelling, bruising or tenderness.",
+      "cardio": "Mildly tachycardic, regular rhythm.",
+      "pulm": "Clear on both sides.",
+      "neuro": "Knows his name and that he is in a hospital, but not the date. Pupils equal and reactive. Face symmetric. Moves all four limbs with equal strength. No neck stiffness.",
+      "skin": "Warm and dry. No rash."
+    },
+    "vitals": {
+      "temp": 37.5,
+      "hr": 104,
+      "bp": "146/88",
+      "rr": 18,
+      "spo2": 97,
+      "o2": "room air",
+      "weight": 82
+    },
+    "labs": [
+      {
+        "title": "Bedside (paramedics)",
+        "values": {
+          "poc-glu": 112
+        }
+      }
+    ],
+    "findings": [
+      "iv-line",
+      "drowsy"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-evaluation",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "epilepsy",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "Noncontrast CT of the head",
+          "why": "Head imaging is needed after a first seizure, or when there is head injury, a new focal deficit, fever, failure to return to baseline, anticoagulation, cancer, immune suppression or a change in the usual seizure pattern. He has known epilepsy, his usual seizure type, a clear trigger, no head strike, a normal focal exam and is improving, so emergency imaging is not required at this point."
+        },
+        {
+          "text": "Lumbar puncture with CSF analysis",
+          "why": "A lumbar puncture looks for meningitis or encephalitis. He has no fever, no neck stiffness and no immune suppression, and his seizure has an obvious trigger."
+        },
+        {
+          "text": "Electroencephalogram (EEG) in the emergency department",
+          "why": "An EEG between seizures is often normal even in known epilepsy and would not change today's plan for a patient who is returning to baseline. An urgent EEG is needed when a patient does not wake up as expected after a seizure."
+        },
+        {
+          "text": "Serum glucose, electrolytes, calcium and magnesium",
+          "correct": true,
+          "why": "Low glucose and low sodium are the most common reversible causes of a seizure, and low calcium or magnesium can also trigger one, so these come first after any seizure, even in known epilepsy. A blood count, creatine kinase and lactate are commonly added. In known epilepsy a drug level helps when it can be measured quickly (phenytoin, valproate, carbamazepine)."
+        },
+        {
+          "text": "Serum levetiracetam level",
+          "why": "Levetiracetam levels are sent to a reference laboratory and take days, so they do not help in the emergency department. His history already explains a low level: he has taken no doses for 4 days."
+        }
+      ],
+      "keyPoint": "After a seizure, check glucose and electrolytes (sodium, calcium, magnesium) first. A patient with known epilepsy, a typical seizure, a clear trigger, no injury and a return to baseline does not need emergency head imaging.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Seizure min 5",
+        "text": [
+          "His first results are back. The lactate is raised, as is common for an hour or two after a convulsion.",
+          "As you return to his bedside to tell him, he stops answering in the middle of a sentence. His head and eyes turn to the right, his whole body stiffens, and then both arms and both legs jerk rhythmically. The nurse lowers the bed, turns him onto his left side, suctions his mouth and puts on an oxygen face mask. A fingerstick glucose is 131 mg/dL. Five minutes after it began he is still jerking and does not respond to his name."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel (drawn on arrival)",
+            "values": {
+              "na": 138,
+              "k": 3.9,
+              "cl": 102,
+              "hco3": 19,
+              "bun": 15,
+              "cr": 1,
+              "glu": 118,
+              "ca": 9.4,
+              "mg": 2,
+              "phos": 2.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 4.6,
+              "ck": 260
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.6,
+              "hgb": 15,
+              "hct": 44,
+              "plt": 238
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "etoh": "Not detected",
+              "uds": "Negative for all drugs tested"
+            }
+          },
+          {
+            "title": "Bedside (now)",
+            "values": {
+              "poc-glu": 131
+            }
+          }
+        ],
+        "exam": {
+          "general": "Unresponsive and sweaty. Rhythmic jerking of all four limbs. Eyes open and turned to the right.",
+          "pulm": "Noisy, irregular breathing with frothy saliva.",
+          "cardio": "Tachycardic, regular rhythm.",
+          "neuro": "Does not respond to voice or touch."
+        },
+        "vitals": {
+          "temp": 37.8,
+          "hr": 136,
+          "bp": "178/102",
+          "rr": 26,
+          "spo2": 91,
+          "o2": "10 L face mask"
+        },
+        "findings": [
+          "iv-line",
+          "face-mask",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "status-epilepticus",
+      "ask": "Which of the following best describes his condition at this point?",
+      "options": [
+        {
+          "text": "A prolonged seizure that is not yet status epilepticus",
+          "why": "This is the old 30-minute definition. Status epilepticus is now defined as a convulsion lasting 5 minutes or more, because after 5 minutes a seizure is unlikely to stop on its own. The 30-minute mark is when lasting brain injury becomes likely, not when treatment should start."
+        },
+        {
+          "text": "Generalized convulsive status epilepticus",
+          "correct": true,
+          "why": "Status epilepticus is a seizure lasting 5 minutes or more, or two or more seizures without full recovery in between. He meets both. His seizure started focally (head and eyes turning to the right, away from his old left frontal injury) and spread to both sides of the body: a focal to bilateral tonic-clonic seizure. The 5-minute mark is when treatment must start."
+        },
+        {
+          "text": "Convulsive syncope from a cardiac arrhythmia",
+          "why": "When the brain briefly loses blood flow, a few jerks can occur, but they last seconds and the person wakes within a minute or two. He has had continuous jerking for 5 minutes with a fast pulse and high blood pressure."
+        },
+        {
+          "text": "Nonconvulsive status epilepticus",
+          "why": "Nonconvulsive status is ongoing seizure activity on EEG with little or no visible movement, often only subtle twitching or staring. He is visibly convulsing in all four limbs."
+        },
+        {
+          "text": "Prolonged postictal state",
+          "why": "The period after a seizure brings sleepiness and confusion, not rhythmic jerking. He was recovering from his first seizure, and this is a new one."
+        }
+      ],
+      "keyPoint": "Status epilepticus: a convulsion lasting 5 minutes or more, or repeated seizures without full recovery in between. Treatment starts at 5 minutes; lasting brain injury becomes likely after about 30.",
+      "reveal": {
+        "text": [
+          "The resident agrees and asks you for the first medication order. His IV line is working."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-line",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "status-epilepticus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous phenobarbital, 15 mg/kg",
+          "why": "Phenobarbital works in status epilepticus, but it is a first drug only when no benzodiazepine is available, and otherwise a later choice. It takes longer to infuse and causes longer-lasting sedation, and it adds to low blood pressure and breathing depression, especially when given with a benzodiazepine."
+        },
+        {
+          "text": "Intravenous fosphenytoin, 20 mg PE/kg",
+          "why": "Fosphenytoin is a second-line drug, given when seizures continue after a benzodiazepine. It takes about 10 minutes to infuse and longer to work, while a benzodiazepine acts within a few minutes."
+        },
+        {
+          "text": "Intravenous thiamine followed by 50% dextrose",
+          "why": "Glucose must be checked early in status epilepticus, and if it is under 60 mg/dL, thiamine 100 mg and then 50% dextrose are given. His glucose is 131 mg/dL, so neither is needed."
+        },
+        {
+          "text": "Rapid sequence intubation with a paralytic",
+          "why": "Most patients keep oxygenating with positioning, suction and oxygen, and start breathing better once the seizure stops. Intubation is for a patient whose airway cannot be kept open or whose seizure does not respond. A paralytic would stop the visible jerking but not the seizure in the brain, and would delay the drug that treats it."
+        },
+        {
+          "text": "Intravenous lorazepam 4 mg, repeated once if needed",
+          "correct": true,
+          "why": "A benzodiazepine at full dose is the first drug for status epilepticus: IV lorazepam 0.1 mg/kg (maximum 4 mg per dose), repeated once after 5-10 minutes if he is still seizing. Without IV access, intramuscular midazolam (10 mg for adults over 40 kg) works as well; IV diazepam is another choice. Giving too little is a common mistake. Breathing and blood pressure are watched, but an untreated seizure threatens his breathing more than the drug does. Do not wait to see whether it stops: the longer a seizure lasts, the more GABA-A receptors are pulled into the neuron, and the less benzodiazepines work."
+        }
+      ],
+      "keyPoint": "Status epilepticus, first drug at 5 minutes: a full-dose benzodiazepine (IV lorazepam 0.1 mg/kg up to 4 mg, or IM midazolam 10 mg without IV access), repeated once if needed. Check glucose at the same time.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Seizure min 16",
+        "text": [
+          "Lorazepam 4 mg IV was given at minute 6. The jerking slowed but did not stop, and a second 4 mg dose was given at minute 11. At minute 16, both arms and both legs are still jerking rhythmically. He has not woken at any point. He is breathing on his own with the face mask."
+        ],
+        "exam": {
+          "general": "Still jerking in all four limbs, less forcefully. Does not respond to voice or pain."
+        },
+        "vitals": {
+          "temp": 38,
+          "hr": 132,
+          "bp": "170/96",
+          "rr": 24,
+          "spo2": 92
+        }
+      }
+    },
+    {
+      "id": "q4-second-line",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "status-epilepticus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous levetiracetam, 60 mg/kg up to 4,500 mg",
+          "correct": true,
+          "why": "Seizures that continue after two adequate benzodiazepine doses need a second-line drug now. In a large trial (ESETT), levetiracetam 60 mg/kg (maximum 4,500 mg), fosphenytoin 20 mg PE/kg (maximum 1,500 mg PE) and valproate 40 mg/kg (maximum 3,000 mg) each stopped the seizure in about half of patients, with similar safety. For him, levetiracetam is a sensible choice: it restores the drug he missed, has no effect on the heart, no important drug interactions and needs no cardiac monitoring. Phenobarbital is used if none of the three is available. Patient factors decide among them: avoid valproate in pregnancy, liver disease or mitochondrial disease, and avoid fosphenytoin with heart conduction disease or low blood pressure."
+        },
+        {
+          "text": "A third dose of intravenous lorazepam, 4 mg",
+          "why": "After two full doses, more benzodiazepine adds breathing depression and low blood pressure with little extra effect. His seizure is now benzodiazepine-resistant and needs a drug with a different mechanism."
+        },
+        {
+          "text": "Intubation and a continuous propofol infusion",
+          "why": "Anesthetic infusions are the third step, for seizures that continue after a benzodiazepine and a second-line drug. Skipping the second-line drug exposes him to intubation and an anesthetic he may not need."
+        },
+        {
+          "text": "Intravenous pyridoxine, 5 g",
+          "why": "Pyridoxine is the antidote for seizures from isoniazid poisoning, which resist benzodiazepines because isoniazid depletes the pyridoxine needed to make GABA. He takes no isoniazid or other medicines; his seizure has a clear trigger in the missed levetiracetam."
+        },
+        {
+          "text": "Intravenous magnesium sulfate, 4 g",
+          "why": "Magnesium treats and prevents eclamptic seizures in pregnancy. It is not an effective antiseizure drug for status epilepticus otherwise, and his magnesium is normal."
+        }
+      ],
+      "keyPoint": "Status epilepticus that continues after benzodiazepines: load a second-line drug right away (levetiracetam, fosphenytoin or valproate, equally effective). Avoid valproate in pregnancy or liver disease, and fosphenytoin with conduction disease or hypotension.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Seizure min 55",
+        "text": [
+          "Levetiracetam 4,500 mg was infused over 10 minutes, starting at minute 18. The jerking stopped at minute 24, and he has been breathing on his own since. A head CT was done once he was still.",
+          "It is now 30 minutes since the jerking stopped, and he has not woken up. He moans and pulls away from a sternal rub but does not open his eyes or follow commands (Glasgow Coma Scale 7). His eyes stay turned to the right with small jerks toward the right, and the right corner of his mouth and right eyelid twitch every second or two. His acidosis is clearing without treatment."
+        ],
+        "labs": [
+          {
+            "title": "Venous blood gas (minute 20)",
+            "values": {
+              "vbg-ph": 7.21,
+              "vbg-pco2": 52,
+              "vbg-hco3": 20
+            }
+          },
+          {
+            "title": "Venous blood gas (now)",
+            "values": {
+              "vbg-ph": 7.31,
+              "vbg-pco2": 46,
+              "vbg-hco3": 22
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 2.9,
+              "glu": 142,
+              "na": 139,
+              "k": 4.2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No bleeding, mass, swelling or recent stroke. An old area of tissue loss (encephalomalacia) in the left frontal lobe from his previous injury, unchanged from his prior scan."
+          }
+        ],
+        "exam": {
+          "general": "Lies still with eyes closed. Moans and withdraws to a sternal rub. Does not follow commands.",
+          "heent": "Eyes turned to the right with small rhythmic jerks to the right. Rhythmic twitching of the right corner of the mouth and right eyelid.",
+          "pulm": "Breathing regularly. Clear on both sides.",
+          "neuro": "Withdraws all four limbs to pain. Pupils 3 mm and reactive. No neck stiffness."
+        },
+        "vitals": {
+          "temp": 38.1,
+          "hr": 112,
+          "bp": "148/88",
+          "rr": 16,
+          "spo2": 96
+        },
+        "findings": [
+          "iv-line",
+          "iv-bag",
+          "face-mask",
+          "drowsy"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-not-waking",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "status-epilepticus",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Continued observation, as recovery after status can take hours",
+          "why": "Mental status usually starts to improve within about 10-30 minutes after the jerking stops. No improvement after 30 minutes, with jerking eyes and a twitching face, means the seizure may be continuing without visible convulsions. Waiting lets brain injury continue."
+        },
+        {
+          "text": "Intravenous flumazenil to reverse the lorazepam",
+          "why": "Flumazenil blocks the benzodiazepine site and can provoke seizures, especially in someone who has just been seizing. Lorazepam alone also does not explain the rhythmic twitching of his face and eyes.",
+          "harmful": true
+        },
+        {
+          "text": "Continuous EEG monitoring",
+          "correct": true,
+          "why": "After convulsive status is controlled, many patients still have seizures that show only on EEG, and about 1 in 7 is still in nonconvulsive status. Clues are failure to wake up, subtle rhythmic twitching of the face, eyelids or fingers, and eyes turned to one side or jerking. Only an EEG can confirm it. Guidelines advise starting continuous EEG within an hour when a patient is not waking after status."
+        },
+        {
+          "text": "Lumbar puncture with CSF analysis",
+          "why": "His low-grade temperature came with the convulsions, and his status has a clear trigger. A lumbar puncture is for suspected infection. It would not answer the urgent question, which is whether he is still seizing."
+        },
+        {
+          "text": "MRI of the brain with and without contrast",
+          "why": "MRI can show the cause of epilepsy and swelling from prolonged seizures, but it cannot tell whether he is seizing right now. The CT has already ruled out a bleed or mass. Moving him to MRI now would delay treatment."
+        }
+      ],
+      "keyPoint": "Mental status not improving within about 10-30 minutes after convulsions stop, or subtle twitching or eye deviation: suspect nonconvulsive status epilepticus and get a continuous EEG.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Seizure hour 1.5",
+        "text": [
+          "The EEG is connected. Neurology confirms nonconvulsive status epilepticus. Because he has already been loaded with levetiracetam, they add a second drug from a different class: fosphenytoin 1,500 mg PE IV (20 mg PE/kg, capped at the maximum dose), given over 15 minutes with cardiac monitoring and blood pressure checks every 5 minutes."
+        ],
+        "tests": [
+          {
+            "id": "eeg",
+            "result": "Continuous rhythmic sharp-and-slow-wave discharges at 2-3 per second over the left frontal and central leads, changing in frequency and spreading to nearby leads, with no normal background between them. The twitching of the right side of the face matches the discharges. Impression: nonconvulsive status epilepticus arising from the left frontal region."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-phenytoin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "status-epilepticus",
+      "ask": "Fosphenytoin is converted in the blood to phenytoin. Which of the following best describes how phenytoin stops seizures?",
+      "options": [
+        {
+          "text": "Increases how often the GABA-A chloride channel opens",
+          "why": "This is how benzodiazepines such as lorazepam work. More chloride flows in, which makes neurons harder to fire."
+        },
+        {
+          "text": "Prolongs each opening of the GABA-A chloride channel",
+          "why": "This is how barbiturates such as phenobarbital work. At high doses they open the channel even without GABA."
+        },
+        {
+          "text": "Binds the synaptic vesicle protein SV2A",
+          "why": "This is how levetiracetam works: it binds a protein on synaptic vesicles and reduces neurotransmitter release."
+        },
+        {
+          "text": "Prolongs the inactivated state of voltage-gated sodium channels",
+          "correct": true,
+          "why": "Phenytoin binds voltage-gated sodium channels mainly in their inactivated state, just after they fire, and slows their recovery. Neurons firing rapidly, as in a seizure, are blocked the most, while normal slower firing is largely spared. Carbamazepine and lamotrigine work the same way. Fosphenytoin is a water-soluble prodrug of phenytoin: it can be infused faster and injures the vein and tissue less, but it can still lower blood pressure and cause arrhythmias, so the heart is monitored during the load."
+        },
+        {
+          "text": "Blocks T-type calcium channels in thalamic neurons",
+          "why": "This is how ethosuximide works. It is used for absence seizures and has no role in status epilepticus."
+        }
+      ],
+      "keyPoint": "Phenytoin and fosphenytoin hold voltage-gated sodium channels in the inactivated state, blocking rapid repetitive firing. Benzodiazepines increase GABA-A opening frequency, barbiturates its duration; levetiracetam binds SV2A; ethosuximide blocks T-type calcium channels.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Seizure hour 2",
+        "text": [
+          "The fosphenytoin load finished 15 minutes ago. His blood pressure dipped to 112/70 during the infusion and came back up when the rate was slowed.",
+          "The EEG still shows continuous seizures from the left frontal region. He no longer moans or opens his eyes to a sternal rub. He is snoring, saliva is pooling in his mouth despite suctioning, and his breathing has slowed."
+        ],
+        "labs": [
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.23,
+              "vbg-pco2": 60,
+              "vbg-hco3": 24
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "eeg",
+            "name": "Continuous EEG (ongoing)",
+            "result": "Ongoing rhythmic left frontal and central sharp-and-slow-wave discharges with evolution, now spreading at times to the right frontal leads. No change after fosphenytoin. Impression: continuing nonconvulsive status epilepticus."
+          }
+        ],
+        "exam": {
+          "general": "Does not open eyes or make sounds. Withdraws to pain (Glasgow Coma Scale 6).",
+          "pulm": "Snoring, gurgling respirations with shallow breaths. Coarse sounds over the upper airway."
+        },
+        "vitals": {
+          "temp": 38,
+          "hr": 108,
+          "bp": "132/80",
+          "rr": 9,
+          "spo2": 88
+        }
+      }
+    },
+    {
+      "id": "q7-refractory",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "status-epilepticus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Noninvasive positive-pressure ventilation by face mask",
+          "why": "Mask ventilation needs a patient awake enough to protect the airway. With a Glasgow Coma Scale of 6 and pooling secretions, it risks aspiration, and it does nothing for the seizures.",
+          "harmful": true
+        },
+        {
+          "text": "Endotracheal intubation and a continuous midazolam infusion",
+          "correct": true,
+          "why": "This is refractory status epilepticus: seizures continuing after an adequate benzodiazepine and at least one second-line drug (he has had two). The next step is a continuous anesthetic infusion (midazolam or propofol; pentobarbital or ketamine in harder cases) adjusted until the EEG shows no seizures, kept on for 24-48 hours and then weaned slowly while his antiseizure drugs continue. These infusions stop breathing, so the airway is secured first. He needs intubation anyway: he cannot clear his secretions and is hypoventilating (breathing 9 a minute, pCO2 60, saturation 88%). A short-acting paralytic is used only for the intubation; the EEG keeps watching for seizures."
+        },
+        {
+          "text": "Intravenous valproate and a nasopharyngeal airway",
+          "why": "A further second-line drug is sometimes tried in nonconvulsive status, but he cannot protect his airway and is retaining carbon dioxide. A nasopharyngeal airway keeps the tongue forward but does not prevent aspiration or fix his breathing."
+        },
+        {
+          "text": "Intravenous naloxone to reverse respiratory depression",
+          "why": "Naloxone reverses opioids. He has received none; his poor breathing comes from the ongoing seizure and the lorazepam."
+        },
+        {
+          "text": "Referral for urgent epilepsy surgery",
+          "why": "Epilepsy surgery is considered for focal epilepsy that keeps failing medications, after weeks to months of testing. It is not how status epilepticus is stopped today."
+        }
+      ],
+      "keyPoint": "Refractory status epilepticus (seizures after a benzodiazepine and a second-line drug): intubate and start a continuous midazolam or propofol infusion, guided by continuous EEG.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 5",
+        "text": [
+          "He was intubated in the emergency department and given a midazolam bolus of 0.2 mg/kg (16 mg) followed by an infusion. The EEG seizures stopped 25 minutes later. In the intensive care unit the infusion was kept on for 24 hours with no seizures on continuous EEG, then weaned over the next day while levetiracetam (increased to 1,500 mg twice daily) and phenytoin continued. He was extubated on day 3.",
+          "His creatine kinase peaked at 2,100 U/L on day 2 and fell with IV fluids; his creatinine stayed normal. By day 5 he is fully awake, oriented and has a normal neurologic exam. He remembers nothing from the morning he arrived.",
+          "Before discharge, he and his wife go over the plan: never stop levetiracetam suddenly, keep a 90-day supply with automatic refills, protect his sleep and avoid back-to-back night shifts. His wife is taught to give a nasal midazolam spray and call 911 for any seizure lasting 5 minutes. He will not drive until cleared under his state's law, and he will see his neurologist in 4 weeks to decide whether the phenytoin can be tapered off."
+        ],
+        "labs": [
+          {
+            "title": "Day 2",
+            "values": {
+              "ck": 2100,
+              "cr": 1,
+              "k": 4.1
+            }
+          },
+          {
+            "title": "Day 4",
+            "values": {
+              "phenytoin": 15,
+              "alb": 4,
+              "ck": 640
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "eeg",
+            "name": "Continuous EEG (day 2, off midazolam)",
+            "result": "No seizures. Mild slowing over the left frontal region with occasional sharp waves, consistent with his old injury."
+          }
+        ],
+        "exam": {
+          "general": "Awake, alert and talking normally.",
+          "heent": "Eyes move fully in all directions. Tongue wound healing.",
+          "pulm": "Clear on both sides.",
+          "neuro": "Oriented to person, place and date. Normal strength, sensation and coordination."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "126/78",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Volkov to the attending: a 40-year-old bakery night-shift supervisor with post-traumatic epilepsy who ran out of levetiracetam, had a breakthrough seizure and then convulsive status epilepticus, needed lorazepam and levetiracetam, was found on EEG to be in nonconvulsive status, and was intubated for refractory status and treated with a midazolam infusion.",
+    "questions": [
+      {
+        "id": "p1-functional-seizures",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "conversion-disorder",
+        "lead": "Not every long episode of shaking is epileptic.",
+        "ask": "A 26-year-old woman is brought in for her fourth episode of shaking this month. Nurses watch a 12-minute episode: her eyes are tightly shut and she resists having them opened, her head turns from side to side, her limbs thrash out of rhythm with each other, and the movements stop and start again. Her oxygen saturation stays at 99%. She has no tongue bite and answers questions clearly within a minute after it ends. Which of the following is the most appropriate test to confirm the diagnosis?",
+        "options": [
+          {
+            "text": "Serum prolactin 20 minutes after an episode",
+            "why": "Prolactin often rises after a generalized tonic-clonic seizure, but a normal level does not rule out an epileptic seizure and timing is easy to miss. It can support the diagnosis but cannot confirm it."
+          },
+          {
+            "text": "MRI of the brain with a seizure protocol",
+            "why": "MRI looks for a structural cause of epilepsy. A normal MRI does not separate epileptic from nonepileptic events, and an incidental finding can mislead."
+          },
+          {
+            "text": "Video-EEG monitoring during a typical episode",
+            "correct": true,
+            "why": "Her episodes suggest psychogenic nonepileptic (functional) seizures: eyes shut, side-to-side head movement, out-of-sync thrashing that stops and starts, a long duration with normal oxygen, and quick clear recovery. The gold standard is to record a typical episode on video with EEG and show no seizure activity during it. Once confirmed, the diagnosis is explained to her, antiseizure drugs are avoided or stopped, and cognitive behavioral therapy is the main treatment. Some patients have both epilepsy and functional seizures."
+          },
+          {
+            "text": "Routine 30-minute EEG between episodes",
+            "why": "A short EEG between events is often normal even in true epilepsy, and an unrelated finding can be misread. It does not show what happens during her episodes."
+          },
+          {
+            "text": "Serum creatine kinase the next day",
+            "why": "Creatine kinase can rise after a convulsion but also after any vigorous movement or a fall. It cannot tell the two kinds of events apart."
+          }
+        ],
+        "keyPoint": "Functional (psychogenic nonepileptic) seizures: eyes closed, side-to-side head movement, asynchronous waxing and waning movements, long duration, quick recovery. Confirm with video-EEG of a typical event; treat with explanation and cognitive behavioral therapy, not antiseizure drugs."
+      },
+      {
+        "id": "p2-todd-paralysis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "focal-seizure",
+        "lead": "His seizures start in the left frontal lobe. Sometimes that leaves a deficit behind.",
+        "ask": "Suppose his seizure at the bakery had begun with jerking of the right hand that spread to the right arm and the right side of the face before he lost consciousness. In the emergency department he is awake and talking, but his right arm is weak (3/5 strength) and the lower right side of his face droops. Fingerstick glucose is 112 mg/dL. Head CT shows only the old left frontal injury. Over the next 2 hours his arm strength improves to 4/5. Which of the following is the most likely cause of his weakness?",
+        "options": [
+          {
+            "text": "Hemorrhage into the old left frontal injury",
+            "why": "A bleed large enough to cause weakness would show on the head CT, and the weakness would not be steadily improving."
+          },
+          {
+            "text": "Right facial (Bell) palsy",
+            "why": "Bell palsy weakens the whole right side of the face, forehead included, and does not weaken the arm. His droop spares the forehead and comes with arm weakness, which points to the brain."
+          },
+          {
+            "text": "Hypoglycemia causing a focal deficit",
+            "why": "Low glucose can cause one-sided weakness, but his glucose is 112 mg/dL."
+          },
+          {
+            "text": "Postictal (Todd) paralysis",
+            "correct": true,
+            "why": "Weakness after a focal motor seizure, in the same limbs the seizure involved, that improves over hours is Todd paralysis. The motor cortex is temporarily suppressed after the seizure and recovers within hours, almost always within 48 hours. His seizure started in the left motor cortex (right hand) and spread along it to the nearby arm and face areas (a Jacksonian march), so the weakness fits that area. Lower-face droop with forehead sparing is a central (brain) pattern. If the seizure was not witnessed, or the deficit does not fit or does not improve, treat it as a possible stroke and image the vessels."
+          },
+          {
+            "text": "Ischemic stroke in the left middle cerebral artery territory",
+            "why": "An early CT can miss a new stroke, so stroke must be considered. But a witnessed focal motor seizure in the same arm, followed by weakness that steadily improves, makes Todd paralysis far more likely. A stroke that caused the seizure would not usually improve this quickly."
+          }
+        ],
+        "keyPoint": "Todd paralysis: weakness after a focal motor seizure, in the limbs the seizure involved, that resolves within hours (up to 48). A seizure that starts in one hand and spreads up the arm to the face (Jacksonian march) comes from the opposite motor cortex. If unwitnessed or not improving, work it up as a stroke."
+      },
+      {
+        "id": "p3-phenytoin-interaction",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "phenytoin-toxicity",
+        "lead": "Last one, about the phenytoin he is still taking.",
+        "ask": "Suppose Mr. Volkov stays on phenytoin along with levetiracetam. Six weeks later, screening for a new job finds latent tuberculosis, and he starts isoniazid with pyridoxine. Two weeks after that he has double vision, slurred speech and a wide-based, unsteady gait. He has horizontal nystagmus when looking to either side. He has had no seizures. Which of the following best explains his symptoms?",
+        "options": [
+          {
+            "text": "Pyridoxine deficiency caused by isoniazid",
+            "why": "Isoniazid can deplete pyridoxine and cause a numb, tingling peripheral neuropathy, which is why pyridoxine is given with it. That would not cause nystagmus, double vision and a wide-based gait, and he is taking pyridoxine."
+          },
+          {
+            "text": "Displacement of phenytoin from albumin by isoniazid",
+            "why": "Isoniazid is not a meaningful albumin displacer. Displacement (by valproate, for example) briefly raises the free fraction, but the extra free drug is also cleared faster. His albumin was normal, and the main effect here is slower clearance."
+          },
+          {
+            "text": "Acute ischemic stroke in the cerebellum",
+            "why": "A cerebellar stroke starts suddenly and usually affects one side. His symptoms are on both sides, came on over days and began after a new drug that interacts with phenytoin."
+          },
+          {
+            "text": "Phenytoin hypersensitivity syndrome",
+            "why": "This drug reaction (DRESS) brings fever, rash, swollen lymph nodes, eosinophilia and liver injury, usually 2-8 weeks after starting the drug. It does not cause nystagmus and ataxia."
+          },
+          {
+            "text": "Inhibition of phenytoin metabolism by isoniazid",
+            "correct": true,
+            "why": "Isoniazid inhibits the liver cytochrome P450 enzymes that clear phenytoin, most strongly in slow acetylators. Phenytoin toxicity starts with nystagmus, then ataxia, slurred speech, double vision and drowsiness. Because the enzymes that clear phenytoin are nearly saturated at therapeutic levels (zero-order kinetics), even a small drop in clearance makes the level climb sharply. Check a phenytoin level (a free level if albumin is low) and lower or hold the dose. Rifampin, the other common latent tuberculosis drug, does the opposite: it induces these enzymes and lowers the level."
+          }
+        ],
+        "keyPoint": "Nystagmus, ataxia and slurred speech in a patient on phenytoin suggest toxicity, often from a drug that blocks its metabolism (isoniazid, fluconazole, cimetidine). Saturable (zero-order) kinetics make the level rise steeply. Check the level."
+      }
+    ]
+  }
+}

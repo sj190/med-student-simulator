@@ -27,7 +27,7 @@ Hair styles: short, long, bun, buzz.
 | im-hiv-01 | hiv-infection, pneumocystis-pneumonia, toxoplasmosis | New HIV presenting with PCP; steroids, ART timing, prophylaxis | Mr. Andre Moreau, 34 M, #8d5524, buzz #141414 | reviewed |
 | im-siadh-01 | syndrome-of-inappropriate-adh, hyponatremia, lung-cancer | SIADH from small cell lung cancer; safe correction rate | Mr. Walter Brennan, 66 M, #f1c27d, short #9a9a9a | reviewed |
 | im-afib-01 | atrial-fibrillation, antithrombotic-drugs | AF with rapid ventricular response; rate control; stroke risk and anticoagulation | Mrs. Evelyn Marsh, 74 F, #ffdbac, bun #e8e8e8 | reviewed |
-| im-as-01 | aortic-stenosis, hypertrophic-cardiomyopathy, bicuspid-aortic-valve | Exertional syncope from severe AS; valve replacement | Mr. Frank Delgado, 79 M, #e0ac69, short #e8e8e8 | written |
+| im-as-01 | aortic-stenosis, hypertrophic-cardiomyopathy, bicuspid-aortic-valve | Exertional syncope from severe AS; valve replacement | Mr. Frank Delgado, 82 M, #e0ac69, short #e8e8e8 | reviewed |
 | im-varices-01 | esophageal-varices, cirrhosis, upper-gastrointestinal-bleeding, spontaneous-bacterial-peritonitis | Variceal bleed in alcohol cirrhosis; octreotide, antibiotics, banding | Mr. Dale Hutchins, 52 M, #f1c27d, short #6b4a2f | planned |
 | im-pyelo-01 | pyelonephritis, septic-shock, nephrolithiasis | Obstructing infected stone: urosepsis needs drainage | Mrs. Lucia Ferreira, 61 F, #e0ac69, long #2b1a10 | planned |
 | im-aki-01 | acute-tubular-necrosis, prerenal-acute-kidney-injury, contrast-induced-nephropathy, acute-interstitial-nephritis | Hospital AKI: prerenal vs ATN (FeNa, casts) | Mr. Hiroshi Tanaka, 69 M, #f1c27d, short #9a9a9a | planned |
@@ -123,7 +123,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-ms-01 | multiple-sclerosis, optic-neuritis | Optic neuritis, later INO; MRI; steroids | Ms. Caitlin Moore, 28 F, #ffdbac, long #d8b45a | reviewed |
 | neuro-mg-01 | myasthenia-gravis, lambert-eaton-myasthenic-syndrome | Ptosis and diplopia; myasthenic crisis; thymoma | Mrs. Adaeze Eze, 46 F, #5c3a21, bun #141414 | reviewed |
 | neuro-gbs-01 | guillain-barre-syndrome | Ascending weakness after diarrhea; vital capacity; IVIG | Mr. Paulo Ribeiro, 35 M, #e0ac69, short #141414 | reviewed |
-| neuro-status-01 | status-epilepticus, epilepsy | Seizure over 5 minutes: benzodiazepine, then second-line | Mr. Dmitri Volkov, 40 M, #ffdbac, buzz #6b4a2f | written |
+| neuro-status-01 | status-epilepticus, epilepsy | Seizure over 5 minutes: benzodiazepine, then second-line | Mr. Dmitri Volkov, 40 M, #ffdbac, buzz #6b4a2f | reviewed |
 | neuro-sdh-01 | subdural-hematoma, epidural-hematoma | Older adult on warfarin after a fall; reversal | Mr. Albert Thornton, 82 M, #ffdbac, short #e8e8e8 | reviewed |
 | neuro-meningitis-01 | bacterial-meningitis, viral-meningitis | Adult pneumococcal meningitis; antibiotics before imaging/LP | Ms. Danielle Foster, 19 F, #e0ac69, long #6b4a2f | planned |
 | neuro-parkinson-01 | parkinson-disease, lewy-body-dementia | Resting tremor; levodopa; drug-induced lookalike | Mr. Howard Klein, 70 M, #ffdbac, short #9a9a9a | planned |
@@ -149,7 +149,7 @@ Hair styles: short, long, bun, buzz.
 | peds-intussusception-01 | intussusception, meckel-diverticulum | Episodic crying, bloody stool; enema reduction | Lily Hamid, 9 months (age 0), F, #a8723f, short #141414 | reviewed |
 | peds-sickle-01 | sickle-cell-disease, acute-chest-syndrome, asplenia | Fever and chest pain in a child with sickle cell | Malik Johnson, 7 M, #5c3a21, buzz #141414 | reviewed |
 | peds-itp-01 | immune-thrombocytopenia, acute-lymphoblastic-leukemia | Petechiae after a virus; when to treat | Sofia Marino, 4 F, #f1c27d, long #6b4a2f | reviewed |
-| peds-neonatal-fever-01 | neonatal-sepsis, bacterial-meningitis, group-b-streptococcus-in-pregnancy | Febrile 3-week-old: full work-up and empiric antibiotics | Isaac Levi, 3 weeks (age 0), M, #ffdbac, short #6b4a2f | written |
+| peds-neonatal-fever-01 | neonatal-sepsis, bacterial-meningitis, group-b-streptococcus-in-pregnancy | Febrile 3-week-old: full work-up and empiric antibiotics | Isaac Levi, 3 weeks (age 0), M, #ffdbac, short #6b4a2f | reviewed |
 | peds-hus-01 | hemolytic-uremic-syndrome, thrombotic-thrombocytopenic-purpura | Bloody diarrhea, then kidney injury; no antibiotics | Ella Schmidt, 3 F, #ffdbac, long #d8b45a | planned |
 | peds-cf-01 | cystic-fibrosis | Recurrent chest infections and poor growth; sweat chloride | Liam O'Brien, 2 M, #ffdbac, short #a8461e | planned |
 | peds-asthma-01 | asthma | School-age asthma attack; steroids; controller therapy | Zara Ahmed, 8 F, #a8723f, long #141414 | planned |
