@@ -122,12 +122,22 @@ CES per patient, shift CES and grade.
   ward next to the ORs) · 5 **Internal Medicine** (inpatient ward) · 6 **Neurology** (stroke/neuro unit) ·
   7 **Psychiatry** (inpatient psychiatric unit). A lit display over each elevator shows the floor number.
 - Every ward has its own layout and look (own tiles), its own attending in a workroom (or equivalent),
-  an elevator and **10 patient beds**, plus a space that's special to it: IM break room · Surgery OR
-  entrance with scrub sinks, an **OR viewing gallery** (a big window onto an operation) and surgical
-  family waiting · OB/GYN L&D rooms, nursery and nursery window · Peds playroom and growth-check nook ·
-  Psych day room, group room and comfort room · Neuro stroke unit, EEG lab and rehab gym · FM clinic
-  waiting room and exam rooms.
-- **Lobby** (ground floor): information desk, café, gift shop, waiting area, floor directory by the
+  an elevator and **10 patient beds**, plus a **signature space** with a big picture-piece, its own
+  staff member and things to look at:
+  - IM: break room, a **city-view window** in the team workroom, a **thank-you card board** in the hallway.
+  - Surgery: OR entrance with scrub sinks, an **OR viewing gallery** (a big window onto an operation)
+    and surgical family waiting with a status screen.
+  - OB/GYN: L&D rooms (each with an infant warmer), the central fetal-monitor board, and the
+    **nursery window** (swaddled babies with name cards) where a grandparent stands looking in.
+  - Peds: the playroom with its mural, an **aquarium** and a volunteer who reads to the children;
+    growth-check nook.
+  - Psych: day room, group room, comfort room and the **Quiet Garden**, a walled courtyard through
+    glass doors at the end of the hallway (raised beds, bird bath, trees, benches, an OT).
+  - Neuro: stroke unit, a **scan wall** of CT/MRI screens in the reading room (with a
+    neuroradiologist), the EEG lab's **brain-wave screen**, rehab gym.
+  - FM: clinic waiting room with a **community board** (walking group, market, BP checks) and a
+    community health worker; an **eye chart** in triage; exam rooms.
+- **Lobby** (ground floor): information desk (with a sign hanging over it), café, gift shop, waiting area, floor directory by the
   elevators. Its main doors lead out to the **campus**: a courtyard with the hospital front, the
   **School of Medicine** and the **library** (both locked for now: future areas), a fountain plaza,
   paths, trees, benches and a shuttle stop. This is the first step toward the open-world campus.

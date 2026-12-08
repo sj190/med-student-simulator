@@ -137,8 +137,23 @@ entries that aren't placed. Keep pacing routes clear of props and of people who 
   exit, so you don't walk straight back out. `npm run validate` checks both ends.
 - `f.above(x, y, tile)`: tiles drawn **over** characters (tree crowns, lamp heads, a shelter roof).
   They never block; put the solid part (trunk, post) on the Decor layer with `f.prop`.
-- A picture bigger than one tile (the Surgery OR-gallery window, 8x4 tiles) is drawn once and cut into
-  tiles: see `galleryScene` and `slice` in `scripts/floors/surgery.mjs`.
+- **Big pictures** (a window, a wall of screens, a board: more than one tile) are painted once and cut
+  into tiles with `scripts/lib/pictures.mjs`:
+  ```js
+  const TILES = [..., ...pictureTiles('nursery-glass', 4, 2, true)];       // nursery-glass-0-0 ... -3-1
+  const ART = { ..., ...pictureArt('nursery-glass', 4, 2, nurseryScene, base) };
+  picture(f, 'nursery-glass', 4, 2, x, y);          // on the walls layer; add 'above' or 'decor' to change
+  ```
+  `nurseryScene(P)` paints in picture pixels (`P.r`, `P.p`, `P.ellipse`; use whole-pixel x/y for
+  `P.r`). `base(d, c, r)` paints the wall behind each tile first (e.g. `faceUpper` on row 0).
+  `aquariumScene` is a ready-made freestanding fish tank (top row on Above, bottom row on Decor).
+  Examples: OB/GYN nursery window, Neuro scan wall and EEG screen, FM community board, IM city window
+  and thank-you board, the lobby's hanging Information sign (a picture on the Above layer with the
+  word as a map label on top). The Surgery OR gallery is the older, hand-written version of the same.
+- **Outdoor tiles** (grass, paths, trees, hedges, flower beds, benches) live in
+  `scripts/lib/outdoor-art.mjs`: add the names to TILES, spread `OUTDOOR_ART` into ART, and use
+  `tree(f, x, y)` for a 2x3 tree. Used by the campus and the Psych Quiet Garden (an outdoor courtyard
+  inside a ward map: grass floor, wall faces with ivy, a doorway cut through the end wall).
 
 ## Cases
 
