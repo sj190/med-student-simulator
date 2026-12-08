@@ -76,7 +76,7 @@ Hair styles: short, long, bun, buzz.
 | ob-torsion-01 | ovarian-torsion, mature-cystic-teratoma | Sudden one-sided pain; Doppler; laparoscopic detorsion | Ms. Sophie Laurent, 19 F, #ffdbac, long #d8b45a | reviewed |
 | ob-pcos-01 | polycystic-ovary-syndrome, infertility | Irregular periods, hirsutism; metabolic screening; letrozole | Ms. Anjali Rao, 25 F, #a8723f, long #141414 | reviewed |
 | ob-gdm-01 | gestational-diabetes-mellitus, neonatal-hypoglycemia | Screening, insulin, macrosomia, shoulder dystocia | Mrs. Maria Gutierrez, 35 F, #c68642, bun #141414 | reviewed |
-| ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | planned |
+| ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | reviewed |
 | ob-endometritis-01 | postpartum-endometritis, septic-pelvic-thrombophlebitis | Fever after cesarean; clindamycin + gentamicin | Mrs. Shanice Harper, 27 F, #5c3a21, short #141414 | planned |
 | ob-preterm-labor-01 | preterm-labor, preterm-premature-rupture-of-membranes, group-b-streptococcus-in-pregnancy | 31 weeks: steroids, magnesium, tocolysis, GBS | Mrs. Lina Nguyen, 28 F, #f1c27d, long #141414 | planned |
 | ob-labor-arrest-01 | labor-protraction-and-arrest, fetal-heart-rate-tracing, normal-labor | Active-phase arrest; decelerations; cesarean | Mrs. Rachel Goldberg, 34 F, #ffdbac, long #6b4a2f | planned |
@@ -128,7 +128,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-meningitis-01 | bacterial-meningitis, viral-meningitis | Adult pneumococcal meningitis; antibiotics before imaging/LP | Ms. Danielle Foster, 19 F, #e0ac69, long #6b4a2f | blocked |
 | neuro-parkinson-01 | parkinson-disease, lewy-body-dementia | Resting tremor; levodopa; drug-induced lookalike | Mr. Howard Klein, 70 M, #ffdbac, short #9a9a9a | reviewed |
 | neuro-alzheimer-01 | alzheimer-disease, vascular-dementia | Memory loss; reversible causes; cholinesterase inhibitor | Mrs. Beatrice Holloway, 78 F, #ffdbac, bun #e8e8e8 | reviewed |
-| neuro-nph-01 | normal-pressure-hydrocephalus | Gait, urine, memory; large-volume tap test | Mr. Ernesto Vega, 74 M, #e0ac69, short #e8e8e8 | planned |
+| neuro-nph-01 | normal-pressure-hydrocephalus | Gait, urine, memory; large-volume tap test | Mr. Ernesto Vega, 74 M, #e0ac69, short #e8e8e8 | reviewed |
 | neuro-iih-01 | idiopathic-intracranial-hypertension, abducens-nerve-palsy | Headache, papilledema, CN VI palsy; acetazolamide | Ms. Tiffany Morgan, 27 F, #8d5524, long #141414 | planned |
 | neuro-migraine-01 | migraine, cluster-headache | Migraine with aura; triptans; estrogen and aura | Ms. Leah Rosen, 30 F, #ffdbac, long #6b4a2f | planned |
 | neuro-tia-01 | transient-ischemic-attack, amaurosis-fugax | Transient monocular loss + hand weakness; carotid work-up | Mr. Clifford Barnes, 72 M, #8d5524, short #9a9a9a | planned |
@@ -155,7 +155,7 @@ Hair styles: short, long, bun, buzz.
 | peds-asthma-01 | asthma | School-age asthma attack; steroids; controller therapy | Zara Ahmed, 8 F, #a8723f, long #141414 | planned |
 | peds-croup-01 | croup, epiglottitis | Barky cough and stridor; dexamethasone, nebulized epinephrine | Oliver Novak, 2 M, #ffdbac, short #d8b45a | reviewed |
 | peds-volvulus-01 | malrotation-with-midgut-volvulus | Newborn with bilious vomiting; upper GI series; surgery | Amir Rahimi, 6 days (age 0), M, #e0ac69, short #141414 | planned |
-| peds-scfe-01 | slipped-capital-femoral-epiphysis, transient-synovitis | Obese preteen with knee pain; no weight bearing; pinning | Dante Rivers, 12 M, #8d5524, buzz #141414 | planned |
+| peds-scfe-01 | slipped-capital-femoral-epiphysis, transient-synovitis | Obese preteen with knee pain; no weight bearing; pinning | Dante Rivers, 12 M, #8d5524, buzz #141414 | reviewed |
 | peds-all-01 | acute-lymphoblastic-leukemia, tumor-lysis-syndrome | Pallor, bruising, bone pain; blasts; tumor lysis | Maya Lindholm, 5 F, #ffdbac, long #a0522d | planned |
 | peds-nephrotic-01 | nephrotic-syndrome, poststreptococcal-glomerulonephritis | Puffy eyes and edema; minimal change; steroids | Ethan Cruz, 4 M, #c68642, short #141414 | planned |
 | peds-cah-01 | congenital-adrenal-hyperplasia | Salt-wasting crisis in a 2-week-old boy | Gabriel Esposito, 2 weeks (age 0), M, #f1c27d, short #6b4a2f | planned |
@@ -175,7 +175,7 @@ Hair styles: short, long, bun, buzz.
 | fm-urethritis-01 | chlamydia, gonorrhea | Urethritis in a young man; testing; partner treatment | Mr. Jordan Pierce, 22 M, #8d5524, buzz #141414 | reviewed |
 | fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | reviewed |
 | fm-carpal-tunnel-01 | carpal-tunnel-syndrome, cubital-tunnel-syndrome | Night numbness; exam signs; splint; associated conditions | Ms. Rhonda Wallace, 47 F, #8d5524, long #141414 | reviewed |
-| fm-osteoporosis-01 | osteoporosis | DEXA, fracture risk, bisphosphonates | Mrs. Haruko Ishida, 71 F, #f1c27d, bun #e8e8e8 | planned |
+| fm-osteoporosis-01 | osteoporosis | DEXA, fracture risk, bisphosphonates | Mrs. Haruko Ishida, 71 F, #f1c27d, bun #e8e8e8 | reviewed |
 | fm-cystitis-01 | urinary-tract-infection | Uncomplicated cystitis; drug choice; when to culture | Ms. Natalie Duval, 31 F, #e0ac69, long #6b4a2f | planned |
 | fm-sinusitis-01 | acute-bacterial-sinusitis, upper-respiratory-tract-infection, acute-bronchitis | When antibiotics help and when they don't | Mr. Craig Hansen, 44 M, #ffdbac, short #6b4a2f | planned |
 | fm-ankle-01 | ankle-sprain, stress-fracture | Inversion injury; Ottawa rules | Ms. Tamika Freeman, 19 F, #5c3a21, bun #141414 | planned |

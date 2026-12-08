@@ -1,0 +1,578 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-osteoporosis-01",
+  "status": "draft",
+  "title": "Osteoporosis found after a wrist fracture from a fall: vitamin D first, then a bisphosphonate",
+  "rotation": "fm",
+  "guideline": "USPSTF Screening for Osteoporosis to Prevent Fractures (2025); ACP Clinical Guideline on Pharmacologic Treatment of Primary Osteoporosis or Low Bone Mass (2023); BHOF Clinician's Guide to Prevention and Treatment of Osteoporosis (2022)",
+  "topics": [
+    {
+      "topicId": "osteoporosis",
+      "name": "Screening: DEXA for all women 65 and older; a fragility fracture calls for a bone density work-up at any age",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "T-score interpretation (osteoporosis -2.5 or lower, osteopenia -1.0 to -2.5); FRAX for treatment decisions in osteopenia",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "Work-up for secondary causes: calcium, phosphate, creatinine, alkaline phosphatase, 25-OH vitamin D, CBC; PTH, TSH, SPEP when indicated",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "First-line oral bisphosphonate and how to take it; alternatives: denosumab (rebound on stopping), teriparatide (very high risk), raloxifene; no estrogen therapy at 71",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "Pill esophagitis from an oral bisphosphonate: switch to yearly IV zoledronic acid",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteomalacia",
+      "name": "Vitamin D deficiency with secondary hyperparathyroidism: replete vitamin D and calcium before starting an antiresorptive",
+      "level": "step2"
+    },
+    {
+      "topicId": "vitamin-d-metabolism",
+      "name": "Low vitamin D -> less intestinal calcium absorption -> calcium-sensing receptor -> PTH rises and resorbs bone",
+      "level": "step1"
+    },
+    {
+      "topicId": "bisphosphonates",
+      "name": "Bisphosphonate mechanism (osteoclast farnesyl pyrophosphate synthase); rare atypical femoral fracture and osteonecrosis of the jaw; drug holiday",
+      "level": "step2"
+    },
+    {
+      "topicId": "glucocorticoids",
+      "name": "Glucocorticoid-induced osteoporosis: suppressed osteoblast formation and survival; calcium, vitamin D and fracture-risk assessment for prednisone 2.5 mg or more for 3 months",
+      "level": "step1"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Primary hyperparathyroidism with osteoporosis: an indication for parathyroidectomy",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Haruko Ishida",
+    "age": 71,
+    "sex": "F",
+    "weightKg": 47,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "bun",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good morning. The bone doctor fixed my wrist, but he said someone needs to look at the rest of my bones. I can't hold a brush with this cast, so my calligraphy class is on hold.",
+    "afterEncounter": "Thank you for explaining it all so carefully. I want to be back at my class with a steady hand."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 71-year-old woman comes to the family medicine clinic for a routine visit. Five weeks ago she tripped over a garden hose while carrying a basket of vegetables, fell from standing onto her outstretched left hand (she is left-handed), and broke the end of her radius. The fracture was set in the emergency department and put in a cast; orthopedics plans to take the cast off next week. Their note asks her primary care team to look into her bone health.",
+      "She is a retired bookkeeper who teaches a weekly brush calligraphy class at the community center. She lives alone; her son lives nearby. She has had high blood pressure for 10 years, treated with amlodipine, and takes no other medicines or supplements. She has never taken glucocorticoids. Her menopause was at 51 and she never used hormone therapy. She has never had a bone density scan. She does not smoke or drink alcohol. Milk and cheese upset her stomach, so she avoids them. Her mother broke her hip at 78.",
+      "The nurse measures her height at 152 cm; clinic records from 20 years ago list 156 cm. She weighs 47 kg (BMI about 20)."
+    ],
+    "exam": {
+      "general": "Slender, alert and pleasant. Walks without an aid.",
+      "heent": "Own teeth, in good repair. She sees a dentist twice a year.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "msk": "Left forearm in a short arm cast; fingers warm and pink with full movement. Mild rounding of the upper back. No tenderness over the spine.",
+      "neuro": "Normal strength and sensation in all limbs. Steady gait."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "132/78",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 47
+    },
+    "findings": [
+      "cast-arm"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-bone-density-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Quantitative ultrasound of the heel",
+          "why": "Heel ultrasound gives a rough idea of fracture risk, but it cannot make the diagnosis with a T-score and is not used to start or follow treatment. Any concern it raises still has to be confirmed with DEXA."
+        },
+        {
+          "text": "Plain X-ray of both hips",
+          "why": "Plain films only look thinner once a large share of bone mineral (roughly a third) is already gone, and they cannot measure density. They do not diagnose or rule out osteoporosis."
+        },
+        {
+          "text": "DEXA scan of the hip and lumbar spine",
+          "correct": true,
+          "why": "Dual-energy X-ray absorptiometry measures bone mineral density at the hip and spine and gives the T-score used to diagnose osteoporosis and to follow treatment. The USPSTF recommends DEXA screening for all women 65 and older, and she has never had one. On top of that, a wrist fracture from a fall from standing height is a fragility fracture: bone that breaks with that little force is weak bone."
+        },
+        {
+          "text": "Serum bone turnover markers",
+          "why": "Markers such as CTX and P1NP show how fast bone is being broken down and built, and are sometimes used to check that treatment is working. They cannot diagnose osteoporosis or tell you how dense the bone is."
+        },
+        {
+          "text": "CT scan of the left wrist",
+          "why": "Her fracture has been set and is healing in a cast under orthopedic follow-up. A CT of the wrist says nothing about bone density elsewhere, which is the question now."
+        }
+      ],
+      "keyPoint": "Screen all women 65 and older with DEXA (USPSTF). A fracture from a fall from standing height is a fragility fracture and calls for DEXA and an osteoporosis work-up.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 4",
+        "text": [
+          "The DEXA scan is done. Because she has lost 4 cm of height, a lateral spine X-ray is done the same morning to look for silent vertebral fractures."
+        ],
+        "tests": [
+          {
+            "id": "dexa",
+            "result": "Lumbar spine (L1-L4): T-score -2.3; osteophytes at L3-L4 may falsely raise this value. Left femoral neck: T-score -2.7 (Z-score -0.9). Left total hip: T-score -2.3."
+          },
+          {
+            "id": "xr-spine",
+            "name": "Lateral thoracic and lumbar spine X-rays",
+            "result": "Diffusely reduced bone density. Mildly increased thoracic kyphosis. Vertebral body heights preserved; no compression fracture. Disc space narrowing with small osteophytes at several lumbar levels."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Postmenopausal osteoporosis",
+          "correct": true,
+          "why": "Osteoporosis is diagnosed when the T-score (her bone density compared with a healthy young adult) is -2.5 or lower at the femoral neck, total hip or lumbar spine; the lowest site counts. Her femoral neck is -2.7. Her spine reads better partly because osteophytes add mineral that is not true vertebral bone, a common trap in older adults. Her fragility fracture, low body weight and mother's hip fracture fit. A Z-score above -2.0 (hers is -0.9) makes a secondary cause less likely but does not remove the need to look for one."
+        },
+        {
+          "text": "Osteopenia (low bone mass)",
+          "why": "Osteopenia is a T-score between -1.0 and -2.5. Her femoral neck is below -2.5. Even if it were in the osteopenia range, her wrist fracture would make the diagnosis: a fragility fracture of the distal forearm, proximal humerus or pelvis with osteopenia counts as osteoporosis, and a hip or vertebral fragility fracture counts at any T-score. In osteopenia without such a fracture, the FRAX tool (10-year fracture probability) decides on drug treatment: in the US, treat when hip fracture risk is 3% or more or major osteoporotic fracture risk is 20% or more. FRAX is not needed to decide on treatment once the T-score is -2.5 or lower."
+        },
+        {
+          "text": "Osteomalacia",
+          "why": "Osteomalacia is poor mineralization of new bone, usually from severe vitamin D deficiency. It also lowers DEXA readings, but it typically causes diffuse bone pain and muscle weakness, which she does not have. Labs (alkaline phosphatase, phosphate, vitamin D) will help separate the two."
+        },
+        {
+          "text": "Paget disease of bone",
+          "why": "Paget disease is disordered, excessive remodeling of one or a few bones: bone pain, bowing, an enlarging skull or hearing loss, with a high alkaline phosphatase. Bones look thick and dense on imaging, not diffusely thin."
+        },
+        {
+          "text": "Multiple myeloma",
+          "why": "Myeloma can cause bone loss and fractures, but usually with bone pain, anemia, high calcium, kidney injury or punched-out lytic lesions. Her spine X-ray shows diffuse thinning without lytic lesions or collapse."
+        }
+      ],
+      "keyPoint": "T-score -2.5 or lower at the femoral neck, total hip or lumbar spine = osteoporosis; -1.0 to -2.5 = osteopenia, where FRAX guides treatment. A hip or vertebral fragility fracture means osteoporosis whatever the T-score; a wrist, upper arm or pelvis fragility fracture does so with osteopenia.",
+      "reveal": {
+        "text": [
+          "Dr. Herrera agrees with the diagnosis. Before choosing a drug, he wants to make sure nothing else is driving her bone loss."
+        ]
+      }
+    },
+    {
+      "id": "q3-secondary-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most appropriate initial laboratory evaluation for secondary causes of her bone loss?",
+      "options": [
+        {
+          "text": "Serum protein electrophoresis and a skeletal survey",
+          "why": "Testing for myeloma is added when there is anemia, high calcium, kidney injury, bone pain, lytic lesions or vertebral fractures that are hard to explain. She has none of these, so it is not part of the first round."
+        },
+        {
+          "text": "Whole-body bone scan with technetium-99m",
+          "why": "A bone scan lights up areas of high bone turnover, such as fractures, metastases or Paget disease. It does not measure density or find metabolic causes of bone loss."
+        },
+        {
+          "text": "Serum FSH and estradiol levels",
+          "why": "She has been postmenopausal for 20 years. Measuring her hormones would only confirm what is already known and would not change treatment."
+        },
+        {
+          "text": "Serum calcium, phosphate, creatinine and 25-OH vitamin D",
+          "correct": true,
+          "why": "Every patient with osteoporosis needs a basic search for other causes before treatment: calcium (with albumin), phosphate, creatinine (kidney function also decides which drugs are safe), alkaline phosphatase, 25-hydroxyvitamin D and a CBC. Low vitamin D and low calcium must be corrected before an antiresorptive drug is started. Further tests are added for specific clues: PTH if calcium is abnormal or vitamin D is low, TSH if she took thyroid hormone or had symptoms, SPEP for myeloma features, celiac serology for diarrhea or iron deficiency, and testosterone in men."
+        },
+        {
+          "text": "Iliac crest bone biopsy with tetracycline labeling",
+          "why": "Bone biopsy with double tetracycline labeling is the most accurate test for osteomalacia and kidney-related bone disease, but it is invasive and almost never needed. Blood tests come first."
+        }
+      ],
+      "keyPoint": "Before treating osteoporosis, check calcium, albumin, phosphate, creatinine, alkaline phosphatase, 25-OH vitamin D and a CBC; add PTH, TSH, SPEP or celiac serology only when something points to them.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "The results are back. Because her vitamin D was low and her calcium low-normal, the lab added a PTH to the same sample.",
+          "When you ask more about her diet, she gets almost no dairy and takes no supplements. She has barely been outdoors since the fracture, and when she gardens she wears long sleeves and a wide hat."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 0.8,
+              "glu": 94,
+              "ca": 8.7,
+              "tp": 7,
+              "alb": 4.1,
+              "ast": 21,
+              "alt": 18,
+              "alp": 128,
+              "tbili": 0.5
+            }
+          },
+          {
+            "title": "Bone and mineral",
+            "values": {
+              "egfr": 78,
+              "phos": 2.6,
+              "mg": 2,
+              "vitd": 13,
+              "pth": 88
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.1,
+              "hgb": 12.9,
+              "hct": 39,
+              "mcv": 91,
+              "plt": 238
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-vitamin-d-first",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "osteomalacia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Referral to a surgeon for parathyroidectomy",
+          "why": "Her parathyroid glands are reacting normally to a lack of vitamin D (secondary hyperparathyroidism): her calcium is low-normal, not high. Removing glands that are doing their job would leave her at risk of hypocalcemia and fixes nothing.",
+          "harmful": true
+        },
+        {
+          "text": "Technetium-99m sestamibi parathyroid scan",
+          "why": "Sestamibi imaging finds an overactive gland before surgery for primary hyperparathyroidism. It does not make the diagnosis, and she does not have primary disease: her PTH is high because her vitamin D is low."
+        },
+        {
+          "text": "Zoledronic acid infusion at today's visit",
+          "why": "A potent antiresorptive given while she is vitamin D deficient can drop her calcium sharply, because she is relying on bone resorption to keep her blood calcium normal. Low vitamin D and calcium must be corrected first.",
+          "harmful": true
+        },
+        {
+          "text": "Calcitriol 0.25 mcg by mouth once daily",
+          "why": "Calcitriol is the active hormone. It bypasses the body's control of vitamin D activation, can cause high calcium in blood and urine, and does not refill her 25-OH vitamin D stores. It is used in kidney failure and hypoparathyroidism, not in dietary deficiency."
+        },
+        {
+          "text": "Vitamin D3 and calcium, then a bisphosphonate",
+          "correct": true,
+          "why": "Her 25-OH vitamin D of 13 ng/mL is deficient, and her high PTH shows her body is pulling calcium from bone to keep the blood level normal. Normal alkaline phosphatase and no bone pain make full osteomalacia unlikely; that would show low or low-normal calcium and phosphate, a high alkaline phosphatase, bone pain, proximal muscle weakness and sometimes Looser zones (pseudofractures) on X-ray. Replete with vitamin D3 (for example 50,000 IU weekly for 8 weeks, or about 6,000 IU daily, then 1,000-2,000 IU daily), bring total calcium intake to about 1,200 mg a day (food first, tablets only to fill the gap), recheck, then start osteoporosis treatment. Starting a bisphosphonate while deficient risks hypocalcemia and blunts its effect."
+        }
+      ],
+      "keyPoint": "Low vitamin D with a high PTH and normal or low calcium is secondary hyperparathyroidism: replete vitamin D and calcium before starting a bisphosphonate or denosumab.",
+      "reveal": {
+        "time": "10 weeks later",
+        "at": "Week 11",
+        "text": [
+          "She took vitamin D3 50,000 IU once a week for 8 weeks and now takes 2,000 IU daily. With the clinic dietitian she raised her calcium to about 1,200 mg a day from food (calcium-set tofu, fortified soy milk, leafy greens and canned salmon with the bones), so she needs no calcium tablet.",
+          "Her cast came off 9 weeks ago. She has finished hand therapy and is teaching her calligraphy class again. The repeat labs are back."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "128/76"
+        },
+        "labs": [
+          {
+            "title": "Repeat bone and mineral",
+            "values": {
+              "ca": 9.4,
+              "alb": 4.2,
+              "phos": 3.3,
+              "cr": 0.8,
+              "vitd": 38,
+              "pth": 49
+            }
+          }
+        ],
+        "exam": {
+          "msk": "Left wrist healed, with slight stiffness at the end of extension. Full grip strength."
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "q5-pth-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "vitamin-d-metabolism",
+      "ask": "Which of the following best explains her initial PTH elevation?",
+      "options": [
+        {
+          "text": "Autonomous PTH secretion by a parathyroid adenoma",
+          "why": "An adenoma secretes PTH regardless of calcium, so calcium is high or high-normal and stays that way after vitamin D is replaced. Her calcium was low-normal and her PTH normalized with vitamin D alone."
+        },
+        {
+          "text": "Less calcium absorbed from the gut, sensed by parathyroid cells",
+          "correct": true,
+          "why": "Calcitriol (1,25-dihydroxyvitamin D) drives calcium and phosphate absorption in the small intestine. With little 25-OH vitamin D to convert, less calcium is absorbed, ionized calcium dips slightly, and the calcium-sensing receptor on parathyroid chief cells releases more PTH. Less calcitriol acting on the vitamin D receptor in the parathyroid also lifts its normal brake on PTH gene transcription. PTH keeps serum calcium normal by resorbing bone, reabsorbing calcium in the distal tubule, stimulating renal 1-alpha-hydroxylase and wasting phosphate in the urine (her low-normal phosphate). The price is extra bone loss."
+        },
+        {
+          "text": "Phosphate retention from reduced kidney function",
+          "why": "In chronic kidney disease, phosphate retention and loss of 1-alpha-hydroxylase drive PTH up (renal osteodystrophy). Her eGFR is 78 and her phosphate was low-normal, not high."
+        },
+        {
+          "text": "End-organ resistance to the action of PTH",
+          "why": "PTH resistance (pseudohypoparathyroidism) is an inherited problem with lifelong low calcium and high phosphate, often with short stature and short fourth and fifth metacarpals. It would not correct with vitamin D replacement."
+        },
+        {
+          "text": "Secretion of PTH-related peptide by a hidden tumor",
+          "why": "PTHrP from a tumor raises calcium, which switches off the patient's own PTH. Her measured PTH was high and her calcium was not."
+        }
+      ],
+      "keyPoint": "Vitamin D deficiency lowers intestinal calcium absorption; the calcium-sensing receptor raises PTH, which keeps serum calcium normal by taking it from bone (secondary hyperparathyroidism, with low-normal phosphate).",
+      "reveal": {
+        "text": [
+          "Dr. Herrera says she is now ready to start a drug to lower her fracture risk, and asks what you would choose and how she should take it."
+        ]
+      }
+    },
+    {
+      "id": "q6-first-line-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most appropriate treatment to reduce her risk of fracture?",
+      "options": [
+        {
+          "text": "Raloxifene 60 mg by mouth once daily",
+          "why": "Raloxifene is a selective estrogen receptor modulator: an estrogen agonist in bone and an antagonist in the breast and uterus. It lowers vertebral fractures only, not hip or other nonvertebral fractures, and it raises the risk of blood clots and causes hot flashes. With a hip T-score of -2.7 she needs a drug that protects the hip."
+        },
+        {
+          "text": "Alendronate 70 mg weekly with breakfast and a calcium tablet",
+          "why": "Right drug, wrong way to take it. Less than 1% of an oral bisphosphonate is absorbed even on an empty stomach; food, coffee, juice, calcium, iron and antacids bind it and block absorption almost completely. Calcium should be taken later in the day."
+        },
+        {
+          "text": "Alendronate 70 mg weekly on waking, with plain water, upright",
+          "correct": true,
+          "why": "Bisphosphonates are first-line for postmenopausal osteoporosis (ACP 2023): they lower vertebral, hip and other fractures, are inexpensive and have long safety data. They bind bone mineral and are taken up by osteoclasts, where nitrogen-containing ones block farnesyl pyrophosphate synthase and stop bone resorption. Take the tablet first thing in the morning with a full glass (about 200 mL) of plain water, then stay sitting or standing and take nothing else by mouth for at least 30 minutes. This lets it be absorbed and keeps it from sitting in the esophagus. Do not use it with esophageal stricture or achalasia, inability to stay upright, low calcium, or creatinine clearance under 35. Rare side effects are osteonecrosis of the jaw and atypical femoral fractures."
+        },
+        {
+          "text": "Teriparatide 20 mcg injected under the skin once daily",
+          "why": "Teriparatide is recombinant PTH. Given once a day in pulses, it stimulates osteoblasts more than osteoclasts and builds bone. Guidelines differ on who should start with it. AACE and BHOF call any fracture in the past 12 months very high risk and would consider an anabolic drug first. ACP 2023 starts most women on a bisphosphonate, including those with a single prior fracture, and keeps anabolic drugs for very high risk such as severe or multiple vertebral fractures or a very low T-score. Teriparatide is a daily injection, usually for up to 2 years, and is followed by an antiresorptive. For her single wrist fracture with a T-score of -2.7, a bisphosphonate is the standard first choice."
+        },
+        {
+          "text": "Denosumab 60 mg injected under the skin every 6 months",
+          "why": "Denosumab is a monoclonal antibody against RANKL that blocks osteoclast formation. It is effective but second-line, used when bisphosphonates cannot be taken or kidney function is too low. Its effect wears off quickly: stopping it without switching to a bisphosphonate causes rapid bone loss and multiple vertebral fractures, so it is a long-term commitment."
+        },
+        {
+          "text": "Estrogen plus a progestin by mouth once daily",
+          "why": "Hormone therapy protects bone but, started at 71, raises the risk of stroke, blood clots, breast cancer and dementia. It is not used to treat osteoporosis in older women; the USPSTF recommends against hormone therapy to prevent chronic conditions after menopause.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "First-line for postmenopausal osteoporosis is a bisphosphonate (alendronate or risedronate by mouth, zoledronic acid IV). Oral bisphosphonates: on waking, with plain water, upright and nothing else by mouth for 30 minutes.",
+      "reveal": {
+        "time": "7 weeks later",
+        "at": "Week 18",
+        "text": [
+          "She started alendronate and was told about the rare jaw and thigh-bone side effects and to keep up her dental care. Seven weeks later she returns: for 10 days she has had a burning pain behind her breastbone when she swallows, worst on the day after each weekly tablet.",
+          "She shows you her written instructions and describes every dose correctly: on waking, a full glass of water, sitting up for 30 minutes before tea and breakfast. She has had no vomiting, blood, black stools, weight loss or food sticking, and she can eat and drink."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "130/78"
+        },
+        "exam": {
+          "general": "Comfortable at rest.",
+          "heent": "Mouth and throat normal.",
+          "abdomen": "Soft, not tender. No masses."
+        }
+      }
+    },
+    {
+      "id": "q7-switch-to-iv",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue alendronate and add a daily proton pump inhibitor",
+          "why": "Acid suppression can ease her symptoms, but each weekly tablet keeps injuring the esophagus and can lead to ulcers, bleeding or a stricture. The drug causing the problem has to stop.",
+          "harmful": true
+        },
+        {
+          "text": "Switch to weekly oral risedronate",
+          "why": "All oral bisphosphonates can cause pill esophagitis. After esophagitis on one, the fix is to change the route, not the tablet."
+        },
+        {
+          "text": "Upper endoscopy before any change in therapy",
+          "why": "Pill esophagitis is a clinical diagnosis when pain on swallowing follows a known culprit drug. Endoscopy is for alarm features (bleeding, weight loss, anemia, food sticking or worsening dysphagia) or symptoms that persist 1-2 weeks after the drug is stopped. She has none of these."
+        },
+        {
+          "text": "Stop alendronate and give zoledronic acid IV once a year",
+          "correct": true,
+          "why": "She cannot tolerate an oral bisphosphonate despite taking it correctly, so she keeps the first-line drug class by a route that bypasses the esophagus. Zoledronic acid 5 mg IV once a year lowers vertebral, hip and other fractures. Before the infusion, check that calcium and vitamin D are normal (hers are) and that creatinine clearance is at least 35 mL/min (hers is about 48 by Cockcroft-Gault), and finish any planned dental surgery. She should drink well before the infusion, which is given over at least 15 minutes. Warn her that 1-3 days of fever, aches and flu-like symptoms are common after the first dose; acetaminophen helps. A short course of a proton pump inhibitor can ease the esophagitis while it heals. If a bisphosphonate could not be used at all, denosumab would be the alternative."
+        },
+        {
+          "text": "Switch to raloxifene 60 mg by mouth daily",
+          "why": "Raloxifene does not lower hip fractures, which are her main risk, and it adds a risk of blood clots. It is a weaker choice when an effective option is available."
+        },
+        {
+          "text": "Stop all osteoporosis drug treatment",
+          "why": "She has osteoporosis with a fragility fracture and a hip T-score of -2.7: she is at high risk of another fracture, and the first one already happened. Intolerance of one formulation is a reason to change the route, not to stop treatment."
+        }
+      ],
+      "keyPoint": "Pill esophagitis on an oral bisphosphonate: stop the tablet and switch to yearly IV zoledronic acid (check calcium, vitamin D and creatinine clearance of at least 35 first). Denosumab is the option if no bisphosphonate can be used.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 8",
+        "text": [
+          "Her chest pain went away within 2 weeks of stopping alendronate, with a 4-week course of omeprazole. After a routine dental check, she received zoledronic acid 5 mg IV. For 2 days afterward she had a low fever and aching muscles, which settled with acetaminophen.",
+          "She now goes to a balance and strength class twice a week. Her son removed the loose rugs at home, added night lights, and put the garden hose on a wall reel. She will have a yearly infusion and a repeat DEXA in 2 years. After 3 infusions, if she has had no new fractures and her hip T-score is above -2.5, Dr. Herrera will discuss a drug holiday."
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "126/76",
+          "weight": 48
+        },
+        "exam": {
+          "general": "Well and comfortable.",
+          "msk": "Full movement of the left wrist. Mild rounding of the upper back, unchanged."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Ishida to Dr. Herrera: the wrist fracture that led to her DEXA, the osteoporosis diagnosis, the vitamin D deficiency you found and corrected first, and the switch from alendronate to yearly zoledronic acid after pill esophagitis.",
+    "questions": [
+      {
+        "id": "p1-atypical-femur-fracture",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "bisphosphonates",
+        "lead": "Let's look further ahead.",
+        "ask": "Suppose she had tolerated alendronate and taken it for 7 years. She now has a dull ache in the front of her right thigh for 2 months, worse when she walks. She has not fallen. She has no back pain, her hip turns without pain, and her neurologic exam is normal. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Atypical femoral fracture",
+            "correct": true,
+            "why": "Long-term bisphosphonate use (risk rises after 3-5 years) can lead to stress fractures of the lateral femoral cortex below the lesser trochanter or in the shaft, with little or no trauma. Weeks to months of dull thigh or groin pain often come first, and both femurs can be affected. Get X-rays of both femurs (MRI if they are normal), stop the bisphosphonate and refer to orthopedics. The risk is the reason for a drug holiday: after about 5 years of an oral drug or 3 years of zoledronic acid, patients who are no longer at high risk can pause treatment."
+          },
+          {
+            "text": "Osteonecrosis of the femoral head",
+            "why": "Avascular necrosis of the femoral head follows glucocorticoids, alcohol, sickle cell disease or hip trauma, and causes groin pain with painful hip rotation. The osteonecrosis linked to bisphosphonates affects the jaw, not the hip."
+          },
+          {
+            "text": "Paget disease of bone",
+            "why": "Paget disease causes bone pain and bowing with a high alkaline phosphatase. It is not a side effect of bisphosphonates; in fact, bisphosphonates are its treatment."
+          },
+          {
+            "text": "Osteoarthritis of the hip",
+            "why": "Hip osteoarthritis causes groin pain with stiffness and painful, limited internal rotation. Her hip moves without pain, and new thigh pain after years on a bisphosphonate must be treated as a possible fracture."
+          },
+          {
+            "text": "L3 nerve root compression",
+            "why": "An L3 radiculopathy causes back pain spreading to the front of the thigh, with numbness, weak knee extension or a reduced knee reflex. She has no back pain and a normal neurologic exam."
+          }
+        ],
+        "keyPoint": "New thigh or groin pain on long-term bisphosphonates = atypical femoral fracture until proven otherwise: X-ray both femurs and stop the drug. Consider a drug holiday after about 5 years oral or 3 years IV in lower-risk patients."
+      },
+      {
+        "id": "p2-glucocorticoid-bone-loss",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "glucocorticoids",
+        "lead": "A different problem that can thin the bones.",
+        "ask": "Suppose that next year she develops polymyalgia rheumatica and needs prednisone 15 mg daily for many months. Long-term glucocorticoid therapy causes bone loss mainly through which of the following effects?",
+        "options": [
+          {
+            "text": "Increased calcitonin secretion by thyroid C cells",
+            "why": "Calcitonin slightly inhibits osteoclasts and would protect bone, not thin it. Glucocorticoids do not act on bone through calcitonin."
+          },
+          {
+            "text": "Increased intestinal absorption of calcium",
+            "why": "The effect is the opposite: glucocorticoids reduce calcium absorption in the gut and increase calcium loss in the urine. Both add to bone loss, but they are not the main mechanism."
+          },
+          {
+            "text": "Direct stimulation of PTH release from the parathyroid",
+            "why": "An older idea was that glucocorticoids cause secondary hyperparathyroidism, but PTH is usually normal in patients on long-term steroids. The main damage is to bone formation itself."
+          },
+          {
+            "text": "Increased apoptosis of bone-resorbing osteoclasts",
+            "why": "Also the opposite: glucocorticoids raise RANKL and lower osteoprotegerin, so osteoclasts live longer. This early burst of resorption causes rapid bone loss in the first months, but the lasting effect is on osteoblasts."
+          },
+          {
+            "text": "Reduced osteoblast formation and survival",
+            "correct": true,
+            "why": "Glucocorticoids steer bone marrow precursors away from the osteoblast line, block Wnt signaling and trigger apoptosis of osteoblasts and osteocytes, so bone formation falls sharply. Trabecular bone, especially the vertebrae, suffers most, and fractures happen at higher bone density than in postmenopausal osteoporosis. Anyone taking prednisone 2.5 mg or more daily for 3 months or longer should get calcium, vitamin D and a fracture-risk assessment (ACR 2022); she already has osteoporosis, so her zoledronic acid would continue."
+          }
+        ],
+        "keyPoint": "Glucocorticoids thin bone mainly by suppressing osteoblast formation and survival, with an early rise in RANKL-driven resorption; vertebral fractures occur even at near-normal bone density. Prednisone 2.5 mg or more for 3 months or longer calls for calcium, vitamin D and fracture-risk assessment."
+      },
+      {
+        "id": "p3-primary-hyperparathyroidism",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "primary-hyperparathyroidism",
+        "lead": "One last lookalike: a high PTH for a different reason.",
+        "ask": "A 63-year-old woman's DEXA shows T-scores of -2.6 at the distal third of the radius, -1.9 at the femoral neck and -1.6 at the lumbar spine. Calcium is 10.9 mg/dL, phosphate 2.4 mg/dL, PTH 98 pg/mL, 25-OH vitamin D 34 ng/mL and creatinine 0.7 mg/dL. She has never had kidney stones. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Observation with yearly calcium and creatinine",
+            "why": "Watching is reasonable only for primary hyperparathyroidism without surgical indications. Her T-score of -2.6 at the radius is an indication for surgery."
+          },
+          {
+            "text": "Referral for parathyroidectomy",
+            "correct": true,
+            "why": "High calcium with a high (not suppressed) PTH and normal vitamin D is primary hyperparathyroidism, usually from a single adenoma. PTH thins cortical bone most, so the distal radius is often the lowest site. Surgery is indicated in asymptomatic disease for: calcium more than 1 mg/dL above normal, osteoporosis (T-score -2.5 or lower at the lumbar spine, total hip, femoral neck or distal third of the radius, or a vertebral fracture), eGFR under 60, kidney stones or high urine calcium, or age under 50. Surgery cures it and bone density improves. Before surgery, a 24-hour urine calcium helps exclude familial hypocalciuric hypercalcemia, and sestamibi or ultrasound locates the gland."
+          },
+          {
+            "text": "Cinacalcet by mouth twice daily",
+            "why": "Cinacalcet makes the calcium-sensing receptor more sensitive and lowers calcium, but it does not improve bone density. It is for patients who cannot have or decline surgery."
+          },
+          {
+            "text": "Hydrochlorothiazide by mouth once daily",
+            "why": "Thiazides lower urine calcium and raise serum calcium, which would make her hypercalcemia worse.",
+            "harmful": true
+          },
+          {
+            "text": "Alendronate weekly with no other treatment",
+            "why": "A bisphosphonate can protect bone in patients who cannot have surgery, but it leaves the cause in place. With an indication for surgery and no reason she cannot have it, parathyroidectomy is the treatment."
+          }
+        ],
+        "keyPoint": "Primary hyperparathyroidism (high calcium, high PTH) with osteoporosis at any site, especially the distal radius, is an indication for parathyroidectomy. Thiazides worsen hypercalcemia."
+      }
+    ]
+  }
+}
