@@ -51,7 +51,7 @@ Hair styles: short, long, bun, buzz.
 | surg-tamponade-01 | cardiac-tamponade, blunt-cardiac-injury | Stab wound to the chest; Beck triad; FAST | Mr. Javier Montoya, 31 M, #c68642, short #141414 | reviewed |
 | surg-splenic-injury-01 | blunt-splenic-injury, hypovolemic-shock, asplenia | Bike crash; FAST; splenectomy; post-splenectomy vaccines | Mr. Connor Walsh, 17 M, #ffdbac, short #a8461e | reviewed |
 | surg-breast-cancer-01 | breast-cancer, intraductal-papilloma | Breast mass work-up: imaging, core biopsy, receptors | Mrs. Denise Carter, 52 F, #8d5524, short #141414 | reviewed |
-| surg-crc-01 | colorectal-cancer | Obstructing left-sided colon cancer; CEA; screening | Mr. Arthur Kim, 66 M, #f1c27d, short #555555 | planned |
+| surg-crc-01 | colorectal-cancer | Obstructing left-sided colon cancer; CEA; screening | Mr. Arthur Kim, 66 M, #f1c27d, short #555555 | reviewed |
 | surg-diverticulitis-01 | diverticular-disease | Diverticulitis with abscess; drainage; colonoscopy later | Mrs. Barbara Nowak, 69 F, #ffdbac, short #c9b28a | planned |
 | surg-volvulus-01 | sigmoid-volvulus | Elderly nursing-home patient; endoscopic detorsion | Mr. Edwin Pryor, 83 M, #e0ac69, short #e8e8e8 | planned |
 | surg-mesenteric-01 | acute-mesenteric-ischemia, atrial-fibrillation | Pain out of proportion in AF; lactate; CT angiography | Mrs. Irene Vasquez, 77 F, #e0ac69, bun #9a9a9a | planned |
@@ -101,7 +101,7 @@ Hair styles: short, long, bun, buzz.
 | psych-delirium-01 | delirium | Older adult after surgery; fluctuating attention; causes | Mrs. Agnes Murphy, 84 F, #ffdbac, bun #e8e8e8 | reviewed |
 | psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | reviewed |
 | psych-panic-01 | panic-disorder | ED chest pain with normal work-up; SSRI + CBT | Ms. Laura Jimenez, 29 F, #c68642, long #2b1a10 | reviewed |
-| psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | planned |
+| psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | reviewed |
 | psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | planned |
 | psych-bulimia-01 | bulimia-nervosa | Purging with hypokalemia and alkalosis | Ms. Hannah Kessler, 20 F, #ffdbac, long #6b4a2f | planned |
 | psych-conversion-01 | conversion-disorder, somatic-symptom-disorder, factitious-disorder | Sudden leg weakness with inconsistent exam | Ms. Yesenia Flores, 32 F, #c68642, long #141414 | planned |

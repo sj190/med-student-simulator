@@ -494,6 +494,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
   if (f.has('flank-bruise')) paintFlankBruise(p, t);
   if (f.has('chest-dressing')) paintChestDressing(p, t);
+  if (f.has('colostomy-bag')) paintColostomyBag(p, t);
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
   // arms: gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower)
@@ -740,6 +741,17 @@ function paintFlankBruise(p: Painter, t: Tones): void {
   rect(55, 51, 3, 1, bruiseEdge);
   px(56, 48, shade(bruise, -0.2));
   line([[54, 52], [57, 49]], blend(t.skin, '#b8443a', 0.5)); // handlebar scrape
+}
+
+/** colostomy-bag: the gown is lifted on the patient's lower left belly to show a pale pouch stuck on with a round flange. */
+function paintColostomyBag({ rect, px }: Painter, t: Tones): void {
+  rect(48, 54, 10, 8, t.skin);
+  rect(47, 53, 12, 1, GOWN_DARK); // gown edge
+  rect(50, 55, 6, 6, '#e7dcc2'); // pouch
+  rect(50, 60, 6, 1, '#cbbf9f');
+  rect(56, 55, 1, 6, '#cbbf9f');
+  rect(51, 55, 3, 2, '#d9c9a3'); // round flange where it sticks to the skin
+  px(52, 56, '#b98a6a');
 }
 
 /** chest-dressing: a square white dressing high on the patient's left chest, edge showing at the gown's neckline. */
@@ -1003,6 +1015,13 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x, 17, 3, 3, t.eyeWhite); // wide eyes, white showing above the iris
       rect(x + 1, 18, 1, 2, OUT);
     }
+  } else if (f.has('masked-face')) {
+    for (const x of [41, 48]) {
+      rect(x, 16, 3, 1, brow); // brows flat and still
+      rect(x, 17, 3, 3, t.eyeWhite); // fixed, rarely blinking stare
+      px(x + 1, 18, OUT);
+      px(x + 1, 19, OUT);
+    }
   } else if (f.has('flat-affect')) {
     for (const x of [41, 48]) {
       rect(x, 16, 3, 1, brow);
@@ -1060,6 +1079,9 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(44, 25, 4, 2, '#4a2222'); // open, breathing hard
     rect(44, 24, 4, 1, t.lips);
     rect(44, 27, 4, 1, t.lips);
+  } else if (f.has('masked-face')) {
+    rect(44, 25, 4, 1, t.lips); // straight, slightly parted lips that don't move
+    rect(45, 25, 2, 1, '#4a2222');
   } else if (unwell || f.has('flat-affect')) {
     rect(44, 25, 4, 1, t.lips);
     px(43, 26, t.lips);
@@ -1179,6 +1201,13 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     p.rect(x, 58, 6, 3, t.skin);
     p.rect(x, 61, 6, 1, t.fingertips);
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
+    if (f.has('raw-hands')) {
+      // red, chapped backs of the hands with dark cracks over the knuckles (from constant washing)
+      p.rect(x, 58, 6, 2, blend(t.skin, '#d0574a', 0.4));
+      p.px(x + 1, 59, shade(t.skin, -0.45));
+      p.px(x + 3, 58, shade(t.skin, -0.45));
+      p.px(x + 4, 59, shade(t.skin, -0.45));
+    }
   }
 }
 

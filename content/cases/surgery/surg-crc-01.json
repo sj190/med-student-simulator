@@ -1,0 +1,688 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-crc-01",
+  "status": "draft",
+  "title": "Obstructing sigmoid colon cancer in a man who was never screened",
+  "rotation": "surgery",
+  "guideline": "ASCRS clinical practice guidelines for the management of colon cancer (2022) and NCCN Guidelines: Colon Cancer (2025), with the ESGE guideline on colonic stenting for malignant obstruction (2020) and the US Multi-Society Task Force on colonoscopy surveillance after colorectal cancer resection (2016)",
+  "topics": [
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Left-sided colon cancer: change in bowel habit, narrow stools, iron deficiency, then large bowel obstruction",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Suspected large bowel obstruction: CT abdomen/pelvis with IV contrast; no bowel prep or colonoscopy while obstructed",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Closed-loop colonic obstruction with a competent ileocecal valve; law of Laplace and cecal perforation",
+      "level": "step1"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Impending cecal perforation: emergency resection with end colostomy (Hartmann); stent only as a bridge in stable patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "CEA as a baseline for recurrence, not for diagnosis or screening",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Stage III colon cancer: adjuvant fluoropyrimidine plus oxaliplatin",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Clearing colonoscopy within 3-6 months when an obstructing tumor prevented a complete preoperative exam",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Iron deficiency anemia in an older man points to occult GI blood loss",
+      "level": "step2"
+    },
+    {
+      "topicId": "sigmoid-volvulus",
+      "name": "Sigmoid volvulus and colonic pseudo-obstruction as lookalikes of malignant obstruction",
+      "level": "step2"
+    },
+    {
+      "topicId": "colonic-adenoma",
+      "name": "Adenoma-carcinoma sequence: APC, then KRAS, then TP53",
+      "level": "step1"
+    },
+    {
+      "topicId": "cytotoxic-chemotherapy",
+      "name": "5-fluorouracil and capecitabine: thymidylate synthase inhibition; oxaliplatin neuropathy",
+      "level": "step1"
+    },
+    {
+      "topicId": "infective-endocarditis",
+      "name": "Streptococcus gallolyticus bacteremia or endocarditis: colonoscopy to look for colon cancer",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Arthur Kim",
+    "age": 66,
+    "sex": "M",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#555555"
+      }
+    },
+    "greeting": "My belly keeps getting bigger and nothing comes out, not even gas. My wife finally drove me in.",
+    "afterEncounter": "Thank you. I should have sent back that stool kit years ago."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "ED",
+    "text": [
+      "A 66-year-old retired high school woodshop teacher comes to the emergency department with 3 days of crampy lower abdominal pain and a belly that has been swelling steadily. He has not passed stool in 3 days and has not passed gas since last night. He vomited twice this morning.",
+      "For about 4 months his bowel habits have changed: days of constipation alternating with loose stools, and stools that have become narrow, about the width of a finger. He has seen dark red streaks on the stool a few times and assumed they were from hemorrhoids. He has lost about 5 kg without trying and gets winded carrying lumber up the stairs to his workshop.",
+      "He takes amlodipine for high blood pressure. He has never had a colonoscopy; his primary care doctor mailed him a stool test kit twice and he never returned it. He has never had abdominal surgery. He does not smoke and drinks a beer on weekends. No one in his family has had colon cancer that he knows of.",
+      "An abdominal X-ray was taken at triage."
+    ],
+    "exam": {
+      "general": "Pale, uncomfortable, shifting in bed when the cramps come in waves.",
+      "heent": "Pale conjunctivae. Dry mucous membranes.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Markedly distended and tympanic. High-pitched bowel sounds in rushes. Mild tenderness across the lower abdomen without guarding or rebound. No scars. No umbilical or groin hernias.",
+      "rectal": "Empty rectal vault. No palpable mass. A small smear of stool on the glove tests positive for occult blood."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 104,
+      "bp": "132/80",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 74
+    },
+    "tests": [
+      {
+        "id": "xr-abd",
+        "result": "Colon dilated from the cecum to the sigmoid colon; the cecum measures about 9 cm across. Colonic gas stops abruptly in the left lower abdomen, and there is no gas in the rectum. Small bowel loops are not dilated. A few air-fluid levels in the colon. No free air under the diaphragm."
+      }
+    ],
+    "findings": [
+      "pallor",
+      "dry-mucosa",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Colonoscopy after an oral bowel preparation",
+          "harmful": true,
+          "why": "Drinking several liters of bowel prep against a complete colonic obstruction adds volume to an already distended colon, causes more vomiting and aspiration risk, and can provoke perforation. Colonoscopy with air insufflation carries the same danger. The colon will be examined once the obstruction is relieved."
+        },
+        {
+          "text": "CT of the abdomen and pelvis with IV contrast",
+          "correct": true,
+          "why": "The X-ray shows a large bowel obstruction with a cut-off in the left lower abdomen. CT with IV contrast is the imaging test of choice: it shows the level and cause of the obstruction (tumor, volvulus, diverticular stricture), the cecal diameter, signs of ischemia or perforation, and, if a tumor is found, the nodes and liver for staging."
+        },
+        {
+          "text": "Barium enema",
+          "why": "A contrast enema can show a narrowing in the sigmoid colon, but CT gives far more information (cause, ischemia, perforation, spread). If a contrast enema is ever used in a possibly perforated colon, it must be water-soluble: barium leaking into the abdomen causes a severe peritonitis."
+        },
+        {
+          "text": "Abdominal ultrasound",
+          "why": "Gas-filled bowel blocks the ultrasound beam, so it cannot show the colon or the cause of a large bowel obstruction. It is a poor test for this question."
+        },
+        {
+          "text": "Serum carcinoembryonic antigen (CEA)",
+          "why": "CEA is neither sensitive nor specific enough to diagnose colon cancer, and it says nothing about the obstruction, which is the urgent problem. It is drawn before surgery as a baseline once cancer is suspected."
+        }
+      ],
+      "keyPoint": "Suspected large bowel obstruction: CT abdomen/pelvis with IV contrast shows the level, the cause, and signs of ischemia or perforation. No oral bowel prep or colonoscopy while the colon is obstructed.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "A nasogastric tube is placed to suction and drains 600 mL of bilious fluid. He is receiving lactated Ringer's solution. The CT and blood tests are back."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "A 4-cm-long circumferential mass of the sigmoid colon with irregular, shouldered edges narrows the lumen to a pinpoint, with an abrupt transition at this level. The colon above it is dilated and full of stool and gas; the cecum measures 9.5 cm, with no pneumatosis. The ileocecal valve is closed and the small bowel is not dilated. Three pericolic lymph nodes up to 1.1 cm next to the mass. No focal liver lesions. No free air or free fluid."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 10.8,
+              "hgb": 9.6,
+              "hct": 30,
+              "mcv": 74,
+              "plt": 410
+            }
+          },
+          {
+            "title": "Iron studies",
+            "values": {
+              "ferritin": 9,
+              "iron": 28,
+              "tibc": 455,
+              "tsat": 6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.3,
+              "cl": 97,
+              "hco3": 28,
+              "bun": 28,
+              "cr": 1.1,
+              "glu": 108,
+              "ca": 9.0
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other",
+            "values": {
+              "lactate": 1.3,
+              "inr": 1.0,
+              "abo-rh": "A positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "dry-mucosa",
+          "iv-bag",
+          "ng-tube"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Sigmoid volvulus",
+          "why": "Volvulus also obstructs the sigmoid colon in older men, but it comes on suddenly and the imaging shows a twisted, hugely dilated sigmoid loop (a bent inner tube or coffee-bean shape, with a whirl of the mesentery), not a mass. It does not explain months of narrow stools, weight loss and iron deficiency."
+        },
+        {
+          "text": "Diverticular stricture of the sigmoid colon",
+          "why": "Repeated diverticulitis can scar and narrow the sigmoid colon, but he has no history of diverticulitis, the CT describes a short shouldered mass rather than a long tapered segment with diverticula, and a stricture does not cause iron deficiency from bleeding. Strictures can hide a cancer, so they are biopsied anyway."
+        },
+        {
+          "text": "Acute colonic pseudo-obstruction",
+          "why": "Ogilvie syndrome is a dilated colon with no mechanical blockage, usually in a hospitalized patient after surgery, trauma or serious illness. CT shows no transition point. His CT shows an obstructing mass."
+        },
+        {
+          "text": "Obstructing adenocarcinoma of the sigmoid colon",
+          "correct": true,
+          "why": "Everything fits a left-sided colon cancer. Left-sided tumors tend to grow around the bowel wall (the shouldered, napkin-ring or apple-core narrowing on imaging), and the stool there is formed, so they cause a change in bowel habit, narrow stools and, eventually, obstruction. Slow bleeding explains the occult blood and the iron deficiency anemia (MCV 74, ferritin 9, transferrin saturation 6%). Enlarged pericolic nodes suggest local spread. The diagnosis is confirmed by pathology."
+        },
+        {
+          "text": "Fecal impaction",
+          "why": "Impaction occurs in immobile or heavily constipated patients and is usually felt as hard stool on rectal exam. His rectum is empty, and the CT shows a mass, not a stool ball."
+        }
+      ],
+      "keyPoint": "Left-sided colon cancer: change in bowel habit, narrow stools and obstruction. Right-sided colon cancer: occult bleeding with iron deficiency anemia and few bowel symptoms. Iron deficiency in a man or a postmenopausal woman is GI blood loss until proven otherwise.",
+      "reveal": {
+        "text": [
+          "The surgical team admits him: nothing by mouth, nasogastric suction, intravenous fluids with potassium, and serial abdominal exams."
+        ]
+      }
+    },
+    {
+      "id": "q3-cecal-perforation",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "colorectal-cancer",
+      "ask": "If his obstruction is not relieved, which of the following best describes the site at greatest risk of perforation and the reason?",
+      "options": [
+        {
+          "text": "Cecum, because its larger radius gives the highest wall tension",
+          "correct": true,
+          "why": "With the tumor blocking the outflow and a competent ileocecal valve blocking the backflow, the colon between them is a closed loop: gas and fluid keep entering and cannot leave. Pressure is about the same throughout the loop, but by the law of Laplace, wall tension rises with the radius (tension = pressure x radius). The cecum has the widest diameter, so its wall is stretched the most, its blood flow fails first, and it is the usual site of perforation. A cecum over about 12 cm, or new tenderness over it, signals impending perforation."
+        },
+        {
+          "text": "Rectum, because stool collects below the obstruction",
+          "why": "The rectum is below the tumor and is empty (no gas on the X-ray, empty vault on exam). It is not under pressure."
+        },
+        {
+          "text": "Splenic flexure, because it is a watershed area of blood supply",
+          "why": "The splenic flexure (between the superior and inferior mesenteric arteries) is a classic site of ischemic colitis from low blood flow. In an obstructed closed loop, the deciding factor is wall stretch, which is greatest where the colon is widest."
+        },
+        {
+          "text": "Small bowel, because its wall is thinner than the colon's",
+          "why": "His small bowel is not dilated: the competent ileocecal valve keeps colonic contents from flowing back into it. That is exactly why the colon behaves as a closed loop."
+        },
+        {
+          "text": "Sigmoid colon just above the tumor, because pressure is highest there",
+          "why": "In a closed loop the pressure is about the same all along the trapped colon, not highest next to the blockage. What differs is the radius: by the law of Laplace the widest segment, the cecum, has the highest wall tension. (The tumor itself can perforate, but that is a separate, less common mechanism.)"
+        }
+      ],
+      "keyPoint": "Large bowel obstruction with a competent ileocecal valve is a closed loop. By the law of Laplace the cecum, the widest part, has the highest wall tension and perforates first; a cecum over about 12 cm or tender is a warning sign.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 7",
+        "text": [
+          "Despite nasogastric suction, his pain has become constant and is now worst in the right lower abdomen. The nurse calls you because his heart rate has risen. A repeat abdominal X-ray is done at the bedside."
+        ],
+        "vitals": {
+          "temp": 38.1,
+          "hr": 118,
+          "bp": "118/72",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Lying still, sweaty, in more pain.",
+          "abdomen": "More distended. Focal tenderness with voluntary guarding in the right lower quadrant over the cecum. No rebound tenderness elsewhere. Bowel sounds now quiet."
+        },
+        "tests": [
+          {
+            "id": "xr-abd",
+            "result": "Colon more dilated than before; the cecum now measures 12.5 cm. No free air under the diaphragm."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Repeat labs",
+            "values": {
+              "wbc": 14.6,
+              "hgb": 9.4,
+              "k": 3.8,
+              "lactate": 2.4
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-bag",
+          "ng-tube"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-emergency-surgery",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous neostigmine to restore colonic motility",
+          "harmful": true,
+          "why": "Neostigmine treats colonic pseudo-obstruction, where the colon is dilated but nothing blocks it. Here a tumor blocks the colon: forcing it to contract against the blockage raises the pressure further and can rupture the cecum."
+        },
+        {
+          "text": "Endoscopic self-expanding metal stent across the tumor",
+          "why": "In a stable patient with a left-sided malignant obstruction and no signs of perforation, a stent can relieve the obstruction as a bridge to a planned operation a few weeks later. Suspected perforation, peritonitis or an ischemic cecum are contraindications: he has fever, a cecum of 12.5 cm with focal tenderness and a rising lactate."
+        },
+        {
+          "text": "Emergency laparotomy with resection of the obstructing tumor",
+          "correct": true,
+          "why": "Fever, tachycardia, focal cecal tenderness, a cecum over 12 cm and a rising white count and lactate mean the cecum is about to perforate. He needs an operation now, after IV antibiotics that cover gut flora, fluids and a blood type and screen. The tumor is removed as a cancer operation (clear margins and its blood supply with the lymph nodes), and the surgeon then checks the cecum: if it is ischemic, torn or perforated, a subtotal colectomy is done instead of a segmental resection."
+        },
+        {
+          "text": "Colonoscopic decompression and placement of a rectal tube",
+          "harmful": true,
+          "why": "Colonoscopic decompression is used for pseudo-obstruction or after untwisting a sigmoid volvulus. A scope cannot get past a tumor that narrows the lumen to a pinpoint, and insufflating air into a near-perforated colon adds to the danger."
+        },
+        {
+          "text": "Continued nasogastric suction and a repeat film in 12 hours",
+          "harmful": true,
+          "why": "Nasogastric suction empties the stomach and small bowel but cannot decompress a colon trapped between a competent ileocecal valve and a tumor. Waiting with signs of impending perforation risks fecal peritonitis and septic shock."
+        }
+      ],
+      "keyPoint": "Malignant large bowel obstruction with peritonitis, perforation or impending cecal perforation needs emergency surgery. A colonic stent is a bridge to surgery only for stable patients without these signs; neostigmine is never used for a mechanical obstruction.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 4",
+        "text": [
+          "He received ceftriaxone and metronidazole and went to the operating room within the hour. The cecum was tense and thin but still pink, with no tears. There were no nodules on the liver or the peritoneum. The surgeon removed the sigmoid colon with the tumor and its mesentery, tying the vessels near their origin to take the draining lymph nodes. Because the colon above was dilated, swollen and full of stool and he was febrile, the bowel was not rejoined: the upper end was brought out as an end colostomy in the left lower abdomen and the rectal stump was closed (a Hartmann procedure). The colostomy can be reversed in a few months.",
+          "On postoperative day 4 his nasogastric tube is out, gas and stool are coming into the colostomy bag, and he is eating soft food. The ostomy nurse is teaching him to change the bag. The preoperative tumor marker, drawn with his presurgical labs, has come back."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 84,
+          "bp": "126/78",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Comfortable, sitting up in a chair.",
+          "abdomen": "Soft, not distended, appropriately tender around a clean midline incision. Pink, healthy end colostomy in the left lower quadrant with stool in the bag."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.2,
+              "hgb": 8.8,
+              "mcv": 75,
+              "plt": 380
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 3.9,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.9,
+              "glu": 112
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Preoperative tumor marker",
+            "values": {
+              "cea": 8.4
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "abdominal-dressing",
+          "colostomy-bag",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-cea",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "His preoperative CEA is 8.4 ng/mL. Which of the following best describes how this result should be used?",
+      "options": [
+        {
+          "text": "Proof that the mass is a colonic adenocarcinoma",
+          "why": "CEA rises with smoking, inflammatory bowel disease, liver disease, pancreatitis and other cancers (pancreas, stomach, lung, breast). Only the pathology of the removed tumor proves the diagnosis."
+        },
+        {
+          "text": "Evidence that the cancer has spread to the liver",
+          "why": "Many localized colon cancers raise CEA, and his CT and the operation showed no liver lesions. Metastases are found with imaging, not inferred from a single marker level."
+        },
+        {
+          "text": "The deciding factor for adjuvant chemotherapy",
+          "why": "Adjuvant treatment is decided by the pathologic stage: how deep the tumor invades and whether lymph nodes contain cancer. A high preoperative CEA is a poor prognostic sign but does not by itself decide treatment."
+        },
+        {
+          "text": "A screening test for his son and daughter",
+          "why": "CEA is too insensitive for screening: most early cancers and polyps do not raise it. Because a parent had colon cancer at 66, his children should start screening at 40 instead of 45, with colonoscopy preferred."
+        },
+        {
+          "text": "A baseline to follow for recurrence after the tumor is removed",
+          "correct": true,
+          "why": "CEA is measured before surgery so it can be compared later. After complete removal it should fall to normal within about 4-6 weeks. During follow-up (every 3-6 months for 2 years, then every 6 months to 5 years), a rising CEA suggests recurrence or metastases and prompts CT imaging."
+        }
+      ],
+      "keyPoint": "CEA is not a test to diagnose or screen for colon cancer. It is drawn before surgery as a baseline, should normalize after resection, and is followed afterward to detect recurrence.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "A CT of the chest shows no lung nodules. The final pathology report is back. He received a dose of intravenous iron and is ready to go home tomorrow with home ostomy nursing visits."
+        ],
+        "tests": [
+          {
+            "id": "ct-chest",
+            "result": "No pulmonary nodules or masses. No enlarged mediastinal or hilar lymph nodes. No pleural effusion."
+          },
+          {
+            "id": "pathology",
+            "result": "Sigmoid colon: moderately differentiated adenocarcinoma, 4.2 cm, invading through the muscularis propria into the pericolic fat (pT3). 3 of 18 lymph nodes contain metastatic carcinoma (pN1b). No lymphovascular or perineural invasion. Margins free of tumor. Mismatch repair proteins (MLH1, PMS2, MSH2, MSH6) intact: mismatch repair proficient. Stage IIIB (pT3 pN1b M0)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-adjuvant",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Surveillance with CEA and CT scans, no further treatment",
+          "why": "Lymph node metastases (stage III) mean cancer cells may already be elsewhere in the body. Adjuvant chemotherapy lowers his risk of recurrence and death; surveillance alone is reserved for stage I and most low-risk stage II tumors."
+        },
+        {
+          "text": "Fluoropyrimidine plus oxaliplatin chemotherapy",
+          "correct": true,
+          "why": "Stage III colon cancer is treated with adjuvant chemotherapy, started within about 6-8 weeks of surgery once he has recovered: capecitabine plus oxaliplatin (CAPOX) or infusional 5-fluorouracil, leucovorin and oxaliplatin (FOLFOX). For a lower-risk stage III tumor like his (T1-3 and N1), 3 months of CAPOX is as effective as 6 months with much less nerve damage; T4 or N2 tumors get 6 months."
+        },
+        {
+          "text": "Radiation therapy to the tumor bed and pelvis",
+          "why": "Radiation (with chemotherapy) is part of treatment for rectal cancer, which sits in the fixed pelvis where local recurrence is common. Colon cancer is treated with surgery and, when indicated, systemic chemotherapy, not routine radiation."
+        },
+        {
+          "text": "Pembrolizumab, an immune checkpoint inhibitor",
+          "why": "Checkpoint inhibitors work in mismatch repair-deficient (MSI-high) tumors and are mainly used for advanced disease. His tumor is mismatch repair proficient, so they are not an option for him."
+        },
+        {
+          "text": "Total colectomy to remove the remaining colon",
+          "why": "Removing the whole colon is for polyposis syndromes or selected Lynch syndrome patients, not for a single sporadic cancer that has been resected with clear margins. It would not treat the cells that may have spread through the lymph nodes."
+        }
+      ],
+      "keyPoint": "Node-positive (stage III) colon cancer: adjuvant fluoropyrimidine plus oxaliplatin (CAPOX or FOLFOX) after resection. Radiation is for rectal, not colon, cancer.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "He started capecitabine and oxaliplatin (CAPOX) last week, planned for 4 cycles over 3 months. He has learned to manage his colostomy and is back in his workshop for short stretches. At the surgical clinic visit he asks when the colostomy can be taken down."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "130/80",
+          "rr": 14,
+          "weight": 71
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 12.1,
+              "mcv": 82,
+              "plt": 260
+            }
+          },
+          {
+            "title": "Tumor marker",
+            "values": {
+              "cea": 1.6
+            }
+          }
+        ],
+        "exam": {
+          "general": "Well-appearing.",
+          "heent": "Conjunctivae pink.",
+          "abdomen": "Healed midline incision. Healthy colostomy with formed stool."
+        },
+        "findings": [
+          "colostomy-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-clearing-colonoscopy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most appropriate plan for colonoscopy in this patient?",
+      "options": [
+        {
+          "text": "Colonoscopy 1 year after surgery, as the first surveillance exam",
+          "why": "One year after resection is the first surveillance colonoscopy for a patient whose whole colon was already examined before surgery. His colon above the tumor has never been seen, so it must be checked sooner."
+        },
+        {
+          "text": "No colonoscopy, because CT surveillance will detect new tumors",
+          "why": "CT shows recurrence in the liver, lungs and nodes but misses polyps and small cancers inside the colon. Colonoscopy is part of surveillance after colon cancer."
+        },
+        {
+          "text": "Colonoscopy in 10 years, the usual screening interval",
+          "why": "The 10-year interval applies to average-risk people with a normal colonoscopy. A patient who has had colon cancer needs a much closer schedule."
+        },
+        {
+          "text": "Complete colonoscopy within 3-6 months of surgery",
+          "correct": true,
+          "why": "Because the tumor blocked the colon, no one has examined the colon above it. About 3-5% of patients have a second cancer at the same time (a synchronous cancer), and many more have adenomas. A clearing colonoscopy within 3-6 months of surgery, through the colostomy and into the rectal stump, should be done before the colostomy is reversed so any lesion can be removed or included in the operation. Surveillance colonoscopy then follows 1 year later, then at 3 years, then every 5 years if normal."
+        },
+        {
+          "text": "Annual fecal immunochemical tests instead of colonoscopy",
+          "why": "Stool tests are a screening option for average-risk people. After colon cancer, direct visual examination of the whole colon is required."
+        }
+      ],
+      "keyPoint": "When an obstructing tumor prevented a full preoperative colonoscopy, do a clearing colonoscopy within 3-6 months after surgery (before stoma reversal) to look for synchronous lesions; then surveillance at 1 year, 3 years, and every 5 years if normal.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 6",
+        "text": [
+          "He finished 4 cycles of CAPOX. Colonoscopy through the colostomy and the rectal stump found one 8-mm tubular adenoma in the ascending colon, which was removed completely, and no other cancer. His CEA remains normal. His colostomy was reversed last week and he is passing stool normally again.",
+          "His follow-up plan: CEA every 3-6 months for 2 years and then every 6 months, CT of the chest, abdomen and pelvis every 6-12 months for 5 years, and the next colonoscopy in 1 year. Because a parent was diagnosed at 66, his children should begin colonoscopy screening at age 40: his 41-year-old son will have one now, and his 38-year-old daughter at 40."
+        ],
+        "exam": {
+          "abdomen": "Healed midline incision. Healing wound at the former colostomy site in the left lower quadrant. Soft, not tender."
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Kim to Dr. Okoye: a 66-year-old who was never screened, months of narrow stools and iron deficiency, a malignant sigmoid obstruction with an impending cecal perforation, the emergency Hartmann procedure, stage III disease treated with CAPOX, and his clearing colonoscopy.",
+    "questions": [
+      {
+        "id": "p1-adenoma-carcinoma",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "colonic-adenoma",
+        "lead": "His tumor was mismatch repair proficient, so it most likely arose through the classic polyp-to-cancer pathway.",
+        "ask": "In the chromosomal instability pathway by which most sporadic colon cancers develop from adenomas, which of the following is usually the earliest genetic change?",
+        "options": [
+          {
+            "text": "Activating mutation of KRAS",
+            "why": "KRAS is an oncogene (one mutated copy is enough) that drives growth of an existing small adenoma into a larger one. It comes after the first step."
+          },
+          {
+            "text": "Loss of TP53 function",
+            "why": "Loss of p53 is a late step that lets a large adenoma become an invasive carcinoma by removing the cell's response to DNA damage."
+          },
+          {
+            "text": "Loss of both copies of APC",
+            "correct": true,
+            "why": "APC is a tumor suppressor that keeps beta-catenin levels low. Losing both copies lets beta-catenin build up and switch on growth genes in the colonic crypt, producing the first small adenoma. Then KRAS activation enlarges the adenoma and TP53 loss allows invasion. People born with one bad APC copy (familial adenomatous polyposis) develop hundreds of adenomas."
+          },
+          {
+            "text": "Silencing of MLH1 by promoter methylation",
+            "why": "MLH1 silencing starts the other route, microsatellite instability (about 15% of colon cancers, often right-sided and via serrated polyps). His tumor kept its mismatch repair proteins."
+          },
+          {
+            "text": "Overexpression of MYC from a translocation",
+            "why": "A MYC translocation, t(8;14), is the hallmark of Burkitt lymphoma. It is not the starting step of the colonic adenoma-carcinoma sequence."
+          }
+        ],
+        "keyPoint": "Adenoma-carcinoma sequence: APC loss (first, small adenoma) then KRAS activation (larger adenoma) then TP53 loss (carcinoma). About 15% of colon cancers arise instead through mismatch repair loss (microsatellite instability)."
+      },
+      {
+        "id": "p2-fluoropyrimidine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "cytotoxic-chemotherapy",
+        "lead": "Now his chemotherapy.",
+        "ask": "Capecitabine is an oral prodrug converted to 5-fluorouracil. Which of the following is the main mechanism of action of 5-fluorouracil?",
+        "options": [
+          {
+            "text": "Inhibits thymidylate synthase, blocking thymidine production",
+            "correct": true,
+            "why": "5-FU is converted to 5-fluoro-dUMP, which binds thymidylate synthase together with a folate cofactor and blocks the making of thymidine (dTMP), so DNA cannot be copied. Leucovorin (folinic acid) is given with 5-FU to strengthen this binding, the opposite of its role as a rescue after methotrexate. People lacking the enzyme that breaks 5-FU down (DPD) can have severe toxicity."
+          },
+          {
+            "text": "Inhibits dihydrofolate reductase, depleting folate",
+            "why": "That is methotrexate (and trimethoprim and pyrimethamine in microbes). Leucovorin rescues normal cells from methotrexate because it bypasses this enzyme."
+          },
+          {
+            "text": "Forms platinum-DNA crosslinks that block replication",
+            "why": "That is oxaliplatin, the other drug in his regimen. Its typical side effect is a sensory neuropathy that is triggered by cold early on and can accumulate with longer treatment."
+          },
+          {
+            "text": "Inhibits topoisomerase I, causing DNA strand breaks",
+            "why": "That is irinotecan, used for metastatic colon cancer; its main toxicities are diarrhea and neutropenia."
+          },
+          {
+            "text": "Inhibits ribonucleotide reductase, blocking deoxynucleotides",
+            "why": "That is hydroxyurea, used for sickle cell disease and myeloproliferative disorders."
+          }
+        ],
+        "keyPoint": "5-FU (and its oral prodrug capecitabine) inhibits thymidylate synthase; leucovorin enhances it. Oxaliplatin crosslinks DNA and causes cold-triggered neuropathy. Irinotecan inhibits topoisomerase I."
+      },
+      {
+        "id": "p3-strep-gallolyticus",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "infective-endocarditis",
+        "lead": "Last one: a hidden colon cancer that presents somewhere else.",
+        "ask": "A 72-year-old man has 3 weeks of fevers and a new heart murmur. Blood cultures grow Streptococcus gallolyticus (formerly S. bovis biotype I), and echocardiography shows a mitral valve vegetation. In addition to antibiotic treatment, which of the following is the most appropriate test?",
+        "options": [
+          {
+            "text": "Panoramic dental X-ray",
+            "why": "Dental disease is the usual source of viridans group streptococci. Streptococcus gallolyticus comes from the colon."
+          },
+          {
+            "text": "Upper endoscopy",
+            "why": "The link between this organism and cancer is with the colon, not the esophagus or stomach."
+          },
+          {
+            "text": "Renal ultrasound",
+            "why": "Kidney infarcts can occur from emboli in endocarditis, but ultrasound does not look for the source of this organism."
+          },
+          {
+            "text": "CT of the head",
+            "why": "Head imaging is for neurologic symptoms that suggest septic emboli or a mycotic aneurysm. It is not the test this organism calls for."
+          },
+          {
+            "text": "Colonoscopy",
+            "correct": true,
+            "why": "Streptococcus gallolyticus bacteremia or endocarditis is strongly linked to colon adenomas and cancer, which let gut bacteria into the blood. Every such patient needs a colonoscopy, even without bowel symptoms."
+          }
+        ],
+        "keyPoint": "Streptococcus gallolyticus (S. bovis) bacteremia or endocarditis: colonoscopy to look for colon cancer or adenomas."
+      }
+    ]
+  }
+}
