@@ -1,0 +1,705 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-sickle-01",
+  "status": "draft",
+  "title": "Acute chest syndrome during a pain crisis in a boy with sickle cell disease",
+  "rotation": "peds",
+  "guideline": "NHLBI Evidence-Based Management of Sickle Cell Disease: Expert Panel Report (2014); ASH 2020 guidelines for sickle cell disease (transfusion support; cerebrovascular disease)",
+  "topics": [
+    {
+      "topicId": "sickle-cell-disease",
+      "name": "Sickle cell disease: vaso-occlusive pain crisis, prompt parenteral opioids, cautious fluids, when to transfuse",
+      "level": "step2"
+    },
+    {
+      "topicId": "sickle-cell-disease",
+      "name": "HbS: glutamate-to-valine point mutation in beta-globin; deoxygenated HbS polymerizes",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-chest-syndrome",
+      "name": "Acute chest syndrome: definition, chest x-ray, cephalosporin plus macrolide, simple vs exchange transfusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "asplenia",
+      "name": "Functional asplenia: fever of 38.5 C or higher needs a blood culture and parenteral ceftriaxone right away; Howell-Jolly bodies",
+      "level": "step2"
+    },
+    {
+      "topicId": "hydroxyurea",
+      "name": "Hydroxyurea: ribonucleotide reductase inhibitor that raises HbF; myelosuppression",
+      "level": "step1"
+    },
+    {
+      "topicId": "parvovirus-b19-infection",
+      "name": "Transient aplastic crisis from parvovirus B19 vs splenic sequestration",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-ischemic-stroke",
+      "name": "Stroke prevention in sickle cell disease: yearly transcranial Doppler, chronic transfusion for high velocities",
+      "level": "step2"
+    },
+    {
+      "topicId": "mycoplasma-pneumonia",
+      "name": "Atypical organisms (Mycoplasma, Chlamydia pneumoniae) as triggers of acute chest syndrome",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteomyelitis",
+      "name": "Bone infarction vs osteomyelitis (Salmonella, S. aureus) in sickle cell disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "thalassemia",
+      "name": "HbC, thalassemias and hereditary spherocytosis as contrasts to HbS",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Malik Johnson",
+    "age": 7,
+    "sex": "M",
+    "weightKg": 23,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Malik: My legs hurt so much, and my back too. (His father:) He's been burning up since lunch. The clinic always told us a fever means we come straight in, so we did.",
+    "afterEncounter": "Malik: I got the ball in the breathing tube up to the top line ten times today. (His father:) We're starting the hydroxyurea this week. His mom already made a chart for the fridge."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 7-year-old boy with sickle cell disease (HbSS) is brought to the emergency department by his father because of fever and pain. Two days ago he spent the afternoon in an outdoor pool at his cousin's birthday party on a cool, windy day. Yesterday he began to complain of aching in both thighs and his lower back, and since late this morning he has felt hot. His father measured 39.2 C at home and, as the hematology clinic taught the family, brought him in right away. Ibuprofen given 3 hours ago did not help; he rates the pain 8 out of 10.",
+      "He has been admitted twice before for pain crises, most recently 10 months ago, and has never had a blood transfusion. He took penicillin twice a day from infancy until age 5. His vaccines are up to date, including the pneumococcal conjugate and polysaccharide vaccines and the meningococcal vaccines. His hematologist recommended hydroxyurea when he was a toddler, but his parents chose to wait. He has no cough or shortness of breath. He is in second grade."
+    ],
+    "exam": {
+      "general": "Lying still on the stretcher and crying when he is moved. Alert and answers questions.",
+      "heent": "Mild scleral icterus. Pale conjunctivae. Moist mucous membranes.",
+      "cardio": "Tachycardic, regular rhythm. Soft grade 2/6 systolic ejection murmur at the left sternal border. Capillary refill 2 seconds.",
+      "pulm": "Breathing comfortably. Clear breath sounds on both sides with good air entry.",
+      "abdomen": "Soft, not tender. Spleen and liver edges not palpable.",
+      "msk": "Tender over both thighs and the lower lumbar spine. No swelling, redness or warmth over any bone or joint. Moves all limbs, slowly because of pain.",
+      "neuro": "No focal deficits. Normal speech and strength.",
+      "skin": "No rash."
+    },
+    "vitals": {
+      "temp": 39.1,
+      "hr": 122,
+      "bp": "106/64",
+      "rr": 22,
+      "spo2": 97,
+      "weight": 23
+    },
+    "findings": [
+      "pallor",
+      "jaundice"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-fever-asplenia",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asplenia",
+      "ask": "Which of the following is the most appropriate next step in management of his fever?",
+      "options": [
+        {
+          "text": "Oral amoxicillin and a clinic visit tomorrow",
+          "why": "Oral antibiotics with outpatient follow-up are not safe for a febrile child with sickle cell disease who has not had a blood culture and a parenteral antibiotic. Pneumococcal sepsis can kill within hours.",
+          "harmful": true
+        },
+        {
+          "text": "Acetaminophen and a repeat temperature in 1 hour",
+          "why": "Treating the number only delays the antibiotic. In functional asplenia, whether the fever responds to antipyretics does not change the need for antibiotics."
+        },
+        {
+          "text": "Blood culture and intravenous ceftriaxone right away",
+          "correct": true,
+          "why": "Repeated infarction damages the spleen early in childhood (functional asplenia), so encapsulated bacteria, above all Streptococcus pneumoniae, can cause overwhelming sepsis within hours. A temperature of 38.5 C or higher is an emergency: examine him, draw a blood culture and a complete blood count with reticulocytes, and give a parenteral antibiotic with good pneumococcal coverage, usually ceftriaxone, without waiting for results. Vaccines and his earlier penicillin lower the risk but do not remove it."
+        },
+        {
+          "text": "Lumbar puncture before any antibiotic is given",
+          "why": "He has no headache, neck stiffness or confusion. A lumbar puncture is done only if meningitis is suspected, and it should never delay antibiotics in a child at risk of sepsis.",
+          "harmful": true
+        },
+        {
+          "text": "Blood count first, with antibiotics only if the WBC is high",
+          "why": "Children with sickle cell disease often have a high baseline white count, and a normal count does not exclude bacteremia. The blood count is needed to compare with his baseline, but the antibiotic is given whatever the result."
+        }
+      ],
+      "keyPoint": "Fever of 38.5 C or higher in sickle cell disease is an emergency because of functional asplenia: blood culture, blood count with reticulocytes, and parenteral ceftriaxone right away, without waiting for results. Penicillin prophylaxis (to age 5) and vaccines lower the risk but do not remove it.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "A blood culture was drawn and ceftriaxone 50 mg/kg was given through a new IV line within 30 minutes of arrival. A chest x-ray was taken because of the fever. His clinic chart lists a baseline hemoglobin of 8.2 g/dL and reticulocytes of 8-12%.",
+          "His pain is still 8 out of 10, and he cries whenever his legs are touched."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 17.8,
+              "hgb": 7.6,
+              "hct": 23,
+              "mcv": 84,
+              "plt": 412,
+              "neut": 72,
+              "bands": 2,
+              "lymph": 20,
+              "mono": 5,
+              "eos": 1
+            }
+          },
+          {
+            "title": "Reticulocytes and hemolysis",
+            "values": {
+              "retic": 11.2,
+              "ldh": 520,
+              "haptoglobin": 8,
+              "tbili": 3.1,
+              "dbili": 0.4
+            }
+          },
+          {
+            "title": "Peripheral blood smear",
+            "values": {
+              "smear": "Sickle cells, target cells, polychromasia and Howell-Jolly bodies"
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 22,
+              "bun": 9,
+              "cr": 0.3,
+              "glu": 102,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation or effusion. Heart mildly enlarged, as is common with long-standing anemia."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "jaundice",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-pain-crisis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "sickle-cell-disease",
+      "ask": "Which of the following is the most appropriate next step in management of his pain?",
+      "options": [
+        {
+          "text": "Oral acetaminophen and reassessment in 2 hours",
+          "why": "Mild pain may respond to oral drugs, but his pain is 8 out of 10 despite ibuprofen. Undertreating pain prolongs the crisis and erodes the family's trust."
+        },
+        {
+          "text": "Intravenous bolus of 0.9% saline, 20 mL/kg",
+          "why": "He is not dehydrated (moist mucous membranes, normal capillary refill). Fluids are given to keep him hydrated, usually at the maintenance rate. Large boluses do not end a pain crisis and can overload the lungs, a trigger of acute chest syndrome."
+        },
+        {
+          "text": "Intravenous meperidine, repeated as needed",
+          "why": "Meperidine is avoided in sickle cell disease. Its metabolite, normeperidine, builds up with repeated doses and can cause seizures.",
+          "harmful": true
+        },
+        {
+          "text": "MRI of both femurs before any opioid is given",
+          "why": "Symmetric pain in both thighs and the back with no swelling, redness or warmth fits a pain crisis from bone infarction. Osteomyelitis (Salmonella or Staphylococcus aureus) is considered if pain is focal, swollen or persists despite treatment; even then, pain relief comes first."
+        },
+        {
+          "text": "Intravenous morphine, repeated as needed",
+          "correct": true,
+          "why": "Severe pain from a vaso-occlusive crisis is treated with a parenteral opioid, ideally within 60 minutes of arrival. Give morphine (or hydromorphone) by weight, reassess every 15-30 minutes and repeat until the pain is controlled, then continue with patient-controlled analgesia and a scheduled NSAID if kidney function is normal. Tests and imaging should not delay the first dose."
+        }
+      ],
+      "keyPoint": "Vaso-occlusive pain crisis: parenteral opioid within 60 minutes of arrival, reassess every 15-30 minutes, add an NSAID; fluids at maintenance only; no meperidine and no transfusion for uncomplicated pain.",
+      "reveal": {
+        "time": "About 24 hours later",
+        "at": "Day 2",
+        "text": [
+          "Two doses of IV morphine brought his pain to 4 out of 10, and he was admitted to the pediatric ward with a morphine patient-controlled analgesia pump, scheduled ibuprofen, IV fluids at the maintenance rate and an incentive spirometer to use 10 times every 2 hours while awake. His fever settled overnight.",
+          "This afternoon the nurse pages you. His leg pain is better, but he now has sharp pain in the right side of his chest that is worse with a deep breath, a new cough and a temperature of 39.0 C. His father says he has hardly used the spirometer because breathing in hurts his back."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 134,
+          "bp": "102/60",
+          "rr": 34,
+          "spo2": 91
+        },
+        "exam": {
+          "general": "Uncomfortable, taking quick, shallow breaths. Alert and answers questions.",
+          "pulm": "Tachypneic. Crackles and decreased breath sounds at the right base, dull to percussion there. No wheezing.",
+          "msk": "Thigh and back tenderness much improved."
+        },
+        "labs": [
+          {
+            "title": "Blood culture (from arrival)",
+            "values": {
+              "bcx": "No growth at 24 hours"
+            }
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "pallor",
+          "jaundice",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-chest-xray",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-chest-syndrome",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "CT pulmonary angiography",
+          "why": "Pulmonary embolism can occur in sickle cell disease, but acute chest syndrome is far more common in a child with fever, cough and focal crackles during a pain crisis. CT angiography adds radiation and contrast and is not the first test; it is considered if the x-ray and course do not fit."
+        },
+        {
+          "text": "Chest x-ray",
+          "correct": true,
+          "why": "A chest x-ray is the key test: it looks for a new infiltrate, which changes the diagnosis and the treatment. Start oxygen while it is being done. The infiltrate can lag behind the symptoms, so a first film that looks clear should be repeated if he gets worse."
+        },
+        {
+          "text": "Serum D-dimer",
+          "why": "D-dimer is often raised in sickle cell disease at baseline and during crises, so a positive result means little, and it cannot show an infiltrate."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "Echocardiography checks heart function and screens for pulmonary hypertension. It does not diagnose the acute lung problem."
+        },
+        {
+          "text": "Sputum Gram stain and culture",
+          "why": "Young children rarely produce a useful sputum sample, and a culture does not define acute chest syndrome. Treatment is started empirically."
+        }
+      ],
+      "keyPoint": "New fever, chest pain, cough, tachypnea or hypoxemia in sickle cell disease: get a chest x-ray right away to look for a new infiltrate, and repeat it if he worsens.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 2",
+        "text": [
+          "Oxygen by nasal cannula has been started. The chest x-ray and repeat blood tests are back."
+        ],
+        "vitals": {
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "New consolidation in the right lower lobe with a small right pleural effusion. The chest x-ray on arrival was clear."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 21.4,
+              "hgb": 6.8,
+              "hct": 20,
+              "mcv": 85,
+              "plt": 268,
+              "neut": 78,
+              "bands": 6,
+              "lymph": 12,
+              "mono": 4,
+              "eos": 0
+            }
+          },
+          {
+            "title": "Reticulocytes",
+            "values": {
+              "retic": 9.0
+            }
+          },
+          {
+            "title": "Respiratory viral PCR",
+            "values": {
+              "rvp": "Not detected"
+            }
+          }
+        ],
+        "findings": [
+          "nasal-cannula",
+          "tachypnea",
+          "pallor",
+          "jaundice",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-diagnosis-acs",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-chest-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Pulmonary embolism",
+          "why": "Possible in sickle cell disease, but it does not explain fever with a new lobar consolidation and effusion, and it is much less common than acute chest syndrome in children."
+        },
+        {
+          "text": "Opioid-induced hypoventilation",
+          "why": "Too much opioid slows breathing and makes a child drowsy. He is breathing fast and is alert. Shallow breathing from pain and opioids is a trigger of acute chest syndrome, not an alternative to it."
+        },
+        {
+          "text": "Splenic sequestration crisis",
+          "why": "Sequestration traps blood in a rapidly enlarging spleen, with a sharp fall in hemoglobin and platelets and signs of shock. It occurs mostly in young children before the spleen has infarcted. His spleen is not palpable and his platelets are normal."
+        },
+        {
+          "text": "Acute chest syndrome",
+          "correct": true,
+          "why": "Acute chest syndrome is a new lung infiltrate plus fever and/or chest pain, cough, tachypnea or hypoxemia in a person with sickle cell disease. It often starts 1-3 days into an admission for a pain crisis, when chest-wall or back pain and opioids make the child breathe shallowly. Triggers include infection (often atypical bacteria or viruses), fat emboli from infarcted bone marrow, and hypoventilation; often no single cause is found. His hemoglobin has also fallen 1.4 g/dL below his baseline. It is a leading cause of death and ICU admission in sickle cell disease."
+        },
+        {
+          "text": "Atelectasis from splinting alone",
+          "why": "Splinting does cause atelectasis, and atelectasis is often where acute chest syndrome begins. With fever, hypoxemia and a new consolidation in a child with sickle cell disease, it is called and treated as acute chest syndrome."
+        }
+      ],
+      "keyPoint": "Acute chest syndrome = new pulmonary infiltrate + fever or respiratory symptoms (chest pain, cough, tachypnea, hypoxemia) in sickle cell disease. It often develops 1-3 days into an admission for a pain crisis.",
+      "reveal": {
+        "text": [
+          "The attending agrees, and the team starts treatment for acute chest syndrome. Oxygen is adjusted to keep his saturation at 95% or higher, and a nurse coaches him through incentive spirometry every 2 hours while awake."
+        ],
+        "vitals": {
+          "spo2": 95,
+          "o2": "3 L nasal cannula"
+        }
+      }
+    },
+    {
+      "id": "q5-hbs-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "sickle-cell-disease",
+      "ask": "The attending explains that low oxygen, fever and acidosis in the inflamed lung make more of his red cells sickle, which blocks more small lung vessels. Which of the following best describes the molecular basis of sickling?",
+      "options": [
+        {
+          "text": "Valine replaces glutamate in beta-globin, so deoxygenated hemoglobin polymerizes",
+          "correct": true,
+          "why": "Sickle hemoglobin comes from an autosomal recessive point mutation in the beta-globin gene that puts valine, a hydrophobic amino acid, in place of glutamate at position 6. When HbS gives up its oxygen, the valine fits into a hydrophobic pocket on a neighboring hemoglobin molecule, and the molecules line up into long, stiff polymers that bend the cell into a sickle. Anything that increases deoxygenation or the concentration of HbS in the cell favors sickling: hypoxemia, acidosis (which shifts the oxygen curve to the right), fever, dehydration and cold. Each round of sickling blocks more vessels and worsens the hypoxemia."
+        },
+        {
+          "text": "Lysine replaces glutamate in beta-globin, so hemoglobin forms crystals",
+          "why": "This is hemoglobin C. HbC forms crystals and causes a mild hemolytic anemia; on its own it does not form the polymers that sickle cells."
+        },
+        {
+          "text": "Deletion of alpha-globin genes leaves excess beta chains that precipitate",
+          "why": "This is alpha-thalassemia. Losing three alpha genes leaves excess beta chains that form HbH (four beta chains) and precipitate, causing hemolysis, not sickling."
+        },
+        {
+          "text": "A splice-site mutation reduces the synthesis of beta-globin chains",
+          "why": "This is beta-thalassemia. Less beta-globin is made, so the cells are small and pale; the hemoglobin that is made is normal."
+        },
+        {
+          "text": "A defect in ankyrin or spectrin makes the red cell membrane unstable",
+          "why": "This is hereditary spherocytosis. A membrane defect makes cells round and fragile, and the spleen removes them; the hemoglobin is normal."
+        }
+      ],
+      "keyPoint": "HbS: glutamate replaced by valine at position 6 of beta-globin. Deoxygenated HbS polymerizes; hypoxemia, acidosis, dehydration, fever and cold promote sickling.",
+      "reveal": {
+        "text": [
+          "The resident reviews his antibiotic orders with you. He has received ceftriaxone every 24 hours since he arrived."
+        ]
+      }
+    },
+    {
+      "id": "q6-acs-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-chest-syndrome",
+      "ask": "Which of the following is the most appropriate change to his antibiotic treatment?",
+      "options": [
+        {
+          "text": "Stop antibiotics, since the blood culture shows no growth",
+          "why": "A blood culture with no growth does not rule out a lung infection; most patients with acute chest syndrome have negative blood cultures. Stopping antibiotics in a febrile child with functional asplenia and a new infiltrate is dangerous.",
+          "harmful": true
+        },
+        {
+          "text": "Continue intravenous ceftriaxone without changes",
+          "why": "Ceftriaxone covers pneumococcus and other typical bacteria but not atypical organisms: Mycoplasma has no cell wall, and Chlamydia pneumoniae lives inside cells, so a beta-lactam does not treat them."
+        },
+        {
+          "text": "Add azithromycin to the intravenous ceftriaxone",
+          "correct": true,
+          "why": "Infection cannot be told apart from the other causes of acute chest syndrome, so every patient gets antibiotics. An IV third-generation cephalosporin covers Streptococcus pneumoniae and other encapsulated bacteria, and a macrolide such as azithromycin covers atypical organisms (Mycoplasma pneumoniae and Chlamydia pneumoniae), which are among the most common infectious causes of acute chest syndrome in school-age children."
+        },
+        {
+          "text": "Switch to oral amoxicillin for 5 more days",
+          "why": "He is febrile, hypoxemic and on oxygen, so he needs IV therapy now. Amoxicillin also does not cover atypical organisms."
+        },
+        {
+          "text": "Switch to intravenous vancomycin and meropenem",
+          "why": "Too broad for this picture, with no sign of MRSA or a resistant gram-negative infection, and it still misses atypical organisms. Vancomycin is added only for severe illness or suspected MRSA."
+        }
+      ],
+      "keyPoint": "Acute chest syndrome: IV third-generation cephalosporin plus a macrolide, oxygen to keep saturation 95% or higher, incentive spirometry, pain control, cautious fluids, and a simple transfusion if hemoglobin is more than 1 g/dL below baseline.",
+      "reveal": {
+        "time": "12 hours later",
+        "at": "Day 3",
+        "text": [
+          "Oral azithromycin was added. Because his hemoglobin of 6.8 g/dL was more than 1 g/dL below his baseline and he needed oxygen, he received a simple transfusion of packed red cells, 10 mL/kg over 3 hours. The units were sickle-negative and matched for Rh (C, E) and Kell antigens to lower the risk of red cell antibodies.",
+          "Overnight he became more short of breath. He is now sitting upright and speaks a few words at a time, and the nurse has switched him to a face mask. A repeat chest x-ray and blood tests are back."
+        ],
+        "vitals": {
+          "temp": 39.3,
+          "hr": 148,
+          "bp": "98/58",
+          "rr": 46,
+          "spo2": 89,
+          "o2": "8 L face mask"
+        },
+        "exam": {
+          "general": "Anxious, sitting upright, speaking 2-3 words at a time. Alert.",
+          "pulm": "Subcostal and intercostal retractions with grunting. Crackles at both bases; dull to percussion at the right base."
+        },
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Consolidation now involves the right lower and right middle lobes and the left lower lobe. The right pleural effusion is larger (moderate)."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count (after transfusion)",
+            "values": {
+              "wbc": 23.6,
+              "hgb": 9.0,
+              "hct": 27,
+              "mcv": 86,
+              "plt": 224
+            }
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.31,
+              "vbg-pco2": 47,
+              "vbg-hco3": 23
+            }
+          },
+          {
+            "title": "Hemoglobin electrophoresis",
+            "values": {
+              "hb-electro": "HbS 70%, HbA 22% (from the transfused cells), HbF 6%, HbA2 2%"
+            }
+          }
+        ],
+        "findings": [
+          "face-mask",
+          "tachypnea",
+          "pallor",
+          "jaundice",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-exchange-transfusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-chest-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "A second simple transfusion of packed red cells",
+          "why": "His hemoglobin is already 9.0 g/dL. Another simple transfusion would push it above 10-11 g/dL while HbS is still about 70%; the thicker blood flows more slowly and can worsen vaso-occlusion. Only an exchange lowers the HbS fraction without raising viscosity.",
+          "harmful": true
+        },
+        {
+          "text": "Red cell exchange transfusion",
+          "correct": true,
+          "why": "His acute chest syndrome is progressing despite a simple transfusion: saturation under 90% on oxygen, rising work of breathing, infiltrates spreading to more lobes, and a PCO2 that is normal even though he is breathing 46 times a minute, a sign that he is tiring. This calls for an urgent red cell exchange transfusion, usually in the pediatric intensive care unit through a central line: his sickle cells are removed and replaced with donor cells, lowering HbS to under 30% while keeping total hemoglobin near 10 g/dL. Breathing is supported with noninvasive ventilation as needed."
+        },
+        {
+          "text": "Intravenous methylprednisolone",
+          "why": "Corticosteroids may shorten an episode but are followed by frequent rebound pain crises and readmissions, so they are not routine in sickle cell disease without asthma. They would not reverse this degree of hypoxemia."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "He has no sign of fluid overload. Diuresis could dehydrate him, which concentrates HbS inside the cells and promotes sickling."
+        },
+        {
+          "text": "Full-dose intravenous heparin infusion",
+          "why": "Nothing points to a pulmonary embolism; the fever and spreading infiltrates fit acute chest syndrome. Full anticoagulation needs a confirmed clot."
+        }
+      ],
+      "keyPoint": "Severe or progressive acute chest syndrome (saturation under 90% on oxygen, worsening distress, spreading infiltrates, or falling hemoglobin despite simple transfusion): urgent red cell exchange transfusion to bring HbS under 30%.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "He was moved to the pediatric intensive care unit, supported with noninvasive ventilation, and had an automated red cell exchange through a central line. Afterward his hemoglobin was 10.1 g/dL and his HbS 24%. His oxygen needs fell over the next 24 hours, and he was breathing room air by day 5. A throat swab PCR was positive for Mycoplasma pneumoniae; his blood culture stayed negative.",
+          "On day 7 he goes home to finish his antibiotics by mouth. After talking with the hematologist, his parents agree to start hydroxyurea, with a blood count every 4 weeks while the dose is adjusted. The family reviews when to come back right away: fever of 38.5 C or higher, chest pain or trouble breathing, pain not controlled at home, or sudden weakness or trouble speaking."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 98,
+          "bp": "104/64",
+          "rr": 20,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, walking the hallway with his father.",
+          "pulm": "Breathing comfortably. A few crackles at the right base.",
+          "msk": "No bone tenderness."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.2,
+              "hgb": 9.8,
+              "hct": 29,
+              "mcv": 86,
+              "plt": 402
+            }
+          }
+        ],
+        "findings": [
+          "jaundice"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Malik's course to the pediatric attending: the pain crisis, the fever work-up, and how acute chest syndrome developed on day 2 and was treated.",
+    "questions": [
+      {
+        "id": "p1-hydroxyurea",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "hydroxyurea",
+        "lead": "His parents asked me how hydroxyurea works. Tell me what you would say.",
+        "ask": "Which of the following best explains how hydroxyurea lowers the rate of pain crises and acute chest syndrome in sickle cell disease?",
+        "options": [
+          {
+            "text": "It blocks beta-globin synthesis, lowering hemoglobin S",
+            "why": "Hydroxyurea does not target the globin genes. HbS falls only as a share of total hemoglobin, because fetal hemoglobin rises."
+          },
+          {
+            "text": "It binds hemoglobin S and raises its oxygen affinity",
+            "why": "That describes voxelotor, an HbS polymerization inhibitor that bound hemoglobin directly; it was withdrawn from the US market in 2024. Hydroxyurea does not bind hemoglobin."
+          },
+          {
+            "text": "It stimulates the marrow to make more red cells",
+            "why": "Hydroxyurea suppresses the marrow. Hemoglobin rises modestly because the cells sickle less and survive longer, not because more are made."
+          },
+          {
+            "text": "It blocks P-selectin on endothelium and platelets",
+            "why": "That is crizanlizumab, a monoclonal antibody that reduces the adhesion of sickle cells and white cells to vessel walls."
+          },
+          {
+            "text": "It raises fetal hemoglobin, which does not join HbS polymers",
+            "correct": true,
+            "why": "Hydroxyurea inhibits ribonucleotide reductase and slows DNA synthesis. In the marrow this favors red cell precursors that make more fetal hemoglobin (two alpha and two gamma chains). HbF cannot join HbS polymers and dilutes the HbS in each cell, so cells sickle less. It also lowers the neutrophil count and cell adhesion. It is recommended for all children with HbSS from 9 months of age, even without symptoms. Main risks are myelosuppression (blood counts every 4 weeks while the dose is adjusted) and harm to a fetus; a rising MCV suggests the child is taking it."
+          }
+        ],
+        "keyPoint": "Hydroxyurea inhibits ribonucleotide reductase and raises HbF, which blocks HbS polymerization. Offer it to all children with HbSS from 9 months; monitor blood counts for myelosuppression."
+      },
+      {
+        "id": "p2-aplastic-crisis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "parvovirus-b19-infection",
+        "lead": "Here is another way the hemoglobin can fall in sickle cell disease.",
+        "ask": "Malik's 4-year-old sister also has HbSS and has never had a transfusion. Ten days ago she had a low fever and a runny nose, and a few children in her preschool have had the same cold. Now she is pale and tired. Her hemoglobin is 3.9 g/dL (baseline 8.0), reticulocytes 0.3%, and platelets 280,000/uL. Her spleen is not palpable. Which of the following is the most likely cause of her anemia?",
+        "options": [
+          {
+            "text": "Parvovirus B19 infection of red cell precursors",
+            "correct": true,
+            "why": "Parvovirus B19 enters erythroid precursors through the P antigen (globoside) and stops red cell production for about 7-10 days. A healthy child does not notice, but sickle cells survive only 10-20 days, so the hemoglobin falls fast with almost no reticulocytes: a transient aplastic crisis. Treat with red cell transfusion and watch her siblings, who may be infected too. During the aplastic crisis she is contagious, so pregnant staff should avoid contact."
+          },
+          {
+            "text": "Splenic sequestration of red cells",
+            "why": "Sequestration also drops the hemoglobin quickly, but the spleen enlarges, platelets fall, and reticulocytes stay high as the marrow responds. Her spleen is not palpable and her reticulocytes are almost zero."
+          },
+          {
+            "text": "Delayed hemolytic transfusion reaction",
+            "why": "This occurs days to weeks after a transfusion, when antibodies destroy the donor cells. She has never been transfused, and hemolysis would raise her reticulocytes."
+          },
+          {
+            "text": "Iron deficiency from a poor diet",
+            "why": "Iron deficiency develops over months and makes small cells. It does not halve the hemoglobin within days after a viral illness."
+          },
+          {
+            "text": "Folate deficiency from rapid red cell turnover",
+            "why": "Folate deficiency develops over weeks to months and makes large cells. It does not cause a sudden, near-zero reticulocyte count after a viral illness."
+          }
+        ],
+        "keyPoint": "Sudden severe anemia with reticulocytes near zero in sickle cell disease = transient aplastic crisis from parvovirus B19; transfuse. Splenic sequestration = enlarging spleen, low platelets, high reticulocytes."
+      },
+      {
+        "id": "p3-tcd-screening",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "acute-ischemic-stroke",
+        "lead": "Last one: what keeps him safe between admissions.",
+        "ask": "Which of the following screening tests should Malik have every year until he is 16 years old to identify a high risk of stroke?",
+        "options": [
+          {
+            "text": "CT scan of the head",
+            "why": "CT shows a stroke that has already happened and exposes the child to radiation. It does not find the narrowed arteries that predict a stroke."
+          },
+          {
+            "text": "Carotid duplex ultrasound",
+            "why": "The narrowing in sickle cell disease is inside the skull, beyond the reach of a neck ultrasound. Carotid duplex is used for atherosclerosis of the neck arteries in adults."
+          },
+          {
+            "text": "Electroencephalography",
+            "why": "EEG looks for seizure activity. It does not measure stroke risk."
+          },
+          {
+            "text": "Transcranial Doppler ultrasound",
+            "correct": true,
+            "why": "Children with HbSS or HbS-beta-zero thalassemia should have transcranial Doppler every year from age 2 to 16. Sickling damages the large arteries at the base of the brain (distal internal carotid, proximal middle and anterior cerebral), and the narrowing speeds up blood flow. A time-averaged mean maximum velocity of 200 cm/s or more means high stroke risk; regular transfusions every 3-4 weeks to keep HbS under 30% cut that risk by about 90%. After at least a year of transfusions, some children can switch to hydroxyurea."
+          },
+          {
+            "text": "Transthoracic echocardiography",
+            "why": "Echocardiography can detect pulmonary hypertension, which is looked for in patients with symptoms. It does not predict stroke in children with sickle cell disease."
+          }
+        ],
+        "keyPoint": "HbSS: transcranial Doppler every year from age 2 to 16; a velocity of 200 cm/s or more calls for regular transfusions (HbS under 30%) to prevent a first stroke."
+      }
+    ]
+  }
+}

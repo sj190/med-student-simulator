@@ -1,0 +1,677 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-perf-ulcer-01",
+  "status": "draft",
+  "title": "Perforated duodenal ulcer in a tile setter taking daily naproxen",
+  "rotation": "surgery",
+  "guideline": "WSES guidelines for perforated and bleeding peptic ulcer (2020), with the ACG clinical guideline on treatment of Helicobacter pylori infection (2024)",
+  "topics": [
+    {
+      "topicId": "perforated-peptic-ulcer",
+      "name": "Perforated peptic ulcer: sudden peritonitis, free air on upright chest x-ray, resuscitation and emergency repair",
+      "level": "step2"
+    },
+    {
+      "topicId": "perforated-peptic-ulcer",
+      "name": "How NSAIDs cause ulcers: COX-1 inhibition and loss of protective prostaglandins",
+      "level": "step1"
+    },
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "H. pylori: testing while on a PPI, bismuth quadruple therapy, and test of cure off PPIs",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-pancreatitis",
+      "name": "Pancreatitis as a lookalike: lipase, no free air",
+      "level": "step2"
+    },
+    {
+      "topicId": "boerhaave-syndrome",
+      "name": "Esophageal rupture as a lookalike: vomiting, chest pain, pneumomediastinum",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-mesenteric-ischemia",
+      "name": "Mesenteric ischemia as a lookalike: pain out of proportion to the exam",
+      "level": "step2"
+    },
+    {
+      "topicId": "secondary-bacterial-peritonitis",
+      "name": "Peritonitis from a perforated viscus: antibiotics plus source control, short antibiotic course after surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "upper-gastrointestinal-bleeding",
+      "name": "Posterior duodenal ulcers bleed from the gastroduodenal artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "proton-pump-inhibitors",
+      "name": "PPI mechanism and acid-suppressing drugs compared",
+      "level": "step1"
+    },
+    {
+      "topicId": "gastrinoma",
+      "name": "Zollinger-Ellison syndrome as a cause of recurrent, unusual ulcers",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Nikolai Petrov",
+    "age": 58,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Please don't press on my stomach. It hit me like a knife at work this morning, and now it hurts everywhere when I move.",
+    "afterEncounter": "Thank you, doctor. I will find another way to look after my knees."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 58-year-old man is brought to the emergency department by a coworker 90 minutes after sudden, severe upper abdominal pain. He has set tile and laid floors for 32 years. He was kneeling to grout a kitchen floor when the pain struck. Within an hour it spread over his whole abdomen, and he now also feels pain at the tip of his right shoulder. Every movement and every deep breath makes it worse. He feels nauseated but has not vomited.",
+      "For about 6 weeks he has had a burning pain below his breastbone that comes 2-3 hours after meals and sometimes wakes him at night. Eating and chewable antacid tablets eased it. For 4 months he has taken 2 tablets of over-the-counter naproxen (440 mg) two or three times a day for knee pain that has worsened since he took on a large job. He also takes amlodipine for high blood pressure. He has smoked a pack of cigarettes a day for 35 years and drinks 4-6 beers on weekends. He has never had surgery."
+    ],
+    "exam": {
+      "general": "Lying very still on his back with his knees bent. Sweating, taking quick shallow breaths.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides, shallow breaths limited by pain.",
+      "abdomen": "Rigid, board-like abdominal wall with involuntary guarding in all four quadrants. Diffuse tenderness, worst in the epigastrium, with rebound tenderness. Bowel sounds absent. The normal dullness over the liver is replaced by a tympanic note.",
+      "rectal": "Brown stool, negative for occult blood.",
+      "msk": "Both knees have bony enlargement and crepitus with movement. No effusion or warmth."
+    },
+    "vitals": {
+      "temp": 37.8,
+      "hr": 112,
+      "bp": "134/82",
+      "rr": 22,
+      "spo2": 97,
+      "weight": 84
+    },
+    "findings": [
+      "diaphoresis",
+      "tachypnea",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "perforated-peptic-ulcer",
+      "ask": "Which of the following is the most appropriate initial imaging study?",
+      "options": [
+        {
+          "text": "Right upper quadrant ultrasound",
+          "why": "Ultrasound is the first test for gallbladder disease. Acute cholecystitis builds over hours with right upper quadrant pain and a Murphy sign; it does not cause sudden, board-like rigidity of the whole abdomen."
+        },
+        {
+          "text": "Upright chest x-ray",
+          "correct": true,
+          "why": "Sudden severe pain that spreads into a rigid abdomen, with lost liver dullness, points to a perforated hollow organ. An upright chest x-ray is fast, can be done at the bedside, and shows free air collecting under the diaphragm in most perforations, especially if he sits upright for several minutes first. If it is negative and suspicion stays high, CT of the abdomen is more sensitive and can show small amounts of free air and the site of the leak. Where CT is quickly available, a stable patient is often sent straight to CT, but of the choices here the upright chest x-ray is the right first study."
+        },
+        {
+          "text": "Upper endoscopy",
+          "harmful": true,
+          "why": "Endoscopy pumps air into the stomach and duodenum. Through a perforation this can widen the leak and push more gastric contents and air into the peritoneum. Suspected perforation is a contraindication to endoscopy."
+        },
+        {
+          "text": "Upper GI series with barium",
+          "harmful": true,
+          "why": "Barium that leaks into the peritoneal cavity causes a severe inflammatory peritonitis that is very hard to clean out. If a contrast study is ever needed to look for a leak, a water-soluble contrast agent is used instead."
+        },
+        {
+          "text": "Magnetic resonance cholangiopancreatography",
+          "why": "MRCP looks for stones or strictures in the bile ducts. It is slow, needs a cooperative patient lying flat, and has no role in a patient with a suspected perforation."
+        }
+      ],
+      "keyPoint": "Suspected perforated viscus: the first image is an upright chest x-ray to look for free air under the diaphragm. Never use barium or endoscopy when perforation is suspected.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The x-ray and first blood tests are back. His last creatinine, checked by his family doctor a year ago, was 0.9 mg/dL."
+        ],
+        "tests": [
+          {
+            "id": "xr-chest-upright",
+            "result": "Crescents of free air under both hemidiaphragms, larger on the right. Lungs clear. No pneumomediastinum. No pleural effusion."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 110. Normal axis and intervals. No ST-segment or T-wave changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 15.8,
+              "hgb": 14.9,
+              "hct": 44,
+              "mcv": 90,
+              "plt": 268,
+              "neut": 84,
+              "bands": 8
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 21,
+              "bun": 27,
+              "cr": 1.4,
+              "glu": 134,
+              "ca": 9,
+              "alb": 4,
+              "ast": 26,
+              "alt": 30,
+              "alp": 82,
+              "tbili": 0.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lipase": 58,
+              "lactate": 2.6,
+              "trop": 0.01
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.6,
+              "inr": 1,
+              "ptt": 31
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "A, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "perforated-peptic-ulcer",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute pancreatitis",
+          "why": "Pancreatitis causes epigastric pain that bores through to the back, and lipase is usually more than 3 times the upper limit of normal. His lipase is 58 U/L, and pancreatitis does not put free air under the diaphragm."
+        },
+        {
+          "text": "Perforated sigmoid diverticulitis",
+          "why": "A perforated diverticulum can cause free air, but the illness usually starts with days of left lower quadrant pain and fever. His pain began suddenly in the epigastrium after weeks of meal-related burning pain while taking NSAIDs every day."
+        },
+        {
+          "text": "Spontaneous esophageal rupture",
+          "why": "Boerhaave syndrome follows forceful vomiting and causes chest pain, air in the mediastinum and often a left pleural effusion. He has not vomited, and his x-ray shows no pneumomediastinum or effusion."
+        },
+        {
+          "text": "Perforated peptic ulcer",
+          "correct": true,
+          "why": "The story fits a perforated duodenal ulcer: weeks of burning pain 2-3 hours after meals that eating relieved, daily naproxen, heavy smoking, then sudden severe epigastric pain that spread as acid and bile spilled over the peritoneum. Rigidity, rebound, absent bowel sounds and free air confirm a perforation. The right shoulder pain is referred from the irritated diaphragm (phrenic nerve, C3-C5). Ulcers on the front wall of the duodenal bulb tend to perforate into the free peritoneal cavity; ulcers on the back wall tend to bleed or burrow into the pancreas."
+        },
+        {
+          "text": "Acute mesenteric ischemia",
+          "why": "Early mesenteric ischemia causes severe pain with a soft, mildly tender abdomen (pain out of proportion to the exam), usually in someone with atrial fibrillation or vascular disease. Peritonitis and free air come only late, after the bowel dies. His rhythm is sinus and his abdomen was rigid from the start."
+        }
+      ],
+      "keyPoint": "Sudden epigastric pain that becomes generalized peritonitis, plus free air, in a patient taking NSAIDs or with ulcer symptoms = perforated peptic ulcer until proven otherwise.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "A senior resident examines him. In the meantime his temperature has risen and his blood pressure is drifting down. The resident asks you to help write his orders."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 118,
+          "bp": "116/70",
+          "rr": 24
+        }
+      }
+    },
+    {
+      "id": "q3-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "perforated-peptic-ulcer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Nasogastric suction, antibiotics and serial abdominal exams",
+          "harmful": true,
+          "why": "Nonoperative care is an option only for a few stable patients whose imaging shows a perforation that has already sealed, without spreading peritonitis. He has generalized peritonitis and early sepsis; every hour that surgery is delayed raises the risk of death."
+        },
+        {
+          "text": "Urgent upper endoscopy to find and close the hole",
+          "harmful": true,
+          "why": "Air pumped in during endoscopy can widen the perforation and spread contamination, and endoscopy cannot wash out the peritoneum. Perforation with peritonitis is a surgical problem."
+        },
+        {
+          "text": "CT of the abdomen with oral contrast before calling surgery",
+          "why": "CT is useful when the x-ray shows no free air but perforation is still suspected. Free air plus generalized peritonitis is already enough to proceed, and waiting for CT delays the operation."
+        },
+        {
+          "text": "IV pantoprazole infusion and admission to the medicine floor",
+          "harmful": true,
+          "why": "A PPI does not close a hole or remove the acid, bile and bacteria already in his peritoneum. Without source control, peritonitis progresses to septic shock."
+        },
+        {
+          "text": "Fluids, IV antibiotics and a PPI, then emergency repair",
+          "correct": true,
+          "why": "Resuscitate and prepare for the operating room at the same time: isotonic crystalloid, nothing by mouth, a nasogastric tube to empty the stomach, a urinary catheter to follow urine output, broad-spectrum antibiotics that cover gut gram-negative bacteria and anaerobes (such as piperacillin-tazobactam), and an IV PPI. Then emergency surgery, laparoscopic or open: close the perforation, usually covered with a patch of omentum, and wash out the peritoneum. A gastric ulcer is also biopsied to rule out cancer."
+        }
+      ],
+      "keyPoint": "Perforated ulcer with peritonitis: resuscitate, start broad-spectrum antibiotics and an IV PPI, decompress the stomach, and operate without delay (closure with an omental patch and washout).",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Post-op",
+        "text": [
+          "He received 2 liters of lactated Ringer's solution, piperacillin-tazobactam and IV pantoprazole, and a nasogastric tube and urinary catheter were placed. He went to the operating room 2 hours after the x-ray.",
+          "Operative findings: a 5-mm perforation in the front wall of the first part of the duodenum, with about 1.5 liters of cloudy, bile-stained fluid and fibrin throughout the abdomen. The stomach looked normal. The hole was closed laparoscopically with sutures and covered with a tongue of omentum, and the abdomen was washed out. He is now on the surgical floor on 2 L of oxygen, still drowsy from anesthesia but comfortable."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 98,
+          "bp": "124/76",
+          "rr": 18,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Drowsy but easy to wake. No longer sweating.",
+          "abdomen": "Small dressings over the laparoscopic port sites. Appropriately tender around the incisions. No rigidity."
+        },
+        "findings": [
+          "ng-tube",
+          "nasal-cannula",
+          "abdominal-dressing",
+          "foley-catheter",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-nsaid-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "perforated-peptic-ulcer",
+      "ask": "He had taken naproxen several times a day for 4 months. Which of the following best explains how this drug made an ulcer more likely?",
+      "options": [
+        {
+          "text": "Decreased synthesis of protective mucosal prostaglandins",
+          "correct": true,
+          "why": "Naproxen blocks cyclooxygenase-1 (COX-1) in the stomach and duodenum, so less prostaglandin E2 and prostacyclin are made. These prostaglandins normally increase mucus and bicarbonate secretion, keep mucosal blood flow high and slightly dampen acid secretion by parietal cells. Without them, acid and pepsin can digest the wall. NSAIDs also injure the surface cells directly. This is why misoprostol, a prostaglandin E1 analog, can prevent NSAID ulcers."
+        },
+        {
+          "text": "Increased gastrin release from antral G cells",
+          "why": "High gastrin drives ulcers in Zollinger-Ellison syndrome, and H. pylori infection of the antrum raises gastrin by reducing somatostatin from D cells. NSAIDs do not act this way."
+        },
+        {
+          "text": "Increased histamine release from enterochromaffin-like cells",
+          "why": "ECL cells release histamine when stimulated by gastrin and vagal input, and histamine acts on parietal cell H2 receptors. NSAIDs do not stimulate this pathway."
+        },
+        {
+          "text": "Inhibition of carbonic anhydrase in surface epithelial cells",
+          "why": "Carbonic anhydrase inhibitors such as acetazolamide act mainly in the kidney. NSAIDs do not act on this enzyme; they reduce bicarbonate secretion indirectly by lowering prostaglandins."
+        },
+        {
+          "text": "Increased vagal acetylcholine release onto parietal cells",
+          "why": "Vagal acetylcholine acting on M3 receptors does raise acid secretion, but NSAIDs have no effect on vagal tone."
+        }
+      ],
+      "keyPoint": "NSAIDs cause ulcers mainly by blocking COX-1, which lowers protective prostaglandins: less mucus and bicarbonate, less mucosal blood flow and more acid.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 1",
+        "text": [
+          "He slept well. Pain is controlled with scheduled IV acetaminophen and a small dose of an opioid as needed. The nasogastric tube drained 250 mL overnight. He has not yet passed gas. His oxygen has been stopped. He has never been tested for Helicobacter pylori. He remains on IV pantoprazole twice a day."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 86,
+          "bp": "128/78",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.4,
+              "hgb": 13.2,
+              "hct": 39,
+              "plt": 241
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.8,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 18,
+              "cr": 1,
+              "glu": 118,
+              "ca": 8.6
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake and alert, moving in bed with less discomfort.",
+          "abdomen": "Mildly distended, tender only around the port sites. Bowel sounds faint."
+        },
+        "findings": [
+          "ng-tube",
+          "abdominal-dressing",
+          "foley-catheter",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-hpylori-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate test for Helicobacter pylori at this time?",
+      "options": [
+        {
+          "text": "Urea breath test",
+          "why": "The breath test detects active infection, but PPIs suppress the bacteria and their urease, causing false-negative results. It needs 2 weeks off PPIs, and he needs his PPI now."
+        },
+        {
+          "text": "Stool antigen test",
+          "why": "Also a test for active infection, and also made falsely negative by PPIs. He has not passed stool since surgery either."
+        },
+        {
+          "text": "Serum IgG antibody test",
+          "correct": true,
+          "why": "Serology is the one H. pylori test not affected by PPIs, bismuth or recent antibiotics. It cannot tell current from past infection, so it is not used to confirm cure and is not first choice in most outpatients. In a patient who has never been treated, who is in hospital on high-dose PPI after an ulcer complication, it is a reasonable choice, and a positive result is treated as active infection. If it is negative, a breath or stool test can be done later, once he has been off the PPI for 2 weeks."
+        },
+        {
+          "text": "Endoscopic biopsy with rapid urease test",
+          "why": "Biopsy tests are accurate, but endoscopy one day after a duodenal repair risks stressing the repair with insufflated air, and PPIs also lower the yield of the rapid urease test. Routine follow-up endoscopy is advised after a gastric ulcer (to rule out cancer), not after a duodenal one."
+        },
+        {
+          "text": "Culture of nasogastric aspirate",
+          "why": "H. pylori lives in the gastric mucosa and is cultured from biopsy tissue, mainly to test antibiotic sensitivity after treatment has failed. Gastric fluid culture is not a diagnostic test."
+        }
+      ],
+      "keyPoint": "PPIs cause false-negative breath, stool antigen and rapid urease tests. Serology is unaffected by PPIs but cannot separate current from past infection, so it is never used to confirm cure.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "He passed gas on day 2, the nasogastric tube and urinary catheter were removed, and he is drinking clear liquids without nausea. He is walking in the hallway. He has no drug allergies. He has never been treated for H. pylori, but he took a macrolide antibiotic for bronchitis 2 winters ago."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 80,
+          "bp": "130/80",
+          "spo2": 97
+        },
+        "labs": [
+          {
+            "title": "H. pylori serology",
+            "values": {
+              "hp-igg": "Positive"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 13.4,
+              "hct": 40,
+              "plt": 256
+            }
+          }
+        ],
+        "exam": {
+          "abdomen": "Soft, not distended. Tender only at the port sites. Normal bowel sounds."
+        },
+        "findings": [
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-hpylori-treatment",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate treatment for his Helicobacter pylori infection?",
+      "options": [
+        {
+          "text": "PPI, clarithromycin and amoxicillin for 14 days",
+          "why": "Clarithromycin resistance in the United States is now common, and his past macrolide use raises the chance that his strain is resistant. ACG 2024 guidance uses clarithromycin-based triple therapy only when testing shows the strain is sensitive."
+        },
+        {
+          "text": "PPI, bismuth, tetracycline and metronidazole for 14 days",
+          "correct": true,
+          "why": "ACG 2024 guidance prefers 14 days of bismuth quadruple therapy for a patient who has never been treated and whose strain's antibiotic sensitivity is unknown; resistance that defeats it is uncommon. Rifabutin-based triple therapy and vonoprazan with amoxicillin are accepted alternatives. It contains no macrolide, which suits his past macrolide use. He continues the PPI afterward so the ulcer can finish healing. Eradication greatly lowers the chance that the ulcer comes back."
+        },
+        {
+          "text": "High-dose PPI alone for 8 weeks",
+          "why": "A PPI heals the ulcer, but if H. pylori is not eradicated the ulcer is likely to recur, and recurrence after a perforation can be deadly. A positive test in an ulcer patient always calls for eradication."
+        },
+        {
+          "text": "PPI, amoxicillin and levofloxacin for 14 days",
+          "why": "Levofloxacin-based triple therapy is a rescue regimen after a first treatment fails, preferably when testing shows the strain is sensitive. Fluoroquinolone resistance is common, and these drugs carry risks of tendon rupture, arrhythmia and C. difficile infection, so they are not used first."
+        },
+        {
+          "text": "PPI, clarithromycin and metronidazole for 14 days",
+          "why": "This regimen still depends on clarithromycin, which is likely to fail given common resistance and his past macrolide use. It is not a recommended first treatment when sensitivity is unknown."
+        }
+      ],
+      "keyPoint": "H. pylori with unknown antibiotic sensitivity: 14 days of bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole). Avoid empiric clarithromycin, especially after prior macrolide use.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 7",
+        "text": [
+          "He went home on day 5. Piperacillin-tazobactam had been stopped after 4 days, because the source of infection was controlled at surgery and his fever and white count had settled. He took 14 days of bismuth quadruple therapy with his PPI, was warned that bismuth turns stools black, and was told to avoid alcohol during the course. He started nicotine patches and joined a smoking-cessation program.",
+          "For his knees, he was told to avoid all oral NSAIDs, including over-the-counter ibuprofen, naproxen and aspirin-containing products. Physical therapy for quadriceps strengthening, knee pads, topical diclofenac gel and acetaminophen (no more than 3 g a day) have let him return to work.",
+          "Now, 7 weeks after surgery, he is seen in Dr. Okoye's clinic. His incisions have healed and he has no abdominal pain. He finished the antibiotics more than 4 weeks ago and still takes his PPI every morning, with 1 week left of the planned 8 weeks."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "130/80",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 83
+        },
+        "exam": {
+          "general": "Well, comfortable.",
+          "abdomen": "Soft, not tender. Healed port-site scars."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-test-of-cure",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate way to confirm that H. pylori has been eradicated?",
+      "options": [
+        {
+          "text": "Repeat the serum IgG antibody test now",
+          "why": "Antibodies stay in the blood for months to years after cure, so serology would likely stay positive and cannot show whether treatment worked. It is never used as a test of cure."
+        },
+        {
+          "text": "Stool antigen test now, while on the PPI",
+          "why": "A stool antigen test is an acceptable test of cure, but not while he is taking a PPI, which can make it falsely negative and hide a treatment failure."
+        },
+        {
+          "text": "Upper endoscopy with biopsy after the PPI course",
+          "why": "Biopsy can confirm cure, but endoscopy is invasive and not needed after a duodenal ulcer. It is used when endoscopy is needed anyway, such as to check that a gastric ulcer has healed and is not cancer."
+        },
+        {
+          "text": "Urea breath test after 2 weeks off the PPI",
+          "correct": true,
+          "why": "Every treated patient should have a test of cure, and it matters most after a complicated ulcer. Use a test of active infection (urea breath test or stool antigen) at least 4 weeks after the antibiotics end, with the PPI stopped for 2 weeks beforehand so the bacteria are not suppressed. He finishes his PPI in 1 week, so the test is done 2 weeks after that. If it is still positive, he gets a different regimen that avoids the antibiotics already used, ideally guided by sensitivity testing."
+        },
+        {
+          "text": "No test unless his ulcer symptoms come back",
+          "why": "Symptoms do not reliably show whether H. pylori is gone, and his first sign of a recurrent ulcer could be another perforation or a bleed. Cure should always be confirmed."
+        }
+      ],
+      "keyPoint": "Confirm H. pylori cure in every treated patient with a urea breath test or stool antigen test at least 4 weeks after antibiotics and after 2 weeks off PPIs. Serology cannot be used as a test of cure.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 10",
+        "text": [
+          "He stopped the PPI at 8 weeks, and 2 weeks later his urea breath test is negative: the infection is cured. He has not smoked for 8 weeks, his knees are manageable with physical therapy, topical diclofenac and acetaminophen, and he is back to full days at work. Dr. Okoye discharges him from the surgery clinic, with a reminder to avoid oral NSAIDs for good."
+        ],
+        "labs": [
+          {
+            "title": "H. pylori test of cure",
+            "values": {
+              "hp-ubt": "Negative"
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "126/78"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Petrov to Dr. Okoye: daily naproxen and smoking, weeks of ulcer pain, the sudden peritonitis and free air, the emergency laparoscopic repair, the positive H. pylori serology, his treatment and the test of cure.",
+    "questions": [
+      {
+        "id": "p1-posterior-ulcer-bleed",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "upper-gastrointestinal-bleeding",
+        "lead": "His ulcer was on the front wall of the duodenum, so it perforated. Think about the back wall.",
+        "ask": "An ulcer on the posterior wall of the duodenal bulb erodes into an artery and causes a large upper gastrointestinal bleed. Which of the following arteries is most likely involved?",
+        "options": [
+          {
+            "text": "Left gastric artery",
+            "why": "The left gastric artery runs along the lesser curvature of the stomach and is the usual source when a lesser-curvature gastric ulcer bleeds."
+          },
+          {
+            "text": "Splenic artery",
+            "why": "The splenic artery runs along the upper border of the pancreas behind the stomach. It lies far from the duodenal bulb."
+          },
+          {
+            "text": "Gastroduodenal artery",
+            "correct": true,
+            "why": "The gastroduodenal artery, a branch of the common hepatic artery, runs directly behind the first part of the duodenum. A posterior duodenal ulcer that erodes into it causes brisk bleeding (hematemesis, melena, shock) and is treated first with endoscopy."
+          },
+          {
+            "text": "Superior mesenteric artery",
+            "why": "The superior mesenteric artery crosses in front of the third part of the duodenum, not the bulb. Compression there causes SMA syndrome, an obstruction rather than an ulcer bleed."
+          },
+          {
+            "text": "Short gastric arteries",
+            "why": "The short gastric arteries supply the upper greater curvature (fundus) of the stomach from the splenic artery. They are not near the duodenum."
+          }
+        ],
+        "keyPoint": "Anterior duodenal ulcers perforate; posterior duodenal ulcers bleed from the gastroduodenal artery (or penetrate into the pancreas). Lesser-curvature gastric ulcers bleed from the left gastric artery."
+      },
+      {
+        "id": "p2-ppi-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "proton-pump-inhibitors",
+        "lead": "Now the drug he will be on for the next 8 weeks.",
+        "ask": "Which of the following best describes how pantoprazole lowers gastric acid secretion?",
+        "options": [
+          {
+            "text": "It irreversibly inhibits the parietal cell H+/K+ ATPase",
+            "correct": true,
+            "why": "PPIs are prodrugs. In the acidic secretory canaliculus of the parietal cell they are converted to an active form that binds the H+/K+ ATPase (proton pump) covalently. Acid output returns only as new pumps are made, so one daily dose works all day. They work best taken 30-60 minutes before a meal, when pumps are active. Long-term use is linked to C. difficile infection, low magnesium, low B12 and fractures."
+          },
+          {
+            "text": "It reversibly blocks histamine H2 receptors on parietal cells",
+            "why": "That describes H2 blockers such as famotidine. They lower acid less than PPIs, and their effect fades with continued use (tolerance)."
+          },
+          {
+            "text": "It binds to the ulcer base and forms a protective coating",
+            "why": "That describes sucralfate, which needs an acidic stomach to form its sticky coating. It does not reduce acid secretion."
+          },
+          {
+            "text": "It stimulates prostaglandin receptors on parietal cells",
+            "why": "That describes misoprostol, a prostaglandin E1 analog used to prevent NSAID ulcers. It causes diarrhea and is contraindicated in pregnancy because it causes uterine contractions."
+          },
+          {
+            "text": "It neutralizes acid that has already entered the lumen",
+            "why": "That describes antacids such as calcium carbonate or aluminum and magnesium hydroxide. They give quick but short relief and do not reduce secretion."
+          }
+        ],
+        "keyPoint": "PPIs irreversibly block the parietal cell H+/K+ ATPase, the final step of acid secretion. H2 blockers block one stimulus (histamine); sucralfate coats; misoprostol replaces prostaglandins; antacids neutralize."
+      },
+      {
+        "id": "p3-gastrinoma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "gastrinoma",
+        "lead": "Last one. Not every ulcer is NSAIDs or H. pylori.",
+        "ask": "A 41-year-old man has had three duodenal ulcers in 2 years. His H. pylori infection was treated and cure was confirmed with a stool antigen test, and he takes no NSAIDs. Endoscopy now shows ulcers in the distal duodenum and proximal jejunum with thickened gastric folds. He has chronic watery diarrhea that improves when he takes a PPI. Which of the following is the most appropriate next step in diagnosis?",
+        "options": [
+          {
+            "text": "Repeat H. pylori stool antigen test",
+            "why": "His cure was already confirmed, and H. pylori does not explain jejunal ulcers, thick folds and diarrhea. The pattern points to a tumor making gastrin."
+          },
+          {
+            "text": "Somatostatin receptor PET-CT scan",
+            "why": "This scan finds and stages gastrinomas, but it comes after the diagnosis is made biochemically. Imaging first can miss small tumors or find unrelated lesions."
+          },
+          {
+            "text": "Serum chromogranin A level",
+            "why": "Chromogranin A is a general marker of neuroendocrine tumors, and PPIs raise it too. It cannot make the diagnosis of a gastrinoma."
+          },
+          {
+            "text": "Secretin stimulation test",
+            "why": "This test is used when the fasting gastrin is raised but not high enough to be diagnostic: in a gastrinoma, secretin paradoxically raises gastrin. It is not the first test."
+          },
+          {
+            "text": "Fasting serum gastrin with gastric pH",
+            "correct": true,
+            "why": "Zollinger-Ellison syndrome is suggested by recurrent or multiple ulcers, ulcers beyond the duodenal bulb, thick gastric folds and diarrhea (acid inactivates pancreatic lipase and injures the bowel). The first test is a fasting gastrin with a gastric pH: a gastrin more than 10 times normal with a pH under 2 confirms it. PPIs raise gastrin, so they are held briefly under supervision if safe. About a quarter of patients have MEN1, so calcium and PTH are checked too."
+          }
+        ],
+        "keyPoint": "Recurrent, multiple or jejunal ulcers with diarrhea suggest Zollinger-Ellison syndrome: first test fasting gastrin with gastric pH; secretin test if equivocal; then localize with somatostatin receptor imaging and screen for MEN1."
+      }
+    ]
+  }
+}

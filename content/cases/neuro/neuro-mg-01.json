@@ -1,0 +1,629 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-mg-01",
+  "status": "draft",
+  "title": "Myasthenia gravis with a thymoma, and a crisis after levofloxacin for pneumonia",
+  "rotation": "neuro",
+  "guideline": "International Consensus Guidance for Management of Myasthenia Gravis (MGFA, 2016; 2020 update)",
+  "topics": [
+    {
+      "topicId": "myasthenia-gravis",
+      "name": "Myasthenia gravis: fatigable ptosis and diplopia, antibody and electrical testing, chest imaging for thymoma",
+      "level": "step2"
+    },
+    {
+      "topicId": "myasthenia-gravis",
+      "name": "Myasthenic crisis: monitoring vital capacity and inspiratory force, early intubation, IVIG or plasma exchange, triggers",
+      "level": "step2"
+    },
+    {
+      "topicId": "neuromuscular-junction",
+      "name": "Safety margin of neuromuscular transmission; why repeated stimulation gives a decrement in myasthenia",
+      "level": "step1"
+    },
+    {
+      "topicId": "lambert-eaton-myasthenic-syndrome",
+      "name": "Lambert-Eaton syndrome: presynaptic calcium channel antibodies, improvement with effort, small cell lung cancer",
+      "level": "step1"
+    },
+    {
+      "topicId": "acetylcholinesterase-inhibitors",
+      "name": "Pyridostigmine; cholinergic crisis from excess acetylcholinesterase inhibition",
+      "level": "step1"
+    },
+    {
+      "topicId": "fluoroquinolones",
+      "name": "Fluoroquinolones (and macrolides) can worsen myasthenia; choosing a safe antibiotic",
+      "level": "step2"
+    },
+    {
+      "topicId": "aminoglycoside-toxicity",
+      "name": "Aminoglycosides impair neuromuscular transmission and can worsen myasthenia",
+      "level": "step2"
+    },
+    {
+      "topicId": "botulism",
+      "name": "Botulism as a lookalike: rapid descending paralysis with dilated pupils",
+      "level": "step2"
+    },
+    {
+      "topicId": "graves-disease",
+      "name": "Thyroid eye disease as a lookalike; thyroid disease is more common in myasthenia",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Adaeze Eze",
+    "age": 46,
+    "sex": "F",
+    "weightKg": 72,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Good afternoon. By this time of day I see two of everything, and my eyelids keep falling. In the morning I am fine.",
+    "afterEncounter": "Thank you. I just want to be able to thread a needle again."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Clinic",
+    "text": [
+      "A 46-year-old woman is seen in the neurology clinic for 2 months of drooping eyelids and double vision. She owns a clothing alterations shop and first noticed the double vision while hemming trousers in the late afternoon. Her vision is clear when she wakes, and the double vision returns as the day goes on. Her eyelids droop more by evening, sometimes the left more, sometimes the right.",
+      "For the past 3 weeks her jaw has tired halfway through dinner, and her voice turns nasal when she talks to customers on the phone for a long time. She has no headache, eye pain, numbness, or trouble climbing stairs. She has not been ill recently and has not eaten home-canned food. She does not smoke or drink alcohol. She takes amlodipine for high blood pressure. Her eye doctor found normal visual acuity and healthy eyes and referred her here."
+    ],
+    "exam": {
+      "general": "Alert and well appearing. Her voice becomes slightly nasal after she counts aloud to 50.",
+      "heent": "Ptosis on both sides, left more than right. The left lid falls further after 60 seconds of looking upward. Pupils equal and briskly reactive to light. No proptosis and no lid lag. Eyelid closure is weak on both sides.",
+      "neuro": "Eye movements full at first; after 30 seconds of looking to the left she sees two images side by side. Neck flexion 4/5. Shoulder abduction 5/5 at first and 4/5 after 20 repeated arm raises. Reflexes 2+ and symmetric. Sensation and coordination normal.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 78,
+      "bp": "132/80",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 72
+    },
+    "findings": [
+      "ptosis"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Lambert-Eaton myasthenic syndrome",
+          "why": "Lambert-Eaton mainly weakens the hip and shoulder muscles, and strength briefly improves with effort. Reflexes are reduced, dry mouth is common, and eye findings are mild. It is often linked to small cell lung cancer in smokers. Her weakness is mostly in the eyes and throat, worsens with use, and her reflexes are normal."
+        },
+        {
+          "text": "Myasthenia gravis",
+          "correct": true,
+          "why": "Ptosis that shifts from side to side, double vision, and chewing and speech fatigue that are worse late in the day and after repeated use are the pattern of a postsynaptic neuromuscular junction disorder. The pupils are spared, sensation and reflexes are normal, and the ptosis gets worse with sustained upward gaze. Myasthenia that comes with a thymoma most often starts between ages 40 and 60."
+        },
+        {
+          "text": "Oculomotor nerve palsy from an aneurysm",
+          "why": "A compressive third nerve palsy causes a constant, one-sided ptosis with the eye turned down and out and, typically, a dilated pupil, often with headache. It does not fluctuate through the day and does not affect chewing or speech."
+        },
+        {
+          "text": "Thyroid eye disease",
+          "why": "Graves eye disease causes bulging eyes, lid retraction and lid lag, with double vision from stiff, swollen eye muscles. She has the opposite lid finding (ptosis), no proptosis, and fatigable bulbar symptoms that thyroid eye disease does not cause."
+        },
+        {
+          "text": "Foodborne botulism",
+          "why": "Botulism causes a descending paralysis over hours to days, starting with the eyes and throat, often with large, poorly reactive pupils, dry mouth and constipation. Her symptoms have come and gone over 2 months, and her pupils are normal."
+        }
+      ],
+      "keyPoint": "Fluctuating ptosis and double vision with fatigable chewing or speech, normal pupils, reflexes and sensation: think myasthenia gravis.",
+      "reveal": {
+        "text": [
+          "The neurologist agrees. At the bedside, an ice pack held over the left eye for 2 minutes lifts the eyelid by about 3 mm; cold slows the breakdown of acetylcholine and supports a junction problem. She is asked which test to send to confirm the diagnosis."
+        ]
+      }
+    },
+    {
+      "id": "q2-confirm-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Which of the following is the most appropriate initial test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Serum creatine kinase level",
+          "why": "Creatine kinase rises when muscle fibers are damaged, as in inflammatory myopathies. The muscle itself is healthy in myasthenia, so creatine kinase is normal."
+        },
+        {
+          "text": "MRI of the brain with contrast",
+          "why": "A brainstem lesion can cause double vision, but not weakness that fatigues with use and recovers with rest. MRI is normal in myasthenia; it is considered only if the antibody and electrical tests are negative or the exam is atypical."
+        },
+        {
+          "text": "Single-fiber electromyography",
+          "why": "Single-fiber EMG is the most sensitive test for a junction disorder, but it is technically demanding and not specific. It is used when antibodies are negative and suspicion remains."
+        },
+        {
+          "text": "Serum acetylcholine receptor antibodies",
+          "correct": true,
+          "why": "A blood test for acetylcholine receptor antibodies is the first confirmatory test. It is positive in about 85% of patients with generalized myasthenia and about half of those with purely ocular disease, and a positive result is nearly diagnostic. If it is negative, test for muscle-specific kinase (MuSK) antibodies, then do electrical studies. Repetitive nerve stimulation is often sent alongside it."
+        },
+        {
+          "text": "Intravenous edrophonium test",
+          "why": "This short-acting acetylcholinesterase inhibitor briefly improves weakness in myasthenia, but it can cause bradycardia and bronchospasm, gives false positives, and is no longer made in the United States."
+        }
+      ],
+      "keyPoint": "Confirm myasthenia with acetylcholine receptor antibodies (then MuSK antibodies if negative); repetitive nerve stimulation and single-fiber EMG support the diagnosis.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "Her results are back. The neurologist also arranged nerve studies."
+        ],
+        "labs": [
+          {
+            "title": "Antibodies",
+            "values": {
+              "achr": "Positive (binding, 12.4 nmol/L)"
+            }
+          },
+          {
+            "title": "Thyroid",
+            "values": {
+              "tsh": 1.6,
+              "ft4": 1.2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "emg-ncs",
+            "result": "Repetitive stimulation at 3 Hz of the facial and spinal accessory nerves: 18% fall in muscle response amplitude from the 1st to the 5th response, partly corrected right after brief exercise. Baseline amplitudes normal. Nerve conduction velocities normal. No increase in amplitude after 10 seconds of maximal effort."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-chest-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Myasthenia gravis is confirmed. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT scan of the chest",
+          "correct": true,
+          "why": "Most patients with acetylcholine receptor antibodies have an abnormal thymus: about 10-15% have a thymoma, and many more have thymic hyperplasia. Every patient newly diagnosed with myasthenia gets a chest CT or MRI to look for an anterior mediastinal mass. A thymoma is removed whatever the severity of the myasthenia. Even without a thymoma, thymectomy is advised for adults up to about age 50 with generalized, antibody-positive myasthenia, because it improves strength and lowers steroid needs."
+        },
+        {
+          "text": "Lumbar puncture",
+          "why": "Spinal fluid helps with Guillain-Barre syndrome, infections and multiple sclerosis. Myasthenia is an antibody disease at the junction, and the spinal fluid is normal."
+        },
+        {
+          "text": "Calcium channel antibody testing",
+          "why": "These antibodies point to Lambert-Eaton syndrome. Her nerve study showed a decrement with no rise in amplitude after effort, and she has strongly positive acetylcholine receptor antibodies, so Lambert-Eaton is not in question."
+        },
+        {
+          "text": "Biopsy of a proximal muscle",
+          "why": "Muscle biopsy is used for suspected myopathy such as dermatomyositis or inclusion body myositis. In myasthenia it is normal or nonspecific and adds nothing."
+        },
+        {
+          "text": "Upper endoscopy to assess swallowing",
+          "why": "Endoscopy looks for structural causes of trouble swallowing in the esophagus. Her problem is weakness of the chewing and throat muscles, which endoscopy does not assess."
+        }
+      ],
+      "keyPoint": "Every new diagnosis of myasthenia gravis needs chest CT or MRI to look for a thymoma; a thymoma is always removed.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "The neurologist started pyridostigmine 60 mg by mouth 4 times a day. Her eyelids droop less, she can finish meals, and she is threading needles again in the afternoons. She was given a card listing medicines that can worsen myasthenia. Thoracic surgery plans to remove the mass in about 3 weeks, once her strength is stable."
+        ],
+        "tests": [
+          {
+            "id": "ct-chest",
+            "result": "4.2 cm well-defined, smoothly marginated soft-tissue mass in the anterior mediastinum, consistent with thymoma. No invasion of nearby fat, vessels or pericardium. No pleural nodules or enlarged lymph nodes. Lungs clear."
+          }
+        ],
+        "exam": {
+          "heent": "Mild ptosis on the left only, after 60 seconds of upward gaze. Pupils normal.",
+          "neuro": "No double vision on sustained gaze. Neck flexion 5/5. Shoulder strength 5/5 after repeated raises."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-decrement-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "neuromuscular-junction",
+      "ask": "Her nerve study showed a falling muscle response with repeated stimulation. Which of the following best explains why her muscles weaken with repeated use?",
+      "options": [
+        {
+          "text": "Antibodies reduce calcium entry into the nerve terminal",
+          "why": "This is Lambert-Eaton syndrome. Less acetylcholine is released per impulse, and repeated firing lets calcium build up, so strength and the electrical response improve with effort instead of falling."
+        },
+        {
+          "text": "Acetylcholinesterase breaks down acetylcholine faster",
+          "why": "Acetylcholinesterase activity is normal in myasthenia. Inhibiting the enzyme helps her because it lets each released dose of acetylcholine act longer on the remaining receptors."
+        },
+        {
+          "text": "Demyelination slows conduction along the motor nerves",
+          "why": "Demyelinating neuropathies such as Guillain-Barre syndrome slow nerve conduction and cause reduced reflexes. Her conduction velocities and reflexes are normal."
+        },
+        {
+          "text": "Muscle fibers are lost and replaced by fat and scar",
+          "why": "Fiber loss happens in muscular dystrophies and causes fixed weakness with a raised creatine kinase. Her muscles are healthy and recover with rest."
+        },
+        {
+          "text": "Fewer working receptors leave no margin as acetylcholine release falls",
+          "correct": true,
+          "why": "Antibodies block nicotinic acetylcholine receptors, cross-link them so they are taken into the cell, and activate complement that damages the folds of the endplate. Normally each impulse opens far more receptors than needed to fire the muscle (the safety margin). With repeated firing, the acetylcholine released per impulse falls over the first few impulses. A healthy junction still reaches threshold; hers does not, so more fibers fail with each impulse: a decrement on testing and fatigable weakness in life."
+        }
+      ],
+      "keyPoint": "Myasthenia removes the safety margin of the junction: with fewer postsynaptic receptors, the normal fall in acetylcholine release during repeated firing drops the endplate potential below threshold, causing decrement and fatigable weakness.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 5",
+        "text": [
+          "One week before her planned surgery, she comes to the emergency department. Four days ago she developed fever and a cough with yellow sputum. An urgent care clinic diagnosed pneumonia and prescribed levofloxacin; she did not show them her card. Since yesterday she chokes on water, her voice is soft and nasal, and she cannot keep her head up. She feels short of breath lying flat and slept sitting in a chair. She has taken her pyridostigmine as prescribed.",
+          "A chest x-ray shows a right lower lobe consolidation. She is admitted to the neurology intensive care unit."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 104,
+          "bp": "138/84",
+          "rr": 24,
+          "spo2": 96
+        },
+        "exam": {
+          "general": "Sitting upright, speaking in short phrases. She supports her chin with her hand.",
+          "heent": "Ptosis on both sides. Weak eyelid closure. Saliva pooled in the mouth. Weak cough.",
+          "pulm": "Crackles at the right base. Shallow, rapid breathing with use of the neck muscles.",
+          "neuro": "Neck flexion 3/5. Shoulder abduction 4/5. She counts to 15 in one breath (normal is about 50). Reflexes 2+."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.6,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.8,
+              "glu": 112,
+              "ca": 9.2
+            }
+          },
+          {
+            "title": "Magnesium",
+            "values": {
+              "mg": 2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Right lower lobe consolidation. No effusion. Normal heart size. Smooth widening of the upper mediastinum, matching the known anterior mass."
+          }
+        ],
+        "findings": [
+          "ptosis",
+          "tachypnea",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-monitor-breathing",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Which of the following is the most appropriate way to monitor her for impending respiratory failure?",
+      "options": [
+        {
+          "text": "Continuous pulse oximetry",
+          "why": "Oxygen saturation stays normal until the breathing muscles are close to failing, and supplemental oxygen hides falling ventilation even longer. It is useful alongside, but it is a late warning."
+        },
+        {
+          "text": "Arterial blood gas every 4 hours",
+          "why": "Carbon dioxide rises only once the muscles can no longer keep up. A normal gas is falsely reassuring in neuromuscular weakness, and repeated arterial punctures add little."
+        },
+        {
+          "text": "Serial vital capacity and inspiratory force",
+          "correct": true,
+          "why": "Forced vital capacity and negative inspiratory force measure the strength of the breathing muscles directly and fall before oxygen or carbon dioxide change. Check them every 2-6 hours. A vital capacity under 20 mL/kg, an inspiratory force weaker than -30 cm H2O, or a steady decline means she needs a secure airway. Weak facial muscles can make the mouthpiece leak, so use a face mask if needed."
+        },
+        {
+          "text": "Serial peak expiratory flow",
+          "why": "Peak flow tracks airway narrowing in asthma. It depends on effort and airway caliber and is not the standard measure of breathing-muscle strength."
+        },
+        {
+          "text": "Chest x-ray every morning",
+          "why": "A chest x-ray follows the pneumonia, but it shows structure, not how strong her breathing muscles are, and it would miss a decline over a few hours."
+        }
+      ],
+      "keyPoint": "In myasthenic crisis or Guillain-Barre syndrome, follow vital capacity and negative inspiratory force; pulse oximetry and blood gases change late.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "ICU hour 6",
+        "text": [
+          "Levofloxacin was stopped, and her pneumonia is now treated with ceftriaxone and doxycycline: neither a fluoroquinolone nor a macrolide, because both can worsen myasthenia. Despite this she is weaker. She coughs weakly, cannot clear her saliva and is drooling. She is on 2 L of oxygen by nasal cannula."
+        ],
+        "vitals": {
+          "temp": 38,
+          "hr": 112,
+          "rr": 28,
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "tests": [
+          {
+            "id": "fvc-nif",
+            "result": "On arrival in the ICU: vital capacity 1.7 L (24 mL/kg), negative inspiratory force -32 cm H2O. Now: vital capacity 1.2 L (17 mL/kg), negative inspiratory force -18 cm H2O."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas (2 L nasal cannula)",
+            "values": {
+              "abg-ph": 7.37,
+              "abg-pco2": 44,
+              "abg-po2": 78,
+              "abg-hco3": 25,
+              "abg-sao2": 95
+            }
+          }
+        ],
+        "exam": {
+          "general": "Anxious and sweating, speaking 3-4 words per breath.",
+          "pulm": "Shallow breathing. The abdomen moves inward as the chest rises."
+        },
+        "findings": [
+          "ptosis",
+          "tachypnea",
+          "diaphoresis",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-airway",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intubation and mechanical ventilation now",
+          "correct": true,
+          "why": "Her vital capacity has fallen below 20 mL/kg, her inspiratory force is far weaker than -30 cm H2O, and she cannot protect her airway from her own saliva. These meet the criteria for a secure airway now, under controlled conditions, rather than at a crash. Her normal carbon dioxide does not make her safe: in neuromuscular failure it rises only at the very end. The abdomen moving inward as she breathes in shows her diaphragm is failing."
+        },
+        {
+          "text": "Bilevel noninvasive ventilation by face mask",
+          "why": "Noninvasive ventilation can sometimes avoid intubation in a myasthenic crisis if it is started early, but only when the patient can swallow and clear secretions. She is drooling and choking on her saliva, so a tight mask risks aspiration."
+        },
+        {
+          "text": "Double her dose of pyridostigmine",
+          "why": "Higher doses add little in a crisis and increase saliva and bronchial secretions, which she already cannot clear. Large doses also risk a cholinergic crisis. Pyridostigmine is usually held while patients are ventilated."
+        },
+        {
+          "text": "Recheck the arterial blood gas in 2 hours",
+          "why": "Carbon dioxide rises only once the muscles have failed, so waiting for the gas to change means intubating in an emergency. Her bedside measurements already show she needs an airway.",
+          "harmful": true
+        },
+        {
+          "text": "Switch to high-flow oxygen by face mask",
+          "why": "Her problem is weak breathing muscles, not a lung that cannot take up oxygen. More oxygen raises the saturation number while ventilation keeps falling, delaying recognition of failure.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Intubate in neuromuscular respiratory failure on bedside mechanics (vital capacity under 20 mL/kg, inspiratory force weaker than -30 cm H2O, falling trend, poor secretion control), not on the blood gas.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "ICU hour 7",
+        "text": [
+          "She is intubated in the ICU without problems. Pyridostigmine is held to reduce secretions, and a nasogastric tube is placed for feeding and medicines."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 96,
+          "bp": "124/76",
+          "rr": 16,
+          "spo2": 98,
+          "o2": "Mechanical ventilation, 40% oxygen"
+        },
+        "exam": {
+          "general": "Intubated and lightly sedated, follows commands.",
+          "pulm": "Ventilated breath sounds on both sides. Crackles at the right base."
+        },
+        "findings": [
+          "ptosis",
+          "endotracheal-tube",
+          "ng-tube",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q7-crisis-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "myasthenia-gravis",
+      "ask": "Which of the following is the most appropriate treatment to shorten her myasthenic crisis?",
+      "options": [
+        {
+          "text": "High-dose oral prednisone",
+          "why": "Glucocorticoids take 2-4 weeks to help, and a high starting dose can make myasthenia worse in the first 1-2 weeks. In a crisis they are added alongside a fast-acting treatment, never relied on by themselves."
+        },
+        {
+          "text": "Thymectomy within the next 24 hours",
+          "why": "Her thymoma must come out, but surgery during a crisis carries high risk and does not end the crisis quickly. Thymectomy is done once she is stable, often after IVIG or plasma exchange.",
+          "harmful": true
+        },
+        {
+          "text": "Azathioprine through the feeding tube",
+          "why": "Azathioprine is a steroid-sparing drug for long-term control. It takes 6-12 months to work and has no role in ending a crisis."
+        },
+        {
+          "text": "Intravenous immune globulin",
+          "correct": true,
+          "why": "IVIG (2 g/kg in total, given over 2-5 days) or plasma exchange (5 sessions over about 10 days) are the fast-acting treatments for a crisis and work within days. They are about equally effective; plasma exchange may act slightly faster, while IVIG needs no large central line and is often chosen when there is active infection or unstable blood pressure, as here with pneumonia."
+        },
+        {
+          "text": "Higher-dose pyridostigmine through the feeding tube",
+          "why": "Pyridostigmine only treats symptoms and is usually held during ventilation because it thickens secretions. Increasing it does not shorten the crisis and risks a cholinergic crisis."
+        }
+      ],
+      "keyPoint": "Myasthenic crisis: secure the airway, treat the trigger, and give IVIG or plasma exchange; start glucocorticoids alongside, and do thymectomy once stable.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 13",
+        "text": [
+          "She received IVIG over 5 days, and prednisone was started on day 3 and slowly increased. Her pneumonia cleared. By day 6 her vital capacity was 2.9 L (40 mL/kg) and her inspiratory force -60 cm H2O; she was extubated on day 7, pyridostigmine was restarted, and she went home on day 12.",
+          "Four weeks later, with her strength stable, she underwent thymectomy. Pathology showed an encapsulated type B2 thymoma, completely removed. At her clinic visit she has no double vision, chews and speaks normally, and is back at her shop. Her neurologist adds azathioprine so that prednisone can be tapered slowly over the coming months, with calcium, vitamin D and a bone density scan to protect her bones while she takes steroids. She now shows her medication card at every visit to a new clinic."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "128/78",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Well appearing, speaking in full sentences.",
+          "heent": "No ptosis, even after sustained upward gaze.",
+          "pulm": "Clear on both sides. Healed small incisions on the chest.",
+          "neuro": "Full eye movements without double vision. Neck flexion 5/5. Strength 5/5 throughout."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Eze to the attending: fatigable ptosis and double vision, the antibody and nerve study results, the thymoma on CT, the crisis after levofloxacin for pneumonia, early intubation, IVIG, and her thymectomy.",
+    "questions": [
+      {
+        "id": "p1-lambert-eaton",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "lambert-eaton-myasthenic-syndrome",
+        "lead": "Let's compare her with a different junction disorder.",
+        "ask": "A 63-year-old man who has smoked a pack a day for 40 years has 3 months of trouble climbing stairs and rising from chairs, a dry mouth and constipation. His grip is weak at first but grows stronger over several seconds of squeezing. Knee reflexes are absent but appear after 10 seconds of hard quadriceps contraction. Eye movements are normal. Antibodies against which of the following are most likely responsible?",
+        "options": [
+          {
+            "text": "Nicotinic receptors on the muscle endplate",
+            "why": "This is myasthenia gravis: weakness that worsens with use, mostly of the eyes and throat, with normal reflexes. His strength improves with effort and his reflexes are reduced."
+          },
+          {
+            "text": "Voltage-gated calcium channels on the nerve terminal",
+            "correct": true,
+            "why": "Lambert-Eaton syndrome. Antibodies against presynaptic P/Q-type calcium channels reduce calcium entry, so less acetylcholine is released per impulse. Brief effort lets calcium build up in the terminal, so strength and reflexes briefly improve. Autonomic signs such as dry mouth are common. About half of cases are caused by small cell lung cancer, so he needs a chest CT. Nerve testing shows a small baseline response that rises sharply after brief exercise or fast stimulation. Amifampridine, a potassium channel blocker that prolongs the nerve action potential, increases release."
+          },
+          {
+            "text": "Muscle-specific kinase at the endplate",
+            "why": "MuSK antibodies cause a form of myasthenia with prominent neck, face and throat weakness, more often in women. Weakness still worsens with use, and there are no autonomic signs."
+          },
+          {
+            "text": "Gangliosides on the peripheral nerves",
+            "why": "Antiganglioside antibodies occur in Guillain-Barre syndrome and its Miller Fisher variant. These progress over days to weeks after an infection, and reflexes do not return with effort."
+          },
+          {
+            "text": "Aquaporin-4 water channels on astrocytes",
+            "why": "Aquaporin-4 antibodies cause neuromyelitis optica, with optic neuritis and spinal cord inflammation. That is a central disorder, with brisk reflexes below a cord lesion, not a junction disorder."
+          }
+        ],
+        "keyPoint": "Lambert-Eaton: antibodies to presynaptic voltage-gated calcium channels, proximal weakness and reflexes that improve after brief effort, autonomic symptoms, and small cell lung cancer in about half; image the chest."
+      },
+      {
+        "id": "p2-cholinergic-crisis",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "acetylcholinesterase-inhibitors",
+        "lead": "Now a drug complication.",
+        "ask": "Suppose that before her crisis she had taken many extra pyridostigmine tablets because she felt weak. Within hours she had abdominal cramps, diarrhea, sweating, drooling, small pupils, muscle twitching and worse weakness. Which of the following best explains the worse weakness?",
+        "options": [
+          {
+            "text": "Stimulation of muscarinic receptors on skeletal muscle",
+            "why": "Skeletal muscle uses nicotinic receptors. Muscarinic stimulation explains her cramps, diarrhea, sweating, drooling and small pupils, but not the weakness."
+          },
+          {
+            "text": "Rapid rise in acetylcholine receptor antibody levels",
+            "why": "Antibody levels do not change within hours, and a myasthenic crisis does not cause the muscarinic signs she has."
+          },
+          {
+            "text": "Entry of pyridostigmine into the brain",
+            "why": "Pyridostigmine carries a permanent positive charge, so it barely crosses the blood-brain barrier. Central effects are seen with drugs such as physostigmine and organophosphates."
+          },
+          {
+            "text": "Direct blockade of nicotinic receptors by the drug",
+            "why": "Pyridostigmine inhibits acetylcholinesterase; it does not block receptors. The weakness comes from too much acetylcholine, not from the drug sitting on the receptor."
+          },
+          {
+            "text": "Sustained endplate depolarization that inactivates sodium channels",
+            "correct": true,
+            "why": "Too much enzyme inhibition lets acetylcholine pile up in the cleft. The endplate stays depolarized, nearby voltage-gated sodium channels stay inactivated, and the muscle cannot fire again (a depolarizing block, as with succinylcholine), with receptor desensitization adding to it. Twitching comes first, then weakness. This is a cholinergic crisis: stop the drug, support breathing, and give atropine for the muscarinic effects."
+          }
+        ],
+        "keyPoint": "Cholinergic crisis from too much acetylcholinesterase inhibitor: muscarinic signs (secretions, diarrhea, small pupils, slow pulse) plus fasciculations and weakness from depolarizing block. Stop the drug, support breathing, give atropine."
+      },
+      {
+        "id": "p3-safe-antibiotic",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "fluoroquinolones",
+        "lead": "Last one, a later admission.",
+        "ask": "Three months after her thymectomy, she is admitted with fever, flank pain and a urinalysis full of white cells and bacteria: acute pyelonephritis. Her kidney function is normal, she has no drug allergies, and her myasthenia is well controlled. Which of the following is the most appropriate antibiotic?",
+        "options": [
+          {
+            "text": "Intravenous ciprofloxacin",
+            "why": "Ciprofloxacin treats pyelonephritis well in most patients, but fluoroquinolones carry a boxed warning for myasthenia: they impair transmission at the junction and can set off a crisis, as levofloxacin did for her. Avoid them when a safe alternative exists.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous gentamicin",
+            "why": "Aminoglycosides reduce acetylcholine release from the nerve terminal and weaken the postsynaptic response, so they can cause profound weakness in myasthenia. They are avoided unless there is no alternative.",
+            "harmful": true
+          },
+          {
+            "text": "Oral nitrofurantoin",
+            "why": "Nitrofurantoin reaches useful levels only in the bladder, not in kidney tissue or blood, so it treats cystitis but not pyelonephritis."
+          },
+          {
+            "text": "Intravenous ceftriaxone",
+            "correct": true,
+            "why": "A third-generation cephalosporin is a standard first choice for a patient admitted with pyelonephritis, and beta-lactams rarely affect the neuromuscular junction and are considered safe in myasthenia. Narrow the choice once the urine culture shows what grew and what it is sensitive to."
+          },
+          {
+            "text": "Oral amoxicillin",
+            "why": "Many urinary E. coli strains are resistant to amoxicillin, so it is not a reliable first choice for pyelonephritis, especially in a patient sick enough to be admitted."
+          }
+        ],
+        "keyPoint": "In myasthenia, avoid fluoroquinolones, aminoglycosides and macrolides (also IV magnesium and some beta-blockers) when possible; a beta-lactam such as ceftriaxone is a safe choice."
+      }
+    ]
+  }
+}

@@ -23,8 +23,8 @@ Hair styles: short, long, bun, buzz.
 | im-chf-01 | congestive-heart-failure, heart-failure-preserved-ejection-fraction, cardiogenic-shock | Decompensated HFrEF after salt/med lapse; diuresis, then GDMT | Mr. Harold Jensen, 71 M, #ffdbac, short #9a9a9a | reviewed |
 | im-acs-01 | acute-coronary-syndrome, stable-angina, drug-eluting-stents | Inferior STEMI with RV involvement; PCI; post-MI drugs | Mr. Rajesh Kapoor, 56 M, #a8723f, short #141414 | reviewed |
 | im-copd-01 | copd, cor-pulmonale, alpha-1-antitrypsin-deficiency | COPD exacerbation with hypercapnia; BiPAP; oxygen targets | Mrs. Doris Kowalczyk, 68 F, #f1c27d, short #e8e8e8 | reviewed |
-| im-asthma-01 | asthma, allergic-bronchopulmonary-aspergillosis | Severe adult asthma attack; tiring patient with a normal PCO2 | Ms. Keisha Thompson, 27 F, #5c3a21, bun #141414 | written |
-| im-hiv-01 | hiv-infection, pneumocystis-pneumonia, toxoplasmosis | New HIV presenting with PCP; steroids, ART timing, prophylaxis | Mr. Andre Moreau, 34 M, #8d5524, buzz #141414 | written |
+| im-asthma-01 | asthma, allergic-bronchopulmonary-aspergillosis | Severe adult asthma attack; tiring patient with a normal PCO2 | Ms. Keisha Thompson, 27 F, #5c3a21, bun #141414 | reviewed |
+| im-hiv-01 | hiv-infection, pneumocystis-pneumonia, toxoplasmosis | New HIV presenting with PCP; steroids, ART timing, prophylaxis | Mr. Andre Moreau, 34 M, #8d5524, buzz #141414 | reviewed |
 | im-siadh-01 | syndrome-of-inappropriate-adh, hyponatremia, lung-cancer | SIADH from small cell lung cancer; safe correction rate | Mr. Walter Brennan, 66 M, #f1c27d, short #9a9a9a | planned |
 | im-afib-01 | atrial-fibrillation, antithrombotic-drugs | AF with rapid ventricular response; rate control; stroke risk and anticoagulation | Mrs. Evelyn Marsh, 74 F, #ffdbac, bun #e8e8e8 | planned |
 | im-as-01 | aortic-stenosis, hypertrophic-cardiomyopathy, bicuspid-aortic-valve | Exertional syncope from severe AS; valve replacement | Mr. Frank Delgado, 79 M, #e0ac69, short #e8e8e8 | planned |
@@ -45,9 +45,9 @@ Hair styles: short, long, bun, buzz.
 | surg-appendicitis-01 | acute-appendicitis | Classic appendicitis in a young adult; CT; appendectomy | Mr. Diego Alvarez, 19 M, #c68642, short #141414 | reviewed |
 | surg-sbo-01 | small-bowel-obstruction, inguinal-hernia | Adhesive SBO; decompression; signs of strangulation | Mrs. Patricia Dunn, 64 F, #ffdbac, short #7a3b22 | reviewed |
 | surg-cholecystitis-01 | acute-cholecystitis, biliary-colic | Acute calculous cholecystitis; ultrasound/HIDA; early cholecystectomy | Mrs. Yolanda Price, 46 F, #8d5524, long #141414 | reviewed |
-| surg-aaa-01 | abdominal-aortic-aneurysm, hemorrhagic-shock | Ruptured AAA; permissive hypotension; screening | Mr. Earl Simmons, 74 M, #ffdbac, buzz #e8e8e8 | written |
-| surg-perf-ulcer-01 | perforated-peptic-ulcer | NSAID ulcer perforation; free air; H. pylori | Mr. Nikolai Petrov, 58 M, #ffdbac, short #9a9a9a | written |
-| surg-tension-ptx-01 | tension-pneumothorax, hemothorax, rib-fracture | Car crash: primary survey, needle decompression, chest tube | Mr. Tyrone Jackson, 24 M, #5c3a21, buzz #141414 | planned |
+| surg-aaa-01 | abdominal-aortic-aneurysm, hemorrhagic-shock | Ruptured AAA; permissive hypotension; screening | Mr. Earl Simmons, 74 M, #ffdbac, buzz #e8e8e8 | reviewed |
+| surg-perf-ulcer-01 | perforated-peptic-ulcer | NSAID ulcer perforation; free air; H. pylori | Mr. Nikolai Petrov, 58 M, #ffdbac, short #9a9a9a | reviewed |
+| surg-tension-ptx-01 | tension-pneumothorax, hemothorax, rib-fracture | Car crash: primary survey, needle decompression, chest tube | Mr. Tyrone Jackson, 24 M, #5c3a21, buzz #141414 | written |
 | surg-tamponade-01 | cardiac-tamponade, blunt-cardiac-injury | Stab wound to the chest; Beck triad; FAST | Mr. Javier Montoya, 31 M, #c68642, short #141414 | planned |
 | surg-splenic-injury-01 | blunt-splenic-injury, hypovolemic-shock, asplenia | Bike crash; FAST; splenectomy; post-splenectomy vaccines | Mr. Connor Walsh, 17 M, #ffdbac, short #a8461e | planned |
 | surg-breast-cancer-01 | breast-cancer, intraductal-papilloma | Breast mass work-up: imaging, core biopsy, receptors | Mrs. Denise Carter, 52 F, #8d5524, short #141414 | planned |
@@ -96,7 +96,7 @@ Hair styles: short, long, bun, buzz.
 | psych-schizophrenia-01 | schizophrenia, brief-psychotic-disorder, antipsychotics | First-episode psychosis; medical work-up; antipsychotic choice | Mr. Kwame Asante, 22 M, #5c3a21, buzz #141414 | reviewed |
 | psych-mania-01 | bipolar-disorder | Acute mania; mood stabilizers | Ms. Chloe Bennett, 26 F, #ffdbac, long #a8461e | reviewed |
 | psych-etoh-withdrawal-01 | alcohol-withdrawal, alcohol-use-disorder | Post-op day 2 tremor that turns into delirium tremens | Mr. Patrick Doyle, 54 M, #ffdbac, short #b5651d | reviewed |
-| psych-nms-01 | neuroleptic-malignant-syndrome, serotonin-syndrome | Rigidity and fever after haloperidol | Mr. Darnell Hayes, 38 M, #8d5524, buzz #141414 | planned |
+| psych-nms-01 | neuroleptic-malignant-syndrome, serotonin-syndrome | Rigidity and fever after haloperidol | Mr. Darnell Hayes, 38 M, #8d5524, buzz #141414 | written |
 | psych-anorexia-01 | anorexia-nervosa, refeeding-syndrome | Teen with bradycardia; admission; refeeding | Emily Sato, 17 F, #f1c27d, long #141414 | planned |
 | psych-delirium-01 | delirium | Older adult after surgery; fluctuating attention; causes | Mrs. Agnes Murphy, 84 F, #ffdbac, bun #e8e8e8 | planned |
 | psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | planned |
@@ -121,7 +121,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-sah-01 | subarachnoid-hemorrhage | Thunderclap headache; CT then LP; nimodipine | Ms. Olivia Grant, 44 F, #ffdbac, long #6b4a2f | reviewed |
 | neuro-wernicke-01 | wernicke-korsakoff-syndrome | Confusion, ataxia, eye findings; thiamine first | Mr. Stanley Mercer, 59 M, #ffdbac, short #9a9a9a | reviewed |
 | neuro-ms-01 | multiple-sclerosis, optic-neuritis | Optic neuritis, later INO; MRI; steroids | Ms. Caitlin Moore, 28 F, #ffdbac, long #d8b45a | reviewed |
-| neuro-mg-01 | myasthenia-gravis, lambert-eaton-myasthenic-syndrome | Ptosis and diplopia; myasthenic crisis; thymoma | Mrs. Adaeze Eze, 46 F, #5c3a21, bun #141414 | written |
+| neuro-mg-01 | myasthenia-gravis, lambert-eaton-myasthenic-syndrome | Ptosis and diplopia; myasthenic crisis; thymoma | Mrs. Adaeze Eze, 46 F, #5c3a21, bun #141414 | reviewed |
 | neuro-gbs-01 | guillain-barre-syndrome | Ascending weakness after diarrhea; vital capacity; IVIG | Mr. Paulo Ribeiro, 35 M, #e0ac69, short #141414 | planned |
 | neuro-status-01 | status-epilepticus, epilepsy | Seizure over 5 minutes: benzodiazepine, then second-line | Mr. Dmitri Volkov, 40 M, #ffdbac, buzz #6b4a2f | planned |
 | neuro-sdh-01 | subdural-hematoma, epidural-hematoma | Older adult on warfarin after a fall; reversal | Mr. Albert Thornton, 82 M, #ffdbac, short #e8e8e8 | planned |
@@ -147,7 +147,7 @@ Hair styles: short, long, bun, buzz.
 | peds-kawasaki-01 | kawasaki-disease | Five days of fever; IVIG + aspirin; echo | Kenji Watanabe, 3 M, #f1c27d, short #141414 | reviewed |
 | peds-pyloric-01 | pyloric-stenosis | Projectile vomiting; hypochloremic alkalosis; fix fluids first | Elijah Brown, 5 weeks (age 0), M, #8d5524, buzz #141414 | reviewed |
 | peds-intussusception-01 | intussusception, meckel-diverticulum | Episodic crying, bloody stool; enema reduction | Lily Hamid, 9 months (age 0), F, #a8723f, short #141414 | reviewed |
-| peds-sickle-01 | sickle-cell-disease, acute-chest-syndrome, asplenia | Fever and chest pain in a child with sickle cell | Malik Johnson, 7 M, #5c3a21, buzz #141414 | written |
+| peds-sickle-01 | sickle-cell-disease, acute-chest-syndrome, asplenia | Fever and chest pain in a child with sickle cell | Malik Johnson, 7 M, #5c3a21, buzz #141414 | reviewed |
 | peds-itp-01 | immune-thrombocytopenia, acute-lymphoblastic-leukemia | Petechiae after a virus; when to treat | Sofia Marino, 4 F, #f1c27d, long #6b4a2f | planned |
 | peds-neonatal-fever-01 | neonatal-sepsis, bacterial-meningitis, group-b-streptococcus-in-pregnancy | Febrile 3-week-old: full work-up and empiric antibiotics | Isaac Levi, 3 weeks (age 0), M, #ffdbac, short #6b4a2f | planned |
 | peds-hus-01 | hemolytic-uremic-syndrome, thrombotic-thrombocytopenic-purpura | Bloody diarrhea, then kidney injury; no antibiotics | Ella Schmidt, 3 F, #ffdbac, long #d8b45a | planned |
@@ -170,7 +170,7 @@ Hair styles: short, long, bun, buzz.
 | fm-htn-01 | essential-hypertension | New hypertension: confirm, work-up, first drug | Mr. Derrick Lowe, 49 M, #5c3a21, buzz #141414 | reviewed |
 | fm-hld-01 | hyperlipidemia | Risk estimate; statin choice and intensity; muscle symptoms | Mrs. Karen Lindsey, 58 F, #ffdbac, short #d8b45a | reviewed |
 | fm-t2dm-01 | type-2-diabetes-mellitus, diabetic-nephropathy | New type 2 diabetes; first drugs; screening for complications | Mr. Arturo Ramirez, 54 M, #c68642, short #141414 | reviewed |
-| fm-oa-01 | osteoarthritis, rheumatoid-arthritis | Knee osteoarthritis vs inflammatory arthritis; stepwise treatment | Mrs. Phyllis Graham, 67 F, #ffdbac, short #e8e8e8 | written |
+| fm-oa-01 | osteoarthritis, rheumatoid-arthritis | Knee osteoarthritis vs inflammatory arthritis; stepwise treatment | Mrs. Phyllis Graham, 67 F, #ffdbac, short #e8e8e8 | reviewed |
 | fm-lbp-01 | lumbar-disc-herniation, acute-low-back-pain, cauda-equina-syndrome | Sciatica; red flags; when to image | Mr. Brandon Ellis, 38 M, #ffdbac, short #6b4a2f | planned |
 | fm-urethritis-01 | chlamydia, gonorrhea | Urethritis in a young man; testing; partner treatment | Mr. Jordan Pierce, 22 M, #8d5524, buzz #141414 | planned |
 | fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | planned |

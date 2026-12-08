@@ -1,0 +1,658 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-asthma-01",
+  "status": "draft",
+  "title": "Life-threatening asthma attack in a tiring young woman",
+  "rotation": "im",
+  "guideline": "GINA Global Strategy for Asthma Management and Prevention (2025); NAEPP Asthma Guidelines Focused Update (2020)",
+  "topics": [
+    {
+      "topicId": "asthma",
+      "name": "Severe asthma exacerbation: signs of severity, oxygen, albuterol with ipratropium, systemic steroids, IV magnesium",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "A normal or rising PaCO2 during an asthma attack means fatigue and impending respiratory failure",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypercapnic-respiratory-failure",
+      "name": "When to intubate in asthma; why noninvasive ventilation is not for drowsy patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "positive-pressure-ventilation",
+      "name": "Dynamic hyperinflation (auto-PEEP) after intubation; slow rate, long exhalation, permissive hypercapnia",
+      "level": "step2"
+    },
+    {
+      "topicId": "tension-pneumothorax",
+      "name": "Tension pneumothorax vs trapped air after intubation",
+      "level": "step2"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "Serial gases: acute respiratory alkalosis turning into acute respiratory acidosis",
+      "level": "step1"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Long-term control: ICS-formoterol maintenance and reliever therapy; no albuterol-only or LABA-only treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta2-adrenergic-agonists",
+      "name": "Albuterol side effects: hypokalemia, tremor and tachycardia through beta2 receptors",
+      "level": "step1"
+    },
+    {
+      "topicId": "allergic-bronchopulmonary-aspergillosis",
+      "name": "ABPA: asthma with very high IgE, eosinophilia and central bronchiectasis; confirm Aspergillus sensitization",
+      "level": "step2"
+    },
+    {
+      "topicId": "eosinophilic-granulomatosis-with-polyangiitis",
+      "name": "EGPA as a lookalike of asthma with eosinophilia",
+      "level": "step2"
+    },
+    {
+      "topicId": "aspirin-exacerbated-respiratory-disease",
+      "name": "Aspirin-exacerbated respiratory disease: COX-1 inhibition shifts arachidonic acid toward leukotrienes",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Keisha Thompson",
+    "age": 27,
+    "sex": "F",
+    "weightKg": 70,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Can't... get air. Inhaler... stopped working.",
+    "afterEncounter": "Thank you for staying with me that night. I'm not stopping the daily inhaler again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 27-year-old woman is brought to the emergency department by her sister because of shortness of breath that has worsened since last night. She has had asthma since childhood. Five days ago she developed a runny nose and cough; several children in the preschool class she teaches have had colds. Since then she has used her albuterol inhaler every 1-2 hours, and overnight it stopped helping. She could not lie down to sleep.",
+      "A year ago she was prescribed a daily inhaled corticosteroid, but she stopped it after a few months because she felt well and the refills were expensive. Since then she has used only albuterol, about 2 canisters a month, with daytime symptoms most days and night waking about once a week. She has been to the emergency department twice this year, and at age 19 she was admitted to the intensive care unit for asthma but was not intubated. She does not smoke or vape and takes no other medicines. She has no known drug allergies and no pets. Her last menstrual period was 2 weeks ago.",
+      "She is too breathless to blow into a peak flow meter."
+    ],
+    "exam": {
+      "general": "Sitting upright and leaning forward with her hands on her knees. Speaks in 2-3 word phrases. Using her neck and chest wall muscles to breathe. Anxious and sweating.",
+      "heent": "Clear nasal discharge. No stridor. No lip or tongue swelling.",
+      "cardio": "Tachycardic, regular rhythm. Systolic blood pressure falls 18 mm Hg with inspiration (pulsus paradoxus).",
+      "pulm": "Loud wheezes in both lungs during expiration and inspiration, with a long expiratory phase. Air entry reduced but equal on both sides. Trachea midline.",
+      "skin": "No hives or rash.",
+      "neuro": "Alert and oriented."
+    },
+    "vitals": {
+      "temp": 37.6,
+      "hr": 124,
+      "bp": "134/82",
+      "rr": 32,
+      "spo2": 89,
+      "weight": 70
+    },
+    "findings": [
+      "tachypnea",
+      "diaphoresis"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-initial-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "text": "Arterial blood gas before any treatment is given",
+          "why": "Treatment of a severe attack must not wait for tests. A blood gas is worth checking if she does not respond to the first hour of treatment or gets worse, but the first step is to open her airways and correct her oxygen."
+        },
+        {
+          "text": "Oxygen, nebulized albuterol, and oral montelukast",
+          "why": "Oxygen and albuterol are right, but montelukast has no role in treating an acute attack, and this plan leaves out the systemic corticosteroid, which speeds recovery and prevents relapse, and the ipratropium that helps in a severe attack."
+        },
+        {
+          "text": "Oxygen, nebulized albuterol with ipratropium, and a systemic corticosteroid",
+          "correct": true,
+          "why": "She has a severe attack: talking in phrases, respiratory rate over 30, heart rate over 120, oxygen saturation under 90% and use of accessory muscles. Give controlled oxygen to an SpO2 of 93-95%, albuterol repeatedly (every 20 minutes for the first hour, or continuously), and add ipratropium, which lowers the chance of admission in severe attacks. Give a systemic corticosteroid within the first hour (oral prednisone 40-50 mg, or IV methylprednisolone if she cannot swallow). Steroids take hours to act, but they speed recovery and prevent relapse."
+        },
+        {
+          "text": "Oral prednisone alone, then reassess in 4 hours",
+          "why": "Corticosteroids are essential, but their effect starts after several hours. She needs a fast-acting bronchodilator now, with the steroid given at the same time."
+        },
+        {
+          "text": "Rapid sequence intubation and mechanical ventilation",
+          "why": "She is alert, protecting her airway and her oxygen level can be corrected. Intubating an asthmatic is risky (trapped air, low blood pressure, pneumothorax) and is reserved for patients who are tiring, drowsy or failing despite full treatment."
+        }
+      ],
+      "keyPoint": "Severe asthma attack: controlled oxygen to SpO2 93-95%, repeated inhaled albuterol plus ipratropium, and a systemic corticosteroid within the first hour. Do not delay treatment for tests.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "She has received oxygen, three back-to-back nebulizers of albuterol with ipratropium, and methylprednisolone 60 mg IV because she was too breathless to swallow pills. She now speaks in short sentences and her hands shake. She can blow a peak flow of 150 L/min, about 33% of her predicted value. A urine pregnancy test is negative.",
+          "Because her response is only partial, blood tests, an arterial gas, an ECG and a portable chest x-ray have been done. Albuterol continues by nebulizer."
+        ],
+        "vitals": {
+          "hr": 130,
+          "rr": 28,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Still using neck muscles to breathe. Speaks in short sentences. Fine tremor of both hands.",
+          "pulm": "Wheezes in both lungs with a long expiratory phase. Air entry still reduced, equal on both sides."
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (2 L nasal cannula)",
+            "values": {
+              "abg-ph": 7.47,
+              "abg-pco2": 31,
+              "abg-po2": 78,
+              "abg-hco3": 22,
+              "abg-sao2": 95
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.1,
+              "cl": 105,
+              "hco3": 22,
+              "bun": 10,
+              "cr": 0.7,
+              "glu": 168,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 2,
+              "lactate": 2.4
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.4,
+              "hgb": 13.1,
+              "hct": 39,
+              "plt": 286,
+              "neut": 74,
+              "lymph": 16,
+              "eos": 6
+            }
+          },
+          {
+            "title": "Respiratory viral panel",
+            "values": {
+              "rvp": "Rhinovirus/enterovirus detected"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 128. Normal axis and intervals. No ST-segment or T-wave changes."
+          },
+          {
+            "id": "cxr",
+            "result": "Hyperinflated lungs with flattened diaphragms. No pneumothorax, pneumomediastinum or consolidation. Normal heart size."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "tremor",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-magnesium",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "In addition to continued nebulized albuterol, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous aminophylline infusion",
+          "why": "Aminophylline adds little to inhaled bronchodilators and has a narrow safety margin: nausea, arrhythmias and seizures. Current guidelines advise against it in acute asthma."
+        },
+        {
+          "text": "Intravenous ceftriaxone and azithromycin",
+          "why": "Her trigger is a virus (rhinovirus), she has no fever, purulent sputum or consolidation on the x-ray, and her white count is explained by stress and steroids. Antibiotics are given in asthma attacks only when there is clear evidence of bacterial infection."
+        },
+        {
+          "text": "Intravenous lorazepam to ease her anxiety",
+          "why": "Her anxiety comes from air hunger. Sedatives blunt the drive to breathe and can tip a tiring asthmatic into respiratory arrest. They are contraindicated outside of intubation.",
+          "harmful": true
+        },
+        {
+          "text": "Chest physiotherapy and incentive spirometry",
+          "why": "Chest physiotherapy does not help in an acute attack and can make bronchospasm worse. It has a place in diseases with heavy sputum, such as cystic fibrosis or bronchiectasis."
+        },
+        {
+          "text": "Intravenous magnesium sulfate, 2 g over 20 minutes",
+          "correct": true,
+          "why": "After an hour of albuterol, ipratropium and steroids, her peak flow is still about a third of predicted and she is still using accessory muscles. A single dose of IV magnesium sulfate is recommended for adults with a severe attack who respond poorly to initial treatment; it reduces admissions in this group. Magnesium blocks calcium entry into airway smooth muscle, causing relaxation. Watch for flushing and low blood pressure. She also needs an ICU bed."
+        }
+      ],
+      "keyPoint": "Severe attack still poorly controlled after an hour of albuterol, ipratropium and a systemic steroid: add one dose of IV magnesium sulfate (2 g over 20 minutes) and arrange ICU care.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "Magnesium sulfate has run in, albuterol continues by nebulizer, and potassium chloride has been added to her IV fluids.",
+          "The nurse calls you back to the bedside and says she seems calmer. She is now lying back with her eyes closed. She opens them when you speak to her and answers with single words: \"So... tired.\" Her breathing is slower and the wheezing is much quieter."
+        ],
+        "vitals": {
+          "hr": 132,
+          "bp": "128/76",
+          "rr": 22,
+          "spo2": 90,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "general": "Lying back with eyes closed. Can no longer speak in sentences.",
+          "cardio": "Tachycardic, regular. Pulsus paradoxus now 8 mm Hg.",
+          "pulm": "Faint wheezes; very little air moving in either lung. Breath sounds equal on both sides. Trachea midline. The chest barely moves with each breath.",
+          "neuro": "Drowsy; opens eyes to voice, then drifts off. Moves all limbs. Knee reflexes present and normal."
+        },
+        "findings": [
+          "drowsy",
+          "diaphoresis",
+          "tremor",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-blood-gas",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Repeat peak expiratory flow measurement",
+          "why": "Peak flow depends on effort. A drowsy patient cannot give a valid blow, and a low number would not tell you whether she is still clearing carbon dioxide."
+        },
+        {
+          "text": "Arterial blood gas analysis",
+          "correct": true,
+          "why": "Drowsiness, a quieter chest and slower breathing in a patient who does not feel better are signs of exhaustion, not recovery. The arterial gas shows her PaCO2 and pH, which measure how well she is ventilating. A smaller pulsus paradoxus can mislead in the same way: tired muscles make smaller swings in chest pressure. Pulse oximetry only measures oxygenation and can look acceptable on supplemental oxygen while carbon dioxide climbs. The gas takes minutes at the bedside; a patient who stops breathing or cannot protect her airway is intubated without waiting for it."
+        },
+        {
+          "text": "Serum magnesium concentration",
+          "why": "A single 2 g dose in someone with normal kidneys raises magnesium only slightly. Magnesium toxicity causes loss of tendon reflexes before it causes drowsiness or weak breathing, and her knee reflexes are normal."
+        },
+        {
+          "text": "CT pulmonary angiography",
+          "why": "Nothing points to a pulmonary embolism: her attack has an obvious viral trigger and typical findings. Sending a tiring patient to the scanner would also be unsafe."
+        },
+        {
+          "text": "Repeat portable chest x-ray",
+          "why": "A pneumothorax usually causes sudden worsening with one-sided loss of breath sounds or a shifted trachea. Her breath sounds are equal, her trachea is midline and her x-ray an hour ago was clear. The urgent question is whether she is still ventilating."
+        }
+      ],
+      "keyPoint": "In a severe asthma attack, drowsiness, a quiet chest and slowing breathing without real improvement mean exhaustion. Check an arterial gas for PaCO2; pulse oximetry does not measure ventilation.",
+      "reveal": {
+        "at": "Hour 2",
+        "text": [
+          "The arterial gas is back within minutes. Compare it with her gas from an hour ago in the chart."
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas (4 L nasal cannula)",
+            "values": {
+              "abg-ph": 7.32,
+              "abg-pco2": 48,
+              "abg-po2": 60,
+              "abg-hco3": 24,
+              "abg-sao2": 90
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-normal-pco2",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following best explains the change in her condition?",
+      "options": [
+        {
+          "text": "Easing bronchospasm as treatment takes effect",
+          "why": "Real improvement looks different: easier breathing, louder air movement as the airways open, longer sentences, a rising peak flow and a patient who is more alert. Her chest is quiet because little air is moving, and her PaCO2 has risen from 31 to 48 mm Hg."
+        },
+        {
+          "text": "Hypokalemic weakness of the breathing muscles",
+          "why": "Her potassium was 3.1 and is being replaced. Muscle weakness from hypokalemia usually needs a potassium well under 2.5 and affects the limbs too; she moves all her limbs. It would not explain drowsiness."
+        },
+        {
+          "text": "Loss of hypoxic drive from supplemental oxygen",
+          "why": "Oxygen-induced carbon dioxide rise is a concern in people who retain carbon dioxide chronically, such as some patients with severe COPD. She has no chronic hypercapnia (her bicarbonate was normal), and she is on only 4 L with an SpO2 of 90%."
+        },
+        {
+          "text": "Respiratory muscle fatigue with impending failure",
+          "correct": true,
+          "why": "Early in an attack, air hunger drives fast breathing that pushes PaCO2 below normal: hers was 31 an hour ago (acute respiratory alkalosis). A PaCO2 back in the normal-to-high range (48) while the attack is still severe means her breathing muscles are tiring and she can no longer move enough air. The pH of 7.32 with a bicarbonate that has barely changed shows an acute respiratory acidosis. With drowsiness, a quiet chest and a falling respiratory rate, this is a life-threatening attack; respiratory arrest can follow quickly."
+        },
+        {
+          "text": "Settling of anxiety-driven hyperventilation",
+          "why": "If she had been over-breathing from anxiety and was now calming down, her PaCO2 would drift back toward normal while she became more comfortable and alert. She is less alert, her chest is quiet and her PaCO2 is above normal: she is failing, not settling."
+        }
+      ],
+      "keyPoint": "During an asthma attack the PaCO2 should be low. A normal or rising PaCO2 means the patient is tiring and close to respiratory failure; with drowsiness or a quiet chest it is life-threatening.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Hour 2",
+        "text": [
+          "The attending and the intensive care team come to the bedside. Her breaths are getting shallower. She opens her eyes only when called loudly by name and does not follow commands. Her cough is weak and secretions are pooling in her mouth."
+        ],
+        "vitals": {
+          "hr": 136,
+          "rr": 18,
+          "spo2": 88
+        },
+        "exam": {
+          "neuro": "Opens eyes only to a loud voice. Does not answer questions or follow commands. Weak cough; secretions pooling in the mouth."
+        },
+        "findings": [
+          "drowsy",
+          "diaphoresis",
+          "tremor",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-intubation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypercapnic-respiratory-failure",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Endotracheal intubation with rapid sequence induction",
+          "correct": true,
+          "why": "Indications to intubate in asthma include a falling level of consciousness, exhaustion, a rising PaCO2 despite full treatment, and respiratory arrest; she has the first three. Intubation should be done by the most experienced operator available, with a large tube to lower airway resistance. Ketamine is a good induction drug because it dilates the bronchi and supports blood pressure. Give IV fluid first, since positive pressure can drop the blood pressure."
+        },
+        {
+          "text": "Noninvasive positive pressure ventilation (BiPAP)",
+          "why": "Noninvasive ventilation has strong evidence in COPD with hypercapnia, where it can be tried even in a somewhat drowsy patient whose sleepiness comes from carbon dioxide. In asthma the evidence is weak, and she is getting worse despite maximal treatment. She cannot follow commands, her cough is weak and secretions are pooling, so she cannot protect her airway or work with a mask. A trial would only delay intubation."
+        },
+        {
+          "text": "High-flow nasal cannula oxygen",
+          "why": "High-flow oxygen improves oxygenation but does not fix failing ventilation. Her problem is that she can no longer move enough air to clear carbon dioxide."
+        },
+        {
+          "text": "Continue current treatment and repeat the gas in 1 hour",
+          "why": "She is drowsy, her breathing is slowing and her PaCO2 is rising despite maximal medical treatment. Waiting risks a respiratory arrest, which carries a high risk of death and brain injury.",
+          "harmful": true
+        },
+        {
+          "text": "Albuterol nebulized with heliox",
+          "why": "A helium-oxygen mix flows more easily through narrowed airways and is sometimes used to drive nebulizers, but the evidence is weak and it is not routine. It does not treat exhaustion or a falling level of consciousness, and it must not delay intubation."
+        }
+      ],
+      "keyPoint": "Asthma attack with drowsiness, exhaustion or a rising PaCO2 despite full treatment: intubate. Noninvasive ventilation is only for alert, cooperative patients and must not delay intubation.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "After a fluid bolus, the most experienced airway operator intubates her using ketamine and rocuronium and a large endotracheal tube. Tube position is confirmed by end-tidal carbon dioxide and equal breath sounds.",
+          "While the ventilator is being set up, she is ventilated by hand with a bag at about 30 breaths per minute. Within 3 minutes her blood pressure falls, and the bag becomes stiff and hard to squeeze."
+        ],
+        "vitals": {
+          "hr": 142,
+          "bp": "78/46",
+          "rr": 30,
+          "spo2": 87,
+          "o2": "Bag ventilation via endotracheal tube, 100% oxygen"
+        },
+        "exam": {
+          "general": "Sedated and paralyzed.",
+          "cardio": "Tachycardic. Neck veins distended. Weak radial pulses.",
+          "pulm": "Chest looks overinflated and barely falls between breaths. Breath sounds quiet but equal on both sides. Trachea midline.",
+          "neuro": "Sedated."
+        },
+        "findings": [
+          "endotracheal-tube",
+          "jvd",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-auto-peep",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "positive-pressure-ventilation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Needle decompression of the chest",
+          "why": "A tension pneumothorax is the main lookalike, but it usually gives one-sided absent breath sounds and a shifted trachea. Her signs are equal on both sides and the bag was being squeezed too fast. A needle placed into an overinflated lung without good reason can itself cause a pneumothorax. Consider it if the pressure does not recover once she exhales.",
+          "harmful": true
+        },
+        {
+          "text": "Bag faster to clear the carbon dioxide",
+          "why": "Faster breaths leave even less time to breathe out, trapping more air and lowering the blood pressure further. This can end in cardiac arrest with no pulse.",
+          "harmful": true
+        },
+        {
+          "text": "Disconnect the bag briefly to let her exhale fully",
+          "correct": true,
+          "why": "This is dynamic hyperinflation (auto-PEEP). Her narrowed airways empty slowly, so with fast breaths each one starts before the last has been breathed out. Trapped air raises the pressure inside the chest, squeezes the great veins and cuts venous return: low blood pressure, distended neck veins and a stiff bag. Disconnecting for 20-30 seconds (gentle pressure on the chest can help) lets the lungs empty. Then ventilate slowly: low rate, small tidal volume, fast inspiratory flow and a long expiratory time, accepting a higher PaCO2 (permissive hypercapnia) as long as the pH stays above about 7.2."
+        },
+        {
+          "text": "Start a norepinephrine infusion",
+          "why": "A vasopressor may be needed if the pressure stays low after the trapped air is released, but it does not treat the cause. Releasing the trapped air often restores the blood pressure within a minute."
+        },
+        {
+          "text": "CT angiography of the chest",
+          "why": "She is hypotensive and cannot leave the bedside, and the cause is found by watching what happens when she exhales, not by imaging."
+        }
+      ],
+      "keyPoint": "Hypotension right after intubating an asthmatic, with a stiff bag and equal breath sounds, is trapped air (auto-PEEP). Disconnect and let the lungs empty, then ventilate slowly with a long exhalation and accept a higher PaCO2.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "When the bag was disconnected, a long rush of air came out of the tube and within a minute her blood pressure rose to 116/70. A chest x-ray showed no pneumothorax. In the intensive care unit she was ventilated at a slow rate with a long time to exhale, and a PaCO2 in the high 50s was accepted while her pH stayed above 7.2. She continued nebulized albuterol and IV methylprednisolone.",
+          "Her airways opened over the next day and she was extubated on day 2. She moved to the medicine floor on day 3 and was switched to oral prednisone. Today she walks the hallway without stopping, slept through the night, and her peak flow is 370 L/min, about 82% of predicted. She is asking when she can go home."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 84,
+          "bp": "116/72",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, speaking in full sentences.",
+          "cardio": "Regular rate and rhythm. Neck veins normal.",
+          "pulm": "A few faint wheezes at the end of expiration. Good air movement on both sides.",
+          "neuro": "Alert and oriented."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-controller",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "She will finish her course of oral prednisone at home. Before this attack she had symptoms most days and woke at night with asthma about once a week. Which of the following is the most appropriate long-term treatment?",
+      "options": [
+        {
+          "text": "Albuterol as needed only, as she used before",
+          "why": "Albuterol alone treats symptoms but not the airway inflammation. Relying on it without an inhaled corticosteroid raises the risk of severe and fatal attacks, which is exactly what happened to her. Current guidelines do not recommend albuterol-only treatment for adults with asthma.",
+          "harmful": true
+        },
+        {
+          "text": "Salmeterol twice daily and albuterol as needed",
+          "why": "A long-acting beta2-agonist used without an inhaled corticosteroid masks worsening inflammation and increases the risk of life-threatening and fatal attacks. A LABA is only ever given together with an inhaled corticosteroid.",
+          "harmful": true
+        },
+        {
+          "text": "Budesonide-formoterol only when symptoms occur",
+          "why": "As-needed low-dose budesonide-formoterol alone is for mild asthma (symptoms less than most days). She had symptoms most days, weekly night waking and a near-fatal attack, so she needs daily maintenance as well."
+        },
+        {
+          "text": "Budesonide-formoterol twice daily and as needed",
+          "correct": true,
+          "why": "Maintenance-and-reliever therapy (MART, also called SMART) with an inhaled corticosteroid plus formoterol is the preferred treatment for asthma at her level in both GINA and NAEPP. Formoterol acts within minutes, so the same inhaler relieves symptoms, and every reliever puff also delivers corticosteroid. After a severe attack the dose is stepped up (medium-dose maintenance). In adults the total is up to 12 inhalations a day. She has several risk factors for fatal asthma: a past ICU admission, now a second one with intubation, 2 emergency visits this year, more than 1 albuterol canister a month, and stopping her inhaled corticosteroid. Pair it with a written action plan, a check of inhaler technique, help with cost, and review within 1 week."
+        },
+        {
+          "text": "Montelukast daily and albuterol as needed",
+          "why": "Montelukast controls asthma less well than an inhaled corticosteroid and carries a boxed warning for neuropsychiatric effects. It is an add-on or alternative, not the right choice after a near-fatal attack."
+        }
+      ],
+      "keyPoint": "Adults with asthma should not be treated with albuterol alone. With symptoms most days or after a severe attack, use an inhaled corticosteroid-formoterol inhaler as daily maintenance and as the reliever. Never give a LABA without an inhaled corticosteroid.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 5",
+        "text": [
+          "She will finish 7 days of prednisone in total; a course this short needs no taper. Before she leaves, you watch her use the new inhaler and correct her technique. She goes home with a written asthma action plan that tells her how many reliever puffs a day are too many and when to come back. A social worker helps her find a lower-cost version of the inhaler, and she will see her primary care doctor within a week and a lung specialist after that, given two ICU admissions.",
+          "She is up to date on vaccines except this season's influenza vaccine, which she receives before discharge."
+        ],
+        "vitals": {
+          "hr": 80,
+          "spo2": 98
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Thompson's case to Dr. Hale: a 27-year-old preschool teacher using only albuterol, with a viral-triggered asthma attack that became life-threatening, the rising PaCO2 that led to intubation, the trapped air after intubation, and the inhaler she goes home on.",
+    "questions": [
+      {
+        "id": "p1-albuterol-potassium",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "beta2-adrenergic-agonists",
+        "lead": "Her potassium was 3.1 an hour after she arrived, and her hands were shaking.",
+        "ask": "Which of the following best explains the fall in her serum potassium?",
+        "options": [
+          {
+            "text": "Mineralocorticoid effect of methylprednisolone",
+            "why": "Methylprednisolone has very little mineralocorticoid activity, and steroid-related potassium loss in the urine takes days, not an hour."
+          },
+          {
+            "text": "Beta2-receptor stimulation of the Na+/K+-ATPase",
+            "correct": true,
+            "why": "Albuterol acts on beta2 receptors (Gs, rising cAMP), which increases Na+/K+-ATPase activity, mostly in skeletal muscle, and moves potassium into cells; it also raises insulin release. Total-body potassium does not change and the effect wears off. The same shift is why nebulized albuterol is used to treat hyperkalemia. Beta2 receptors on skeletal muscle also explain her tremor, and beta agonists cause tachycardia, high glucose and mild lactate rise."
+          },
+          {
+            "text": "Renal potassium wasting caused by ipratropium",
+            "why": "Ipratropium is an inhaled antimuscarinic that is barely absorbed. Its side effects are dry mouth and, rarely, urinary retention or raised eye pressure, not potassium loss."
+          },
+          {
+            "text": "Intracellular shift caused by respiratory alkalosis",
+            "why": "Alkalosis does move a little potassium into cells, but a respiratory alkalosis with a pH of 7.47 accounts for only a small drop. Repeated high-dose albuterol is the main cause."
+          },
+          {
+            "text": "Hypomagnesemia from poor oral intake",
+            "why": "Low magnesium makes potassium hard to replace, but her magnesium was normal at 2.0 mg/dL."
+          }
+        ],
+        "keyPoint": "Beta2-agonists shift potassium into cells by stimulating the Na+/K+-ATPase: watch for hypokalemia and tremor with repeated albuterol, and use the same effect to lower a high potassium."
+      },
+      {
+        "id": "p2-abpa",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "allergic-bronchopulmonary-aspergillosis",
+        "lead": "Her eosinophils were slightly high. Here is a patient whose asthma came with much more.",
+        "ask": "A 34-year-old man with asthma since childhood has had 6 months of worsening wheeze despite a daily inhaler, and he coughs up brown plugs of mucus. He has needed oral steroids three times this year. His eosinophil count is 1,400/uL and total IgE is 2,600 IU/mL. Chest CT shows dilated central bronchi filled with mucus. Which of the following tests is most likely to confirm the diagnosis?",
+        "options": [
+          {
+            "text": "Stool examination for ova and parasites",
+            "why": "Strongyloides can cause eosinophilia and passing lung infiltrates, usually after time in an endemic area. Brown mucus plugs, central bronchiectasis and a very high IgE in a person with asthma point to a fungal allergy instead."
+          },
+          {
+            "text": "Antineutrophil cytoplasmic antibodies",
+            "why": "Eosinophilic granulomatosis with polyangiitis also combines asthma and eosinophilia, but it adds vasculitis: sinus disease, nerve damage (such as foot drop), skin lesions or kidney involvement. ANCA is positive in only about 40%. He has none of these features."
+          },
+          {
+            "text": "Sweat chloride test",
+            "why": "Cystic fibrosis causes bronchiectasis and can also be complicated by this fungal allergy. But he is an adult with only asthma, no recurrent infections and no pancreatic or fertility problems, so cystic fibrosis is unlikely and a sweat test would not confirm the diagnosis."
+          },
+          {
+            "text": "Transbronchial lung biopsy",
+            "why": "The diagnosis is made with blood or skin tests plus imaging. A biopsy is invasive and is not needed."
+          },
+          {
+            "text": "Aspergillus skin test or Aspergillus-specific IgE",
+            "correct": true,
+            "why": "This is allergic bronchopulmonary aspergillosis: an allergic (type I and type III) reaction to Aspergillus fumigatus growing in the airways of people with asthma or cystic fibrosis. Diagnosis needs proof of sensitization to Aspergillus (immediate skin test reaction or raised Aspergillus-specific IgE) plus a total IgE of 500 IU/mL or more, supported by Aspergillus IgG, eosinophilia and typical imaging (central bronchiectasis, mucus plugs, fleeting infiltrates). Treat with oral corticosteroids or itraconazole; biologics can spare steroids."
+          }
+        ],
+        "keyPoint": "Poorly controlled asthma with brown mucus plugs, very high IgE, eosinophilia and central bronchiectasis suggests ABPA: confirm Aspergillus sensitization with a skin test or Aspergillus-specific IgE; treat with steroids or itraconazole."
+      },
+      {
+        "id": "p3-aerd",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "aspirin-exacerbated-respiratory-disease",
+        "lead": "Last one, about a drug trigger she should know about.",
+        "ask": "A 41-year-old woman with asthma and recurrent nasal polyps develops wheezing, nasal congestion and facial flushing within an hour of taking ibuprofen for back pain. Which of the following best explains her reaction?",
+        "options": [
+          {
+            "text": "Shunting of arachidonic acid toward leukotriene production",
+            "correct": true,
+            "why": "This is aspirin-exacerbated respiratory disease: asthma, nasal polyps and reactions to aspirin and other NSAIDs. Blocking COX-1 lowers prostaglandin E2, which normally restrains mast cells and 5-lipoxygenase, so the arachidonic acid pathway shifts toward cysteinyl leukotrienes (LTC4, LTD4, LTE4), causing bronchospasm and nasal congestion. Patients react to any strong COX-1 inhibitor; selective COX-2 inhibitors are usually tolerated. Management: avoid NSAIDs or undergo aspirin desensitization; leukotriene modifiers (montelukast, zileuton) help."
+          },
+          {
+            "text": "IgE antibodies against ibuprofen bound to mast cells",
+            "why": "The reaction is not IgE-mediated: it happens with any COX-1 inhibitor regardless of chemical structure, without prior sensitization."
+          },
+          {
+            "text": "Direct release of histamine from mast cells",
+            "why": "Direct, non-IgE mast cell release is how vancomycin infusion reaction, opioids and some contrast reactions work. NSAIDs act through the COX enzymes."
+          },
+          {
+            "text": "Blockade of beta2-adrenergic receptors in the airways",
+            "why": "That is how nonselective beta blockers (and to a lesser degree selective ones) trigger bronchospasm in asthma. Ibuprofen has no effect on adrenergic receptors."
+          },
+          {
+            "text": "Accumulation of bradykinin in the airways",
+            "why": "Bradykinin build-up from ACE inhibitors causes dry cough and angioedema. It does not explain an NSAID-triggered asthma attack with nasal symptoms."
+          }
+        ],
+        "keyPoint": "Asthma + nasal polyps + reaction to aspirin or NSAIDs = aspirin-exacerbated respiratory disease: COX-1 inhibition shifts arachidonic acid to leukotrienes. Avoid NSAIDs; leukotriene modifiers and aspirin desensitization help."
+      }
+    ]
+  }
+}

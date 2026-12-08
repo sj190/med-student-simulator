@@ -1,0 +1,773 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-aaa-01",
+  "status": "draft",
+  "title": "Ruptured abdominal aortic aneurysm in a smoker who was never screened",
+  "rotation": "surgery",
+  "guideline": "Society for Vascular Surgery practice guidelines on the care of patients with an abdominal aortic aneurysm (2018); USPSTF recommendation on screening for abdominal aortic aneurysm (2019); ACG clinical guideline on colon ischemia (2015); 2022 ACC/AHA guideline for the diagnosis and management of aortic disease",
+  "topics": [
+    {
+      "topicId": "abdominal-aortic-aneurysm",
+      "name": "Ruptured AAA: the classic triad, bedside ultrasound vs CT angiography, open vs endovascular repair",
+      "level": "step2"
+    },
+    {
+      "topicId": "abdominal-aortic-aneurysm",
+      "name": "AAA screening (USPSTF), surveillance intervals and size thresholds for repair",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Permissive hypotension and balanced blood product resuscitation (massive transfusion protocol)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Hemodynamics of hemorrhagic shock compared with cardiogenic, obstructive, septic and neurogenic shock",
+      "level": "step1"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "Ruptured AAA mistaken for renal colic",
+      "level": "step2"
+    },
+    {
+      "topicId": "transfusion-reactions",
+      "name": "Citrate toxicity: low ionized calcium during massive transfusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "ischemic-colitis",
+      "name": "Ischemic colitis after aortic aneurysm repair: diagnosis by flexible sigmoidoscopy",
+      "level": "step2"
+    },
+    {
+      "topicId": "abdominal-aorta-branches",
+      "name": "Inferior mesenteric artery supply to the left colon; watershed areas",
+      "level": "step1"
+    },
+    {
+      "topicId": "aortic-dissection",
+      "name": "Uncomplicated type B aortic dissection: IV beta-blocker first",
+      "level": "step2"
+    },
+    {
+      "topicId": "tobacco-use-disorder",
+      "name": "Varenicline and the other smoking cessation drugs",
+      "level": "step1"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Tertiary syphilis aortitis (vasa vasorum endarteritis) vs atherosclerotic AAA vs cystic medial degeneration",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Earl Simmons",
+    "age": 74,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "buzz",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Something tore in my back when I lifted that bag. I got so dizzy I had to sit down on the garage floor.",
+    "afterEncounter": "Tell my brother to get that scan. I should have gotten mine."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 74-year-old man is brought to the emergency department by ambulance 70 minutes after sudden, severe pain in his lower back and left flank. He was lifting a 40-pound bag of water-softener salt in his garage when the pain started. It spreads into his left groin. He became lightheaded and nearly fainted, and his wife called 911.",
+      "He is a retired long-haul truck driver. He has hypertension and high cholesterol and takes amlodipine, lisinopril and atorvastatin. He has smoked about a pack a day since he was 18 and still smokes half a pack a day. His father died suddenly at 71 of what the family was told was 'a burst artery in his belly.' His doctor ordered an ultrasound of his abdomen when he turned 66, but he never scheduled it."
+    ],
+    "exam": {
+      "general": "Pale, sweaty and anxious. Lying still and holding his left side. Alert and oriented.",
+      "heent": "Mucous membranes slightly dry.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs. Capillary refill 4 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Mildly distended. A tender, pulsatile mass is felt just above and to the left of the umbilicus. No guarding or rebound.",
+      "extremities": "Feet cool. Femoral pulses weak but present and equal; pedal pulses faint on both sides.",
+      "skin": "Cool and clammy. No bruising of the flanks."
+    },
+    "vitals": {
+      "temp": 36.3,
+      "hr": 116,
+      "bp": "88/56",
+      "rr": 22,
+      "spo2": 96,
+      "weight": 82
+    },
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "abdominal-aortic-aneurysm",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Obstructing stone in the left ureter",
+          "why": "A ureteral stone also causes sudden flank pain that spreads to the groin, and it is the most common wrong first diagnosis in ruptured aneurysms. But a stone does not cause shock or a pulsatile abdominal mass. In anyone over 60 with what looks like a first episode of renal colic, check the aorta. Blood in the urine does not settle it, because it can occur with an aneurysm pressing on the ureter."
+        },
+        {
+          "text": "Acute aortic dissection",
+          "why": "Dissection causes sudden tearing pain, usually in the chest and between the shoulder blades, often with a pulse or blood pressure difference between the arms. It does not produce a large pulsatile abdominal mass, and his pain began low in the back and flank."
+        },
+        {
+          "text": "Ruptured abdominal aortic aneurysm",
+          "correct": true,
+          "why": "He has the classic triad: sudden back, flank or abdominal pain; hypotension; and a pulsatile abdominal mass. He also has the main risk factors: older man, current smoker, hypertension, and a father who likely died of a rupture. Most ruptures bleed into the left retroperitoneum, where the surrounding tissue briefly holds the blood in. That is why he reached the hospital alive, and why he can collapse at any moment."
+        },
+        {
+          "text": "Perforated peptic ulcer",
+          "why": "A perforation causes sudden severe upper abdominal pain that spreads over the whole abdomen, with a rigid abdomen from peritonitis. His abdomen has no guarding or rebound, and a perforation does not create a pulsatile mass."
+        },
+        {
+          "text": "Acute mesenteric ischemia",
+          "why": "Mesenteric ischemia causes severe pain out of proportion to a soft exam, often in someone with atrial fibrillation or pain after meals. Shock comes late. It does not cause a pulsatile mass, and his rhythm is regular."
+        }
+      ],
+      "keyPoint": "Sudden back, flank or abdominal pain + hypotension + a pulsatile abdominal mass in an older smoker = ruptured AAA until proven otherwise. New 'renal colic' after age 60 should make you think of the aorta.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Min 10",
+        "text": [
+          "The resident pages the vascular surgeon and calls the blood bank. A second large-bore IV is placed and blood is sent for type and crossmatch, a blood count, chemistry, coagulation studies and lactate. While IV lines go in, the emergency physician holds an ultrasound probe on his abdomen for one minute, without moving him from the resuscitation bay. It confirms a large aneurysm, though ultrasound cannot reliably show bleeding behind the peritoneum.",
+          "He is still answering questions but more slowly, and says he feels cold. Emergency-release blood is in the department. The vascular surgeon is 10 minutes away and the hybrid operating room is being set up."
+        ],
+        "vitals": {
+          "hr": 128,
+          "bp": "76/48",
+          "rr": 26
+        },
+        "tests": [
+          {
+            "id": "us-aorta",
+            "result": "Infrarenal abdominal aortic aneurysm, 7.4 cm across, with a thick rim of mural thrombus. The retroperitoneum is poorly seen behind bowel gas. No free fluid in the peritoneal cavity."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 128. Normal axis and intervals. No ST elevation or depression."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.1,
+              "hgb": 11.2,
+              "hct": 34,
+              "plt": 196
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.6,
+              "cl": 105,
+              "hco3": 19,
+              "bun": 26,
+              "cr": 1.4,
+              "glu": 168,
+              "ca": 8.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 4.2
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.9,
+              "inr": 1.1,
+              "ptt": 31,
+              "fibrinogen": 260
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "dry-mucosa",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-resuscitation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Which of the following is the most appropriate next step in management while the operating room is prepared?",
+      "options": [
+        {
+          "text": "Infuse 2 L of crystalloid to bring his systolic pressure above 110 mm Hg",
+          "why": "Pushing the pressure back to normal before the aorta is controlled can blow off the clot that is holding the rupture closed. Large volumes of crystalloid also dilute clotting factors and platelets, cool the patient and worsen acidosis, which together make bleeding worse.",
+          "harmful": true
+        },
+        {
+          "text": "Start a labetalol infusion to lower the stress on the aortic wall",
+          "why": "Heart rate and blood pressure lowering is for aortic dissection, or for an intact aneurysm with severe hypertension. He is in hemorrhagic shock; blocking the fast heart rate that keeps him alive could cause cardiac arrest.",
+          "harmful": true
+        },
+        {
+          "text": "Obtain CT angiography of the abdomen before giving any blood",
+          "why": "CT angiography is the best test in a stable patient: it confirms the rupture and shows the anatomy needed to plan the repair. He is hypotensive and getting worse, the ultrasound has already shown the aneurysm, and the diagnosis is clinical. Sending him to the scanner without blood risks an arrest away from help. A quick CT angiogram is reasonable only once he responds to resuscitation, and only if it does not delay the operation.",
+          "harmful": true
+        },
+        {
+          "text": "Start norepinephrine to keep his mean arterial pressure above 65 mm Hg",
+          "why": "A vasopressor does not replace lost blood. Squeezing the vessels of an empty circulation worsens organ ischemia, and pushing the pressure up can restart bleeding. Shock from bleeding is treated by replacing blood and stopping the bleeding."
+        },
+        {
+          "text": "Transfuse blood and plasma, aiming for a systolic pressure of 70-90 mm Hg",
+          "correct": true,
+          "why": "This is permissive hypotension (hypotensive hemostasis): give just enough volume, as blood products, to keep him awake and perfusing, with a systolic pressure of about 70-90 mm Hg, until the aorta is clamped or blocked with a balloon. Activate the massive transfusion protocol, with red cells, plasma and platelets in about a 1:1:1 ratio, and limit crystalloid. Do not wait for crossmatched blood: uncrossmatched group O red cells and group AB (or low-titer group A) plasma are given right away. His hemoglobin of 11.2 is misleading: he is losing whole blood, so the concentration stays near normal until fluid shifts in or IV fluid dilutes it. Transfuse by his blood pressure, pulse and mental status, not by the first hemoglobin."
+        }
+      ],
+      "keyPoint": "Ruptured AAA in shock: no trip to the CT scanner. Give blood products in about a 1:1:1 ratio with permissive hypotension (systolic about 70-90 mm Hg while the patient stays alert), limit crystalloid, and go to the operating room. CT angiography only once the patient responds, and only if it does not delay repair.",
+      "reveal": {
+        "time": "25 minutes later",
+        "at": "Min 35",
+        "text": [
+          "The massive transfusion protocol is activated. He receives 2 units of uncrossmatched group O red cells and 2 units of plasma, then type-specific products. No more crystalloid is given. His systolic pressure now holds between 86 and 92 mm Hg and he is answering clearly.",
+          "Because he is now responding, the vascular surgeon gets a CT angiogram on the way into the hybrid operating room to plan the repair."
+        ],
+        "vitals": {
+          "hr": 112,
+          "bp": "90/58",
+          "rr": 22
+        },
+        "tests": [
+          {
+            "id": "cta-abd",
+            "result": "Infrarenal abdominal aortic aneurysm, 7.4 cm across, with contrast leaking from its left posterior wall into a large left retroperitoneal hematoma. The segment of normal aorta between the lowest renal artery and the aneurysm (the neck) is 6 mm long and angled about 75 degrees. Iliac arteries normal in size."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-bag"
+        ],
+        "labs": [
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "A, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-open-vs-evar",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "abdominal-aortic-aneurysm",
+      "ask": "Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "text": "Endovascular stent graft repair",
+          "why": "The SVS prefers endovascular repair for a ruptured aneurysm when the anatomy allows it, because it avoids opening the abdomen and can be done under local anesthesia. But the graft must seal against a neck of healthy aorta, usually at least 10-15 mm long and not sharply angled (angle under about 60 degrees). His neck is 6 mm long and angled about 75 degrees, so the graft would leak at the top and the rupture would keep bleeding."
+        },
+        {
+          "text": "Open surgical repair with a tube graft",
+          "correct": true,
+          "why": "A ruptured aneurysm needs repair now, and his anatomy rules out a stent graft, so he needs open repair. The surgeon opens the abdomen, gets control of the aorta above the aneurysm (with a neck this short, often above the renal arteries at first), opens the aneurysm sac and sews a graft inside it. His iliac arteries are normal, so a straight tube graft is enough. The abdomen is prepped and draped before anesthesia starts, because induction can drop his pressure sharply."
+        },
+        {
+          "text": "ICU admission with transfusion, then repair once he is stable",
+          "why": "A ruptured aneurysm does not settle down. The tissue holding the blood in the retroperitoneum gives way, and without repair almost every patient dies. Repair is an emergency, not a planned operation.",
+          "harmful": true
+        },
+        {
+          "text": "Cardiac stress testing before taking him to surgery",
+          "why": "Preoperative cardiac testing is for planned operations, when its result could change the plan. A ruptured aneurysm is an emergency: no test result would make waiting safer, and any delay can be fatal.",
+          "harmful": true
+        },
+        {
+          "text": "Aortobifemoral bypass graft",
+          "why": "A bifurcated graft down to the femoral arteries is used when the aneurysm extends into the iliac arteries or the iliacs are blocked (aortoiliac occlusive disease, with buttock and thigh claudication and weak femoral pulses). His iliac arteries are normal, so it would add groin incisions and operating time for no benefit; a straight tube graft is enough."
+        }
+      ],
+      "keyPoint": "Ruptured AAA needs emergency repair. Endovascular repair is preferred when the anatomy allows (a neck of healthy aorta usually at least 10-15 mm long and angled less than about 60 degrees); otherwise open repair.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Min 45",
+        "text": [
+          "He is moved onto the operating table for open repair. Anesthesia places an arterial line and a central venous line, and the abdomen is prepped and draped before he is put to sleep."
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-shock-hemodynamics",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Before transfusion began, which of the following best described his circulation? (SVR = systemic vascular resistance; CVP = central venous pressure; PCWP = pulmonary capillary wedge pressure)",
+      "options": [
+        {
+          "text": "Low cardiac output, high SVR, low CVP, low PCWP",
+          "correct": true,
+          "why": "Blood loss lowers venous return, so preload falls (low CVP and PCWP), and stroke volume and cardiac output fall with it. The baroreceptors in the carotid sinus and aortic arch fire less, which triggers a sympathetic surge: fast heart rate, arteriolar constriction (high SVR, pale cool sweaty skin) and venous constriction. Renin-angiotensin-aldosterone and ADH hold on to salt and water. Tissues extract more oxygen, so mixed venous oxygen falls and lactate rises."
+        },
+        {
+          "text": "Low cardiac output, high SVR, high CVP, high PCWP",
+          "why": "This is cardiogenic shock from left ventricular failure: the pump fails, so blood backs up and filling pressures rise, with crackles and distended neck veins. His filling pressures are low."
+        },
+        {
+          "text": "Low cardiac output, high SVR, high CVP, low PCWP",
+          "why": "This pattern means the right heart is failing or blocked before blood reaches the left heart, as with a massive pulmonary embolism or right ventricular infarction. He has no reason for high right-sided pressure."
+        },
+        {
+          "text": "High cardiac output, low SVR, low CVP, low PCWP",
+          "why": "This is early (warm) septic shock: the vessels dilate, SVR falls and the heart pumps more to compensate, with warm, flushed skin. His skin is cold and clammy."
+        },
+        {
+          "text": "Low cardiac output, low SVR, low CVP, low PCWP",
+          "why": "This is neurogenic shock after a high spinal cord injury: loss of sympathetic tone dilates the vessels and slows the heart, with warm, dry skin. He is tachycardic and vasoconstricted."
+        }
+      ],
+      "keyPoint": "Hemorrhagic (hypovolemic) shock: low preload (low CVP and PCWP), low cardiac output, and high SVR from sympathetic vasoconstriction. Cardiogenic shock has high filling pressures; distributive shock has a low SVR.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 5",
+        "text": [
+          "Because the neck was so short, the vascular surgeon clamped the aorta above the renal arteries, sewed the top end of a straight tube graft, then moved the clamp onto the graft below the renal arteries; the kidneys were without blood flow for about 20 minutes. The inferior mesenteric artery was tied off; the sigmoid colon looked pink at the end of the operation. He lost about 4.8 L of blood and received 10 units of red cells, 10 units of plasma and 2 doses of apheresis platelets, with 1 L of crystalloid.",
+          "He arrives in the surgical intensive care unit intubated and sedated. Over the last 30 minutes his blood pressure has drifted down, and the monitor shows a long QT interval. The dressing is dry and the abdomen is soft."
+        ],
+        "vitals": {
+          "temp": 36.1,
+          "hr": 104,
+          "bp": "84/50",
+          "rr": 16,
+          "spo2": 99,
+          "o2": "ventilator, 40% oxygen"
+        },
+        "exam": {
+          "general": "Intubated and sedated.",
+          "cardio": "Tachycardic, regular rhythm.",
+          "abdomen": "Midline dressing dry. Soft, not distended.",
+          "extremities": "Both feet warm, with Doppler signals over both pedal arteries.",
+          "neuro": "Sedated; moves all four limbs to stimulation."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 4.9,
+              "cl": 110,
+              "hco3": 20,
+              "bun": 27,
+              "cr": 1.5,
+              "glu": 186,
+              "ca": 7.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ica": 3.6,
+              "mg": 2,
+              "lactate": 2.9
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.8,
+              "hgb": 9.6,
+              "hct": 29,
+              "plt": 118
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 14.6,
+              "inr": 1.3,
+              "ptt": 33,
+              "fibrinogen": 215
+            }
+          },
+          {
+            "title": "Arterial blood gas",
+            "values": {
+              "abg-ph": 7.32,
+              "abg-pco2": 38,
+              "abg-po2": 148,
+              "abg-hco3": 19,
+              "abg-sao2": 99
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 104. QTc 520 ms, prolonged by a long, flat ST segment. No ST elevation or depression."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "endotracheal-tube",
+          "ng-tube",
+          "abdominal-dressing",
+          "foley-catheter",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-citrate-hypocalcemia",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "transfusion-reactions",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transfuse 2 more units of red blood cells",
+          "why": "His hemoglobin of 9.6 is stable, the dressing is dry and the abdomen is soft. Nothing suggests ongoing bleeding, and more blood would bring more citrate."
+        },
+        {
+          "text": "Give a 2-L bolus of crystalloid",
+          "why": "He has been well filled. More crystalloid would not fix the cause and adds bowel and abdominal wall swelling, which after a ruptured aneurysm raises the risk of abdominal compartment syndrome.",
+          "harmful": true
+        },
+        {
+          "text": "Transfuse cryoprecipitate",
+          "why": "Cryoprecipitate replaces fibrinogen. His fibrinogen is 215 mg/dL and he is not bleeding; it is given when fibrinogen falls below about 150-200 mg/dL in a bleeding patient."
+        },
+        {
+          "text": "Give intravenous calcium chloride",
+          "correct": true,
+          "why": "Stored blood products contain citrate as an anticoagulant, and citrate binds ionized calcium. During massive transfusion, citrate arrives faster than the liver can clear it, especially in a cold patient after shock. Low ionized calcium weakens heart contraction and vascular tone (hypotension), lengthens the ST segment and QT interval, and impairs clotting, since calcium is clotting factor IV. Calcium chloride through a central line gives about three times more calcium per gram than calcium gluconate. Check ionized calcium often during a massive transfusion."
+        },
+        {
+          "text": "Transfuse a dose of apheresis platelets",
+          "why": "His platelet count is 118,000 and he is not bleeding. Platelets are given in active bleeding when the count is under about 50,000-100,000."
+        }
+      ],
+      "keyPoint": "Massive transfusion: citrate in stored blood binds calcium. Low ionized calcium causes hypotension, a long QT and worse clotting. Check ionized calcium often and replace it with IV calcium.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "One gram of calcium chloride through his central line brought his blood pressure up to 118/66 within minutes. His ionized calcium rose to 4.7 mg/dL and the QTc shortened to 450 ms. He needed no vasopressors and was extubated the next morning.",
+          "On the second day after surgery he develops crampy pain in the left lower abdomen and has two loose bowel movements mixed with dark red blood. His only antibiotic was one dose of cefazolin before the operation."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 108,
+          "bp": "134/76",
+          "rr": 20,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Awake and talking. Uncomfortable.",
+          "abdomen": "Mildly distended. Tender in the left lower quadrant without rigidity or rebound. Few bowel sounds. Incision clean and dry.",
+          "rectal": "Maroon blood mixed with loose stool.",
+          "neuro": "Alert and oriented."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 16.4,
+              "hgb": 9.2,
+              "hct": 28,
+              "plt": 142
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 21,
+              "bun": 24,
+              "cr": 1.3,
+              "glu": 152,
+              "ca": 8.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 2.4
+            }
+          }
+        ],
+        "findings": [
+          "nasal-cannula",
+          "abdominal-dressing",
+          "foley-catheter",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-ischemic-colitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ischemic-colitis",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Barium enema",
+          "why": "Filling a possibly ischemic, thin-walled colon with barium under pressure risks perforation and barium peritonitis. It also cannot show how deep the injury goes.",
+          "harmful": true
+        },
+        {
+          "text": "Stool test for Clostridioides difficile toxin",
+          "why": "He had a single dose of cefazolin, and C. difficile usually causes watery rather than bloody diarrhea. It is reasonable to send if diarrhea continues, but bloody stool with left lower abdominal pain after aortic repair with the inferior mesenteric artery tied off points to ischemia, and the urgent question is whether the colon wall is dying."
+        },
+        {
+          "text": "Flexible sigmoidoscopy at the bedside",
+          "correct": true,
+          "why": "Ischemia of the sigmoid colon is a known complication of aortic aneurysm repair, especially after rupture with shock and tying off of the inferior mesenteric artery. Once that artery is gone, the left colon depends on collaterals from the superior mesenteric artery (through the marginal artery) and from the internal iliac arteries (through the rectal arteries). The weakest points are the watershed areas: the splenic flexure (Griffiths point) and the rectosigmoid junction (Sudeck point). The rectum is usually spared because the middle and inferior rectal arteries come from the internal iliacs. Sigmoidoscopy with little air shows the lining directly and tells how deep the damage goes: pale, swollen mucosa with patchy ulcers can be treated without surgery, while black or green full-thickness necrosis needs colectomy."
+        },
+        {
+          "text": "Mesenteric catheter angiography",
+          "why": "Colonic ischemia after aortic repair comes from losing the inferior mesenteric artery and from low flow, not from a clot that can be removed. Angiography would show the artery that was tied off and nothing about the colon wall. It is used when acute mesenteric ischemia of the small bowel from a blocked superior mesenteric artery is suspected."
+        },
+        {
+          "text": "Technetium-tagged red blood cell scan",
+          "why": "A tagged red cell scan finds a slow, active bleed when the source is unknown. Here the likely source is already clear; what matters is whether the bowel is viable."
+        }
+      ],
+      "keyPoint": "Bloody diarrhea and left lower abdominal pain in the days after aortic aneurysm repair = ischemic colitis of the sigmoid until proven otherwise. Confirm and grade it with flexible sigmoidoscopy; full-thickness necrosis or peritonitis needs colectomy.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 9",
+        "text": [
+          "Bedside sigmoidoscopy confirmed ischemic colitis limited to the mucosa. He was treated with bowel rest, IV fluids and piperacillin-tazobactam, with repeated abdominal exams and lactate checks. The pain and bleeding stopped over 3 days, his lactate returned to normal, and his diet was advanced.",
+          "On the morning of discharge he has agreed to stop smoking and has started varenicline. His younger brother, 68, is visiting. He smoked for 25 years and quit 10 years ago, has no symptoms, and asks whether he should be checked for the same problem."
+        ],
+        "tests": [
+          {
+            "id": "flex-sig",
+            "result": "From 15 to 35 cm the sigmoid mucosa is pale and swollen, with patchy small ulcers and spots of bleeding under the lining. The rectum is normal. No black, green or dead-looking mucosa. Biopsies taken."
+          }
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "132/78",
+          "rr": 14,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, walking in the hallway.",
+          "abdomen": "Soft, not tender. Incision healing well.",
+          "rectal": "Brown stool, no blood."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.6,
+              "hgb": 9.8,
+              "hct": 30,
+              "plt": 264
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1
+            }
+          }
+        ],
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-screening",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "abdominal-aortic-aneurysm",
+      "ask": "Which of the following is the most appropriate recommendation for his brother?",
+      "options": [
+        {
+          "text": "No screening, because he quit smoking 10 years ago",
+          "why": "Screening applies to anyone who has ever smoked (at least 100 cigarettes in a lifetime). Quitting slows aneurysm growth but does not remove the risk, and he now has two first-degree relatives with an aneurysm."
+        },
+        {
+          "text": "A one-time ultrasound of the abdominal aorta",
+          "correct": true,
+          "why": "The USPSTF recommends a single abdominal ultrasound for men aged 65-75 who have ever smoked. The SVS also advises screening first-degree relatives of people with an aneurysm in this age range. Ultrasound is safe, cheap, has no radiation and finds nearly all aneurysms. If the aorta is under 3 cm, no further screening is needed."
+        },
+        {
+          "text": "CT angiography of the abdomen and pelvis",
+          "why": "CT angiography brings radiation and contrast. It is used to plan a repair, not to screen people without symptoms."
+        },
+        {
+          "text": "An abdominal ultrasound every year from now on",
+          "why": "If the first scan is normal (under 3 cm), it does not need to be repeated. If an aneurysm is found, the interval depends on its size."
+        },
+        {
+          "text": "Careful palpation of the abdomen at his next visit",
+          "why": "Physical exam misses many aneurysms, especially in people with a large abdomen. A normal exam does not replace an ultrasound."
+        }
+      ],
+      "keyPoint": "USPSTF: one-time abdominal ultrasound for men 65-75 who have ever smoked. Repair an AAA at 5.5 cm or more in men (5.0 cm in women), when it grows more than 0.5 cm in 6 months or 1 cm in a year, or when it causes symptoms.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "At his clinic visit Mr. Simmons says he has not smoked since leaving the hospital. The biopsies showed ischemic changes only. His brother's ultrasound showed an aorta 3.6 cm across: a small aneurysm. He will have a repeat ultrasound in 3 years and has been told to stay off tobacco, and his doctor is reviewing his blood pressure and cholesterol treatment."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "128/76"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Simmons to Dr. Okoye: a 74-year-old smoker who was never screened, a ruptured aneurysm treated with permissive hypotension and massive transfusion, open repair, low ionized calcium in the ICU, ischemic colitis on day 2, and screening for his brother.",
+    "questions": [
+      {
+        "id": "p1-type-b-dissection",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "aortic-dissection",
+        "lead": "Good. Now compare it with another aortic emergency.",
+        "ask": "A 57-year-old man with long-standing, poorly controlled hypertension has sudden, severe tearing pain between his shoulder blades. Blood pressure is 182/104 mm Hg and pulse is 102/min. All pulses are present, he is passing urine, and he has no abdominal pain. CT angiography shows a dissection that starts beyond the left subclavian artery and extends to the level of the renal arteries, with every branch artery filling normally. Which of the following is the most appropriate initial step in management?",
+        "options": [
+          {
+            "text": "Emergency open surgical repair of the aorta",
+            "why": "Emergency surgery is for type A dissection, which involves the ascending aorta. A type B dissection without complications is treated with medicines."
+          },
+          {
+            "text": "Intravenous nitroprusside infusion alone",
+            "why": "A vasodilator by itself causes a reflex rise in heart rate and in the force of each beat, which can push the tear further. It may be added only after the heart rate is controlled.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous heparin infusion",
+            "why": "Anticoagulation can worsen bleeding into the false channel and is avoided in acute dissection.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous esmolol infusion",
+            "correct": true,
+            "why": "Uncomplicated type B dissection is treated with medicines in the ICU. An IV beta-blocker comes first, to slow the heart and soften the force of each beat on the aortic wall, aiming for a heart rate of about 60-80/min and a systolic pressure under 120 mm Hg. A vasodilator is added if the pressure stays high, and pain is treated with opioids. Endovascular repair is for complications such as rupture, blocked branch arteries or pain that will not settle."
+          },
+          {
+            "text": "Intravenous hydralazine bolus",
+            "why": "Hydralazine is a direct arteriolar vasodilator. Given without a beta-blocker, it triggers a reflex rise in heart rate and in the force of each beat, which can extend the tear. Its effect is also hard to predict and slow to wear off.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Aortic dissection: type A (ascending aorta) needs emergency surgery; uncomplicated type B is treated medically. Start an IV beta-blocker before any vasodilator, targeting a heart rate of about 60-80/min and a systolic pressure under 120 mm Hg."
+      },
+      {
+        "id": "p2-varenicline",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "tobacco-use-disorder",
+        "lead": "Now a pharmacology question.",
+        "ask": "Smoking is the strongest modifiable risk factor for aneurysm growth and rupture, and Mr. Simmons went home on varenicline to help him quit. Which of the following best describes how varenicline works?",
+        "options": [
+          {
+            "text": "Inhibitor of norepinephrine and dopamine reuptake",
+            "why": "That is bupropion, another smoking cessation drug. It lowers the seizure threshold, so it is avoided in people with seizures or eating disorders."
+          },
+          {
+            "text": "Full agonist at nicotinic acetylcholine receptors",
+            "why": "That describes nicotine itself, given as patches, gum or lozenges for nicotine replacement."
+          },
+          {
+            "text": "Partial agonist at alpha-4 beta-2 nicotinic receptors",
+            "correct": true,
+            "why": "Varenicline partly activates the alpha-4 beta-2 nicotinic receptors in the brain's reward pathway, releasing enough dopamine to ease craving and withdrawal. It also occupies the receptor so that nicotine from a cigarette gives less reward. It is the most effective single drug for quitting; common side effects are nausea and vivid dreams."
+          },
+          {
+            "text": "Competitive antagonist at mu-opioid receptors",
+            "why": "That is naltrexone, used for alcohol and opioid use disorder."
+          },
+          {
+            "text": "Inhibitor of aldehyde dehydrogenase",
+            "why": "That is disulfiram, which makes drinking alcohol unpleasant by letting acetaldehyde build up."
+          }
+        ],
+        "keyPoint": "Varenicline is a partial agonist at alpha-4 beta-2 nicotinic receptors: it eases craving and blunts the reward from smoking. Bupropion blocks norepinephrine and dopamine reuptake; nicotine replacement is a full agonist."
+      },
+      {
+        "id": "p3-syphilitic-aortitis",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "syphilis",
+        "lead": "Last one: a different kind of aneurysm.",
+        "ask": "A 63-year-old man has a widened ascending aorta and a new diastolic murmur along the left sternal border. Decades ago he had a painless genital sore that was never treated. His treponemal antibody test is positive. Which of the following most likely weakened his aortic wall?",
+        "options": [
+          {
+            "text": "Cystic medial degeneration from defective fibrillin-1",
+            "why": "This is Marfan syndrome: aortic root widening in a tall young person, often with lens dislocation and long fingers. It does not fit this history."
+          },
+          {
+            "text": "Atherosclerosis with enzyme-driven loss of medial elastin",
+            "why": "This is how most abdominal aneurysms like Mr. Simmons's form: plaque and inflammation through the wall let matrix metalloproteinases break down elastin and collagen in the media of the infrarenal aorta. Smoking speeds it up. It rarely explains an isolated ascending aneurysm in someone with untreated syphilis."
+          },
+          {
+            "text": "Granulomatous inflammation of the aorta and its branches",
+            "why": "This describes Takayasu arteritis (young women, weak arm pulses) or giant cell arteritis (older adults, headache and jaw pain). Neither fits a positive treponemal test after an untreated genital sore."
+          },
+          {
+            "text": "Hyaline thickening of small arteriole walls",
+            "why": "Hyaline arteriolosclerosis comes with hypertension and diabetes and affects small arterioles, mainly in the kidney. It does not weaken the aorta."
+          },
+          {
+            "text": "Obliterative endarteritis of the vasa vasorum",
+            "correct": true,
+            "why": "In tertiary syphilis, inflammation narrows the small vessels that feed the outer aortic wall (the vasa vasorum). The media becomes ischemic and loses elastic tissue and smooth muscle, and scarring wrinkles the inner lining. The ascending aorta and arch are hit because they rely most on these vessels. Widening of the aortic root stretches the valve ring and causes aortic regurgitation, which explains his diastolic murmur."
+          }
+        ],
+        "keyPoint": "Ascending aortic aneurysm with aortic regurgitation after untreated syphilis = endarteritis of the vasa vasorum. Abdominal aneurysms are atherosclerotic; Marfan causes cystic medial degeneration of the aortic root."
+      }
+    ]
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-hiv-01",
+  "status": "draft",
+  "title": "New HIV diagnosis presenting with Pneumocystis pneumonia",
+  "rotation": "im",
+  "guideline": "NIH/CDC/HIVMA-IDSA Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV, and DHHS Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV (current updates)",
+  "topics": [
+    {
+      "topicId": "hiv-infection",
+      "name": "New HIV: clues to advanced disease, diagnosis with the 4th-generation antigen/antibody test, baseline work-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "hiv-infection",
+      "name": "Starting antiretroviral therapy within 2 weeks of an opportunistic infection, without waiting for the genotype",
+      "level": "step2"
+    },
+    {
+      "topicId": "pneumocystis-pneumonia",
+      "name": "Pneumocystis pneumonia: subacute dry cough, exertional desaturation, perihilar ground-glass, high LDH; induced sputum or BAL",
+      "level": "step2"
+    },
+    {
+      "topicId": "pneumocystis-pneumonia",
+      "name": "TMP-SMX plus prednisone when PaO2 is under 70 mmHg or the A-a gradient is 35 or more; secondary prophylaxis",
+      "level": "step2"
+    },
+    {
+      "topicId": "toxoplasmosis",
+      "name": "Toxoplasma IgG positive with CD4 under 100: TMP-SMX prophylaxis; cerebral toxoplasmosis treated empirically",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Trimethoprim blocks the collecting-duct sodium channel (ENaC) like amiloride and raises potassium",
+      "level": "step1"
+    },
+    {
+      "topicId": "candidiasis",
+      "name": "Oral thrush in an adult as a clue to cell-mediated immune deficiency",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Tuberculosis and bacterial pneumonia as lookalikes of PCP in HIV",
+      "level": "step2"
+    },
+    {
+      "topicId": "mycobacterium-avium-complex-infection",
+      "name": "MAC prophylaxis is not needed when ART is started right away",
+      "level": "step2"
+    },
+    {
+      "topicId": "antiretroviral-drugs",
+      "name": "Integrase inhibitors and the other antiretroviral classes: which step of the HIV life cycle each blocks",
+      "level": "step1"
+    },
+    {
+      "topicId": "cryptococcal-meningitis",
+      "name": "Cryptococcal meningitis: ART is deferred 4-6 weeks after antifungal therapy starts",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-cns-lymphoma",
+      "name": "Ring-enhancing brain lesions in AIDS: toxoplasmosis versus primary CNS lymphoma",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Andre Moreau",
+    "age": 34,
+    "sex": "M",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Give me a second... I can't get a full breath. Even walking in from the parking lot wiped me out.",
+    "afterEncounter": "Breathing is easier today. Thank you for explaining everything instead of rushing."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 34-year-old man comes to the emergency department with 3 weeks of a dry cough and shortness of breath that has steadily worsened. At first he noticed it only on the stairs up to his fourth-floor apartment; now he has to stop halfway across the kitchen of the hotel restaurant where he works as a sous-chef. He has had fevers most evenings and has lost 7 kg (15 lb) over 3 months. For about a month his mouth has been sore and food has tasted wrong, which he first noticed while tasting sauces at work.",
+      "He has no medical history and takes no medicines. He has sex with men, has had 2 partners in the past year, and uses condoms inconsistently. His last HIV test was 6 years ago and was negative; he has never taken preexposure prophylaxis. He does not smoke or inject drugs. He shares the apartment with a friend who has a cat. He has not traveled recently and knows of no contact with tuberculosis.",
+      "While walking to the bathroom with the nurse, his oxygen saturation falls from 89% to 81%."
+    ],
+    "exam": {
+      "general": "Thin man sitting upright, speaking in short phrases.",
+      "heent": "White plaques on the tongue and inside both cheeks that scrape off and leave a red base.",
+      "lymph": "Small, rubbery, nontender lymph nodes in the neck and both armpits.",
+      "pulm": "Breathing fast. Faint fine crackles at both bases. No wheezing, no dullness to percussion.",
+      "cardio": "Tachycardic, regular rhythm, no murmur.",
+      "abdomen": "Soft, not tender. Liver and spleen not enlarged.",
+      "skin": "Greasy, flaky scale beside the nose and in the eyebrows. No purple or brown skin lesions.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 38.2,
+      "hr": 112,
+      "bp": "118/74",
+      "rr": 26,
+      "spo2": 89,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "CBC with differential",
+        "values": {
+          "wbc": 3.4,
+          "hgb": 12.1,
+          "hct": 36.5,
+          "mcv": 88,
+          "plt": 162,
+          "neut": 82,
+          "lymph": 9,
+          "mono": 7,
+          "eos": 2
+        }
+      },
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 136,
+          "k": 4.2,
+          "cl": 103,
+          "hco3": 23,
+          "bun": 12,
+          "cr": 0.9,
+          "glu": 98,
+          "ca": 8.9
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Other tests",
+        "values": {
+          "ldh": 486,
+          "procal": 0.08,
+          "rvp": "Not detected"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Hazy, symmetric ground-glass opacities spreading out from both hila into both lungs. No lobar consolidation, cavity, pleural effusion or enlarged hilar nodes. No pneumothorax."
+      }
+    ],
+    "findings": [
+      "tachypnea",
+      "thin-wasted",
+      "neck-lymph-nodes"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "pneumocystis-pneumonia",
+      "ask": "Which of the following is the most likely cause of his pulmonary illness?",
+      "options": [
+        {
+          "text": "Streptococcus pneumoniae pneumonia",
+          "why": "Bacterial pneumonia is common in people with HIV at any CD4 count, but it starts over days with high fever, a productive cough and usually a lobar consolidation. His illness has crept on over weeks with a dry cough, the x-ray shows diffuse ground-glass rather than a consolidation, and his procalcitonin is normal."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "correct": true,
+          "why": "Weeks of a dry cough and worsening breathlessness, low-grade fever, oxygen saturation that drops sharply with walking, symmetric perihilar ground-glass opacities and a high LDH are the classic picture. The setting points to advanced cell-mediated immune deficiency: oral thrush, weight loss, generalized lymphadenopathy, seborrheic dermatitis and a low lymphocyte count in a man with HIV risk factors. Pneumocystis is a fungus that causes disease mainly when the CD4 count is under 200 cells/uL. It is confirmed by stain or PCR on induced sputum, or on bronchoalveolar lavage if sputum is negative."
+        },
+        {
+          "text": "Reactivation pulmonary tuberculosis",
+          "why": "Tuberculosis must always be considered in HIV, and sputum for acid-fast bacilli is reasonable. At a CD4 count this low, TB often looks atypical: lower-lobe or diffuse infiltrates, enlarged hilar nodes, a miliary pattern or even a normal x-ray, and cavities are uncommon. Still, his x-ray has no hilar nodes or effusion, and symmetric ground-glass with a high LDH and marked exertional desaturation fits Pneumocystis much better."
+        },
+        {
+          "text": "Pulmonary Kaposi sarcoma",
+          "why": "Lung involvement by Kaposi sarcoma almost always comes with purple skin or mouth lesions and shows nodules, thickened bronchovascular bundles and often pleural effusions. He has no such lesions, and his fever and diffuse ground-glass point to an infection."
+        },
+        {
+          "text": "Disseminated histoplasmosis",
+          "why": "Disseminated histoplasmosis in advanced HIV usually causes high fever, an enlarged liver and spleen, pancytopenia and a diffuse nodular pattern on x-ray, often after exposure to soil with bird or bat droppings. His platelets are normal, his liver and spleen are not enlarged, and the imaging is ground-glass rather than nodular."
+        }
+      ],
+      "keyPoint": "Subacute dry cough, exertional desaturation, bilateral perihilar ground-glass and a high LDH in someone with thrush and weight loss = Pneumocystis pneumonia until proven otherwise, and a sign of undiagnosed advanced HIV.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "He is placed on 3 L of oxygen by nasal cannula. The arterial blood gas drawn on room air before the oxygen started is back, and he is taken for sputum induction (stain and PCR for Pneumocystis, plus a smear for acid-fast bacilli).",
+          "The resident points out that Pneumocystis pneumonia in a previously healthy 34-year-old means his cell-mediated immunity has failed, and asks which test to send to find out why."
+        ],
+        "vitals": {
+          "spo2": 93,
+          "o2": "3 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (room air)",
+            "values": {
+              "abg-ph": 7.47,
+              "abg-pco2": 31,
+              "abg-po2": 58,
+              "abg-hco3": 22,
+              "abg-sao2": 89
+            }
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "thin-wasted",
+          "neck-lymph-nodes",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-hiv-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hiv-infection",
+      "ask": "Which of the following is the most appropriate test to identify the underlying cause of his immune deficiency?",
+      "options": [
+        {
+          "text": "CD4 T-lymphocyte count",
+          "why": "The CD4 count measures how damaged the immune system is and guides prophylaxis, but it does not tell you why. A low CD4 count can also follow acute illness, steroids or rare conditions such as idiopathic CD4 lymphopenia. It is sent after HIV is confirmed."
+        },
+        {
+          "text": "Quantitative serum immunoglobulin levels",
+          "why": "Immunoglobulin levels look for antibody (B-cell) deficiencies, which cause recurrent infections with encapsulated bacteria. Pneumocystis and thrush point to a T-cell problem."
+        },
+        {
+          "text": "HIV-1/2 antigen/antibody combination immunoassay",
+          "correct": true,
+          "why": "The 4th-generation test detects antibodies to HIV-1 and HIV-2 plus the HIV-1 p24 antigen, so it turns positive earlier than antibody-only tests and is the recommended first test. A reactive result is followed by an HIV-1/HIV-2 antibody differentiation assay, and by an HIV-1 RNA test if the two disagree. In the US, testing is offered to everyone on an opt-out basis; no separate written consent is needed."
+        },
+        {
+          "text": "HIV-1 Western blot",
+          "why": "The Western blot was the old confirmatory test. It is less sensitive early in infection and is no longer part of the US testing algorithm; the differentiation immunoassay replaced it."
+        },
+        {
+          "text": "HIV-1 RNA viral load alone",
+          "why": "An RNA test is the test of choice when acute HIV is suspected (fever and rash weeks after an exposure, before antibodies form) or when screening results disagree. It is not the first screening test: it misses HIV-2 and low-level false positives occur. He is clearly in late-stage disease, when antibodies are present."
+        }
+      ],
+      "keyPoint": "First test for HIV: the 4th-generation HIV-1/2 antigen/antibody immunoassay, then a differentiation assay if reactive. Suspected acute HIV: add an HIV-1 RNA test.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 3",
+        "text": [
+          "He agreed to testing. You and the resident sit down with him and explain that he has HIV, that it is very treatable, and that his pneumonia is a result of it. He is quiet for a while, then asks what happens next.",
+          "A CD4 count, viral load, resistance genotype, HLA-B*57:01, hepatitis and syphilis tests, a serum cryptococcal antigen, a Toxoplasma IgG and a G6PD level are sent."
+        ],
+        "labs": [
+          {
+            "title": "HIV testing",
+            "values": {
+              "hiv": "Reactive",
+              "hiv-diff": "HIV-1 antibody positive; HIV-2 negative"
+            }
+          },
+          {
+            "title": "Other tests",
+            "values": {
+              "bdg": 420
+            }
+          }
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-pcp-treatment",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pneumocystis-pneumonia",
+      "ask": "The induced sputum result is still pending. He has no drug allergies. Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "IV ceftriaxone plus oral azithromycin",
+          "why": "This treats community-acquired bacterial pneumonia. Pneumocystis is a fungus that does not respond to these drugs. Some clinicians add them while waiting for results, but they cannot be the treatment of this illness."
+        },
+        {
+          "text": "IV trimethoprim-sulfamethoxazole without a glucocorticoid",
+          "why": "This is the right antimicrobial, but his PaO2 on room air is 58 mmHg and his A-a gradient is about 53. At that level, adding a glucocorticoid lowers the risk of respiratory failure and death; leaving it out is the error here."
+        },
+        {
+          "text": "IV pentamidine isethionate plus oral prednisone",
+          "why": "Pentamidine is a second-line drug for severe disease in patients who cannot take trimethoprim-sulfamethoxazole. It is more toxic (low or high blood sugar from pancreatic islet injury, pancreatitis, kidney injury, low blood pressure, QT prolongation). He has no reason to avoid the first-line drug."
+        },
+        {
+          "text": "Oral atovaquone suspension plus oral prednisone",
+          "why": "Atovaquone is an option only for mild-to-moderate disease in patients who cannot take trimethoprim-sulfamethoxazole. It is less effective, and its absorption depends on eating a fatty meal. His disease is moderate-to-severe."
+        },
+        {
+          "text": "IV trimethoprim-sulfamethoxazole plus prednisone",
+          "correct": true,
+          "why": "Trimethoprim-sulfamethoxazole (trimethoprim 15-20 mg/kg per day in 3-4 doses, for 21 days) is first-line. Because his room-air PaO2 is under 70 mmHg and his A-a gradient is 35 or more, prednisone is added as early as possible and within 72 hours of starting treatment: 40 mg twice a day for 5 days, 40 mg daily for 5 days, then 20 mg daily to day 21. Treatment starts on clinical grounds; the sputum result can follow, because the organisms are still detectable for days after treatment begins."
+        }
+      ],
+      "keyPoint": "PCP: trimethoprim-sulfamethoxazole for 21 days. Add prednisone (within 72 hours) when room-air PaO2 is under 70 mmHg or the A-a gradient is 35 mmHg or more.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "He was admitted to the medicine floor on intravenous trimethoprim-sulfamethoxazole and oral prednisone, with fluconazole for the thrush. He feels about the same but is less frightened. Most of his baseline results are back; the genotype will take about 2 weeks."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 104,
+          "rr": 24,
+          "spo2": 94
+        },
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "pjp": "Pneumocystis jirovecii detected (cysts on direct fluorescent antibody stain; PCR positive)",
+              "afb": "No acid-fast bacilli seen on first smear; culture pending"
+            }
+          },
+          {
+            "title": "HIV staging",
+            "values": {
+              "cd4": 38,
+              "hiv-vl": "412,000 copies/mL",
+              "hiv-geno": "Pending",
+              "hla-b5701": "Negative"
+            }
+          },
+          {
+            "title": "Coinfection screening",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbs": "Negative",
+              "anti-hbc": "Negative",
+              "hcv-ab": "Negative",
+              "rpr": "Nonreactive",
+              "crag": "Negative",
+              "g6pd": "Normal"
+            }
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "thin-wasted",
+          "neck-lymph-nodes",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-art-timing",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hiv-infection",
+      "ask": "He asks when he should start HIV medicines. Which of the following is the most appropriate plan for antiretroviral therapy?",
+      "options": [
+        {
+          "text": "Start once the 21-day Pneumocystis treatment is finished",
+          "why": "Waiting 3 weeks leaves him with almost no CD4 cells during a period of high risk for new opportunistic infections. In a trial of patients with acute opportunistic infections (mostly PCP), starting ART within about 2 weeks led to fewer new AIDS events and deaths than waiting until treatment was over."
+        },
+        {
+          "text": "Start once the CD4 count has risen above 200 cells/uL",
+          "harmful": true,
+          "why": "This is backwards: his CD4 count will not rise without ART. ART is recommended for everyone with HIV regardless of CD4 count, and most urgently for those with low counts like his."
+        },
+        {
+          "text": "Start once the resistance genotype result is available",
+          "why": "The genotype guides later changes but should not delay treatment. Starting regimens with a high barrier to resistance (an integrase inhibitor such as bictegravir or dolutegravir plus two nucleoside/nucleotide drugs) work against nearly all transmitted virus, so they can begin before the result returns."
+        },
+        {
+          "text": "Start now, during Pneumocystis treatment",
+          "correct": true,
+          "why": "For most opportunistic infections, including PCP, ART should start within 2 weeks of starting treatment for the infection; he can start today. Bictegravir/emtricitabine/tenofovir alafenamide is a good first regimen: one tablet a day, no need to wait for the genotype or HLA-B*57:01, and its two nucleoside/nucleotide drugs also treat hepatitis B. A few infections of the central nervous system are exceptions, where an inflammatory flare inside the skull can be dangerous."
+        },
+        {
+          "text": "Start 8 weeks from now to avoid immune reconstitution",
+          "why": "Immune reconstitution inflammatory syndrome (a flare of an infection as the immune system recovers) can occur, but in PCP it is usually manageable. The benefit of early ART outweighs this risk. Longer delays are kept for a few infections of the central nervous system."
+        }
+      ],
+      "keyPoint": "New HIV with PCP (or most other opportunistic infections): start ART within 2 weeks of starting treatment for the infection, without waiting for the genotype.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "He started bictegravir/emtricitabine/tenofovir alafenamide on day 2. His fever has broken and he walks to the bathroom without stopping. The morning labs show a new change, and a repeat sample, drawn carefully and not hemolyzed, gives the same potassium. His urine output is normal and he takes no potassium supplements."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 92,
+          "rr": 20,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 5.7,
+              "cl": 106,
+              "hco3": 21,
+              "bun": 16,
+              "cr": 1.1,
+              "glu": 142,
+              "ca": 8.8
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 90. Normal intervals. T waves normal, not peaked. No ST changes."
+          }
+        ],
+        "exam": {
+          "heent": "Thrush much improved.",
+          "pulm": "Breathing comfortably at rest. Few fine crackles at the bases."
+        },
+        "findings": [
+          "thin-wasted",
+          "neck-lymph-nodes",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-trimethoprim-potassium",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hyperkalemia",
+      "ask": "Which of the following best explains the rise in his serum potassium?",
+      "options": [
+        {
+          "text": "Blockade of collecting-duct sodium channels by trimethoprim",
+          "correct": true,
+          "why": "Trimethoprim is shaped like amiloride and blocks the epithelial sodium channel (ENaC) on principal cells of the collecting duct. Less sodium enters these cells, the lumen becomes less negative, and potassium secretion falls. The effect is larger at the high doses used for PCP. Trimethoprim also blocks tubular secretion of creatinine, which explains part of his small creatinine rise without a true fall in kidney function. Mild hyperkalemia like his is managed with monitoring, a low-potassium diet and review of other potassium-raising drugs; trimethoprim-sulfamethoxazole is usually continued."
+        },
+        {
+          "text": "Mineralocorticoid action of prednisone",
+          "why": "Any mineralocorticoid effect would increase sodium reabsorption and potassium secretion, lowering potassium, not raising it. Prednisone has only weak mineralocorticoid activity anyway."
+        },
+        {
+          "text": "Lower filtration rate caused by bictegravir",
+          "why": "Bictegravir (like dolutegravir) blocks a tubular transporter that secretes creatinine, so creatinine rises slightly in the first weeks with no real change in filtration. It does not affect potassium handling."
+        },
+        {
+          "text": "Shift of potassium out of cells from acidosis",
+          "why": "His bicarbonate is 21 mEq/L and his anion gap is 8: there is no significant acidosis to drive potassium out of cells. The slight fall in bicarbonate with a rise in chloride is itself a mild trimethoprim effect: by reducing potassium and hydrogen secretion in the collecting duct it produces a picture like type 4 renal tubular acidosis."
+        },
+        {
+          "text": "Allergic interstitial nephritis from sulfamethoxazole",
+          "why": "Sulfonamides can cause interstitial nephritis, but that brings a clear fall in kidney function, often with fever, rash, white cells in the urine or eosinophilia. His creatinine has risen only slightly and he has none of these features."
+        }
+      ],
+      "keyPoint": "Trimethoprim acts like amiloride: it blocks ENaC in the collecting duct and causes hyperkalemia, especially at PCP doses. It also raises creatinine by blocking its secretion without lowering GFR.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 8",
+        "text": [
+          "Trimethoprim-sulfamethoxazole was continued with a low-potassium diet and daily checks; his potassium settled at 5.1. He was switched to oral trimethoprim-sulfamethoxazole yesterday and no longer needs oxygen; his saturation stays above 92% while he walks the hall. The Toxoplasma IgG sent on admission has come back. The team is planning his discharge."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 84,
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 5.1,
+              "cl": 105,
+              "hco3": 23,
+              "bun": 15,
+              "cr": 1.1,
+              "glu": 118,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Serology",
+            "values": {
+              "toxo-igg": "Positive"
+            }
+          }
+        ],
+        "exam": {
+          "heent": "No thrush.",
+          "pulm": "Clear to auscultation on both sides."
+        },
+        "findings": [
+          "thin-wasted",
+          "neck-lymph-nodes"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-prophylaxis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pneumocystis-pneumonia",
+      "ask": "His CD4 count is 38 cells/uL. Which of the following is the most appropriate plan once he finishes his 21 days of Pneumocystis treatment?",
+      "options": [
+        {
+          "text": "Inhaled pentamidine once a month",
+          "why": "Inhaled pentamidine prevents PCP less well than the first-line drug, and it gives no protection against toxoplasmosis, which he now needs. It is kept for patients who cannot take the oral options."
+        },
+        {
+          "text": "Trimethoprim-sulfamethoxazole one double-strength tablet daily",
+          "correct": true,
+          "why": "After PCP he needs secondary prophylaxis, and with a CD4 count under 100 and a positive Toxoplasma IgG he also needs primary prophylaxis against reactivation of Toxoplasma in the brain. One double-strength tablet a day covers both (and some bacterial infections). The dose is far lower than the treatment dose, so his mild hyperkalemia is not a reason to stop it; his potassium is simply rechecked. It can stop once his CD4 count has stayed above 200 for at least 3 months on ART (newer guidance also allows stopping at a CD4 count of 100-200 if the viral load has stayed undetectable for 3-6 months)."
+        },
+        {
+          "text": "Trimethoprim-sulfamethoxazole daily plus azithromycin weekly",
+          "why": "Azithromycin was once given to prevent Mycobacterium avium complex when the CD4 count is under 50. Current guidelines advise against it for patients who start effective ART right away, as he has."
+        },
+        {
+          "text": "Dapsone 100 mg once daily",
+          "why": "Dapsone alone prevents PCP but not toxoplasmosis; it would need pyrimethamine and leucovorin added to do that. It is an alternative for people who cannot take trimethoprim-sulfamethoxazole, after G6PD deficiency is excluded."
+        },
+        {
+          "text": "No prophylaxis, since ART will restore his CD4 count",
+          "harmful": true,
+          "why": "ART raises the CD4 count over months, not days. Without prophylaxis, PCP comes back in a large share of patients within a year, and his toxoplasmosis could reactivate as brain abscesses in the meantime."
+        }
+      ],
+      "keyPoint": "After PCP, or with CD4 under 200: TMP-SMX one DS tablet daily. With CD4 under 100 and positive Toxoplasma IgG, the same tablet also prevents toxoplasmosis. Stop when CD4 stays above 200 for 3 months on ART.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 4",
+        "text": [
+          "He went home on day 9 to finish 21 days of oral trimethoprim-sulfamethoxazole and the prednisone taper, then continued one double-strength tablet daily. He started the hepatitis B vaccine series and a pneumococcal conjugate vaccine, and the health department's partner services helped him notify his recent partners. His genotype showed no major resistance mutations.",
+          "At his HIV clinic visit 4 weeks after starting ART he is back at work, has regained 2 kg and takes his tablets every day. He has been told to come in promptly for new fever, cough or headache, since an inflammatory flare can occur as his immune system recovers."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "120/76",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 66
+        },
+        "labs": [
+          {
+            "title": "HIV monitoring",
+            "values": {
+              "cd4": 96,
+              "hiv-vl": "1,240 copies/mL",
+              "hiv-geno": "No major resistance mutations detected"
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.7,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 13,
+              "cr": 1.0,
+              "glu": 92,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": [
+          "neck-lymph-nodes"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Moreau to Dr. Hale: a 34-year-old sous-chef with newly diagnosed HIV and a CD4 count of 38, admitted with Pneumocystis pneumonia, treated with trimethoprim-sulfamethoxazole and prednisone, started on antiretroviral therapy on day 2, with trimethoprim-related hyperkalemia, and sent home on prophylaxis.",
+    "questions": [
+      {
+        "id": "p1-cerebral-toxoplasmosis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "toxoplasmosis",
+        "lead": "Good. Now suppose he had stopped all his tablets after discharge.",
+        "ask": "Three months later he returns with 5 days of headache, low-grade fever and new weakness of the right hand. His CD4 count is 24 cells/uL and his Toxoplasma IgG is known to be positive. MRI of the brain shows three ring-enhancing lesions with surrounding edema, in the left basal ganglia and at the gray-white junction of both hemispheres. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Lumbar puncture for cytology and Epstein-Barr virus PCR",
+            "harmful": true,
+            "why": "Several mass lesions with surrounding edema raise the risk of brain herniation after a lumbar puncture. CSF studies can help separate lymphoma from infection, but only once imaging shows it is safe, and they are not needed before treating the most likely cause."
+          },
+          {
+            "text": "Stereotactic biopsy of the largest lesion",
+            "why": "Biopsy is kept for patients who do not improve after about 2 weeks of treatment, those with a negative Toxoplasma IgG, or a single lesion that looks more like lymphoma. Multiple lesions in a seropositive patient with a CD4 count under 100 are treated first."
+          },
+          {
+            "text": "Whole-brain radiation therapy",
+            "why": "Radiation is one treatment for primary CNS lymphoma (high-dose methotrexate is preferred), which in AIDS is linked to Epstein-Barr virus and usually causes a single periventricular lesion. It is never given without a tissue diagnosis, and lymphoma is less likely here."
+          },
+          {
+            "text": "Pyrimethamine, sulfadiazine and leucovorin",
+            "correct": true,
+            "why": "Multiple ring-enhancing lesions in the basal ganglia and at the gray-white junction, a positive Toxoplasma IgG and a CD4 count under 100 make cerebral toxoplasmosis by far the most likely diagnosis. Treatment starts empirically; clinical and MRI improvement within about 2 weeks confirms it. Leucovorin (folinic acid) protects the bone marrow from pyrimethamine. Treatment-dose trimethoprim-sulfamethoxazole is an alternative."
+          },
+          {
+            "text": "Amphotericin B plus flucytosine",
+            "why": "This is induction treatment for cryptococcal meningitis, which causes headache and raised pressure but usually no ring-enhancing lesions."
+          }
+        ],
+        "keyPoint": "AIDS (CD4 under 100) with multiple ring-enhancing lesions and positive Toxoplasma IgG: start pyrimethamine, sulfadiazine and leucovorin; biopsy only if no improvement in about 2 weeks."
+      },
+      {
+        "id": "p2-integrase-inhibitor",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antiretroviral-drugs",
+        "lead": "Now some pharmacology.",
+        "ask": "His regimen combines bictegravir with emtricitabine and tenofovir alafenamide. Which step of the HIV life cycle does bictegravir block?",
+        "options": [
+          {
+            "text": "Insertion of viral DNA into the host cell genome",
+            "correct": true,
+            "why": "Bictegravir, dolutegravir and raltegravir are integrase strand-transfer inhibitors. After reverse transcription, HIV integrase joins the viral DNA to the host chromosome; blocking it stops the provirus from being made. Integrase inhibitors bind magnesium in the enzyme's active site, which is why antacids and supplements containing calcium, magnesium, aluminum or iron must be spaced apart from them."
+          },
+          {
+            "text": "Copying of viral RNA into DNA by reverse transcriptase",
+            "why": "This is the step blocked by his other two drugs: emtricitabine and tenofovir are nucleoside/nucleotide reverse transcriptase inhibitors, which end the growing DNA chain. Non-nucleoside inhibitors such as efavirenz block the same enzyme at a different site."
+          },
+          {
+            "text": "Cleavage of viral polyproteins into mature proteins",
+            "why": "This is blocked by protease inhibitors such as darunavir, usually boosted with ritonavir or cobicistat. Without protease the new virus particles bud but stay immature and noninfectious."
+          },
+          {
+            "text": "Binding of viral gp120 to the CCR5 coreceptor",
+            "why": "This is blocked by maraviroc, which works only if the patient's virus uses CCR5 rather than CXCR4, so a tropism test is needed first."
+          },
+          {
+            "text": "Fusion of the viral envelope through gp41",
+            "why": "This is blocked by enfuvirtide, an injected peptide that binds gp41 and stops the viral and cell membranes from fusing. It is used only for highly resistant virus."
+          }
+        ],
+        "keyPoint": "Integrase inhibitors (-tegravir) block integration of viral DNA. NRTIs and NNRTIs block reverse transcription, protease inhibitors (-navir) block maturation, maraviroc blocks CCR5 binding, enfuvirtide blocks gp41 fusion."
+      },
+      {
+        "id": "p3-cryptococcal-art-timing",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "cryptococcal-meningitis",
+        "lead": "Last one. The timing you chose for him is not right for every infection.",
+        "ask": "A 41-year-old man with newly diagnosed HIV and a CD4 count of 31 cells/uL has had 2 weeks of headache and fever. CSF opening pressure is 34 cm H2O and the CSF cryptococcal antigen is positive. Amphotericin B and flucytosine are started. When should antiretroviral therapy be started?",
+        "options": [
+          {
+            "text": "Today, as soon as the diagnosis is made",
+            "why": "Starting ART very early in cryptococcal meningitis increased deaths in a randomized trial, most likely from immune reconstitution inflammation inside the closed skull."
+          },
+          {
+            "text": "Within 2 weeks, the same as for Pneumocystis pneumonia",
+            "why": "That timing is right for PCP and most other opportunistic infections, but in the trial that tested it for cryptococcal meningitis, starting at 1-2 weeks led to more deaths than waiting about 5 weeks."
+          },
+          {
+            "text": "About 4-6 weeks after antifungal therapy begins",
+            "correct": true,
+            "why": "Waiting until the fungal load has fallen lowers the risk of a dangerous inflammatory flare in the brain. Meanwhile he gets induction therapy, then high-dose fluconazole, plus repeated lumbar punctures to lower the opening pressure while it stays above 25 cm H2O."
+          },
+          {
+            "text": "Once the CD4 count rises above 100 cells/uL",
+            "why": "His CD4 count will not rise without ART. The delay is a fixed period of antifungal treatment, not a CD4 target."
+          },
+          {
+            "text": "After a full year of fluconazole maintenance",
+            "why": "Fluconazole maintenance usually lasts at least a year, but ART must start long before it ends: ART is what lets the immune system control the fungus so maintenance can eventually stop."
+          }
+        ],
+        "keyPoint": "Most opportunistic infections: start ART within 2 weeks. Cryptococcal meningitis: wait about 4-6 weeks after antifungal therapy starts, because early ART raises mortality."
+      }
+    ]
+  }
+}
