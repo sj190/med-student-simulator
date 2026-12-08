@@ -74,7 +74,7 @@ Hair styles: short, long, bun, buzz.
 | ob-pid-01 | pelvic-inflammatory-disease, gonorrhea, chlamydia | PID with tubo-ovarian abscess; admission criteria | Ms. Jasmine Torres, 21 F, #c68642, long #2b1a10 | reviewed |
 | ob-endometrial-01 | endometrial-cancer | Postmenopausal bleeding; stripe thickness; endometrial biopsy | Mrs. Linda Hargrove, 63 F, #ffdbac, short #d8b45a | reviewed |
 | ob-torsion-01 | ovarian-torsion, mature-cystic-teratoma | Sudden one-sided pain; Doppler; laparoscopic detorsion | Ms. Sophie Laurent, 19 F, #ffdbac, long #d8b45a | reviewed |
-| ob-pcos-01 | polycystic-ovary-syndrome, infertility | Irregular periods, hirsutism; metabolic screening; letrozole | Ms. Anjali Rao, 25 F, #a8723f, long #141414 | planned |
+| ob-pcos-01 | polycystic-ovary-syndrome, infertility | Irregular periods, hirsutism; metabolic screening; letrozole | Ms. Anjali Rao, 25 F, #a8723f, long #141414 | reviewed |
 | ob-gdm-01 | gestational-diabetes-mellitus, neonatal-hypoglycemia | Screening, insulin, macrosomia, shoulder dystocia | Mrs. Maria Gutierrez, 35 F, #c68642, bun #141414 | reviewed |
 | ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | planned |
 | ob-endometritis-01 | postpartum-endometritis, septic-pelvic-thrombophlebitis | Fever after cesarean; clindamycin + gentamicin | Mrs. Shanice Harper, 27 F, #5c3a21, short #141414 | planned |
@@ -100,7 +100,7 @@ Hair styles: short, long, bun, buzz.
 | psych-anorexia-01 | anorexia-nervosa, refeeding-syndrome | Teen with bradycardia; admission; refeeding | Emily Sato, 17 F, #f1c27d, long #141414 | reviewed |
 | psych-delirium-01 | delirium | Older adult after surgery; fluctuating attention; causes | Mrs. Agnes Murphy, 84 F, #ffdbac, bun #e8e8e8 | reviewed |
 | psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | reviewed |
-| psych-panic-01 | panic-disorder | ED chest pain with normal work-up; SSRI + CBT | Ms. Laura Jimenez, 29 F, #c68642, long #2b1a10 | planned |
+| psych-panic-01 | panic-disorder | ED chest pain with normal work-up; SSRI + CBT | Ms. Laura Jimenez, 29 F, #c68642, long #2b1a10 | reviewed |
 | psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | planned |
 | psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | planned |
 | psych-bulimia-01 | bulimia-nervosa | Purging with hypokalemia and alkalosis | Ms. Hannah Kessler, 20 F, #ffdbac, long #6b4a2f | planned |
@@ -174,7 +174,7 @@ Hair styles: short, long, bun, buzz.
 | fm-lbp-01 | lumbar-disc-herniation, acute-low-back-pain, cauda-equina-syndrome | Sciatica; red flags; when to image | Mr. Brandon Ellis, 38 M, #ffdbac, short #6b4a2f | reviewed |
 | fm-urethritis-01 | chlamydia, gonorrhea | Urethritis in a young man; testing; partner treatment | Mr. Jordan Pierce, 22 M, #8d5524, buzz #141414 | reviewed |
 | fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | reviewed |
-| fm-carpal-tunnel-01 | carpal-tunnel-syndrome, cubital-tunnel-syndrome | Night numbness; exam signs; splint; associated conditions | Ms. Rhonda Wallace, 47 F, #8d5524, long #141414 | planned |
+| fm-carpal-tunnel-01 | carpal-tunnel-syndrome, cubital-tunnel-syndrome | Night numbness; exam signs; splint; associated conditions | Ms. Rhonda Wallace, 47 F, #8d5524, long #141414 | reviewed |
 | fm-osteoporosis-01 | osteoporosis | DEXA, fracture risk, bisphosphonates | Mrs. Haruko Ishida, 71 F, #f1c27d, bun #e8e8e8 | planned |
 | fm-cystitis-01 | urinary-tract-infection | Uncomplicated cystitis; drug choice; when to culture | Ms. Natalie Duval, 31 F, #e0ac69, long #6b4a2f | planned |
 | fm-sinusitis-01 | acute-bacterial-sinusitis, upper-respiratory-tract-infection, acute-bronchitis | When antibiotics help and when they don't | Mr. Craig Hansen, 44 M, #ffdbac, short #6b4a2f | planned |

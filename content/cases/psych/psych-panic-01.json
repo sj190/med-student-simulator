@@ -1,0 +1,580 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-panic-01",
+  "status": "draft",
+  "title": "Panic disorder presenting as chest pain in the emergency department",
+  "rotation": "psych",
+  "guideline": "APA Practice Guideline for the Treatment of Patients With Panic Disorder (2nd edition, 2009); 2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
+  "topics": [
+    {
+      "topicId": "panic-disorder",
+      "name": "Panic disorder: DSM-5-TR criteria, ruling out medical causes, SSRI plus CBT, benzodiazepine only as a short bridge, length of treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "panic-disorder",
+      "name": "Hyperventilation: respiratory alkalosis lowers ionized calcium and causes perioral and finger tingling",
+      "level": "step1"
+    },
+    {
+      "topicId": "generalized-anxiety-disorder",
+      "name": "GAD vs panic disorder: constant worry vs discrete attacks; buspirone works for GAD, not panic",
+      "level": "step2"
+    },
+    {
+      "topicId": "illness-anxiety-disorder",
+      "name": "Illness anxiety disorder vs panic disorder",
+      "level": "step2"
+    },
+    {
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "name": "PSVT as a cardiac mimic of panic attacks",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Check TSH to exclude thyroid excess in new panic-like symptoms",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-embolism",
+      "name": "Low pretest probability of PE: D-dimer before CT pulmonary angiography",
+      "level": "step2"
+    },
+    {
+      "topicId": "pheochromocytoma",
+      "name": "Pheochromocytoma as a lookalike: episodic headache, sweating, palpitations and severe hypertension; plasma free metanephrines first",
+      "level": "step2"
+    },
+    {
+      "name": "Agoraphobia: fear and avoidance of 2 or more situations, diagnosable with or without panic disorder; CBT with exposure plus an SSRI",
+      "level": "step2"
+    },
+    {
+      "topicId": "antidepressant-discontinuation-syndrome",
+      "name": "SSRI discontinuation syndrome vs serotonin syndrome; taper SSRIs slowly",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Laura Jimenez",
+    "age": 29,
+    "sex": "F",
+    "weightKg": 61,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "My heart was going so fast I thought it was going to stop. Please tell me this isn't a heart attack.",
+    "afterEncounter": "I'm back to running in the mornings. I still notice my heartbeat sometimes, but it doesn't frighten me the way it did."
+  },
+  "opening": {
+    "time": "11 PM",
+    "at": "ED",
+    "text": [
+      "A 29-year-old woman comes to the emergency department with chest pain and a racing heart. About 30 minutes ago, while she was folding laundry at home, her heart suddenly started pounding and she felt a tight pressure across her chest and could not get a full breath. Within a few minutes she was sweating and shaking, her lips and fingertips were tingling, and she felt as though she were watching herself from outside her body. She was certain she was dying, and her roommate drove her in. The symptoms were at their worst about 10 minutes after they began and are now slowly easing.",
+      "She works as a court reporter, transcribing trials. She has no known medical problems, takes no medications and has a levonorgestrel intrauterine device. She has had no recent travel, surgery or leg swelling. She drinks one cup of coffee in the morning and about two glasses of wine a week. She does not smoke and does not use cannabis, other drugs, decongestants or weight-loss supplements."
+    ],
+    "exam": {
+      "general": "Sitting upright, sweating, gripping the bed rail and breathing quickly.",
+      "heent": "Pupils 4 mm, equal and reactive. Thyroid normal in size, no nodules. No eye bulging or lid lag.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs, clicks or rubs. Chest wall not tender.",
+      "pulm": "Clear to auscultation on both sides. No wheezing.",
+      "extremities": "No leg swelling or calf tenderness. Fine tremor of both hands.",
+      "mental": "Alert and oriented. Speech fast. Mood: 'terrified.' Keeps asking whether her heart is failing. No hallucinations."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 112,
+      "bp": "138/86",
+      "rr": 24,
+      "spo2": 100,
+      "weight": 61
+    },
+    "findings": [
+      "diaphoresis",
+      "tremor",
+      "tachypnea",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "panic-disorder",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Exercise treadmill stress test",
+          "harmful": true,
+          "why": "Stress testing is for stable patients in whom an acute coronary syndrome has already been excluded with an ECG and troponins. Exercising someone who is having chest pain right now, before those results are known, is unsafe."
+        },
+        {
+          "text": "CT pulmonary angiography",
+          "why": "Pulmonary embolism belongs on the list, but her pretest probability is low (no travel, surgery, leg swelling or estrogen; only a fast heart rate). Low-risk patients get a D-dimer first, and a normal D-dimer rules out PE without radiation or contrast."
+        },
+        {
+          "text": "24-hour Holter monitor",
+          "why": "A Holter monitor is an outpatient test for intermittent palpitations that have not been caught on an ECG. She is having symptoms now, so a standard ECG can record the rhythm immediately."
+        },
+        {
+          "text": "12-lead electrocardiogram",
+          "correct": true,
+          "why": "Every patient with chest pain gets a 12-lead ECG within 10 minutes of arrival, whatever their age or how anxious they seem. It looks for ST-segment elevation or ischemia and records the rhythm while she still has symptoms, which separates sinus tachycardia from a reentrant arrhythmia. Panic disorder is a diagnosis made only after dangerous medical causes have been excluded."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "An echocardiogram shows heart structure and function. It is useful if the exam or ECG suggests structural disease, but it is not the first test for acute chest pain and would delay the ECG."
+        }
+      ],
+      "keyPoint": "Chest pain in the emergency department: 12-lead ECG within 10 minutes, then troponin. Anxiety is never a reason to skip the cardiac work-up.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "Her breathing has slowed and the tingling has faded. While the results come back, she tells you this is her fourth episode in 2 months. The first came out of nowhere while she sat in an empty courtroom during a lunch break, and another woke her from sleep at 3 AM. Each one peaks within minutes and is gone within half an hour. An urgent care clinic did an ECG after the second episode and told her it was normal.",
+          "Since the first attack she thinks about the next one 'all day,' checks her pulse on her watch many times a day, and has stopped her morning runs because she is afraid a fast heartbeat will set one off. Between episodes she feels well and still enjoys her work and friends. She has had no weight loss, heat intolerance, diarrhea, headaches or spells of high blood pressure. Her mother has had 'spells of nerves' for years."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "128/80",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Calmer, no longer sweating. Breathing more slowly.",
+          "extremities": "No leg swelling. Tremor much less."
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 106. PR 140 ms with no delta wave. Narrow QRS. QTc 420 ms. No ST elevation or depression, no T-wave inversion."
+          },
+          {
+            "id": "cxr",
+            "result": "Normal heart size. Clear lungs. No pneumothorax or widened mediastinum."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel (drawn on arrival)",
+            "values": {
+              "na": 139,
+              "k": 3.6,
+              "cl": 105,
+              "hco3": 22,
+              "bun": 12,
+              "cr": 0.7,
+              "glu": 104,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Venous blood gas (drawn on arrival)",
+            "values": {
+              "vbg-ph": 7.49,
+              "vbg-pco2": 30,
+              "vbg-hco3": 22,
+              "ica": 4.5
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 13.2,
+              "hct": 39,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Other tests (drawn on arrival)",
+            "values": {
+              "trop": 0.01,
+              "ddimer": 220,
+              "tsh": 1.6
+            }
+          },
+          {
+            "title": "Urine and toxicology",
+            "values": {
+              "hcg-urine": "Negative",
+              "uds": "Negative for all drugs tested",
+              "etoh": "Not detected"
+            }
+          }
+        ],
+        "findings": [
+          "tremor",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "panic-disorder",
+      "ask": "A repeat troponin is planned. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Generalized anxiety disorder",
+          "why": "GAD is excessive, hard-to-control worry about many everyday matters (work, money, health, family) on most days for at least 6 months, with restlessness, fatigue, poor sleep and muscle tension. Her anxiety comes in sudden discrete attacks, and her worry is about the attacks themselves."
+        },
+        {
+          "text": "Panic disorder",
+          "correct": true,
+          "why": "She has had recurrent unexpected panic attacks: surges of intense fear that peak within minutes with at least 4 symptoms (palpitations, chest pain, shortness of breath, sweating, trembling, tingling, feeling detached from herself, fear of dying). Some came at rest and one woke her from sleep. For more than a month she has worried about further attacks and changed her behavior (pulse checking, stopping exercise). A normal ECG, troponin, D-dimer, TSH and drug screen make the main medical and substance causes very unlikely; the repeat troponin completes the cardiac rule-out."
+        },
+        {
+          "text": "Paroxysmal supraventricular tachycardia",
+          "why": "PSVT causes sudden-onset, sudden-offset palpitations with a regular narrow-complex rate usually of 150-250/min. Her ECG during symptoms showed sinus tachycardia at 106, and the tingling, feeling detached from herself and fear of dying point to panic. If episodes of a very fast regular rhythm kept occurring, an ambulatory monitor could capture one."
+        },
+        {
+          "text": "Illness anxiety disorder",
+          "why": "Illness anxiety disorder is a preoccupation with having or getting a serious disease, with few or no physical symptoms, lasting at least 6 months. She has real, discrete attacks with many physical symptoms, and her fear is of the attacks."
+        },
+        {
+          "text": "Acute coronary syndrome",
+          "why": "She is 29 with no cardiac risk factors or stimulant use, her ECG shows no ischemic changes and her first troponin is normal. Because it was drawn only about 30 minutes after the pain began, a repeat troponin completes the rule-out, but ACS does not explain recurrent attacks with tingling and fear of dying over 2 months."
+        }
+      ],
+      "keyPoint": "Panic disorder = recurrent unexpected panic attacks (fear peaking within minutes with 4 or more symptoms) plus at least 1 month of worry about more attacks or a change in behavior because of them, not explained by a substance or medical condition.",
+      "reveal": {
+        "time": "3 hours after arrival",
+        "at": "Hour 3",
+        "text": [
+          "The repeat troponin is also normal. The emergency physician agrees with the diagnosis and explains to her that her heart, lungs and thyroid are healthy and that her symptoms come from panic attacks, which are common, real and treatable. She is relieved, then asks why her lips and fingers tingled during the attack."
+        ],
+        "labs": [
+          {
+            "title": "Repeat troponin (3 hours)",
+            "values": {
+              "trop": 0.01
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "122/76",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Comfortable, talking easily.",
+          "extremities": "No tremor.",
+          "mental": "Calm. Mood: 'embarrassed but relieved.' Linear thought process. No suicidal thoughts."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-tingling-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "panic-disorder",
+      "ask": "Her venous blood gas on arrival showed a pH of 7.49. Which of the following best explains the tingling in her lips and fingers?",
+      "options": [
+        {
+          "text": "Potassium shifting into cells as the blood becomes alkaline",
+          "why": "Alkalosis does move some potassium into cells, but her potassium is normal at 3.6, and low potassium causes weakness and cramps, not tingling around the mouth."
+        },
+        {
+          "text": "Increased parathyroid hormone release from the parathyroid glands",
+          "why": "Low ionized calcium does stimulate PTH, but PTH works to raise calcium. It is a response to the problem, not the cause of her symptoms."
+        },
+        {
+          "text": "Reduced cerebral blood flow from a low carbon dioxide level",
+          "why": "Low carbon dioxide constricts brain arterioles, which explains the lightheadedness and blurred vision some people feel when they hyperventilate. It does not explain tingling localized to the lips and fingertips."
+        },
+        {
+          "text": "Peripheral vasoconstriction from a surge of catecholamines",
+          "why": "Adrenaline makes the hands cool and pale, but vasoconstriction does not explain why her ionized calcium is low or the classic tingling around the mouth."
+        },
+        {
+          "text": "More calcium binding to albumin as the blood becomes alkaline",
+          "correct": true,
+          "why": "Breathing fast blows off carbon dioxide and causes an acute respiratory alkalosis. As hydrogen ions leave albumin, its negatively charged sites bind more calcium. Total calcium stays the same, but free (ionized) calcium falls. Less extracellular calcium lowers the threshold for nerve firing, causing tingling around the mouth and in the fingers and, if severe, carpopedal spasm."
+        }
+      ],
+      "keyPoint": "Hyperventilation causes respiratory alkalosis; alkalosis increases calcium binding to albumin, lowering ionized calcium (total calcium unchanged) and causing perioral and finger paresthesias.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 5",
+        "text": [
+          "She was discharged from the emergency department with a written explanation of panic attacks and a referral. Today she sees you in the psychiatry outpatient clinic. She has had 2 more attacks since then, one on the city bus, and she has started taking a rideshare to the courthouse so she does not have to ride it again.",
+          "She has been referred to a therapist for cognitive behavioral therapy and would also like to start a medication. She has never had a period of elevated mood or decreased need for sleep, and no one in her family has bipolar disorder. She has an IUD and is not planning a pregnancy. She has never had problems with alcohol or drugs."
+        ],
+        "tests": [
+          {
+            "id": "phq9",
+            "result": "Score 6 (mild depressive symptoms). Item 9 (thoughts of being better off dead or of self-harm): 0."
+          }
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 82,
+          "bp": "118/74",
+          "rr": 14
+        },
+        "exam": {
+          "general": "Well-appearing, dressed for work.",
+          "mental": "Anxious but organized. Mood: 'on edge, waiting for the next one.' Full range of affect. No suicidal thoughts."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-first-medication",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "panic-disorder",
+      "ask": "In addition to cognitive behavioral therapy, which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Sertraline 25 mg once daily",
+          "correct": true,
+          "why": "SSRIs (sertraline, paroxetine, fluoxetine, escitalopram) and the SNRI venlafaxine are first-line drugs for panic disorder, and combining one with CBT works well. People with panic disorder are sensitive to the jittery feeling SSRIs can cause in the first days, so start at about half the usual depression dose and raise it after a week. Benefit builds over 4-6 weeks, with full effect often taking 8-12 weeks. Avoiding the bus alone is not agoraphobia, which needs fear and avoidance of 2 or more types of situations; CBT with exposure treats both."
+        },
+        {
+          "text": "Alprazolam 0.5 mg three times daily",
+          "why": "Benzodiazepines act within an hour, but as long-term treatment they cause tolerance, dependence and withdrawal, and short-acting alprazolam causes rebound anxiety between doses. They also do not treat depression, which often comes with panic disorder. At most they are a short bridge while an SSRI starts working."
+        },
+        {
+          "text": "Buspirone 15 mg twice daily",
+          "why": "Buspirone, a 5-HT1A partial agonist, is an option for generalized anxiety disorder, but it is not effective in panic disorder."
+        },
+        {
+          "text": "Propranolol 20 mg as needed",
+          "why": "A beta-blocker blunts tremor and a racing heart, which helps performance anxiety before a known event. It does not prevent panic attacks or the fear that drives them."
+        },
+        {
+          "text": "Bupropion 150 mg once daily",
+          "why": "Bupropion works on norepinephrine and dopamine. It is not recommended for panic disorder; its stimulating effect can worsen anxiety and insomnia, and it lowers the seizure threshold."
+        }
+      ],
+      "keyPoint": "Panic disorder: first-line treatment is CBT, an SSRI (or venlafaxine), or both. Start the SSRI at a low dose because early jitteriness can feel like panic, and expect benefit over 4-6 weeks or more.",
+      "reveal": {
+        "time": "12 days later",
+        "at": "Week 2",
+        "text": [
+          "She started sertraline 25 mg daily and increased it to 50 mg after a week. She felt slightly jittery for the first few days, which has passed. Her first CBT session is next week.",
+          "She asks to be seen today. This week she had 4 attacks, including one during a trial that forced her to leave the courtroom. She has missed 3 days of work and is afraid of losing her job. She asks for something that will work sooner. She still drinks only occasionally and takes no other medications. She does not drive; she takes a rideshare to work."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "122/78"
+        },
+        "exam": {
+          "general": "Tired, twisting a tissue in her hands.",
+          "extremities": "Fine tremor of both hands.",
+          "mental": "Anxious, tearful at times. Mood: 'scared all the time.' No suicidal thoughts. No hallucinations."
+        },
+        "findings": [
+          "tremor"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-bridge",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "panic-disorder",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop sertraline and start buspirone",
+          "why": "Buspirone does not treat panic disorder, and stopping sertraline after 12 days throws away a drug that has not yet had time to work."
+        },
+        {
+          "text": "Increase sertraline to 200 mg today",
+          "why": "Jumping to the maximum dose does not make the SSRI act faster and raises the chance of side effects, including the jitteriness she already found hard. Doses are raised in steps every 1-2 weeks or more as tolerated."
+        },
+        {
+          "text": "Continue sertraline and add scheduled clonazepam for a few weeks, then taper",
+          "correct": true,
+          "why": "Her attacks are frequent and are costing her work, and the SSRI needs several more weeks. A long-acting benzodiazepine taken on a schedule (for example clonazepam 0.5 mg twice daily) can bridge that gap. Agree on the taper plan at the start: stop it gradually once the SSRI is working, usually after about 4 weeks. Counsel her to avoid alcohol, and to avoid driving or hazardous work until she knows how it affects her. Avoid benzodiazepines in people with substance use disorders or who take opioids."
+        },
+        {
+          "text": "Stop sertraline and switch to venlafaxine",
+          "why": "Venlafaxine is also first-line, but it works no faster than an SSRI. Twelve days is far too short to call sertraline a failure; a trial needs about 4-6 weeks at an adequate dose."
+        },
+        {
+          "text": "Continue sertraline and add alprazolam as needed with no stop date",
+          "why": "As-needed short-acting alprazolam gives fast relief that teaches her to rely on the pill, causes rebound anxiety between doses and carries one of the highest misuse and dependence risks. Open-ended use turns a bridge into long-term benzodiazepine dependence."
+        }
+      ],
+      "keyPoint": "In severe panic disorder, a scheduled long-acting benzodiazepine can bridge the weeks before an SSRI works. Set the taper plan at the start, and avoid benzodiazepines with substance use or opioids.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 10",
+        "text": [
+          "She took clonazepam 0.5 mg twice daily for 4 weeks and then tapered off it over 3 weeks without trouble. Sertraline was raised to 100 mg at week 4. She has finished 8 CBT sessions, including exposure exercises where she ran up stairs on purpose to bring on a fast heartbeat and learned that it passed without harm. She is back on the bus and back to running in the mornings.",
+          "She has had no panic attacks in the past 5 weeks and no longer checks her pulse. She has had no side effects except mild nausea in the first week. She asks when she can stop the sertraline."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "114/72"
+        },
+        "exam": {
+          "general": "Relaxed and smiling.",
+          "mental": "Mood: 'like myself again.' Full range of affect. No suicidal thoughts."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-duration",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "panic-disorder",
+      "ask": "Which of the following is the most appropriate plan for her sertraline?",
+      "options": [
+        {
+          "text": "Stop it now, because she has had no attacks for 5 weeks",
+          "why": "Stopping after only 5 weeks of remission carries a high risk of relapse. Stopping abruptly can also cause a discontinuation syndrome."
+        },
+        {
+          "text": "Stop it as soon as she completes her course of CBT",
+          "why": "CBT lowers the chance of relapse, but finishing therapy does not mean the medication can stop. The drug is continued well beyond the first weeks of remission and then tapered."
+        },
+        {
+          "text": "Continue it for life, because panic disorder always returns",
+          "why": "Lifelong treatment is not required. Many people taper successfully after a year of stability, especially with CBT skills; long-term treatment is for those who relapse after tapering."
+        },
+        {
+          "text": "Continue it for at least 12 months, then taper slowly",
+          "correct": true,
+          "why": "After a response, keep the full effective dose for about 12 months or more to prevent relapse. Then taper gradually over several weeks to months while watching for returning symptoms, and resume if they come back. Booster CBT sessions during the taper help."
+        },
+        {
+          "text": "Lower it to 25 mg now and stop it in 2 weeks",
+          "why": "This is both too soon and too fast. Early dose cuts invite relapse, and a 2-week taper raises the risk of discontinuation symptoms."
+        }
+      ],
+      "keyPoint": "After panic disorder responds to an SSRI, continue it for at least 12 months, then taper slowly over weeks to months.",
+      "reveal": {
+        "time": "That visit",
+        "at": "Week 10",
+        "text": [
+          "She agrees to continue sertraline 100 mg for at least another year and to plan a slow taper with you after that. She will keep her CBT skills fresh with monthly booster sessions for the next few months. She is working full time again, and a follow-up visit is set for 3 months."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Jimenez to Dr. Hale: her emergency visit for chest pain, the cardiac and medical work-up that came back normal, why this is panic disorder, the SSRI with CBT, the short clonazepam bridge and the plan for how long to treat.",
+    "questions": [
+      {
+        "id": "p1-pheochromocytoma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "pheochromocytoma",
+        "lead": "You ruled out the common mimics well. Here is a rarer one.",
+        "ask": "A 41-year-old man has had spells for 4 months of pounding headache, drenching sweats and palpitations, each lasting about 20 minutes. During a spell in clinic his blood pressure is 214/118 mm Hg and pulse 126/min; between spells his blood pressure is 152/96 mm Hg. He has lost 4 kg without trying. Which of the following is the most appropriate next step in diagnosis?",
+        "options": [
+          {
+            "text": "CT scan of the abdomen with contrast",
+            "why": "Imaging comes after the biochemical diagnosis. Small adrenal masses are common and usually harmless, so scanning first finds incidental lesions and can miss the point."
+          },
+          {
+            "text": "123I-MIBG scintigraphy",
+            "why": "MIBG imaging is used to find extra-adrenal or metastatic tumors after the diagnosis is confirmed and anatomic imaging is done. It is not a first test."
+          },
+          {
+            "text": "Plasma free metanephrines",
+            "correct": true,
+            "why": "Episodic headache, sweating and palpitations with severe hypertension during spells and high blood pressure between them suggest pheochromocytoma. The first test is plasma free metanephrines (or 24-hour urine fractionated metanephrines), which are very sensitive. If they are high, image the adrenals with CT or MRI. Before surgery, alpha-blockade comes first, and beta-blockers are added only after."
+          },
+          {
+            "text": "24-hour urine 5-HIAA",
+            "why": "5-HIAA screens for carcinoid syndrome, which causes flushing, diarrhea and wheezing rather than severe hypertension with headaches."
+          },
+          {
+            "text": "Serum TSH and free T4",
+            "why": "Thyroid excess causes steady symptoms (heat intolerance, weight loss, tremor, tachycardia), not discrete spells with blood pressure surges over 200."
+          }
+        ],
+        "keyPoint": "Spells of headache, sweating and palpitations with paroxysmal hypertension: check plasma free metanephrines first, image only if they are high, and give an alpha-blocker before any beta-blocker."
+      },
+      {
+        "id": "p2-agoraphobia",
+        "kind": "lookalike",
+        "level": "step2",
+        "lead": "One more patient from the same anxiety clinic.",
+        "ask": "A 34-year-old man has been afraid for 9 months of crowded supermarkets, movie theaters, long checkout lines and riding the commuter train. In each place he worries that he might suddenly feel faint and that he could not get out or find help. He now has his groceries delivered and has stopped going to his children's school events. He goes out only if his wife comes with him. He has never had a sudden surge of fear with a pounding heart. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Panic disorder",
+            "why": "Panic disorder needs recurrent unexpected panic attacks, and he has never had one. His problem is fear and avoidance of places where escape or help seems hard to reach."
+          },
+          {
+            "text": "Agoraphobia",
+            "correct": true,
+            "why": "Agoraphobia is marked fear or avoidance of 2 or more of 5 kinds of situations (public transportation, open spaces, enclosed places such as stores or theaters, lines or crowds, being outside the home alone) because escape might be hard or help unavailable if panic-like or embarrassing symptoms occurred. It lasts 6 months or more and causes real impairment; he has 3 kinds of situations and needs a companion to go out. In DSM-5-TR it is diagnosed on its own, with or without panic disorder; when both are present, both are diagnosed. Treatment is CBT built around graded exposure to the feared situations, often with an SSRI."
+          },
+          {
+            "text": "Specific phobia, situational type",
+            "why": "Specific phobia centers on one kind of object or situation, such as flying or elevators. Fear across several unrelated settings, driven by worry about not being able to escape or get help, points to agoraphobia."
+          },
+          {
+            "text": "Avoidant personality disorder",
+            "why": "Avoidant personality disorder is a lifelong pattern, beginning by early adulthood, of feeling inadequate and avoiding people for fear of criticism or rejection. His fear began 9 months ago and is about being trapped, not being judged."
+          },
+          {
+            "text": "Generalized anxiety disorder",
+            "why": "GAD is constant, hard-to-control worry about many everyday matters with restlessness, fatigue and poor sleep. It does not cause fear tied to specific places or avoidance of them."
+          }
+        ],
+        "keyPoint": "Agoraphobia = marked fear or anxiety about 2 or more types of situations (avoided, faced only with a companion, or endured with intense fear) (transit, open spaces, enclosed places, crowds or lines, being outside alone) for 6 months or more because escape or help seems hard to reach. It is diagnosed with or without panic disorder and treated with exposure-based CBT, often plus an SSRI."
+      },
+      {
+        "id": "p3-discontinuation",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "antidepressant-discontinuation-syndrome",
+        "lead": "Last one, about stopping her medication.",
+        "ask": "Suppose that months from now she runs out of sertraline on a work trip and stops it abruptly. Two days later she has dizziness, nausea, irritability, vivid dreams and brief electric-shock sensations in her head when she turns her eyes. Temperature is 36.8 C and pulse 84/min. Reflexes are normal, with no clonus. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Serotonin syndrome",
+            "why": "Serotonin syndrome comes from too much serotonin, usually after adding or raising a serotonergic drug. It causes fever, tachycardia, agitation, diarrhea, hyperreflexia and clonus. She stopped her drug and has normal vital signs and reflexes."
+          },
+          {
+            "text": "Relapse of panic disorder",
+            "why": "A relapse brings back discrete panic attacks, usually weeks or more after stopping. Electric-shock sensations, dizziness and vivid dreams within days of stopping point to discontinuation."
+          },
+          {
+            "text": "Benzodiazepine withdrawal",
+            "why": "She finished her clonazepam taper months ago. Benzodiazepine withdrawal causes anxiety, tremor, insomnia and seizures, not electric-shock sensations."
+          },
+          {
+            "text": "Antidepressant discontinuation syndrome",
+            "correct": true,
+            "why": "Stopping an SSRI suddenly can cause, within 1-3 days, dizziness, electric-shock sensations ('brain zaps'), nausea, flu-like aches, irritability, insomnia and vivid dreams. It is uncomfortable but not dangerous. It is most common with short half-life drugs such as paroxetine and venlafaxine and rare with fluoxetine, whose long half-life gives a built-in taper. Restart the drug and taper it slowly."
+          },
+          {
+            "text": "Vestibular neuritis",
+            "why": "Vestibular neuritis causes continuous severe vertigo for days with nystagmus, often after a viral illness. It does not cause electric-shock sensations, vivid dreams or irritability."
+          }
+        ],
+        "keyPoint": "Abruptly stopping an SSRI or SNRI (especially paroxetine or venlafaxine) causes discontinuation syndrome within days: dizziness, 'brain zaps', nausea, irritability. Restart and taper slowly. Fever, clonus and hyperreflexia suggest serotonin syndrome instead."
+      }
+    ]
+  }
+}
