@@ -1,0 +1,540 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-bronchiolitis-01",
+  "status": "draft",
+  "title": "RSV bronchiolitis in a 4-month-old: supportive care and a hard night",
+  "rotation": "peds",
+  "guideline": "AAP Clinical Practice Guideline: Diagnosis, Management, and Prevention of Bronchiolitis (2014, reaffirmed); AAP/CDC recommendations for RSV monoclonal antibodies in infants (2023-2025)",
+  "topics": [
+    {
+      "topicId": "bronchiolitis",
+      "name": "Bronchiolitis: clinical diagnosis, no routine tests, supportive care, admission and discharge",
+      "level": "step2"
+    },
+    {
+      "topicId": "bronchiolitis",
+      "name": "Bronchiolitis pathophysiology: small-airway plugging, not bronchospasm (why albuterol and steroids fail)",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypercapnic-respiratory-failure",
+      "name": "Rising CO2 and work of breathing in an infant: escalate to high-flow nasal cannula",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Hydration in bronchiolitis: NG feeds or isotonic IV fluids, never hypotonic fluids",
+      "level": "step2"
+    },
+    {
+      "topicId": "croup",
+      "name": "Croup vs bronchiolitis (upper vs lower airway)",
+      "level": "step2"
+    },
+    {
+      "topicId": "ventricular-septal-defect",
+      "name": "Heart failure from a large VSD as a lookalike in a tachypneic infant",
+      "level": "step2"
+    },
+    {
+      "topicId": "childhood-immunizations",
+      "name": "RSV prevention: nirsevimab for infants, maternal RSV vaccine, palivizumab only for high risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "pertussis",
+      "name": "Pertussis in a young infant; azithromycin under 1 month",
+      "level": "step2"
+    },
+    {
+      "topicId": "normal-development-infant",
+      "name": "Developmental milestones at 4 months",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ava Morales",
+    "age": 0,
+    "ageLabel": "4 months",
+    "sex": "F",
+    "weightKg": 6.4,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "Her mother: She keeps stopping in the middle of her bottle to breathe. Her brother brought a cold home from daycare, and now listen to her chest.",
+    "afterEncounter": "Her mother: She finally settled down. Thank you for checking on her again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 4-month-old girl is brought to the pediatric emergency department in early December by her mother because of 3 days of runny nose and cough and 1 day of fast breathing. Her 3-year-old brother, who goes to a home daycare, has had a cold for a week. Since yesterday Ava has taken only 1-2 ounces (30-60 mL) per bottle instead of her usual 4-5 ounces, stopping to cough and catch her breath. She has had 3 wet diapers in the past 24 hours; she usually has 6 to 8. Her temperature at home was 38.3 C.",
+      "There has been no choking episode, pause in breathing, color change, vomiting or diarrhea. She was born at 39 weeks after an uncomplicated pregnancy, is formula-fed and has grown along the 50th percentile. Her mother drives a school bus and is home this week; her father works night shifts at a warehouse."
+    ],
+    "exam": {
+      "general": "Alert, fussy but consolable. Tires after a few sucks on the bottle.",
+      "heent": "Copious clear nasal discharge. Nasal flaring. Mucous membranes slightly tacky. Anterior fontanelle soft and flat. Tympanic membranes normal.",
+      "cardio": "Tachycardic, regular rhythm, no murmur. Femoral pulses strong. Capillary refill 2 seconds.",
+      "pulm": "Subcostal and intercostal retractions. Diffuse fine crackles and expiratory wheezes on both sides with a prolonged expiratory phase. Air entry equal. No stridor.",
+      "abdomen": "Soft, not distended. Liver edge 1 cm below the right costal margin.",
+      "skin": "No rash. No cyanosis.",
+      "neuro": "Good tone, strong cry, normal suck."
+    },
+    "vitals": {
+      "temp": 38.3,
+      "hr": 182,
+      "bp": "90/56",
+      "rr": 64,
+      "spo2": 89,
+      "weight": 6.4
+    },
+    "findings": [
+      "tachypnea",
+      "dry-mucosa"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "bronchiolitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Bacterial pneumonia",
+          "why": "Bacterial pneumonia usually causes high fever, an ill appearance and focal findings, such as crackles or reduced breath sounds over one area. Ava has diffuse, symmetric crackles and wheezes after a cold, which points to a viral illness of the small airways."
+        },
+        {
+          "text": "Croup",
+          "why": "Croup is a viral infection of the larynx and trachea, most common from 6 months to 3 years. It causes a barking cough and inspiratory stridor. Ava has no stridor; her problem is in the lower airways (wheezes, crackles, prolonged expiration)."
+        },
+        {
+          "text": "Bronchiolitis",
+          "correct": true,
+          "why": "A child under 2 years with a few days of runny nose and cough, then fast breathing, retractions, wheezes and crackles, during winter and after a sick contact, has bronchiolitis. Respiratory syncytial virus (RSV) causes most cases. Symptoms usually worsen until about days 3-5 of illness and then slowly improve."
+        },
+        {
+          "text": "Asthma exacerbation",
+          "why": "Asthma is diagnosed from recurrent wheezing that responds to bronchodilators, usually with atopy or a family history. A first wheezing episode during a cold in a 4-month-old is bronchiolitis, not asthma."
+        },
+        {
+          "text": "Heart failure from a ventricular septal defect",
+          "why": "A large VSD can cause heart failure at 1-3 months as pulmonary resistance falls: fast breathing, sweating with feeds, poor weight gain, a holosystolic murmur and an enlarged liver. Ava has no murmur, has grown normally and has a clear viral story with a sick contact. Her liver edge 1 cm below the costal margin is normal for an infant, and hyperinflated lungs push it down further."
+        }
+      ],
+      "keyPoint": "Bronchiolitis = a child under 2 with a viral cold followed by tachypnea, retractions, wheezes and crackles. RSV is the most common cause; illness peaks around days 3-5.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Ava's 2-month vaccines were given on time. Her mother did not receive an RSV vaccine during pregnancy. At her 2-month visit in October the clinic had not yet received its RSV prevention supply, and a nurse visit was booked for next week.",
+          "Her mother asks whether Ava needs an x-ray or blood tests to be sure."
+        ]
+      }
+    },
+    {
+      "id": "q2-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "bronchiolitis",
+      "ask": "Which of the following is the most appropriate diagnostic approach at this time?",
+      "options": [
+        {
+          "text": "Chest x-ray to look for pneumonia",
+          "why": "Routine chest x-rays are not recommended in typical bronchiolitis. They often show hyperinflation and patchy atelectasis that look like pneumonia, which leads to antibiotics that do not help. Imaging is kept for an unusual course, a focal exam or severe disease needing intensive care."
+        },
+        {
+          "text": "Complete blood count and blood culture",
+          "why": "Blood counts do not separate viral from bacterial illness here, and serious bacterial infection in the blood is rare in infants with bronchiolitis. Her fever has a clear viral source."
+        },
+        {
+          "text": "Nasopharyngeal viral PCR to confirm RSV",
+          "why": "Knowing which virus is present does not change treatment, because care is supportive for every virus that causes bronchiolitis. Some hospitals test to group patients in rooms, but it is not needed for the diagnosis."
+        },
+        {
+          "text": "Arterial blood gas",
+          "why": "An arterial puncture is painful and does not change care when the infant is alert and her oxygen saturation is measured by pulse oximetry. A blood gas is useful only if she tires or seems to be retaining carbon dioxide."
+        },
+        {
+          "text": "No further testing; the diagnosis is clinical",
+          "correct": true,
+          "why": "Bronchiolitis is diagnosed from the history and exam, and severity is judged by the exam and pulse oximetry. National guidelines advise against routine x-rays, blood tests and viral testing because they do not improve outcomes and lead to unneeded treatment."
+        }
+      ],
+      "keyPoint": "Bronchiolitis is a clinical diagnosis: no routine chest x-ray, blood tests or viral testing. Judge severity by work of breathing, hydration and pulse oximetry.",
+      "reveal": {
+        "text": [
+          "No tests are sent. You explain to her mother that the exam already tells the team what this is and how sick Ava is. During a second feeding attempt Ava takes 20 mL before pulling away to cough. Her oxygen saturation stays between 88% and 90% on room air even while she is calm."
+        ]
+      }
+    },
+    {
+      "id": "q3-initial-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "bronchiolitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Nebulized albuterol, then discharge home if the wheezing improves",
+          "why": "Guidelines recommend against albuterol in bronchiolitis, including a trial dose. It does not shorten illness or prevent admission, because the narrowing comes from mucus and swollen airway lining, not muscle spasm. Nebulized epinephrine is not recommended either, and nebulized hypertonic saline is not used in the emergency department (some wards use it when a stay over 72 hours is expected). She also needs oxygen, so going home is unsafe."
+        },
+        {
+          "text": "Nasal suctioning and oxygen, with admission to the hospital",
+          "correct": true,
+          "why": "Care is supportive. Gentle suctioning of the nostrils clears mucus that blocks an infant's nose and makes feeding easier. Oxygen is given when saturation stays under 90%; hers is 88-90%. She needs admission because she has low oxygen, moderate work of breathing and is not drinking enough. Other reasons to admit include apnea (a particular risk in infants under 2 months or born preterm), severe distress and high-risk infants (very young, born early, heart or lung disease, immune problems)."
+        },
+        {
+          "text": "Oral dexamethasone and discharge home with follow-up in 24 hours",
+          "why": "Steroids help croup and asthma, but large trials show no benefit in bronchiolitis: no fewer admissions and no shorter stays. She also needs oxygen, so discharge is not safe."
+        },
+        {
+          "text": "Intravenous ceftriaxone and admission to the hospital",
+          "why": "Admission is right, but antibiotics are not. Fever is common in RSV infection, and antibiotics are given only for a definite bacterial infection, such as acute otitis media (treated by mouth) or a true bacterial pneumonia."
+        },
+        {
+          "text": "Nasal suctioning and discharge home with return precautions",
+          "harmful": true,
+          "why": "Suctioning is right, but an infant whose saturation stays under 90% and who is drinking too little to stay hydrated should not go home. She would likely become more hypoxemic and dehydrated as the illness peaks over the next 2 days."
+        }
+      ],
+      "keyPoint": "Bronchiolitis care is supportive: nasal suction, oxygen if saturation stays under 90%, and fluids. No albuterol, epinephrine, steroids or antibiotics. Admit for hypoxemia, poor intake, apnea or significant distress.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The nurse gently suctions both nostrils with a soft catheter and clears a lot of thick, clear mucus. Oxygen is started at 1 L/min by nasal cannula, and within 15 minutes her saturation is 94%. She is admitted to the pediatric ward on continuous pulse oximetry.",
+          "On the ward, a classmate asks why no one tried albuterol, since Ava is clearly wheezing."
+        ],
+        "vitals": {
+          "hr": 164,
+          "rr": 60,
+          "spo2": 94,
+          "o2": "1 L nasal cannula"
+        },
+        "findings": [
+          "tachypnea",
+          "dry-mucosa",
+          "nasal-cannula"
+        ]
+      }
+    },
+    {
+      "id": "q4-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "bronchiolitis",
+      "ask": "Which of the following best explains the airflow obstruction in this patient?",
+      "options": [
+        {
+          "text": "Necrotic epithelium, mucus and edema plugging the bronchioles",
+          "correct": true,
+          "why": "RSV, an enveloped RNA virus, infects the ciliated cells lining the small airways. Its fusion (F) protein joins neighboring cells into syncytia. The infected cells die and slough, mucus builds up, and the airway wall swells with inflammatory cells. An infant's bronchioles are so narrow that a little swelling greatly raises resistance (resistance rises with the fourth power of a falling radius). Partly blocked airways trap air; fully blocked ones collapse, causing ventilation-perfusion mismatch and hypoxemia. Smooth muscle spasm plays little part, which is why bronchodilators do not help."
+        },
+        {
+          "text": "Contraction of bronchial smooth muscle triggered by IgE on mast cells",
+          "why": "This is the early phase of allergic asthma, and it is why albuterol works in asthma. Bronchospasm is a minor part of bronchiolitis."
+        },
+        {
+          "text": "Neutrophil-rich exudate filling the alveoli of one lobe",
+          "why": "This describes lobar bacterial pneumonia, which causes focal findings. Bronchiolitis affects the small airways of both lungs."
+        },
+        {
+          "text": "Inflammatory narrowing of the subglottic trachea",
+          "why": "Subglottic swelling causes croup, with stridor on breathing in. Ava's obstruction is in the lower airways, causing wheezes and a long expiration."
+        },
+        {
+          "text": "Alveolar collapse from too little surfactant",
+          "why": "Surfactant deficiency causes respiratory distress syndrome in preterm newborns in the first hours of life. Ava was born at term and was well until a cold."
+        }
+      ],
+      "keyPoint": "In bronchiolitis, RSV kills small-airway epithelium; debris, mucus and edema plug the bronchioles, causing air trapping, atelectasis and V/Q mismatch. There is little bronchospasm, so bronchodilators and steroids do not help.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 7",
+        "text": [
+          "The nurse is worried about Ava's intake. Over 6 hours she has taken a total of 45 mL; each time she coughs and gags after a few sucks and her breathing speeds up to the high 60s. She has had 1 wet diaper since admission. Her saturation stays 93-95% on 1 L of oxygen."
+        ],
+        "vitals": {
+          "hr": 170,
+          "rr": 66,
+          "spo2": 93
+        },
+        "exam": {
+          "general": "Awake, tired. Coughs and gags when the bottle is offered.",
+          "heent": "Mucous membranes dry. Anterior fontanelle flat. Nasal flaring."
+        }
+      }
+    },
+    {
+      "id": "q5-hydration",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyponatremia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Keep offering bottle feeds every 2 hours and record her intake",
+          "why": "She has already shown she cannot drink enough: each feed tires her, raises her breathing rate and makes her cough and gag, which also risks aspiration. Waiting longer will make her dehydration worse."
+        },
+        {
+          "text": "Hold all feeds and fluids until her breathing rate is below 40",
+          "harmful": true,
+          "why": "Her breathing may stay fast for days. Stopping all intake in an infant who is already dry would cause serious dehydration. If feeding by mouth is unsafe, fluids must be given another way."
+        },
+        {
+          "text": "Start intravenous 5% dextrose in 0.2% saline at maintenance rate",
+          "harmful": true,
+          "why": "This fluid is hypotonic. Infants with bronchiolitis often release extra antidiuretic hormone, so they hold on to free water. Hypotonic fluids can drop the sodium and cause hyponatremic seizures. If IV fluids are needed, they should be isotonic."
+        },
+        {
+          "text": "Start nasogastric feeds of her usual formula",
+          "correct": true,
+          "why": "When an infant with bronchiolitis cannot drink safely or enough, guidelines support either nasogastric feeds or isotonic IV fluids. NG feeds give her usual nutrition and water without the effort of sucking, and they work as well as IV fluids in trials. If her breathing worsens or she does not tolerate them, switch to isotonic IV fluids (for example, 5% dextrose in 0.9% saline or a balanced solution)."
+        },
+        {
+          "text": "Switch her bottles to an oral electrolyte solution",
+          "why": "Changing what is in the bottle does not fix the problem, which is that drinking from a bottle is too much work for her right now and makes her cough and gag."
+        }
+      ],
+      "keyPoint": "An infant with bronchiolitis who cannot feed safely gets nasogastric feeds or isotonic IV fluids. Avoid hypotonic fluids: extra ADH release puts these infants at risk of hyponatremia.",
+      "reveal": {
+        "time": "Next night",
+        "at": "Day 2",
+        "text": [
+          "A nasogastric tube was placed, and continuous feeds of her usual formula ran at her maintenance rate of about 27 mL per hour. By the next morning she had 4 wet diapers.",
+          "On her second night in the hospital, the fifth day of her illness, the nurse calls you. Over 2 hours Ava's breathing has become harder despite suctioning and an increase in her oxygen to 2 L/min, the most the ward gives by regular nasal cannula. She is grunting with each breath and bobbing her head. She is awake and cries when examined, but she tires quickly. Her NG feeds have been paused. A venous blood gas has been drawn."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 186,
+          "rr": 76,
+          "spo2": 88,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.28,
+              "vbg-pco2": 55,
+              "vbg-hco3": 25
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake but tiring. Weak cry. Grunting and head bobbing.",
+          "heent": "Mucous membranes moist. Nasal flaring.",
+          "pulm": "Deep subcostal, intercostal and suprasternal retractions. Diffuse crackles and wheezes; air entry reduced but equal at both bases."
+        },
+        "findings": [
+          "tachypnea",
+          "nasal-cannula",
+          "ng-tube"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-escalation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "bronchiolitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Nebulized albuterol every 20 minutes for three doses",
+          "why": "Getting worse does not make bronchodilators work. The obstruction is still mucus and debris in the small airways, and albuterol would mainly add to her fast heart rate."
+        },
+        {
+          "text": "Intravenous methylprednisolone",
+          "why": "Steroids do not help bronchiolitis at any severity. The problem now is her breathing effort and rising carbon dioxide, which need breathing support."
+        },
+        {
+          "text": "Endotracheal intubation and mechanical ventilation",
+          "why": "Not yet. She is awake, crying and protecting her airway, and her acidosis is moderate. Most infants like her improve with noninvasive support. Intubation is for apnea, exhaustion or a worsening acidosis despite high-flow oxygen or CPAP."
+        },
+        {
+          "text": "Intravenous ceftriaxone for bacterial superinfection",
+          "why": "Worsening on days 4-5 is the expected peak of bronchiolitis, and fever still fits RSV. Nothing focal points to bacterial pneumonia. Antibiotics would not treat what is making her worse."
+        },
+        {
+          "text": "Heated, humidified high-flow nasal cannula with closer monitoring",
+          "correct": true,
+          "why": "She now has severe disease: grunting, head bobbing, deep retractions, saturation under 90% on the most low-flow oxygen the ward gives, and a respiratory acidosis (pH 7.28, PCO2 55). Heated, humidified high-flow oxygen (about 1.5-2 L/kg per minute) gives more oxygen, washes CO2 out of the upper airway, adds a little positive pressure and reduces breathing effort. It is started in an intensive care or high-dependency setting so the team can move quickly to CPAP or intubation if she does not improve."
+        }
+      ],
+      "keyPoint": "Worsening bronchiolitis with hypoxemia on low-flow oxygen, grunting or rising CO2: escalate to heated high-flow nasal cannula (or CPAP) with close monitoring. Intubate only for apnea, exhaustion or failure of noninvasive support.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "Ava was moved to the pediatric intensive care unit on heated high-flow nasal cannula at 13 L/min (2 L/kg per minute) with 40% oxygen. Within an hour the grunting stopped and her breathing rate fell to 58. A venous gas 4 hours later showed pH 7.34 and PCO2 47. Isotonic IV fluid ran while her feeds were paused, and NG feeds restarted the next morning.",
+          "Over the next 2 days the flow and oxygen were weaned. She went back to the ward on 0.5 L of oxygen by nasal cannula and has now been on room air for 24 hours. Her lowest saturation overnight while asleep was 91%. The NG tube was removed yesterday. In the past 24 hours she has taken about three-quarters of her usual volume by bottle and had 6 wet diapers. She still has a frequent wet cough. Her mother has practiced saline drops and bulb suctioning with the nurse."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 136,
+          "bp": "94/58",
+          "rr": 44,
+          "spo2": 94,
+          "o2": "RA"
+        },
+        "exam": {
+          "general": "Alert, smiling at her mother, feeding well.",
+          "heent": "Mucous membranes moist. Small amount of clear nasal discharge.",
+          "pulm": "No retractions or flaring. Scattered crackles and a few end-expiratory wheezes on both sides."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-discharge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "bronchiolitis",
+      "ask": "Her mother asks when Ava can go home. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Keep her in the hospital until the cough and wheezing resolve",
+          "why": "The cough after bronchiolitis often lasts 2-4 weeks, and crackles or wheezes can linger for days. Waiting for them to clear would keep a well child in the hospital for no benefit."
+        },
+        {
+          "text": "Keep her until her saturation stays at 97% or higher during sleep",
+          "why": "Healthy infants often dip into the low 90s during sleep. Oxygen saturation of 90% or more on room air is enough; chasing a higher number only prolongs the stay."
+        },
+        {
+          "text": "Discharge home with nasal suctioning and a follow-up visit in 1-2 days",
+          "correct": true,
+          "why": "She is ready: saturation at or above 90% on room air for 24 hours, including during sleep, no increased work of breathing, enough intake by mouth to stay hydrated, and a caregiver who can clear her nose. Arrange a pediatric visit within 1-2 days and explain the warning signs that mean she should come back."
+        },
+        {
+          "text": "Repeat a chest x-ray before discharge to confirm the lungs have cleared",
+          "why": "X-ray changes lag behind recovery, and the decision to go home is based on how she breathes and feeds. A repeat film adds radiation without changing the plan."
+        },
+        {
+          "text": "Discharge home with an inhaled corticosteroid to prevent wheezing",
+          "why": "Inhaled steroids during or after bronchiolitis do not prevent later wheezing or readmission. Some infants wheeze again with future colds, which is assessed if it happens."
+        }
+      ],
+      "keyPoint": "Discharge after bronchiolitis when saturation is 90% or more on room air, work of breathing is normal, intake is adequate and caregivers can suction, with follow-up in 1-2 days. The cough may last 2-4 weeks.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 5",
+        "text": [
+          "Ava goes home that afternoon. You explain that her cough may last 2-4 weeks and that she should come back right away for fast or hard breathing, pauses in breathing, blue or gray color, or fewer than 4 wet diapers a day. A visit with her pediatrician is booked in 2 days, where her 4-month vaccines will be reviewed and she will still be given nirsevimab: an eligible infant who has not had it should receive it even after an RSV infection in the same season. Her brother will wash his hands before touching her until his cold is gone."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ava to Dr. Nwosu: who she is, how she presented, the diagnosis, the hard night on day 5 of her illness, and how she recovered.",
+    "questions": [
+      {
+        "id": "p1-rsv-prevention",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "childhood-immunizations",
+        "lead": "Her mother asked how this could have been prevented. Let's answer her properly.",
+        "ask": "Ava was born at term in August, and her mother did not receive an RSV vaccine during pregnancy. Which of the following would have been most likely to prevent this hospitalization?",
+        "options": [
+          {
+            "text": "Monthly palivizumab injections starting in October",
+            "why": "Palivizumab is a short-acting antibody given monthly, and it was only ever used for high-risk infants (very preterm, chronic lung disease, significant heart disease). It is being phased out in the US and is used only when nirsevimab, clesrovimab or the maternal vaccine are not available. Ava is a healthy term infant."
+          },
+          {
+            "text": "A single intramuscular dose of nirsevimab in October",
+            "correct": true,
+            "why": "Nirsevimab is a monoclonal IgG antibody against the prefusion form of the RSV fusion (F) protein, so the virus cannot fuse with and enter airway cells. It gives passive immunity: no immune response is needed from the infant. A change in its Fc region makes it last about 5 months, so one dose covers a whole season. It is recommended for every infant under 8 months entering their first RSV season unless the mother got the RSV vaccine at least 14 days before delivery. The dose is 50 mg under 5 kg and 100 mg at 5 kg or more. It cuts RSV hospitalizations by about 80% or more. Clesrovimab, approved in 2025, is used the same way."
+          },
+          {
+            "text": "Influenza vaccine at her 2-month visit",
+            "why": "Influenza vaccine is not given before 6 months of age, and it does not protect against RSV. Her household contacts should still get it, since that protects her from influenza."
+          },
+          {
+            "text": "Oral amoxicillin when her brother became sick",
+            "why": "Antibiotics have no effect on viruses and do not prevent RSV. They add side effects and resistance."
+          },
+          {
+            "text": "A live attenuated RSV vaccine given to her at 2 months",
+            "why": "No RSV vaccine is licensed for infants. RSV vaccines are given to pregnant people at 32-36 weeks during RSV season, which protects the baby through antibodies that cross the placenta, and to older adults."
+          }
+        ],
+        "keyPoint": "RSV prevention for infants: maternal RSV vaccine at 32-36 weeks (September-January), or one dose of nirsevimab (or clesrovimab) for infants under 8 months in their first season. Palivizumab is only a fallback for high-risk infants."
+      },
+      {
+        "id": "p2-pertussis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "pertussis",
+        "lead": "Now a cough in a young infant that you must not call bronchiolitis.",
+        "ask": "A 3-week-old boy has had a runny nose for 1 week and now has coughing spells: many coughs in a row without a breath, then a gasp, sometimes with his face turning dusky and vomiting afterward. Between spells he is afebrile, looks well and has clear lungs. His father has had a cough for 4 weeks. His white blood cell count is 26,000/mm3 with 72% lymphocytes. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Erythromycin",
+            "why": "Erythromycin treats pertussis, but in infants under 1 month it is linked to infantile hypertrophic pyloric stenosis. Azithromycin is preferred at this age."
+          },
+          {
+            "text": "Amoxicillin",
+            "why": "Amoxicillin does not reliably treat Bordetella pertussis. Macrolides are the drugs of choice."
+          },
+          {
+            "text": "Oseltamivir",
+            "why": "Oseltamivir treats influenza. Coughing fits with vomiting, no fever and a marked lymphocytosis after a cold point to pertussis, not influenza."
+          },
+          {
+            "text": "Azithromycin",
+            "correct": true,
+            "why": "This is pertussis. A catarrhal week of cold symptoms is followed by coughing fits with a gasp and post-cough vomiting, often with no fever and clear lungs between spells. Pertussis toxin causes the high lymphocyte count. Young infants may have apnea or turn blue instead of whooping, so they are usually admitted. Azithromycin for 5 days is preferred for infants under 1 month because its link to pyloric stenosis is much weaker than erythromycin’s; confirm with nasopharyngeal PCR. Household contacts get antibiotic prophylaxis, and Tdap in every pregnancy at 27-36 weeks protects newborns."
+          },
+          {
+            "text": "Supportive care and observation",
+            "why": "Pertussis is a bacterial infection, not a viral one, and infants under 1 year with suspected pertussis are treated. Antibiotics given early can shorten the illness, and they reduce spread to others."
+          }
+        ],
+        "keyPoint": "Pertussis vs bronchiolitis: coughing fits, post-cough vomiting, apnea or cyanosis, no fever, clear lungs between spells and lymphocytosis. Treat infants with azithromycin (preferred under 1 month because erythromycin is linked to pyloric stenosis)."
+      },
+      {
+        "id": "p3-milestones",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "normal-development-infant",
+        "lead": "Last one. I watched Ava on her mother's lap before she left.",
+        "ask": "Which of the following skills is expected in a typically developing 4-month-old?",
+        "options": [
+          {
+            "text": "Holds her head steady without support",
+            "correct": true,
+            "why": "At about 4 months infants hold the head steady without support, push up on the forearms when on the tummy, bring the hands to the mouth, swing at toys, coo and chuckle. She may begin to roll from front to back. Laughing out loud and reaching for toys are expected by about 6 months."
+          },
+          {
+            "text": "Sits alone without support",
+            "why": "Sitting with support (tripod) appears around 6 months; sitting steadily without support comes around 6-9 months."
+          },
+          {
+            "text": "Passes a toy from one hand to the other",
+            "why": "Transferring objects between hands appears around 6 months."
+          },
+          {
+            "text": "Picks up a small object with a pincer grasp",
+            "why": "A thumb-and-finger pincer grasp develops around 9-12 months, after the raking grasp."
+          },
+          {
+            "text": "Becomes upset when held by a stranger",
+            "why": "Stranger anxiety starts around 6-9 months, as the infant learns to tell familiar faces from new ones."
+          }
+        ],
+        "keyPoint": "4 months: steady head, pushes up on forearms, hands to mouth, swings at toys, coos and chuckles; may begin to roll. 6 months: laughs, reaches, rolls, sits with support, transfers objects, babbles. 9 months: stranger anxiety, pincer grasp beginning."
+      }
+    ]
+  }
+}

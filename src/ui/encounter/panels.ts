@@ -65,7 +65,7 @@ export function revealBlock(c: CaseFile, step: number, r: Reveal | undefined): H
   if (r.time) box.append(h('div', { class: 'time' }, r.time));
   for (const p of r.text ?? []) box.append(h('p', {}, p));
   if (r.vitals) {
-    const parts = vitalsShown(r.vitals).filter((v) => v.id !== 'weight');
+    const parts = vitalsShown(r.vitals, c.patient.age).filter((v) => v.id !== 'weight');
     if (parts.length) {
       box.append(
         h(

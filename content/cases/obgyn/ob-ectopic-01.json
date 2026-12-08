@@ -1,0 +1,635 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-ectopic-01",
+  "status": "draft",
+  "title": "Tubal ectopic pregnancy: methotrexate, then rupture",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin No. 193, Tubal Ectopic Pregnancy (2018); ACOG Clinical Practice Update, Rh D immune globulin before 12 weeks (2024)",
+  "topics": [
+    {
+      "topicId": "pregnancy-diagnosis",
+      "name": "Pregnancy test first in any woman of reproductive age with pelvic pain or abnormal bleeding",
+      "level": "step2"
+    },
+    {
+      "topicId": "pregnancy-diagnosis",
+      "name": "Quantitative hCG with transvaginal ultrasound; the discriminatory zone",
+      "level": "step2"
+    },
+    {
+      "topicId": "ectopic-pregnancy",
+      "name": "Ectopic pregnancy: diagnosis, methotrexate criteria and hCG follow-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "ectopic-pregnancy",
+      "name": "Ruptured ectopic pregnancy: resuscitation and emergency surgery without further imaging",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypovolemic-shock",
+      "name": "Hemorrhagic shock from intra-abdominal bleeding; first hemoglobin underestimates blood loss",
+      "level": "step2"
+    },
+    {
+      "topicId": "spontaneous-abortion",
+      "name": "Threatened and complete abortion as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "corpus-luteum-cyst",
+      "name": "Ruptured corpus luteum cyst as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "phrenic-nerve",
+      "name": "Shoulder pain from blood under the diaphragm, referred through the phrenic nerve (C3-C5)",
+      "level": "step1"
+    },
+    {
+      "topicId": "cytotoxic-chemotherapy",
+      "name": "Methotrexate: dihydrofolate reductase inhibition, leucovorin rescue, avoiding folic acid",
+      "level": "step1"
+    },
+    {
+      "topicId": "rh-alloimmunization",
+      "name": "Rh(D) immune globulin for Rh(D)-negative patients with ectopic pregnancy",
+      "level": "step2"
+    },
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "Prior PID as a risk factor for ectopic pregnancy: tubal scarring and loss of ciliary transport",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Ashley Brooks",
+    "age": 26,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "I've been spotting for a few days, and now there's this sharp pain on my left side. I had to leave work early.",
+    "afterEncounter": "Thank you for staying with me through all of this."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 26-year-old woman comes to the emergency department because of 3 days of light vaginal spotting and, since this morning, cramping pain in the left lower abdomen. She works as a veterinary technician and noticed the pain getting sharper while lifting a large dog onto an exam table. She has not had fever, vomiting, diarrhea or pain with urination.",
+      "Her last menstrual period started about 6 and a half weeks ago; her cycles are usually regular, every 28-30 days. She has one male partner, and they use condoms most of the time. She has never been pregnant. At age 20 she was treated with antibiotics as an outpatient for pelvic inflammatory disease after a chlamydial infection. She takes no medications and does not smoke."
+    ],
+    "exam": {
+      "general": "Alert, uncomfortable when she shifts position on the stretcher.",
+      "heent": "Moist mucous membranes.",
+      "cardio": "Regular rhythm, no murmurs. Capillary refill under 2 seconds.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not distended. Mild tenderness in the left lower quadrant without guarding or rebound.",
+      "pelvic": "A small amount of dark blood in the vaginal vault, cervical os closed, no cervical motion tenderness. Uterus normal size. Tender left adnexa; no mass felt.",
+      "extremities": "No edema."
+    },
+    "vitals": {
+      "temp": 37,
+      "hr": 88,
+      "bp": "118/72",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 64
+    },
+    "findings": [
+      "iv-line"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pregnancy-diagnosis",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "Urinalysis with microscopy",
+          "why": "Useful for a urinary infection or a kidney stone, but she has no urinary symptoms, and it would not explain spotting with one-sided pelvic pain. Pregnancy must be ruled in or out first."
+        },
+        {
+          "text": "Cervical swab for gonorrhea and chlamydia",
+          "why": "Reasonable given her history, and often sent during the pelvic exam, but it cannot explain the most dangerous cause of her symptoms. Her pregnancy status comes first."
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "It exposes a possible early pregnancy to radiation and is poor at showing the uterus and adnexa. Ultrasound, not CT, is the imaging test for pelvic pain in a woman of reproductive age."
+        },
+        {
+          "text": "Urine pregnancy test",
+          "correct": true,
+          "why": "Any woman of reproductive age with abdominal or pelvic pain or abnormal bleeding needs a pregnancy test first, whatever her contraception history. A modern urine hCG test is positive around the time of a missed period. A positive result here puts ectopic pregnancy at the top of the list and decides every next step."
+        },
+        {
+          "text": "Serum progesterone level",
+          "why": "A low progesterone suggests a pregnancy that is failing but cannot tell where it is implanted. It is not used to diagnose pregnancy or to locate it."
+        }
+      ],
+      "keyPoint": "Pelvic pain or abnormal bleeding in a woman of reproductive age: pregnancy test first.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The urine pregnancy test is positive. Ms. Brooks is surprised; she says they had not been planning a pregnancy but would be happy about one."
+        ],
+        "labs": [
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Positive"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-tvus-hcg",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pregnancy-diagnosis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Repeat serum hCG in 48 hours, then decide on imaging",
+          "why": "Serial hCG levels are used after an ultrasound that does not show where the pregnancy is (pregnancy of unknown location). A symptomatic patient needs the ultrasound now; waiting 2 days first could miss an ectopic pregnancy before it ruptures."
+        },
+        {
+          "text": "Transvaginal ultrasound and quantitative serum hCG",
+          "correct": true,
+          "why": "A transvaginal ultrasound looks for a pregnancy inside the uterus and for an adnexal mass or free fluid. The quantitative hCG is read together with it: above the discriminatory zone (about 1,500-3,500 mIU/mL, depending on the center), a normal intrauterine pregnancy should be visible, so an empty uterus is very suspicious for ectopic pregnancy. A blood count and blood type with Rh are sent at the same time."
+        },
+        {
+          "text": "Transabdominal pelvic ultrasound alone",
+          "why": "Scanning through the abdomen sees an early pregnancy about a week later than a transvaginal probe and misses small adnexal masses. Without a quantitative hCG it also cannot be read against the discriminatory zone."
+        },
+        {
+          "text": "Diagnostic laparoscopy",
+          "why": "Surgery is not the way to make the diagnosis in a stable patient. Laparoscopy is used when ultrasound shows an ectopic pregnancy that needs surgery or when the patient is unstable."
+        },
+        {
+          "text": "Uterine aspiration to look for chorionic villi",
+          "harmful": true,
+          "why": "Emptying the uterus before an ultrasound would end a normal intrauterine pregnancy if there is one, and she has said she would welcome a pregnancy. Aspiration is used only in selected cases once a viable intrauterine pregnancy has been excluded."
+        }
+      ],
+      "keyPoint": "Positive pregnancy test with pain or bleeding: transvaginal ultrasound plus a quantitative serum hCG, read together.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "The ultrasound and blood results are back. Her pain is unchanged and she remains comfortable at rest."
+        ],
+        "labs": [
+          {
+            "title": "Serum hCG",
+            "values": {
+              "hcg-serum": 3800
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 254
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-tv",
+            "result": "Uterus normal size. Endometrium 9 mm thick with no gestational sac, yolk sac or embryo. Left adnexa: a 2.6 cm round, mixed-echo mass separate from the left ovary, with no yolk sac, embryo or cardiac activity seen. Left ovary contains a corpus luteum. Right ovary normal. Small amount of simple free fluid in the posterior cul-de-sac only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Threatened abortion",
+          "why": "A threatened abortion is bleeding with a closed os in a pregnancy that is inside the uterus. Her uterus is empty, and an hCG of 3,800 is high enough that an intrauterine sac should be seen."
+        },
+        {
+          "text": "Early intrauterine pregnancy not yet visible",
+          "why": "This is possible only when the hCG is below the discriminatory zone. At 3,800 mIU/mL a normal intrauterine pregnancy should be visible on transvaginal ultrasound, and an adnexal mass separate from the ovary points elsewhere."
+        },
+        {
+          "text": "Ruptured corpus luteum cyst",
+          "why": "A corpus luteum can bleed and cause one-sided pain with free fluid, but it lies inside the ovary. It would not explain an empty uterus with an hCG of 3,800. Her corpus luteum looks normal."
+        },
+        {
+          "text": "Complete abortion",
+          "why": "After a complete miscarriage the uterus is empty, but she has not passed tissue, the bleeding has been light, and there is a mass in the adnexa. Without a prior ultrasound showing an intrauterine pregnancy, an empty uterus should never be called a complete abortion."
+        },
+        {
+          "text": "Tubal ectopic pregnancy",
+          "correct": true,
+          "why": "Positive hCG above the discriminatory zone, no intrauterine pregnancy, and an adnexal mass separate from the ovary make this an ectopic pregnancy, almost certainly in the left tube (the ampulla is the most common site). Her past chlamydial pelvic inflammatory disease is a major risk factor. The small amount of fluid limited to the cul-de-sac and her stable vital signs fit an ectopic that has not ruptured."
+        }
+      ],
+      "keyPoint": "Positive hCG, empty uterus and an adnexal mass separate from the ovary = ectopic pregnancy until proven otherwise; above the discriminatory zone an intrauterine pregnancy should be seen.",
+      "reveal": {
+        "text": [
+          "The gynecology resident agrees with the diagnosis. Ms. Brooks is upset but calm. She asks whether she will need an operation; she would rather avoid one if it is safe. She lives 10 minutes from the hospital and can return for blood tests."
+        ]
+      }
+    },
+    {
+      "id": "q4-methotrexate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Single-dose intramuscular methotrexate",
+          "correct": true,
+          "why": "She is a good candidate for medical treatment: stable vital signs, no sign of rupture, hCG under 5,000 mIU/mL, a mass of 3.5 cm or less with no cardiac activity, and she can come back for follow-up. Before the dose, check a blood count, liver enzymes and creatinine (methotrexate is toxic to marrow, liver and kidneys and is cleared by the kidneys) and her blood type with Rh. The single-dose regimen is 50 mg/m2 on day 1, with hCG on days 4 and 7."
+        },
+        {
+          "text": "Laparoscopic salpingectomy today",
+          "why": "Surgery is the right choice for rupture, instability, contraindications to methotrexate or a patient who prefers it. She meets the criteria for methotrexate and wants to avoid an operation, so surgery is not the best next step for her."
+        },
+        {
+          "text": "Expectant management, hCG in 1 week",
+          "why": "Watching without treatment is reserved for patients with a low hCG (generally under 200 mIU/mL) that is already falling. At 3,800 with a visible mass, waiting a week risks rupture."
+        },
+        {
+          "text": "Oral misoprostol at home",
+          "why": "Misoprostol makes the uterus contract and empty its contents; it treats a failed pregnancy inside the uterus. It has no effect on a pregnancy growing in the tube."
+        },
+        {
+          "text": "Laparoscopic salpingostomy today",
+          "why": "Salpingostomy opens the tube, removes the pregnancy and leaves the tube in place. It is still an operation, which she hopes to avoid while she meets methotrexate criteria, and it leaves a risk of persistent trophoblast that needs hCG follow-up. When surgery is done and the other tube is healthy, salpingectomy is generally preferred."
+        }
+      ],
+      "keyPoint": "Methotrexate for ectopic pregnancy: stable, unruptured, reliable follow-up, normal blood count, liver and kidney tests; best results with hCG under 5,000, mass 3.5 cm or less and no cardiac activity.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 7",
+        "text": [
+          "Her baseline tests were normal. She received methotrexate 85 mg intramuscularly (50 mg/m2) that evening; that day counts as day 1. She was told not to take folic acid or prenatal vitamins until treatment is finished, to avoid alcohol, NSAIDs and strong sun, avoid intercourse and heavy exercise, and come back at once for worsening pain, dizziness or fainting.",
+          "On day 3 she had a day of crampy pain that eased with acetaminophen. Today, day 7, she feels well in clinic and has only light spotting. Her hCG results from days 4 and 7 are back."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "116/72",
+          "temp": 36.8
+        },
+        "labs": [
+          {
+            "title": "Before methotrexate (day 1)",
+            "values": {
+              "bun": 11,
+              "cr": 0.7,
+              "ast": 22,
+              "alt": 18
+            }
+          },
+          {
+            "title": "Serum hCG, day 4",
+            "values": {
+              "hcg-serum": 4150
+            }
+          },
+          {
+            "title": "Serum hCG, day 7",
+            "values": {
+              "hcg-serum": 3790
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, walking without difficulty.",
+          "abdomen": "Soft, mild left lower quadrant tenderness, no guarding or rebound."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-hcg-trend",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Weekly serum hCG until undetectable, with no further doses",
+          "why": "Weekly follow-up alone is right only when hCG falls by at least 15% between day 4 and day 7. Hers fell from 4,150 to 3,790, about 9%, so the first dose has not worked well enough."
+        },
+        {
+          "text": "Laparoscopic salpingectomy today",
+          "why": "She is stable with no sign of rupture, and the protocol allows a second dose when the first is not enough. Surgery is chosen if hCG still does not fall after the second dose, or at any time she shows signs of rupture."
+        },
+        {
+          "text": "Second dose of methotrexate, with hCG again on days 4 and 7",
+          "correct": true,
+          "why": "A rise in hCG between day 1 and day 4 is common and expected. What matters is the fall from day 4 to day 7: at least 15% means treatment is working; less than 15% (hers is about 9%) means a second dose of 50 mg/m2 is given and hCG is rechecked 4 and 7 days later. If it still does not fall after two doses, surgery is advised."
+        },
+        {
+          "text": "Leucovorin, then continue weekly hCG monitoring",
+          "why": "Leucovorin (folinic acid) bypasses the block caused by methotrexate. It is used as rescue in multiple-dose regimens or for toxicity, not to treat a falling-too-slowly hCG; it would weaken the treatment."
+        },
+        {
+          "text": "Repeat transvaginal ultrasound before deciding",
+          "why": "The hCG trend, not the scan, shows whether methotrexate is working. The mass often stays the same size or even grows for a while as blood collects around it, so a repeat scan in a stable patient would not change the decision."
+        }
+      ],
+      "keyPoint": "Single-dose methotrexate: hCG on days 4 and 7. A fall of 15% or more from day 4 to day 7 means weekly hCG until negative; less than 15% means a second dose.",
+      "reveal": {
+        "time": "2 days later, near midnight",
+        "at": "Day 9",
+        "text": [
+          "She received a second dose of methotrexate on day 7. On the night of day 9 her partner brings her back to the emergency department. An hour ago she had sudden severe pain across the lower abdomen, then pain at the tip of her right shoulder, and she fainted briefly on the bathroom floor.",
+          "Two large-bore IV lines are placed and blood is sent for a type and crossmatch. A bedside ultrasound is done."
+        ],
+        "vitals": {
+          "temp": 36.5,
+          "hr": 128,
+          "bp": "84/52",
+          "rr": 24,
+          "spo2": 98
+        },
+        "exam": {
+          "general": "Pale, sweaty and anxious. Answers questions but is lightheaded sitting up.",
+          "cardio": "Tachycardic, regular. Capillary refill 4 seconds. Cool hands.",
+          "abdomen": "Mildly distended, diffusely tender with guarding and rebound, worst in the lower abdomen.",
+          "pelvic": "Cervical motion tenderness, os closed, small amount of blood in the vault."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 10.6,
+              "hct": 32,
+              "plt": 231
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "Large amount of free fluid with echoes (blood and clot) in the pelvis, and free fluid in the right upper quadrant between the liver and kidney. Uterus empty. Left adnexal mass less clearly seen within the clot."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-rupture",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "harmful": true,
+          "why": "The diagnosis is already clear: a known ectopic pregnancy, shock and a large amount of free blood. Sending an unstable patient to the scanner delays the only treatment that stops the bleeding."
+        },
+        {
+          "text": "Third dose of methotrexate",
+          "harmful": true,
+          "why": "Rupture and instability are absolute contraindications to methotrexate. The drug acts over days; she is bleeding now."
+        },
+        {
+          "text": "Admission for serial hemoglobin and hCG levels",
+          "harmful": true,
+          "why": "Watching a patient in hemorrhagic shock lets her keep bleeding. Her first hemoglobin of 10.6 underestimates the loss because the blood has not yet been diluted by fluid shifts."
+        },
+        {
+          "text": "Emergency laparoscopy with blood transfusion",
+          "correct": true,
+          "why": "Hypotension, tachycardia, peritoneal signs and free blood on ultrasound mean a ruptured ectopic pregnancy with hemorrhagic shock. She needs to go to the operating room now to stop the bleeding, with crystalloid and packed red cells given on the way. Her type is already known (O positive), so type-specific blood can be given; when the type is unknown, uncrossmatched O-negative is the default for women of childbearing age. Laparoscopy is preferred when the team can do it safely; laparotomy if not."
+        },
+        {
+          "text": "Culdocentesis to confirm blood in the pelvis",
+          "why": "Culdocentesis is an older test that ultrasound has replaced. The bedside ultrasound has already shown the blood, so it would only delay surgery."
+        }
+      ],
+      "keyPoint": "Ruptured ectopic with instability: resuscitate and operate at once. No further imaging, no methotrexate. Methotrexate does not prevent rupture, so patients are told to return for any new severe pain or fainting.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Post-op",
+        "text": [
+          "She received 1 liter of lactated Ringer's and 2 units of packed red blood cells. Laparoscopy found a ruptured pregnancy in the ampulla of the left tube and about 1,400 mL of blood in the abdomen. A left salpingectomy was done. The right tube looked normal apart from a few fine adhesions near its end. Pathology later confirmed chorionic villi in the tube.",
+          "She is now in the recovery area, awake and asking for water."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "110/66",
+          "rr": 16,
+          "temp": 36.7
+        },
+        "labs": [
+          {
+            "title": "Complete blood count (after surgery)",
+            "values": {
+              "wbc": 12.2,
+              "hgb": 9.4,
+              "hct": 28,
+              "plt": 198
+            }
+          }
+        ],
+        "exam": {
+          "general": "Drowsy from anesthesia but answers appropriately. Color improving.",
+          "cardio": "Regular rhythm. Capillary refill 2 seconds.",
+          "abdomen": "Small dressings over the laparoscopy ports, clean and dry. Appropriately tender."
+        },
+        "findings": [
+          "pallor",
+          "iv-bag",
+          "abdominal-dressing"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-shoulder-pain",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "phrenic-nerve",
+      "ask": "The next morning she asks why her right shoulder hurt so much before surgery. Which of the following best explains her shoulder pain?",
+      "options": [
+        {
+          "text": "Stretch of the left tube carried by T10-L1 visceral fibers",
+          "why": "Visceral pain from the tube and ovary travels with sympathetic fibers to the lower thoracic and upper lumbar cord and is felt in the lower abdomen and back, not the shoulder."
+        },
+        {
+          "text": "Blood irritating the diaphragm, referred through the phrenic nerve",
+          "correct": true,
+          "why": "Blood tracking up to the underside of the diaphragm irritates it. The phrenic nerve (C3-C5) carries sensation from the central diaphragm, and pain is felt in the skin areas supplied by the same cord levels: the shoulder tip. Shoulder-tip pain with abdominal pain is a sign of blood (or air) in the peritoneal cavity."
+        },
+        {
+          "text": "Blood irritating the vagus nerve near the stomach",
+          "why": "The vagus nerve carries visceral sensation and causes nausea or slowing of the heart; it does not produce pain felt in the shoulder."
+        },
+        {
+          "text": "Compression of the brachial plexus by abdominal swelling",
+          "why": "A distended abdomen cannot reach the brachial plexus in the neck and axilla, and plexus injury would cause weakness or numbness in the arm, not shoulder-tip pain alone."
+        },
+        {
+          "text": "Irritation of the obturator nerve by blood in the pelvis",
+          "why": "The obturator nerve runs along the pelvic side wall. Irritation causes pain in the inner thigh, not the shoulder."
+        }
+      ],
+      "keyPoint": "Shoulder-tip pain with abdominal pain suggests blood or air under the diaphragm: referred pain through the phrenic nerve (C3-C5).",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 10",
+        "text": [
+          "She is eating, walking the hallway with a nurse and passing urine without difficulty. Her hemoglobin is stable at 9.6 g/dL, and she is started on oral iron.",
+          "Before discharge the team explains that her chance of another ectopic pregnancy is higher than average, so in any future pregnancy she should have an early ultrasound to confirm where it is. Because she received methotrexate, she is advised to wait at least 3 months before trying to conceive and to restart a folic acid supplement after that. She has a clinic visit in 2 weeks."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "114/70",
+          "rr": 14,
+          "temp": 36.8
+        },
+        "exam": {
+          "general": "Comfortable, sitting up in a chair.",
+          "abdomen": "Port sites clean and dry. Mild tenderness around them, no distension."
+        },
+        "findings": [
+          "iv-line",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Brooks to Dr. Hale: the positive pregnancy test, the ultrasound and hCG, the methotrexate course, and the rupture that led to surgery.",
+    "questions": [
+      {
+        "id": "p1-methotrexate-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "cytotoxic-chemotherapy",
+        "lead": "Let's start with the drug she received.",
+        "ask": "Methotrexate stops the growth of trophoblast in an ectopic pregnancy. Which of the following enzymes does it inhibit?",
+        "options": [
+          {
+            "text": "Thymidylate synthase",
+            "why": "This is the target of 5-fluorouracil. Methotrexate lowers thymidine production indirectly, by starving thymidylate synthase of the folate cofactor it needs."
+          },
+          {
+            "text": "Ribonucleotide reductase",
+            "why": "This enzyme makes deoxyribonucleotides from ribonucleotides and is blocked by hydroxyurea, not methotrexate."
+          },
+          {
+            "text": "Dihydrofolate reductase",
+            "correct": true,
+            "why": "Methotrexate is a folate analog that blocks dihydrofolate reductase, so cells cannot regenerate tetrahydrofolate. Without it they cannot make thymidine or purines, and rapidly dividing cells such as trophoblast stop making DNA. This is why patients stop folic acid supplements during treatment, and why leucovorin (folinic acid), which bypasses the block, is used as rescue."
+          },
+          {
+            "text": "Inosine monophosphate dehydrogenase",
+            "why": "This enzyme in purine synthesis is blocked by mycophenolate, an immunosuppressant."
+          },
+          {
+            "text": "Topoisomerase II",
+            "why": "Topoisomerase II is blocked by etoposide and the anthracyclines, which cause DNA strand breaks. Methotrexate acts on folate metabolism."
+          }
+        ],
+        "keyPoint": "Methotrexate inhibits dihydrofolate reductase: no tetrahydrofolate, so no thymidine or purine synthesis in dividing cells. Leucovorin bypasses the block; stop folic acid during treatment."
+      },
+      {
+        "id": "p2-rh-immune-globulin",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "rh-alloimmunization",
+        "lead": "Let's talk about her blood type.",
+        "ask": "Suppose her blood type had been O, Rh(D) negative, with a negative antibody screen. Which of the following should have been added to her care?",
+        "options": [
+          {
+            "text": "No action, because this was her first pregnancy",
+            "why": "The first pregnancy is exactly when sensitization happens. The harm comes in a later Rh(D)-positive pregnancy, so protection has to be given now."
+          },
+          {
+            "text": "Intravenous immune globulin before any procedure",
+            "why": "Pooled immune globulin is used for immune conditions such as immune thrombocytopenia. It does not reliably prevent anti-D antibodies from forming."
+          },
+          {
+            "text": "Repeat antibody screen at the start of her next pregnancy",
+            "why": "Screening later only finds sensitization after it has happened. Prevention has to be given at the time of the bleeding event."
+          },
+          {
+            "text": "Kleihauer-Betke test before deciding whether to treat",
+            "why": "This test measures how much fetal blood entered the mother's circulation and is used to adjust the dose after a large bleed later in pregnancy. It is not needed to decide on treatment in the first trimester."
+          },
+          {
+            "text": "Rh(D) immune globulin within 72 hours",
+            "correct": true,
+            "why": "Bleeding from an ectopic pregnancy can let Rh(D)-positive fetal cells into her circulation, and she could form anti-D antibodies that would attack the red cells of a future Rh(D)-positive fetus. Rh(D) immune globulin clears those cells before her immune system responds. In the first trimester a 50 microgram dose is enough, although the standard 300 microgram dose is often used. Current US guidance still advises it for ectopic pregnancy; newer ACOG advice that it may be skipped applies to miscarriage or abortion before 12 weeks."
+          }
+        ],
+        "keyPoint": "Rh(D)-negative patient with an ectopic pregnancy: give Rh(D) immune globulin within 72 hours to prevent anti-D sensitization."
+      },
+      {
+        "id": "p3-pid-risk",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "pelvic-inflammatory-disease",
+        "lead": "Last one. You mentioned her history of pelvic inflammatory disease.",
+        "ask": "Which of the following best explains how her chlamydial pelvic inflammatory disease at age 20 raised her risk of ectopic pregnancy?",
+        "options": [
+          {
+            "text": "Scarring of the tube with loss of ciliated cells that move the embryo",
+            "correct": true,
+            "why": "Salpingitis damages the tubal lining: ciliated cells are lost, folds stick together and the tube narrows. The fertilized egg is moved toward the uterus slowly or gets stuck, and it implants in the tube. The fine adhesions seen on her right tube are the same process."
+          },
+          {
+            "text": "Persistent infection of the endometrium that prevents implantation",
+            "why": "Treated PID does not leave a lasting endometrial infection, and a hostile endometrium would cause failed implantation or miscarriage, not implantation in the tube."
+          },
+          {
+            "text": "Scarring inside the uterine cavity that blocks the tubal openings",
+            "why": "Intrauterine adhesions (Asherman syndrome) follow curettage or uterine infection after pregnancy and cause scant periods and infertility. The ectopic risk from PID comes from damage inside the tube itself."
+          },
+          {
+            "text": "Antibodies against chlamydia that attack the trophoblast",
+            "why": "Chlamydial antibodies do not target trophoblast. The damage is structural: an immune reaction to the infection scars the tube."
+          },
+          {
+            "text": "Low progesterone from scarring of the ovary",
+            "why": "Ovarian function is usually preserved after PID, and low progesterone does not make an embryo implant in the tube."
+          }
+        ],
+        "keyPoint": "Prior PID (chlamydia, gonorrhea) scars the tube and destroys ciliated cells, slowing transport of the embryo: a major risk factor for ectopic pregnancy, along with prior ectopic, tubal surgery and assisted reproduction. After IVF, a pregnancy seen in the uterus does not rule out a second one in the tube (heterotopic pregnancy)."
+      }
+    ]
+  }
+}

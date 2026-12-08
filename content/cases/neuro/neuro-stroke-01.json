@@ -1,0 +1,617 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-stroke-01",
+  "status": "draft",
+  "title": "Left MCA stroke: thrombolysis, thrombectomy and a hidden atrial fibrillation",
+  "rotation": "neuro",
+  "guideline": "AHA/ASA guideline for the early management of acute ischemic stroke (2019 update)",
+  "topics": [
+    {
+      "topicId": "acute-ischemic-stroke",
+      "name": "Acute ischemic stroke: noncontrast CT first, thrombolysis window and eligibility, blood pressure limits before and after",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-ischemic-stroke",
+      "name": "Large-vessel occlusion: CT angiography and mechanical thrombectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-ischemic-stroke",
+      "name": "Localizing a dominant (left) MCA stroke from the exam",
+      "level": "step1"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Atrial fibrillation found after a stroke: oral anticoagulation (DOAC) and statin for secondary prevention",
+      "level": "step2"
+    },
+    {
+      "topicId": "cerebral-lobe-lesion-localization",
+      "name": "Types of aphasia: Broca, Wernicke, conduction",
+      "level": "step1"
+    },
+    {
+      "topicId": "lacunar-infarct",
+      "name": "Lacunar stroke: pure motor hemiparesis from lipohyalinosis of a penetrating artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Thrombolytics (tenecteplase, alteplase) compared with antiplatelets and anticoagulants",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Vincent Russo",
+    "age": 68,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Coffee... the cup... I can't... (His wife, beside him:) He was fine at ten to eight. We were talking about our granddaughter's recital.",
+    "afterEncounter": "Words... coming back. Slow. But coming. Thank you."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "8:40",
+    "text": [
+      "A 68-year-old retired city bus mechanic is brought to the emergency department by ambulance as a stroke alert. At 7:50 this morning he was talking normally with his wife over coffee. When she came back from the shower at 8:05, she found him slumped at the kitchen table with coffee spilled across it. He could not lift his right arm and could get out only a few broken words. Paramedics checked his fingerstick glucose on the way in.",
+      "He has hypertension and takes lisinopril, though he often forgets doses. He was told his cholesterol was high but did not want a statin. He smoked for 30 years and quit 12 years ago, and drinks a glass or two of wine on weekends. He takes no blood thinners. Until this morning he lived independently and spent his days rebuilding old bicycles in his garage for children in the neighborhood."
+    ],
+    "exam": {
+      "general": "Awake and anxious, looking at his right hand. Tries to speak but stops in frustration.",
+      "heent": "No signs of head injury. No tongue bite.",
+      "cardio": "Regular rhythm. No murmurs. No carotid bruits.",
+      "pulm": "Clear to auscultation on both sides.",
+      "neuro": "Speech is sparse and effortful, with wrong words; he follows some one-step commands but not two-step ones. Eyes rest turned to the left and cross the midline only partway. Blinks less to threat from the right. Lower right face droops; the forehead wrinkles normally on both sides. Right arm falls to the bed without resisting gravity. Right leg drifts to the bed within 5 seconds. Pinprick reduced on the right. Left side normal. NIH Stroke Scale (NIHSS) score 16."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 86,
+      "bp": "196/108",
+      "rr": 16,
+      "spo2": 96,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Fingerstick (paramedics)",
+        "values": {
+          "poc-glu": 132
+        }
+      }
+    ],
+    "findings": [
+      "facial-droop-right",
+      "arm-weakness-right",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-localization",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Occlusion of which of the following arteries best explains his findings?",
+      "options": [
+        {
+          "text": "Left anterior cerebral artery",
+          "why": "The anterior cerebral artery supplies the medial frontal and parietal lobes, where the leg is represented. Its stroke weakens the opposite leg more than the arm, with little face weakness, and can cause apathy and urinary incontinence. His face and arm are hit hardest."
+        },
+        {
+          "text": "Left middle cerebral artery",
+          "correct": true,
+          "why": "The middle cerebral artery supplies the lateral surface of the frontal, parietal and temporal lobes, where the face and arm are represented, plus the language areas in the dominant (usually left) hemisphere. A left MCA stroke gives right face and arm weakness worse than the leg, right-sided sensory loss, aphasia, a right visual field cut, and eyes that look toward the side of the lesion (left) because the frontal eye field that pushes them right is out."
+        },
+        {
+          "text": "Right middle cerebral artery",
+          "why": "A right MCA stroke weakens the left face and arm, and in the non-dominant hemisphere it causes neglect of the left side rather than aphasia. His deficits are on the right and his language is affected."
+        },
+        {
+          "text": "Left posterior cerebral artery",
+          "why": "The posterior cerebral artery supplies the occipital lobe and medial temporal lobe. Its stroke causes a right visual field cut (often sparing central vision), sometimes reading problems, but no major weakness of the face and arm."
+        },
+        {
+          "text": "Basilar artery",
+          "why": "Basilar occlusion affects the brainstem: weakness on both sides, cranial nerve palsies, double vision, vertigo and often a reduced level of consciousness. Aphasia is a cortical sign and does not come from the brainstem."
+        }
+      ],
+      "keyPoint": "Left (dominant) MCA stroke: right face and arm weakness more than leg, aphasia, right field cut, and gaze toward the lesion. ACA: opposite leg more than arm.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "8:45",
+        "text": [
+          "The stroke team is at the bedside. His wife confirms he was last seen normal at 7:50, 55 minutes ago. He has had no recent surgery, head injury, bleeding or prior stroke, and he takes no anticoagulants. The CT scanner has been cleared for him."
+        ]
+      }
+    },
+    {
+      "id": "q2-first-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain with diffusion-weighted images",
+          "why": "Diffusion MRI is more sensitive than CT for early ischemia, but it takes longer, needs safety screening and is not available everywhere at all hours. Every minute of delay costs brain tissue, and CT answers the one question that must be answered before thrombolysis: is there bleeding?"
+        },
+        {
+          "text": "Carotid duplex ultrasonography",
+          "why": "Looking for carotid narrowing is part of finding the cause, but it comes later. It does not exclude hemorrhage and does not decide acute treatment."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "An echocardiogram looks for a cardiac source of emboli. It is part of the work-up after acute treatment, not the first test in a stroke alert."
+        },
+        {
+          "text": "Noncontrast CT of the head",
+          "correct": true,
+          "why": "A noncontrast head CT is fast, available around the clock and excludes intracranial hemorrhage, which must be ruled out before any thrombolytic. Early in ischemic stroke the CT is often normal or shows only subtle changes. The only lab needed before treatment is a glucose, which the paramedics already checked (low glucose can mimic a stroke). Other labs should not delay treatment unless a bleeding problem or anticoagulant use is suspected."
+        },
+        {
+          "text": "Lumbar puncture",
+          "why": "Lumbar puncture is used when subarachnoid hemorrhage is suspected with a normal CT, or for infection. Nothing suggests either here, and a recent lumbar puncture makes thrombolysis riskier."
+        }
+      ],
+      "keyPoint": "Suspected acute stroke: fingerstick glucose plus noncontrast head CT right away, to rule out hemorrhage before thrombolysis. Do not wait for other labs unless a bleeding disorder or anticoagulant use is suspected.",
+      "reveal": {
+        "time": "12 minutes later",
+        "at": "8:52",
+        "text": [
+          "The CT has been read and the first blood results are back. It is now 62 minutes since he was last seen normal. His blood pressure is rechecked twice."
+        ],
+        "vitals": {
+          "bp": "194/108",
+          "hr": 84
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No intracranial hemorrhage, mass or old infarct. The left middle cerebral artery looks dense (bright), consistent with a clot inside it. Subtle loss of the gray-white boundary in the left insula. ASPECTS 9 (early ischemic change limited to a small area)."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 84. Voltage criteria for left ventricular hypertrophy. No acute ST-segment changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 18,
+              "cr": 1,
+              "glu": 136,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 14.6,
+              "hct": 44,
+              "plt": 232
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 29
+            }
+          },
+          {
+            "title": "Cardiac",
+            "values": {
+              "trop": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-bp-before-lysis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give an IV thrombolytic now at the current blood pressure",
+          "harmful": true,
+          "why": "A blood pressure above 185/110 at the time of thrombolysis raises the risk of bleeding into the brain. The pressure must be brought under that limit first; once it is, the drug can be given without delay."
+        },
+        {
+          "text": "Withhold thrombolysis because the blood pressure is too high",
+          "why": "High blood pressure is a reason to treat the pressure, not to give up on thrombolysis. Thrombolysis is withheld only if the pressure cannot be brought and kept below 185/110."
+        },
+        {
+          "text": "Give IV labetalol to reach below 185/110, then give a thrombolytic",
+          "correct": true,
+          "why": "He is eligible for IV thrombolysis: a disabling deficit, last seen normal 62 minutes ago (well within 4.5 hours), no blood on CT, glucose normal, platelets over 100,000, INR 1.7 or less, no anticoagulant use and no recent surgery, bleeding or stroke. The only problem is his blood pressure. IV labetalol (or nicardipine, or clevidipine) brings it below 185/110, and the thrombolytic (tenecteplase or alteplase) is given as soon as it is."
+        },
+        {
+          "text": "Give oral aspirin and allow blood pressure up to 220/120",
+          "why": "Aspirin with permissive hypertension up to 220/120 is the plan for patients who get no reperfusion therapy (neither a thrombolytic nor thrombectomy). He is a candidate, and antiplatelet drugs are held for 24 hours after thrombolysis because they add to the bleeding risk."
+        },
+        {
+          "text": "Start a continuous IV heparin infusion",
+          "harmful": true,
+          "why": "Urgent anticoagulation does not improve outcomes in acute ischemic stroke and increases bleeding, including bleeding into the infarct. It would also make thrombolysis unsafe."
+        }
+      ],
+      "keyPoint": "IV thrombolysis within 4.5 hours of last known well if there is no hemorrhage and no contraindication. Blood pressure must be below 185/110 before the drug, then kept below 180/105 for 24 hours.",
+      "reveal": {
+        "time": "12 minutes later",
+        "at": "9:04",
+        "text": [
+          "After 10 mg of IV labetalol his blood pressure is 176/98. At 9:04, 74 minutes after he was last seen normal and 24 minutes after he arrived, he receives tenecteplase 0.25 mg/kg (maximum 25 mg; 22.5 mg for his weight band) as a single IV bolus. He goes straight back to the scanner for vessel imaging.",
+          "Because he takes lisinopril, the nurses also watch for swelling of the lips and tongue: ACE inhibitors raise the risk of orolingual angioedema after a thrombolytic. Nurses check his neurologic exam and blood pressure every 15 minutes, with a goal below 180/105 for the next 24 hours. No antiplatelet or anticoagulant drugs are to be given for 24 hours."
+        ],
+        "vitals": {
+          "bp": "176/98",
+          "hr": 80
+        },
+        "findings": [
+          "facial-droop-right",
+          "arm-weakness-right",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q4-vessel-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain to measure the size of the infarct",
+          "why": "MRI will show the infarct well, and he will likely have one in the next day or two. Right now it would only delay the question that changes treatment: is a large artery blocked?"
+        },
+        {
+          "text": "Transthoracic echocardiography to look for a source",
+          "why": "Looking for a cardiac source of emboli matters for preventing the next stroke, but it does not change what is done in the next hour."
+        },
+        {
+          "text": "Carotid duplex ultrasonography of the neck",
+          "why": "Duplex shows narrowing of the carotid arteries in the neck but cannot see the arteries inside the skull, where his clot most likely is."
+        },
+        {
+          "text": "Repeat noncontrast CT of the head in 1 hour",
+          "why": "A repeat CT is done if he gets worse, and routinely at 24 hours after thrombolysis. Repeating it now adds nothing and wastes time."
+        },
+        {
+          "text": "CT angiography of the head and neck",
+          "correct": true,
+          "why": "His severe deficit (NIHSS 16), gaze deviation and the dense MCA on CT suggest a large-vessel occlusion. CT angiography shows where the artery is blocked and whether he is a candidate for mechanical thrombectomy. It should be done right away, often in the same session as the first CT, and should not delay the thrombolytic. In someone without known kidney disease, there is no need to wait for a creatinine before giving contrast."
+        }
+      ],
+      "keyPoint": "Suspected large-vessel occlusion: CT angiography of the head and neck right after the first CT, without delaying thrombolysis, to find patients who need thrombectomy.",
+      "reveal": {
+        "time": "8 minutes later",
+        "at": "9:12",
+        "text": [
+          "His exam is unchanged after the tenecteplase. NIHSS is still 16. Before this morning he was fully independent."
+        ],
+        "tests": [
+          {
+            "id": "cta-head-neck",
+            "result": "Abrupt cutoff of the proximal left middle cerebral artery (M1 segment). Moderate collateral filling of the left MCA branches. Calcified plaque at the origin of the left internal carotid artery with about 30% narrowing. No dissection. Right carotid, vertebral and basilar arteries are open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-thrombectomy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Mechanical thrombectomy now",
+          "correct": true,
+          "why": "He has an occlusion of the internal carotid or proximal MCA (M1), an NIHSS of 6 or more, an ASPECTS of 6 or more, was independent before the stroke, and can have the procedure started well within 6 hours of last known well. Removing the clot with a stent retriever or aspiration catheter greatly improves the chance of walking and talking again. Thrombolysis alone opens an M1 occlusion in only a minority of patients, so the two treatments are combined: the thrombolytic is given and the patient goes straight to the angiography suite. In selected patients, thrombectomy can be done up to 24 hours from last known well."
+        },
+        {
+          "text": "Wait 1 hour to see whether the thrombolytic opens the artery",
+          "why": "Large clots in the M1 segment open with a thrombolytic in only a minority of patients, and brain tissue dies every minute the artery stays closed. Thrombectomy candidates should not wait to see a response."
+        },
+        {
+          "text": "Give a second bolus of tenecteplase",
+          "harmful": true,
+          "why": "Tenecteplase is a single dose. A second dose increases the risk of brain hemorrhage and is not more effective than removing the clot."
+        },
+        {
+          "text": "Start a continuous IV heparin infusion",
+          "harmful": true,
+          "why": "Anticoagulation does not dissolve the clot, does not improve outcomes in acute stroke, and greatly raises the bleeding risk in the 24 hours after a thrombolytic."
+        },
+        {
+          "text": "Urgent left carotid endarterectomy",
+          "why": "Endarterectomy is for symptomatic carotid narrowing of about 70% or more (sometimes 50-69%), done electively within days to 2 weeks. His carotid plaque narrows the artery by only 30%, and the blockage is in the MCA, beyond the reach of carotid surgery."
+        }
+      ],
+      "keyPoint": "Large-vessel occlusion (ICA or M1) with NIHSS 6 or more and a good-looking CT: mechanical thrombectomy, in addition to (not instead of) thrombolysis. Do not wait to see if the thrombolytic works.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "13:10",
+        "text": [
+          "The interventional team accessed his right femoral artery at 9:38 and removed the clot in two passes. Blood flow through the left MCA territory was fully restored at 10:05. Within an hour his speech started to return.",
+          "He is now in the neurologic intensive care unit. The groin site is soft with no swelling. He has no headache and has not vomited. His exam is the same as after the procedure, but his blood pressure is 188/102 on two readings 10 minutes apart."
+        ],
+        "vitals": {
+          "bp": "188/102",
+          "hr": 82
+        },
+        "exam": {
+          "general": "Awake, calmer, trying hard to talk.",
+          "neuro": "Speaks in short, halting phrases with some wrong words; understands and follows two-step commands. Eyes move fully in both directions. Lower right face droops. Right arm lifts against gravity but drifts down; right leg holds without drifting. NIHSS 6."
+        },
+        "findings": [
+          "facial-droop-right",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-bp-after-reperfusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-ischemic-stroke",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "No treatment; allow blood pressure up to 220/120",
+          "harmful": true,
+          "why": "Permissive hypertension up to 220/120 applies to patients who got no reperfusion therapy (neither a thrombolytic nor thrombectomy). After thrombolysis, pressures above 180/105 raise the risk of bleeding into the infarct, so they must be treated for the first 24 hours."
+        },
+        {
+          "text": "IV nicardipine infusion to bring systolic pressure below 120",
+          "harmful": true,
+          "why": "Lowering the pressure this far after successful thrombectomy has been linked to worse recovery in trials, probably because tissue around the infarct still depends on pressure for its blood flow. The target is below 180/105, not as low as possible."
+        },
+        {
+          "text": "Oral hydrochlorothiazide and recheck in the morning",
+          "why": "A thiazide works slowly and is a drug for long-term control. He needs his pressure brought under 180/105 within minutes, with a drug that can be adjusted."
+        },
+        {
+          "text": "IV nicardipine or labetalol to keep pressure below 180/105",
+          "correct": true,
+          "why": "For 24 hours after a thrombolytic (and after thrombectomy), blood pressure is kept below 180/105 to lower the risk of hemorrhage into the infarct. IV labetalol or a titrated nicardipine or clevidipine infusion does this smoothly. Aggressive lowering is avoided."
+        },
+        {
+          "text": "Repeat noncontrast CT of the head before treating",
+          "why": "A new headache, vomiting or any worsening of his exam would call for an urgent CT to look for bleeding. His exam is stable, and the blood pressure itself needs treatment now."
+        }
+      ],
+      "keyPoint": "After thrombolysis or thrombectomy: keep blood pressure below 180/105 for 24 hours, without driving it very low. No reperfusion therapy at all: allow up to 220/120 in the first 48-72 hours.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "A nicardipine infusion kept his pressure between 150/80 and 170/95 and was weaned off overnight. A follow-up CT 24 hours after tenecteplase shows no bleeding, so aspirin was started. He passed a bedside swallow screen and is eating a soft diet.",
+          "His speech is much better, though he still loses words. On telemetry he had two runs of atrial fibrillation overnight, the longest lasting 70 minutes at rates of 110-130. He did not feel them. When asked, his wife says he has mentioned brief 'flutters' in his chest for a few months and blamed them on coffee.",
+          "The rest of the work-up is back."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "152/84"
+        },
+        "exam": {
+          "general": "Sitting up, eating breakfast, frustrated when a word will not come.",
+          "cardio": "Regular rhythm at the moment. No murmurs.",
+          "neuro": "Speech slow, in short phrases with occasional wrong words; understands well. Mild droop of the lower right face. Right arm 4/5, right hand clumsy. NIHSS 4."
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Evolving infarct in the left insula and frontal operculum. No hemorrhage. No midline shift."
+          },
+          {
+            "id": "mri-brain",
+            "result": "Diffusion restriction (acute infarct) in the left insula, left frontal operculum and part of the left basal ganglia, a moderate part of the left MCA territory. No bleeding."
+          },
+          {
+            "id": "tele",
+            "result": "Sinus rhythm most of the time. Two episodes of atrial fibrillation (40 and 70 minutes), ventricular rate 110-130, ending on their own."
+          },
+          {
+            "id": "tte",
+            "result": "Mildly enlarged left atrium. Normal left ventricular size with mild concentric hypertrophy; ejection fraction about 55%. No thrombus seen. No significant valve disease."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 218,
+              "ldl": 142,
+              "hdl": 41,
+              "tg": 175
+            }
+          },
+          {
+            "title": "Hemoglobin A1c",
+            "values": {
+              "a1c": 5.9
+            }
+          }
+        ],
+        "findings": [
+          "facial-droop-right",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-secondary-prevention",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most appropriate long-term regimen to prevent another stroke?",
+      "options": [
+        {
+          "text": "Aspirin plus clopidogrel for 21 days, then clopidogrel alone",
+          "why": "Short-term dual antiplatelet therapy is for a minor non-cardioembolic stroke (NIHSS 3 or less, up to 5 in some trials) or a high-risk TIA. His stroke was moderate to severe and came from his heart; antiplatelets prevent far fewer embolic strokes from atrial fibrillation than anticoagulants do."
+        },
+        {
+          "text": "Apixaban plus high-intensity atorvastatin",
+          "correct": true,
+          "why": "Even short, silent runs of atrial fibrillation count: his CHA2DS2-VASc score is 4 (age 65-74, hypertension, stroke counts 2), so he needs lifelong oral anticoagulation, and a direct oral anticoagulant such as apixaban is preferred over warfarin. It is started within days, earlier for small infarcts and later for large ones, once imaging shows no significant bleeding, and aspirin is stopped when it starts. He also has carotid atherosclerosis and an LDL of 142, so he needs a high-intensity statin with an LDL goal below 70, plus blood pressure control to below 130/80."
+        },
+        {
+          "text": "Warfarin plus aspirin, with a moderate-intensity statin",
+          "why": "Adding aspirin to an anticoagulant raises bleeding without preventing more strokes unless there is another reason, such as a recent coronary stent. Warfarin is reserved for mechanical valves or moderate to severe mitral stenosis; otherwise a direct oral anticoagulant is preferred. His statin should also be high intensity."
+        },
+        {
+          "text": "Aspirin alone plus a moderate-intensity statin",
+          "why": "Aspirin is the choice for non-cardioembolic stroke. With atrial fibrillation as the likely source, aspirin alone leaves him at much higher risk of another embolic stroke than an anticoagulant would."
+        },
+        {
+          "text": "Left carotid endarterectomy plus aspirin",
+          "why": "Endarterectomy helps when a symptomatic carotid artery is narrowed by about 70% or more (sometimes 50-69%). His narrowing is about 30%, and the clot most likely came from his heart."
+        }
+      ],
+      "keyPoint": "Stroke with atrial fibrillation (even paroxysmal): lifelong oral anticoagulation, a DOAC rather than warfarin, started within days depending on infarct size, without adding aspirin. Add a high-intensity statin and blood pressure control.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "Apixaban 5 mg twice daily was started on day 3, and aspirin was stopped the same day. He takes atorvastatin 80 mg daily. Lisinopril was restarted and amlodipine added, aiming for a long-term blood pressure below 130/80. A heart monitor showed no more long runs of atrial fibrillation.",
+          "His right arm is nearly back to full strength. His speech is slow but clear enough for him to tell the nurses about the bicycles he rebuilds. He is going to an inpatient rehabilitation unit for speech and occupational therapy, and he has asked his granddaughter to film her recital for him."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "134/80"
+        },
+        "exam": {
+          "neuro": "Speech slow with occasional pauses to find a word; understands fully. Slight droop of the lower right face. Right arm 4+/5. NIHSS 2."
+        },
+        "findings": [
+          "facial-droop-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Russo's case to Dr. Liu: who he is, how he presented, the imaging, the thrombolysis and thrombectomy, and the atrial fibrillation found on telemetry.",
+    "questions": [
+      {
+        "id": "p1-aphasia",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "cerebral-lobe-lesion-localization",
+        "lead": "His speech is recovering. Let's look at what is left of the aphasia.",
+        "ask": "On day 2 his speech is slow and effortful, in short phrases that leave out small connecting words. He understands questions well, knows when he makes a mistake and cannot repeat a sentence. Damage to which of the following areas best explains these findings?",
+        "options": [
+          {
+            "text": "Left inferior frontal gyrus",
+            "correct": true,
+            "why": "This is Broca's area, in the frontal operculum, which his MRI shows is infarcted. Damage gives a non-fluent (expressive) aphasia: effortful, telegraphic speech with poor repetition but good comprehension, so patients are aware of their errors and frustrated by them. It is supplied by the superior division of the MCA and often comes with right face and arm weakness."
+          },
+          {
+            "text": "Left superior temporal gyrus",
+            "why": "This is Wernicke's area. Damage gives a fluent (receptive) aphasia: plenty of words that make little sense, poor comprehension and often no awareness of the problem. He understands well."
+          },
+          {
+            "text": "Left arcuate fasciculus",
+            "why": "Damage to this tract between Broca's and Wernicke's areas gives conduction aphasia: fluent speech and good comprehension with poor repetition. His speech is not fluent."
+          },
+          {
+            "text": "Left angular gyrus",
+            "why": "Damage here causes trouble reading and writing, and when it comes with finger agnosia, left-right confusion and trouble with arithmetic, Gerstmann syndrome. It does not cause effortful, telegraphic speech."
+          },
+          {
+            "text": "Right inferior parietal lobule",
+            "why": "A non-dominant parietal lesion causes neglect of the left side of space and the body, not aphasia."
+          }
+        ],
+        "keyPoint": "Broca (left inferior frontal gyrus): non-fluent, good comprehension, poor repetition. Wernicke (left superior temporal gyrus): fluent, poor comprehension. Conduction (arcuate fasciculus): fluent, good comprehension, poor repetition."
+      },
+      {
+        "id": "p2-lacunar",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "lacunar-infarct",
+        "lead": "Not every stroke with one-sided weakness is cortical. Here is a different patient.",
+        "ask": "A 71-year-old woman with 20 years of poorly controlled hypertension wakes up with weakness of the left face, arm and leg, all to the same degree. She has no aphasia, neglect, visual field loss or sensory loss. CT shows no blood. MRI shows a 1-cm acute infarct in the posterior limb of the right internal capsule. Which of the following is the most likely underlying vascular process?",
+        "options": [
+          {
+            "text": "Embolus from the left atrium to the main MCA trunk",
+            "why": "A main-trunk MCA embolus damages the cortex as well and causes cortical signs such as aphasia, neglect or a field cut, with the face and arm weaker than the leg. Her deficit is purely motor and equal in face, arm and leg."
+          },
+          {
+            "text": "Rupture of a small aneurysm of a penetrating artery",
+            "why": "Rupture of these small aneurysms (Charcot-Bouchard) causes hypertensive intracerebral hemorrhage in the same deep areas. Her CT shows no blood; she has an infarct."
+          },
+          {
+            "text": "Atherosclerotic narrowing of the internal carotid artery",
+            "why": "Carotid disease causes strokes by throwing emboli into the MCA and ACA, or by poor flow to watershed areas. These usually involve the cortex, not a single small deep infarct."
+          },
+          {
+            "text": "Dissection of the vertebral artery",
+            "why": "Vertebral dissection causes neck pain and posterior circulation strokes (brainstem, cerebellum), not an internal capsule infarct."
+          },
+          {
+            "text": "Lipohyalinosis of a small penetrating artery",
+            "correct": true,
+            "why": "Long-standing hypertension (and diabetes) thickens the walls of the small penetrating arteries, such as the lenticulostriate branches of the MCA, until one closes. The result is a small deep (lacunar) infarct. In the posterior limb of the internal capsule, where all the motor fibers run close together, it causes pure motor weakness of the face, arm and leg equally, with no cortical signs."
+          }
+        ],
+        "keyPoint": "Lacunar stroke: hypertension causes lipohyalinosis of small penetrating arteries. Posterior limb of the internal capsule gives pure motor weakness of face, arm and leg equally, without aphasia, neglect or field loss."
+      },
+      {
+        "id": "p3-thrombolytic",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antithrombotic-drugs",
+        "lead": "Last one, on the drug he got in the emergency department.",
+        "ask": "He received tenecteplase, a modified form of tissue plasminogen activator. Which of the following best describes how it opens an occluded artery?",
+        "options": [
+          {
+            "text": "It directly inhibits factor Xa",
+            "why": "That is how apixaban and rivaroxaban work. They prevent new clots from forming but do not dissolve a clot that is already there."
+          },
+          {
+            "text": "It blocks the platelet P2Y12 ADP receptor",
+            "why": "That is clopidogrel, prasugrel and ticagrelor. They stop platelets from clumping and are used for prevention, not to dissolve a clot."
+          },
+          {
+            "text": "It converts plasminogen bound to fibrin into plasmin",
+            "correct": true,
+            "why": "Tissue plasminogen activators (alteplase, tenecteplase) bind fibrin in the clot and convert the plasminogen there into plasmin, which breaks down fibrin and dissolves the clot. Tenecteplase binds fibrin more tightly and lasts longer, so it is given as a single bolus. If a thrombolytic causes serious bleeding, stop it and give cryoprecipitate (fibrinogen) and an antifibrinolytic such as tranexamic acid."
+          },
+          {
+            "text": "It irreversibly inhibits cyclooxygenase-1",
+            "why": "That is aspirin, which blocks thromboxane A2 production in platelets for their whole lifespan. It does not break down fibrin."
+          },
+          {
+            "text": "It increases the activity of antithrombin",
+            "why": "That is heparin. It inactivates thrombin and factor Xa to stop clots from growing but does not dissolve existing fibrin."
+          }
+        ],
+        "keyPoint": "Thrombolytics (alteplase, tenecteplase) turn fibrin-bound plasminogen into plasmin, which dissolves the clot. Bleeding from a thrombolytic: stop the drug, give cryoprecipitate and tranexamic acid."
+      }
+    ]
+  }
+}

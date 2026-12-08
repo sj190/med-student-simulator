@@ -225,14 +225,14 @@ export class EncounterView {
     const p = this.c.patient;
     const now = patientAt(this.c, this.step);
     const vitals = h('div', { class: 'vitals', 'aria-label': t.vitalsTitle });
-    for (const v of vitalsShown(now.vitals)) {
+    for (const v of vitalsShown(now.vitals, p.age)) {
       vitals.append(h('div', { class: `vital${v.abnormal ? ' abn' : ''}` }, h('b', {}, v.label), v.text));
     }
     return h(
       'div',
       { class: 'box info' },
       h('div', { class: 'who' }, this.patient.name),
-      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · ${this.patient.place}`),
+      h('div', { class: 'who-sub' }, `${p.ageLabel ?? `${p.age} y`} · ${p.sex} · ${this.patient.place}`),
       h('div', { class: 'vitals-head' }, h('span', {}, t.vitalsTitle), h('span', { class: 'muted' }, now.at)),
       vitals,
       h('div', { class: 'progress-row' }, this.dots(), this.pointsTag()),
@@ -247,7 +247,7 @@ export class EncounterView {
       'div',
       { class: 'box info' },
       h('div', { class: 'who' }, fill(t.presentWho, { name: this.patient.name })),
-      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · ${this.patient.place} · ${fill(t.presentWhoSub, { attending })}`),
+      h('div', { class: 'who-sub' }, `${p.ageLabel ?? `${p.age} y`} · ${p.sex} · ${this.patient.place} · ${fill(t.presentWhoSub, { attending })}`),
       h('div', { class: 'case-title' }, this.c.title),
       h(
         'div',

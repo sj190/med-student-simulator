@@ -1,0 +1,664 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-chf-01",
+  "status": "draft",
+  "title": "Acute decompensated heart failure after a long drive without diuretics",
+  "rotation": "im",
+  "guideline": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure",
+  "topics": [
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "Acute decompensated HFrEF: recognizing volume overload and separating it from PE, COPD and pneumonia",
+      "level": "step2"
+    },
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "IV loop diuresis, monitoring (weights, electrolytes, creatinine) and keeping the beta-blocker going",
+      "level": "step2"
+    },
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "Echocardiography to measure ejection fraction",
+      "level": "step2"
+    },
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "Guideline-directed medical therapy for HFrEF: beta-blocker, ARNI/ACE inhibitor, mineralocorticoid receptor antagonist, SGLT2 inhibitor",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypokalemia",
+      "name": "Diuretic-induced hypokalemia and hypomagnesemia: replace both",
+      "level": "step2"
+    },
+    {
+      "topicId": "loop-diuretics",
+      "name": "Loop diuretics block NKCC2 in the thick ascending limb; why they waste potassium, magnesium and calcium",
+      "level": "step1"
+    },
+    {
+      "topicId": "cardiogenic-shock",
+      "name": "Cardiogenic shock: hemodynamic profile and first treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "heart-failure-preserved-ejection-fraction",
+      "name": "HFpEF: diastolic dysfunction from a stiff, hypertrophied ventricle",
+      "level": "step1"
+    },
+    {
+      "topicId": "ace-inhibitor-induced-angioedema",
+      "name": "Sacubitril-valsartan: neprilysin inhibition, bradykinin and the 36-hour ACE inhibitor washout",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Harold Jensen",
+    "age": 71,
+    "sex": "M",
+    "weightKg": 86.5,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "I can't lie down anymore without drowning. Three nights now I've slept sitting up in my recliner.",
+    "afterEncounter": "My wife bought me a bathroom scale. I'm writing my weight down every morning before coffee."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 71-year-old retired school bus driver comes to the emergency department with 4 days of worsening shortness of breath. He can no longer walk from his car to the front door without stopping. For three nights he has slept upright in a recliner because lying flat makes him feel as if he is suffocating, and twice he has woken up gasping. His ankles and shins have swollen so much that his shoes no longer fit. He has a dry cough at night. He has had no chest pain and no fever.",
+      "Ten days ago he and his wife drove 9 hours each way to their granddaughter's graduation. To avoid stopping for the bathroom, he skipped his water pill on both travel days and on most of the days in between, and he ate most meals at diners and at a family party with ham and pickles.",
+      "He had an inferior myocardial infarction treated with a stent 4 years ago and was later diagnosed with heart failure. His last echocardiogram, 2 years ago, showed an ejection fraction of 30%. He takes carvedilol 12.5 mg twice daily, lisinopril 10 mg daily, furosemide 40 mg daily, aspirin and atorvastatin. He smoked for 30 years and quit 15 years ago. At a clinic visit last month he weighed 82 kg and his creatinine was 1.1 mg/dL."
+    ],
+    "exam": {
+      "general": "Sitting bolt upright on the stretcher, speaking in short phrases. Mildly sweaty.",
+      "cardio": "Tachycardic, regular rhythm. S3 gallop at the apex and a soft holosystolic murmur at the apex. Jugular venous pressure about 14 cm H2O, rising further with pressure over the liver.",
+      "pulm": "Fine crackles from both bases up to the mid-lung fields. Dull to percussion at both bases. No wheezing.",
+      "abdomen": "Soft. Liver edge palpable 3 cm below the right costal margin, mildly tender.",
+      "extremities": "Warm hands and feet with brisk capillary refill. 2+ pitting edema to the mid-shins on both sides. Calves equal in size and not tender.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 104,
+      "bp": "158/94",
+      "rr": 26,
+      "spo2": 88,
+      "weight": 86.5
+    },
+    "findings": [
+      "tachypnea",
+      "diaphoresis",
+      "jvd",
+      "leg-edema"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "congestive-heart-failure",
+      "ask": "Which of the following is the most likely cause of his shortness of breath?",
+      "options": [
+        {
+          "text": "Exacerbation of chronic obstructive pulmonary disease",
+          "why": "He is a former smoker, but a COPD flare causes wheezing, prolonged expiration and often sputum. It does not cause orthopnea with an S3, raised neck veins, crackles to the mid-lungs and pitting edema in both legs."
+        },
+        {
+          "text": "Pulmonary embolism",
+          "why": "The long car trip makes this tempting. But a PE usually gives clear lungs, and leg swelling from a clot is one-sided. He has symmetric edema, crackles, an S3, a raised venous pressure and a 4.5 kg weight gain: signs of fluid overload, not a blocked pulmonary artery."
+        },
+        {
+          "text": "Acute decompensated heart failure",
+          "correct": true,
+          "why": "He has known heart failure with a reduced ejection fraction and every sign of congestion: orthopnea, waking up breathless at night, raised jugular venous pressure with hepatojugular reflux, an S3, crackles, pleural effusions, an enlarged liver and edema, with weight up 4.5 kg over his usual weight. The trigger is clear: stopping his diuretic while eating a lot of salt. His hands and feet are warm, so his perfusion is still adequate ('warm and wet')."
+        },
+        {
+          "text": "Community-acquired pneumonia",
+          "why": "Pneumonia brings fever, productive cough and focal crackles or consolidation. He is afebrile, the crackles are on both sides, and pneumonia would not explain the neck veins, S3 and leg edema."
+        },
+        {
+          "text": "Cardiac tamponade",
+          "why": "Tamponade raises the neck veins too, but it gives low blood pressure, muffled heart sounds, pulsus paradoxus and clear lungs. He is hypertensive with crackles and an S3."
+        }
+      ],
+      "keyPoint": "Orthopnea, paroxysmal nocturnal dyspnea, raised JVP, S3, crackles, edema and weight gain in a patient with known HFrEF mean acute decompensated heart failure. Look for the trigger: diet, missed medicines, ischemia, arrhythmia, infection.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 3",
+        "text": [
+          "He is placed on oxygen by nasal cannula and an IV line is started. The first results are back. A repeat troponin 3 hours after the first is unchanged."
+        ],
+        "vitals": {
+          "spo2": 93,
+          "o2": "3 L nasal cannula",
+          "rr": 24
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 4.3,
+              "cl": 97,
+              "hco3": 26,
+              "bun": 34,
+              "cr": 1.4,
+              "glu": 128,
+              "ca": 9.0
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Cardiac markers",
+            "values": {
+              "bnp": 1680,
+              "trop": 0.05
+            }
+          },
+          {
+            "title": "Troponin I (repeat at 3 hours)",
+            "values": {
+              "trop": 0.05
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.8,
+              "hgb": 13.1,
+              "hct": 40,
+              "plt": 215
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "tsh": 2.1,
+              "mg": 2.0
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 102. Old Q waves in leads II, III and aVF. No new ST elevation or depression compared with his tracing from last year."
+          },
+          {
+            "id": "cxr",
+            "result": "Enlarged heart. Blood flow redistributed to the upper lobes, interstitial edema with Kerley B lines, and small pleural effusions on both sides. No focal consolidation."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "jvd",
+          "leg-edema",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "congestive-heart-failure",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous furosemide",
+          "correct": true,
+          "why": "He is 'warm and wet': adequately perfused but overloaded with fluid. An IV loop diuretic is the core treatment. Gut swelling makes oral absorption unreliable, so give it IV at a dose at least equal to his total daily oral dose (40 mg or more), then adjust to urine output. Monitor daily weights, intake and output, and electrolytes and creatinine every day. The flat, mildly raised troponin with no new ECG changes fits strain on a failing heart, not a heart attack. If he were markedly hypertensive with severe pulmonary edema, IV nitroglycerin could be added to lower preload and afterload, and noninvasive ventilation (BiPAP) is used for respiratory distress or persistent hypoxia."
+        },
+        {
+          "text": "Intravenous 0.9% saline bolus",
+          "why": "He already has several liters of extra fluid in his lungs, liver and legs. A saline bolus would make the pulmonary edema worse. His creatinine rise comes from congestion and poor forward flow, not dehydration.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous metoprolol",
+          "why": "His fast heart rate is a response to a failing heart and should settle as the fluid comes off. An IV beta-blocker now can drop his cardiac output further. Keep his home carvedilol going at the same dose (stop it only for shock or very low output), but do not add or increase a beta-blocker during decompensation.",
+          "harmful": true
+        },
+        {
+          "text": "Oral furosemide at his usual dose",
+          "why": "With swelling of the bowel wall, oral furosemide is absorbed unreliably, and it works too slowly for someone who is hypoxic at rest. IV furosemide acts within minutes and predictably; switch back to oral once he is near his dry weight."
+        },
+        {
+          "text": "Intravenous ceftriaxone and azithromycin",
+          "why": "Nothing points to pneumonia: no fever, normal white count and no consolidation on the X-ray. The bilateral haziness is pulmonary edema."
+        }
+      ],
+      "keyPoint": "Acute decompensated HF with congestion: IV loop diuretic at a dose at least equal to the home oral daily dose; continue the home beta-blocker unless the patient is in shock or has low output.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 7",
+        "text": [
+          "He received furosemide 40 mg IV and it was ordered twice daily. He has passed 1.5 L of urine and says breathing is easier. His home carvedilol, lisinopril, aspirin and atorvastatin are continued. He is on telemetry with strict intake and output and a daily morning weight."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "136/82",
+          "rr": 20,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Sitting up in bed, speaking in full sentences.",
+          "pulm": "Crackles in the lower third of both lungs."
+        },
+        "tests": [
+          {
+            "id": "tele",
+            "result": "Sinus rhythm, rate 88-96. No arrhythmias so far."
+          }
+        ],
+        "findings": [
+          "jvd",
+          "leg-edema",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q3-echo",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "congestive-heart-failure",
+      "ask": "His last echocardiogram was 2 years ago. Which of the following is the best initial test to assess his current left ventricular function?",
+      "options": [
+        {
+          "text": "Coronary angiography",
+          "why": "Shows the coronary arteries, not how well the ventricle pumps. Nothing suggests a new heart attack (flat troponin, no new ECG changes). Ischemia testing may come later, after the ejection fraction is known."
+        },
+        {
+          "text": "Cardiac MRI with gadolinium",
+          "why": "MRI measures ejection fraction very precisely and shows scar, inflammation or infiltration, so it helps when echo is unclear or the cause is uncertain. It is not the first test: it is slower, costlier and harder for a breathless patient lying flat."
+        },
+        {
+          "text": "Exercise treadmill stress test",
+          "why": "Stress testing is unsafe during acute decompensated heart failure and does not measure ejection fraction.",
+          "harmful": true
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "correct": true,
+          "why": "Echo is the key test in heart failure. It measures the ejection fraction (which decides drug therapy and later whether he needs a defibrillator), chamber size, wall motion, valve disease and filling pressures. Repeat it in a hospitalized patient when the last study is not recent or the clinical picture has changed."
+        },
+        {
+          "text": "Repeat BNP measurement",
+          "why": "BNP supports the diagnosis and tracks congestion, but it cannot tell a reduced from a preserved ejection fraction and does not show the ventricle's structure."
+        }
+      ],
+      "keyPoint": "Transthoracic echocardiography is the best initial test to measure ejection fraction and classify heart failure as reduced (40% or lower), mildly reduced (41-49%) or preserved (50% or higher).",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Over the first day he is net 2.4 L negative and his weight is down 2.1 kg. He needs less oxygen. The echocardiogram and morning labs are back."
+        ],
+        "vitals": {
+          "hr": 86,
+          "bp": "128/78",
+          "rr": 18,
+          "spo2": 95,
+          "o2": "1 L nasal cannula",
+          "weight": 84.4
+        },
+        "exam": {
+          "cardio": "Regular rhythm. S3 still present. Jugular venous pressure about 10 cm H2O.",
+          "pulm": "Crackles at both bases only.",
+          "extremities": "Warm. 2+ pitting edema to the ankles."
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Dilated left ventricle. Ejection fraction about 25% (30% two years ago). Akinesis of the inferior and inferolateral walls with reduced motion elsewhere. Moderate mitral regurgitation from a stretched valve ring. Estimated pulmonary artery systolic pressure 45 mm Hg. Dilated inferior vena cava. No pericardial effusion."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 3.2,
+              "cl": 94,
+              "hco3": 30,
+              "bun": 38,
+              "cr": 1.5,
+              "glu": 112,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Magnesium",
+            "values": {
+              "mg": 1.5
+            }
+          }
+        ],
+        "findings": [
+          "jvd",
+          "leg-edema",
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-labs-on-diuresis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "congestive-heart-failure",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Hold furosemide until the creatinine returns to baseline",
+          "why": "A small creatinine rise while congestion is clearly improving is common and is not linked to worse outcomes. He is still 2.4 kg above his dry weight with raised neck veins, crackles and edema; stopping now leaves him congested and more likely to be readmitted."
+        },
+        {
+          "text": "Replace potassium and magnesium and continue IV furosemide",
+          "correct": true,
+          "why": "He is responding well but is not yet back to his dry weight, so diuresis continues. The loop diuretic is wasting potassium and magnesium; low levels of both raise the risk of ventricular arrhythmias in a scarred, dilated heart. Replace magnesium as well as potassium: without magnesium the kidney keeps losing potassium and it is hard to correct. The bicarbonate of 30 is a contraction alkalosis from diuresis."
+        },
+        {
+          "text": "Give a 500 mL bolus of 0.9% saline for the creatinine",
+          "why": "His kidneys are not dry; they are congested. A raised venous pressure lowers kidney perfusion, and removing fluid often improves creatinine. Saline would worsen the edema.",
+          "harmful": true
+        },
+        {
+          "text": "Add metolazone to the furosemide",
+          "why": "A thiazide-type diuretic is added for diuretic resistance, when urine output stays poor despite high loop doses. He is diuresing well, and metolazone would drive his potassium and magnesium even lower."
+        },
+        {
+          "text": "Switch to oral furosemide at his home dose",
+          "why": "Too early. He still has clear congestion. Switch to an oral diuretic once he is near his dry weight and breathing comfortably."
+        }
+      ],
+      "keyPoint": "During IV diuresis, check electrolytes and creatinine daily, replace potassium and magnesium, and keep diuresing until congestion is gone; a small creatinine rise while decongesting is not a reason to stop.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2 PM",
+        "text": [
+          "He receives oral potassium chloride and IV magnesium sulfate, and IV furosemide continues twice daily. The evening recheck shows both have come up."
+        ],
+        "labs": [
+          {
+            "title": "Electrolytes (evening)",
+            "values": {
+              "k": 3.9,
+              "mg": 2.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-loop-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "loop-diuretics",
+      "ask": "His low potassium and magnesium come from where furosemide acts in the nephron. Which of the following does furosemide inhibit?",
+      "options": [
+        {
+          "text": "Carbonic anhydrase in the proximal tubule",
+          "why": "This is acetazolamide. It causes a bicarbonate diuresis and a normal-gap metabolic acidosis, the opposite of his contraction alkalosis."
+        },
+        {
+          "text": "Na+/Cl- cotransporter in the distal convoluted tubule",
+          "why": "This is where thiazides (and metolazone) act. Thiazides also lower potassium and magnesium, but they increase calcium reabsorption, while loop diuretics increase calcium loss."
+        },
+        {
+          "text": "Epithelial sodium channel in the collecting duct",
+          "why": "Amiloride and triamterene block this channel. Because they reduce the driving force for potassium secretion, they raise potassium rather than lowering it."
+        },
+        {
+          "text": "Vasopressin V2 receptor in the collecting duct",
+          "why": "Tolvaptan and conivaptan block this receptor and cause loss of free water without much sodium. They are used for some cases of low sodium, not as the main diuretic in heart failure."
+        },
+        {
+          "text": "Na+/K+/2Cl- cotransporter in the thick ascending limb",
+          "correct": true,
+          "why": "Furosemide blocks NKCC2 in the thick ascending limb. Normally, potassium leaking back into the lumen makes the lumen positive, which pushes magnesium and calcium between the cells back into the blood; blocking NKCC2 removes that charge, so magnesium and calcium are lost. More sodium then reaches the collecting duct, where it is reabsorbed in exchange for potassium (helped by the aldosterone that volume loss switches on), so potassium is lost too. Furosemide is a sulfonamide, and ototoxicity can occur at high IV doses."
+        }
+      ],
+      "keyPoint": "Loop diuretics block NKCC2 in the thick ascending limb: they cause hypokalemia, hypomagnesemia, hypercalciuria and contraction alkalosis, and can be ototoxic.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "He walks the hallway without stopping and sleeps flat on one pillow. He has been off oxygen since yesterday. IV furosemide has been changed to furosemide 40 mg by mouth daily. The team turns to his long-term medicines before discharge."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "118/72",
+          "rr": 16,
+          "spo2": 95,
+          "o2": "room air",
+          "weight": 82.4
+        },
+        "exam": {
+          "general": "Comfortable, walking independently.",
+          "cardio": "Regular rhythm. Soft S3. Jugular venous pressure about 7 cm H2O.",
+          "pulm": "Clear to auscultation on both sides.",
+          "abdomen": "Soft, not tender. Liver edge at the costal margin.",
+          "extremities": "Trace edema at the ankles."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.2,
+              "cl": 100,
+              "hco3": 27,
+              "bun": 26,
+              "cr": 1.2,
+              "glu": 104,
+              "ca": 9.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Magnesium",
+            "values": {
+              "mg": 2.0
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-gdmt",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "congestive-heart-failure",
+      "ask": "He takes carvedilol, lisinopril, furosemide, aspirin and atorvastatin. Which of the following drugs, added to his regimen, is most likely to reduce his risk of death?",
+      "options": [
+        {
+          "text": "Digoxin",
+          "why": "Digoxin can reduce symptoms and hospital admissions in patients who stay symptomatic on full therapy, but it does not lower mortality. It has a narrow therapeutic window, and low potassium makes toxicity more likely."
+        },
+        {
+          "text": "Ivabradine",
+          "why": "Ivabradine slows the sinus node and is considered when the resting heart rate stays 70 or higher in sinus rhythm despite the highest tolerated beta-blocker dose. His carvedilol has not yet been increased to its target, and ivabradine mainly reduces hospitalizations rather than deaths."
+        },
+        {
+          "text": "Spironolactone",
+          "correct": true,
+          "why": "A mineralocorticoid receptor antagonist lowers mortality and hospitalizations in HFrEF with an ejection fraction of 35% or lower. He qualifies: potassium 4.2 (must be under 5.0) and creatinine 1.2 (eGFR over 30). Check potassium and creatinine within a week. It is one of the four drug classes that lower mortality in HFrEF, along with an evidence-based beta-blocker (carvedilol, metoprolol succinate or bisoprolol), an ARNI (preferred over an ACE inhibitor, which he already takes) and an SGLT2 inhibitor such as dapagliflozin or empagliflozin. All four should be started, ideally before discharge, and titrated up."
+        },
+        {
+          "text": "Diltiazem",
+          "why": "Diltiazem and verapamil reduce contractility and can worsen heart failure with a reduced ejection fraction. They should be avoided in HFrEF.",
+          "harmful": true
+        },
+        {
+          "text": "Metolazone",
+          "why": "Metolazone is a diuretic added for resistant fluid overload. Diuretics relieve congestion and symptoms but do not lower mortality, and he is already back to his dry weight."
+        }
+      ],
+      "keyPoint": "Four drug classes lower mortality in HFrEF: an ARNI (or ACE inhibitor/ARB), an evidence-based beta-blocker, a mineralocorticoid receptor antagonist and an SGLT2 inhibitor. Loop diuretics treat congestion only.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "Spironolactone 25 mg daily was started on day 4. Lisinopril was stopped the same day, and sacubitril-valsartan was started 36 hours after his last dose; dapagliflozin 10 mg daily was added. He continues carvedilol, furosemide 40 mg daily, aspirin and atorvastatin. His potassium today is 4.6 and creatinine 1.3.",
+          "Before discharge, the nurse goes over the plan with him and his wife: weigh every morning and call the clinic if his weight rises more than 1 kg in a day or 2 kg in a week; avoid salty restaurant, canned and cured foods; never skip furosemide on travel days, but plan rest stops instead; and come to the heart failure clinic within 7 days for a blood test and to increase carvedilol toward its target dose. A repeat echocardiogram after about 3 months of full therapy will show whether he needs an implantable defibrillator. He is also referred to cardiac rehabilitation."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "110/68",
+          "rr": 14,
+          "spo2": 96,
+          "weight": 82.0
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.6,
+              "cl": 101,
+              "hco3": 26,
+              "bun": 24,
+              "cr": 1.3,
+              "glu": 98,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "exam": {
+          "extremities": "No edema."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Jensen's case to Dr. Hale: his history, how he presented, the trigger, the echo result, how he was diuresed and the medicines he goes home on.",
+    "questions": [
+      {
+        "id": "p1-cardiogenic-shock",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cardiogenic-shock",
+        "lead": "Good. Now imagine his first night had gone badly.",
+        "ask": "Suppose that on his first night he had become confused, with cold, mottled hands and feet, a blood pressure of 78/52 mm Hg, urine output of 10 mL per hour and a lactate of 4.8 mmol/L, while his neck veins and crackles remained. A pulmonary artery catheter is placed. Which of the following sets of findings is most likely?",
+        "options": [
+          {
+            "text": "Low cardiac output, low wedge pressure, high SVR",
+            "why": "This is hypovolemic shock: the heart is underfilled, so wedge pressure is low. His raised neck veins and pulmonary crackles show high filling pressures."
+          },
+          {
+            "text": "Low cardiac output, high wedge pressure, high SVR",
+            "correct": true,
+            "why": "This is cardiogenic shock ('cold and wet'): the failing ventricle cannot pump, so output falls, blood backs up into the lungs (high wedge pressure), and the body clamps down its vessels to hold the pressure (high SVR). Treatment: ICU care, stop the beta-blocker, start norepinephrine first to restore blood pressure, then add an inotrope such as dobutamine; avoid milrinone while he is hypotensive, because it also dilates vessels. Look for a cause such as a new coronary blockage, and consider mechanical support if these fail."
+          },
+          {
+            "text": "High cardiac output, low wedge pressure, low SVR",
+            "why": "This is distributive (septic) shock early on: the vessels are wide open, so SVR falls and the heart pumps hard. His hands and feet would be warm, not cold and mottled."
+          },
+          {
+            "text": "Low cardiac output, low wedge pressure, low SVR",
+            "why": "This fits neurogenic shock after a spinal cord injury, where loss of sympathetic tone drops SVR and often the heart rate. Nothing in his story suggests it."
+          },
+          {
+            "text": "High cardiac output, high wedge pressure, low SVR",
+            "why": "This is high-output heart failure, from conditions such as an arteriovenous fistula, severe anemia or thyrotoxicosis. His ejection fraction is 25%, so his output is low."
+          }
+        ],
+        "keyPoint": "Cardiogenic shock: low cardiac output, high wedge pressure, high SVR. Stop beta-blockers, restore pressure with norepinephrine, add an inotrope such as dobutamine, and find and fix the cause."
+      },
+      {
+        "id": "p2-hfpef",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "heart-failure-preserved-ejection-fraction",
+        "lead": "Here is a patient with the same symptoms and a different echo.",
+        "ask": "A 77-year-old woman with long-standing poorly controlled hypertension has exertional breathlessness, orthopnea and ankle edema. An S4 is heard. BNP is 410 pg/mL. Echocardiography shows an ejection fraction of 62%, a thick-walled left ventricle and an enlarged left atrium. Which of the following best explains her heart failure?",
+        "options": [
+          {
+            "text": "Reduced contractility of the left ventricle",
+            "why": "Poor contraction lowers the ejection fraction, as in Mr. Jensen's scarred heart. Her ejection fraction is normal."
+          },
+          {
+            "text": "Low systemic vascular resistance from a hypermetabolic state",
+            "why": "That causes high-output heart failure. She has long-standing hypertension, which raises resistance."
+          },
+          {
+            "text": "Compression of the heart by fluid in the pericardium",
+            "why": "Tamponade limits filling from outside the heart and gives clear lungs, low blood pressure and pulsus paradoxus. Her echo shows a thick ventricle, not an effusion."
+          },
+          {
+            "text": "Impaired relaxation and increased stiffness of the left ventricle",
+            "correct": true,
+            "why": "Years of high blood pressure thicken the ventricular wall (concentric hypertrophy). The stiff ventricle fills poorly, so filling pressures rise and back up into the left atrium and lungs even though it squeezes normally. The S4 is the atrium pushing blood into a stiff ventricle. This is heart failure with preserved ejection fraction. Treat congestion with diuretics, control blood pressure, and add an SGLT2 inhibitor, which reduces hospitalizations."
+          },
+          {
+            "text": "Right ventricular pressure overload from chronic lung disease",
+            "why": "Cor pulmonale causes right-sided failure (raised neck veins, edema) with a normal left ventricle. Her thick left ventricle, enlarged left atrium and orthopnea point to the left side."
+          }
+        ],
+        "keyPoint": "HFpEF (ejection fraction 50% or higher) is a filling problem: a stiff, often hypertrophied ventricle from hypertension or aging, with an S4. HFrEF is a pumping problem, often with an S3."
+      },
+      {
+        "id": "p3-arni-washout",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "ace-inhibitor-induced-angioedema",
+        "lead": "Last one: the drug switch before discharge.",
+        "ask": "Lisinopril was stopped 36 hours before sacubitril-valsartan was started. Which of the following is the main reason for this waiting period?",
+        "options": [
+          {
+            "text": "Both drugs block bradykinin breakdown, raising the risk of angioedema",
+            "correct": true,
+            "why": "ACE breaks down bradykinin, and so does neprilysin, the enzyme that sacubitril blocks. Taking both at once lets bradykinin build up and greatly raises the risk of angioedema, which can close the airway. So an ACE inhibitor is stopped 36 hours before an ARNI starts, and an ARNI is never used in a patient with a history of angioedema. Neprilysin inhibition also raises natriuretic peptides, which promote sodium excretion and vasodilation; this raises BNP but not NT-proBNP, so NT-proBNP is the marker to follow on this drug."
+          },
+          {
+            "text": "Combining them causes dangerous retention of potassium",
+            "why": "Both drugs can raise potassium, so potassium is checked after any RAAS drug change, but that is managed with lab monitoring. It is not the reason for the 36-hour gap."
+          },
+          {
+            "text": "Lisinopril must clear so valsartan can bind the AT1 receptor",
+            "why": "Lisinopril acts on ACE, not on the AT1 receptor, so the two drugs do not compete. ARBs block the receptor directly."
+          },
+          {
+            "text": "Lisinopril blocks the activation of sacubitril into its active form",
+            "why": "Sacubitril is a prodrug activated by esterases, and ACE inhibitors do not interfere with that step."
+          },
+          {
+            "text": "Sacubitril slows the clearance of lisinopril by the kidneys",
+            "why": "There is no meaningful interaction of this kind. The concern is the combined effect on bradykinin."
+          }
+        ],
+        "keyPoint": "Stop an ACE inhibitor 36 hours before starting sacubitril-valsartan: ACE and neprilysin both break down bradykinin, so blocking both risks angioedema."
+      }
+    ]
+  }
+}

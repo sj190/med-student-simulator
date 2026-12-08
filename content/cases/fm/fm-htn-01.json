@@ -1,0 +1,589 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-htn-01",
+  "status": "draft",
+  "title": "New stage 2 hypertension in a bus driver: confirmation, work-up and first drugs",
+  "rotation": "fm",
+  "guideline": "2025 AHA/ACC multisociety Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults",
+  "topics": [
+    {
+      "topicId": "essential-hypertension",
+      "name": "Confirming high office blood pressure with home or ambulatory readings; staging",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-hypertension",
+      "name": "Initial work-up of new hypertension (labs, urine albumin, ECG)",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-hypertension",
+      "name": "First drugs: two agents for stage 2; thiazide or calcium channel blocker in Black adults without CKD or albuminuria",
+      "level": "step2"
+    },
+    {
+      "topicId": "calcium-channel-blocker-induced-edema",
+      "name": "Amlodipine ankle edema: recognize it and change the drug, not add a diuretic",
+      "level": "step2"
+    },
+    {
+      "topicId": "calcium-channel-blockers",
+      "name": "Why dihydropyridines cause edema: arteriolar dilation raises capillary pressure",
+      "level": "step1"
+    },
+    {
+      "topicId": "ace-inhibitor-adverse-effects",
+      "name": "Expected creatinine rise after starting an ACE inhibitor or ARB",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperaldosteronism",
+      "name": "Hypertension with hypokalemia: screen with aldosterone and renin",
+      "level": "step2"
+    },
+    {
+      "topicId": "thiazide-diuretics",
+      "name": "Thiazide side effects: low K and Na, high calcium, uric acid and glucose",
+      "level": "step1"
+    },
+    {
+      "topicId": "renal-artery-stenosis",
+      "name": "Fibromuscular dysplasia vs atherosclerotic renal artery stenosis",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Derrick Lowe",
+    "age": 49,
+    "sex": "M",
+    "weightKg": 98,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "The examiner at my driver's physical said my pressure was too high to sign me off for the full term. I need this sorted out so I can keep my route.",
+    "afterEncounter": "I'm keeping the log like you showed me. Morning and night, two readings each."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 49-year-old man comes to the family medicine clinic because his blood pressure was 154/96 mm Hg at the medical exam he needs to keep his commercial driver's license. He has driven a city bus for 18 years. The examiner certified him for 1 year instead of the usual 2, on the condition that his blood pressure is treated, and told him to see his own doctor.",
+      "He feels well. He has no headaches, chest pain, shortness of breath, vision changes, palpitations or episodes of sweating. He has never been told his blood pressure was high, but he has not seen a doctor in 6 years. He takes no medications or supplements. He does not smoke. He drinks 2-3 beers on weekend evenings. On work days he eats most meals from fast-food places along his route and rarely exercises. His father had a stroke at 61, and his mother takes medicine for blood pressure.",
+      "He is 178 cm tall (BMI 31). After he sits quietly for 5 minutes with his back supported, feet flat and arm at heart level, two readings 1 minute apart with a large adult cuff average 156/98 mm Hg."
+    ],
+    "exam": {
+      "general": "Well-appearing man in his work uniform, in no distress.",
+      "heent": "Fundi: sharp disc margins and normal-looking arterioles. No hemorrhages, exudates or papilledema. Thyroid not enlarged.",
+      "cardio": "Regular rate and rhythm. No murmurs or extra heart sounds. Apical impulse not displaced. Radial and femoral pulses strong and equal, with no delay between them.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Obese, soft, not tender. No bruits. No masses.",
+      "skin": "No striae or easy bruising.",
+      "extremities": "No edema."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 80,
+      "bp": "156/98",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 98
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-confirm",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start lisinopril today",
+          "why": "Drugs may well be needed, but the diagnosis is not confirmed yet: some people are high only in the office (white-coat effect). His readings are under 160/100 and he has no symptoms or signs of organ damage, so there is time to confirm first. An ACE inhibitor alone would also be a weak first choice for him."
+        },
+        {
+          "text": "Home or ambulatory blood pressure monitoring",
+          "correct": true,
+          "why": "Office readings can over- or underestimate true blood pressure. Out-of-office readings confirm the diagnosis and rule out white-coat hypertension before lifelong treatment. Ambulatory monitoring over 24 hours is the reference standard; a week of home readings with a validated upper-arm cuff (two readings morning and evening) is the practical alternative. Lifestyle advice can start today."
+        },
+        {
+          "text": "Recheck at his next annual visit",
+          "why": "A reading of 156/98 is stage 2 range. Waiting a year leaves possible hypertension untreated, raising his risk of stroke, heart attack and kidney disease. Confirmation should happen within weeks."
+        },
+        {
+          "text": "Renal artery duplex ultrasound",
+          "why": "Testing for renovascular hypertension is for specific clues: onset before 30 or after 55, an abdominal bruit, flash pulmonary edema, or a large creatinine rise on an ACE inhibitor. He has none, and the diagnosis of hypertension itself is not confirmed yet."
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "An echocardiogram can show left ventricular hypertrophy but is not part of confirming the diagnosis or the routine first work-up. It is used when there are cardiac symptoms, a murmur or an abnormal ECG."
+        }
+      ],
+      "keyPoint": "Confirm high office blood pressure with out-of-office readings (ambulatory or home monitoring) before labeling and treating hypertension, unless it is very high or there is organ damage.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 2",
+        "text": [
+          "He bought a validated upper-arm monitor, and its readings matched the clinic machine when he brought it in. For 7 days he took two readings each morning and evening, seated and rested, before coffee. The average of his home readings is 152/96 mm Hg. He has started cutting back on fast food."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "154/96"
+        }
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "White-coat hypertension",
+          "why": "White-coat hypertension means high office readings with normal readings at home (home average under 130/80). His home average of 152/96 is just as high as his office readings."
+        },
+        {
+          "text": "Masked hypertension",
+          "why": "Masked hypertension is the reverse: normal office readings but high readings at home. His office readings are high too."
+        },
+        {
+          "text": "Primary aldosteronism",
+          "why": "Primary aldosteronism is the most common curable cause of hypertension, and it is worth testing for when there is hypokalemia, resistant hypertension or an adrenal mass. Nothing points to it yet, and his potassium will be checked in the first labs. Most adults with hypertension, especially with his age, weight, diet and family history, have primary hypertension."
+        },
+        {
+          "text": "Stage 2 primary (essential) hypertension",
+          "correct": true,
+          "why": "Stage 2 is an average of 140/90 or higher in the office, and his home average of 152/96 confirms it (a home average of 135/85 corresponds to an office 140/90). About 90% of adults with hypertension have primary hypertension, driven by age, excess weight, high salt intake, inactivity, alcohol and family history. He has several of these and no clues to a secondary cause."
+        },
+        {
+          "text": "Stage 1 primary (essential) hypertension",
+          "why": "Stage 1 is 130-139 systolic or 80-89 diastolic. His readings are above 140/90 both in the office and at home."
+        }
+      ],
+      "keyPoint": "Office BP categories: normal under 120/80; elevated 120-129/under 80; stage 1 130-139 or 80-89; stage 2 140/90 or higher. A home average of 130/80 matches an office 130/80, and 135/85 matches 140/90.",
+      "reveal": {
+        "text": [
+          "You explain the diagnosis. He asks whether he will need pills. You tell him the plan depends partly on his first tests, which are drawn today."
+        ]
+      }
+    },
+    {
+      "id": "q3-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "Which of the following is the most appropriate initial evaluation?",
+      "options": [
+        {
+          "text": "Metabolic panel, A1c, lipids, TSH, urine studies and ECG",
+          "correct": true,
+          "why": "Every newly diagnosed adult gets a basic work-up: electrolytes and creatinine with eGFR (kidney damage, low potassium), fasting glucose or A1c and a lipid panel (overall cardiovascular risk), TSH, a complete blood count, urinalysis, urine albumin-to-creatinine ratio (kidney damage, which changes the drug choice) and an ECG (left ventricular hypertrophy). These look for organ damage, risk factors and the clues that would point to a secondary cause."
+        },
+        {
+          "text": "Renal artery duplex ultrasound and captopril renal scan",
+          "why": "These look for renovascular hypertension, which needs specific clues (abdominal bruit, very young or late onset, flash pulmonary edema, creatinine rise on an ACE inhibitor). Captopril renal scans are rarely used anymore."
+        },
+        {
+          "text": "Echocardiogram, exercise stress test and carotid ultrasound",
+          "why": "None of these is routine in an adult with new hypertension and no symptoms. An echocardiogram can be added if the ECG or exam suggests heart disease."
+        },
+        {
+          "text": "Plasma metanephrines and 24-hour urine free cortisol",
+          "why": "Pheochromocytoma and Cushing syndrome are rare and are tested only when there are clues: spells of headache, sweating and palpitations, or striae, bruising and proximal weakness. He has none of these."
+        },
+        {
+          "text": "Overnight sleep study and CT of the adrenal glands",
+          "why": "A sleep study is for snoring, witnessed apneas or daytime sleepiness. Adrenal imaging comes only after a hormone test is abnormal; scanning first finds harmless adrenal nodules in many adults."
+        }
+      ],
+      "keyPoint": "New hypertension work-up: electrolytes and creatinine, glucose or A1c, lipids, TSH, CBC, urinalysis, urine albumin-to-creatinine ratio and ECG. Tests for secondary causes only when there are clues.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Week 2",
+        "text": [
+          "The results are back. His estimated GFR is about 82 mL/min/1.73 m². A complete blood count is normal."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel (fasting)",
+            "values": {
+              "na": 140,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 15,
+              "cr": 1.1,
+              "glu": 106,
+              "ca": 9.5
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Hemoglobin A1c and TSH",
+            "values": {
+              "a1c": 5.9,
+              "tsh": 1.6
+            }
+          },
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 214,
+              "ldl": 138,
+              "hdl": 42,
+              "tg": 170
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-protein": "Negative",
+              "ua-blood": "Negative",
+              "ua-glucose": "Negative",
+              "uacr": 9
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 76. Normal axis and intervals. No voltage criteria for left ventricular hypertrophy. No ST-segment or T-wave changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-first-drugs",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "In addition to lifestyle changes, which of the following is the most appropriate initial drug treatment?",
+      "options": [
+        {
+          "text": "Lisinopril alone, recheck in 4 weeks",
+          "why": "One drug is unlikely to bring 152/96 below 130/80. In Black adults without kidney disease or albuminuria, an ACE inhibitor alone also lowers blood pressure less and prevents strokes less well than a thiazide or a calcium channel blocker, and ACE inhibitors cause angioedema more often in Black patients."
+        },
+        {
+          "text": "Metoprolol and hydrochlorothiazide",
+          "why": "Beta-blockers are not a first-line choice for blood pressure alone; they protect less against stroke. They are used when there is another reason for them, such as heart failure with reduced ejection fraction, a recent heart attack or a fast arrhythmia."
+        },
+        {
+          "text": "Amlodipine and chlorthalidone",
+          "correct": true,
+          "why": "Stage 2 hypertension more than 20/10 above goal (his is 152/96 against a goal under 130/80) is started on two first-line drugs from different classes (a single combination pill when available helps adherence). In Black adults without heart failure, chronic kidney disease or albuminuria, the first regimen should include a thiazide-type diuretic or a calcium channel blocker. His eGFR and urine albumin are normal, so there is no special reason to require an ACE inhibitor or ARB. Thiazides can raise glucose slightly, which is not a reason to avoid them with prediabetes, but his potassium and sodium should be checked within a few weeks."
+        },
+        {
+          "text": "Lisinopril and losartan",
+          "why": "An ACE inhibitor plus an ARB adds no benefit and raises the risk of hyperkalemia, low blood pressure and kidney injury. This combination should not be used.",
+          "harmful": true
+        },
+        {
+          "text": "Diet and exercise alone, recheck in 6 months",
+          "why": "Lifestyle changes (less sodium, more potassium, the DASH diet, weight loss, exercise, less alcohol) lower BP by several points each and are part of every plan. At 152/96 they will not reach goal by themselves, and stage 2 hypertension is treated with drugs from the start."
+        }
+      ],
+      "keyPoint": "Stage 2 hypertension: start two first-line drugs of different classes. In Black adults without CKD, albuminuria or heart failure, include a thiazide-type diuretic or a calcium channel blocker (2017 ACC/AHA guideline). With CKD and albuminuria, an ACE inhibitor or ARB is part of the regimen regardless of race.",
+      "reveal": {
+        "time": "10 weeks later",
+        "at": "Week 13",
+        "text": [
+          "He started amlodipine 5 mg and chlorthalidone 12.5 mg daily and met with the clinic dietitian. At a 4-week visit his office reading was 136/84 and his potassium 3.9. To reach the goal below 130/80, amlodipine was increased to 10 mg.",
+          "Today, 6 weeks after the increase, his home average is 128/78. He says that for the last month both ankles swell by the end of each shift, so his work boots feel tight; the swelling is mostly gone by morning. He has no shortness of breath, no trouble lying flat and no leg pain. He has lost 2 kg."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "128/78",
+          "weight": 96
+        },
+        "exam": {
+          "cardio": "Regular rate and rhythm. No extra heart sounds. Jugular venous pressure normal.",
+          "pulm": "Clear to auscultation on both sides.",
+          "extremities": "2+ pitting edema of both ankles and lower shins, symmetric and not tender. Calves soft."
+        },
+        "labs": [
+          {
+            "title": "Metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 3.8,
+              "cl": 100,
+              "hco3": 27,
+              "bun": 16,
+              "cr": 1.1,
+              "glu": 104,
+              "ca": 9.6,
+              "alb": 4.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-protein": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "leg-edema"
+        ]
+      }
+    },
+    {
+      "id": "q5-ankle-edema",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "calcium-channel-blocker-induced-edema",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add furosemide 20 mg daily",
+          "why": "This edema is not from excess body fluid, so diuretics barely help. Adding a loop diuretic to chlorthalidone would mainly risk low potassium, low sodium and dehydration."
+        },
+        {
+          "text": "Order a transthoracic echocardiogram",
+          "why": "Heart failure would bring shortness of breath, trouble lying flat, a raised jugular venous pressure or crackles. He has none, and the swelling began soon after the amlodipine dose was raised."
+        },
+        {
+          "text": "Order a lower-extremity venous duplex",
+          "why": "Deep vein thrombosis usually affects one leg and causes pain or calf tenderness. His swelling is in both ankles, painless, and worse at the end of the day."
+        },
+        {
+          "text": "Stop chlorthalidone and continue amlodipine",
+          "why": "Chlorthalidone does not cause edema; if anything it removes fluid. Stopping it would raise his blood pressure and leave the cause of the swelling in place."
+        },
+        {
+          "text": "Replace amlodipine with losartan",
+          "correct": true,
+          "why": "Ankle edema that starts after a dihydropyridine calcium channel blocker is started or increased is a dose-related side effect, most common at amlodipine 10 mg. His heart, kidneys (normal creatinine, no proteinuria) and albumin are normal. The fix is to lower the dose or change the drug. Losartan with chlorthalidone is an effective pair in Black patients because the thiazide makes the renin-angiotensin system more active and the ARB blocks it. Check potassium and creatinine 1-2 weeks after starting it."
+        }
+      ],
+      "keyPoint": "Bilateral ankle edema on amlodipine with normal heart, kidney and albumin: lower the dose or switch drugs (or add an ACE inhibitor or ARB). Diuretics rarely help.",
+      "reveal": {
+        "text": [
+          "Amlodipine is stopped and losartan 50 mg daily is started; chlorthalidone continues. A metabolic panel is ordered for 2 weeks from now. Before you leave the room, the attending asks you to explain to the student next to you why amlodipine makes ankles swell."
+        ]
+      }
+    },
+    {
+      "id": "q6-edema-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "calcium-channel-blockers",
+      "ask": "Which of the following best explains the ankle edema caused by amlodipine?",
+      "options": [
+        {
+          "text": "Sodium and water retention by the kidneys",
+          "why": "Dihydropyridines actually cause a mild loss of sodium in the urine. Because the edema is not from fluid retention, diuretics do little for it."
+        },
+        {
+          "text": "Histamine release that makes capillaries leaky",
+          "why": "Histamine-driven leak causes hives or angioedema with itching or swelling of the face and lips. Amlodipine does not work through histamine."
+        },
+        {
+          "text": "Loss of protein lowering plasma oncotic pressure",
+          "why": "That is the edema of nephrotic syndrome or liver disease. His urine has no protein and his albumin is 4.3 g/dL."
+        },
+        {
+          "text": "Arteriolar dilation that raises capillary hydrostatic pressure",
+          "correct": true,
+          "why": "Amlodipine blocks L-type calcium channels in vascular smooth muscle and relaxes the small arteries much more than the veins. More pressure reaches the capillaries, and the normal tightening of leg arterioles when standing is blunted, so fluid is pushed into the tissue of the lower legs by the end of the day. ACE inhibitors and ARBs dilate the venous side too, which is why they reduce this edema."
+        },
+        {
+          "text": "Impaired ventricular relaxation with venous congestion",
+          "why": "Verapamil and diltiazem act on the heart, but amlodipine has little effect on the heart muscle. His jugular venous pressure is normal, so there is no venous congestion."
+        }
+      ],
+      "keyPoint": "Dihydropyridine CCBs (amlodipine, nifedipine) dilate arterioles more than venules, raising capillary pressure: dose-related ankle edema, flushing, headache and reflex tachycardia.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 15",
+        "text": [
+          "His ankles are no longer swollen and his boots fit again. His home average this week is 126/78. He feels well. His follow-up labs are back; his estimated GFR is now about 67 mL/min/1.73 m²."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "126/80"
+        },
+        "exam": {
+          "extremities": "No edema."
+        },
+        "labs": [
+          {
+            "title": "Metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 102,
+              "hco3": 26,
+              "bun": 17,
+              "cr": 1.3,
+              "glu": 102,
+              "ca": 9.5
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "q7-creatinine-rise",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ace-inhibitor-adverse-effects",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop losartan and restart amlodipine at 5 mg",
+          "why": "There is no reason to stop losartan. His creatinine rose by about 18% (from 1.1 to 1.3), which is the expected effect of an ARB, his potassium is normal and his blood pressure is at goal."
+        },
+        {
+          "text": "Continue the current regimen and follow up in 3 months",
+          "correct": true,
+          "why": "ACE inhibitors and ARBs relax the efferent arteriole and lower the pressure inside the glomerulus, so creatinine usually rises a little in the first weeks. A rise of up to about 30% with stable potassium is expected and is no reason to stop. His blood pressure is under 130/80, the edema is gone and his potassium is 4.3. Recheck labs with routine follow-up every 3-6 months once he is at goal."
+        },
+        {
+          "text": "Order a renal artery duplex ultrasound",
+          "why": "Renal artery stenosis is suspected when creatinine rises by more than 30% after an ACE inhibitor or ARB, or with an abdominal bruit or flash pulmonary edema. An 18% rise is expected."
+        },
+        {
+          "text": "Switch losartan to lisinopril",
+          "why": "An ACE inhibitor has the same effect on creatinine and adds a risk of cough and angioedema, which is higher in Black patients. There is nothing to gain from switching."
+        },
+        {
+          "text": "Add spironolactone 25 mg daily",
+          "why": "Spironolactone is the usual fourth drug for resistant hypertension. He is at goal on two drugs, and adding it to an ARB would raise his potassium for no benefit."
+        }
+      ],
+      "keyPoint": "After starting an ACE inhibitor or ARB, a creatinine rise of up to 30% with normal potassium is expected; continue the drug. A larger rise or hyperkalemia calls for a review, including a search for renal artery stenosis.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Week 28",
+        "text": [
+          "He takes losartan and chlorthalidone every morning before his shift. His home average is 124/78. He has lost 4 kg in total, packs his lunch on most work days and walks for 30 minutes on his days off. His potassium is 4.2 and creatinine 1.2. He plans to come back in 3 months, and you have scheduled time at that visit to discuss his cholesterol and prediabetes."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "124/78",
+          "weight": 94
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Lowe to Dr. Hale: how his hypertension was found and confirmed, his work-up, the first drugs, the ankle swelling and the switch to losartan.",
+    "questions": [
+      {
+        "id": "p1-aldosteronism",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "primary-hyperaldosteronism",
+        "lead": "Good. Let's change one result.",
+        "ask": "Suppose his first metabolic panel, drawn before any medication, had shown a potassium of 3.1 mEq/L and a bicarbonate of 31 mEq/L. Which of the following is the most appropriate next test?",
+        "options": [
+          {
+            "text": "Renal artery duplex ultrasound",
+            "why": "Renovascular hypertension can lower potassium through secondary hyperaldosteronism, but the first step for hypertension with low potassium is a hormone test that separates high-renin from low-renin causes."
+          },
+          {
+            "text": "CT scan of the adrenal glands",
+            "why": "Imaging comes after the diagnosis is confirmed biochemically. Small harmless adrenal nodules are common, so scanning first can lead to the wrong gland or an unneeded operation."
+          },
+          {
+            "text": "Plasma aldosterone concentration and renin activity",
+            "correct": true,
+            "why": "Hypertension with unexplained low potassium and metabolic alkalosis suggests primary aldosteronism. The screen is a morning aldosterone with renin: high aldosterone with suppressed renin (high ratio) is positive. It is then confirmed (for example with a salt-loading test), followed by adrenal CT and usually adrenal vein sampling to separate a single adenoma (surgery) from bilateral hyperplasia (spironolactone or eplerenone). Current guidelines advise screening much more widely, including everyone with resistant hypertension or hypokalemia."
+          },
+          {
+            "text": "Plasma free metanephrines",
+            "why": "Pheochromocytoma causes spells of headache, sweating and palpitations, often with labile blood pressure. It does not typically cause low potassium with alkalosis."
+          },
+          {
+            "text": "Overnight dexamethasone suppression test",
+            "why": "This screens for Cushing syndrome, which can cause hypertension and low potassium, but it would come with central weight gain, wide purple striae, easy bruising and proximal weakness. The low-renin, high-aldosterone pattern is the first thing to check."
+          }
+        ],
+        "keyPoint": "Hypertension with hypokalemia (or resistant hypertension): screen for primary aldosteronism with aldosterone and renin. Confirm before imaging; adrenal vein sampling decides between surgery and a mineralocorticoid receptor antagonist."
+      },
+      {
+        "id": "p2-thiazide",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "thiazide-diuretics",
+        "lead": "Now a pharmacology question about the drug he is staying on.",
+        "ask": "Mr. Lowe will keep taking chlorthalidone for years. Which of the following sets of laboratory changes is this drug most likely to cause?",
+        "options": [
+          {
+            "text": "Low potassium, high uric acid and high calcium",
+            "correct": true,
+            "why": "Thiazides block the Na-Cl cotransporter in the distal convoluted tubule. More sodium reaches the collecting duct, where it is exchanged for potassium and hydrogen ions: low potassium and a mild metabolic alkalosis. Mild volume loss increases proximal reabsorption of urate, and thiazides compete with urate for secretion, so uric acid rises and gout can flare. Lower sodium inside the tubular cell drives more calcium reabsorption, so calcium rises (and urine calcium falls, which helps prevent calcium stones). They can also cause low sodium and raise glucose and lipids slightly."
+          },
+          {
+            "text": "High potassium, low uric acid and low calcium",
+            "why": "This is close to the opposite of the thiazide pattern. High potassium is expected with ACE inhibitors, ARBs and potassium-sparing diuretics, not thiazides."
+          },
+          {
+            "text": "Low potassium, low calcium and low magnesium",
+            "why": "This is the loop diuretic pattern. Loop diuretics such as furosemide block the Na-K-2Cl cotransporter and make the kidney lose calcium. Thiazides also lower magnesium but raise serum calcium."
+          },
+          {
+            "text": "High potassium, metabolic acidosis and gynecomastia",
+            "why": "This fits spironolactone, which blocks the aldosterone receptor in the collecting duct (potassium and acid retention) and also blocks androgen receptors."
+          },
+          {
+            "text": "Low potassium, metabolic acidosis and kidney stones",
+            "why": "This fits acetazolamide, a carbonic anhydrase inhibitor that makes the kidney lose bicarbonate, causing a normal anion gap acidosis and calcium phosphate stones. Thiazides cause a mild alkalosis."
+          }
+        ],
+        "keyPoint": "Thiazides (block NaCl reabsorption in the distal tubule): low potassium, low sodium, metabolic alkalosis, high calcium, high uric acid, high glucose and lipids. Loops lose calcium; thiazides keep it."
+      },
+      {
+        "id": "p3-fmd",
+        "kind": "diagnosis",
+        "level": "step2",
+        "topicId": "renal-artery-stenosis",
+        "lead": "Last one: a patient who is not like Mr. Lowe.",
+        "ask": "A 28-year-old woman has blood pressure readings of 162/102 mm Hg at three visits. She takes no medications, does not smoke, and has no family history of hypertension. There is a bruit heard over the right upper abdomen, just beside the midline. Potassium is 3.4 mEq/L. Which of the following is the most likely cause of her hypertension?",
+        "options": [
+          {
+            "text": "Atherosclerotic renal artery stenosis",
+            "why": "This is the usual cause of renovascular hypertension in older adults who smoke or have diabetes, high cholesterol or vascular disease elsewhere. It narrows the origin of the renal artery. She is 28 with no risk factors."
+          },
+          {
+            "text": "Primary aldosteronism",
+            "why": "It can cause hypertension with low potassium, but it does not cause an abdominal bruit. Here renin would be suppressed; in her case renin is likely high."
+          },
+          {
+            "text": "Pheochromocytoma",
+            "why": "Usually brings spells of headache, sweating and palpitations with swings in blood pressure. It does not explain the bruit."
+          },
+          {
+            "text": "Coarctation of the aorta",
+            "why": "Coarctation causes high blood pressure in the arms with weak, delayed femoral pulses and a murmur over the back. It is usually found in childhood and does not cause an abdominal bruit."
+          },
+          {
+            "text": "Fibromuscular dysplasia",
+            "correct": true,
+            "why": "Fibromuscular dysplasia is a non-atherosclerotic thickening of the artery wall, most common in young and middle-aged women. It affects the middle and far parts of the renal artery and looks like a string of beads on imaging. Less blood reaches the kidney, so renin and aldosterone rise (secondary hyperaldosteronism), raising blood pressure and lowering potassium. Image with duplex ultrasound or CT angiography; treat with balloon angioplasty, usually without a stent."
+          }
+        ],
+        "keyPoint": "Renovascular hypertension: young woman with an abdominal bruit = fibromuscular dysplasia (string of beads, angioplasty); older adult with atherosclerosis = atherosclerotic stenosis (medical therapy first). Both raise renin."
+      }
+    ]
+  }
+}

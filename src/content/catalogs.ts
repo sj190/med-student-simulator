@@ -25,8 +25,12 @@ export interface Analyte {
   unit?: string;
   type?: 'number' | 'text';
   normal: number | string;
+  /** text result that is never flagged (e.g. blood type) */
+  noFlag?: boolean;
   decimals?: number;
   bySex?: Partial<Record<Sex, RangeValues>>;
+  /** child ranges by age in whole years; the first band with maxAge >= age wins (before bySex) */
+  byAge?: (RangeValues & { maxAge: number })[];
   /** Name of a formula in caseEngine (value is computed from other results). */
   calc?: string;
 }
@@ -82,6 +86,8 @@ export interface VitalDef {
   lowSystolic?: number;
   highSystolic?: number;
   decimals?: number;
+  /** child ranges by age in whole years; the first band with maxAge >= age is used */
+  byAge?: { maxAge: number; low?: number; high?: number; lowSystolic?: number; highSystolic?: number }[];
 }
 
 export interface ExamCatalog {
@@ -196,6 +202,8 @@ export interface CaseFile {
   patient: {
     name: string;
     age: number;
+    /** shown instead of "<age> y" for babies and toddlers ("3 weeks") */
+    ageLabel?: string;
     sex: Sex;
     weightKg?: number;
     appearance?: PartialAppearance;

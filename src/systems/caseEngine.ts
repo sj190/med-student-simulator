@@ -88,16 +88,18 @@ export interface LabValue {
   range: string;
 }
 
-function rangeFor(a: Analyte, sex: Sex) {
+function rangeFor(a: Analyte, sex: Sex, age?: number) {
+  const band = age === undefined ? undefined : a.byAge?.find((b) => age <= b.maxAge);
+  if (band) return { low: band.low, high: band.high };
   const s = a.bySex?.[sex];
   return { low: s?.low ?? a.low, high: s?.high ?? a.high };
 }
 
 const fmt = (v: number, decimals = 0): string => v.toFixed(decimals);
 
-function rangeText(a: Analyte, sex: Sex): string {
+function rangeText(a: Analyte, sex: Sex, age?: number): string {
   if (a.type === 'text') return String(a.normal);
-  const { low, high } = rangeFor(a, sex);
+  const { low, high } = rangeFor(a, sex, age);
   const d = a.decimals ?? 0;
   if (low !== undefined && high !== undefined) return `${fmt(low, d)}-${fmt(high, d)}`;
   if (high !== undefined) return `< ${fmt(high, d)}`;
@@ -105,16 +107,17 @@ function rangeText(a: Analyte, sex: Sex): string {
   return '';
 }
 
-function flagFor(a: Analyte, sex: Sex, value: number | string): Flag {
+function flagFor(a: Analyte, sex: Sex, value: number | string, age?: number): Flag {
+  if (a.noFlag) return '';
   if (typeof value === 'string' || a.type === 'text') return value === a.normal ? '' : 'A';
-  const { low, high } = rangeFor(a, sex);
+  const { low, high } = rangeFor(a, sex, age);
   if (low !== undefined && value < low) return 'L';
   if (high !== undefined && value > high) return 'H';
   return '';
 }
 
 /** One analyte value, ready to show (name, unit, range and flag from content/catalog/labs.json). */
-export function labValue(id: string, value: number | string, sex: Sex): LabValue | null {
+export function labValue(id: string, value: number | string, sex: Sex, age?: number): LabValue | null {
   const a = labCatalog.analytes[id];
   if (!a) return null;
   const rounded = typeof value === 'number' ? Number(fmt(value, a.decimals ?? 0)) : value;
@@ -124,8 +127,8 @@ export function labValue(id: string, value: number | string, sex: Sex): LabValue
     unit: a.unit ?? '',
     value: rounded,
     display: typeof rounded === 'number' ? fmt(rounded, a.decimals ?? 0) : rounded,
-    flag: flagFor(a, sex, rounded),
-    range: rangeText(a, sex),
+    flag: flagFor(a, sex, rounded, age),
+    range: rangeText(a, sex, age),
   };
 }
 
@@ -139,23 +142,24 @@ const FORMULAS: Record<string, (v: (id: string) => number) => number | null> = {
 };
 
 /** A calculated value (anion gap...) from the latest results, or null if an input is missing. */
-export function calculatedValue(id: string, latest: Record<string, number | string>, sex: Sex): LabValue | null {
+export function calculatedValue(id: string, latest: Record<string, number | string>, sex: Sex, age?: number): LabValue | null {
   const def = labCatalog.calculated.find((d) => d.id === id);
   const a = labCatalog.analytes[id];
   if (!def || !a?.calc || !def.inputs.every((i) => typeof latest[i] === 'number')) return null;
   const f = FORMULAS[a.calc];
   const v = f?.((x) => Number(latest[x]));
-  return v === null || v === undefined ? null : labValue(id, v, sex);
+  return v === null || v === undefined ? null : labValue(id, v, sex, age);
 }
 
 /** Rows of one lab panel: its values, then its calculated values (from results known at that point). */
 export function panelRows(c: CaseFile, panel: LabPanel, latest: Record<string, number | string>): LabValue[] {
   const sex = sexOf(c);
+  const age = c.patient.age;
   const rows = Object.entries(panel.values)
-    .map(([id, v]) => labValue(id, v, sex))
+    .map(([id, v]) => labValue(id, v, sex, age))
     .filter((v): v is LabValue => v !== null);
   for (const id of panel.calc ?? []) {
-    const v = calculatedValue(id, latest, sex);
+    const v = calculatedValue(id, latest, sex, age);
     if (v) rows.push(v);
   }
   return rows;
@@ -222,11 +226,14 @@ export interface VitalShown {
   abnormal: boolean;
 }
 
-export function vitalsShown(v: CaseVitals): VitalShown[] {
+/** age = patient age in years; children get the age band's normal ranges (exam.json byAge). */
+export function vitalsShown(v: CaseVitals, age?: number): VitalShown[] {
   const raw = v as Record<string, number | string | undefined>;
   return examCatalog.vitals
     .filter((d) => raw[d.id] !== undefined)
-    .map((d) => {
+    .map((def) => {
+      const band = age === undefined ? undefined : def.byAge?.find((b) => age <= b.maxAge);
+      const d = band ? { ...def, ...band } : def;
       const value = raw[d.id]!;
       let abnormal = false;
       let text = String(value);
@@ -250,7 +257,7 @@ export function vitalsHistory(c: CaseFile, step: number): { at: string; vitals: 
   for (const s of stagesUpTo(c, step)) {
     if (!s.reveal.vitals) continue;
     current = { ...current, ...s.reveal.vitals };
-    const entry = { at: s.at, vitals: vitalsShown(current) };
+    const entry = { at: s.at, vitals: vitalsShown(current, c.patient.age) };
     if (out.length && out[out.length - 1].at === s.at) out[out.length - 1] = entry;
     else out.push(entry);
   }

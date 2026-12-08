@@ -1,0 +1,558 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-appendicitis-01",
+  "status": "draft",
+  "title": "Acute appendicitis with an appendicolith in a young man",
+  "rotation": "surgery",
+  "guideline": "WSES Jerusalem guidelines on the diagnosis and treatment of acute appendicitis (2020), with SIS/IDSA guidance on intra-abdominal infection (2017) and the ACR Appropriateness Criteria for right lower quadrant pain (2022)",
+  "topics": [
+    {
+      "topicId": "acute-appendicitis",
+      "name": "Appendicitis: history and exam, imaging choice, antibiotics and laparoscopic appendectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-appendicitis",
+      "name": "Treat pain before surgery with IV opioids; they do not hide peritoneal signs",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-appendicitis",
+      "name": "Antibiotics after appendectomy: none for uncomplicated, about 4 days after source control for complicated",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-appendicitis",
+      "name": "Visceral (periumbilical, T10) then parietal (right lower quadrant) pain",
+      "level": "step1"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "Lookalike: ureteral stone (restless, colicky, hematuria)",
+      "level": "step2"
+    },
+    {
+      "topicId": "testicular-torsion",
+      "name": "Lookalike: always examine the testes in a young man with lower abdominal pain",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacteroides-fragilis-infection",
+      "name": "Metronidazole: anaerobic coverage and mechanism",
+      "level": "step1"
+    },
+    {
+      "topicId": "meckel-diverticulum",
+      "name": "Meckel diverticulum: painless bleeding in a toddler; technetium-99m pertechnetate scan",
+      "level": "step2"
+    },
+    {
+      "topicId": "carcinoid-syndrome",
+      "name": "Appendiceal neuroendocrine tumors and why the liver prevents carcinoid syndrome",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Diego Alvarez",
+    "age": 19,
+    "sex": "M",
+    "weightKg": 70,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hey... sorry, it hurts to move. It started around my belly button last night, and now it's all down on the right side.",
+    "afterEncounter": "Thanks for explaining everything. My mom says I have to call her the second I'm cleared to go home."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 19-year-old man comes to the emergency department with abdominal pain that began about 16 hours ago. He was studying for a chemistry exam last evening when a dull, hard-to-place ache started around his navel. He skipped dinner because he had no appetite, which he says never happens, and vomited twice later that night, after the pain had begun. By morning the pain had moved to the right lower abdomen and become sharp and constant. Walking, coughing and the bumps on the car ride in all made it worse.",
+      "He has had no diarrhea, blood in the stool, urinary symptoms, flank pain or testicular pain, and no one around him has been sick. His last bowel movement, yesterday morning, was normal. He is in his first year at a community college training to be an electrician and works weekends at his uncle's tire shop. He has never had surgery, takes no medications and has no allergies. His mother drove him in."
+    ],
+    "exam": {
+      "general": "Lying very still on the stretcher with his knees slightly bent. Winces when the stretcher is bumped.",
+      "heent": "Mucous membranes slightly dry.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Not distended. Bowel sounds hypoactive. Maximal tenderness about one-third of the way from the right anterior superior iliac spine to the umbilicus, with voluntary guarding there. Pressing on the left lower quadrant causes pain in the right lower quadrant, and passive extension of the right hip is painful. Pain on sudden release of pressure in the right lower quadrant only. No costovertebral angle tenderness. Genital exam: both testes nontender with a normal lie; no inguinal hernia."
+    },
+    "vitals": {
+      "temp": 38.1,
+      "hr": 102,
+      "bp": "128/78",
+      "rr": 18,
+      "spo2": 99,
+      "weight": 70
+    },
+    "findings": [
+      "dry-mucosa",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-appendicitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Right ureteral stone",
+          "why": "A stone causes colicky pain that starts in the flank and spreads to the groin, often with blood in the urine. Patients with a stone cannot get comfortable and keep moving; he lies still because movement jars an inflamed peritoneum, and he has no flank or costovertebral angle tenderness."
+        },
+        {
+          "text": "Viral gastroenteritis",
+          "why": "Gastroenteritis usually starts with vomiting and diarrhea, followed by crampy, diffuse pain without focal peritoneal signs. He has no diarrhea, his vomiting came after the pain, and his tenderness is localized with guarding."
+        },
+        {
+          "text": "Acute appendicitis",
+          "correct": true,
+          "why": "This is the classic sequence: vague periumbilical pain, loss of appetite, then vomiting, then pain that settles in the right lower quadrant over several hours. Fever, maximal tenderness at McBurney point, pain in the right lower quadrant when the left side is pressed (Rovsing sign), pain on hip extension (psoas sign, from an appendix lying on the psoas) and localized rebound all point to an inflamed appendix irritating the nearby peritoneum."
+        },
+        {
+          "text": "Crohn disease of the terminal ileum",
+          "why": "Crohn ileitis can cause right lower quadrant pain, but it usually develops over weeks to months with diarrhea, weight loss and fatigue. A healthy man with 16 hours of migrating pain fits an acute process."
+        },
+        {
+          "text": "Testicular torsion",
+          "why": "Torsion can cause lower abdominal pain and vomiting in a young man, which is why the testes must always be examined. It starts suddenly with severe testicular pain, and the testis is tender and high-riding. His testes are normal and nontender."
+        }
+      ],
+      "keyPoint": "Appendicitis classically starts as periumbilical pain with anorexia, then nausea or vomiting, then pain that localizes to the right lower quadrant (McBurney point). Pain that comes before vomiting favors a surgical cause.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "He has been made nothing by mouth, and a liter of lactated Ringer's solution is running. The surgical team has been paged. His first results are back: a neutrophil-predominant leukocytosis with bands, as expected with acute bacterial inflammation, and a few white cells in the urine, which is common when an inflamed appendix lies next to the ureter or bladder. He now rates his pain 8 out of 10 and asks if he can have something for it."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 14.8,
+              "neut": 82,
+              "bands": 6,
+              "lymph": 9,
+              "hgb": 15.2,
+              "hct": 45,
+              "plt": 268
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4,
+              "cl": 101,
+              "hco3": 24,
+              "bun": 18,
+              "cr": 0.9,
+              "glu": 104
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lipase": 28
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark yellow, clear",
+              "ua-sg": 1.026,
+              "ua-ketones": "Trace",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "3-5 /hpf",
+              "ua-rbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "findings": [
+          "dry-mucosa",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-analgesia",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-appendicitis",
+      "ask": "The surgical resident will be down in about 30 minutes. Which of the following is the most appropriate way to manage his pain now?",
+      "options": [
+        {
+          "text": "Withhold analgesia until the surgeon examines him",
+          "harmful": true,
+          "why": "The old teaching that pain medicine hides the diagnosis is not supported. Opioids in standard doses relieve pain without erasing localized tenderness or guarding, and they do not lower diagnostic accuracy. Leaving him in severe pain helps no one."
+        },
+        {
+          "text": "Oral oxycodone with acetaminophen",
+          "why": "He is vomiting and may need surgery within hours, so he should take nothing by mouth (an empty stomach lowers the risk of aspiration under anesthesia). Oral drugs also act more slowly and less reliably than intravenous ones in a nauseated patient."
+        },
+        {
+          "text": "Intramuscular meperidine",
+          "why": "Meperidine is no longer recommended for acute pain. Its metabolite normeperidine builds up and can cause seizures, it can cause serotonin syndrome with some drugs, and intramuscular injections hurt and are absorbed unpredictably."
+        },
+        {
+          "text": "Oral ibuprofen",
+          "why": "An oral drug is a poor choice for a patient who is vomiting and being kept nothing by mouth before possible surgery, and an oral NSAID alone is unlikely to control severe peritoneal pain."
+        },
+        {
+          "text": "Intravenous morphine",
+          "correct": true,
+          "why": "Severe pain from suspected appendicitis should be treated promptly with an intravenous opioid, titrated to effect (for example, morphine about 0.05-0.1 mg/kg). Studies show this relieves pain without masking the physical findings or delaying the diagnosis. An intravenous antiemetic such as ondansetron can be given at the same time."
+        }
+      ],
+      "keyPoint": "Give IV opioid analgesia for suspected appendicitis; it does not mask peritoneal signs. Keep the patient nothing by mouth before possible surgery.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "He received 4 mg of intravenous morphine and 4 mg of intravenous ondansetron. His pain is now 4 out of 10 and his nausea has settled. When the surgical resident examines him, he still has focal tenderness and guarding at McBurney point."
+        ],
+        "vitals": {
+          "hr": 96
+        },
+        "exam": {
+          "general": "More comfortable. Still prefers to lie still.",
+          "heent": "Mucous membranes moist."
+        },
+        "findings": [
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-appendicitis",
+      "ask": "His mother asks whether the appendicitis could be treated with antibiotics instead of surgery. Before that discussion, the surgical resident wants imaging to look for complications such as perforation or abscess and for features that make antibiotics alone less likely to work. Which of the following is the most appropriate study?",
+      "options": [
+        {
+          "text": "CT of the abdomen and pelvis with intravenous contrast",
+          "correct": true,
+          "why": "In a nonpregnant adult, CT with intravenous contrast is the preferred study: it is over 95% sensitive and specific, shows complications such as perforation or abscess, and finds other causes of right lower quadrant pain. Low-dose protocols reduce radiation in young patients without losing accuracy."
+        },
+        {
+          "text": "Ultrasound of the right lower quadrant",
+          "why": "Ultrasound comes first in children and pregnant patients because it uses no radiation. In adults the appendix is often not seen because of bowel gas or body size, the result depends on the operator, and a nonvisualized appendix does not rule out appendicitis. CT is preferred for him."
+        },
+        {
+          "text": "Upright and supine abdominal X-rays",
+          "why": "Plain films occasionally show a calcified appendicolith but are normal in most patients with appendicitis. They are used to look for free air or bowel obstruction, not to diagnose appendicitis."
+        },
+        {
+          "text": "MRI of the abdomen and pelvis without contrast",
+          "why": "MRI is accurate and avoids radiation, so it is used in pregnancy when ultrasound is not diagnostic. It takes longer and is less available, so it is not the first choice for a nonpregnant adult."
+        },
+        {
+          "text": "Hepatobiliary iminodiacetic acid (HIDA) scan",
+          "why": "A HIDA scan tests whether the cystic duct is blocked in suspected acute cholecystitis. It has no role in right lower quadrant pain."
+        }
+      ],
+      "keyPoint": "Suspected appendicitis in a nonpregnant adult: CT with IV contrast. Children and pregnant patients: ultrasound first, then MRI in pregnancy if unclear. A clear clinical diagnosis should not wait for imaging.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "The radiologist calls with the result, and the surgical resident reviews the images with you."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "Appendix dilated to 12 mm with a thickened, enhancing wall and stranding of the surrounding fat. A 7 mm calcified appendicolith at the base of the appendix. No extraluminal air, no fluid collection or abscess. Small amount of simple fluid in the pelvis. Terminal ileum, colon, kidneys and ureters normal. Impression: acute appendicitis with an appendicolith, without perforation or abscess."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-definitive-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-appendicitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Serial abdominal exams with repeat CT in 12 hours",
+          "why": "Observation with repeated exams is for patients whose diagnosis is still uncertain, such as those with equivocal findings and negative imaging. His diagnosis is confirmed, and waiting raises the risk of perforation."
+        },
+        {
+          "text": "Intravenous antibiotics, then discharge on oral antibiotics",
+          "why": "Treating with antibiotics alone is an accepted option for some adults with uncomplicated appendicitis after a shared discussion, but about 3 in 10 still need an appendectomy within 3 months. An appendicolith raises both the failure rate and the risk of complications, so for a healthy young man with an appendicolith, appendectomy is the better choice."
+        },
+        {
+          "text": "CT-guided percutaneous drainage",
+          "why": "Drainage is for a well-formed abscess from a perforated appendix, usually in a patient who has been sick for several days, followed by antibiotics and sometimes an interval appendectomy weeks later. His CT shows no abscess or perforation."
+        },
+        {
+          "text": "Intravenous antibiotics and laparoscopic appendectomy",
+          "correct": true,
+          "why": "Uncomplicated appendicitis is treated by removing the appendix, ideally within about 24 hours. Give intravenous antibiotics covering gram-negative rods and anaerobes (for example, ceftriaxone plus metronidazole) once the diagnosis is made (or, if not yet given, within 60 minutes before the incision). The laparoscopic approach causes fewer wound infections, less pain and a shorter stay than open surgery."
+        },
+        {
+          "text": "Exploratory laparotomy through a midline incision",
+          "harmful": true,
+          "why": "A midline laparotomy is for unstable patients with diffuse peritonitis or when laparoscopy is not possible. He is stable with a localized process, so a laparoscopic appendectomy is less invasive and heals faster."
+        }
+      ],
+      "keyPoint": "Uncomplicated appendicitis: IV antibiotics against gram-negative rods and anaerobes, then laparoscopic appendectomy. Antibiotics alone is an option for selected patients, less suitable when there is an appendicolith.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 7",
+        "text": [
+          "He received intravenous ceftriaxone and metronidazole in the emergency department and underwent laparoscopic appendectomy this afternoon. The surgeon found a swollen, red appendix with fibrin on its tip and an appendicolith at its base. There was no perforation and no pus in the abdomen. The base was stapled and the appendix sent to pathology.",
+          "He is now on the surgical floor, awake and sore around his incisions. That evening the nurse asks you whether the antibiotic orders should continue."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 88,
+          "bp": "122/74",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Awake, a little groggy, sitting up in bed.",
+          "heent": "Mucous membranes moist.",
+          "abdomen": "Three small port-site dressings, clean and dry. Appropriately tender around the incisions. Soft, not distended."
+        },
+        "findings": [
+          "abdominal-dressing",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-postop-antibiotics",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-appendicitis",
+      "ask": "Which of the following is the most appropriate plan for his antibiotics?",
+      "options": [
+        {
+          "text": "Continue intravenous ceftriaxone and metronidazole for 4 days",
+          "why": "A fixed course of about 4 days after the source is controlled is the right plan for complicated appendicitis (perforation, abscess or spillage of pus). His appendix was not perforated and was removed intact."
+        },
+        {
+          "text": "Discontinue antibiotics now",
+          "correct": true,
+          "why": "In uncomplicated appendicitis, removing the appendix removes the infection. The preoperative dose works as prophylaxis, and further antibiotics do not lower the rate of wound infection or abscess. They only add cost, side effects and the risk of Clostridioides difficile infection."
+        },
+        {
+          "text": "Switch to oral amoxicillin-clavulanate for 7 days",
+          "why": "Oral step-down antibiotics are sometimes used after complicated appendicitis once the patient is eating. After an uncomplicated appendectomy they add risk without benefit."
+        },
+        {
+          "text": "Continue antibiotics until his white cell count is normal",
+          "why": "White cell count is not used to decide how long to treat. In complicated cases a short fixed course after source control works as well as treating until labs or fever return to normal, and he needs no further course at all."
+        },
+        {
+          "text": "Continue antibiotics until he is afebrile for 48 hours",
+          "why": "A mild temperature in the first day after surgery is common and does not need antibiotics. Treating until fever settles lengthens the course without benefit, and his infection has already been removed."
+        }
+      ],
+      "keyPoint": "After appendectomy: uncomplicated appendicitis needs no postoperative antibiotics; complicated (perforated or abscess) appendicitis needs about 4 days after source control.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "The antibiotics were stopped. He walked the halls twice overnight, is eating a regular breakfast and has passed gas. His pain is controlled with scheduled acetaminophen and ibuprofen; he needed oxycodone once overnight.",
+          "While you check his port sites, he asks why the pain started around his belly button if the problem was down on the right."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 74,
+          "bp": "120/72",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "neut": 68,
+              "hgb": 14.4,
+              "plt": 254
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, sitting in a chair.",
+          "abdomen": "Port sites clean and dry, no redness. Soft, mildly tender near the incisions only. Bowel sounds normal."
+        },
+        "findings": [
+          "abdominal-dressing",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-pain-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acute-appendicitis",
+      "ask": "Which of the following best explains why his pain was first felt around the umbilicus?",
+      "options": [
+        {
+          "text": "Irritation of the parietal peritoneum over the appendix",
+          "why": "This explains the second phase. Once inflammation reaches the parietal peritoneum, somatic nerves of the abdominal wall carry sharp, well-localized pain to the right lower quadrant."
+        },
+        {
+          "text": "Referred pain along the ilioinguinal nerve from the appendix",
+          "why": "The ilioinguinal nerve (L1) supplies the groin and upper thigh skin. It does not carry sensation from the appendix and does not explain periumbilical pain."
+        },
+        {
+          "text": "Distension of the appendix sensed by visceral afferents at T10",
+          "correct": true,
+          "why": "The appendix is a midgut structure. When its blocked lumen distends, visceral afferent fibers traveling with the sympathetic nerves carry the signal to about the T10 spinal level. The brain cannot localize visceral pain well and refers it to the T10 dermatome, the skin around the umbilicus, so early pain is dull and central."
+        },
+        {
+          "text": "Irritation of the diaphragm carried by the phrenic nerve",
+          "why": "Diaphragm irritation (for example, from blood or pus beneath it) is referred to the shoulder through the phrenic nerve (C3-C5), not to the umbilicus."
+        },
+        {
+          "text": "Spasm of the small bowel upstream of the blocked appendix",
+          "why": "The appendix is a blind pouch, so blocking it does not obstruct the small bowel. Pain comes from distension of the appendix itself."
+        }
+      ],
+      "keyPoint": "Early appendicitis pain is visceral (midgut, T10) and felt around the umbilicus; when the inflamed appendix irritates the parietal peritoneum, the pain becomes somatic and localizes to the right lower quadrant.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 2",
+        "text": [
+          "The pathology report is back.",
+          "He is discharged home on acetaminophen and ibuprofen, with a few oxycodone tablets for breakthrough pain. He is told to stay on light duty at the tire shop for 2 weeks, to call for fever, worsening pain, vomiting or redness or drainage at the incisions, and to come to surgery clinic in 2 weeks. His mother is waiting with the car."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Appendix: acute suppurative appendicitis, with neutrophils infiltrating the full thickness of the wall into the muscularis propria. Appendicolith in the lumen. No perforation. No neoplasm."
+          }
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 72,
+          "bp": "118/72"
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Alvarez to Dr. Okoye: who he is, how his pain developed, the exam, the CT, the operation and his recovery.",
+    "questions": [
+      {
+        "id": "p1-metronidazole",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "bacteroides-fragilis-infection",
+        "lead": "Good. You gave him metronidazole along with ceftriaxone. Ceftriaxone does not reliably cover gut anaerobes such as Bacteroides fragilis.",
+        "ask": "Which of the following is the mechanism of action of metronidazole?",
+        "options": [
+          {
+            "text": "Binds the 50S ribosomal subunit and blocks protein synthesis",
+            "why": "This describes clindamycin and the macrolides. Clindamycin also covers anaerobes, but B. fragilis is increasingly resistant to it, so it is no longer used for intra-abdominal infection."
+          },
+          {
+            "text": "Inhibits DNA gyrase and topoisomerase IV",
+            "why": "This is how fluoroquinolones work. Ciprofloxacin and levofloxacin cover gram-negative rods but not anaerobes (moxifloxacin has some anaerobic activity), which is why they are paired with metronidazole for abdominal infections."
+          },
+          {
+            "text": "Binds penicillin-binding proteins and blocks cell wall cross-linking",
+            "why": "This is the beta-lactam mechanism, shared by ceftriaxone, the other drug he received. It does not describe metronidazole."
+          },
+          {
+            "text": "Inhibits bacterial dihydrofolate reductase",
+            "why": "This is trimethoprim, usually given with sulfamethoxazole. It has no useful activity against anaerobes."
+          },
+          {
+            "text": "Forms toxic free radicals inside the cell that damage DNA",
+            "correct": true,
+            "why": "Metronidazole is a prodrug. Anaerobic bacteria and some protozoa reduce its nitro group, creating reactive radicals that break DNA strands. Cells that use oxygen do not activate it, which is why it is selective for anaerobes. It covers anaerobes below the diaphragm (B. fragilis), C. difficile, Giardia, Entamoeba and Trichomonas, and can cause a disulfiram-like reaction with alcohol."
+          }
+        ],
+        "keyPoint": "Metronidazole is reduced inside anaerobes and protozoa to free radicals that damage DNA. Uses: B. fragilis, C. difficile, Giardia, Entamoeba, Trichomonas, bacterial vaginosis. Avoid alcohol (disulfiram-like reaction)."
+      },
+      {
+        "id": "p2-meckel",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "meckel-diverticulum",
+        "lead": "If his appendix had looked normal at laparoscopy, the surgeon would have checked the last 2 feet of ileum for an inflamed Meckel diverticulum. Here is how it usually shows up in children.",
+        "ask": "A 2-year-old boy is brought in after passing a large, painless, maroon-colored stool. He is playful and his abdomen is soft and nontender. Hemoglobin is 9.2 g/dL. Which of the following is the most appropriate test to establish the diagnosis?",
+        "options": [
+          {
+            "text": "Technetium-99m pertechnetate scan",
+            "correct": true,
+            "why": "Painless rectal bleeding in a toddler suggests a Meckel diverticulum containing ectopic gastric mucosa, whose acid ulcerates the nearby ileum. Pertechnetate is taken up by gastric mucosa, so the scan lights up the ectopic tissue. Treatment is surgical removal."
+          },
+          {
+            "text": "Air contrast enema",
+            "why": "An air or contrast enema diagnoses and treats intussusception, which causes episodes of severe colicky pain with drawing up of the legs and later currant-jelly stools. This child has no pain."
+          },
+          {
+            "text": "Colonoscopy",
+            "why": "Colonoscopy in a toddler needs sedation and bowel preparation and cannot reach the ileum about 60 cm above the ileocecal valve, where a Meckel diverticulum sits. It is used for colonic causes of bleeding such as juvenile polyps."
+          },
+          {
+            "text": "Abdominal ultrasound",
+            "why": "Ultrasound is the first test for suspected intussusception (target sign) and pyloric stenosis, but it rarely shows a Meckel diverticulum."
+          },
+          {
+            "text": "Barium swallow with small bowel follow-through",
+            "why": "Barium studies may outline a diverticulum, but they cannot show whether it contains gastric mucosa and are far less sensitive than a pertechnetate scan."
+          }
+        ],
+        "keyPoint": "Meckel diverticulum (rule of 2s: about 2% of people, about 2 feet from the ileocecal valve, often symptomatic before age 2) causes painless rectal bleeding from ectopic gastric mucosa. Diagnose with a technetium-99m pertechnetate scan."
+      },
+      {
+        "id": "p3-carcinoid",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "carcinoid-syndrome",
+        "lead": "Last one. His pathology was clean, but the appendix is one of the most common sites of neuroendocrine tumors, often found by chance after an appendectomy.",
+        "ask": "Suppose his report had shown a fully removed 0.8 cm well-differentiated neuroendocrine (carcinoid) tumor at the tip of the appendix. He has never had flushing or diarrhea. Which of the following best explains why tumors at this site rarely cause carcinoid syndrome?",
+        "options": [
+          {
+            "text": "The appendix lacks the enterochromaffin cells that make serotonin",
+            "why": "The appendix and small bowel are rich in enterochromaffin cells, the cells these tumors arise from. Appendiceal tumors do make serotonin."
+          },
+          {
+            "text": "Serotonin is cleared unchanged by the kidneys",
+            "why": "Serotonin is broken down mainly by monoamine oxidase into 5-hydroxyindoleacetic acid (5-HIAA), which is then excreted in the urine. A 24-hour urine 5-HIAA is the screening test for carcinoid syndrome."
+          },
+          {
+            "text": "Circulating platelets take up all the serotonin released",
+            "why": "Platelets do store serotonin, but they cannot absorb the large amounts a tumor releases. This is not why the syndrome is absent."
+          },
+          {
+            "text": "Its products drain into the portal vein and are broken down in the liver",
+            "correct": true,
+            "why": "Blood from the gut, including the appendix, passes through the liver first, where monoamine oxidase inactivates serotonin before it reaches the systemic circulation. Carcinoid syndrome (flushing, diarrhea, wheezing, right-sided heart valve disease) usually appears only when liver metastases release their products directly into the hepatic veins, or when the tumor lies outside the portal system, such as in the bronchi."
+          },
+          {
+            "text": "Small tumors secrete serotonin only after they spread to lymph nodes",
+            "why": "Hormone secretion depends on the tumor cells, not on whether they have spread to lymph nodes. What matters for the syndrome is whether the products bypass the liver."
+          }
+        ],
+        "keyPoint": "Gut neuroendocrine tumors cause carcinoid syndrome only when their products bypass the liver (liver metastases or a bronchial primary). An appendiceal tumor under 1 cm at the tip is usually cured by appendectomy alone."
+      }
+    ]
+  }
+}

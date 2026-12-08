@@ -1,7 +1,8 @@
 {
   "_help": [
     "Physical exam systems (ids and labels used by case exam lines) and vital signs.",
-    "vitals: how each vital sign is shown and when it is flagged (low/high = normal adult range)."
+    "vitals: how each vital sign is shown and when it is flagged (low/high = normal adult range).",
+    "byAge (optional): child ranges by age in whole years (patient.age). The first band whose maxAge is >= the patient's age is used; adults (no band) use low/high. Bands follow PALS reference ranges (awake heart rate; low systolic = hypotension cut-off)."
   ],
   "systems": [
     { "id": "general", "label": "General" },
@@ -11,13 +12,21 @@
     { "id": "abdomen", "label": "Abdomen" },
     { "id": "neuro", "label": "Neurologic" },
     { "id": "skin", "label": "Skin" },
-    { "id": "extremities", "label": "Extremities" }
+    { "id": "extremities", "label": "Extremities" },
+    { "id": "breast", "label": "Breast" },
+    { "id": "pelvic", "label": "Pelvic" },
+    { "id": "gu", "label": "Genitourinary" },
+    { "id": "rectal", "label": "Rectal" },
+    { "id": "obstetric", "label": "Obstetric / fetal" },
+    { "id": "msk", "label": "Musculoskeletal" },
+    { "id": "mental", "label": "Mental status" },
+    { "id": "lymph", "label": "Lymph nodes" }
   ],
   "vitals": [
     { "id": "temp", "label": "Temp", "unit": "°C", "low": 36.1, "high": 38, "decimals": 1 },
-    { "id": "hr", "label": "HR", "unit": "/min", "low": 60, "high": 100 },
-    { "id": "bp", "label": "BP", "unit": "mmHg", "lowSystolic": 90, "highSystolic": 140 },
-    { "id": "rr", "label": "RR", "unit": "/min", "low": 12, "high": 20 },
+    { "id": "hr", "label": "HR", "unit": "/min", "low": 60, "high": 100, "byAge": [{ "maxAge": 0, "low": 100, "high": 180 }, { "maxAge": 2, "low": 98, "high": 140 }, { "maxAge": 5, "low": 80, "high": 120 }, { "maxAge": 11, "low": 75, "high": 118 }, { "maxAge": 15, "low": 60, "high": 100 }] },
+    { "id": "bp", "label": "BP", "unit": "mmHg", "lowSystolic": 90, "highSystolic": 140, "byAge": [{ "maxAge": 0, "lowSystolic": 70, "highSystolic": 110 }, { "maxAge": 2, "lowSystolic": 72, "highSystolic": 112 }, { "maxAge": 5, "lowSystolic": 76, "highSystolic": 116 }, { "maxAge": 11, "lowSystolic": 82, "highSystolic": 122 }, { "maxAge": 15, "lowSystolic": 90, "highSystolic": 135 }] },
+    { "id": "rr", "label": "RR", "unit": "/min", "low": 12, "high": 20, "byAge": [{ "maxAge": 0, "low": 30, "high": 53 }, { "maxAge": 2, "low": 22, "high": 37 }, { "maxAge": 5, "low": 20, "high": 28 }, { "maxAge": 11, "low": 18, "high": 25 }, { "maxAge": 15, "low": 12, "high": 20 }] },
     { "id": "spo2", "label": "SpO2", "unit": "% RA", "low": 94, "high": 100 },
     { "id": "weight", "label": "Wt", "unit": "kg" }
   ]
