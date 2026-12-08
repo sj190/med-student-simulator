@@ -1241,6 +1241,14 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 3, 58, shade(t.skin, -0.45));
       p.px(x + 4, 59, shade(t.skin, -0.45));
     }
+    if (x === 26 && f.has('knuckle-calluses')) {
+      // patient's right hand: thick pale calluses and small dark scars over the knuckles
+      const callus = blend(t.skin, '#e8d8a8', 0.45);
+      p.rect(x + 1, 58, 2, 1, callus);
+      p.rect(x + 4, 58, 1, 1, callus);
+      p.px(x + 2, 59, shade(t.skin, -0.35));
+      p.px(x + 4, 59, shade(t.skin, -0.35));
+    }
   }
 }
 
