@@ -1,0 +1,646 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-lithium-01",
+  "status": "draft",
+  "title": "Chronic lithium toxicity after a new thiazide and an NSAID",
+  "rotation": "psych",
+  "guideline": "EXTRIP Workgroup recommendations for extracorporeal treatment in lithium poisoning (2015); 2025 AHA/ACC guideline for the management of high blood pressure in adults",
+  "topics": [
+    {
+      "topicId": "lithium-toxicity",
+      "name": "Chronic lithium toxicity: coarse tremor, ataxia, confusion, GI upset; serum level and kidney function",
+      "level": "step2"
+    },
+    {
+      "topicId": "lithium-toxicity",
+      "name": "Management: stop lithium, IV saline, no activated charcoal or diuretics; criteria for hemodialysis; post-dialysis rebound",
+      "level": "step2"
+    },
+    {
+      "topicId": "lithium-toxicity",
+      "name": "Drugs that raise lithium levels (thiazides, NSAIDs, ACE inhibitors, ARBs) and safer alternatives",
+      "level": "step2"
+    },
+    {
+      "topicId": "thiazide-diuretics",
+      "name": "Thiazides cause volume contraction and more proximal reabsorption of sodium and lithium",
+      "level": "step1"
+    },
+    {
+      "topicId": "nsaid-induced-kidney-injury",
+      "name": "NSAIDs block prostaglandin dilation of the afferent arteriole and lower GFR",
+      "level": "step1"
+    },
+    {
+      "topicId": "ace-inhibitor-adverse-effects",
+      "name": "ACE inhibitors and ARBs lower lithium clearance",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-hypertension",
+      "name": "Choosing an antihypertensive for a patient on lithium (calcium channel blocker)",
+      "level": "step2"
+    },
+    {
+      "topicId": "serotonin-syndrome",
+      "name": "Serotonin syndrome and neuroleptic malignant syndrome as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrogenic-diabetes-insipidus",
+      "name": "Lithium-induced nephrogenic diabetes insipidus: mechanism and amiloride",
+      "level": "step1"
+    },
+    {
+      "topicId": "lithium-induced-thyroid-dysfunction",
+      "name": "Lithium-induced hypothyroidism: treat with levothyroxine, continue lithium",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Lithium-associated hyperparathyroidism: higher calcium-sensing set point",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Sandra Okafor",
+    "age": 57,
+    "sex": "F",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My hands won't stop shaking, and the floor keeps tilting when I walk. My daughter made me come in.",
+    "afterEncounter": "Thank you. From now on I'll tell every doctor I see that I take lithium."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 57-year-old woman is brought to the emergency department by her daughter because of 5 days of nausea, loose stools and worsening shakiness. She works as a court reporter, and 3 days ago her hands shook so much that she could not keep up on her stenotype machine and went home early. Since yesterday she has been unsteady on her feet and her speech has sounded thick. Her daughter says she has asked the same questions several times this morning.",
+      "She has had bipolar I disorder since age 32 and has been stable for 18 years on extended-release lithium carbonate 900 mg at bedtime. Her level 4 months ago was 0.8 mEq/L, and her creatinine 8 months ago was 0.9 mg/dL. Three weeks ago her primary care doctor started hydrochlorothiazide 25 mg daily for a blood pressure of 152/94. Ten days ago her right knee arthritis flared and she began taking over-the-counter ibuprofen 600 mg three times a day.",
+      "She took her usual lithium dose at 10 PM last night, about 13 hours ago. Her daughter counted the tablets in the bottle this morning, and the count matches the prescription. She takes no other medications, does not drink alcohol and has had no fever."
+    ],
+    "exam": {
+      "general": "Sitting in a wheelchair, tired and slow to answer. Holds a cup of water with both hands.",
+      "heent": "Dry mucous membranes. Horizontal nystagmus on looking to either side.",
+      "cardio": "Slow, regular rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Active bowel sounds.",
+      "neuro": "Coarse tremor of both hands at rest that worsens when she reaches for an object. Slurred speech. Reflexes 3+ and symmetric, with 2 beats of ankle clonus on both sides. Strength normal. Broad-based, unsteady gait; she cannot walk heel to toe. No rigidity.",
+      "mental": "Awake. Oriented to person and place but not to the date. Cannot say the months of the year backward. Repeats a question she asked a few minutes earlier.",
+      "msk": "Right knee: bony enlargement and crepitus, no warmth or effusion."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 58,
+      "bp": "106/66",
+      "rr": 16,
+      "spo2": 97,
+      "weight": 76
+    },
+    "findings": [
+      "tremor",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Noncontrast CT scan of the head",
+          "why": "Her findings are symmetric (both hands, both legs, nystagmus to both sides) with no focal weakness, and they developed over days alongside GI symptoms. That pattern points to a toxic cause, and her drug list holds the obvious suspect. Imaging is reasonable if the level is normal or a focal deficit appears."
+        },
+        {
+          "text": "Lumbar puncture for cerebrospinal fluid analysis",
+          "why": "She has no fever, headache or neck stiffness to suggest meningitis or encephalitis. A spinal tap would not explain the tremor, ataxia and diarrhea she developed after two new drugs."
+        },
+        {
+          "text": "Electroencephalography",
+          "why": "An EEG can show diffuse slowing in a toxic encephalopathy, and it is useful if nonconvulsive seizures are suspected. It does not identify the cause, and the cause here can be measured directly in the blood."
+        },
+        {
+          "text": "Serum lithium level and basic metabolic panel",
+          "correct": true,
+          "why": "Coarse tremor, ataxia, slurred speech, hyperreflexia, confusion and GI upset in someone taking lithium are lithium toxicity until proven otherwise. The serum level confirms it, and the creatinine and sodium show why it built up (lithium is cleared only by the kidneys). Routine levels are drawn about 12 hours after the last dose; hers is 13 hours, so it can be read like a trough. In suspected toxicity, draw it right away and repeat it every few hours, because extended-release tablets can keep being absorbed. An ECG is also needed."
+        },
+        {
+          "text": "Serum ammonia level",
+          "why": "A high ammonia causes confusion with a flapping tremor in liver failure or valproate toxicity. She has no liver disease and takes no valproate."
+        }
+      ],
+      "keyPoint": "Tremor, ataxia, confusion and GI upset in a patient on lithium: check a serum lithium level now, with creatinine, electrolytes and an ECG. Routine monitoring levels are drawn about 12 hours after the last dose.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first results are back. A urine drug screen is negative."
+        ],
+        "labs": [
+          {
+            "title": "Lithium level (13 hours after last dose)",
+            "values": {
+              "lithium": 2.6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 3.4,
+              "cl": 98,
+              "hco3": 24,
+              "bun": 38,
+              "cr": 1.9,
+              "egfr": 30,
+              "glu": 104,
+              "ca": 9.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 140,
+              "tsh": 3.1
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.2,
+              "hgb": 13.1,
+              "plt": 262
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 56. PR 180 ms, QRS 90 ms, QTc 474 ms. Diffuse T-wave flattening. No AV block."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Thiazide-induced hyponatremia",
+          "why": "Thiazides do lower sodium, and hers is mildly low. A sodium of 134 rarely causes symptoms; confusion from hyponatremia usually needs a level under about 125 or a fast drop. It would not explain the coarse tremor, nystagmus and ataxia."
+        },
+        {
+          "text": "Chronic lithium toxicity",
+          "correct": true,
+          "why": "She took her usual dose, but her lithium level rose to 2.6 (target 0.6-1.2) because two new drugs and volume loss cut its clearance: her creatinine has doubled from 0.9 to 1.9. In chronic toxicity lithium has had time to enter the brain, so neurologic signs (coarse tremor, ataxia, slurred speech, hyperreflexia, confusion) are prominent even at modest levels. The slow heart rate, flat T waves and mildly prolonged QTc are also lithium effects, and lithium commonly causes a mild rise in the white count (neutrophilia), which explains her 11.2."
+        },
+        {
+          "text": "Serotonin syndrome",
+          "why": "Serotonin syndrome also causes tremor, hyperreflexia and clonus, but it starts within hours of adding a serotonergic drug and comes with fever, fast heart rate, sweating and agitation. She takes no serotonergic drug, is afebrile and has a slow pulse."
+        },
+        {
+          "text": "Acute lithium overdose",
+          "why": "An acute overdose is a single large ingestion. Vomiting and diarrhea come first, and neurologic signs appear later as lithium slowly enters the brain, so levels can be very high with a fairly clear mind. Her tablet count matches and her symptoms built up over days on her usual dose."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome",
+          "why": "NMS follows an antipsychotic (or stopping a dopamine agonist) and causes lead-pipe rigidity, fever, unstable vital signs and a high CK. She takes no antipsychotic, has no rigidity or fever, and her CK is normal."
+        }
+      ],
+      "keyPoint": "Chronic lithium toxicity comes from reduced kidney clearance on a usual dose; neurologic signs (coarse tremor, ataxia, confusion, hyperreflexia) can be severe even when the level is only moderately high.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Lithium, hydrochlorothiazide and ibuprofen are all held, and nephrology is called about her kidney function. The resident asks you how two new drugs could raise a level that had been steady for 18 years."
+        ]
+      }
+    },
+    {
+      "id": "q3-thiazide-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "thiazide-diuretics",
+      "ask": "Which of the following best explains how hydrochlorothiazide raised her serum lithium level?",
+      "options": [
+        {
+          "text": "Inhibition of hepatic enzymes that metabolize lithium",
+          "why": "Lithium is a simple ion: it is not metabolized by the liver at all. Drugs that change liver enzymes do not affect lithium levels."
+        },
+        {
+          "text": "Displacement of lithium from plasma protein binding sites",
+          "why": "Lithium does not bind plasma proteins; it is freely filtered by the glomerulus. Protein-binding interactions matter for drugs like warfarin or phenytoin."
+        },
+        {
+          "text": "Increased absorption of lithium from the intestine",
+          "why": "Lithium is already almost fully absorbed from the gut. Thiazides act on the kidney, not the intestine."
+        },
+        {
+          "text": "Inhibition of lithium secretion by the collecting duct",
+          "why": "Lithium is filtered and then partly reabsorbed; it is not secreted by the tubules. The collecting duct is where lithium causes nephrogenic diabetes insipidus, not where its clearance is set."
+        },
+        {
+          "text": "Increased reabsorption of sodium and lithium in the proximal tubule",
+          "correct": true,
+          "why": "Thiazides block the Na-Cl cotransporter in the distal convoluted tubule, so the body loses sodium and water. The kidney responds to the smaller volume by reabsorbing more sodium in the proximal tubule, and lithium is carried back with sodium there because the tubule handles the two ions alike. Lithium clearance falls by about a quarter. Her ibuprofen added to this: NSAIDs block the prostaglandins that keep the afferent arteriole open, so GFR falls. Diarrhea and poor intake lowered her volume further."
+        }
+      ],
+      "keyPoint": "Lithium is handled like sodium and cleared only by the kidney. Thiazides (volume contraction, more proximal reabsorption), NSAIDs (afferent constriction, lower GFR), ACE inhibitors and ARBs, and dehydration all raise lithium levels.",
+      "reveal": {
+        "text": [
+          "Her daughter asks what can be done to bring the level down quickly."
+        ]
+      }
+    },
+    {
+      "id": "q4-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start an intravenous 0.9% saline infusion",
+          "correct": true,
+          "why": "Lithium and the interacting drugs are already held. She is volume depleted with a prerenal kidney injury, and her kidneys are the only route out for lithium. Isotonic saline restores volume and GFR and gives the proximal tubule enough sodium that it stops holding on to lithium. Watch urine output, mental status and sodium closely: after 18 years on lithium she may have a concentrating defect (nephrogenic diabetes insipidus), and saline can then push her sodium up. Repeat the lithium level every few hours, and have nephrology see her now, because with an eGFR of 30 her clearance may be too slow for fluids alone."
+        },
+        {
+          "text": "Give activated charcoal by nasogastric tube",
+          "why": "Charcoal does not bind lithium or other small ions (or iron, alcohols or other metals). She is also confused, so a tube and charcoal add a real risk of aspiration with no benefit."
+        },
+        {
+          "text": "Begin hemodialysis before giving any fluids",
+          "why": "Fluids are part of treatment in every case, and this option withholds them from a volume-depleted patient. Dialysis is recommended for decreased consciousness, seizures or life-threatening arrhythmias at any level, or a level over 4.0 with impaired kidney function. It is suggested for a level over 5.0, significant confusion, or an expected time to reach under 1.0 mEq/L of more than 36 hours with optimal care. Her confusion is mild and her level is 2.6, but with an eGFR of 30 her clearance may well be that slow. So start saline now, involve nephrology now, and recheck the level and her mental status within hours; dialysis early is reasonable if the confusion is more than mild or the level falls slowly."
+        },
+        {
+          "text": "Give intravenous furosemide to speed excretion",
+          "why": "Loop diuretics remove more sodium and water, which shrinks her volume further. The proximal tubule then reabsorbs even more lithium, and the level can rise.",
+          "harmful": true
+        },
+        {
+          "text": "Start whole-bowel irrigation by nasogastric tube",
+          "why": "Whole-bowel irrigation is considered for a large acute ingestion of sustained-release lithium tablets still in the gut. She took only her usual dose 13 hours ago; the excess lithium is in her tissues, not her bowel."
+        }
+      ],
+      "keyPoint": "Lithium toxicity: stop lithium and the interacting drugs, give IV isotonic saline and follow levels, kidney function and mental status. No activated charcoal and no diuretics.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 7",
+        "text": [
+          "Two liters of 0.9% saline have run in. A urinary catheter was placed because she was making little urine: about 25 mL per hour over the last 3 hours. She is now harder to keep awake. She opens her eyes to her name but drifts off mid-sentence, is oriented only to herself, and has brief jerks of her arms and legs."
+        ],
+        "vitals": {
+          "hr": 52,
+          "bp": "114/70"
+        },
+        "labs": [
+          {
+            "title": "Lithium level",
+            "values": {
+              "lithium": 2.4
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.6,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 36,
+              "cr": 2,
+              "glu": 98
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 52. QTc 482 ms. Diffuse T-wave flattening. No AV block or ventricular ectopy."
+          }
+        ],
+        "exam": {
+          "heent": "Mucous membranes moist.",
+          "neuro": "Coarse tremor of both hands. Multifocal myoclonic jerks. Reflexes 3+ with 3 beats of ankle clonus on both sides. Moves all limbs to command when roused. No rigidity.",
+          "mental": "Drowsy. Opens eyes to voice, falls asleep while answering. Oriented to self only."
+        },
+        "findings": [
+          "tremor",
+          "drowsy",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-dialysis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Her lithium level has fallen slightly, but her mental status has worsened. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase the saline rate and recheck the level in 6 hours",
+          "why": "The level is falling only slowly because her kidneys are not recovering (creatinine 2.0, little urine despite 2 liters). More fluid alone will not clear lithium fast enough, and pushing fluid into a patient making little urine risks overload. Her worsening consciousness cannot wait 6 more hours."
+        },
+        {
+          "text": "Give intravenous furosemide to increase urine output",
+          "why": "A diuretic may raise urine volume but lowers her circulating volume, which makes the proximal tubule hold on to more lithium. It does not treat the toxicity.",
+          "harmful": true
+        },
+        {
+          "text": "Arrange urgent hemodialysis",
+          "correct": true,
+          "why": "Decreased consciousness from lithium is an indication for dialysis whatever the level. Her clearance is also too slow: the level fell only from 2.6 to 2.4 in 6 hours, a half-life of about 50 hours, so reaching 1.0 would take more than 60 hours (the threshold is 36), and her kidney function is not recovering. Lithium is small, unbound to proteins and stays in body water, so hemodialysis removes it very well. In chronic toxicity, the brain level lags behind the blood level, so the patient can worsen even as the serum value drifts down. Intermittent hemodialysis is preferred; continuous therapy is an option if intermittent is not available."
+        },
+        {
+          "text": "Give sodium polystyrene sulfonate by mouth",
+          "why": "This potassium binder lowers lithium modestly in small studies, but it is not a standard treatment, works slowly and causes low potassium. It cannot replace dialysis in a patient whose consciousness is falling."
+        },
+        {
+          "text": "Start intravenous sodium bicarbonate to alkalinize the urine",
+          "why": "Urine alkalinization helps excrete weak acids such as salicylates and phenobarbital. Lithium is an ion whose excretion does not depend on urine pH, and the extra sodium load adds nothing that saline does not already provide."
+        }
+      ],
+      "keyPoint": "Hemodialysis in lithium toxicity: decreased consciousness, seizures or life-threatening arrhythmias at any level, or a level over 4.0 with impaired kidney function; consider it for a level over 5.0, significant confusion, or an expected time to reach under 1.0 mEq/L of more than 36 hours.",
+      "reveal": {
+        "time": "8 hours later",
+        "at": "Hour 15",
+        "text": [
+          "Nephrology placed a temporary dialysis catheter in her right internal jugular vein, and she has just finished a 6-hour session of hemodialysis. She is awake, oriented to person and place, and the jerking movements have stopped. Her hands still shake when she lifts them."
+        ],
+        "vitals": {
+          "hr": 64,
+          "bp": "122/76"
+        },
+        "labs": [
+          {
+            "title": "Lithium level (end of dialysis)",
+            "values": {
+              "lithium": 0.6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.9,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 1.1,
+              "glu": 102
+            }
+          }
+        ],
+        "exam": {
+          "neuro": "Coarse tremor of both hands, less than before. No myoclonus. Reflexes 2+ with no clonus.",
+          "mental": "Awake. Oriented to person and place, not the date. Follows commands and answers in full sentences."
+        },
+        "findings": [
+          "tremor",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-rebound",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Restart her home lithium dose tonight",
+          "why": "She is still recovering from severe toxicity, and lithium is still leaving her tissues. Whether and at what dose to restart it is decided after she recovers, with her psychiatrist, and never at the dose that just made her toxic with the same interacting drugs."
+        },
+        {
+          "text": "Stop lithium monitoring now that the level is therapeutic",
+          "why": "A level drawn at the end of dialysis is falsely reassuring. Lithium stored inside cells, including in the brain, moves back into the blood over the next hours."
+        },
+        {
+          "text": "Repeat the lithium level at her outpatient visit in 1 week",
+          "why": "Rebound happens within hours, not days. Waiting a week would miss a rise that might need another dialysis session."
+        },
+        {
+          "text": "Schedule a second dialysis session regardless of the level",
+          "why": "A second session is given if the level rebounds to a toxic range or her symptoms return. She is improving, so the decision should follow repeat levels rather than be made in advance."
+        },
+        {
+          "text": "Repeat lithium levels over the next 12 hours",
+          "correct": true,
+          "why": "Dialysis clears lithium from the blood faster than it leaves the cells, so the level often climbs again after a session, typically peaking about 6 hours later. Serial levels over at least 12 hours, along with her mental status, show whether another session is needed."
+        }
+      ],
+      "keyPoint": "After dialysis for lithium toxicity, expect a rebound as lithium leaves the cells: repeat levels for at least 12 hours and dialyze again if the level or symptoms return.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Six hours after dialysis her level had rebounded to 1.0, but she kept improving, so no second session was needed. Saline was continued, and the dialysis catheter and urinary catheter were removed. Today she is fully oriented, eating and walking the hallway with a walker. Her speech is clear. Her gait is still slightly broad-based; cerebellar signs can take weeks to clear and, rarely, last permanently after severe lithium toxicity.",
+          "Off hydrochlorothiazide, her blood pressure is 148/92, and her right knee hurts again. Her psychiatrist visits and plans to restart lithium at a lower dose at an outpatient visit in a few days. The team turns to her other medications before discharge."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "148/92"
+        },
+        "labs": [
+          {
+            "title": "Lithium level (6 hours after dialysis)",
+            "values": {
+              "lithium": 1
+            }
+          },
+          {
+            "title": "Day 3 chemistry",
+            "values": {
+              "lithium": 0.3,
+              "na": 140,
+              "k": 4,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 1,
+              "ca": 9.6
+            }
+          }
+        ],
+        "exam": {
+          "neuro": "No tremor at rest; a faint tremor when holding her arms out. Reflexes 2+. Gait slightly broad-based, steady with a walker. No nystagmus.",
+          "mental": "Alert and oriented to person, place and date. Says the months backward without errors."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-safe-medications",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lithium-toxicity",
+      "ask": "Which of the following is the most appropriate plan for her blood pressure and knee pain?",
+      "options": [
+        {
+          "text": "Lisinopril for blood pressure and acetaminophen for knee pain",
+          "why": "Acetaminophen is a good choice, but ACE inhibitors raise lithium levels: they lower GFR by relaxing the efferent arteriole and promote sodium loss, so the proximal tubule reabsorbs more lithium. Avoid them when another drug will do, or lower the lithium dose and check levels closely if one is truly needed."
+        },
+        {
+          "text": "Amlodipine for blood pressure and acetaminophen for knee pain",
+          "correct": true,
+          "why": "A dihydropyridine calcium channel blocker controls blood pressure without changing sodium handling or lithium clearance. Acetaminophen is cleared by the liver and does not affect lithium; topical diclofenac on the knee is another option because very little reaches the blood. Her blood pressure of 148/92 is stage 2, so she may later need a second drug, also chosen from those that do not raise lithium."
+        },
+        {
+          "text": "Amlodipine for blood pressure and celecoxib for knee pain",
+          "why": "Amlodipine is a good choice, but COX-2 selective NSAIDs such as celecoxib still reduce the renal prostaglandins that keep the afferent arteriole open. They lower GFR and raise lithium levels much as ibuprofen did."
+        },
+        {
+          "text": "Chlorthalidone for blood pressure and acetaminophen for knee pain",
+          "why": "Acetaminophen is a good choice, but chlorthalidone is a thiazide-like diuretic with the same effect on lithium as hydrochlorothiazide: volume contraction and more proximal reabsorption of lithium. It would repeat the interaction that caused this admission."
+        },
+        {
+          "text": "Losartan for blood pressure and low-dose ibuprofen for knee pain",
+          "why": "ARBs reduce lithium clearance much as ACE inhibitors do, and lowering the ibuprofen dose does not remove its effect on kidney blood flow. Both halves of this plan raise lithium levels."
+        }
+      ],
+      "keyPoint": "On lithium, avoid thiazides, NSAIDs (including COX-2 inhibitors), ACE inhibitors and ARBs when possible. A calcium channel blocker for blood pressure and acetaminophen for pain do not change lithium levels.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "She goes home on amlodipine 5 mg daily and acetaminophen for her knee. Her psychiatrist will restart extended-release lithium at 600 mg at bedtime and check a level 5 days later, drawn about 12 hours after the evening dose, once it has reached steady state. Creatinine, TSH and calcium will be checked every 6-12 months.",
+          "Before discharge you go over the warning signs with her and her daughter: a new coarse tremor, unsteadiness, slurred speech, vomiting or diarrhea mean she should hold lithium and get a level that day. She should drink enough during hot weather or illness and tell every prescriber, including pharmacists, that she takes lithium. She plans to return to work in two weeks."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "136/84"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Okafor to Dr. Hale: a woman stable on lithium for 18 years who became toxic on her usual dose after starting hydrochlorothiazide and ibuprofen, her worsening on saline, the hemodialysis and rebound, and the safer medications she went home on.",
+    "questions": [
+      {
+        "id": "p1-nephrogenic-di",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "nephrogenic-diabetes-insipidus",
+        "lead": "Lithium affects the kidney in more than one way. Think ahead a few years.",
+        "ask": "Suppose that years from now she reports passing about 5 liters of urine a day and getting up 4 times a night to urinate. Her serum sodium is 145 mEq/L and urine osmolality 160 mOsm/kg. After a dose of desmopressin, her urine osmolality is 175 mOsm/kg. Which of the following best explains her polyuria?",
+        "options": [
+          {
+            "text": "Damage to hypothalamic neurons that produce ADH",
+            "why": "That is central diabetes insipidus. Her kidneys would respond to desmopressin with a large rise in urine osmolality (usually more than 50%). Hers barely changed."
+          },
+          {
+            "text": "A primary increase in her thirst and water intake",
+            "why": "Primary polydipsia dilutes the blood, so serum sodium runs low-normal. Her sodium is high-normal, which means she is drinking to keep up with water she is losing."
+          },
+          {
+            "text": "An osmotic diuresis from glucose in the urine",
+            "why": "Glucose in the urine raises urine osmolality toward or above plasma. Her urine is very dilute, which points to a failure to reabsorb free water."
+          },
+          {
+            "text": "Impaired ADH signaling in collecting duct principal cells",
+            "correct": true,
+            "why": "Lithium enters collecting duct principal cells through the epithelial sodium channel (ENaC), builds up there, and interferes with the cAMP signal that ADH uses to insert aquaporin-2 channels. The kidney cannot concentrate urine and does not respond to desmopressin: nephrogenic diabetes insipidus. Amiloride blocks ENaC, keeps lithium out of the cells and reduces the polyuria; a thiazide also helps but raises lithium levels."
+          },
+          {
+            "text": "An inherited mutation in the renal ADH (V2) receptor",
+            "why": "X-linked V2 receptor mutations cause nephrogenic diabetes insipidus from infancy, mostly in boys. Hers would begin in adulthood after years of lithium."
+          }
+        ],
+        "keyPoint": "Lithium enters collecting duct cells through ENaC and blocks ADH-driven aquaporin-2 insertion: nephrogenic DI with dilute urine and no response to desmopressin. Amiloride is the preferred treatment if lithium must continue."
+      },
+      {
+        "id": "p2-lithium-hypothyroidism",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "lithium-induced-thyroid-dysfunction",
+        "lead": "Her TSH was normal this time. It does not always stay that way.",
+        "ask": "A 46-year-old man with bipolar I disorder has taken lithium for 2 years with a stable mood. He reports 3 months of fatigue, feeling cold and constipation. His thyroid is diffusely enlarged, smooth and not tender. TSH is 12.4 mIU/L and free T4 is 0.7 ng/dL. Antithyroid peroxidase antibodies are negative. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Start levothyroxine and continue lithium",
+            "correct": true,
+            "why": "Lithium blocks release of thyroid hormone from the gland, and hypothyroidism with a diffuse goiter is common, usually within the first 1-2 years. It is treated with levothyroxine like any other hypothyroidism. Lithium is usually continued because it is working for his bipolar disorder."
+          },
+          {
+            "text": "Stop lithium and switch to valproate",
+            "why": "Hypothyroidism alone is rarely a reason to stop an effective mood stabilizer, because it is easy to treat. Switching risks relapse and brings valproate's own adverse effects."
+          },
+          {
+            "text": "Treat with radioactive iodine ablation",
+            "why": "Radioactive iodine destroys thyroid tissue and is used for hyperthyroidism. It would make his hypothyroidism worse."
+          },
+          {
+            "text": "Recheck thyroid function in 6 months without treatment",
+            "why": "Watching is reasonable for mild subclinical hypothyroidism. He has a low free T4, a TSH over 10 and symptoms: overt hypothyroidism that should be treated."
+          },
+          {
+            "text": "Refer for total thyroidectomy",
+            "why": "A smooth, diffuse goiter from lithium shrinks with levothyroxine and does not need surgery unless it compresses the airway or esophagus."
+          }
+        ],
+        "keyPoint": "Lithium-induced hypothyroidism (often with a diffuse goiter): start levothyroxine and keep lithium. Check TSH before starting lithium and every 6-12 months."
+      },
+      {
+        "id": "p3-lithium-hyperparathyroidism",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "primary-hyperparathyroidism",
+        "lead": "Last one: calcium.",
+        "ask": "A 63-year-old woman who has taken lithium for 20 years has a serum calcium of 11.0 mg/dL, phosphate 2.6 mg/dL and PTH 84 pg/mL. She takes no diuretics or calcium supplements. Which of the following best explains her laboratory findings?",
+        "options": [
+          {
+            "text": "Lithium-induced secretion of PTH-related protein",
+            "why": "PTHrP is made by some cancers, such as squamous cell carcinomas. Its calcium rise suppresses PTH, and hers is high."
+          },
+          {
+            "text": "Increased conversion of vitamin D to its active form",
+            "why": "Extra calcitriol from granulomas or lymphoma raises calcium and phosphate and suppresses PTH. Her phosphate is low and PTH is high."
+          },
+          {
+            "text": "A higher set point of the parathyroid calcium-sensing receptor",
+            "correct": true,
+            "why": "Lithium makes the calcium-sensing receptor on parathyroid cells less sensitive, so the glands keep secreting PTH at calcium levels that would normally turn them off. The result looks like primary hyperparathyroidism: high calcium with a high or inappropriately normal PTH and a low phosphate. Long-term use can also lead to parathyroid adenoma or hyperplasia."
+          },
+          {
+            "text": "Reduced urinary calcium excretion from thiazide action",
+            "why": "Thiazides raise calcium mildly by increasing reabsorption in the distal tubule, but PTH is then suppressed, not high. She also takes no diuretic."
+          },
+          {
+            "text": "Direct activation of osteoclasts by lithium",
+            "why": "Lithium does not directly stimulate bone resorption. Its effect on calcium works through the parathyroid glands, which is why PTH is high."
+          }
+        ],
+        "keyPoint": "Lithium raises the calcium-sensing set point of the parathyroid glands: hypercalcemia with a high or inappropriately normal PTH. Check calcium before starting lithium and periodically during treatment."
+      }
+    ]
+  }
+}

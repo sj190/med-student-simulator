@@ -49,7 +49,7 @@ Hair styles: short, long, bun, buzz.
 | surg-perf-ulcer-01 | perforated-peptic-ulcer | NSAID ulcer perforation; free air; H. pylori | Mr. Nikolai Petrov, 58 M, #ffdbac, short #9a9a9a | reviewed |
 | surg-tension-ptx-01 | tension-pneumothorax, hemothorax, rib-fracture | Car crash: primary survey, needle decompression, chest tube | Mr. Tyrone Jackson, 24 M, #5c3a21, buzz #141414 | reviewed |
 | surg-tamponade-01 | cardiac-tamponade, blunt-cardiac-injury | Stab wound to the chest; Beck triad; FAST | Mr. Javier Montoya, 31 M, #c68642, short #141414 | reviewed |
-| surg-splenic-injury-01 | blunt-splenic-injury, hypovolemic-shock, asplenia | Bike crash; FAST; splenectomy; post-splenectomy vaccines | Mr. Connor Walsh, 17 M, #ffdbac, short #a8461e | planned |
+| surg-splenic-injury-01 | blunt-splenic-injury, hypovolemic-shock, asplenia | Bike crash; FAST; splenectomy; post-splenectomy vaccines | Mr. Connor Walsh, 17 M, #ffdbac, short #a8461e | reviewed |
 | surg-breast-cancer-01 | breast-cancer, intraductal-papilloma | Breast mass work-up: imaging, core biopsy, receptors | Mrs. Denise Carter, 52 F, #8d5524, short #141414 | reviewed |
 | surg-crc-01 | colorectal-cancer | Obstructing left-sided colon cancer; CEA; screening | Mr. Arthur Kim, 66 M, #f1c27d, short #555555 | planned |
 | surg-diverticulitis-01 | diverticular-disease | Diverticulitis with abscess; drainage; colonoscopy later | Mrs. Barbara Nowak, 69 F, #ffdbac, short #c9b28a | planned |
@@ -99,7 +99,7 @@ Hair styles: short, long, bun, buzz.
 | psych-nms-01 | neuroleptic-malignant-syndrome, serotonin-syndrome | Rigidity and fever after haloperidol | Mr. Darnell Hayes, 38 M, #8d5524, buzz #141414 | reviewed |
 | psych-anorexia-01 | anorexia-nervosa, refeeding-syndrome | Teen with bradycardia; admission; refeeding | Emily Sato, 17 F, #f1c27d, long #141414 | reviewed |
 | psych-delirium-01 | delirium | Older adult after surgery; fluctuating attention; causes | Mrs. Agnes Murphy, 84 F, #ffdbac, bun #e8e8e8 | reviewed |
-| psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | planned |
+| psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | reviewed |
 | psych-panic-01 | panic-disorder | ED chest pain with normal work-up; SSRI + CBT | Ms. Laura Jimenez, 29 F, #c68642, long #2b1a10 | planned |
 | psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | planned |
 | psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | planned |

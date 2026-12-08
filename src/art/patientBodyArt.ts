@@ -492,6 +492,8 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('unkempt')) paintUnevenGown(p);
   if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
   if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
+  if (f.has('flank-bruise')) paintFlankBruise(p, t);
+  if (f.has('chest-dressing')) paintChestDressing(p, t);
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
   // arms: gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower)
@@ -721,6 +723,35 @@ function paintAbdominalDressing({ rect }: Painter, t: Tones): void {
   rect(38, 61, 16, 1, t.skinShade);
 }
 
+/** flank-bruise: the gown is pulled aside on the patient's left lower ribs to show a purple bruise with a scrape. */
+function paintFlankBruise(p: Painter, t: Tones): void {
+  const { rect, px, line } = p;
+  const rows: [number, number][] = [[44, 4], [45, 5], [46, 6], [47, 7], [48, 7], [49, 7], [50, 7], [51, 6], [52, 5], [53, 4]];
+  for (const [y, w] of rows) {
+    rect(60 - w, y, w, 1, t.skin);
+    px(59 - w, y, GOWN_DARK); // edge of the gown
+  }
+  rect(59, 44, 1, 10, t.skinShade);
+  const bruise = blend(t.skin, '#5b3f8c', 0.55);
+  const bruiseEdge = blend(t.skin, '#8a7a3c', 0.35); // yellow-green rim
+  rect(55, 47, 4, 4, bruise);
+  rect(54, 48, 1, 2, bruiseEdge);
+  rect(55, 46, 3, 1, bruiseEdge);
+  rect(55, 51, 3, 1, bruiseEdge);
+  px(56, 48, shade(bruise, -0.2));
+  line([[54, 52], [57, 49]], blend(t.skin, '#b8443a', 0.5)); // handlebar scrape
+}
+
+/** chest-dressing: a square white dressing high on the patient's left chest, edge showing at the gown's neckline. */
+function paintChestDressing({ rect }: Painter, t: Tones): void {
+  rect(50, 36, 8, 6, t.skin);
+  rect(50, 42, 8, 1, GOWN_DARK); // gown edge folded back
+  rect(51, 37, 6, 4, WHITE);
+  rect(51, 40, 6, 1, GAUZE_SHADE);
+  rect(50, 37, 1, 3, TAPE);
+  rect(57, 37, 1, 3, TAPE);
+}
+
 // ---------------------------------------------------------------- arms (upper layer)
 
 /** The bare skin of each forearm as it shows: x of its 4-pixel strip, inner (body-side) and outer edge. */
@@ -814,6 +845,16 @@ function paintNeckFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     rect(42, 34, 8, 1, t.skinShade);
     rect(43, 30, 4, 1, t.skinLight);
     px(45, 33, t.skinShade); // faint dip between the two lobes
+  }
+  if (f.has('acanthosis-nigricans')) {
+    // dark, velvety skin in the folds on the sides of the lower neck (kept off the chin so it can't read as a beard)
+    const dark = blend(t.skin, '#2a1d14', 0.4);
+    rect(42, 31, 1, 4, dark);
+    rect(49, 31, 1, 4, dark);
+    px(43, 33, dark);
+    px(48, 33, dark);
+    px(43, 34, shade(dark, -0.15));
+    px(48, 34, shade(dark, -0.15));
   }
   if (f.has('head-tilt')) {
     // tight neck muscle running from behind the ear down to the breastbone
@@ -1014,6 +1055,13 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(44, 25, 4, 1, t.lips);
     px(43, 24, t.lips);
     px(48, 24, t.lips);
+  }
+  if (f.has('drooling')) {
+    // saliva running from the corner of the mouth down the chin
+    const spit = blend(t.skin, '#e8f2f8', 0.6);
+    rect(48, 26, 1, 3, spit);
+    px(48, 29, '#e8f2f8');
+    px(47, 26, shade(t.lips, -0.3));
   }
   if (f.has('angioedema')) {
     // swollen lips and puffy cheeks bulging past the outline of the face

@@ -1,0 +1,665 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-splenic-injury-01",
+  "status": "draft",
+  "title": "Blunt splenic injury after a mountain bike crash: nonoperative care, delayed rupture and splenectomy",
+  "rotation": "surgery",
+  "guideline": "ATLS 10th edition (American College of Surgeons, 2018); EAST practice management guideline for nonoperative management of blunt splenic injury (2012); AAST organ injury scale for the spleen (2018 revision); CDC/ACIP immunization schedules for people with asplenia",
+  "topics": [
+    {
+      "topicId": "blunt-splenic-injury",
+      "name": "Blunt splenic injury: left upper quadrant pain, Kehr sign, FAST, then CT with IV contrast in a hemodynamically normal patient",
+      "level": "step2"
+    },
+    {
+      "topicId": "blunt-splenic-injury",
+      "name": "Nonoperative management vs angioembolization vs laparotomy; delayed rupture of a splenic hematoma",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypovolemic-shock",
+      "name": "ATLS classes of hemorrhagic shock; hemoglobin lags behind acute blood loss",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Non-responder with a positive FAST: blood products and emergency laparotomy; tranexamic acid only within 3 hours of injury",
+      "level": "step2"
+    },
+    {
+      "topicId": "asplenia",
+      "name": "Splenic filtering: Howell-Jolly bodies, target cells and rising platelets after splenectomy",
+      "level": "step1"
+    },
+    {
+      "topicId": "asplenia",
+      "name": "Vaccines 14 days after emergency splenectomy; counseling on overwhelming postsplenectomy infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "reactive-thrombocytosis",
+      "name": "Reactive thrombocytosis after splenectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "phrenic-nerve",
+      "name": "Kehr sign: diaphragmatic irritation referred to the shoulder through the phrenic nerve (C3-C5)",
+      "level": "step1"
+    },
+    {
+      "topicId": "animal-bite-wound",
+      "name": "Dog bite in asplenia: Capnocytophaga canimorsus sepsis risk; amoxicillin-clavulanate prophylaxis",
+      "level": "step2"
+    },
+    {
+      "topicId": "duodenal-hematoma",
+      "name": "Handlebar injury to the upper midline: duodenal hematoma, managed with gastric decompression and bowel rest",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Connor Walsh",
+    "age": 17,
+    "sex": "M",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#a8461e"
+      }
+    },
+    "greeting": "It's my left side, right under the ribs. And my left shoulder hurts too, which makes no sense. I didn't even land on it.",
+    "afterEncounter": "Thanks for explaining everything. The card about my spleen stays in my wallet, and the antibiotic pack goes in my backpack."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 17-year-old boy is brought to the emergency department by ambulance 50 minutes after a mountain bike crash. He races on his high school's mountain bike team and was on a practice run down a wooded trail when his front wheel caught a root. He went over the handlebars, and the end of the left grip drove into his left side just below the ribs. He wore a helmet and did not lose consciousness. His coach called the ambulance.",
+      "He has steady pain under the left ribs that is worse when he breathes in. About 20 minutes after the fall, he also noticed an aching pain at the top of his left shoulder. He has no other medical problems, takes no medications and has no allergies. His mother is driving in from work.",
+      "The trauma team has finished the primary survey: he is talking, breath sounds are equal, pulses are present and his Glasgow Coma Scale score is 15. An IV line is in place."
+    ],
+    "exam": {
+      "general": "Awake and alert. Lying very still and holding his left side. Speaks in full sentences.",
+      "heent": "No scalp wounds. Pupils equal and reactive.",
+      "cardio": "Tachycardic, regular rhythm. Strong radial pulses. Capillary refill 2 seconds.",
+      "pulm": "Breath sounds equal on both sides. Tender over the lower left ribs at the side, with no crepitus or step-off.",
+      "abdomen": "A round 4 cm bruise just below the left costal margin. Tender in the left upper quadrant with voluntary guarding, no rebound. Not distended. Pelvis stable.",
+      "msk": "Left shoulder: no deformity, no tenderness over the joint or collarbone, full range of motion. The ache at the top of the shoulder does not change with movement.",
+      "skin": "Abrasions on both knees and the left forearm.",
+      "neuro": "Moves all limbs. No focal deficits."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 104,
+      "bp": "124/78",
+      "rr": 20,
+      "spo2": 98,
+      "weight": 68
+    },
+    "labs": [
+      {
+        "title": "First blood count",
+        "values": {
+          "hgb": 13.8,
+          "hct": 41
+        }
+      },
+      {
+        "title": "Urine dipstick",
+        "values": {
+          "ua-blood": "Negative"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Portable film: lungs clear. No pneumothorax or hemothorax. Both hemidiaphragms in normal position. No displaced rib fractures. Normal mediastinum."
+      }
+    ],
+    "findings": [
+      "flank-bruise",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "blunt-splenic-injury",
+      "ask": "Which of the following is the most likely injury?",
+      "options": [
+        {
+          "text": "Contusion of the left kidney",
+          "why": "Kidney injury causes flank pain and usually blood in the urine. His dipstick is negative for blood, and a kidney injury would not explain pain referred to the shoulder."
+        },
+        {
+          "text": "Transection of the pancreas",
+          "why": "The pancreas is injured when a handlebar strikes the upper middle abdomen and crushes it against the spine. His blow was to the left side, and pancreatic pain is felt in the epigastrium and back, often hours later."
+        },
+        {
+          "text": "Laceration of the spleen",
+          "correct": true,
+          "why": "The spleen is one of the most often injured organs in blunt abdominal trauma, and a blow to the lower left ribs is the classic mechanism. Left upper quadrant tenderness, tachycardia and pain at the top of the left shoulder (Kehr sign, from blood irritating the underside of the diaphragm) all point to it."
+        },
+        {
+          "text": "Rupture of the left hemidiaphragm",
+          "why": "Diaphragm rupture is more common on the left. The first chest x-ray is often abnormal (a raised or blurred hemidiaphragm, or bowel or a nasogastric tube above it), though it can miss the injury. His film is normal, which makes it less likely, and it would not explain his left upper quadrant tenderness and fast pulse as well."
+        },
+        {
+          "text": "Separation of the acromioclavicular joint",
+          "why": "This causes tenderness and often a step at the joint after a fall onto the shoulder. His shoulder is not tender and moves fully, so the pain there is referred from somewhere else."
+        }
+      ],
+      "keyPoint": "Blow to the lower left ribs + left upper quadrant tenderness + left shoulder-tip pain (Kehr sign) = splenic injury until proven otherwise.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Arrival",
+        "text": [
+          "A bedside FAST exam is done. After a small dose of IV fentanyl for pain, his heart rate has settled and his blood pressure is unchanged."
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "Free fluid around the spleen and in the space between the spleen and the left kidney. Small amount of free fluid in the pelvis. No fluid in the hepatorenal space (Morison pouch). No pericardial fluid. Lung sliding present on both sides."
+          }
+        ],
+        "vitals": {
+          "hr": 94,
+          "bp": "122/76",
+          "rr": 18
+        }
+      }
+    },
+    {
+      "id": "q2-ct",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "blunt-splenic-injury",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "CT of the abdomen and pelvis with IV contrast",
+          "correct": true,
+          "why": "A positive FAST in a hemodynamically normal patient calls for CT with IV contrast. It grades the splenic injury, shows active bleeding (a contrast blush) or a pseudoaneurysm, and finds other injuries. The grade and the blush decide between observation, angioembolization and surgery."
+        },
+        {
+          "text": "Emergency exploratory laparotomy",
+          "why": "A positive FAST sends an unstable patient straight to the operating room. He is stable, and most stable splenic injuries heal without surgery. An operation now would likely cost him his spleen for no benefit."
+        },
+        {
+          "text": "Diagnostic peritoneal lavage",
+          "why": "Lavage only shows that there is blood in the abdomen, which the FAST already shows. It cannot grade the injury, it is invasive, and it has largely been replaced by FAST and CT."
+        },
+        {
+          "text": "Repeat FAST in 6 hours without other imaging",
+          "why": "FAST shows free fluid but not which organ is injured or how badly. Without a grade or a check for active bleeding, the team cannot choose safe management."
+        },
+        {
+          "text": "MRI of the abdomen without contrast",
+          "why": "MRI takes too long, keeps the patient far from the resuscitation bay, and is not used for acute abdominal trauma. CT is fast and accurate."
+        }
+      ],
+      "keyPoint": "Positive FAST + hemodynamically normal: CT abdomen and pelvis with IV contrast. Positive FAST + unstable: straight to laparotomy.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "The CT and the first full set of blood tests are back. His mother has arrived and is at his bedside."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "name": "CT abdomen and pelvis with IV contrast",
+            "result": "Laceration of the lower pole of the spleen, 4 cm deep, with a subcapsular hematoma covering about 30% of the surface (AAST grade III). No contrast blush, pseudoaneurysm or injury to the hilar vessels. Small hemoperitoneum around the spleen, in the left paracolic gutter and in the pelvis. Liver, kidneys, pancreas and bowel normal. No free air. Nondisplaced fracture of the left 10th rib."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.1,
+              "hgb": 13.1,
+              "hct": 39,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Coagulation and blood bank",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 29,
+              "abo-rh": "O positive",
+              "ab-screen": "Negative"
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 139,
+              "k": 4,
+              "cl": 103,
+              "hco3": 24,
+              "bun": 15,
+              "cr": 0.9,
+              "glu": 118,
+              "ca": 9.3,
+              "lipase": 34,
+              "lactate": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-nonoperative",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "blunt-splenic-injury",
+      "ask": "His vital signs stay normal. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Laparoscopic splenectomy within 24 hours",
+          "why": "A stable patient does not need his spleen removed. Keeping the spleen preserves lifelong protection against encapsulated bacteria, and he has decades of life ahead of him."
+        },
+        {
+          "text": "Admission for serial abdominal exams and hemoglobin checks",
+          "correct": true,
+          "why": "Nonoperative management is the standard for a hemodynamically normal patient without peritonitis, whatever the grade. He is admitted to a monitored bed with repeated abdominal exams and hemoglobin checks, and the operating room ready if he becomes unstable. Failure is more likely with higher grades and usually happens within the first few days."
+        },
+        {
+          "text": "Splenic angioembolization in interventional radiology",
+          "why": "Angioembolization is added in a stable patient when CT shows a contrast blush, a pseudoaneurysm or an arteriovenous fistula, and is considered for grade IV-V injuries, a large hemoperitoneum or signs of ongoing bleeding. His CT shows none of these."
+        },
+        {
+          "text": "Discharge home with activity restriction and return precautions",
+          "why": "A grade III laceration with blood in the abdomen can rebleed in the next few days. He needs inpatient observation first; activity restriction comes after discharge.",
+          "harmful": true
+        },
+        {
+          "text": "Exploratory laparotomy with splenic repair",
+          "why": "Repair (splenorrhaphy) is an operative option when surgery is already needed. A stable patient with no peritonitis does not need an operation."
+        }
+      ],
+      "keyPoint": "Hemodynamically normal blunt splenic injury: nonoperative management (monitored bed, serial exams and hemoglobin) for any grade. Add angioembolization for a contrast blush or pseudoaneurysm.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "He was admitted to the surgical intermediate care unit. His hemoglobin was 12.6, 12.4 and 12.3 g/dL over the first 24 hours, and he started eating on day 2.",
+          "On the morning of day 3 he stands up to walk to the bathroom on his own. He feels a sudden tearing pain in the left upper abdomen, the pain at the top of his left shoulder gets much worse, and he nearly faints. The nurse calls a rapid response. A repeat FAST and a blood gas are done right away."
+        ],
+        "vitals": {
+          "temp": 36.4,
+          "hr": 134,
+          "bp": "86/60",
+          "rr": 28,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Pale, sweaty and anxious. Slow to answer and keeps asking what happened.",
+          "cardio": "Tachycardic. Thready radial pulses. Cool hands, capillary refill 4 seconds.",
+          "abdomen": "Distended. Diffusely tender with guarding, worst on the left."
+        },
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "Large free fluid around the spleen, in the hepatorenal space (Morison pouch) and in the pelvis. No pericardial fluid."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Stat blood count",
+            "values": {
+              "hgb": 11.2,
+              "hct": 33
+            }
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.29,
+              "vbg-pco2": 34,
+              "vbg-hco3": 16,
+              "lactate": 4.4
+            }
+          }
+        ],
+        "findings": [
+          "flank-bruise",
+          "pallor",
+          "diaphoresis",
+          "tachypnea",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-shock-class",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypovolemic-shock",
+      "ask": "Based on his current findings, which of the following best estimates how much of his blood volume he has lost?",
+      "options": [
+        {
+          "text": "No estimate is possible until the hemoglobin falls further",
+          "why": "Hemoglobin lags behind acute bleeding: whole blood is lost, so the concentration barely changes until fluids or the body's own refilling dilute it. His 11.2 g/dL hides a large loss. Vital signs and mental status give the estimate now."
+        },
+        {
+          "text": "Less than 15% (class I)",
+          "why": "Losing up to about 750 mL in an adult causes little or no change in heart rate, blood pressure or mental status. He is hypotensive and confused."
+        },
+        {
+          "text": "15% to 30% (class II)",
+          "why": "This range causes tachycardia over 100 and a narrow pulse pressure, but the systolic pressure is usually kept normal and the patient is only mildly anxious. His pressure has already fallen."
+        },
+        {
+          "text": "31% to 40% (class III)",
+          "correct": true,
+          "why": "Heart rate over 120, a falling systolic pressure, fast breathing, confusion and a rising lactate mark class III: about 1.5-2 L in an adult. His blood volume is about 70 mL/kg x 68 kg, or 4.8 L. This is the point where compensation fails and blood, not just crystalloid, is needed. His bicarbonate of 16 (a base deficit of about -8, in the class III range of -6 to -10) fits too."
+        },
+        {
+          "text": "More than 40% (class IV)",
+          "why": "Class IV brings a heart rate around 140 or more, a very low or unmeasurable pressure, almost no urine and lethargy or unresponsiveness. He is still awake and answering questions."
+        }
+      ],
+      "keyPoint": "Hemorrhagic shock classes: I under 15% (near-normal vitals); II 15-30% (HR over 100, normal SBP); III 31-40% (HR over 120, falling SBP, confusion); IV over 40% (HR 140 or more, very low SBP, lethargy). Hemoglobin lags behind acute loss.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Day 3",
+        "text": [
+          "The trauma attending suspects delayed rupture of the splenic hematoma. A second large-bore IV is placed, and two units of uncrossmatched O-positive red cells run in through a rapid infuser. His heart rate stays at 130 and his blood pressure at 88/58."
+        ],
+        "vitals": {
+          "hr": 130,
+          "bp": "88/58"
+        },
+        "findings": [
+          "flank-bruise",
+          "pallor",
+          "diaphoresis",
+          "tachypnea",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-laparotomy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Splenic angioembolization in interventional radiology",
+          "why": "Angioembolization is for patients who are hemodynamically normal (and, in some centers, brief responders to fluids). A patient who stays hypotensive after blood needs the fastest control of bleeding, which is the operating room."
+        },
+        {
+          "text": "CT of the abdomen and pelvis to regrade the injury",
+          "why": "An unstable patient must never be taken to the CT scanner. The FAST already shows a large hemoperitoneum and the source is known.",
+          "harmful": true
+        },
+        {
+          "text": "Two more liters of crystalloid, then reassess",
+          "why": "ATLS limits crystalloid to about 1 L before blood. Large volumes dilute clotting factors, cool the patient and worsen acidosis, and they do nothing to stop the bleeding."
+        },
+        {
+          "text": "Hemoglobin every 2 hours with a repeat FAST",
+          "why": "He is already a non-responder with a large hemoperitoneum. Watching him while he keeps bleeding risks cardiac arrest.",
+          "harmful": true
+        },
+        {
+          "text": "Massive transfusion and emergency laparotomy",
+          "correct": true,
+          "why": "A positive FAST in a patient who stays hypotensive after blood means ongoing intra-abdominal bleeding that needs surgical control now. Start the massive transfusion protocol (red cells, plasma and platelets in a balanced ratio) on the way to the operating room. Tranexamic acid is not given here: it helps only within 3 hours of injury, and his injury was 2 days ago."
+        }
+      ],
+      "keyPoint": "Blunt abdominal trauma with a positive FAST and no response to blood: balanced transfusion and emergency laparotomy. No CT, no angiography suite, no more crystalloid.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "His mother signed the consent and he went straight to the operating room. There was about 2 L of blood in the abdomen. The subcapsular hematoma had ruptured and the laceration had extended into the hilum, so the spleen could not be saved and a splenectomy was done. No other injuries were found. He received 6 units of red cells, 4 units of plasma and 1 unit of platelets in total, and spent one night in the intensive care unit.",
+          "It is now postoperative day 4. The nasogastric tube and urinary catheter came out yesterday, he is eating and walking the halls, and he has had no fever. Morning blood tests include a peripheral smear."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 84,
+          "bp": "118/72",
+          "rr": 16,
+          "spo2": 98
+        },
+        "exam": {
+          "general": "Comfortable, sitting up in a chair.",
+          "cardio": "Regular rhythm. Warm hands, capillary refill under 2 seconds.",
+          "abdomen": "Midline incision clean and dry under the dressing. Soft, appropriately tender near the incision, not distended."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.6,
+              "hgb": 9.4,
+              "hct": 28,
+              "plt": 642
+            }
+          },
+          {
+            "title": "Peripheral smear",
+            "values": {
+              "smear": "Many red cells contain a single small, round, dark purple inclusion near the edge of the cell. Scattered target cells. Platelets increased. No schistocytes."
+            }
+          }
+        ],
+        "findings": [
+          "flank-bruise",
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-smear",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "asplenia",
+      "ask": "Which of the following best explains the red cell inclusions on his smear?",
+      "options": [
+        {
+          "text": "Loss of splenic macrophages that remove nuclear remnants",
+          "correct": true,
+          "why": "These are Howell-Jolly bodies: small fragments of DNA left in red cells after the nucleus is expelled. Splenic macrophages normally pluck them out as red cells squeeze through the splenic cords. Without a spleen they persist for life, along with target cells. The same loss of filtering explains why encapsulated bacteria are cleared poorly."
+        },
+        {
+          "text": "Oxidative damage that precipitates denatured hemoglobin",
+          "why": "Precipitated hemoglobin forms Heinz bodies, seen in G6PD deficiency after an oxidant stress. They need a special supravital stain and are not the dark purple dots of a routine stain."
+        },
+        {
+          "text": "Clumped ribosomal RNA from impaired RNA breakdown",
+          "why": "This is basophilic stippling: many fine blue dots spread through the cell, seen in lead poisoning and thalassemia. His cells have a single round inclusion."
+        },
+        {
+          "text": "Iron trapped in mitochondria around the nucleus",
+          "why": "Ringed sideroblasts are nucleated red cell precursors in the bone marrow, seen with an iron stain in sideroblastic anemia. They are not found on a routine blood smear."
+        },
+        {
+          "text": "Intracellular parasites transmitted by a tick bite",
+          "why": "Babesia forms ring shapes or a cross of four (tetrad) inside red cells and is more severe without a spleen. He has no fever or hemolysis, and his inclusions are single round dots."
+        }
+      ],
+      "keyPoint": "Howell-Jolly bodies (nuclear DNA remnants in red cells) mean absent or nonfunctioning splenic filtering: after splenectomy or in functional asplenia.",
+      "reveal": {
+        "text": [
+          "The team explains that the inclusions and target cells are expected without a spleen and will stay for life. The white count and platelet count often rise for several weeks after splenectomy (reactive thrombocytosis), peak at 1-3 weeks and settle over the following months, so the platelets will be rechecked at follow-up.",
+          "He will go home tomorrow. A clinic visit is booked for 14 days after the operation, and his mother says she will bring him. She asks how he can be protected from infections now that his spleen is gone."
+        ]
+      }
+    },
+    {
+      "id": "q7-vaccines",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asplenia",
+      "ask": "Which of the following is the most appropriate plan for his vaccinations?",
+      "options": [
+        {
+          "text": "Give all of the vaccines today, before he goes home",
+          "why": "Giving them at discharge is the fallback when the patient may not return. Antibody responses are better 14 days after surgery, and his follow-up is reliable."
+        },
+        {
+          "text": "Daily oral penicillin for life in place of the vaccines",
+          "why": "Antibiotic prophylaxis never replaces vaccination. Daily penicillin is mainly used for young children with asplenia (and in sickle cell disease); for adolescents and adults practice varies, and many are given a standby antibiotic instead."
+        },
+        {
+          "text": "Give the vaccines at his clinic visit 14 days after surgery",
+          "correct": true,
+          "why": "After an emergency splenectomy, vaccines are given at least 14 days after the operation, when the antibody response is better (for elective splenectomy, at least 14 days before). He needs a pneumococcal vaccine (for example one dose of PCV20), two doses of MenACWY 8 weeks apart with a booster every 5 years, the MenB series, Hib if he did not complete it as a child, and a yearly flu vaccine."
+        },
+        {
+          "text": "Wait 6 months for his immune system to recover first",
+          "why": "His risk of overwhelming infection is highest in the first years after splenectomy. Waiting months leaves him unprotected with no gain in response."
+        },
+        {
+          "text": "Give only the pneumococcal vaccine, whenever convenient",
+          "why": "Pneumococcus causes most postsplenectomy sepsis, but meningococcus and Haemophilus influenzae type b are also encapsulated organisms the spleen normally clears. He needs protection against all three."
+        }
+      ],
+      "keyPoint": "Emergency splenectomy: vaccinate 14 days or more after surgery (before discharge only if follow-up is uncertain). Elective splenectomy: 14 days or more before. Pneumococcus, meningococcus (ACWY and B), Hib if not complete, yearly flu.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Week 2",
+        "text": [
+          "He was discharged on postoperative day 5. Today, 14 days after the operation, his incision has healed and he receives a pneumococcal conjugate vaccine, his first dose of MenACWY and his first dose of MenB. The next doses are scheduled. His platelet count is 712,000/uL, which is expected at this stage and needs no treatment.",
+          "The surgeon goes over what life without a spleen means. Any fever of 38 C or higher, or shaking chills, is an emergency, because overwhelming postsplenectomy infection (most often from Streptococcus pneumoniae) can kill within hours: he should take the standby dose of amoxicillin-clavulanate he now carries and go to the emergency department right away. He will wear a medical alert bracelet, tell every clinician he has no spleen, get prompt antibiotics after any dog bite, and take malaria precautions and avoid tick bites when he travels. He can return to biking once his surgeon clears him, about 6 weeks after surgery."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "120/74",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 10.2,
+              "hgb": 11.6,
+              "hct": 35,
+              "plt": 712
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Walsh to Dr. Okoye: the handlebar injury, the positive FAST and grade III splenic laceration managed without surgery, the delayed rupture on day 3 with class III shock, the splenectomy, and his vaccines and counseling.",
+    "questions": [
+      {
+        "id": "p1-kehr-sign",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "phrenic-nerve",
+        "lead": "Start with the shoulder pain he had on arrival.",
+        "ask": "Blood under the left hemidiaphragm caused pain at the top of his left shoulder although the shoulder itself was not injured. Pain from the central diaphragm is carried by which of the following nerves?",
+        "options": [
+          {
+            "text": "Greater splanchnic nerve, entering the cord at T5-T9",
+            "why": "Splanchnic afferents carry visceral pain from the foregut, which is felt vaguely in the epigastrium, not in the shoulder."
+          },
+          {
+            "text": "Phrenic nerve, entering the cord at C3-C5",
+            "correct": true,
+            "why": "The phrenic nerve gives motor supply to the diaphragm and carries sensation from its central part. Its fibers enter the cord at C3-C5, the same segments that supply the skin over the shoulder through the supraclavicular nerves (C3-C4), so the brain reads the pain as coming from the shoulder tip."
+          },
+          {
+            "text": "Lower intercostal nerves, entering the cord at T7-T11",
+            "why": "These supply the outer rim of the diaphragm and the abdominal wall. Irritation there is felt locally in the lower chest and abdominal wall."
+          },
+          {
+            "text": "Vagus nerve, with cell bodies in the nodose ganglion",
+            "why": "Vagal afferents carry visceral sensations such as fullness and nausea from the gut, not localized shoulder pain."
+          },
+          {
+            "text": "Suprascapular nerve, from the upper trunk at C5-C6",
+            "why": "This nerve supplies the supraspinatus and infraspinatus and is injured by trauma at the shoulder or scapula. It carries no sensation from the diaphragm."
+          }
+        ],
+        "keyPoint": "Kehr sign: blood or air under the diaphragm irritates phrenic afferents (C3-C5), and the pain is referred to the shoulder tip on the same side."
+      },
+      {
+        "id": "p2-dog-bite",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "animal-bite-wound",
+        "lead": "Now picture him a few years from now.",
+        "ask": "Three years later, at age 20, Mr. Walsh, who had a splenectomy at 17, is bitten on the right forearm by a neighbor's dog that is up to date on its rabies vaccine. He comes to the emergency department 1 hour later with two small, shallow tooth marks. He has no fever, his tetanus vaccine is current, and the arm moves and feels normal. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Irrigation of the wounds and observation without antibiotics",
+            "why": "A small, shallow bite on the forearm of a healthy person can often be cleaned and watched. He has no spleen, and some bacteria in dog saliva can cause overwhelming sepsis in him, so he needs antibiotic prophylaxis. (Bites to the hand or face, deep punctures and wounds with swelling also need it.)"
+          },
+          {
+            "text": "Suture closure of the wounds and oral cephalexin",
+            "why": "Small bite wounds are left open because closing them traps bacteria. Cephalexin covers skin flora but misses Pasteurella and anaerobes from dog saliva."
+          },
+          {
+            "text": "Oral clindamycin alone for 10 days",
+            "why": "Clindamycin alone misses Pasteurella multocida, the most common cause of dog and cat bite infections. It is used only together with another drug in penicillin-allergic patients."
+          },
+          {
+            "text": "Irrigation and a short course of oral amoxicillin-clavulanate",
+            "correct": true,
+            "why": "Dog saliva carries Pasteurella multocida, streptococci, staphylococci, anaerobes and Capnocytophaga canimorsus. Capnocytophaga can cause rapid sepsis with purpura and disseminated clotting in people without a spleen. Clean the wounds well, leave them open, give amoxicillin-clavulanate for 3-5 days, and tell him to come back at once if he gets a fever, chills or spreading redness."
+          },
+          {
+            "text": "Rabies immune globulin and vaccine, with no antibiotics",
+            "why": "A healthy, vaccinated dog that can be watched for 10 days does not need rabies prophylaxis for the person bitten. Rabies treatment would also do nothing about the bacterial risk."
+          }
+        ],
+        "keyPoint": "Dog bite in a patient without a spleen: clean the wound and give amoxicillin-clavulanate prophylaxis; Capnocytophaga canimorsus can cause fulminant sepsis, so any fever afterward is an emergency."
+      },
+      {
+        "id": "p3-duodenal-hematoma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "duodenal-hematoma",
+        "lead": "Last one: a different handlebar injury.",
+        "ask": "A 9-year-old boy fell onto his bicycle handlebar, which struck the middle of his upper abdomen. He was well at first, but over the next 2 days he developed green vomiting and upper abdominal fullness. He is hemodynamically normal and his abdomen is not rigid. Lipase is mildly raised. CT shows a hematoma within the wall of the duodenum that narrows its lumen, with no free air and no leak of oral contrast. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Exploratory laparotomy to drain the hematoma",
+            "why": "Surgery is kept for perforation, another injury that needs repair, or obstruction that does not resolve after about 2-3 weeks. Most duodenal hematomas resolve without it."
+          },
+          {
+            "text": "Upper endoscopy to open the narrowed segment",
+            "why": "Endoscopy does not treat a hematoma in the bowel wall and could perforate the injured duodenum."
+          },
+          {
+            "text": "Nasogastric decompression and bowel rest",
+            "correct": true,
+            "why": "A duodenal hematoma is managed without surgery: a nasogastric tube to decompress the stomach, nothing by mouth, IV fluids, and parenteral nutrition if the obstruction lasts more than about a week. Most resolve within 1-3 weeks. Check for a pancreatic injury, and consider child abuse when the story does not fit the injury."
+          },
+          {
+            "text": "Oral diet as tolerated with an antiemetic",
+            "why": "He has a high bowel obstruction. Feeding him by mouth will cause more vomiting and does nothing to relieve the blockage."
+          },
+          {
+            "text": "Gastrojejunostomy to bypass the duodenum",
+            "why": "A bypass operation is far more than this self-limited problem needs and is not a first-line treatment."
+          }
+        ],
+        "keyPoint": "Handlebar to the upper midline in a child: think duodenal hematoma (and pancreatic injury). Treat with nasogastric decompression and bowel rest; surgery only for perforation or failure to resolve."
+      }
+    ]
+  }
+}
