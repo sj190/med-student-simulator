@@ -1,0 +1,191 @@
+{
+  "_help": [
+    "Sound effects. Each one is made in the browser from simple tones and hiss; no sound files. How to edit: docs/AUDIO.md.",
+    "volume (top): loudness of all sound effects. Each sound: volume, randomPitch (cents of random pitch change each time, so repeats don't sound robotic; 100 = a semitone), minGap (seconds: the sound is skipped if it played more recently than this), layers.",
+    "A layer is one tone or hiss: wave = sine / triangle / square / sawtooth / noise. note (e.g. 'C5') or freq (Hz) = pitch; toNote / toFreq = slide to this pitch by the end. notes + step = several notes one after another, step seconds apart.",
+    "at = start time in seconds after the sound is triggered. dur = how long it holds. attack / release = seconds to fade in / out. volume = loudness of the layer.",
+    "filter: type lowpass (keeps lows: softer), highpass (keeps highs: thinner), bandpass (keeps a band: good for hiss shaped like a swish or a step). frequency (Hz), toFrequency (slides there), q (how narrow).",
+    "A layer can also be { \"sound\": \"another-sound\", \"at\": 0.3 } to play another sound from this list.",
+    "gradeSounds: which sound plays when the shift grade is shown, by grade name (names from content/scoring.json)."
+  ],
+  "volume": 0.9,
+  "gradeSounds": {
+    "Honors": "grade-honors",
+    "High Pass": "grade-high",
+    "Pass": "grade-pass",
+    "Fail": "grade-low"
+  },
+  "sounds": {
+    "footstep": {
+      "_about": "One step on the hospital floor (soft).",
+      "volume": 0.16, "randomPitch": 180, "minGap": 0.06,
+      "layers": [
+        { "wave": "noise", "dur": 0.02, "attack": 0.002, "release": 0.04, "volume": 0.9,
+          "filter": { "type": "bandpass", "frequency": 1100, "toFrequency": 700, "q": 1.4 } },
+        { "wave": "sine", "freq": 140, "toFreq": 70, "dur": 0.03, "attack": 0.002, "release": 0.04, "volume": 0.5 }
+      ]
+    },
+    "blip": {
+      "_about": "Text appearing in the dialogue box. Each speaker gets their own pitch within speakerPitchRange semitones.",
+      "volume": 0.07, "randomPitch": 40, "minGap": 0.065, "speakerPitchRange": 7,
+      "layers": [
+        { "wave": "triangle", "note": "A5", "dur": 0.018, "attack": 0.002, "release": 0.025, "volume": 1,
+          "filter": { "type": "lowpass", "frequency": 3000 } }
+      ]
+    },
+    "dialogue-next": {
+      "_about": "Moving on to the next line of dialogue.",
+      "volume": 0.1, "minGap": 0.05,
+      "layers": [
+        { "wave": "triangle", "note": "E5", "toNote": "A5", "dur": 0.03, "attack": 0.002, "release": 0.04, "volume": 1 }
+      ]
+    },
+    "menu-move": {
+      "_about": "Moving the highlight between answers or menu buttons.",
+      "volume": 0.09, "minGap": 0.04,
+      "layers": [
+        { "wave": "triangle", "note": "C6", "dur": 0.015, "attack": 0.002, "release": 0.03, "volume": 1 }
+      ]
+    },
+    "menu-select": {
+      "_about": "Picking an answer or pressing a menu button.",
+      "volume": 0.14, "minGap": 0.06,
+      "layers": [
+        { "wave": "sine", "notes": ["E5", "B5"], "step": 0.05, "dur": 0.04, "attack": 0.003, "release": 0.08, "volume": 1 },
+        { "wave": "triangle", "notes": ["E6", "B6"], "step": 0.05, "dur": 0.02, "attack": 0.003, "release": 0.05, "volume": 0.15 }
+      ]
+    },
+    "elevator-ding": {
+      "_about": "The elevator's chime (two soft bell tones).",
+      "volume": 0.2,
+      "layers": [
+        { "wave": "sine", "notes": ["E6", "C6"], "step": 0.32, "dur": 0.02, "attack": 0.003, "release": 1.1, "volume": 1 },
+        { "wave": "sine", "notes": ["E6", "C6"], "step": 0.32, "dur": 0.02, "attack": 0.003, "release": 0.5, "volume": 0.12,
+          "ratio": 2.76 }
+      ]
+    },
+    "elevator-doors": {
+      "_about": "Elevator doors sliding (a soft rumble and swish).",
+      "volume": 0.16,
+      "layers": [
+        { "wave": "noise", "dur": 0.55, "attack": 0.12, "release": 0.25, "volume": 0.7,
+          "filter": { "type": "bandpass", "frequency": 380, "toFrequency": 900, "q": 0.9 } },
+        { "wave": "sine", "freq": 58, "dur": 0.6, "attack": 0.1, "release": 0.2, "volume": 0.5 },
+        { "wave": "noise", "at": 0.68, "dur": 0.01, "attack": 0.002, "release": 0.05, "volume": 0.4,
+          "filter": { "type": "bandpass", "frequency": 1800, "q": 2 } }
+      ]
+    },
+    "elevator-call": {
+      "_about": "Opening the elevator menu: chime, then the doors.",
+      "layers": [ { "sound": "elevator-ding" }, { "sound": "elevator-doors", "at": 0.35 } ]
+    },
+    "elevator-depart": {
+      "_about": "Picking a floor: the doors close and the car hums.",
+      "layers": [
+        { "sound": "elevator-doors" },
+        { "wave": "sine", "freq": 70, "toFreq": 90, "at": 0.3, "dur": 0.6, "attack": 0.3, "release": 0.4, "volume": 0.05 }
+      ]
+    },
+    "elevator-arrive": {
+      "_about": "Arriving on a floor: chime, then the doors open.",
+      "layers": [ { "sound": "elevator-ding", "at": 0.1 }, { "sound": "elevator-doors", "at": 0.45 } ]
+    },
+    "door": {
+      "_about": "Entering or leaving a patient's room: latch click and a soft swing.",
+      "volume": 0.2, "randomPitch": 60, "minGap": 0.2,
+      "layers": [
+        { "wave": "noise", "dur": 0.008, "attack": 0.001, "release": 0.03, "volume": 0.8,
+          "filter": { "type": "highpass", "frequency": 2200 } },
+        { "wave": "sine", "freq": 110, "toFreq": 70, "dur": 0.05, "attack": 0.003, "release": 0.08, "volume": 0.6 },
+        { "wave": "noise", "at": 0.03, "dur": 0.2, "attack": 0.06, "release": 0.18, "volume": 0.35,
+          "filter": { "type": "bandpass", "frequency": 600, "toFrequency": 300, "q": 0.8 } }
+      ]
+    },
+    "encounter-start": {
+      "_about": "First visit to a patient: three rising tones with the three white flashes, then a swish as the screen wipes, then a low thump.",
+      "volume": 0.22,
+      "layers": [
+        { "wave": "square", "notes": ["A4", "C#5", "E5"], "step": 0.14, "dur": 0.05, "attack": 0.004, "release": 0.07, "volume": 0.5,
+          "filter": { "type": "lowpass", "frequency": 2400 } },
+        { "wave": "sine", "notes": ["A5", "C#6", "E6"], "step": 0.14, "dur": 0.03, "attack": 0.004, "release": 0.1, "volume": 0.3 },
+        { "wave": "noise", "at": 0.42, "dur": 0.35, "attack": 0.15, "release": 0.2, "volume": 0.6,
+          "filter": { "type": "bandpass", "frequency": 300, "toFrequency": 2800, "q": 1.1 } },
+        { "wave": "sine", "freq": 130, "toFreq": 55, "at": 0.88, "dur": 0.12, "attack": 0.005, "release": 0.25, "volume": 0.8 }
+      ]
+    },
+    "present": {
+      "_about": "Starting to present a patient to the attending.",
+      "volume": 0.18,
+      "layers": [
+        { "wave": "sine", "notes": ["G4", "D5", "G5"], "step": 0.09, "dur": 0.05, "attack": 0.004, "release": 0.5, "volume": 1 },
+        { "wave": "triangle", "notes": ["G4", "D5", "G5"], "step": 0.09, "dur": 0.03, "attack": 0.004, "release": 0.2, "volume": 0.25,
+          "ratio": 2 }
+      ]
+    },
+    "correct": {
+      "_about": "Right answer.",
+      "volume": 0.22,
+      "layers": [
+        { "wave": "triangle", "notes": ["C5", "E5", "G5"], "step": 0.06, "dur": 0.08, "attack": 0.003, "release": 0.25, "volume": 0.8 },
+        { "wave": "sine", "notes": ["C6", "E6", "G6"], "step": 0.06, "dur": 0.04, "attack": 0.003, "release": 0.3, "volume": 0.25 }
+      ]
+    },
+    "wrong": {
+      "_about": "Wrong answer (gentle, not harsh).",
+      "volume": 0.2,
+      "layers": [
+        { "wave": "triangle", "notes": ["E4", "C4"], "step": 0.12, "dur": 0.12, "attack": 0.005, "release": 0.25, "volume": 1,
+          "filter": { "type": "lowpass", "frequency": 1200 } }
+      ]
+    },
+    "ces-up": {
+      "_about": "The CES goes up (plays just after 'correct').",
+      "volume": 0.12,
+      "layers": [
+        { "wave": "sine", "freq": 700, "toFreq": 1400, "at": 0.32, "dur": 0.14, "attack": 0.01, "release": 0.12, "volume": 0.7 },
+        { "wave": "triangle", "notes": ["E6", "B6"], "step": 0.05, "at": 0.42, "dur": 0.02, "attack": 0.003, "release": 0.2, "volume": 0.5 }
+      ]
+    },
+    "ces-down": {
+      "_about": "The CES goes down (a harmful choice; plays just after 'wrong').",
+      "volume": 0.14,
+      "layers": [
+        { "wave": "triangle", "freq": 420, "toFreq": 210, "at": 0.34, "dur": 0.22, "attack": 0.01, "release": 0.18, "volume": 1,
+          "filter": { "type": "lowpass", "frequency": 900 } }
+      ]
+    },
+    "grade-honors": {
+      "_about": "Shift grade shown: Honors.",
+      "volume": 0.22,
+      "layers": [
+        { "wave": "sine", "notes": ["C5", "E5", "G5", "C6", "E6"], "step": 0.07, "at": 0.5, "dur": 0.05, "attack": 0.003, "release": 1.0, "volume": 1 },
+        { "wave": "sine", "notes": ["C5", "E5", "G5", "C6", "E6"], "step": 0.07, "at": 0.5, "dur": 0.03, "attack": 0.003, "release": 0.4, "volume": 0.12,
+          "ratio": 2.76 },
+        { "wave": "noise", "at": 0.8, "dur": 0.5, "attack": 0.2, "release": 0.6, "volume": 0.12,
+          "filter": { "type": "highpass", "frequency": 8000 } }
+      ]
+    },
+    "grade-high": {
+      "_about": "Shift grade shown: High Pass.",
+      "volume": 0.2,
+      "layers": [
+        { "wave": "sine", "notes": ["C5", "E5", "G5", "C6"], "step": 0.09, "at": 0.5, "dur": 0.05, "attack": 0.003, "release": 0.9, "volume": 1 }
+      ]
+    },
+    "grade-pass": {
+      "_about": "Shift grade shown: Pass.",
+      "volume": 0.2,
+      "layers": [
+        { "wave": "sine", "notes": ["C5", "G5"], "step": 0.12, "at": 0.5, "dur": 0.05, "attack": 0.003, "release": 0.8, "volume": 1 }
+      ]
+    },
+    "grade-low": {
+      "_about": "Shift grade shown: Fail (soft and encouraging, not mocking).",
+      "volume": 0.18,
+      "layers": [
+        { "wave": "triangle", "notes": ["G4", "E4"], "step": 0.2, "at": 0.5, "dur": 0.12, "attack": 0.01, "release": 0.6, "volume": 1,
+          "filter": { "type": "lowpass", "frequency": 1400 } }
+      ]
+    }
+  }
+}

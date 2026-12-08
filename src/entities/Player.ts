@@ -3,6 +3,7 @@ import { settings, type Appearance, type Facing } from '../content';
 import { Character } from './Character';
 import { STEP, type Controls } from '../systems/Controls';
 import type { GridMap } from '../systems/GridMap';
+import { sfx } from '../systems/Audio';
 
 /**
  * The player: walks one tile at a time (grid-aligned).
@@ -53,6 +54,7 @@ export class Player extends Character {
     const foot = this.nextFoot;
     this.nextFoot = foot === 1 ? 2 : 1;
     this.face(this.facing, foot);
+    sfx('footstep');
     this.tileX = x;
     this.tileY = y;
     let switched = false;

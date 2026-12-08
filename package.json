@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "validate": "node scripts/validate.ts",
-    "build": "node scripts/validate.ts && tsc --noEmit && vite build",
+    "audio": "node scripts/check-audio.ts",
+    "build": "node scripts/validate.ts && node scripts/check-audio.ts && tsc --noEmit && vite build",
     "preview": "vite preview",
     "maps": "node scripts/make-floors.mjs",
     "topic-index": "node scripts/make-topic-index.mjs",

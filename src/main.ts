@@ -5,6 +5,8 @@ import { SummaryScene } from './scenes/SummaryScene';
 import { HudScene } from './scenes/HudScene';
 import { EncounterScene } from './scenes/EncounterScene';
 import { ElevatorScene } from './scenes/ElevatorScene';
+import { installAudio } from './systems/Audio';
+import { AudioControls } from './ui/AudioControls';
 
 // Base resolution. Everything is drawn at this size, then scaled up crisply to fit the window.
 export const GAME_WIDTH = 640;
@@ -24,6 +26,9 @@ const game = new Phaser.Game({
   },
   scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene, ElevatorScene],
 });
+
+// Music and sound effects (content/audio/), with the speaker button in the top-right corner.
+installAudio(game, (engine) => new AudioControls(game, engine));
 
 // Handy for testing in the browser console during development (not included in the public build).
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = game;

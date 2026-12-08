@@ -1,5 +1,7 @@
 # Content Pipeline
 
+Music and sound effects are content too (`content/audio/`): see `docs/AUDIO.md`.
+
 ## Source of topics
 
 The designer keeps a study topic database in a separate local project (its path is in

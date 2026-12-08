@@ -40,6 +40,10 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] End shift early with a partial grade
 - [x] Floors: IM (converted), Surgery (template), OB/GYN, Psychiatry, Neurology, Pediatrics, Family Medicine
 
+## M4.6 — Sound
+- [x] Original synthesized soundtrack (title, floor + per-floor variations, encounter, summary jingle) and sound effects, all as editable data in `content/audio/` (`docs/AUDIO.md`)
+- [x] Mute / music / sound levels (M, - =, [ ]; speaker button), remembered per browser
+
 ## M5 — Player
 - [ ] Character creator (skin tone, hair, clothes) with layered sprites
 - [ ] Local save/load + save-code export/import

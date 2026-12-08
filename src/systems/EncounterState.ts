@@ -54,6 +54,9 @@ export interface EncounterData {
 }
 
 export class EncounterState {
+  /** Told about every recorded answer (the audio plays the right / wrong sound). */
+  static onAnswer?: (track: Track, result: QuestionResult) => void;
+
   readonly data: EncounterData;
 
   constructor(patientId: string, caseId: string) {
@@ -100,6 +103,7 @@ export class EncounterState {
     if (this.resultFor(track, r.questionId)) return;
     const seq = this.record({ kind: 'answer', track, questionId: r.questionId, choice: r.chosen });
     this.data[track].results.push({ ...r, seq });
+    EncounterState.onAnswer?.(track, { ...r, seq });
   }
 
   /** Moves on to the next question (after the explanation). */

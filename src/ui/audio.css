@@ -1,0 +1,78 @@
+/* Sound button + panel (top-right corner). Sizes are in the 1280x720 overlay space (see DomOverlay).
+   The button sits in the 24px margin the encounter / summary screens leave free. */
+
+.dom-overlay.audio-overlay { z-index: 30; }
+
+.audio-overlay button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.audio-btn {
+  position: absolute;
+  left: 1255px;
+  top: 1px;
+  width: 23px;
+  height: 23px;
+  pointer-events: auto;
+  color: #f4f1de !important;
+  background: rgba(16, 20, 31, 0.6) !important;
+  border-radius: 4px;
+  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.audio-btn:hover { opacity: 1; }
+.audio-btn.muted { color: #e76f6f !important; opacity: 0.85; }
+.audio-btn svg { width: 17px; height: 17px; }
+
+.audio-panel {
+  position: absolute;
+  right: 4px;
+  top: 28px;
+  width: 340px;
+  padding: 10px 14px 10px;
+  display: none;
+  pointer-events: auto;
+  font-family: Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  font-size: 16px;
+  color: #f4f1de;
+  background: #161e2e;
+  border: 3px solid #f4f1de;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #1f6f6b, 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.audio-panel.open { display: block; }
+.audio-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.audio-head .flag { color: #e76f6f; }
+.audio-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.audio-row.muted { opacity: 0.45; }
+.audio-row .label { width: 68px; }
+.audio-row .step {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #1c2639 !important;
+  color: #e9c46a !important;
+  text-align: center;
+  font-weight: bold;
+}
+.audio-row .step:hover { background: #2c3a52 !important; }
+.audio-row .bars { display: flex; gap: 2px; }
+.audio-row .seg { width: 11px; height: 16px; border-radius: 2px; background: #2c3a52; }
+.audio-row .seg.on { background: #2a8f89; }
+.audio-row .pct { width: 44px; text-align: right; color: #9fb0c3; font-size: 14px; }
+.audio-panel .mute {
+  margin-top: 6px;
+  padding: 3px 10px !important;
+  border-radius: 4px;
+  background: #1c2639 !important;
+  color: #e9c46a !important;
+}
+.audio-panel .mute:hover { background: #2c3a52 !important; }
+.audio-panel .hint { margin-top: 8px; font-size: 13px; color: #9fb0c3; }

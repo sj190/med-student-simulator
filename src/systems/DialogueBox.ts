@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { settings } from '../content';
+import { dialogueBlip, sfx } from './Audio';
 
 export interface DialogueLine {
   speaker?: string;
@@ -117,6 +118,7 @@ export class DialogueBox {
   }
 
   private select(i: number): void {
+    if (i !== this.selected && this.choiceTexts.length) sfx('menu-move');
     this.selected = i;
     this.choiceTexts.forEach((t, k) => {
       t.setText(`${k === i ? '▶' : ' '} ${this.options[k]}`).setColor(k === i ? '#e9c46a' : '#f4f1de');
@@ -124,6 +126,7 @@ export class DialogueBox {
   }
 
   private pick(i: number): void {
+    sfx('menu-select');
     this.picked = i;
     this.close();
   }
@@ -179,6 +182,7 @@ export class DialogueBox {
     }
     this.index++;
     if (this.index < this.lines.length) {
+      sfx('dialogue-next');
       this.startLine();
     } else {
       this.close();
@@ -195,6 +199,7 @@ export class DialogueBox {
       loop: true,
       callback: () => {
         this.shown++;
+        if (/\S/.test(line.text[this.shown - 1] ?? '')) dialogueBlip(line.speaker);
         this.render();
         if (this.shown >= line.text.length) this.typing?.remove();
       },
