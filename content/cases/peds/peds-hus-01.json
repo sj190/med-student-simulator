@@ -1,0 +1,727 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-hus-01",
+  "status": "draft",
+  "title": "Hemolytic uremic syndrome after a farm visit",
+  "rotation": "peds",
+  "guideline": "IDSA Clinical Practice Guidelines for the Diagnosis and Management of Infectious Diarrhea (2017); ISTH guideline on the treatment of TTP (2020) for the presentation question",
+  "topics": [
+    {
+      "topicId": "hemolytic-uremic-syndrome",
+      "name": "STEC-HUS: hemolytic anemia with schistocytes, low platelets and kidney injury about a week after bloody diarrhea",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemolytic-uremic-syndrome",
+      "name": "Supportive care: careful fluids, red cells for severe anemia, no antibiotics, no antimotility drugs, no routine platelets; dialysis indications",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemolytic-uremic-syndrome",
+      "name": "Shiga toxin: binds Gb3 on endothelium and removes an adenine from 28S rRNA of the 60S subunit",
+      "level": "step1"
+    },
+    {
+      "topicId": "enterohemorrhagic-escherichia-coli",
+      "name": "E. coli O157:H7: cattle reservoir, bloody diarrhea, does not ferment sorbitol; Shiga toxin testing of stool",
+      "level": "step1"
+    },
+    {
+      "topicId": "thrombotic-thrombocytopenic-purpura",
+      "name": "TTP in adults: severe ADAMTS13 deficiency; urgent plasma exchange without waiting for the result; no platelet transfusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "DIC vs thrombotic microangiopathy: prolonged PT/aPTT and low fibrinogen in DIC only",
+      "level": "step1"
+    },
+    {
+      "topicId": "autoimmune-hemolytic-anemia",
+      "name": "Coombs-positive hemolysis with spherocytes vs Coombs-negative fragmentation hemolysis",
+      "level": "step1"
+    },
+    {
+      "topicId": "poststreptococcal-glomerulonephritis",
+      "name": "Edema, hypertension and hematuria without hemolysis or low platelets",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Rising potassium in an anuric child: only dialysis removes it",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-kidney-disease",
+      "name": "Long-term blood pressure, proteinuria and kidney function checks after HUS",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ella Schmidt",
+    "age": 3,
+    "sex": "F",
+    "weightKg": 14,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "Her mother: The diarrhea was finally getting better, and now she's white as a sheet and her pull-up has been dry since last night.",
+    "afterEncounter": "Her mother: She asked for pancakes this morning. We wash hands at the sink every time now, even at Grandma's."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 3-year-old girl is sent to the pediatric emergency department by her pediatrician because she is pale and has barely urinated. Ten days ago the family spent a Saturday at a dairy farm open day, where she fed a calf from a bottle and held young goats, then ate a picnic lunch on the grass. Three days later she had cramping belly pain and watery stools, and by the next day the stools were mostly blood with streaks of mucus, up to 8 a day. Her highest temperature was 37.9°C. An urgent care clinic called it a stomach virus and advised fluids. Her grandmother offered an over-the-counter anti-diarrhea medicine, but her mother did not give it. Since yesterday she has had only 2 loose stools a day, with no blood.",
+      "Since yesterday afternoon she has been unusually pale and tired and wants to be carried everywhere. This morning her eyelids looked puffy. Her overnight pull-up was dry, and she has urinated once in the last 18 hours, a small amount of dark urine.",
+      "She was born at term and has been healthy. Her vaccines are up to date. She has had acetaminophen for the cramps and no other medicines. She goes to a home daycare with 4 other children. Her mother is a dental hygienist and her father works night shifts at a distribution warehouse. Her 6-year-old brother went to the farm too and is well."
+    ],
+    "exam": {
+      "general": "Pale, tired toddler resting on her mother's lap. Whimpers during the exam but answers with a few words.",
+      "heent": "Mild puffiness of both eyelids. Pale conjunctivae. No scleral icterus. Mucous membranes moist.",
+      "cardio": "Fast, regular rhythm. Soft systolic flow murmur at the left sternal border. Capillary refill 2 seconds.",
+      "pulm": "Clear on both sides. No retractions.",
+      "abdomen": "Soft, mildly tender across the lower abdomen. No masses. Liver and spleen not enlarged. Bowel sounds active.",
+      "skin": "Pale. Scattered petechiae on both shins and a few on the upper chest. No purpura or rash.",
+      "extremities": "Warm. No edema.",
+      "neuro": "Irritable but consolable. Follows simple commands. Moves all limbs normally. No focal deficits."
+    },
+    "vitals": {
+      "temp": 37.3,
+      "hr": 136,
+      "bp": "120/76",
+      "rr": 26,
+      "spo2": 99,
+      "weight": 14.2
+    },
+    "findings": [
+      "pallor",
+      "periorbital-edema",
+      "petechiae"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hemolytic-uremic-syndrome",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Ultrasound of the abdomen to look for intussusception",
+          "why": "Intussusception can cause bloody stools in a toddler, but it brings crying spells and a sausage-shaped mass, not pallor, petechiae and almost no urine. Those three findings point to the blood and the kidneys."
+        },
+        {
+          "text": "Stool examination for ova and parasites",
+          "why": "Parasites such as Entamoeba can cause bloody diarrhea, but they do not explain new pallor, petechiae and failing urine output. The urgent question is what is happening in her blood and kidneys."
+        },
+        {
+          "text": "Complete blood count with smear and basic metabolic panel",
+          "correct": true,
+          "why": "Pallor and petechiae suggest anemia and low platelets, and little urine with puffy eyelids suggests kidney injury. A blood count with a smear shows whether there is anemia, low platelets and fragmented red cells; electrolytes, BUN and creatinine show how badly the kidneys are affected and whether potassium is dangerously high. Together they confirm or exclude the problem that matters most after bloody diarrhea in a young child."
+        },
+        {
+          "text": "Percutaneous kidney biopsy",
+          "why": "A biopsy is invasive and is not needed to diagnose the common cause of this picture. With possible low platelets it could also cause serious bleeding."
+        },
+        {
+          "text": "Serum C3 and antistreptolysin O titer",
+          "why": "These look for poststreptococcal glomerulonephritis, which also causes puffy eyelids, high blood pressure and dark urine. It does not cause pallor and petechiae, and the blood count is needed first."
+        }
+      ],
+      "keyPoint": "A child who turns pale, gets petechiae or stops making urine about a week after bloody diarrhea needs a blood count with a smear and kidney function tests right away.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "An IV line is placed. The first results are back, and the resident has added hemolysis labs, coagulation studies and a urinalysis from a bag specimen. A stool sample has gone to the laboratory for culture and Shiga toxin testing."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 16.4,
+              "hgb": 7.4,
+              "hct": 22,
+              "mcv": 86,
+              "plt": 41
+            }
+          },
+          {
+            "title": "Peripheral smear and reticulocytes",
+            "values": {
+              "smear": "Many schistocytes (fragmented and helmet-shaped red cells), polychromasia, few platelets. No blasts. No spherocytes.",
+              "retic": 5.8
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 2140,
+              "haptoglobin": 6,
+              "tbili": 2.3,
+              "dbili": 0.3,
+              "dat": "Negative"
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 5.4,
+              "cl": 101,
+              "hco3": 17,
+              "bun": 58,
+              "cr": 1.9,
+              "glu": 96,
+              "ca": 8.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 6.9
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.8,
+              "inr": 1.1,
+              "ptt": 31,
+              "fibrinogen": 310
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark amber, cloudy",
+              "ua-sg": 1.018,
+              "ua-ph": 6,
+              "ua-protein": "2+",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Trace",
+              "ua-blood": "3+",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "2-5/hpf",
+              "ua-rbc": "10-20/hpf",
+              "ua-casts": "Granular casts"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "periorbital-edema",
+          "petechiae",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hemolytic-uremic-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Disseminated intravascular coagulation",
+          "why": "DIC also gives low platelets and fragmented red cells, but it uses up clotting factors as well, so the PT and aPTT are prolonged and fibrinogen is low. Hers are normal, and she is not septic or in shock."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "why": "TTP causes the same kind of red cell fragmentation and low platelets, but it comes from a severe lack of the enzyme ADAMTS13, is rare in toddlers and is not set off by bloody diarrhea. Kidney injury in TTP is usually milder than hers."
+        },
+        {
+          "text": "Autoimmune hemolytic anemia",
+          "why": "Antibody-mediated hemolysis gives a positive direct Coombs test and spherocytes on the smear, with normal platelets and kidneys. Her Coombs test is negative and the smear shows fragments."
+        },
+        {
+          "text": "Hemolytic uremic syndrome",
+          "correct": true,
+          "why": "She has all three parts: hemolytic anemia from red cells torn in small vessels (hemoglobin 7.4, schistocytes, high LDH, very low haptoglobin, negative Coombs test), low platelets (41,000) and acute kidney injury (creatinine 1.9, nearly no urine). It began about a week after bloody diarrhea that followed close contact with calves, the main reservoir of Shiga toxin-producing E. coli. Normal clotting times fit, because the clots form in small vessels without using up clotting factors."
+        },
+        {
+          "text": "Poststreptococcal glomerulonephritis",
+          "why": "It causes puffy eyelids, high blood pressure, dark urine and kidney injury 1-3 weeks after a strep throat or skin infection. It does not cause hemolysis with schistocytes or low platelets, and her illness began with bloody diarrhea."
+        }
+      ],
+      "keyPoint": "HUS = microangiopathic hemolytic anemia (schistocytes, high LDH, low haptoglobin, Coombs negative) + low platelets + acute kidney injury. In children it usually follows bloody diarrhea from Shiga toxin-producing E. coli by 5-10 days.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 7",
+        "text": [
+          "She is admitted to the pediatric intensive care unit and pediatric nephrology is consulted. A kidney ultrasound has been done. The stool PCR is positive for the Shiga toxin 2 gene; the culture is still growing. She has made 18 mL of urine in 6 hours.",
+          "Her mother asks what else can be done to help her get better."
+        ],
+        "vitals": {
+          "hr": 138,
+          "bp": "122/78"
+        },
+        "labs": [
+          {
+            "title": "Stool",
+            "values": {
+              "stool-cx": "Shiga toxin 2 gene detected by PCR. Culture pending."
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-renal",
+            "result": "Both kidneys normal in size with diffusely increased cortical echogenicity. No hydronephrosis. Bladder nearly empty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-supportive-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hemolytic-uremic-syndrome",
+      "ask": "Which of the following is the most appropriate management at this time?",
+      "options": [
+        {
+          "text": "Supportive care with careful fluid and electrolyte management",
+          "correct": true,
+          "why": "There is no treatment that removes Shiga toxin, so care is supportive. She is not dry (moist mouth, puffy eyelids, high blood pressure) and is making almost no urine, so fluids replace insensible losses (about 400 mL per m² of body surface a day, roughly 250 mL for her) plus urine and stool output. She is weighed twice a day; electrolytes, blood count and creatinine are checked at least daily; packed red cells are given if hemoglobin falls under about 7 g/dL or she has symptoms; blood pressure is treated; NSAIDs and other kidney toxins are avoided; and dialysis is started if needed. (Generous IV fluids earlier in the diarrhea, before kidney injury, can lessen kidney damage, but now they would cause overload.)"
+        },
+        {
+          "text": "Oral trimethoprim-sulfamethoxazole to clear the organism",
+          "why": "Antibiotics are not recommended for Shiga toxin-producing E. coli. Trimethoprim-sulfamethoxazole and fluoroquinolones stress the bacteria into releasing more toxin and have been linked to a higher risk of HUS, and once HUS has started no antibiotic shortens it.",
+          "harmful": true
+        },
+        {
+          "text": "Loperamide to slow the remaining diarrhea",
+          "why": "Antimotility drugs keep the toxin in contact with the gut wall for longer and are linked to more HUS and more neurologic complications. They are not used in young children or in bloody diarrhea.",
+          "harmful": true
+        },
+        {
+          "text": "Platelet transfusion to keep the count above 50,000/µL",
+          "why": "Platelets are not given just to raise the count in HUS, because new platelets can be used up in more small-vessel clots. They are given only for serious bleeding or right before a procedure such as placing a dialysis catheter.",
+          "harmful": true
+        },
+        {
+          "text": "Daily plasma exchange until the platelet count recovers",
+          "why": "Plasma exchange is the main treatment for TTP, where it replaces the missing ADAMTS13. In children with Shiga toxin HUS it has not been shown to help, and it needs a large central line and exposes her to large amounts of donor plasma."
+        }
+      ],
+      "keyPoint": "STEC-HUS is treated with supportive care: careful fluids, red cells for severe anemia, blood pressure control and dialysis if needed. No antibiotics, no antimotility drugs, and no platelets unless she bleeds or needs a procedure.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "The team explained to her mother why antibiotics and anti-diarrhea medicines are avoided. Her fluids are limited to insensible losses plus output. The stool culture has grown E. coli O157:H7. This morning her hemoglobin fell to 6.6 g/dL and she received 10 mL/kg of packed red cells slowly over 4 hours. She has made 30 mL of urine overnight.",
+          "The resident asks you how this toxin damages the kidney when the bacteria themselves stay in the gut."
+        ],
+        "vitals": {
+          "hr": 140,
+          "bp": "124/80"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count (before transfusion)",
+            "values": {
+              "wbc": 15.1,
+              "hgb": 6.6,
+              "hct": 20,
+              "plt": 29
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 132,
+              "k": 5.7,
+              "cl": 100,
+              "hco3": 16,
+              "bun": 76,
+              "cr": 2.6,
+              "glu": 94,
+              "ca": 8.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Stool",
+            "values": {
+              "stool-cx": "Escherichia coli O157:H7 isolated. Shiga toxin 2 detected."
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "periorbital-edema",
+          "petechiae",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-toxin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hemolytic-uremic-syndrome",
+      "ask": "The toxin travels in the blood and enters glomerular endothelial cells after binding a glycolipid receptor (Gb3) on their surface. Which of the following best describes its action inside these cells?",
+      "options": [
+        {
+          "text": "ADP-ribosylation of elongation factor 2",
+          "why": "This also stops protein synthesis, but it is how diphtheria toxin and Pseudomonas exotoxin A work. Shiga toxin acts on the ribosome itself."
+        },
+        {
+          "text": "ADP-ribosylation of a Gs protein that keeps adenylate cyclase on",
+          "why": "This is cholera toxin and the heat-labile toxin of enterotoxigenic E. coli. The rise in cAMP pumps chloride and water into the gut and causes watery diarrhea, not endothelial death."
+        },
+        {
+          "text": "Activation of guanylate cyclase that raises cGMP",
+          "why": "This is the heat-stable toxin of enterotoxigenic E. coli, a cause of watery traveler's diarrhea. It does not kill cells."
+        },
+        {
+          "text": "Cleavage of SNARE proteins needed for neurotransmitter release",
+          "why": "This is how botulinum and tetanus toxins work, blocking release of acetylcholine or inhibitory neurotransmitters."
+        },
+        {
+          "text": "Removal of an adenine from 28S rRNA in the 60S ribosomal subunit",
+          "correct": true,
+          "why": "Shiga toxin is an AB5 toxin. The B subunits bind Gb3, which is plentiful on glomerular endothelium (and in the gut and brain). The A subunit cuts one adenine off the 28S rRNA of the 60S subunit, so the ribosome can no longer take up aminoacyl-tRNA and protein synthesis stops. The injured endothelium becomes sticky and prothrombotic: platelet-fibrin clots form in glomerular capillaries, use up platelets and tear passing red cells into schistocytes."
+        }
+      ],
+      "keyPoint": "Shiga toxin (and Shiga-like toxin of E. coli) binds Gb3 and inactivates the 60S ribosomal subunit by removing an adenine from 28S rRNA. Endothelial injury then causes platelet-fibrin microthrombi, mostly in the kidney.",
+      "reveal": {
+        "time": "1 day later",
+        "at": "Day 3",
+        "text": [
+          "She has made 20 mL of urine in the last 24 hours. A dose of intravenous furosemide 2 hours ago produced no urine. She has gained 1.1 kg since admission, her eyelids and ankles are swollen, and she is breathing faster with fine crackles at both lung bases. She now needs oxygen to keep her saturation above 94%. Her hemoglobin is drifting down again with ongoing hemolysis. She is more irritable but awake and knows her mother.",
+          "The chest X-ray shows mild pulmonary vascular congestion and small effusions on both sides."
+        ],
+        "vitals": {
+          "hr": 148,
+          "bp": "134/88",
+          "rr": 34,
+          "spo2": 95,
+          "o2": "1 L nasal cannula",
+          "weight": 15.3
+        },
+        "exam": {
+          "pulm": "Fine crackles at both bases. Mild subcostal retractions.",
+          "extremities": "1+ pitting edema at both ankles.",
+          "neuro": "Irritable but awake, recognizes her mother. No seizures. No focal deficits."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 129,
+              "k": 6.2,
+              "cl": 97,
+              "hco3": 13,
+              "bun": 108,
+              "cr": 3.8,
+              "glu": 92,
+              "ca": 7.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 8.4
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "hgb": 8.4,
+              "hct": 25,
+              "plt": 24
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Mild pulmonary vascular congestion. Small bilateral pleural effusions. Normal heart size. No consolidation."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 148. Normal intervals and QRS width. T waves normal. No arrhythmia."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "periorbital-edema",
+          "leg-edema",
+          "petechiae",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-dialysis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hemolytic-uremic-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "A 20 mL/kg bolus of 0.9% saline to restart urine flow",
+          "why": "Her kidneys are injured, not underfilled: she is already overloaded, with fluid in her lungs. More fluid would worsen her breathing and blood pressure.",
+          "harmful": true
+        },
+        {
+          "text": "Start dialysis to remove fluid, potassium and urea",
+          "correct": true,
+          "why": "She has had almost no urine for over a day despite furosemide, is about 8% over her admission weight with fluid in her lungs and a new oxygen need, and her potassium (6.2), BUN (108) and acidosis are all getting worse. Each of these is a reason to start dialysis. In a small child peritoneal dialysis is often used; hemodialysis or continuous kidney replacement therapy is the alternative. While it is being set up, potassium can be shifted into cells for a few hours, but with no urine only dialysis removes potassium and fluid. About half of children with STEC-HUS need dialysis, and most recover kidney function."
+        },
+        {
+          "text": "A continuous furosemide infusion, with labs rechecked in the morning",
+          "why": "A loop diuretic only works if the kidneys can respond. A full dose just produced no urine, and waiting until morning leaves her with fluid in her lungs and a rising potassium."
+        },
+        {
+          "text": "Therapeutic plasma exchange",
+          "why": "Plasma exchange treats TTP and some forms of atypical HUS. It does not help Shiga toxin HUS in children, and it cannot remove fluid or potassium the way dialysis does."
+        },
+        {
+          "text": "Eculizumab, a complement C5 inhibitor",
+          "why": "Eculizumab is the treatment for atypical (complement-mediated) HUS. It is not standard for Shiga toxin HUS, and it would not fix her fluid overload and high potassium today."
+        }
+      ],
+      "keyPoint": "Start dialysis in HUS for oliguria or anuria with fluid overload that does not respond to diuretics, rising potassium, worsening acidosis or uremia. Do not give more fluid to an overloaded child with failing kidneys.",
+      "reveal": {
+        "time": "9 days later",
+        "at": "Day 12",
+        "text": [
+          "After a platelet transfusion just before the procedure, the surgeons placed a peritoneal dialysis catheter on day 3, and peritoneal dialysis removed the extra fluid over the next 2 days. She came off oxygen on day 5. She needed one more red cell transfusion. Her platelets started to rise on day 7, her urine output picked up on day 8, and dialysis was stopped on day 10. The catheter was removed yesterday.",
+          "She is eating, playing in the ward playroom and asking to go home."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 108,
+          "bp": "108/66",
+          "rr": 22,
+          "spo2": 99,
+          "o2": "room air",
+          "weight": 14.1
+        },
+        "exam": {
+          "general": "Playful, chatting with her mother.",
+          "heent": "No eyelid swelling. Conjunctivae slightly pale.",
+          "pulm": "Clear on both sides. No retractions.",
+          "abdomen": "Soft, not tender. Small dressing over the former catheter site.",
+          "skin": "No petechiae.",
+          "extremities": "No edema.",
+          "neuro": "Alert and playful. No focal deficits."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.4,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 21,
+              "cr": 0.8,
+              "glu": 90,
+              "ca": 9.2
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.9,
+              "hgb": 9.1,
+              "hct": 28,
+              "plt": 268
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 410
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-protein": "1+",
+              "ua-blood": "1+"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-follow-up",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-kidney-disease",
+      "ask": "She is ready for discharge. Which of the following is the most appropriate plan for her kidney follow-up?",
+      "options": [
+        {
+          "text": "No kidney follow-up once her creatinine returns to normal",
+          "why": "A normal creatinine does not rule out lasting damage. A quarter or more of children who needed dialysis for HUS later have high blood pressure, protein in the urine or reduced kidney function, sometimes years later."
+        },
+        {
+          "text": "Kidney biopsy before discharge to grade any scarring",
+          "why": "A biopsy would not change her care and carries bleeding risk. Blood pressure, urine protein and creatinine track her recovery well enough."
+        },
+        {
+          "text": "Blood pressure, urine protein and creatinine checks for years",
+          "correct": true,
+          "why": "Her creatinine (0.8) is still above normal for her age and she has some protein in her urine. After HUS, especially when dialysis was needed, children are checked often in the first months and then at least yearly for many years: blood pressure, urine protein and creatinine. Persistent protein or high blood pressure is treated, often with an ACE inhibitor, to protect the kidneys."
+        },
+        {
+          "text": "Monthly ADAMTS13 activity to watch for a relapse",
+          "why": "ADAMTS13 is the enzyme missing in TTP. Shiga toxin HUS is a one-time illness that rarely recurs, so this test has no role in her follow-up."
+        },
+        {
+          "text": "Daily oral prednisone for 3 months to prevent a relapse",
+          "why": "Steroids do not treat or prevent Shiga toxin HUS. They would only add side effects such as high blood pressure, infection risk and slower growth."
+        }
+      ],
+      "keyPoint": "After STEC-HUS, especially if dialysis was needed, check blood pressure, urine protein and creatinine regularly for years: some children develop hypertension, proteinuria or chronic kidney disease later.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "At the nephrology clinic her creatinine is 0.5 mg/dL, hemoglobin 11.8 g/dL and platelets 310,000/µL. Her urine shows only a trace of protein and her blood pressure is normal. She will be seen again in 3 months and then every year.",
+          "She went back to daycare after two stool cultures in a row were negative. Her mother says the family now washes hands with soap and water after touching animals, and the daycare has added a handwashing step after the class pets. Her brother stayed well."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 104,
+          "bp": "102/64",
+          "rr": 22,
+          "weight": 14.4
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ella to Dr. Nwosu: a 3-year-old who fed calves at a farm, had bloody diarrhea, then turned pale with schistocytes, low platelets and failing kidneys; supportive care without antibiotics, peritoneal dialysis on day 3, and recovery with follow-up for her kidneys.",
+    "questions": [
+      {
+        "id": "p1-ttp-adult",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "thrombotic-thrombocytopenic-purpura",
+        "lead": "Now an adult with a smear that looks just like hers.",
+        "ask": "A 38-year-old woman is brought in by her sister after 2 days of headache and spells of confusion. She has had no diarrhea. Temperature is 38.2°C and there are petechiae on her legs. Hemoglobin is 8.1 g/dL, platelets 12,000/µL, and the smear shows many schistocytes. LDH is high, haptoglobin is undetectable, the direct Coombs test is negative, PT and aPTT are normal, and creatinine is 1.3 mg/dL. Blood has been sent for ADAMTS13 activity. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Platelet transfusion to raise the count above 50,000/µL",
+            "why": "Transfused platelets can be pulled into more von Willebrand factor-platelet clots and have been linked to strokes and heart attacks in TTP. They are kept for life-threatening bleeding.",
+            "harmful": true
+          },
+          {
+            "text": "Urgent plasma exchange with glucocorticoids",
+            "correct": true,
+            "why": "This is acquired TTP until proven otherwise: hemolysis with schistocytes, very low platelets, confusion and fever, with normal clotting times. Plasma exchange removes the antibody against ADAMTS13 and replaces the enzyme; glucocorticoids suppress the antibody. Current guidance also adds caplacizumab (which blocks von Willebrand factor from binding platelets) and often rituximab. Untreated TTP is usually fatal, so treatment starts on clinical suspicion, before the ADAMTS13 result returns."
+          },
+          {
+            "text": "Wait for the ADAMTS13 result before starting treatment",
+            "why": "The result can take days, and untreated TTP can kill within that time. A level under 10% confirms the diagnosis later, but plasma exchange starts as soon as TTP is suspected."
+          },
+          {
+            "text": "Intravenous immune globulin",
+            "why": "IVIG is a treatment for immune thrombocytopenia, which causes low platelets without hemolysis, schistocytes, fever or confusion. It does not replace ADAMTS13."
+          },
+          {
+            "text": "Emergency splenectomy",
+            "why": "Splenectomy is a later option for chronic ITP that does not respond to medicines. It is not a first-line treatment for TTP, and surgery with platelets of 12,000 is dangerous."
+          }
+        ],
+        "keyPoint": "TTP: severe ADAMTS13 deficiency (usually an autoantibody) leaves large von Willebrand factor multimers that build platelet clots. Start plasma exchange and glucocorticoids on suspicion; avoid platelet transfusion."
+      },
+      {
+        "id": "p2-dic-labs",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "disseminated-intravascular-coagulation",
+        "lead": "Her PT and aPTT were normal. Why does that matter?",
+        "ask": "If Ella's low platelets and schistocytes had instead been caused by disseminated intravascular coagulation from sepsis, which of the following results would you most expect?",
+        "options": [
+          {
+            "text": "Positive direct antiglobulin (Coombs) test",
+            "why": "A positive Coombs test means antibodies on red cells, as in autoimmune hemolytic anemia. DIC destroys red cells mechanically, so the Coombs test is negative."
+          },
+          {
+            "text": "ADAMTS13 activity below 10%",
+            "why": "A level this low is the hallmark of TTP. In DIC and HUS ADAMTS13 may be mildly reduced but not to this degree."
+          },
+          {
+            "text": "Normal LDH and haptoglobin",
+            "why": "Red cells are fragmented in DIC as well, so LDH rises and haptoglobin falls, as they did in Ella."
+          },
+          {
+            "text": "Prolonged PT and aPTT with a low fibrinogen",
+            "correct": true,
+            "why": "In DIC, widespread activation of the clotting cascade (for example by tissue factor in sepsis) uses up clotting factors and fibrinogen as well as platelets, so the PT and aPTT lengthen, fibrinogen falls and D-dimer rises. In HUS and TTP the clots in small vessels are made mostly of platelets, so clotting times and fibrinogen stay near normal."
+          },
+          {
+            "text": "Large platelets with an otherwise normal blood count",
+            "why": "Large platelets with no other abnormality suggest immune thrombocytopenia, where the marrow is making young platelets quickly. DIC affects clotting factors and red cells too."
+          }
+        ],
+        "keyPoint": "Schistocytes + low platelets: normal PT/aPTT and fibrinogen point to a thrombotic microangiopathy (HUS, TTP); prolonged PT/aPTT with low fibrinogen and high D-dimer point to DIC."
+      },
+      {
+        "id": "p3-sorbitol",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "enterohemorrhagic-escherichia-coli",
+        "lead": "Last one, from the microbiology lab.",
+        "ask": "The laboratory picked out the O157:H7 strain from the harmless E. coli in her stool by plating it on a special agar. Which of the following properties of this strain does that agar rely on?",
+        "options": [
+          {
+            "text": "It does not ferment sorbitol",
+            "correct": true,
+            "why": "Most E. coli ferment sorbitol, but O157:H7 does not, so on sorbitol-MacConkey agar its colonies stay colorless while the others turn pink. Labs now also test stool directly for Shiga toxin or its genes, which also catches Shiga toxin-producing strains other than O157."
+          },
+          {
+            "text": "It does not ferment lactose",
+            "why": "E. coli, including O157:H7, ferments lactose and forms pink colonies on ordinary MacConkey agar. Lactose non-fermenters among gut pathogens include Salmonella and Shigella."
+          },
+          {
+            "text": "It produces hydrogen sulfide",
+            "why": "Hydrogen sulfide production (black colonies) is a feature of Salmonella, not E. coli."
+          },
+          {
+            "text": "It grows best at 42°C in low oxygen",
+            "why": "This describes Campylobacter jejuni, another cause of bloody diarrhea from undercooked poultry, which is also linked to Guillain-Barre syndrome."
+          },
+          {
+            "text": "It is oxidase positive",
+            "why": "E. coli and the other Enterobacterales are oxidase negative. Oxidase-positive gram-negative rods include Pseudomonas, Vibrio and Campylobacter."
+          }
+        ],
+        "keyPoint": "E. coli O157:H7 does not ferment sorbitol (colorless on sorbitol-MacConkey agar), unlike most E. coli. Its reservoir is cattle; it spreads through undercooked ground beef, unpasteurized milk or juice, produce and animal contact."
+      }
+    ]
+  }
+}

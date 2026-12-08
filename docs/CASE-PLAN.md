@@ -102,7 +102,7 @@ Hair styles: short, long, bun, buzz.
 | psych-lithium-01 | lithium-toxicity | Tremor and ataxia after a new thiazide and NSAID | Mrs. Sandra Okafor, 57 F, #5c3a21, short #141414 | reviewed |
 | psych-panic-01 | panic-disorder | ED chest pain with normal work-up; SSRI + CBT | Ms. Laura Jimenez, 29 F, #c68642, long #2b1a10 | reviewed |
 | psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | reviewed |
-| psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | planned |
+| psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | reviewed |
 | psych-bulimia-01 | bulimia-nervosa | Purging with hypokalemia and alkalosis | Ms. Hannah Kessler, 20 F, #ffdbac, long #6b4a2f | planned |
 | psych-conversion-01 | conversion-disorder, somatic-symptom-disorder, factitious-disorder | Sudden leg weakness with inconsistent exam | Ms. Yesenia Flores, 32 F, #c68642, long #141414 | planned |
 | psych-oud-01 | opioid-use-disorder, opioid-withdrawal, opioid-overdose | Withdrawal on the ward; buprenorphine; naloxone | Mr. Kyle Brandt, 31 M, #ffdbac, buzz #6b4a2f | planned |
@@ -130,7 +130,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-alzheimer-01 | alzheimer-disease, vascular-dementia | Memory loss; reversible causes; cholinesterase inhibitor | Mrs. Beatrice Holloway, 78 F, #ffdbac, bun #e8e8e8 | reviewed |
 | neuro-nph-01 | normal-pressure-hydrocephalus | Gait, urine, memory; large-volume tap test | Mr. Ernesto Vega, 74 M, #e0ac69, short #e8e8e8 | reviewed |
 | neuro-iih-01 | idiopathic-intracranial-hypertension, abducens-nerve-palsy | Headache, papilledema, CN VI palsy; acetazolamide | Ms. Tiffany Morgan, 27 F, #8d5524, long #141414 | reviewed |
-| neuro-migraine-01 | migraine, cluster-headache | Migraine with aura; triptans; estrogen and aura | Ms. Leah Rosen, 30 F, #ffdbac, long #6b4a2f | planned |
+| neuro-migraine-01 | migraine, cluster-headache | Migraine with aura; triptans; estrogen and aura | Ms. Leah Rosen, 30 F, #ffdbac, long #6b4a2f | reviewed |
 | neuro-tia-01 | transient-ischemic-attack, amaurosis-fugax | Transient monocular loss + hand weakness; carotid work-up | Mr. Clifford Barnes, 72 M, #8d5524, short #9a9a9a | planned |
 | neuro-bell-01 | bell-palsy | Whole-face weakness vs stroke; steroids; eye care | Mr. Takeshi Mori, 52 M, #f1c27d, short #141414 | planned |
 | neuro-als-01 | amyotrophic-lateral-sclerosis, cervical-spondylotic-myelopathy | Upper + lower motor neuron signs; riluzole | Mr. Dennis Kowal, 61 M, #ffdbac, short #6b4a2f | planned |
@@ -150,7 +150,7 @@ Hair styles: short, long, bun, buzz.
 | peds-sickle-01 | sickle-cell-disease, acute-chest-syndrome, asplenia | Fever and chest pain in a child with sickle cell | Malik Johnson, 7 M, #5c3a21, buzz #141414 | reviewed |
 | peds-itp-01 | immune-thrombocytopenia, acute-lymphoblastic-leukemia | Petechiae after a virus; when to treat | Sofia Marino, 4 F, #f1c27d, long #6b4a2f | reviewed |
 | peds-neonatal-fever-01 | neonatal-sepsis, bacterial-meningitis, group-b-streptococcus-in-pregnancy | Febrile 3-week-old: full work-up and empiric antibiotics | Isaac Levi, 3 weeks (age 0), M, #ffdbac, short #6b4a2f | reviewed |
-| peds-hus-01 | hemolytic-uremic-syndrome, thrombotic-thrombocytopenic-purpura | Bloody diarrhea, then kidney injury; no antibiotics | Ella Schmidt, 3 F, #ffdbac, long #d8b45a | planned |
+| peds-hus-01 | hemolytic-uremic-syndrome, thrombotic-thrombocytopenic-purpura | Bloody diarrhea, then kidney injury; no antibiotics | Ella Schmidt, 3 F, #ffdbac, long #d8b45a | reviewed |
 | peds-cf-01 | cystic-fibrosis | Recurrent chest infections and poor growth; sweat chloride | Liam O'Brien, 2 M, #ffdbac, short #a8461e | planned |
 | peds-asthma-01 | asthma | School-age asthma attack; steroids; controller therapy | Zara Ahmed, 8 F, #a8723f, long #141414 | planned |
 | peds-croup-01 | croup, epiglottitis | Barky cough and stridor; dexamethasone, nebulized epinephrine | Oliver Novak, 2 M, #ffdbac, short #d8b45a | reviewed |
