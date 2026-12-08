@@ -107,3 +107,9 @@ beds show "case coming soon" patients. Pools are filled in batches later (see `d
 
 Add the id to `content/floors/elevator.json` (the order is the order in the elevator menu, top to
 bottom), run `npm run maps` and `npm run validate`, then ride the elevator there in the browser.
+
+## Looking at a floor without the game
+
+`node scripts/render-map.mjs <id> <out.png> [scale]` draws the whole map to a PNG (red boxes = beds,
+yellow = attending, green = start, blue = elevator and arrival spot). Use a folder outside the repo
+for the output.
