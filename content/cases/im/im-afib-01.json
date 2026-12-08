@@ -1,0 +1,645 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-afib-01",
+  "status": "draft",
+  "title": "Atrial fibrillation with rapid ventricular response after running out of metoprolol",
+  "rotation": "im",
+  "guideline": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation",
+  "topics": [
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "AF with rapid ventricular response: ECG diagnosis; stable vs unstable (rate control vs synchronized cardioversion)",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Rate control choice: beta-blocker, not diltiazem or verapamil, when the ejection fraction is under 40%",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Workup of new AF: TSH, electrolytes, blood count, kidney and liver function, transthoracic echocardiogram",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "CHA2DS2-VASc and choosing a DOAC over warfarin",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "48-hour rule: 3 weeks of anticoagulation or TEE before cardioversion, at least 4 weeks after",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Bleeding risk: anticoagulant alone in stable coronary disease, stop aspirin and NSAIDs",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Mechanisms: factor Xa inhibitors, dabigatran, heparin, warfarin, P2Y12 blockers; reversal agents",
+      "level": "step1"
+    },
+    {
+      "topicId": "calcium-channel-blockers",
+      "name": "Nondihydropyridine calcium channel blockers are negative inotropes",
+      "level": "step1"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Hyperthyroidism as a cause of new AF (check TSH)",
+      "level": "step2"
+    },
+    {
+      "topicId": "rheumatic-heart-disease",
+      "name": "Warfarin, not a DOAC, for AF with moderate to severe rheumatic mitral stenosis or a mechanical valve",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-limb-ischemia",
+      "name": "Embolic acute limb ischemia from AF: heparin and emergency revascularization",
+      "level": "step2"
+    },
+    {
+      "topicId": "wolff-parkinson-white-syndrome",
+      "name": "Pre-excited AF (WPW): avoid AV-nodal blockers, give procainamide",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Evelyn Marsh",
+    "age": 74,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "bun",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "My heart has been racing and skipping since Thursday. Today I had to stop in the middle of a piano lesson, and I never stop a lesson.",
+    "afterEncounter": "It feels so quiet in my chest now. I've set a reminder on my phone for every refill."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 74-year-old woman is brought to the emergency department by her daughter after 4 days of a fast, fluttering heartbeat, tiredness and breathlessness when she climbs stairs. It began the evening after she ran out of her metoprolol; the refill was delayed at the pharmacy and she has not taken it since. She is a retired music teacher who still gives piano lessons at home, and this afternoon she had to stop halfway through a lesson to catch her breath. She has had no chest pain, fainting, weakness or trouble speaking.",
+      "Three years ago she had an anterior myocardial infarction treated with a coronary stent, which left her with heart failure with reduced ejection fraction (35% on her last echocardiogram). She also has hypertension and osteoarthritis of both knees. Her medicines are metoprolol succinate, sacubitril-valsartan, spironolactone, dapagliflozin, atorvastatin and aspirin 81 mg daily, and she takes ibuprofen most days for her knees. She does not have diabetes; dapagliflozin was started for her heart failure. She has never had a stroke or a serious bleed. She has a glass of wine on Sundays and has never smoked. An ECG at her cardiology visit 6 months ago showed sinus rhythm."
+    ],
+    "exam": {
+      "general": "Alert and oriented, a little anxious. Speaks in full sentences.",
+      "heent": "Moist mucous membranes. Thyroid not enlarged. No exophthalmos.",
+      "cardio": "Irregularly irregular rhythm, apical rate about 145. The radial pulse is slower than the apical rate (pulse deficit). S1 varies in loudness. Soft holosystolic murmur at the apex. Jugular venous pressure 7 cm.",
+      "pulm": "Clear to auscultation on both sides. No crackles.",
+      "extremities": "Warm, with no edema. Radial and pedal pulses present.",
+      "skin": "Several flat purple bruises on the backs of both forearms and a few on both shins. She says she has bruised easily since starting aspirin.",
+      "neuro": "No focal deficits. Speech normal."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 146,
+      "bp": "124/78",
+      "rr": 20,
+      "spo2": 95,
+      "weight": 68
+    },
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Irregularly irregular narrow-complex rhythm, ventricular rate about 146. No discernible P waves; fine, chaotic undulation of the baseline. QRS 90 ms. Q waves in V1-V3, unchanged from 6 months ago. No acute ST elevation or depression."
+      }
+    ],
+    "findings": [
+      "iv-line",
+      "ecchymoses"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-ecg-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Atrial flutter with variable block",
+          "why": "Flutter shows regular sawtooth flutter waves at about 300 per minute, best seen in II, III, aVF and V1. Variable block can make the ventricular rhythm irregular, but there are organized flutter waves. Her baseline is chaotic, with no organized atrial activity."
+        },
+        {
+          "text": "Multifocal atrial tachycardia",
+          "why": "MAT is irregular too, but every beat has a visible P wave, with at least three different P-wave shapes. It is typically seen in severe lung disease such as a COPD flare. She has no P waves at all."
+        },
+        {
+          "text": "Sinus tachycardia with frequent premature atrial contractions",
+          "why": "Early atrial beats make a sinus rhythm look irregular, but P waves are still visible before each QRS, and the underlying sinus beats are regular. Her ECG has no P waves."
+        },
+        {
+          "text": "Atrial fibrillation with rapid ventricular response",
+          "correct": true,
+          "why": "An irregularly irregular narrow-complex rhythm with no P waves and a chaotic baseline is atrial fibrillation. The ventricular rate over 100 makes it 'rapid ventricular response'. The pulse deficit fits: some beats come so early that the ventricle has not filled enough to make a pulse at the wrist. A likely trigger is stopping her beta-blocker suddenly."
+        },
+        {
+          "text": "Atrioventricular nodal reentrant tachycardia",
+          "why": "AVNRT starts and stops abruptly and is regular, usually at 150-250 per minute, with P waves hidden in or just after the QRS. Her rhythm is irregular."
+        }
+      ],
+      "keyPoint": "Irregularly irregular, narrow QRS, no P waves = atrial fibrillation; a ventricular rate over 100 is rapid ventricular response.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Arrival",
+        "text": [
+          "She is placed on a cardiac monitor. A repeat blood pressure is the same, she has no chest pain, her lungs are still clear and she is thinking clearly."
+        ],
+        "tests": [
+          {
+            "id": "tele",
+            "result": "Atrial fibrillation, ventricular rate 138-152. No pauses or wide-complex beats."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-rate-control",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Synchronized electrical cardioversion",
+          "harmful": true,
+          "why": "Immediate synchronized cardioversion is for AF that is causing instability: low blood pressure, ischemic chest pain, acute pulmonary edema or confusion. Then it is done right away whatever the duration. She is stable, and her AF has lasted about 4 days without anticoagulation, so restoring sinus rhythm now could push a left atrial clot to the brain."
+        },
+        {
+          "text": "Intravenous diltiazem",
+          "harmful": true,
+          "why": "Diltiazem and verapamil slow the AV node well, but they also weaken the heart muscle's contraction. With an ejection fraction under 40% they can tip her into acute heart failure or shock, and the guideline advises against them. In a patient with a normal ejection fraction, diltiazem would be a good choice."
+        },
+        {
+          "text": "Intravenous metoprolol",
+          "correct": true,
+          "why": "She is stable (normal blood pressure, no chest pain, clear lungs, clear thinking), so the goal is to slow the ventricular rate. With an ejection fraction of 35%, a beta-blocker is the drug of choice: it slows conduction through the AV node, and she takes one for her heart failure anyway (stopping it suddenly probably triggered this episode). Give 2.5-5 mg IV over 2 minutes, repeated every 5 minutes if needed, then restart her oral beta-blocker. Aim first for a resting rate under about 110."
+        },
+        {
+          "text": "Intravenous adenosine",
+          "why": "Adenosine blocks the AV node for a few seconds. It ends reentrant tachycardias that use the AV node, but AF comes from the atria themselves, so the fast rate returns within seconds. It can help reveal hidden flutter waves, but it does not treat AF."
+        },
+        {
+          "text": "Intravenous amiodarone",
+          "why": "Amiodarone slows the rate but can also convert AF to sinus rhythm. Her AF has lasted about 4 days and she is not anticoagulated, so a conversion could dislodge a clot. It is kept for patients in whom beta-blockers or calcium channel blockers fail or cannot be used, such as decompensated heart failure with low blood pressure."
+        }
+      ],
+      "keyPoint": "AF with rapid ventricular response: unstable (hypotension, ischemic chest pain, pulmonary edema, altered mental status) = synchronized cardioversion now. Stable = rate control with a beta-blocker or diltiazem/verapamil, but never diltiazem or verapamil when the ejection fraction is under 40%.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "She received metoprolol 5 mg IV twice, 5 minutes apart, and her home metoprolol succinate was restarted by mouth. Her heart rate is now 98-108 and she says the pounding has eased. The first blood results are back."
+        ],
+        "vitals": {
+          "hr": 104,
+          "bp": "118/74",
+          "rr": 18,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.6,
+              "cl": 103,
+              "hco3": 24,
+              "bun": 20,
+              "cr": 0.9,
+              "egfr": 67,
+              "glu": 104,
+              "ca": 9.3,
+              "mg": 2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.4,
+              "hgb": 12.6,
+              "hct": 38,
+              "plt": 228
+            }
+          },
+          {
+            "title": "Liver tests",
+            "values": {
+              "ast": 22,
+              "alt": 18,
+              "alb": 3.9
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.3,
+              "inr": 1,
+              "ptt": 31
+            }
+          },
+          {
+            "title": "Cardiac markers",
+            "values": {
+              "trop": 0.02,
+              "bnp": 640
+            }
+          }
+        ],
+        "exam": {
+          "general": "Calmer. Resting comfortably.",
+          "cardio": "Irregularly irregular rhythm, rate about 104. Smaller pulse deficit."
+        },
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-new-af-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following tests is recommended for every patient with newly diagnosed atrial fibrillation?",
+      "options": [
+        {
+          "text": "Serum thyroid-stimulating hormone",
+          "correct": true,
+          "why": "Hyperthyroidism is a common, treatable and easily missed cause of AF, and older adults may have few other signs of it. Every patient with new AF needs a TSH, along with electrolytes, a blood count, kidney and liver function (which also guide anticoagulant dosing) and a transthoracic echocardiogram to look at heart size, function and valves."
+        },
+        {
+          "text": "24-hour ambulatory ECG monitoring",
+          "why": "An ambulatory monitor catches arrhythmias that come and go, or checks rate control over a full day. Her AF is already documented on a 12-lead ECG, so it adds nothing to the diagnosis now."
+        },
+        {
+          "text": "Coronary angiography",
+          "why": "Her troponin is normal and she has no chest pain. AF, even with a fast rate, is not by itself a reason for coronary angiography."
+        },
+        {
+          "text": "Serum D-dimer",
+          "why": "D-dimer helps exclude venous thromboembolism in low-risk patients. It is not part of the routine evaluation of AF, and nothing here suggests a pulmonary embolism."
+        },
+        {
+          "text": "Exercise stress test",
+          "why": "Stress testing looks for ischemia in patients with symptoms of coronary disease. It is not part of the routine workup of new AF, and it would not be done while her heart rate is still being brought under control."
+        }
+      ],
+      "keyPoint": "New AF: check TSH, electrolytes, blood count, kidney and liver function, and get a transthoracic echocardiogram.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 4",
+        "text": [
+          "A repeat troponin is unchanged. A transthoracic echocardiogram is done at the bedside."
+        ],
+        "labs": [
+          {
+            "title": "Thyroid and repeat troponin",
+            "values": {
+              "tsh": 1.9,
+              "trop": 0.02
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Left ventricular ejection fraction about 35%, with akinesis of the anterior wall and apex, similar to her study a year ago. Moderately enlarged left atrium. Mild mitral regurgitation. Mitral leaflets thin and mobile, with no mitral stenosis. All valves are her own (no prosthetic valve). No pericardial effusion. The left atrial appendage is not well seen."
+          }
+        ],
+        "vitals": {
+          "hr": 96
+        }
+      }
+    },
+    {
+      "id": "q4-stroke-prevention",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most appropriate therapy to lower her risk of stroke?",
+      "options": [
+        {
+          "text": "Continue aspirin alone",
+          "why": "Aspirin barely lowers stroke risk in AF, yet still causes bleeding. It is no longer recommended for stroke prevention in AF at any risk score."
+        },
+        {
+          "text": "Add clopidogrel to her aspirin",
+          "why": "Two antiplatelet drugs prevent fewer strokes in AF than an oral anticoagulant and cause about as much major bleeding."
+        },
+        {
+          "text": "Warfarin with a target INR of 2.0-3.0",
+          "why": "Warfarin prevents strokes, but compared with a DOAC it causes more bleeding into the brain, needs regular INR checks and interacts with many foods and drugs. It remains the drug of choice only with a mechanical heart valve or moderate to severe rheumatic mitral stenosis, and her echocardiogram shows neither."
+        },
+        {
+          "text": "Rate control alone without an antithrombotic",
+          "harmful": true,
+          "why": "Slowing the heart relieves symptoms but does nothing about clots forming in the fibrillating left atrium. With a CHA2DS2-VASc score of 5, her yearly stroke risk without anticoagulation is roughly 7%."
+        },
+        {
+          "text": "Apixaban, a direct oral anticoagulant",
+          "correct": true,
+          "why": "Her CHA2DS2-VASc score is 5: heart failure 1, hypertension 1, age 65-74 1, vascular disease (prior myocardial infarction) 1, female sex 1. A score of 2 or more in a man, or 3 or more in a woman, calls for oral anticoagulation. A DOAC is preferred over warfarin when there is no mechanical valve and no moderate to severe mitral stenosis: it works at least as well, causes less bleeding into the brain and needs no INR checks. Her kidney function and weight allow the full dose."
+        }
+      ],
+      "keyPoint": "AF stroke risk = CHA2DS2-VASc (CHF, HTN, age 75+ x2, diabetes, stroke/TIA x2, vascular disease, age 65-74, female sex). Score 2+ in men or 3+ in women: oral anticoagulation, a DOAC unless there is a mechanical valve or moderate to severe mitral stenosis. Aspirin is not stroke prevention in AF.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Apixaban 5 mg twice daily was started last evening. (The dose is halved only if two of three apply: age 80 or older, weight 60 kg or less, creatinine 1.5 mg/dL or higher. None apply to her.) Overnight her heart rate stayed 84-100, still in atrial fibrillation.",
+          "This morning she still feels washed out and gets short of breath walking to the bathroom. \"I want my normal rhythm back before I go home. My students have a recital in two weeks.\" Her palpitations began 5 days ago. Cardiology agrees that restoring sinus rhythm is reasonable: she is still symptomatic with her rate controlled, and with a weak left ventricle she may benefit from early rhythm control. If AF comes back, the options for her are amiodarone or dofetilide (flecainide and propafenone are avoided with coronary disease or a weak ventricle) or catheter ablation, which can also improve the ejection fraction in heart failure."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "114/70",
+          "rr": 16
+        },
+        "tests": [
+          {
+            "id": "tele",
+            "result": "Atrial fibrillation throughout the night, ventricular rate 84-100. No pauses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-before-cardioversion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most appropriate next step before restoring sinus rhythm?",
+      "options": [
+        {
+          "text": "Synchronized cardioversion today, since apixaban has started",
+          "harmful": true,
+          "why": "Anticoagulation stops new clot from forming; it does not dissolve a clot that may already sit in the left atrial appendage. Her AF has lasted about 5 days, long enough for one to form, and the return of atrial contraction can push it out. She needs 3 weeks of anticoagulation first, or imaging that excludes a clot."
+        },
+        {
+          "text": "Transesophageal echocardiogram",
+          "correct": true,
+          "why": "Her AF has lasted 48 hours or more. Before any cardioversion, electrical or with drugs, she needs either 3 weeks of uninterrupted therapeutic anticoagulation or a TEE showing no clot in the left atrium and its appendage. Because she wants it done this admission, a TEE (with anticoagulation already running) is the faster route. If no clot is seen, cardioversion can go ahead, and anticoagulation continues at least 4 weeks afterward, because the atria take weeks to recover their contraction (atrial stunning)."
+        },
+        {
+          "text": "Repeat transthoracic echocardiogram",
+          "why": "A transthoracic study shows the ventricles and valves well but cannot reliably see the left atrial appendage, where most clots form. Hers did not show the appendage at all. A normal transthoracic echo does not make cardioversion safe."
+        },
+        {
+          "text": "Wait until her INR is between 2.0 and 3.0",
+          "why": "The INR target is for warfarin. Apixaban does not raise the INR into a therapeutic range, so the INR cannot tell you when she is protected. With a DOAC, what counts is taking every dose on schedule."
+        },
+        {
+          "text": "Start an amiodarone infusion to convert the rhythm",
+          "harmful": true,
+          "why": "Converting the rhythm with a drug carries the same clot risk as an electric shock. The 48-hour rule applies to drug cardioversion too."
+        }
+      ],
+      "keyPoint": "AF for 48 hours or more (or unknown): before cardioversion, either 3 weeks of therapeutic anticoagulation or a TEE showing no left atrial thrombus; then anticoagulate at least 4 weeks afterward. An unstable patient is cardioverted at once regardless.",
+      "reveal": {
+        "time": "Early afternoon",
+        "at": "Day 2 PM",
+        "text": [
+          "Her second dose of apixaban was given this morning, 4 hours before the procedure, so the anticoagulant is on board. Under sedation, the transesophageal echocardiogram shows no clot. In the same session, one synchronized 200 J biphasic shock restores sinus rhythm. She wakes up a few minutes later and says her chest feels calm for the first time in days."
+        ],
+        "tests": [
+          {
+            "id": "echo-tee",
+            "result": "No thrombus in the left atrium or left atrial appendage. Mild spontaneous echo contrast in the left atrium. Mild mitral regurgitation; no mitral stenosis. Native valves."
+          },
+          {
+            "id": "ecg",
+            "name": "12-lead ECG after cardioversion",
+            "result": "Sinus rhythm, rate 68. PR 170 ms. QRS 90 ms. Old Q waves in V1-V3, unchanged. No acute ST changes."
+          }
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "122/72",
+          "spo2": 97,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "cardio": "Regular rhythm, rate 68. No pulse deficit. Soft holosystolic murmur at the apex."
+        },
+        "findings": [
+          "iv-line",
+          "nasal-cannula",
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-discharge-antithrombotics",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "antithrombotic-drugs",
+      "ask": "She asks whether she can stop the blood thinner now that her rhythm is normal. Which of the following is the most appropriate antithrombotic plan at discharge?",
+      "options": [
+        {
+          "text": "Apixaban for 4 weeks, then stop it because she is in sinus rhythm",
+          "harmful": true,
+          "why": "Everyone needs at least 4 weeks of anticoagulation after cardioversion, but the long-term decision depends on stroke risk, not on the rhythm of the day. AF often comes back, sometimes without symptoms, and her CHA2DS2-VASc score is still 5 in sinus rhythm."
+        },
+        {
+          "text": "Apixaban plus aspirin long term, and stop ibuprofen",
+          "why": "Her stent was placed 3 years ago. For stable coronary disease more than a year after a stent, an anticoagulant alone protects the heart well enough; adding aspirin raises major bleeding without preventing more heart attacks or strokes."
+        },
+        {
+          "text": "Aspirin plus clopidogrel long term, and stop apixaban",
+          "why": "Two antiplatelet drugs prevent fewer strokes in AF than an anticoagulant and cause similar bleeding. Her old stent does not need them."
+        },
+        {
+          "text": "Apixaban long term, and stop aspirin and ibuprofen",
+          "correct": true,
+          "why": "Her stroke risk calls for long-term anticoagulation whatever the rhythm. Her HAS-BLED bleeding score is 2 (older than 65, and drugs that promote bleeding). A bleeding score is used to find and fix modifiable risks, not to withhold anticoagulation. Stopping aspirin (an anticoagulant alone is enough for coronary disease this far from the stent) and ibuprofen removes both drug risks; ibuprofen also worsens heart failure and kidney function. Acetaminophen is safer for her knees."
+        },
+        {
+          "text": "Warfarin plus aspirin long term, with monthly INR checks",
+          "why": "Switching to warfarin adds INR checks and more bleeding into the brain with no benefit for her, and adding aspirin increases bleeding further."
+        }
+      ],
+      "keyPoint": "After cardioversion, anticoagulate at least 4 weeks, then long term by CHA2DS2-VASc, not by rhythm. Lower bleeding risk by removing extra antiplatelets and NSAIDs, not by withholding the anticoagulant; stable coronary disease over a year after a stent needs the anticoagulant alone.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2 eve",
+        "text": [
+          "The team explains the plan. She agrees to stop the aspirin and the ibuprofen and to use acetaminophen and her physical therapy exercises for her knees. She has been off oxygen since the afternoon and walks the hallway without getting short of breath.",
+          "\"My late husband took warfarin and needed a blood test every few weeks. Why doesn't this pill need that?\""
+        ],
+        "vitals": {
+          "hr": 66,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "findings": [
+          "iv-line",
+          "ecchymoses"
+        ]
+      }
+    },
+    {
+      "id": "q7-apixaban-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "antithrombotic-drugs",
+      "ask": "Which of the following best describes how apixaban prevents clot formation?",
+      "options": [
+        {
+          "text": "It binds directly to factor Xa and blocks its activity",
+          "correct": true,
+          "why": "Apixaban, like rivaroxaban and edoxaban, binds the active site of factor Xa directly, both free and within the prothrombinase complex, without needing antithrombin. Less factor Xa activity means less thrombin and less fibrin. Its effect is predictable, so no routine blood monitoring is needed. In life-threatening bleeding it can be reversed with andexanet alfa or prothrombin complex concentrate."
+        },
+        {
+          "text": "It inhibits vitamin K epoxide reductase in the liver",
+          "why": "That is warfarin. It stops the liver from making working factors II, VII, IX and X (and proteins C and S). Because it acts through the liver's production of factors, it takes days to work fully and needs INR checks."
+        },
+        {
+          "text": "It increases the activity of antithrombin",
+          "why": "That is heparin. Unfractionated heparin helps antithrombin inactivate both thrombin and factor Xa; low-molecular-weight heparin and fondaparinux act mainly on factor Xa, still through antithrombin. Apixaban does not need antithrombin."
+        },
+        {
+          "text": "It binds directly to thrombin and blocks its activity",
+          "why": "That is dabigatran (and the IV drugs argatroban and bivalirudin). Dabigatran is reversed with idarucizumab."
+        },
+        {
+          "text": "It blocks the platelet P2Y12 ADP receptor",
+          "why": "That is clopidogrel, prasugrel and ticagrelor. They are antiplatelet drugs that stop platelets clumping; they do not act on the clotting factors."
+        }
+      ],
+      "keyPoint": "-xabans (apixaban, rivaroxaban, edoxaban) directly inhibit factor Xa; dabigatran directly inhibits thrombin; heparin acts through antithrombin; warfarin blocks vitamin K epoxide reductase. DOACs need no routine INR monitoring.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 3",
+        "text": [
+          "She stays in sinus rhythm overnight and goes home with her daughter. Her medicines are apixaban 5 mg twice daily, metoprolol succinate and the rest of her heart failure medicines; aspirin and ibuprofen are stopped. The pharmacist sets up automatic refills and explains why the metoprolol must never run out or be stopped suddenly.",
+          "She has a cardiology visit in 1 week with a repeat ECG, and she knows to come back for a racing heart, new weakness, trouble speaking, or black stools or other bleeding."
+        ],
+        "vitals": {
+          "hr": 64,
+          "bp": "120/74",
+          "rr": 14
+        },
+        "findings": [
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Marsh to Dr. Hale: a 74-year-old piano teacher with heart failure with reduced ejection fraction and a 3-year-old coronary stent, admitted with new atrial fibrillation and rapid ventricular response after running out of metoprolol, rate-controlled with IV metoprolol, started on apixaban for a CHA2DS2-VASc score of 5, cardioverted after a TEE showed no clot, and sent home on apixaban without aspirin or ibuprofen.",
+    "questions": [
+      {
+        "id": "p1-warfarin-indication",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "rheumatic-heart-disease",
+        "lead": "Good. Apixaban was right for her, but not for everyone with atrial fibrillation.",
+        "ask": "Which of the following patients with atrial fibrillation should receive warfarin rather than a direct oral anticoagulant?",
+        "options": [
+          {
+            "text": "An 81-year-old woman weighing 56 kg with a creatinine of 1.6 mg/dL",
+            "why": "She meets the criteria for a lower apixaban dose (2.5 mg twice daily), not for warfarin. Older age, low weight and reduced kidney function are handled by adjusting the DOAC dose."
+          },
+          {
+            "text": "A 68-year-old man with a bioprosthetic aortic valve placed 2 years ago",
+            "why": "A DOAC is a reasonable choice with a bioprosthetic valve once the first 3 months after surgery have passed."
+          },
+          {
+            "text": "A 49-year-old woman with moderate to severe rheumatic mitral stenosis",
+            "correct": true,
+            "why": "AF with moderate to severe rheumatic mitral stenosis carries a very high clot risk, and warfarin has been shown to work better than a DOAC in this setting. These patients are anticoagulated whatever their CHA2DS2-VASc score. The other situation that calls for warfarin is a mechanical heart valve, where DOACs caused more clots and more bleeding."
+          },
+          {
+            "text": "A 72-year-old man with mild mitral regurgitation and hypertension",
+            "why": "Valve disease other than a mechanical valve or moderate to severe mitral stenosis does not change the choice. A DOAC is preferred."
+          },
+          {
+            "text": "A 77-year-old woman who had a bleeding duodenal ulcer last year",
+            "why": "A past bleed is a reason to treat its cause (Helicobacter pylori, NSAIDs, add a proton pump inhibitor) and choose the drug carefully. A DOAC, apixaban in particular, is still preferred over warfarin."
+          }
+        ],
+        "keyPoint": "Warfarin, not a DOAC, for AF with a mechanical heart valve or moderate to severe rheumatic mitral stenosis. Bioprosthetic valves, other valve disease, older age and kidney disease (with dose adjustment) do not require warfarin."
+      },
+      {
+        "id": "p2-acute-limb-ischemia",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "acute-limb-ischemia",
+        "lead": "Now suppose she had refused any anticoagulant.",
+        "ask": "Four months later she suddenly develops pain and numbness in her right leg. Two hours later the right foot is pale and cool, there are no pulses below the femoral artery, and light-touch sensation is reduced over the toes; she can still move her toes. Her rhythm is atrial fibrillation. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Venous duplex ultrasound of the right leg",
+            "why": "A clot in a vein causes a warm, swollen leg with pulses present. A cold, pale, pulseless foot is an arterial problem."
+          },
+          {
+            "text": "Aspirin and a supervised walking program",
+            "why": "This is treatment for chronic claudication from peripheral artery disease. A sudden blockage threatening the limb needs urgent treatment."
+          },
+          {
+            "text": "Elevate the leg and recheck the pulses in 6 hours",
+            "harmful": true,
+            "why": "Elevation lowers blood flow to an ischemic limb even further, and muscle starts to die after about 6 hours without flow. Waiting risks losing the leg."
+          },
+          {
+            "text": "Ankle-brachial index in the vascular lab next week",
+            "why": "The ankle-brachial index screens for chronic peripheral artery disease. It has no place in a limb that lost its pulses 2 hours ago."
+          },
+          {
+            "text": "IV heparin and emergency vascular surgery evaluation",
+            "correct": true,
+            "why": "Sudden pain, pallor, pulselessness, coolness and paresthesia in a patient with AF point to an embolus from the left atrium to a leg artery. Sensory loss limited to the toes with preserved movement means the limb is threatened but can be saved if treated fast. Give an IV heparin bolus and infusion at once to stop the clot from growing, and get vascular surgery to revascularize, usually by surgical embolectomy for an embolus. Imaging is done only if it does not delay treatment."
+          }
+        ],
+        "keyPoint": "Acute limb ischemia (pain, pallor, pulselessness, coolness, paresthesia, paralysis) in AF: IV heparin right away and emergency vascular surgery for revascularization. Muscle weakness or numbness beyond the toes means the limb is immediately threatened."
+      },
+      {
+        "id": "p3-pre-excited-af",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "wolff-parkinson-white-syndrome",
+        "lead": "Last one: a rhythm that looks like hers but must not be treated like hers.",
+        "ask": "A 26-year-old man has had palpitations for 1 hour. He is alert, with a blood pressure of 122/78 mm Hg. His ECG shows an irregularly irregular rhythm at rates up to 250 per minute, with wide QRS complexes whose width and shape change from beat to beat. An ECG from last year showed a short PR interval and a slurred upstroke at the start of the QRS. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Intravenous diltiazem",
+            "harmful": true,
+            "why": "In pre-excited AF, blocking the AV node leaves the accessory pathway as the only route to the ventricles. The ventricular rate can rise further and degenerate into ventricular fibrillation."
+          },
+          {
+            "text": "Intravenous procainamide",
+            "correct": true,
+            "why": "This is AF conducted down an accessory pathway (Wolff-Parkinson-White): very fast, irregular, wide and changing QRS complexes, with a baseline ECG showing a delta wave. Procainamide (or ibutilide) slows conduction in the accessory pathway and can convert the rhythm. If he becomes unstable, synchronized cardioversion. Catheter ablation of the pathway follows."
+          },
+          {
+            "text": "Intravenous adenosine",
+            "harmful": true,
+            "why": "Adenosine blocks the AV node and can send all impulses down the accessory pathway, provoking ventricular fibrillation. It is also useless for AF itself."
+          },
+          {
+            "text": "Intravenous magnesium sulfate",
+            "why": "Magnesium treats torsades de pointes, a polymorphic ventricular tachycardia with a long QT. It does not treat pre-excited AF."
+          },
+          {
+            "text": "Intravenous digoxin",
+            "harmful": true,
+            "why": "Digoxin slows the AV node and also shortens the refractory period of the accessory pathway, so it can speed conduction to the ventricles and cause ventricular fibrillation."
+          }
+        ],
+        "keyPoint": "Pre-excited AF (WPW): fast, irregular, wide QRS that changes shape. Avoid AV-nodal blockers (adenosine, beta-blockers, diltiazem/verapamil, digoxin, and IV amiodarone); give procainamide or ibutilide if stable, synchronized cardioversion if unstable, then ablate the pathway."
+      }
+    ]
+  }
+}

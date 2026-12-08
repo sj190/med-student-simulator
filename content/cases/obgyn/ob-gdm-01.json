@@ -1,0 +1,589 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-gdm-01",
+  "status": "draft",
+  "title": "Gestational diabetes from screening to delivery: insulin, a large baby, shoulder dystocia and newborn hypoglycemia",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin No. 190, Gestational Diabetes Mellitus (2018); ADA Standards of Care in Diabetes, Section 15, Management of Diabetes in Pregnancy (2025); ACOG Committee Opinions No. 828 (antenatal fetal surveillance, 2021) and No. 831 (medically indicated early-term deliveries, 2021); ACOG Practice Bulletin No. 178, Shoulder Dystocia (2017); AAP Clinical Report, Postnatal Glucose Homeostasis in Late-Preterm and Term Infants (2011)",
+  "topics": [
+    {
+      "topicId": "gestational-diabetes-mellitus",
+      "name": "GDM screening at 24-28 weeks: two-step approach (50 g 1-hour challenge, then 100 g 3-hour test) or one-step 75 g test; early screening when risk factors are present",
+      "level": "step2"
+    },
+    {
+      "topicId": "gestational-diabetes-mellitus",
+      "name": "GDM treatment: nutrition therapy and exercise first; insulin when glucose targets are missed; metformin and glyburide are second-line",
+      "level": "step2"
+    },
+    {
+      "topicId": "gestational-diabetes-mellitus",
+      "name": "Fetal surveillance and delivery timing in GDM; suspected macrosomia and when to offer cesarean",
+      "level": "step2"
+    },
+    {
+      "topicId": "gestational-diabetes-mellitus",
+      "name": "Shoulder dystocia: McRoberts maneuver and suprapubic pressure first; never fundal pressure",
+      "level": "step2"
+    },
+    {
+      "topicId": "neonatal-hypoglycemia",
+      "name": "Infant of a diabetic mother: jitteriness from hypoglycemia; IV dextrose when symptomatic",
+      "level": "step2"
+    },
+    {
+      "topicId": "neonatal-hypoglycemia",
+      "name": "Mechanism: fetal hyperglycemia -> beta-cell hyperplasia and hyperinsulinemia that outlasts the maternal glucose supply",
+      "level": "step1"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "After GDM: 75 g 2-hour glucose tolerance test at 4-12 weeks postpartum, then lifelong screening every 1-3 years",
+      "level": "step2"
+    },
+    {
+      "topicId": "brachial-plexus",
+      "name": "Erb palsy (C5-C6 upper trunk) after shoulder dystocia",
+      "level": "step1"
+    },
+    {
+      "topicId": "pregestational-diabetes-in-pregnancy",
+      "name": "Pregestational vs gestational diabetes: congenital anomalies only when hyperglycemia is present during organogenesis",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Maria Gutierrez",
+    "age": 35,
+    "sex": "F",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Good morning. I came straight from my early shift at the bakery. The baby has been kicking a lot today.",
+    "afterEncounter": "He is feeding well now. I am keeping my glucose meter, and the follow-up visit is already on my calendar."
+  },
+  "opening": {
+    "time": "Prenatal visit, 26 weeks",
+    "at": "26 wk",
+    "text": [
+      "A 35-year-old woman, gravida 3 para 2, at 26 weeks 2 days of gestation comes to the clinic for a routine prenatal visit. She feels well. She supervises the 5 a.m. shift at a commercial bakery and is on her feet most of the day. She feels the baby move every day and has had no contractions, vaginal bleeding, leakage of fluid, headaches or vision changes.",
+      "Her two children, now 8 and 4 years old, were born vaginally at term. Her second child weighed 4,100 g at birth. Her glucose screening in both earlier pregnancies was reported as normal. Her mother and her older brother have type 2 diabetes. She is of Mexican descent. Her body mass index before this pregnancy was 31 kg/m2.",
+      "Because of these risk factors, she was tested for preexisting diabetes at her first prenatal visit at 9 weeks, and the result was normal. Her other first-trimester labs and her 20-week anatomy ultrasound were normal. She takes a prenatal vitamin and low-dose aspirin, started at 12 weeks to lower her risk of preeclampsia (obesity and age 35 or older). She does not smoke, drink alcohol or use other drugs."
+    ],
+    "exam": {
+      "general": "Well-appearing, in no distress.",
+      "cardio": "Regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Gravid, soft, not tender.",
+      "obstetric": "Fundal height 27 cm. Fetal heart rate 146/min by handheld Doppler.",
+      "extremities": "No edema."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 84,
+      "bp": "118/72",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 86
+    },
+    "labs": [
+      {
+        "title": "First prenatal visit (9 weeks)",
+        "values": {
+          "a1c": 5.4
+        }
+      }
+    ],
+    "findings": [
+      "gravid-abdomen"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-screening-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "gestational-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate test for glucose intolerance at this visit?",
+      "options": [
+        {
+          "text": "Hemoglobin A1c",
+          "why": "A1c reflects average glucose over about 3 months and is lowered in pregnancy by faster red cell turnover. It misses many cases of gestational diabetes and is not used to diagnose it in the second or third trimester. It was a reasonable test at 9 weeks, when the question was preexisting diabetes."
+        },
+        {
+          "text": "Urine dipstick for glucose",
+          "why": "Glucose spills into the urine at lower blood levels during pregnancy because the kidneys filter more. A positive dipstick is common in healthy pregnancies, and a negative one does not rule anything out."
+        },
+        {
+          "text": "Nonfasting 50 g oral glucose challenge",
+          "correct": true,
+          "why": "Every pregnant patient without known diabetes is screened at 24-28 weeks, when placental hormones, mainly human placental lactogen, make insulin resistance strongest. In the two-step approach, she drinks 50 g of glucose at any time of day and plasma glucose is measured 1 hour later; a result at or above the clinic's cutoff (130, 135 or 140 mg/dL) leads to a diagnostic test. The one-step 75 g fasting 2-hour test is an accepted alternative."
+        },
+        {
+          "text": "Fasting 100 g 3-hour glucose tolerance test",
+          "why": "This is the diagnostic step of the two-step approach. It is done after an abnormal 1-hour challenge, not as the first test, because it needs an overnight fast and four blood draws."
+        },
+        {
+          "text": "No test, because her early screen was normal",
+          "why": "A normal test early in pregnancy only shows she did not have diabetes before pregnancy. Insulin resistance rises through the second trimester, so she still needs screening at 24-28 weeks.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Screen every pregnancy at 24-28 weeks: 50 g nonfasting 1-hour challenge (two-step) or 75 g fasting 2-hour test (one-step). Patients with risk factors are also screened at the first visit; a normal early test does not replace the 24-28 week screen.",
+      "reveal": {
+        "time": "Same day",
+        "at": "26 wk",
+        "text": [
+          "She drinks the glucose solution and returns to the lab 1 hour later. The clinic uses a cutoff of 140 mg/dL."
+        ],
+        "labs": [
+          {
+            "title": "Glucose challenge (50 g, 1 hour)",
+            "values": {
+              "ogtt-1h": 168
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnostic-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "gestational-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Start subcutaneous insulin at bedtime",
+          "why": "The diagnosis has not been made yet, and even once it is, nutrition therapy and exercise come before any medication."
+        },
+        {
+          "text": "Diagnose gestational diabetes and refer to a dietitian",
+          "why": "The 1-hour challenge is a screen chosen to catch most cases, so many people with an abnormal result do not have gestational diabetes. A result of 168 mg/dL needs a diagnostic test. (Some clinics diagnose without further testing only when the challenge result is 200 mg/dL or higher.)"
+        },
+        {
+          "text": "Repeat the 1-hour glucose challenge in 4 weeks",
+          "why": "Repeating the screen delays the diagnosis into the third trimester, when untreated hyperglycemia is already driving fetal growth. An abnormal screen goes straight to the diagnostic test."
+        },
+        {
+          "text": "Measure a hemoglobin A1c",
+          "why": "A1c is too insensitive in mid-pregnancy to confirm or exclude gestational diabetes."
+        },
+        {
+          "text": "Fasting 100 g 3-hour glucose tolerance test",
+          "correct": true,
+          "why": "After an abnormal 1-hour challenge, the diagnostic test is a 100 g glucose load after an overnight fast, with glucose measured fasting and at 1, 2 and 3 hours. Two or more values at or above the cutoffs make the diagnosis. With the Carpenter-Coustan cutoffs these are 95, 180, 155 and 140 mg/dL."
+        }
+      ],
+      "keyPoint": "Abnormal 50 g screen: confirm with a fasting 100 g 3-hour test. Gestational diabetes = 2 or more values at or above the cutoffs (Carpenter-Coustan: fasting 95, 1 h 180, 2 h 155, 3 h 140 mg/dL).",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "29 wk",
+        "text": [
+          "Her 3-hour test, done 4 days after the screen, showed three abnormal values, and she was diagnosed with gestational diabetes. She met with a dietitian, who spread her carbohydrates over three meals and two to three snacks with at least 175 g a day, and she began walking for 30 minutes after her shift. She checks her glucose four times a day: fasting and 1 hour after each meal. The targets are under 95 mg/dL fasting and under 140 mg/dL 1 hour after meals.",
+          "She returns at 29 weeks 2 days with 2 weeks of readings. She has followed the meal plan closely. Her fasting glucose has been 98-108 mg/dL on 11 of 14 mornings. Her 1-hour readings after meals have been 118-146 mg/dL, above 140 three times. She says she will do whatever is safest for the baby."
+        ],
+        "labs": [
+          {
+            "title": "Glucose tolerance test (100 g, 3 hours), 27 weeks",
+            "values": {
+              "ogtt-3h": "Fasting 97, 1 h 194, 2 h 168, 3 h 128 mg/dL (cutoffs 95, 180, 155, 140)"
+            }
+          }
+        ],
+        "exam": {
+          "obstetric": "Fundal height 31 cm. Fetal heart rate 142/min by handheld Doppler."
+        },
+        "vitals": {
+          "hr": 86,
+          "bp": "116/74",
+          "weight": 86.5
+        }
+      }
+    },
+    {
+      "id": "q3-start-insulin",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "gestational-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start subcutaneous insulin",
+          "correct": true,
+          "why": "She has missed her fasting target on most days despite following the diet, so she needs medication. Insulin is preferred in pregnancy: it does not cross the placenta in meaningful amounts and the dose can be adjusted freely. Her main problem is fasting glucose, so a bedtime dose of intermediate-acting NPH insulin is a common start, with mealtime rapid-acting insulin added if the after-meal readings stay high."
+        },
+        {
+          "text": "Start oral metformin",
+          "why": "Metformin crosses the placenta, and many patients who start it end up needing insulin as well. Children exposed to it in the womb had more weight gain in childhood in follow-up studies. It is a second-line choice for patients who cannot or will not use insulin; she is willing."
+        },
+        {
+          "text": "Start oral glyburide",
+          "why": "Glyburide crosses the placenta and, compared with insulin, has been linked to more newborn hypoglycemia and larger babies. It is no longer recommended as a first-line drug for gestational diabetes."
+        },
+        {
+          "text": "Continue diet alone and recheck in 2 weeks",
+          "why": "She has already given nutrition therapy a fair trial and most fasting values are above target. Waiting longer exposes the fetus to more hyperglycemia, which drives fetal insulin and excess growth."
+        },
+        {
+          "text": "Cut carbohydrates to under 100 g a day",
+          "why": "Very low carbohydrate intake in pregnancy can cause ketosis, which may be harmful to fetal development. The usual minimum is about 175 g a day, spread through the day."
+        }
+      ],
+      "keyPoint": "Gestational diabetes: nutrition therapy and exercise first. If targets (fasting under 95, 1 hour under 140, 2 hours under 120 mg/dL) are missed after 1-2 weeks, start insulin. Metformin and glyburide cross the placenta and are second-line.",
+      "reveal": {
+        "time": "7 weeks later",
+        "at": "36 wk",
+        "text": [
+          "She started NPH insulin at bedtime, and the dose was raised over 2 weeks to 18 units. Her fasting glucose has since been 78-92 mg/dL and her 1-hour readings 110-136 mg/dL. She keeps glucose tablets at work and has had no low readings.",
+          "Because she now takes insulin, twice-weekly nonstress tests began at 32 weeks; all have been reactive. A growth ultrasound was done at 36 weeks 1 day, and today's nonstress test is running."
+        ],
+        "exam": {
+          "abdomen": "Gravid, soft, not tender.",
+          "obstetric": "Fundal height 39 cm. Cephalic presentation by Leopold maneuvers."
+        },
+        "vitals": {
+          "hr": 88,
+          "bp": "122/76",
+          "weight": 89
+        },
+        "tests": [
+          {
+            "id": "us-ob",
+            "name": "Obstetric ultrasound (growth), 36 weeks",
+            "result": "Single live fetus, cephalic. Estimated fetal weight 3,610 g, above the 95th percentile for gestational age. Abdominal circumference above the 97th percentile; head circumference at the 60th percentile. Amniotic fluid index 22 cm (normal). Placenta posterior, not low-lying."
+          },
+          {
+            "id": "nst",
+            "result": "Reactive: baseline 140/min, moderate variability, three accelerations in 20 minutes, no decelerations."
+          }
+        ],
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor"
+        ]
+      }
+    },
+    {
+      "id": "q4-delivery-timing",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "gestational-diabetes-mellitus",
+      "ask": "Her glucose is well controlled on insulin. Which of the following is the most appropriate plan for delivery?",
+      "options": [
+        {
+          "text": "Scheduled cesarean delivery at 39 weeks",
+          "why": "In a patient with diabetes, cesarean is offered when the estimated fetal weight is 4,500 g or more. Ultrasound estimates near term can be off by 15% in either direction, and her projected weight is below that cutoff, so a vaginal delivery is reasonable."
+        },
+        {
+          "text": "Induction of labor now, at 36 weeks",
+          "why": "There is no maternal or fetal indication for a late-preterm birth: her glucose is controlled and her testing is reassuring. Delivery now adds breathing and feeding problems for the newborn without benefit.",
+          "harmful": true
+        },
+        {
+          "text": "Induction of labor at 37 weeks",
+          "why": "Delivery at 37 0/7 to 38 6/7 weeks is considered when gestational diabetes is poorly controlled. Her control is good, and a large estimated weight alone is not a reason to deliver before 39 weeks."
+        },
+        {
+          "text": "Induction of labor at 39 weeks",
+          "correct": true,
+          "why": "For gestational diabetes that is well controlled on medication, delivery is recommended at 39 0/7 to 39 6/7 weeks, with fetal testing continued until then. This balances the risks of early-term birth against the rising risk of stillbirth and continued fetal growth if the pregnancy goes on."
+        },
+        {
+          "text": "Await spontaneous labor until 41 weeks",
+          "why": "Waiting until 40 6/7 weeks is acceptable only when gestational diabetes is controlled by diet alone. On medication, the pregnancy should not continue past 39 6/7 weeks."
+        }
+      ],
+      "keyPoint": "Delivery timing in gestational diabetes: diet-controlled, 39 0/7 to 40 6/7 weeks; well controlled on medication, 39 0/7 to 39 6/7 weeks; poorly controlled, 37 0/7 to 38 6/7 weeks. Offer cesarean if the estimated fetal weight is 4,500 g or more.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "39 wk",
+        "text": [
+          "She is admitted at 39 weeks 1 day for induction with oxytocin. She took half her usual NPH dose the night before and is given no insulin in labor. Her glucose is checked every hour and stays between 82 and 104 mg/dL. She has an epidural.",
+          "After a 9-hour first stage, she pushes for 1 hour 50 minutes. The fetal head delivers, then pulls back tightly against the perineum. Gentle downward traction on the head does not deliver the anterior shoulder. The attending calls for help: more nurses, the pediatric team and anesthesia arrive, and a nurse starts timing out loud."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 108,
+          "bp": "128/80"
+        },
+        "labs": [
+          {
+            "title": "Fingerstick glucose in labor",
+            "values": {
+              "poc-glu": 96
+            }
+          }
+        ],
+        "exam": {
+          "obstetric": "Fetal head delivered and retracted against the perineum. Anterior shoulder not delivered. Fetal heart rate 120/min before the head delivered."
+        },
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor",
+          "iv-bag",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-shoulder-dystocia",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "gestational-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Firm pressure on the uterine fundus",
+          "why": "Pushing on the top of the uterus drives the anterior shoulder harder against the pubic bone. It worsens the impaction and raises the risk of nerve injury and uterine rupture.",
+          "harmful": true
+        },
+        {
+          "text": "McRoberts maneuver with suprapubic pressure",
+          "correct": true,
+          "why": "Two assistants pull her thighs sharply back toward her abdomen. This flattens the angle between the sacrum and lumbar spine and rotates the pubic bone up over the shoulder. At the same time, another assistant presses just above the pubic bone, from behind the fetal shoulder, to push it down and sideways under the bone. These two steps free most shoulder dystocias and are tried first."
+        },
+        {
+          "text": "Strong downward traction on the fetal head",
+          "why": "Pulling hard on the head stretches the brachial plexus on the side of the stuck shoulder and is the main cause of permanent nerve injury. Only gentle, axial traction is used.",
+          "harmful": true
+        },
+        {
+          "text": "Delivery of the posterior arm",
+          "why": "This is an effective next maneuver if McRoberts and suprapubic pressure fail, along with internal rotation of the shoulders and the all-fours position. It is more invasive and is not the first step."
+        },
+        {
+          "text": "Replacing the head and doing a cesarean",
+          "why": "Pushing the head back into the vagina for an emergency cesarean (Zavanelli maneuver) is a last resort when all other maneuvers fail, because it carries high maternal and fetal risk."
+        }
+      ],
+      "keyPoint": "Shoulder dystocia: call for help, then McRoberts maneuver plus suprapubic pressure. Next, deliver the posterior arm or rotate the shoulders. Never use fundal pressure or strong traction on the head.",
+      "reveal": {
+        "time": "Delivery, then 1 hour later",
+        "at": "Birth +1 h",
+        "text": [
+          "With McRoberts and suprapubic pressure, the anterior shoulder slips under the pubic bone on the first attempt; 50 seconds passed between delivery of the head and the body. A boy weighing 4,310 g is born, with Apgar scores of 7 and 9. He moves both arms equally, his Moro reflex is symmetric and his collarbones are intact. She has a second-degree tear that is repaired; blood loss is 450 mL and her uterus is firm. She is not restarted on insulin.",
+          "He breastfed for about 10 minutes at 30 minutes of life with a weak suck. At 1 hour of life the nurse asks you to see him. He has fine, rapid trembling of the arms and legs that is set off by handling and stops when his limbs are gently held. He is sweaty and less interested in feeding. His temperature is 36.7 C, heart rate 152/min, respiratory rate 50/min, and oxygen saturation 98% on room air. His eyes do not deviate, and he has no lip smacking or rhythmic jerking. His fontanelle is soft and flat, his face looks normal, and his skin is pink rather than ruddy."
+        ],
+        "vitals": {
+          "temp": 37.1,
+          "hr": 92,
+          "bp": "118/72"
+        },
+        "exam": {
+          "abdomen": "Soft. Uterus firm at the umbilicus.",
+          "obstetric": "Second-degree laceration repaired. Light lochia."
+        },
+        "findings": [
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-newborn-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "neonatal-hypoglycemia",
+      "ask": "Which of the following is the most likely cause of the newborn's findings?",
+      "options": [
+        {
+          "text": "Hypoglycemia",
+          "correct": true,
+          "why": "Maternal glucose crosses the placenta but maternal insulin does not. Months of extra glucose made his own beta cells grow and secrete extra insulin. At birth the glucose supply stops while his insulin stays high, so his glucose falls in the first hours. Jitteriness, sweating and a weak suck in a large infant of a diabetic mother at 1 hour of life fit this best."
+        },
+        {
+          "text": "Hypocalcemia",
+          "why": "Infants of diabetic mothers do get low calcium, but it usually appears at 24-72 hours of life, when calcium normally reaches its lowest point after birth, not at 1 hour. Low glucose is far more common in the first hours."
+        },
+        {
+          "text": "Early-onset sepsis",
+          "why": "Sepsis can cause poor feeding, but his temperature, breathing and oxygen are normal, and nothing in the labor (fever, prolonged rupture of membranes) points to infection. A simpler cause is far more likely in this baby."
+        },
+        {
+          "text": "Polycythemia with hyperviscosity",
+          "why": "Infants of diabetic mothers make extra red cells (fetal insulin and low fetal oxygen drive erythropoietin), and thick blood can cause plethora and jitteriness. It is less common, his skin is not plethoric, and sweating with a weak suck in the first hour point to low glucose."
+        },
+        {
+          "text": "Seizures from hypoxic brain injury",
+          "why": "His movements stop when his limbs are held and come with no eye deviation or rhythmic jerking: that is jitteriness, not a seizure. His Apgar scores were reassuring and the head-to-body interval was short."
+        }
+      ],
+      "keyPoint": "Infant of a diabetic mother: fetal hyperglycemia -> beta-cell hyperplasia and high fetal insulin -> hypoglycemia in the first hours after birth. Jitteriness stops with gentle restraint; seizures do not. Other problems of these infants: polycythemia, jaundice, hypocalcemia (24-72 h), respiratory distress (fetal insulin delays surfactant) and septal hypertrophy.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Birth +1 h",
+        "text": [
+          "His heel-stick glucose is 28 mg/dL, and a plasma glucose sent to the lab is 30 mg/dL. He is still jittery and will not latch."
+        ]
+      }
+    },
+    {
+      "id": "q7-newborn-treatment",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "neonatal-hypoglycemia",
+      "ask": "Which of the following is the most appropriate next step in management of the newborn?",
+      "options": [
+        {
+          "text": "Breastfeed and recheck glucose in 1 hour",
+          "why": "Feeding and rechecking is the approach for a baby without symptoms. He has symptoms and will not latch, so he needs glucose into a vein now."
+        },
+        {
+          "text": "Dextrose gel rubbed inside the cheek",
+          "why": "Oral dextrose gel with feeding is used for at-risk babies without symptoms. A baby with symptoms and a glucose under 40 mg/dL needs intravenous glucose."
+        },
+        {
+          "text": "Intramuscular glucagon",
+          "why": "Glucagon is a stopgap when an IV cannot be placed quickly. It releases stored glycogen but does not provide a steady glucose supply, so IV dextrose is the first treatment."
+        },
+        {
+          "text": "Intravenous push of 50% dextrose",
+          "why": "Concentrated dextrose is very hyperosmolar and can damage a newborn's small veins. A large glucose load also triggers more insulin release and a rebound low.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous 10% dextrose bolus and infusion",
+          "correct": true,
+          "why": "A newborn with symptoms and glucose under 40 mg/dL gets 2 mL/kg of 10% dextrose (about 9 mL for him), followed by a continuous dextrose infusion, usually starting at 5-8 mg/kg per minute. Glucose is rechecked about 30 minutes later, and the infusion is weaned as feeds are established."
+        }
+      ],
+      "keyPoint": "Newborn hypoglycemia with symptoms (or glucose under about 25 mg/dL in the first 4 hours despite feeding): 10% dextrose 2 mL/kg IV, then a continuous infusion. Babies without symptoms are fed first, with or without dextrose gel.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "Thirty minutes after the bolus, his glucose was 62 mg/dL and the jitteriness had stopped. He was watched in the special care nursery on a dextrose infusion, which was weaned over 30 hours as breastfeeding improved; his glucose before feeds has stayed between 55 and 78 mg/dL. Both arms move normally.",
+          "Off insulin since delivery, Mrs. Gutierrez has had fasting glucose readings of 80-88 mg/dL and after-meal readings under 130 mg/dL. She and her son are going home together tomorrow. She asks whether her diabetes is gone and whether she needs any more testing."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80,
+          "bp": "116/70",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Mother: fasting fingerstick glucose, postpartum day 2",
+            "values": {
+              "poc-glu": 84
+            }
+          }
+        ],
+        "exam": {
+          "abdomen": "Soft. Uterus firm, 2 cm below the umbilicus."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Gutierrez and her son to Dr. Hale: her risk factors, how her gestational diabetes was found and treated, the shoulder dystocia, and her son's low glucose.",
+    "questions": [
+      {
+        "id": "p1-postpartum-screening",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "type-2-diabetes-mellitus",
+        "lead": "She asked a good question before going home. Let's answer it.",
+        "ask": "Which of the following is the most appropriate follow-up testing for her glucose after delivery?",
+        "options": [
+          {
+            "text": "Hemoglobin A1c at her 6-week visit",
+            "why": "A1c in the weeks after delivery is lowered by blood loss and the turnover of pregnancy red cells, and it misses many people with abnormal glucose tolerance. It is fine for the later yearly checks, not for this first test."
+          },
+          {
+            "text": "75 g 2-hour glucose tolerance test at 4-12 weeks",
+            "correct": true,
+            "why": "Most gestational diabetes resolves after delivery, but some patients had undiagnosed type 2 diabetes, and the rest carry a much higher lifelong risk of it. A 75 g fasting 2-hour test, read with nonpregnant criteria, is done 4-12 weeks after delivery. If it is normal, she is tested again every 1-3 years for life; if it shows prediabetes, lifestyle change and possibly metformin are offered."
+          },
+          {
+            "text": "Fasting glucose on the day of discharge",
+            "why": "Her normal readings in hospital are reassuring, but pregnancy hormones are still settling and a single fasting value misses many cases of impaired glucose tolerance. Formal testing is done weeks later."
+          },
+          {
+            "text": "No testing, since her glucose is now normal",
+            "why": "Gestational diabetes is a lasting warning sign: she is many times more likely than other women to develop type 2 diabetes. She needs a postpartum test and lifelong screening."
+          },
+          {
+            "text": "100 g 3-hour glucose tolerance test at 6 months",
+            "why": "The 100 g test and its cutoffs are used only during pregnancy. Outside pregnancy, diabetes is diagnosed with the 75 g test, fasting glucose or A1c."
+          }
+        ],
+        "keyPoint": "After gestational diabetes: 75 g 2-hour glucose tolerance test at 4-12 weeks postpartum (nonpregnant criteria), then screening every 1-3 years for life."
+      },
+      {
+        "id": "p2-erb-palsy",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "brachial-plexus",
+        "lead": "Your team freed the shoulder quickly. Think about what can happen when it goes less well.",
+        "ask": "After a shoulder dystocia, a newborn holds his right arm at his side, rotated inward, with the elbow straight, the forearm turned down and the wrist flexed. His grasp on that side is normal. Injury to which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Lower trunk of the brachial plexus (C8-T1)",
+            "why": "Lower trunk injury (Klumpke palsy) weakens the small muscles of the hand, causing a claw hand and a weak grasp, sometimes with Horner syndrome. His grasp is normal. It follows traction on an arm pulled up over the head."
+          },
+          {
+            "text": "Radial nerve in the spiral groove",
+            "why": "Radial nerve injury causes wrist drop, but shoulder abduction and external rotation are spared. It is linked to fractures of the middle of the humerus, not to traction on the neck."
+          },
+          {
+            "text": "Axillary nerve at the surgical neck",
+            "why": "Axillary nerve injury weakens only the deltoid and teres minor, with numbness over the lateral shoulder. It does not explain the elbow, forearm and wrist position."
+          },
+          {
+            "text": "Upper trunk of the brachial plexus (C5-C6)",
+            "correct": true,
+            "why": "Pulling the head away from the stuck shoulder stretches the C5-C6 roots (Erb palsy). Loss of the shoulder abductors and external rotators, elbow flexors and supinators leaves the arm adducted, internally rotated, extended at the elbow and pronated, with the wrist flexed: the waiter's tip posture. Hand function is spared. Most babies recover within months with physical therapy."
+          },
+          {
+            "text": "Long thoracic nerve",
+            "why": "Long thoracic nerve injury paralyzes serratus anterior and causes a winged scapula. It does not change the resting position of the arm or wrist."
+          }
+        ],
+        "keyPoint": "Shoulder dystocia with traction on the head: Erb palsy (C5-C6, waiter's tip, grasp spared). Klumpke palsy (C8-T1): claw hand, possibly Horner syndrome."
+      },
+      {
+        "id": "p3-pregestational-diabetes",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "pregestational-diabetes-in-pregnancy",
+        "lead": "Last one. Compare her with a patient who had diabetes before pregnancy.",
+        "ask": "A 32-year-old woman with type 2 diabetes and a hemoglobin A1c of 9.4% learns she is 8 weeks pregnant. Compared with a patient who develops gestational diabetes, which of the following complications is specifically increased in her pregnancy?",
+        "options": [
+          {
+            "text": "Fetal macrosomia",
+            "why": "Excess fetal growth comes from high glucose in the second and third trimesters and occurs with both types of diabetes."
+          },
+          {
+            "text": "Newborn hypoglycemia",
+            "why": "High fetal insulin from late-pregnancy hyperglycemia causes low glucose after birth in both types, as her son showed."
+          },
+          {
+            "text": "Congenital heart and spinal defects",
+            "correct": true,
+            "why": "High glucose during organogenesis, in the first 8-10 weeks, causes birth defects: heart defects are the most common, along with neural tube defects and caudal regression syndrome, which is rare but strongly linked to diabetes. Gestational diabetes develops after organogenesis, so it does not raise this risk. This is why preconception A1c should be under 6.5% if it can be reached safely, and why a fetal echocardiogram is offered in pregestational diabetes."
+          },
+          {
+            "text": "Shoulder dystocia at delivery",
+            "why": "Shoulder dystocia follows macrosomia, especially with the larger shoulders and abdomen typical of diabetes. It is a risk with both types."
+          },
+          {
+            "text": "Polyhydramnios",
+            "why": "Fetal hyperglycemia causes fetal polyuria and extra amniotic fluid in both types of diabetes."
+          }
+        ],
+        "keyPoint": "Pregestational diabetes adds congenital anomalies (heart defects, neural tube defects, caudal regression) because hyperglycemia is present during organogenesis. Gestational diabetes begins later and does not raise this risk."
+      }
+    ]
+  }
+}

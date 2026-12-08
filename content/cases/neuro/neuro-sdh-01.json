@@ -1,0 +1,625 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-sdh-01",
+  "status": "draft",
+  "title": "Acute subdural hematoma on warfarin after a fall: reversal, delayed deterioration and craniotomy",
+  "rotation": "neuro",
+  "guideline": "ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants (2020); AHA/ASA Spontaneous Intracerebral Hemorrhage guideline (2022); Brain Trauma Foundation Surgical Management of Acute Subdural Hematomas (2006); ACC/AHA/ACCP/HRS Atrial Fibrillation guideline (2023)",
+  "topics": [
+    {
+      "topicId": "subdural-hematoma",
+      "name": "Acute subdural hematoma: noncontrast CT, crescent shape, and when to operate",
+      "level": "step2"
+    },
+    {
+      "topicId": "subdural-hematoma",
+      "name": "Bridging veins torn in an atrophic brain; subdural blood crosses sutures but not the falx",
+      "level": "step1"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Urgent warfarin reversal: 4-factor PCC plus IV vitamin K (FFP as slower alternative); reversal agents for other anticoagulants",
+      "level": "step2"
+    },
+    {
+      "topicId": "increased-intracranial-pressure",
+      "name": "Uncal herniation and the Cushing reflex; bridging measures before surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Restarting anticoagulation after intracranial bleeding (DOAC, timing)",
+      "level": "step2"
+    },
+    {
+      "topicId": "epidural-hematoma",
+      "name": "Epidural hematoma: middle meningeal artery, lens shape, lucid interval",
+      "level": "step1"
+    },
+    {
+      "topicId": "warfarin",
+      "name": "Warfarin mechanism and CYP2C9 interaction with trimethoprim-sulfamethoxazole",
+      "level": "step1"
+    },
+    {
+      "topicId": "falls-in-older-adults",
+      "name": "Fall prevention in older adults: exercise, medication review, home hazards",
+      "level": "step2"
+    },
+    {
+      "topicId": "subarachnoid-hemorrhage",
+      "name": "Subarachnoid hemorrhage and hypertensive hemorrhage as lookalikes on CT",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Albert Thornton",
+    "age": 82,
+    "sex": "M",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "My wife says I hit my head on the dresser last night. Everything feels foggy, and this side of my head is pounding.",
+    "afterEncounter": "Thank you for looking after me. The hallway rug is already gone, my wife tells me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "An 82-year-old man is brought to the emergency department by his wife 6 hours after a fall at home. He got up at about 2 AM to use the bathroom, caught his foot on a hallway rug and struck the right side of his head on the corner of a dresser. His wife found him sitting on the floor; she does not think he passed out. He said he was fine and went back to bed. This morning his headache was worse, he vomited once, and he asked her the same question about breakfast three times.",
+      "He is a retired high school shop teacher who repairs antique clocks in his garage. He takes warfarin for atrial fibrillation, along with metoprolol and lisinopril. Four days ago an urgent care clinic started trimethoprim-sulfamethoxazole for a urinary tract infection. His INR was 2.4 at his anticoagulation clinic visit 3 weeks ago. Paramedics dressed a scalp wound on the way in."
+    ],
+    "exam": {
+      "general": "Older man lying on the stretcher with his eyes open. Answers slowly and loses track of questions.",
+      "heent": "4-cm laceration with surrounding swelling over the right parietal scalp, now dressed. No bruising behind the ears or around the eyes. No fluid from the nose or ears.",
+      "cardio": "Irregularly irregular rhythm, no murmurs.",
+      "pulm": "Clear on both sides.",
+      "neuro": "Glasgow Coma Scale 14 (eyes open on their own, confused speech, obeys commands). Oriented to self and place but not the date. Pupils equal, 3 mm, reactive to light. Strength 5/5 in all limbs; the left arm drifts slightly downward with the arms held out. Plantar responses flexor.",
+      "msk": "No midline neck tenderness. Hips and wrists move fully without pain.",
+      "skin": "Scattered old bruises on both forearms."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 78,
+      "bp": "174/92",
+      "rr": 16,
+      "spo2": 96,
+      "weight": 74
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 124
+        }
+      }
+    ],
+    "findings": [
+      "head-bandage",
+      "ecchymoses",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "subdural-hematoma",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Radiographs of the skull",
+          "why": "Skull films can show a fracture but not the brain or any bleeding under the skull. A normal film does not rule out an intracranial hematoma, so they have no role here."
+        },
+        {
+          "text": "CT of the head without contrast",
+          "correct": true,
+          "why": "Noncontrast CT is fast, available around the clock and shows fresh blood as bright (hyperdense). Any anticoagulated patient with a head injury needs it, even with a minor-looking injury, and he also has confusion, vomiting and a subtle arm drift. Because he is 65 or older, the cervical spine is imaged at the same time."
+        },
+        {
+          "text": "CT of the head with intravenous contrast",
+          "why": "Contrast also appears bright and can hide or mimic fresh blood. Contrast CT is for tumors, abscesses or vessel imaging, not for the first look after trauma."
+        },
+        {
+          "text": "MRI of the brain",
+          "why": "MRI is more sensitive for small injuries but takes much longer, is harder to get urgently, and keeps a confused, anticoagulated patient away from close monitoring. CT answers the urgent question in minutes."
+        },
+        {
+          "text": "Lumbar puncture",
+          "harmful": true,
+          "why": "A needle in the spine with an INR that is likely high risks a spinal hematoma, and removing fluid below a possible mass lesion can trigger brain herniation. Imaging always comes first."
+        }
+      ],
+      "keyPoint": "Head injury in a patient on an anticoagulant: noncontrast CT of the head, even if the injury seems minor. Fresh blood is bright on CT.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The scans and first labs are back."
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Crescent-shaped hyperdense collection along the surface of the right frontal and parietal lobes, maximal thickness 9 mm. It extends past the coronal suture line and stops at the falx. Midline shift 3 mm to the left. Basal cisterns open. No blood in the sulci or basal cisterns, no bleeding within the brain tissue. No skull fracture. Right parietal scalp swelling. Generalized volume loss of the brain, as expected for age."
+          },
+          {
+            "id": "ct-spine",
+            "result": "CT of the cervical spine: no fracture or malalignment. Degenerative disc disease at C5-C6."
+          },
+          {
+            "id": "ecg",
+            "result": "Atrial fibrillation, ventricular rate 76. Normal QRS. No ST changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 38.5,
+              "inr": 3.6,
+              "ptt": 37
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.2,
+              "hgb": 14.2,
+              "hct": 42,
+              "mcv": 91,
+              "plt": 212
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.6,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 22,
+              "cr": 1.1,
+              "glu": 128,
+              "ca": 9.2
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "A, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "subdural-hematoma",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Epidural hematoma",
+          "why": "An epidural bleed lies between the skull and the dura. Because the dura is tightly attached at the sutures, it forms a lens shape that stops at the suture lines, usually over a skull fracture. His collection is a crescent that crosses a suture, and there is no fracture."
+        },
+        {
+          "text": "Aneurysmal subarachnoid hemorrhage",
+          "why": "Subarachnoid blood fills the sulci and basal cisterns and typically follows a sudden, severe headache rather than a blow to the head. His sulci and cisterns are clear and the blood sits over the brain surface in a single crescent."
+        },
+        {
+          "text": "Hypertensive intracerebral hemorrhage",
+          "why": "Hypertensive bleeds arise inside the brain tissue, most often in the basal ganglia, thalamus, pons or cerebellum. His blood is outside the brain, between it and the skull."
+        },
+        {
+          "text": "Acute subdural hematoma",
+          "correct": true,
+          "why": "A crescent-shaped collection over the brain surface that crosses suture lines but stops at the falx is subdural: the blood lies between the dura and the arachnoid, where nothing blocks it along the convexity. It is bright on CT, so it is acute (hours to days old); at about 1-3 weeks a subacute subdural can be the same density as brain (isodense) and easy to miss. The fall, his age, brain atrophy and an INR of 3.6 all fit."
+        },
+        {
+          "text": "Chronic subdural hematoma",
+          "why": "Chronic subdurals develop over weeks and appear darker than brain (hypodense) on CT as the clot breaks down. The classic picture is an older adult, often on a blood thinner or drinking heavily, with weeks of fluctuating confusion, headache or mild one-sided weakness after a trivial or forgotten bump; the liquefied collection is drained through burr holes. His bleed is bright and only hours old."
+        }
+      ],
+      "keyPoint": "Crescent-shaped, crosses sutures, stops at the falx = subdural. Lens-shaped, stops at sutures = epidural. Subdural density: bright = acute, same as brain = subacute, dark = chronic (weeks of fluctuating confusion in an older adult).",
+      "reveal": {
+        "text": [
+          "The resident agrees, pages neurosurgery and asks you what to give for his INR of 3.6."
+        ]
+      }
+    },
+    {
+      "id": "q3-reversal",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "antithrombotic-drugs",
+      "ask": "In addition to stopping warfarin, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Recheck the INR in 6 hours before deciding on treatment",
+          "harmful": true,
+          "why": "Every hour of anticoagulation lets the hematoma grow. A life-threatening bleed on warfarin needs immediate reversal, not observation, whatever the exact INR."
+        },
+        {
+          "text": "Fresh frozen plasma and oral vitamin K",
+          "why": "Plasma does replace clotting factors, but it must be thawed and type-matched, works slowly, and needs a large volume (about 15 mL/kg, over a liter for him) that can overload an older heart. Oral vitamin K takes about a day to act. Plasma is a fallback only when PCC is not available."
+        },
+        {
+          "text": "Four-factor prothrombin complex concentrate and IV vitamin K",
+          "correct": true,
+          "why": "4-factor PCC contains factors II, VII, IX and X in a small volume, needs no thawing or blood type, and corrects the INR within about 15-30 minutes. It wears off within hours, so IV vitamin K (5-10 mg, given slowly) is given at the same time to let the liver make new factors over the next 12-24 hours. Dosing is weight-based by INR (25 units/kg for an INR of 2 to under 4), or a fixed dose of about 1,000-1,500 units is an accepted alternative. Check the INR shortly after the PCC."
+        },
+        {
+          "text": "Idarucizumab",
+          "why": "Idarucizumab is a monoclonal antibody fragment that binds dabigatran, a direct thrombin inhibitor. It has no effect on warfarin. (Factor Xa inhibitors such as apixaban are reversed with andexanet alfa or PCC.)"
+        },
+        {
+          "text": "Protamine sulfate",
+          "why": "Protamine binds heparin (fully) and low-molecular-weight heparin (partly). It does nothing for warfarin, which works by lowering vitamin K-dependent clotting factors."
+        }
+      ],
+      "keyPoint": "Warfarin with intracranial bleeding: stop warfarin, give 4-factor PCC plus IV vitamin K right away. Plasma is slower and needs large volumes; use it only if PCC is unavailable.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "He received 4-factor PCC 25 units/kg (1,850 units, dosed for an INR between 2 and 4) and vitamin K 10 mg IV over 20 minutes. Trimethoprim-sulfamethoxazole is stopped. The repeat coagulation panel is back. His blood pressure has stayed high."
+        ],
+        "labs": [
+          {
+            "title": "Coagulation panel (after PCC)",
+            "values": {
+              "pt": 14.4,
+              "inr": 1.3,
+              "ptt": 31
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "178/94"
+        },
+        "findings": [
+          "head-bandage",
+          "ecchymoses",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q4-blood-pressure",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "subdural-hematoma",
+      "ask": "Which of the following is the most appropriate management of his blood pressure?",
+      "options": [
+        {
+          "text": "IV nitroprusside to keep the systolic pressure below 110 mm Hg",
+          "harmful": true,
+          "why": "Dropping the pressure this far cuts blood flow to a brain that is already under pressure, and nitroprusside dilates cerebral vessels and can raise intracranial pressure. Low blood pressure clearly worsens outcomes after head injury; in patients over 70 the systolic should stay at 110 or higher."
+        },
+        {
+          "text": "No treatment unless the systolic pressure exceeds 220 mm Hg",
+          "why": "Permissive hypertension up to 220/120 applies to ischemic stroke patients who are not getting thrombolysis. In an intracranial bleed, high pressure pushes more blood into the hematoma."
+        },
+        {
+          "text": "Oral amlodipine with his next scheduled medicines",
+          "why": "Oral drugs act slowly and cannot be adjusted minute by minute. He may also need to go to the operating room and stop taking anything by mouth."
+        },
+        {
+          "text": "Sublingual nifedipine as needed for high readings",
+          "why": "Short-acting nifedipine causes sudden, unpredictable drops in pressure that can starve the brain and heart of blood flow. It is no longer used for hypertensive urgencies or emergencies."
+        },
+        {
+          "text": "IV nicardipine to keep the systolic pressure below 160 mm Hg",
+          "correct": true,
+          "why": "A titratable IV drug brings the systolic pressure down smoothly to limit hematoma growth. There is no trauma-specific target: many centers aim for a systolic under 160, borrowing from spontaneous hemorrhage data (AHA 2022: target about 140, avoid going under 130), and Brain Trauma Foundation guidance advises keeping the systolic at 110 or higher in patients over 70. Nicardipine or labetalol are typical choices; labetalol is avoided if the heart rate is slow. The aim is to slow bleeding without letting brain perfusion fall."
+        }
+      ],
+      "keyPoint": "Intracranial bleeding with high blood pressure: lower it smoothly with a titratable IV drug (nicardipine or labetalol) to a systolic of about 140-160. Avoid hypotension and abrupt drops.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "A nicardipine infusion brings his systolic pressure to about 150. The neurosurgeon reviews the CT: the hematoma is 9 mm thick with 3 mm of midline shift, and his Glasgow Coma Scale is 14. Because it is under 10 mm thick, the shift is under 5 mm and he is awake, she recommends no surgery for now.",
+          "He is admitted to the neuro intensive care unit with neurologic checks every hour, the head of the bed at 30 degrees, and a repeat CT planned for this evening. He is now oriented to the date as well and says the headache is a little better."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "152/84"
+        },
+        "exam": {
+          "neuro": "Glasgow Coma Scale 14. Oriented to self, place and date but slow to answer. Pupils equal, 3 mm, reactive. Slight downward drift of the left arm."
+        },
+        "findings": [
+          "head-bandage",
+          "ecchymoses",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-bridging-veins",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "subdural-hematoma",
+      "ask": "Injury to which of the following structures is the most likely source of his bleeding?",
+      "options": [
+        {
+          "text": "Bridging cortical veins",
+          "correct": true,
+          "why": "Bridging veins cross the subdural space from the brain surface to the dural venous sinuses. With age the brain shrinks, stretching these veins so that a minor jolt can tear them. Venous bleeding is low pressure, so the hematoma grows slowly over hours, and anticoagulation keeps it oozing. It is also the classic bleed of shaken infants and people with alcohol use disorder (atrophy, falls)."
+        },
+        {
+          "text": "Middle meningeal artery",
+          "why": "Tearing this artery, usually with a temporal bone fracture, causes an epidural hematoma: arterial, fast, lens-shaped and limited by the sutures."
+        },
+        {
+          "text": "Lenticulostriate arteries",
+          "why": "These small deep arteries are damaged by long-standing hypertension (Charcot-Bouchard microaneurysms) and bleed into the basal ganglia, inside the brain."
+        },
+        {
+          "text": "Saccular aneurysm of the circle of Willis",
+          "why": "Ruptured berry aneurysms bleed into the subarachnoid space with a sudden, severe headache. His blood is subdural and followed a blow to the head."
+        },
+        {
+          "text": "Superior sagittal sinus",
+          "why": "Direct sinus injury is rare and usually comes with a depressed skull fracture over the midline. His blood sits over one convexity, and there is no fracture."
+        }
+      ],
+      "keyPoint": "Subdural hematoma = torn bridging veins (atrophy in older adults or alcohol use, shaken infants), crescent-shaped. Epidural = middle meningeal artery, lens-shaped.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 7",
+        "text": [
+          "His nurse calls you to the bedside. Over the last 30 minutes he has become hard to wake: he opens his eyes only when spoken to loudly, says a few jumbled words, and pulls away from a pinch but does not follow commands. His right pupil is now larger than the left and reacts sluggishly. His left arm and the left side of his face are weak.",
+          "The resident raises the head of the bed, gives a bolus of hypertonic saline, pauses the nicardipine and sends him for a CT right away. Labs drawn before the scan show an INR of 1.2."
+        ],
+        "vitals": {
+          "hr": 54,
+          "bp": "194/86",
+          "rr": 10,
+          "spo2": 94
+        },
+        "exam": {
+          "neuro": "Glasgow Coma Scale 10 (eyes open to loud voice, inappropriate words, withdraws from pain). Right pupil 5 mm and sluggish, left pupil 3 mm and brisk. Left lower face droop. Left arm barely lifts against gravity. Left plantar response extensor.",
+          "pulm": "Breathing slow and irregular."
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "The right subdural hematoma has enlarged to 16 mm thick, with mixed bright and darker areas suggesting active bleeding. Midline shift 9 mm to the left. The right lateral ventricle is compressed. The right medial temporal lobe (uncus) is pushed inward and the basal cisterns are partly effaced."
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "facial-droop-left",
+          "arm-weakness-left",
+          "head-bandage",
+          "ecchymoses",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-deterioration",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "subdural-hematoma",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat CT of the head in 6 hours with hourly neurologic checks",
+          "harmful": true,
+          "why": "He is herniating now: falling consciousness, a dilated pupil on the side of the clot and a Cushing response. Waiting 6 hours risks death or permanent brain damage."
+        },
+        {
+          "text": "Emergent craniotomy and evacuation of the hematoma",
+          "correct": true,
+          "why": "An acute subdural hematoma needs surgery if it is over 10 mm thick or shifts the midline more than 5 mm, whatever the coma score. Smaller ones are also evacuated in a comatose patient whose score has fallen by 2 or more points or whose pupils become unequal. He now meets both size criteria, and his score has fallen from 14 to 10. The right pupil (compression of the right oculomotor nerve by the uncus), left-sided weakness and slow pulse with high blood pressure and irregular breathing (Cushing reflex) mean uncal herniation. Hypertonic saline or mannitol, raising the head and brief hyperventilation only buy time until the clot is removed."
+        },
+        {
+          "text": "Lumbar puncture to lower the intracranial pressure",
+          "harmful": true,
+          "why": "Removing fluid from below a large mass lesion widens the pressure difference across the tentorium and can pull the brain down into fatal herniation."
+        },
+        {
+          "text": "IV dexamethasone to reduce brain swelling",
+          "why": "Steroids reduce the vasogenic edema around tumors and abscesses. They do not help in head injury and raised death rates in a large trial of traumatic brain injury."
+        },
+        {
+          "text": "Bedside burr-hole drainage of the collection",
+          "why": "Burr holes work for chronic subdurals, whose contents have liquefied. A fresh clot is thick and solid and cannot be drained through a small hole; it needs a craniotomy, which also lets the surgeon find and stop the bleeding vessel."
+        }
+      ],
+      "keyPoint": "Acute subdural hematoma: craniotomy if over 10 mm thick or midline shift over 5 mm (any coma score), or if comatose with a falling score or unequal pupils. Ipsilateral dilated pupil + contralateral weakness = uncal herniation.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 6",
+        "text": [
+          "He was intubated and taken to the operating room within the hour. Through a right-sided craniotomy the surgeon removed the clot and tied off a torn bridging vein. The bone flap was replaced. He was extubated the next morning and has improved every day since. He received levetiracetam for 7 days to prevent early post-traumatic seizures.",
+          "A CT today shows a thin residual collection and no midline shift. His urinary infection course was finished with cephalexin, which does not interact with warfarin. Physical therapy has him walking the hallway with a walker. His wife asks when he can go back on his blood thinner."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "136/78",
+          "rr": 14,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Sitting in a chair, alert, talking easily.",
+          "neuro": "Glasgow Coma Scale 15. Oriented. Pupils equal, 3 mm, reactive. Face symmetric. Left hand grip slightly weaker than the right (5-/5); no drift. Walks with a walker.",
+          "pulm": "Clear on both sides.",
+          "heent": "Healing right-sided craniotomy incision, clean and dry."
+        },
+        "findings": [
+          "head-bandage",
+          "ecchymoses",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-anticoagulation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "His CHA2DS2-VASc score is 3 (age 75 or older, hypertension). Which of the following is the most appropriate plan for stroke prevention?",
+      "options": [
+        {
+          "text": "Stop anticoagulation for good and start low-dose aspirin",
+          "why": "Aspirin prevents few strokes in atrial fibrillation and still causes bleeding, including in the brain. It is no longer recommended for stroke prevention in AF. His yearly stroke risk without anticoagulation is substantial."
+        },
+        {
+          "text": "Restart warfarin at his usual dose tomorrow",
+          "harmful": true,
+          "why": "Restarting within days of an operated subdural risks a new bleed. Warfarin also carries about twice the intracranial bleeding risk of the newer oral anticoagulants and interacts with many drugs, as this admission showed."
+        },
+        {
+          "text": "Start a heparin infusion now as a bridge to warfarin",
+          "harmful": true,
+          "why": "Bridging with heparin is not needed in atrial fibrillation and raises bleeding risk. Full-dose anticoagulation a few days after brain surgery could cause a new hematoma."
+        },
+        {
+          "text": "Start apixaban in several weeks if follow-up CT is stable",
+          "correct": true,
+          "why": "With a CHA2DS2-VASc of 3, the stroke risk off anticoagulation usually outweighs the rebleeding risk once the hematoma has healed. The timing evidence is observational; restarting is individualized with the neurosurgeon and follow-up imaging, often about 2-8 weeks after the bleed, and later rather than earlier in an older adult who falls and needed surgery. A direct oral anticoagulant such as apixaban is preferred over warfarin because it causes about half as many intracranial bleeds and needs no INR checks. His dose is 5 mg twice daily: the lower 2.5 mg dose needs 2 of 3 criteria (age 80 or over, weight 60 kg or less, creatinine 1.5 or higher), and he meets only the age criterion. If he could never safely take an anticoagulant, left atrial appendage occlusion is an option."
+        },
+        {
+          "text": "Start aspirin plus clopidogrel once he is discharged",
+          "why": "Dual antiplatelet therapy prevents fewer strokes than an anticoagulant in atrial fibrillation and causes about as much major bleeding. It is not a safer substitute."
+        }
+      ],
+      "keyPoint": "After an intracranial bleed in a patient with AF and a high stroke risk, plan to restart anticoagulation, usually after a few weeks and with stable imaging, preferring a DOAC over warfarin. Aspirin is not an alternative.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 7",
+        "text": [
+          "He is discharged to an inpatient rehabilitation unit. The plan, agreed with neurosurgery and his cardiologist, is a repeat CT in 3 weeks and, if it is stable, apixaban in place of warfarin. Before he goes home, the team will review his fall risk, his medicines and his home."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "132/76"
+        },
+        "findings": [
+          "head-bandage",
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Thornton's case to Dr. Hale: the fall on warfarin, the CT, the reversal with PCC and vitamin K, his decline in the ICU and the craniotomy, and the plan for his anticoagulation.",
+    "questions": [
+      {
+        "id": "p1-epidural",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "epidural-hematoma",
+        "lead": "His bleed was venous. Here is the arterial version.",
+        "ask": "A 22-year-old man is struck at the left temple by a hockey puck. He is knocked out for a minute, then talks normally for about an hour before becoming hard to rouse. CT shows a lens-shaped hyperdense collection over the left temporal lobe that stops at the suture lines, with a temporal bone fracture. Injury to which of the following vessels is the most likely cause?",
+        "options": [
+          {
+            "text": "Bridging veins",
+            "why": "Torn bridging veins cause subdural hematomas, which are crescent-shaped and cross suture lines. They grow slowly and are most common in older adults."
+          },
+          {
+            "text": "Superficial temporal artery",
+            "why": "This artery runs outside the skull. Injury causes a scalp hematoma or brisk scalp bleeding, not a collection inside the skull."
+          },
+          {
+            "text": "Middle meningeal artery",
+            "correct": true,
+            "why": "The middle meningeal artery, a branch of the maxillary artery, enters the skull through the foramen spinosum and runs under the pterion, where the bone is thin. A temporal fracture tears it, and arterial blood strips the dura off the skull. The dura is firmly attached at the sutures, so the clot is lens-shaped and stops there. The classic course is brief loss of consciousness, a lucid interval, then rapid decline. Treatment is emergent craniotomy."
+          },
+          {
+            "text": "Middle cerebral artery",
+            "why": "The MCA runs in the subarachnoid space and supplies the brain. Its blockage causes a stroke; a traumatic tear is rare and would not form a collection against the skull."
+          },
+          {
+            "text": "Anterior communicating artery",
+            "why": "This is the most common site of berry aneurysms. Rupture bleeds into the subarachnoid space, filling the sulci and cisterns, with a sudden severe headache."
+          }
+        ],
+        "keyPoint": "Epidural hematoma: middle meningeal artery (foramen spinosum, pterion), lens-shaped, stops at sutures, lucid interval then rapid decline. Emergent craniotomy."
+      },
+      {
+        "id": "p2-warfarin-interaction",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "warfarin",
+        "lead": "His INR was 2.4 three weeks before the fall. Something changed.",
+        "ask": "His only new medicine was trimethoprim-sulfamethoxazole. Which of the following best explains the rise in his INR to 3.6?",
+        "options": [
+          {
+            "text": "Induction of the hepatic enzyme CYP2C9",
+            "why": "Inducers such as rifampin, carbamazepine and St. John's wort speed warfarin breakdown and lower the INR. The effect here went the other way."
+          },
+          {
+            "text": "Direct inhibition of factor Xa",
+            "why": "Trimethoprim-sulfamethoxazole has no direct effect on clotting factors. Direct factor Xa inhibition is how apixaban and rivaroxaban work."
+          },
+          {
+            "text": "Reduced renal excretion of warfarin",
+            "why": "Warfarin is cleared by the liver, not the kidneys. Trimethoprim does reduce the kidney's secretion of creatinine and potassium, which can raise both, but that does not change warfarin levels."
+          },
+          {
+            "text": "Increased hepatic synthesis of vitamin K",
+            "why": "The liver does not make vitamin K; it comes from food and gut bacteria. Antibiotics can lower vitamin K from gut bacteria slightly, which would raise the INR, but that is a minor effect."
+          },
+          {
+            "text": "Inhibition of CYP2C9, which clears S-warfarin",
+            "correct": true,
+            "why": "Warfarin is a mix of two forms; the more potent S form is broken down mainly by CYP2C9. Sulfamethoxazole inhibits CYP2C9, so warfarin builds up and the INR climbs within days. Sulfamethoxazole also displaces warfarin from albumin, a smaller and briefer extra effect. Other common culprits are metronidazole, fluconazole and amiodarone. Warfarin blocks vitamin K epoxide reductase (VKORC1), so the liver cannot activate factors II, VII, IX and X or proteins C and S."
+          }
+        ],
+        "keyPoint": "CYP2C9 inhibitors (sulfamethoxazole, metronidazole, fluconazole, amiodarone) raise the INR on warfarin; inducers (rifampin, carbamazepine) lower it. Check the INR within a few days of any new drug."
+      },
+      {
+        "id": "p3-falls",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "falls-in-older-adults",
+        "lead": "Last one. All of this started with a trip on a rug at 2 in the morning.",
+        "ask": "After rehabilitation he will return home. Which of the following interventions has the best evidence for reducing his risk of falling again?",
+        "options": [
+          {
+            "text": "A supervised exercise program for strength, gait and balance",
+            "correct": true,
+            "why": "Exercise that trains leg strength, gait and balance (physical therapy, group classes, tai chi) is the intervention with the strongest evidence for preventing falls in older adults living at home. It is combined with a review of medicines that cause dizziness or sedation, checking vision and orthostatic blood pressure, and removing hazards such as loose rugs and dark hallways."
+          },
+          {
+            "text": "Daily vitamin D supplementation",
+            "why": "In older adults living at home who are not deficient, vitamin D does not reduce falls, and the US Preventive Services Task Force recommends against using it for that purpose."
+          },
+          {
+            "text": "Hip protectors worn throughout the day",
+            "why": "Hip protectors may lessen the chance of a hip fracture when a nursing home resident falls, but they do not stop falls, and people rarely keep wearing them."
+          },
+          {
+            "text": "Limiting walking to short trips inside the home",
+            "why": "Restricting activity weakens the muscles and worsens balance, which increases the risk of falling. The goal is safe, supported activity."
+          },
+          {
+            "text": "Diphenhydramine at bedtime to help him sleep through",
+            "why": "Diphenhydramine is strongly anticholinergic: it causes confusion, sedation and urinary retention in older adults and is on the list of drugs to avoid in this age group. It raises fall risk."
+          }
+        ],
+        "keyPoint": "Fall prevention in older adults: strength, gait and balance exercise has the best evidence; add medication review, vision and orthostatic checks, and home hazard removal. Vitamin D alone does not prevent falls."
+      }
+    ]
+  }
+}

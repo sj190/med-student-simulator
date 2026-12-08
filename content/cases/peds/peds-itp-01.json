@@ -1,0 +1,617 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-itp-01",
+  "status": "draft",
+  "title": "Immune thrombocytopenia in a preschooler after a cold",
+  "rotation": "peds",
+  "guideline": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+  "topics": [
+    {
+      "topicId": "immune-thrombocytopenia",
+      "name": "Childhood ITP: isolated thrombocytopenia after a viral illness, normal smear, a diagnosis of exclusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "immune-thrombocytopenia",
+      "name": "When to treat: observation for skin-only bleeding whatever the count; corticosteroids (or IVIG) for mucosal bleeding",
+      "level": "step2"
+    },
+    {
+      "topicId": "immune-thrombocytopenia",
+      "name": "Mechanism: IgG against GPIIb/IIIa, splenic macrophage clearance, more megakaryocytes in the marrow",
+      "level": "step1"
+    },
+    {
+      "topicId": "immune-thrombocytopenia",
+      "name": "Medicines to avoid with low platelets (NSAIDs, aspirin) and safe choices for fever and pain",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-lymphoblastic-leukemia",
+      "name": "Features that call for a bone marrow exam in a child with low platelets: other cytopenias, blasts, organomegaly, bone pain",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemolytic-uremic-syndrome",
+      "name": "HUS as a lookalike: schistocytes, hemolysis and kidney injury after bloody diarrhea",
+      "level": "step2"
+    },
+    {
+      "topicId": "iga-vasculitis",
+      "name": "IgA vasculitis as a lookalike: palpable purpura with a normal platelet count",
+      "level": "step2"
+    },
+    {
+      "topicId": "von-willebrand-disease",
+      "name": "von Willebrand disease as a lookalike: mucosal bleeding with a normal platelet count",
+      "level": "step2"
+    },
+    {
+      "topicId": "thrombotic-thrombocytopenic-purpura",
+      "name": "Mechanisms of other thrombocytopenias: ADAMTS13 (TTP), PF4-heparin (HIT), marrow infiltration, microthrombi (HUS)",
+      "level": "step1"
+    },
+    {
+      "topicId": "wiskott-aldrich-syndrome",
+      "name": "Wiskott-Aldrich syndrome: small platelets, eczema and recurrent infections in a boy",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Aspirin irreversibly acetylates COX-1; other antiplatelet drug mechanisms",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Sofia Marino",
+    "age": 4,
+    "sex": "F",
+    "weightKg": 16,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Her mother: I was washing her legs in the bath this morning and there were all these little purple dots. They don't wash off. She keeps telling me they don't hurt.",
+    "afterEncounter": "Her mother: Her brother checks her legs for new dots every night now. He says she has to follow the rules about no climbing, so he follows them too."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Day 1",
+    "text": [
+      "A 4-year-old girl is brought to the pediatric emergency department by her mother, who noticed tiny purple-red spots on Sofia's legs and belly while bathing her this morning. Over the last 2 days her mother has also found several bruises on her shins and one on her forearm that she cannot link to any fall. Two weeks ago Sofia had a runny nose, cough and low fever for 4 days that went away on its own; half of her preschool class had the same cold.",
+      "Since then she has been playing, eating and sleeping normally. There has been no fever, limping, bone or joint pain, belly pain, nosebleeds, bleeding gums, diarrhea, or blood in the urine or stool, and she has not lost weight. She takes no medicines. Her vaccines are up to date, and her 4-year vaccines are booked for next month. No one in the family has a bleeding disorder. She lives with her parents and her 7-year-old brother."
+    ],
+    "exam": {
+      "general": "Well-appearing and playful. Sitting on her mother's lap, drawing with a crayon.",
+      "heent": "No blood in the nostrils. Mucous membranes moist, with no blood blisters and no gum bleeding. Conjunctivae pink.",
+      "cardio": "Regular rhythm, no murmur. Capillary refill under 2 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft and not tender. Liver edge not felt below the costal margin. No spleen tip palpable.",
+      "lymph": "No enlarged lymph nodes in the neck, armpits or groin.",
+      "msk": "No bone tenderness and no joint swelling. Walks and runs normally.",
+      "skin": "Flat, pinpoint, non-blanching red-purple spots on both legs, the belly and the upper arms, densest around the sock line. Four bruises 1-3 cm on the fronts of both shins and one on the right forearm, at different stages of color. No raised (palpable) purpura. No bruises on the ears, neck, face, buttocks or genital area.",
+      "neuro": "Alert and interactive. Normal speech and gait for age."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 104,
+      "bp": "98/60",
+      "rr": 22,
+      "spo2": 99,
+      "weight": 16
+    },
+    "findings": [
+      "petechiae",
+      "ecchymoses"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "Bone marrow aspiration and biopsy",
+          "why": "A marrow exam is invasive and is not where the work-up starts. It is kept for children whose blood count or exam suggests something other than a simple platelet problem, such as other low cell lines, blasts, organomegaly or bone pain."
+        },
+        {
+          "text": "Serum antiplatelet antibody assay",
+          "why": "Antiplatelet antibody tests miss many true cases and are positive in other conditions. Current guidelines do not use them to diagnose or rule out immune thrombocytopenia."
+        },
+        {
+          "text": "Skeletal survey for occult fractures",
+          "why": "Unexplained bruising in a child always raises the question of abuse, but pinpoint petechiae spreading over the skin point to a platelet problem. Bleeding disorders are excluded with blood tests first, and a skeletal survey is mainly used in children under 2."
+        },
+        {
+          "text": "von Willebrand factor antigen and activity",
+          "why": "von Willebrand disease causes easy bruising and mucosal bleeding, but it usually does not cause showers of petechiae. It is checked if the platelet count turns out to be normal."
+        },
+        {
+          "text": "Complete blood count with differential and peripheral smear",
+          "correct": true,
+          "why": "Petechiae point to a problem with platelets. A complete blood count shows whether the platelet count is low and whether the red and white cells are normal; the smear confirms the count, shows platelet size, and looks for blasts, schistocytes or other abnormal cells that would suggest leukemia or HUS. Coagulation studies are usually sent at the same time."
+        }
+      ],
+      "keyPoint": "A child with petechiae and bruising: start with a complete blood count with differential and a peripheral smear (plus PT and aPTT). The smear separates isolated platelet destruction from leukemia, hemolysis and clumping artifact.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 1",
+        "text": [
+          "Blood was drawn with a small needle, and the site needed 5 minutes of pressure. The results are back."
+        ],
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 8.6,
+              "hgb": 12.4,
+              "hct": 37,
+              "mcv": 80,
+              "plt": 9,
+              "neut": 42,
+              "lymph": 48,
+              "mono": 7,
+              "eos": 3
+            }
+          },
+          {
+            "title": "Peripheral smear and reticulocytes",
+            "values": {
+              "smear": "Platelets markedly decreased, confirmed on the slide; the few present are large. Red cells normal in size and shape. White cells normal in number and appearance. No blasts, schistocytes or spherocytes.",
+              "retic": 1.1
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 12.1,
+              "inr": 1,
+              "ptt": 31
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "bun": 11,
+              "cr": 0.4,
+              "ldh": 220,
+              "uric": 3.6,
+              "tbili": 0.4
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-blood": "Negative",
+              "ua-protein": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute lymphoblastic leukemia",
+          "why": "Leukemia can cause petechiae, but it crowds out the whole marrow: expect anemia, a low or very high white count, blasts on the smear, and often fever, bone pain, lymph nodes or a large liver and spleen. Sofia has only low platelets, a normal smear, a normal exam apart from the skin, and a normal LDH and uric acid."
+        },
+        {
+          "text": "IgA vasculitis",
+          "why": "IgA vasculitis causes raised (palpable) purpura over the buttocks and legs from inflamed small vessels, often with joint pain, belly pain or blood in the urine. The platelet count is normal or high, not 9,000."
+        },
+        {
+          "text": "Immune thrombocytopenia",
+          "correct": true,
+          "why": "A well child with petechiae and bruising, a platelet count under 100,000/µL (hers is 9,000), and an otherwise normal blood count, smear, coagulation studies and exam. The few platelets seen are large because the marrow is releasing young platelets quickly. A viral illness 2-4 weeks earlier is the classic trigger, and the peak age is 2-5 years. It is a diagnosis of exclusion: the normal white cells, hemoglobin and smear are what make other causes unlikely."
+        },
+        {
+          "text": "Hemolytic uremic syndrome",
+          "why": "HUS usually follows bloody diarrhea from Shiga toxin-producing E. coli and combines low platelets with hemolytic anemia (schistocytes on the smear) and kidney injury. Sofia has no diarrhea, a normal hemoglobin and smear, and a normal creatinine and urinalysis."
+        },
+        {
+          "text": "von Willebrand disease",
+          "why": "The most common inherited bleeding disorder causes nosebleeds, gum bleeding and easy bruising, but the platelet count is normal (or only mildly low in type 2B). A platelet count of 9,000 with new petechiae is not explained by it."
+        }
+      ],
+      "keyPoint": "Childhood ITP: a well child 2-4 weeks after a viral illness with petechiae, a platelet count under 100,000/µL, and an otherwise normal blood count, smear and exam. Any other abnormal cell line, blasts or organomegaly means it is not simple ITP.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Day 1",
+        "text": [
+          "The pediatric hematology fellow examines Sofia and agrees with the diagnosis. Her bleeding is limited to the skin: no blood in the nose, mouth, urine or stool. She is running around the room.",
+          "The family lives 10 minutes from the hospital and has a car. Her mother asks whether Sofia needs medicine to bring the platelet count up, and whether she has to stay in the hospital."
+        ]
+      }
+    },
+    {
+      "id": "q3-observe-or-treat",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Her platelet count is 9,000/µL. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Admission for daily platelet counts until above 50,000/µL",
+          "why": "Admission does not change the outcome for a child with skin-only bleeding. Guidelines favor managing these children at home when the family can follow up reliably and return quickly, which hers can."
+        },
+        {
+          "text": "Intravenous immune globulin infusion",
+          "why": "IVIG raises the count fastest, but in a child with skin-only bleeding it has not been shown to prevent serious bleeding. It needs an infusion and can cause headache, fever, aseptic meningitis and hemolysis. Drug treatment (corticosteroids or IVIG) is kept for mucosal or more serious bleeding."
+        },
+        {
+          "text": "Transfusion of one dose of platelets",
+          "why": "Transfused platelets are coated by the same antibodies and cleared within hours, so the count barely rises. Platelet transfusion is kept for life-threatening bleeding, given together with IVIG and corticosteroids."
+        },
+        {
+          "text": "Observation at home with close follow-up and bleeding precautions",
+          "correct": true,
+          "why": "In children with newly diagnosed ITP and no bleeding or skin-only bleeding (petechiae, bruises), the 2019 ASH guideline suggests observation rather than drugs, whatever the platelet count. Serious bleeding is rare, and most children recover on their own within weeks to months. Treatment is decided by bleeding, not by the number. The family needs clear return precautions and a follow-up visit."
+        },
+        {
+          "text": "Oral prednisone for 7 days",
+          "why": "Drugs do not reduce serious bleeding in children with skin-only bleeding, and corticosteroids add side effects (mood changes, poor sleep, increased appetite, high glucose)."
+        }
+      ],
+      "keyPoint": "Childhood ITP with no bleeding or skin-only bleeding: observe at home with follow-up, whatever the platelet count. Treat when there is mucosal or more serious bleeding.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Sofia went home. Her family was told to avoid climbing, rough play and contact sports, to have her wear a helmet on her tricycle, and to come back right away for a nosebleed lasting more than 15 minutes, bleeding from the mouth, blood in the urine or stool, headache, vomiting or unusual sleepiness. A platelet recheck in the hematology clinic was booked for 3 days later.",
+          "Two days later, at 9 pm, her mother brings her back. Sofia's nose started bleeding during dinner and has not stopped despite 30 minutes of pinching. On the way in she vomited a small amount of dark blood she had swallowed. Since yesterday her mother has also seen blood blisters inside her cheeks that ooze a little and stain her pillow. Sofia has no headache and has not hit her head."
+        ],
+        "vitals": {
+          "hr": 118,
+          "bp": "96/58",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Tired and tearful, but alert and answering questions.",
+          "heent": "Steady ooze of blood from the left nostril, from the front of the septum. Several dark blood-filled blisters on the inside of both cheeks and on the tongue.",
+          "cardio": "Heart rate at the upper end of normal for age, regular rhythm, no murmur. Capillary refill 2 seconds.",
+          "abdomen": "Soft and not tender. No liver or spleen enlargement.",
+          "skin": "More petechiae, now also on the chest and face. Two new bruises on the thighs.",
+          "neuro": "Alert, oriented to her parents and surroundings. Moves all limbs normally. Pupils equal and reactive."
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 9.1,
+              "hgb": 11.2,
+              "hct": 34,
+              "mcv": 80,
+              "plt": 3
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "petechiae",
+          "ecchymoses",
+          "iv-line",
+          "emesis-basin"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-mucosal-bleeding",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Firm pressure and a topical vasoconstrictor are applied to her nose, and she is admitted. Which of the following is the most appropriate additional step in management?",
+      "options": [
+        {
+          "text": "Short course of oral prednisone",
+          "correct": true,
+          "why": "She now has mucosal bleeding (a nosebleed that will not stop, blood blisters in the mouth) and her hemoglobin has fallen from 12.4 to 11.2, so she needs treatment to raise her platelet count. For children with non-life-threatening mucosal bleeding, the 2019 ASH guideline suggests a short course of corticosteroids (prednisone 2-4 mg/kg per day, maximum 120 mg, for 5-7 days, with no long taper). IVIG is a reasonable alternative when the fastest possible rise is needed. Anti-D is not used here because she is anemic. Typical ITP does not need a bone marrow exam before steroids."
+        },
+        {
+          "text": "Continued observation with a recheck in 1 week",
+          "why": "Observation fits skin-only bleeding. Ongoing mucosal bleeding with a falling hemoglobin is exactly the situation in which treatment is indicated."
+        },
+        {
+          "text": "Platelet transfusion",
+          "why": "Transfused platelets are destroyed within hours by the same antibodies. Platelet transfusion is added for life-threatening bleeding (such as intracranial or major gastrointestinal bleeding), always together with IVIG and high-dose corticosteroids. Her bleeding is not life-threatening."
+        },
+        {
+          "text": "Urgent splenectomy",
+          "why": "Splenectomy is a late option for chronic ITP that does not respond to other treatment, and it is avoided in young children because of the lifelong risk of sepsis from encapsulated bacteria. Most children recover without it.",
+          "harmful": true
+        },
+        {
+          "text": "Intranasal desmopressin",
+          "why": "Desmopressin releases von Willebrand factor and factor VIII from endothelial cells. It helps bleeding in von Willebrand disease and mild hemophilia A, but it does not raise the platelet count, so it does not treat ITP. In young children it can also cause dangerous hyponatremia."
+        }
+      ],
+      "keyPoint": "Treat childhood ITP when there is mucosal or more serious bleeding: a short course of corticosteroids, or IVIG when a rapid rise is needed. Life-threatening bleeding: platelet transfusion plus IVIG plus high-dose corticosteroids together.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 4",
+        "text": [
+          "The nosebleed stopped 20 minutes after pressure and the vasoconstrictor spray. Sofia started prednisone 2 mg/kg per day (32 mg) last night, planned for 7 days. She slept through the night and ate breakfast. There has been no more bleeding."
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "98/60",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Tired but smiling, watching cartoons.",
+          "heent": "Dried blood in the left nostril, no active bleeding. The blood blisters in the mouth are flattening; no new ones.",
+          "cardio": "Regular rhythm, no murmur. Capillary refill under 2 seconds."
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 11.8,
+              "hgb": 10.9,
+              "hct": 33,
+              "mcv": 80,
+              "plt": 11
+            }
+          }
+        ],
+        "findings": [
+          "petechiae",
+          "ecchymoses",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Which of the following best explains the cause of her low platelet count?",
+      "options": [
+        {
+          "text": "Autoantibodies against ADAMTS13 that leave large von Willebrand factor multimers",
+          "why": "This is thrombotic thrombocytopenic purpura: platelets are used up in small clots, with schistocytes, hemolysis, and often kidney and brain involvement. Her smear and hemoglobin were normal at diagnosis."
+        },
+        {
+          "text": "IgG autoantibodies against GPIIb/IIIa that mark platelets for splenic macrophages",
+          "correct": true,
+          "why": "In ITP, IgG antibodies (often formed after a viral infection) bind platelet surface glycoproteins, most often GPIIb/IIIa. Macrophages in the spleen recognize the antibody's Fc portion and remove the coated platelets early. The antibodies also slow platelet production, but the marrow typically shows normal or increased megakaryocytes, and the platelets released are young and large. Corticosteroids and IVIG work by reducing this clearance and antibody production."
+        },
+        {
+          "text": "Antibodies against complexes of platelet factor 4 and heparin",
+          "why": "This is heparin-induced thrombocytopenia, which follows heparin exposure 5-10 days earlier and causes clotting rather than bleeding. She has never received heparin."
+        },
+        {
+          "text": "Marrow infiltration by malignant cells that crowds out megakaryocytes",
+          "why": "This is how leukemia lowers platelets, and it lowers red and white cells as well. Her other cell lines and smear were normal, and the large platelets show the marrow is producing actively."
+        },
+        {
+          "text": "Platelet consumption in microthrombi after toxin injury to endothelium",
+          "why": "This describes HUS, in which Shiga toxin damages small vessels, mostly in the kidney. It causes hemolytic anemia with schistocytes and kidney injury, which she does not have."
+        }
+      ],
+      "keyPoint": "ITP: IgG autoantibodies against platelet glycoproteins (usually GPIIb/IIIa) lead to clearance by splenic macrophages through Fc receptors. The marrow responds with normal or increased megakaryocytes and large young platelets.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "Sofia has had no further bleeding. No new petechiae have appeared, and the old ones are fading. She is eating well and asking to go home. She will finish the 7-day prednisone course at home, with a hematology visit in 1 week.",
+          "Before discharge, her mother asks what she can give Sofia if she gets a fever or pain at home. Her brother has just started coughing."
+        ],
+        "vitals": {
+          "hr": 100,
+          "bp": "100/62"
+        },
+        "exam": {
+          "general": "Well-appearing and active.",
+          "heent": "No blood in the nose or mouth. Blood blisters healed.",
+          "skin": "Faint, fading petechiae on the legs. Bruises turning yellow-green. No new lesions."
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 12.6,
+              "hgb": 11,
+              "hct": 33,
+              "mcv": 81,
+              "plt": 54
+            }
+          }
+        ],
+        "findings": [
+          "petechiae",
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-safe-medicines",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "immune-thrombocytopenia",
+      "ask": "Which of the following is the most appropriate medicine to recommend for fever or pain at home?",
+      "options": [
+        {
+          "text": "Ibuprofen",
+          "why": "Ibuprofen blocks cyclooxygenase in platelets and impairs the few platelets she has. NSAIDs are avoided while the platelet count is low.",
+          "harmful": true
+        },
+        {
+          "text": "Aspirin",
+          "why": "Aspirin permanently disables platelet cyclooxygenase for the life of each platelet. It is avoided in ITP, and in children with a viral illness it also carries the risk of Reye syndrome.",
+          "harmful": true
+        },
+        {
+          "text": "Naproxen",
+          "why": "Naproxen is a longer-acting NSAID that impairs platelet function for longer than ibuprofen. It is avoided for the same reason.",
+          "harmful": true
+        },
+        {
+          "text": "Codeine",
+          "why": "Codeine is contraindicated in children under 12. Fast metabolizers convert it to morphine quickly, which has caused deaths from slowed breathing. It does not treat fever either.",
+          "harmful": true
+        },
+        {
+          "text": "Acetaminophen",
+          "correct": true,
+          "why": "Acetaminophen treats fever and pain without affecting platelet function, so it is the choice in a child with low platelets. Families are also told to avoid NSAIDs and aspirin, to put off intramuscular injections (including routine vaccines) until the count recovers when possible, and to keep up the activity precautions."
+        }
+      ],
+      "keyPoint": "With low platelets, use acetaminophen for fever and pain; avoid aspirin and NSAIDs (they impair platelet function) and avoid intramuscular injections when possible.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 5",
+        "text": [
+          "Sofia finished her 7 days of prednisone and has had no further bleeding. At her hematology visit the bruises are gone and her blood count is back to normal. She is back at preschool. Her 4-year vaccines, postponed during the illness, are given at this visit. A 7-day prednisone course does not delay vaccines. Had she received IVIG, her live vaccines (MMR, varicella) would have been delayed for 8-11 months, because the donor antibodies in IVIG neutralize the vaccine viruses.",
+          "The hematologist explains that most children with ITP recover fully within 3-6 months and that it rarely comes back. If it had lasted 3-12 months it would be called persistent ITP, and beyond 12 months chronic ITP, which happens in about 1 in 4 to 1 in 5 children, more often in older children and teenagers."
+        ],
+        "vitals": {
+          "hr": 98,
+          "bp": "100/60",
+          "rr": 22,
+          "weight": 16.4
+        },
+        "exam": {
+          "general": "Well-appearing and active.",
+          "skin": "No petechiae or bruises."
+        },
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 7.9,
+              "hgb": 12.2,
+              "hct": 37,
+              "mcv": 80,
+              "plt": 212
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Sofia to Dr. Nwosu: a 4-year-old with petechiae and bruising 2 weeks after a cold, a platelet count of 9,000 with an otherwise normal blood count and smear, observation at home, the nosebleed and mouth blisters 2 days later, the prednisone course, and her recovery.",
+    "questions": [
+      {
+        "id": "p1-when-marrow",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-lymphoblastic-leukemia",
+        "lead": "Her mother asked you whether Sofia needed a bone marrow test. Let's make sure you know when one is needed.",
+        "ask": "Which of the following findings, had it been present at her first visit, would most strongly indicate the need for a bone marrow examination?",
+        "options": [
+          {
+            "text": "A platelet count of 3,000/µL",
+            "why": "A very low count is common in childhood ITP. The count alone does not suggest another diagnosis."
+          },
+          {
+            "text": "Large platelets on the peripheral smear",
+            "why": "Large platelets are expected in ITP: the marrow is releasing young platelets quickly to replace the ones being destroyed."
+          },
+          {
+            "text": "Bone pain with a neutrophil count of 500/µL",
+            "correct": true,
+            "why": "Bone pain and a second low cell line point to a marrow that is infiltrated, most often by acute lymphoblastic leukemia, the most common childhood cancer (peak age 2-5 years). Other red flags are anemia without bleeding, blasts on the smear, a large liver or spleen, enlarged lymph nodes, fever, night sweats and weight loss. A marrow exam is needed then, and before any corticosteroids, because steroids can partly treat leukemia and hide the diagnosis."
+          },
+          {
+            "text": "A cold with fever 2 weeks before the petechiae",
+            "why": "A viral illness 2-4 weeks earlier is the typical trigger for childhood ITP and supports the diagnosis."
+          },
+          {
+            "text": "No rise in platelet count 2 days after IVIG",
+            "why": "Some children with typical ITP respond slowly or not at all to IVIG. A poor response alone, with an otherwise normal blood count, smear and exam, does not require a marrow exam."
+          }
+        ],
+        "keyPoint": "Typical childhood ITP does not need a bone marrow exam. Do one when there are atypical features: other low cell lines, blasts, organomegaly, lymph nodes, bone pain or systemic symptoms, which suggest leukemia or marrow failure."
+      },
+      {
+        "id": "p2-wiskott-aldrich",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "wiskott-aldrich-syndrome",
+        "lead": "Now a different child with low platelets.",
+        "ask": "A 13-month-old boy has had eczema since 3 months of age, three ear infections and one pneumonia. Today his parents noticed bloody streaks in his stool and tiny red spots on his chest. His platelet count is 28,000/µL, and the smear shows platelets that are unusually small. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Wiskott-Aldrich syndrome",
+            "correct": true,
+            "why": "An X-linked disorder (WAS gene, a protein that organizes the actin skeleton of blood cells) with three features: low platelets that are small, eczema, and recurrent infections, often with encapsulated bacteria. IgM is low and IgA and IgE are high. There is a higher risk of autoimmune disease and lymphoma. Stem cell transplant is the cure."
+          },
+          {
+            "text": "Immune thrombocytopenia",
+            "why": "ITP occurs in otherwise healthy children, and the platelets are large, not small. It does not explain eczema or repeated infections."
+          },
+          {
+            "text": "Bernard-Soulier syndrome",
+            "why": "An inherited lack of GPIb, the receptor for von Willebrand factor, causes poor platelet adhesion with a mildly low count of giant platelets. It has no eczema or immune deficiency."
+          },
+          {
+            "text": "X-linked agammaglobulinemia",
+            "why": "Boys with this disorder get bacterial infections after 6 months of age because they lack B cells and antibodies, but their platelet count and skin are normal."
+          },
+          {
+            "text": "Hyper-IgE syndrome",
+            "why": "This causes eczema-like rash, skin abscesses that are not warm or red, and lung infections with a very high IgE, but the platelet count is normal."
+          }
+        ],
+        "keyPoint": "Small platelets + eczema + recurrent infections in a boy = Wiskott-Aldrich syndrome (X-linked, WAS gene; low IgM, high IgA and IgE). In ITP the platelets are large and the child is otherwise healthy."
+      },
+      {
+        "id": "p3-aspirin",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antithrombotic-drugs",
+        "lead": "Last one. You told her mother to avoid aspirin.",
+        "ask": "A single dose of aspirin impairs platelet function for about 7-10 days, while the effect of ibuprofen wears off within a day. Which of the following best explains the long effect of aspirin?",
+        "options": [
+          {
+            "text": "Blockade of the platelet ADP (P2Y12) receptor",
+            "why": "This is how clopidogrel, prasugrel and ticagrelor work. Aspirin does not act on the ADP receptor."
+          },
+          {
+            "text": "Blockade of glycoprotein IIb/IIIa on the platelet surface",
+            "why": "This is the target of intravenous drugs such as eptifibatide and tirofiban, which stop fibrinogen from linking platelets. It is also the target of the antibodies in Sofia's ITP, but not of aspirin."
+          },
+          {
+            "text": "Inhibition of phosphodiesterase that raises platelet cAMP",
+            "why": "This is how dipyridamole and cilostazol work. Aspirin does not act on phosphodiesterase."
+          },
+          {
+            "text": "Irreversible acetylation of cyclooxygenase, which platelets cannot replace",
+            "correct": true,
+            "why": "Aspirin permanently acetylates COX-1, stopping thromboxane A2 production. Platelets have no nucleus, so they cannot make new enzyme, and the effect lasts until the marrow replaces them, about 7-10 days. Ibuprofen and other NSAIDs block COX reversibly, so platelet function returns as the drug is cleared."
+          },
+          {
+            "text": "Reversible competition with arachidonic acid at cyclooxygenase",
+            "why": "This describes ibuprofen and most other NSAIDs. Because the binding is reversible, their effect ends once the drug is cleared."
+          }
+        ],
+        "keyPoint": "Aspirin irreversibly acetylates COX-1; platelets have no nucleus and cannot make new enzyme, so the effect lasts the platelet's life span (7-10 days). Other NSAIDs inhibit COX reversibly."
+      }
+    ]
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-urethritis-01",
+  "status": "draft",
+  "title": "Chlamydial urethritis in a young man, then reactive arthritis",
+  "rotation": "fm",
+  "guideline": "CDC Sexually Transmitted Infections Treatment Guidelines (2021); CDC/USPHS HIV preexposure prophylaxis clinical practice guideline (2021)",
+  "topics": [
+    {
+      "topicId": "chlamydia",
+      "name": "Urethritis in a young man: chlamydia as the most common cause; first-void urine NAAT",
+      "level": "step2"
+    },
+    {
+      "topicId": "gonorrhea",
+      "name": "Empiric treatment of urethritis: ceftriaxone 500 mg IM plus doxycycline for 7 days",
+      "level": "step2"
+    },
+    {
+      "topicId": "chlamydia",
+      "name": "Expedited partner therapy, abstinence after treatment, retesting for reinfection at 3 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "hiv-screening",
+      "name": "Anyone with an STI is tested for HIV and syphilis",
+      "level": "step2"
+    },
+    {
+      "topicId": "hiv-preexposure-prophylaxis",
+      "name": "PrEP indications (bacterial STI in the past 6 months) and baseline tests",
+      "level": "step2"
+    },
+    {
+      "topicId": "chlamydia",
+      "name": "Reactive arthritis after chlamydial urethritis: arthritis, conjunctivitis, enthesitis; treat with NSAIDs",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-arthritis",
+      "name": "Tap a hot swollen joint to exclude infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "gonococcal-arthritis",
+      "name": "Disseminated gonococcal infection as a lookalike for reactive arthritis",
+      "level": "step2"
+    },
+    {
+      "topicId": "chlamydia",
+      "name": "Chlamydia life cycle: infectious elementary body, replicating reticulate body; obligate intracellular; no Gram stain; serovars",
+      "level": "step1"
+    },
+    {
+      "topicId": "epididymitis",
+      "name": "Epididymitis: STI organisms in young men, enteric organisms after instrumentation; treatment by risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Primary syphilis: painless chancre; benzathine penicillin G by stage",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Jordan Pierce",
+    "age": 22,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hey. This is a little awkward. It's been burning every time I pee for almost a week, and there's some stuff coming out in the mornings.",
+    "afterEncounter": "Thanks for being straight with me. My girlfriend has her medicine, and I've set a reminder for the 3-month test."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 0",
+    "text": [
+      "A 22-year-old man comes to the family medicine clinic on his lunch break because of 6 days of burning with urination. On most mornings he notices a small cloudy, sticky spot on his underwear. He is an apprentice electrician on a commercial job site and first blamed the burning on not drinking enough water during long shifts, but drinking more did not help. He has had no fever, back pain, scrotal pain, joint pain, rash or genital sores.",
+      "He has been with his girlfriend for 5 months; they stopped using condoms 2 months ago, and she takes a birth control pill. About 3 weeks ago, on a week-long work trip, he had vaginal sex once with another woman without a condom. He has sex with women only. He has never been tested for sexually transmitted infections or HIV. He takes no medications and has no drug allergies."
+    ],
+    "exam": {
+      "general": "Well-appearing, a little embarrassed.",
+      "heent": "Conjunctivae clear. No oral ulcers.",
+      "abdomen": "Soft. No suprapubic or flank tenderness.",
+      "gu": "Circumcised. Mild redness at the urethral opening. Gentle milking of the urethra brings up a small drop of cloudy, mucoid discharge. No ulcers, vesicles or warts. Both testes and epididymides are normal in size and not tender.",
+      "lymph": "No inguinal lymph nodes.",
+      "msk": "All joints normal, no swelling or tenderness.",
+      "skin": "No rash."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 78,
+      "bp": "122/76",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Urine dipstick (first-void)",
+        "values": {
+          "ua-le": "Positive (2+)",
+          "ua-nitrite": "Negative",
+          "ua-blood": "Negative",
+          "ua-protein": "Negative"
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "Which of the following is the most likely cause of his symptoms?",
+      "options": [
+        {
+          "text": "Escherichia coli cystitis",
+          "why": "Bladder infections are uncommon in young men without urinary tract problems, and they cause frequency, urgency and suprapubic pain rather than a discharge from the urethra. His nitrite is negative and his pyuria comes with a urethral discharge."
+        },
+        {
+          "text": "Chlamydia trachomatis urethritis",
+          "correct": true,
+          "why": "Dysuria with a scant mucoid discharge and leukocyte esterase in the first-void urine in a sexually active young man is urethritis until proven otherwise. A slow onset over days with a thin discharge, seen mainly in the morning or on milking, fits nongonococcal urethritis, and Chlamydia trachomatis is its most common bacterial cause. Many infected people have no symptoms at all."
+        },
+        {
+          "text": "Acute bacterial prostatitis",
+          "why": "Acute prostatitis makes men ill, with fever, chills, perineal or low back pain and a very tender, boggy prostate. He is afebrile and well."
+        },
+        {
+          "text": "Neisseria gonorrhoeae urethritis",
+          "why": "Gonorrhea is possible and is tested for, but it usually starts abruptly with a heavy, yellow-green purulent discharge within a few days of exposure. His mild, mucoid discharge that built up over a week is more typical of chlamydia."
+        },
+        {
+          "text": "Herpes simplex virus urethritis",
+          "why": "Herpes urethritis causes severe dysuria with painful clustered vesicles or shallow ulcers, often with tender inguinal nodes and flu-like symptoms. He has no lesions and no adenopathy."
+        }
+      ],
+      "keyPoint": "Young sexually active man with dysuria, urethral discharge and pyuria with a negative nitrite: urethritis from a sexually transmitted infection. Chlamydia is the most common bacterial cause; gonorrhea tends to be more abrupt and purulent.",
+      "reveal": {
+        "text": [
+          "The attending agrees that this is urethritis, most likely from chlamydia, and that gonorrhea still needs to be excluded. You go to order the test that will identify the organism."
+        ]
+      }
+    },
+    {
+      "id": "q2-naat",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "Which of the following is the most appropriate test to identify the cause of his urethritis?",
+      "options": [
+        {
+          "text": "Urethral swab culture on Thayer-Martin medium",
+          "why": "This selective medium grows Neisseria gonorrhoeae only, and culture is less sensitive than nucleic acid testing. Culture is kept for checking antibiotic resistance, for example after treatment failure. Chlamydia, an obligate intracellular organism, cannot grow on agar at all."
+        },
+        {
+          "text": "Clean-catch midstream urine culture",
+          "why": "A standard urine culture looks for bladder pathogens such as E. coli. It does not detect chlamydia or gonorrhea, and a midstream sample washes out the urethral organisms you want to find."
+        },
+        {
+          "text": "Serum Chlamydia trachomatis IgG antibody titer",
+          "why": "Antibodies do not separate a current infection from an old one and have no role in diagnosing genital chlamydia."
+        },
+        {
+          "text": "Scrotal ultrasound with Doppler",
+          "why": "Ultrasound is for scrotal pain or swelling (torsion, epididymitis, a mass). His testes and epididymides are normal."
+        },
+        {
+          "text": "Nucleic acid amplification test on first-void urine",
+          "correct": true,
+          "why": "NAAT is the most sensitive and specific test for both chlamydia and gonorrhea, and in men a first-void urine sample works as well as a urethral swab without the discomfort. The first part of the stream carries the organisms from the urethra; ideally he has not urinated for at least an hour. Rectal and throat NAATs are added if he has had receptive anal or oral exposure. Where a microscope is available, a Gram stain of the discharge helps at the visit: 2 or more white cells per oil-immersion field confirms urethritis, and gram-negative intracellular diplococci mean gonorrhea. It cannot show chlamydia, so the NAAT is still needed."
+        }
+      ],
+      "keyPoint": "Best test for chlamydia and gonorrhea: NAAT. In men use first-void (not midstream) urine; test the throat and rectum too if exposed there. A urethral Gram stain with gram-negative intracellular diplococci points to gonorrhea.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Day 0",
+        "text": [
+          "A first-void urine sample is sent for a gonorrhea/chlamydia NAAT. Because anyone with a sexually transmitted infection should be tested for HIV and syphilis, blood is drawn for an HIV-1/2 antigen/antibody test and an RPR. Results will take 2-3 days.",
+          "Mr. Pierce asks if he can get treated today: his crew starts a job two hours away next week, and he is not sure when he can come back."
+        ]
+      }
+    },
+    {
+      "id": "q3-empiric-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "gonorrhea",
+      "ask": "He has no drug allergies. Which of the following is the most appropriate treatment today?",
+      "options": [
+        {
+          "text": "Withhold antibiotics until both NAAT results are available",
+          "why": "He has symptomatic urethritis and may not return. Waiting leaves him in pain, keeps him infectious and risks complications. Treat symptomatic urethritis at the visit; the test results then guide partner care and follow-up."
+        },
+        {
+          "text": "Azithromycin 1 g orally once, with no other antibiotic",
+          "why": "A single dose of azithromycin is an alternative for chlamydia, but it is less effective than doxycycline (especially for rectal infection) and does not reliably treat gonorrhea, which has not yet been excluded."
+        },
+        {
+          "text": "Ceftriaxone 500 mg IM once plus doxycycline orally for 7 days",
+          "correct": true,
+          "why": "Gonorrhea has not been excluded and coinfection is common, so empiric treatment covers both: ceftriaxone 500 mg intramuscularly once (1 g if he weighed 150 kg or more) for gonorrhea, and doxycycline 100 mg twice daily for 7 days for chlamydia. If the gonorrhea NAAT comes back negative, the ceftriaxone did no harm; the doxycycline is still needed."
+        },
+        {
+          "text": "Ciprofloxacin 500 mg orally twice daily for 7 days",
+          "why": "Fluoroquinolone resistance in gonorrhea is widespread in the US, so they are no longer recommended for it, and ciprofloxacin is not a reliable treatment for chlamydia."
+        },
+        {
+          "text": "Ceftriaxone 500 mg IM once, with no oral antibiotic",
+          "why": "Ceftriaxone treats gonorrhea but not chlamydia, the most likely cause of his symptoms."
+        }
+      ],
+      "keyPoint": "Symptomatic urethritis: treat at the visit without waiting for results. CDC 2021: ceftriaxone 500 mg IM once (1 g if 150 kg or more) plus doxycycline 100 mg twice daily for 7 days.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 3",
+        "text": [
+          "He received ceftriaxone in the clinic and has been taking doxycycline twice a day. He has been told not to have sex until he has finished the 7 days of doxycycline, his symptoms have gone, and his partners have been treated. The burning is already milder. He comes back after his shift to go over the results.",
+          "His girlfriend has no symptoms. She has no regular doctor, and the earliest appointment she could find is more than 3 weeks away. He does not have contact details for the woman he met on the work trip."
+        ],
+        "labs": [
+          {
+            "title": "Sexually transmitted infection tests",
+            "values": {
+              "gc-ct": "Chlamydia trachomatis: DETECTED. Neisseria gonorrhoeae: not detected.",
+              "hiv": "Nonreactive",
+              "rpr": "Nonreactive"
+            }
+          }
+        ],
+        "exam": {
+          "gu": "No discharge on milking the urethra. Meatus less red."
+        }
+      }
+    },
+    {
+      "id": "q4-partner",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "Which of the following is the most appropriate way to manage his girlfriend's care?",
+      "options": [
+        {
+          "text": "Treat her only if she develops symptoms",
+          "why": "Most women with chlamydia have no symptoms, yet untreated infection can lead to pelvic inflammatory disease, tubal infertility and ectopic pregnancy, and she would reinfect him. Every partner from the last 60 days needs treatment."
+        },
+        {
+          "text": "Treat her only if her own NAAT comes back positive",
+          "why": "The standard is to treat every partner from the past 60 days presumptively, without waiting for her own result. If she was exposed recently, her test could still be negative, and waiting for results delays treatment, which risks pelvic inflammatory disease for her and reinfection for him. She can still be tested when she is seen."
+        },
+        {
+          "text": "Ask the health department to locate and treat her",
+          "why": "Chlamydia is a reportable infection, and the laboratory and clinician report the case. But health department partner services are usually kept for syphilis and HIV; for chlamydia the clinician arranges partner treatment directly."
+        },
+        {
+          "text": "Give him medication for her through expedited partner therapy",
+          "correct": true,
+          "why": "Expedited partner therapy means giving the patient a prescription or medication for a partner who is unlikely to be seen promptly, without examining her. It is legal in most US states, and it lowers reinfection rates. For chlamydia the regimen is doxycycline 100 mg twice daily for 7 days, or azithromycin 1 g once if she might be pregnant or may not complete a 7-day course. It comes with written information urging her to be tested and seen, especially if she develops pelvic pain."
+        },
+        {
+          "text": "Have her book a clinic visit and hold treatment until then",
+          "why": "Seeing her in person would be ideal, but she cannot be seen for over 3 weeks. Delaying treatment that long risks pelvic infection for her and reinfection for him; this is the situation expedited partner therapy was designed for."
+        }
+      ],
+      "keyPoint": "Treat all sex partners from the past 60 days. If a partner is unlikely to be seen promptly, use expedited partner therapy. Both avoid sex until the 7-day course is finished (or 7 days after a single-dose regimen), symptoms are gone and all partners are treated.",
+      "reveal": {
+        "text": [
+          "He takes a doxycycline prescription and an information sheet for his girlfriend. He plans to message the other woman through a friend so she can get tested; you give him the health department's anonymous partner-notification website as well.",
+          "He then asks about HIV. His test is negative, but he admits he has rarely used condoms with new partners and wants to know what else he can do."
+        ]
+      }
+    },
+    {
+      "id": "q5-prep",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hiv-preexposure-prophylaxis",
+      "ask": "Which of the following is the most appropriate next step to lower his risk of HIV infection?",
+      "options": [
+        {
+          "text": "Offer daily oral emtricitabine-tenofovir pre-exposure prophylaxis",
+          "correct": true,
+          "why": "A bacterial STI in the past 6 months is an indication for PrEP, as is inconsistent condom use with partners of unknown HIV status; CDC also advises telling every sexually active adult about PrEP. Before starting: a negative HIV test within the past week (add an HIV-1 RNA test if the last possible exposure was within 4 weeks or there are symptoms of acute HIV), kidney function, and hepatitis B status, because both drugs also suppress hepatitis B. On PrEP, HIV is retested every 3 months; for heterosexual men and women, bacterial STI screening is every 6 months and creatinine yearly if under 50 with normal kidneys. Long-acting injections (cabotegravir every 2 months, or lenacapavir twice a year) are alternatives to daily pills. Doxycycline taken after sex (doxy-PEP) is recommended for men who have sex with men and transgender women, not for heterosexual men like him."
+        },
+        {
+          "text": "Start a 28-day course of post-exposure prophylaxis today",
+          "why": "Post-exposure prophylaxis is for a single high-risk exposure within the past 72 hours. His last exposure to a new partner was 3 weeks ago, and his risk is ongoing, which is what PrEP is for."
+        },
+        {
+          "text": "Repeat the HIV test in 1 year before discussing prevention",
+          "why": "Rescreening has a role (at least yearly, or every 3 months on PrEP), but it does not prevent infection. He already qualifies for PrEP today."
+        },
+        {
+          "text": "Advise abstinence until he is in a monogamous relationship",
+          "why": "Abstinence advice alone is rarely followed and does not meet his request. Counseling on condoms is still useful, alongside an effective medication."
+        },
+        {
+          "text": "Check a CD4 count and an HIV genotype",
+          "why": "CD4 count and resistance testing are part of the work-up of a person who has HIV. His screening test is negative."
+        }
+      ],
+      "keyPoint": "Bacterial STI in the past 6 months = offer PrEP. Before starting, confirm HIV negative (RNA too if exposure within 4 weeks), check kidney function and hepatitis B; on PrEP, retest HIV every 3 months.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "His baseline tests for PrEP were normal, and he started daily emtricitabine-tenofovir on day 4. He finished the doxycycline on day 7 and his discharge went away. His girlfriend took her course too.",
+          "Today he limps into the clinic. Four days ago his right knee became swollen and painful, so that he cannot kneel to wire outlets. Both eyes have been red and gritty with a little watery discharge, and the back of his left heel hurts when he climbs ladders. Urination is normal. He has not had sex since his diagnosis. He has not been hiking or camping and recalls no tick bites.",
+          "The knee is aspirated in the clinic."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 84
+        },
+        "exam": {
+          "general": "Uncomfortable, limping on the right leg.",
+          "heent": "Both conjunctivae red, with a small amount of watery discharge. Vision normal, no pain with light, pupils equal and reactive.",
+          "msk": "Right knee warm and swollen with a large effusion; bending limited to 90 degrees by pain. Tender where the left Achilles tendon attaches to the heel. No tenderness along the tendons of the hands or wrists. Other joints normal.",
+          "skin": "No rash, pustules or lesions on the palms or soles.",
+          "gu": "No discharge. Testes not tender."
+        },
+        "labs": [
+          {
+            "title": "PrEP baseline (day 3)",
+            "values": {
+              "cr": 0.9,
+              "hiv-vl": "Not detected",
+              "hbsag": "Negative",
+              "anti-hbs": "Positive (vaccinated)",
+              "anti-hbc": "Negative",
+              "hcv-ab": "Negative"
+            }
+          },
+          {
+            "title": "Blood tests (today)",
+            "values": {
+              "wbc": 9.6,
+              "esr": 38,
+              "crp": 2.4
+            }
+          },
+          {
+            "title": "Right knee fluid",
+            "values": {
+              "syn-wbc": 14500,
+              "syn-crystals": "None seen",
+              "syn-gram": "No organisms seen; culture pending"
+            }
+          }
+        ],
+        "findings": [
+          "conjunctival-injection",
+          "knee-swelling-right"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-reactive-arthritis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Septic arthritis from Staphylococcus aureus",
+          "why": "Septic arthritis was the reason to tap the knee, and the culture must still be followed. But bacterial arthritis usually has joint fluid white counts above 50,000/uL, and it does not explain red eyes or heel enthesitis. His fluid count of 14,500/uL is in the inflammatory range."
+        },
+        {
+          "text": "Disseminated gonococcal infection",
+          "why": "Gonococcal dissemination causes migratory joint pain, tenosynovitis of the hands and wrists, and a few pustules on the limbs, or a purulent arthritis. His gonorrhea NAAT was negative and he has none of those features."
+        },
+        {
+          "text": "Gout",
+          "why": "Gout would show needle-shaped, negatively birefringent crystals in the joint fluid; none were seen. Gout is also unusual at 22 and does not cause conjunctivitis."
+        },
+        {
+          "text": "Lyme arthritis",
+          "why": "Late Lyme disease can cause a large knee effusion, but he has had no tick exposure, and Lyme does not explain conjunctivitis with Achilles enthesitis after a urethral infection."
+        },
+        {
+          "text": "Reactive arthritis",
+          "correct": true,
+          "why": "An asymmetric arthritis of a large leg joint, enthesitis (Achilles), and conjunctivitis starting 1-4 weeks after a chlamydial urethritis is reactive arthritis. It is an immune reaction to the earlier infection, so the joint fluid is inflammatory but sterile. It is a spondyloarthritis, more common and more severe in people who carry HLA-B27; a positive HLA-B27 supports the diagnosis but is not required. Look also for skin and mucosal signs: painless shallow sores on the glans (circinate balanitis), scaly pustular plaques on the palms and soles (keratoderma blennorrhagicum) and painless oral ulcers."
+        }
+      ],
+      "keyPoint": "Arthritis plus conjunctivitis (or uveitis) and enthesitis 1-4 weeks after chlamydial urethritis or enteric infection: reactive arthritis. Tap the joint to exclude infection and crystals; treat with NSAIDs.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Week 3",
+        "text": [
+          "The joint fluid culture has no growth at 48 hours. His HLA-B27 test is positive. He was started on naproxen 500 mg twice daily with food; antibiotics were not restarted, because his chlamydia was already treated and further antibiotics do not change the course of the arthritis. He was told to come back at once if his eyes become painful or sensitive to light or his vision blurs, which would suggest uveitis.",
+          "The knee is already less swollen and the redness of his eyes is fading. He asks whether he needs another test to prove the chlamydia is gone."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 76
+        },
+        "labs": [
+          {
+            "title": "Follow-up results",
+            "values": {
+              "syn-gram": "No organisms seen; culture no growth at 48 hours",
+              "hla-b27": "Positive"
+            }
+          }
+        ],
+        "exam": {
+          "heent": "Mild redness of both conjunctivae, no discharge.",
+          "msk": "Right knee effusion smaller, bends to 120 degrees. Left Achilles insertion mildly tender."
+        },
+        "findings": [
+          "conjunctival-injection",
+          "knee-swelling-right"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-retest",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chlamydia",
+      "ask": "Which of the following is the most appropriate plan for further chlamydia testing?",
+      "options": [
+        {
+          "text": "Repeat the NAAT today to confirm cure",
+          "why": "Doxycycline cures nearly all urogenital chlamydia, so a test of cure is not routine outside pregnancy. A NAAT within about 3 weeks of finishing treatment can also stay positive from the DNA of dead organisms, giving a misleading result."
+        },
+        {
+          "text": "Repeat the NAAT about 3 months after treatment",
+          "correct": true,
+          "why": "Reinfection is common after chlamydia, often from an untreated or new partner, and it raises the risk of complications. Men and women treated for chlamydia (or gonorrhea) should be retested about 3 months after treatment, or at the next visit within 12 months if they are not seen at 3 months. His PrEP visits every 3 months are a natural time to do it."
+        },
+        {
+          "text": "No further chlamydia testing is needed",
+          "why": "Treatment works, but reinfection within months is common. A retest at about 3 months is recommended for everyone treated for chlamydia."
+        },
+        {
+          "text": "Check a chlamydia antibody titer in 6 weeks",
+          "why": "Antibodies persist after treatment and cannot show whether the infection has cleared or come back."
+        },
+        {
+          "text": "Retest only if his girlfriend tests positive",
+          "why": "He can be reinfected by any partner, including one who has not been tested. Retesting at 3 months is recommended regardless of partners' results."
+        }
+      ],
+      "keyPoint": "Chlamydia: no routine test of cure (except in pregnancy, about 4 weeks after treatment). Retest everyone about 3 months after treatment to catch reinfection.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "Mr. Pierce comes in for his 3-month PrEP visit. His knee and eyes settled within a month, and he stopped the naproxen after 4 weeks. He takes his PrEP daily and now uses condoms with new partners. His girlfriend finished her treatment and later tested negative at her own clinic visit.",
+          "His repeat NAAT, HIV test and creatinine are normal. He leaves with a 90-day refill and a date for his next visit."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72
+        },
+        "labs": [
+          {
+            "title": "3-month visit",
+            "values": {
+              "gc-ct": "Negative for both",
+              "hiv": "Nonreactive",
+              "rpr": "Nonreactive",
+              "cr": 0.9
+            }
+          }
+        ],
+        "exam": {
+          "general": "Well, walking normally.",
+          "heent": "Conjunctivae clear.",
+          "msk": "Right knee normal, no effusion, full range of motion. No heel tenderness."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Pierce to Dr. Hale: his chlamydial urethritis and same-day treatment, expedited partner therapy for his girlfriend, starting PrEP, the reactive arthritis three weeks later, and his 3-month retest.",
+    "questions": [
+      {
+        "id": "p1-life-cycle",
+        "kind": "mechanism",
+        "level": "step1",
+        "lead": "Let's start with the organism itself.",
+        "ask": "Which of the following best describes the form of Chlamydia trachomatis that passed from a partner and infected the cells lining his urethra?",
+        "options": [
+          {
+            "text": "A reticulate body that divides freely outside the host cells",
+            "why": "The reticulate body is the replicating form, but it lives and divides only inside a membrane-bound inclusion in the host cell. It is fragile and not infectious outside the cell."
+          },
+          {
+            "text": "A spore that germinates once it reaches warm, moist mucosa",
+            "why": "Spores are made by Bacillus and Clostridium species. Chlamydia forms no spores; its hardy outside form is the elementary body."
+          },
+          {
+            "text": "A flagellated rod that swims up the urethra and attaches by pili",
+            "why": "This is closer to uropathogenic E. coli, which attaches with fimbriae. Chlamydia has no flagella and cannot live outside cells."
+          },
+          {
+            "text": "A small elementary body taken into the cell by endocytosis",
+            "correct": true,
+            "why": "Chlamydia is an obligate intracellular bacterium with two forms. The small, rigid elementary body is the infectious form; it survives outside cells, attaches to columnar epithelium and is taken in by endocytosis, then blocks fusion of its vacuole with lysosomes. Inside this inclusion it turns into the reticulate body, which divides by binary fission using the host cell's ATP. After 2-3 days the reticulate bodies turn back into elementary bodies, which are released to infect new cells. Its envelope has almost no peptidoglycan (no muramic acid), so it does not show on a Gram stain, and it cannot grow on agar; inclusions can be seen with Giemsa or iodine stains. Serovars D-K cause genital infection, L1-L3 lymphogranuloma venereum and A-C trachoma."
+          },
+          {
+            "text": "A spirochete that burrows between the epithelial cells",
+            "why": "That describes Treponema pallidum, the cause of syphilis, a motile spiral organism seen with dark-field microscopy."
+          }
+        ],
+        "keyPoint": "Chlamydia: elementary body Enters (infectious, outside cells); reticulate body Replicates (inside the inclusion). Obligate intracellular with almost no peptidoglycan, so no Gram stain and no growth on agar. Serovars D-K genital, L1-L3 LGV, A-C trachoma."
+      },
+      {
+        "id": "p2-epididymitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "epididymitis",
+        "lead": "The same organisms can spread to the epididymis, but not every epididymitis is sexually transmitted.",
+        "ask": "A 66-year-old man has had 3 days of gradually worsening right scrotal pain and burning with urination, starting a week after a cystoscopy. He has had one partner, his wife, for 40 years. Temperature is 38.1 C. The right epididymis is swollen and tender, the pain eases when the testis is lifted, and the cremasteric reflex is present. Urinalysis shows positive nitrite and leukocyte esterase. Doppler ultrasound shows increased blood flow to the right epididymis and normal flow to both testes. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Levofloxacin 500 mg orally once daily for 10 days",
+            "correct": true,
+            "why": "Older men, and men whose epididymitis follows urinary tract instrumentation, are usually infected with enteric gram-negative rods such as E. coli. With a low risk of sexually transmitted infection, the CDC regimen is levofloxacin 500 mg daily for 10 days, plus scrotal elevation, ice and NSAIDs. Send a urine culture to guide therapy."
+          },
+          {
+            "text": "Ceftriaxone 500 mg IM once plus doxycycline for 10 days",
+            "why": "This is the regimen when chlamydia or gonorrhea is likely, as in a sexually active young man. It would not reliably cover the enteric organisms that cause epididymitis after a urologic procedure."
+          },
+          {
+            "text": "Emergency surgical exploration of the scrotum",
+            "why": "Exploration is for testicular torsion: sudden severe pain, a high-riding testis, an absent cremasteric reflex and reduced testicular blood flow. His gradual onset, relief on lifting, intact reflex and increased epididymal flow point to infection.",
+            "harmful": true
+          },
+          {
+            "text": "Doxycycline 100 mg orally twice daily for 10 days",
+            "why": "Doxycycline alone targets chlamydia. It is not reliable against E. coli and other enteric organisms, which are the likely cause here."
+          },
+          {
+            "text": "Scrotal support, ice and NSAIDs without antibiotics",
+            "why": "These help the pain but do not treat a bacterial infection. Without antibiotics, epididymitis can progress to an abscess or testicular infarction."
+          }
+        ],
+        "keyPoint": "Epididymitis: likely STI (young, sexually active) = ceftriaxone + doxycycline for 10 days; insertive anal sex = ceftriaxone + levofloxacin; low STI risk (older, after instrumentation) = levofloxacin. Torsion is the emergency to exclude."
+      },
+      {
+        "id": "p3-syphilis",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "syphilis",
+        "lead": "You checked his RPR. Last one: suppose it had been a different infection.",
+        "ask": "A 25-year-old man has had a single painless ulcer on the shaft of the penis for 10 days. The ulcer has a firm edge and a clean base, and he has rubbery, nontender lymph nodes in both groins. RPR is reactive at 1:32, and a treponemal antibody test is positive. His HIV test is negative and he has no drug allergies. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral acyclovir for 7-10 days",
+            "why": "Acyclovir treats genital herpes, which causes painful clustered vesicles that break into shallow ulcers. His ulcer is painless and single, and his syphilis tests are positive."
+          },
+          {
+            "text": "Azithromycin 1 g orally once",
+            "why": "Azithromycin treats chancroid, which causes painful, ragged ulcers with tender nodes that can suppurate. It is not recommended for syphilis because of widespread macrolide resistance in Treponema pallidum."
+          },
+          {
+            "text": "Doxycycline 100 mg orally twice daily for 21 days",
+            "why": "A 21-day doxycycline course treats lymphogranuloma venereum. Doxycycline for 14 days is a second-line choice for early syphilis only in people with a penicillin allergy; he has none."
+          },
+          {
+            "text": "Benzathine penicillin G 2.4 million units IM once",
+            "correct": true,
+            "why": "A painless indurated chancre with painless regional nodes and positive nontreponemal and treponemal tests is primary syphilis. Primary, secondary and early latent syphilis are treated with one intramuscular dose of benzathine penicillin G. Warn him about a possible fever and aches within 24 hours (Jarisch-Herxheimer reaction) and recheck the RPR at 6 and 12 months, expecting a fourfold fall."
+          },
+          {
+            "text": "Benzathine penicillin G 2.4 million units IM weekly for 3 weeks",
+            "why": "Three weekly doses are for late latent syphilis or syphilis of unknown duration. His chancre shows the infection is in the primary stage."
+          }
+        ],
+        "keyPoint": "Primary, secondary and early latent syphilis: benzathine penicillin G 2.4 million units IM once. Late latent or unknown duration: weekly for 3 weeks. Neurosyphilis: IV aqueous penicillin G."
+      }
+    ]
+  }
+}

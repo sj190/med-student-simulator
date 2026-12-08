@@ -1,0 +1,623 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-delirium-01",
+  "status": "draft",
+  "title": "Postoperative delirium after hip surgery: anticholinergic drugs and urinary retention",
+  "rotation": "psych",
+  "guideline": "APA Practice Guideline for the Prevention and Treatment of Delirium (2025); AGS Beers Criteria for potentially inappropriate medication use in older adults (2023)",
+  "topics": [
+    {
+      "topicId": "delirium",
+      "name": "Delirium: diagnosis (acute onset, fluctuation, inattention; CAM), hunting the cause, non-drug measures, low-dose antipsychotic only for dangerous agitation",
+      "level": "step2"
+    },
+    {
+      "topicId": "delirium",
+      "name": "Delirium pathophysiology: low brain acetylcholine and relative dopamine excess",
+      "level": "step1"
+    },
+    {
+      "topicId": "postoperative-urinary-retention",
+      "name": "Urinary retention as a hidden cause of delirium; bladder scan, catheterization",
+      "level": "step2"
+    },
+    {
+      "topicId": "anticholinergic-toxicity",
+      "name": "Muscarinic blockade by diphenhydramine and oxybutynin: confusion and urinary retention",
+      "level": "step1"
+    },
+    {
+      "topicId": "polypharmacy",
+      "name": "Beers criteria: avoid strongly anticholinergic drugs and benzodiazepines in older adults",
+      "level": "step2"
+    },
+    {
+      "topicId": "alzheimer-disease",
+      "name": "Delirium vs dementia; delirium raises the risk of later cognitive decline",
+      "level": "step2"
+    },
+    {
+      "topicId": "hip-fracture",
+      "name": "Hip fracture surgery as a setting for delirium in older adults",
+      "level": "step2"
+    },
+    {
+      "topicId": "lewy-body-dementia",
+      "name": "Dementia with Lewy bodies as a lookalike; severe sensitivity to antipsychotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "torsades-de-pointes",
+      "name": "Haloperidol blocks the IKr (hERG) potassium current and prolongs the QT interval",
+      "level": "step1"
+    },
+    {
+      "topicId": "hip-fracture",
+      "name": "Femoral head blood supply (medial circumflex femoral artery), avascular necrosis and why displaced neck fractures get arthroplasty",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Agnes Murphy",
+    "age": 84,
+    "sex": "F",
+    "weightKg": 56,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "bun",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Are the children home from school yet? It's nearly four... Who are you, dear? Have you seen my two?",
+    "afterEncounter": "My daughter says I gave everyone a hard time those first nights. I'm sorry. I don't remember much of it."
+  },
+  "opening": {
+    "time": "Postoperative day 2, 3:00 PM",
+    "at": "POD 2",
+    "text": [
+      "An 84-year-old woman is on postoperative day 2 after a left hip hemiarthroplasty for a displaced femoral neck fracture. Three days ago she tripped over a box of fabric in her apartment and landed on her left hip; she did not hit her head. The orthopedic team has asked the psychiatry consult service to see her for \"new hallucinations, possible psychosis or dementia.\"",
+      "Shortly before midnight the nurse found her sitting on the edge of the bed with her gown half off, folding the bed sheet into squares, and asking the small children playing in the corner of the room to keep their voices down. No one else was there. On morning rounds she was calm and chatted with the surgeons about her old sewing machine. Since midday she has been drowsy, drifting off in the middle of sentences, then waking with a start and asking for her children, who are now in their fifties.",
+      "Her daughter, reached by phone, says that until the fall her mother lived alone, still hemmed trousers for the neighbors after 40 years of running an alterations shop, paid her own bills and did the crossword in pen. \"She was completely herself when I saw her on Sunday.\" She drinks one small glass of sherry on Sunday evenings; the last was 6 days ago. Her hearing aids and reading glasses are still at her apartment.",
+      "Home medications: amlodipine 5 mg daily and oxybutynin 5 mg twice daily for urge incontinence, both restarted after surgery. Hospital orders: oxycodone 5 mg every 4 hours as needed (5 doses in the past 24 hours), acetaminophen 650 mg every 6 hours as needed (1 dose), diphenhydramine 25 mg at bedtime as needed for sleep (given both nights), enoxaparin 40 mg daily and senna. Her urinary catheter was removed yesterday morning; since then nurses have recorded 3 small voids of 50-80 mL. She has not had a bowel movement since admission."
+    ],
+    "exam": {
+      "general": "Thin older woman, drowsy, falls asleep while answering, then wakes with a start. Not wearing hearing aids or glasses.",
+      "heent": "Mucous membranes slightly dry. Pupils 4 mm, equal and reactive. No signs of head injury.",
+      "cardio": "Regular rhythm, rate in the high 90s. No murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft. Fullness above the pubic bone that is dull to percussion; she grimaces when it is pressed. Bowel sounds quiet.",
+      "extremities": "Left hip dressing clean and dry. Calves soft and not tender.",
+      "skin": "Warm and dry. Bruise on the left forearm from the fall.",
+      "neuro": "Moves all four limbs. Face symmetric. No tremor, rigidity or asterixis.",
+      "mental": "Knows her name but believes it is 1975 and she is at home, waiting for her children to come back from school. Cannot list the days of the week backward; stops after two days and starts talking about a school play. Speech rambling and hard to follow."
+    },
+    "vitals": {
+      "temp": 37.2,
+      "hr": 98,
+      "bp": "148/84",
+      "rr": 18,
+      "spo2": 95,
+      "weight": 56
+    },
+    "findings": [
+      "drowsy",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "delirium",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Major neurocognitive disorder due to Alzheimer disease",
+          "why": "Alzheimer disease causes a slow decline over months to years, with memory loss first and attention kept until late. She was running her own affairs 4 days ago, and her change came on over hours and swings from hour to hour. Dementia is the strongest risk factor for delirium, and the two can coexist, but dementia cannot be diagnosed in the middle of an acute confusional state."
+        },
+        {
+          "text": "Delirium",
+          "correct": true,
+          "why": "Delirium is an acute disturbance of attention and awareness that develops over hours to days, fluctuates during the day and comes from a medical cause. She has all of it: a sudden change from a sharp baseline, agitation at night with lucid spells in the morning, poor attention (cannot reverse the days of the week), disorganized speech and a drowsy level of consciousness. Visual hallucinations are common. She has the mixed type, agitated at times and drowsy at others. The quiet, drowsy (hypoactive) form is the most common in older adults and the most often missed, because it looks like tiredness or depression. Triggers are everywhere: age 84, hip fracture, surgery, opioids, two anticholinergic drugs, a full bladder, constipation and missing hearing aids and glasses."
+        },
+        {
+          "text": "Brief psychotic disorder",
+          "why": "Primary psychotic disorders occur with a clear sensorium: the person is alert, attentive and oriented. She is disoriented and inattentive, with a fluctuating level of consciousness. New hallucinations in an 84-year-old after surgery should be treated as delirium until proven otherwise."
+        },
+        {
+          "text": "Alcohol withdrawal delirium",
+          "why": "Delirium tremens starts about 2-4 days after the last drink in a person who drinks heavily every day, with tremor, sweating, fever, fast heart rate and high blood pressure. She has one small glass of sherry a week, her last drink was 6 days ago, and she has no tremor or sweating."
+        },
+        {
+          "text": "Major depressive disorder",
+          "why": "Depression in older adults can mimic dementia (slowed thinking, poor effort, 'I don't know' answers), but it develops over weeks, with low mood, and the level of consciousness and attention stay normal. It does not cause hour-to-hour swings, disorientation or hallucinations of children playing in the room."
+        }
+      ],
+      "keyPoint": "Delirium = acute onset + fluctuating course + inattention, plus disorganized thinking or an altered level of consciousness, caused by a medical problem. Inattention is the core feature; dementia is gradual with attention preserved early.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "POD 2",
+        "text": [
+          "You complete a structured delirium screen at the bedside. Her blood tests from this morning are already in the chart. Her creatinine on admission was 0.8 mg/dL and her hemoglobin before surgery was 12.1 g/dL."
+        ],
+        "tests": [
+          {
+            "id": "cam",
+            "result": "CAM positive. Acute onset and fluctuating course: present (nursing notes and daughter's report). Inattention: present (cannot reverse the days of the week, loses track of questions). Disorganized thinking: present (rambling, switches topics). Altered level of consciousness: present (drowsy, falls asleep mid-sentence)."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel (6 AM)",
+            "values": {
+              "na": 136,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 24,
+              "bun": 24,
+              "cr": 1,
+              "glu": 118,
+              "ca": 8.9,
+              "mg": 1.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count (6 AM)",
+            "values": {
+              "wbc": 9.4,
+              "hgb": 9.6,
+              "plt": 210
+            }
+          },
+          {
+            "title": "Bedside",
+            "values": {
+              "poc-glu": 124
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-find-the-cause",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "postoperative-urinary-retention",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Noncontrast CT scan of the head",
+          "why": "Head imaging in delirium is kept for a fall with head injury, new focal neurologic signs, a lowered level of consciousness without another explanation, or full-dose anticoagulation. She did not hit her head, has no focal deficit, and the exam already points to a cause that can be checked in minutes."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "An EEG in delirium usually shows diffuse slowing, which confirms brain dysfunction but not its cause. It is used when nonconvulsive seizures are suspected (staring spells, subtle twitching, unexplained coma), which is not the picture here."
+        },
+        {
+          "text": "Lumbar puncture",
+          "why": "A lumbar puncture is for suspected meningitis or encephalitis: fever, stiff neck, headache or a picture that is not otherwise explained. She is afebrile with a normal white count, and she gets enoxaparin, which affects the timing of a spinal needle."
+        },
+        {
+          "text": "Bedside bladder ultrasound",
+          "correct": true,
+          "why": "Since the catheter came out she has passed only small amounts, and her lower abdomen is full, dull and tender. Urinary retention is a common, easily missed cause of delirium in older adults after surgery, and she has three reasons for it: oxybutynin, diphenhydramine and oxycodone. A bladder scan takes a minute at the bedside, and draining the bladder can relieve both the pain and the agitation. Her basic labs, glucose and oxygen saturation are already acceptable; the mild creatinine rise also fits obstruction."
+        },
+        {
+          "text": "Serum TSH and vitamin B12 levels",
+          "why": "Thyroid disease and B12 deficiency are checked in the work-up of slowly progressive dementia. They do not explain a change that came on over a day and swings from hour to hour, and the results would not change what is done today."
+        }
+      ],
+      "keyPoint": "In delirium, look for the common, reversible causes first: drugs (anticholinergics, opioids, sedatives), urinary retention, constipation, infection, pain, hypoxia, glucose and electrolyte problems. Brain imaging is for head injury or focal signs.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "POD 2",
+        "text": [
+          "The bladder scan estimates 840 mL. The nurse performs a straight (in-and-out) catheterization, which drains 880 mL of clear yellow urine, and sends a sample. Mrs. Murphy sighs and says, \"Oh, that's much better,\" then drifts off again."
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Bladder volume about 840 mL; she has not voided in 5 hours. Consistent with urinary retention."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Urinalysis (catheter sample)",
+            "values": {
+              "ua-sg": 1.016,
+              "ua-protein": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 88,
+          "bp": "136/78"
+        },
+        "exam": {
+          "abdomen": "Soft and no longer full above the pubic bone. Not tender. Bowel sounds quiet."
+        }
+      }
+    },
+    {
+      "id": "q3-anticholinergic-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "anticholinergic-toxicity",
+      "ask": "Diphenhydramine and oxybutynin both contributed to her urinary retention and her confusion. Which of the following shared actions best explains both effects?",
+      "options": [
+        {
+          "text": "Blockade of muscarinic acetylcholine receptors",
+          "correct": true,
+          "why": "Bladder emptying depends on acetylcholine acting on M3 receptors in the detrusor muscle; blocking them leaves the bladder unable to contract. In the brain, acetylcholine supports attention and arousal, and low cholinergic activity is a leading theory of how delirium happens (with relative dopamine excess, which is why D2 blockers can calm it). Oxybutynin is a muscarinic antagonist by design, and diphenhydramine is a first-generation antihistamine with strong muscarinic blockade. Other signs of the same effect: dry mouth, warm dry skin, wide pupils, fast heart rate and constipation."
+        },
+        {
+          "text": "Blockade of histamine H1 receptors",
+          "why": "H1 blockade in the brain explains why diphenhydramine causes drowsiness, but oxybutynin is not an antihistamine, and H1 receptors do not control bladder emptying."
+        },
+        {
+          "text": "Stimulation of alpha-1 adrenergic receptors",
+          "why": "Alpha-1 stimulation tightens the bladder neck and can cause retention, which is why decongestants such as pseudoephedrine cause trouble in men with an enlarged prostate. Neither of her drugs works this way."
+        },
+        {
+          "text": "Activation of mu-opioid receptors",
+          "why": "Oxycodone does act here: it dulls the sense of a full bladder, weakens the detrusor and can cause confusion, so it was a third contributor. Diphenhydramine and oxybutynin are not opioids."
+        },
+        {
+          "text": "Blockade of dopamine D2 receptors",
+          "why": "D2 blockade is the action of antipsychotics and antiemetics such as metoclopramide. It causes movement side effects and high prolactin, not the anticholinergic picture she has."
+        }
+      ],
+      "keyPoint": "Anticholinergic drugs (diphenhydramine, oxybutynin, tricyclics, many others) block muscarinic receptors: confusion, urinary retention, constipation, dry mouth, dry skin, wide pupils. In older adults they are a leading reversible cause of delirium.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "POD 2 eve",
+        "text": [
+          "On the consult team's advice, diphenhydramine and oxybutynin are stopped. Acetaminophen is changed to 650 mg every 6 hours on a schedule, and oxycodone is lowered to 2.5 mg every 4 hours as needed. A stimulant laxative is given and she has a large bowel movement.",
+          "At 9 PM she has not voided and the bladder scan shows 650 mL. Because she cannot reliably cooperate with repeated catheterization, a urinary catheter is left in place, with a plan to remove it in 48 hours once the anticholinergic drugs have worn off.",
+          "Walking past her room, you notice the blinds are closed and the television is on. There is no clock or calendar in sight. Her vital signs are ordered every 4 hours through the night. She has stayed in bed since surgery. Her daughter is on her way with the hearing aids and glasses."
+        ],
+        "exam": {
+          "mental": "Still drowsy and inattentive, but less restless. Thinks it is morning."
+        },
+        "findings": [
+          "drowsy",
+          "dry-mucosa",
+          "iv-line",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q4-non-drug-measures",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "delirium",
+      "ask": "In addition to treating the causes already found, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Lorazepam 0.5 mg at bedtime so she sleeps through the night",
+          "why": "Benzodiazepines are on the Beers list of drugs to avoid in older adults: they cause and worsen delirium, sometimes produce paradoxical agitation, and raise the risk of falls, fractures and breathing problems. In delirium they are used only for alcohol or sedative withdrawal.",
+          "harmful": true
+        },
+        {
+          "text": "Scheduled low-dose haloperidol twice daily to prevent agitation",
+          "why": "Antipsychotics do not prevent delirium or shorten it, and they carry risks in older adults (QT prolongation, falls, movement side effects, higher mortality in dementia). They are kept for agitation that puts the patient or others in danger or causes severe distress after non-drug measures have failed."
+        },
+        {
+          "text": "Donepezil daily to improve her attention and memory",
+          "why": "Cholinesterase inhibitors have not been shown to prevent or treat delirium, and a trial of rivastigmine in critically ill patients was stopped early because more patients died. Stopping the drugs that blocked acetylcholine was the right cholinergic step."
+        },
+        {
+          "text": "Soft wrist restraints overnight so she cannot pull out lines",
+          "why": "Physical restraints make delirium worse, increase agitation and cause injuries, pressure sores and deaths. They are a last resort for immediate danger, used briefly with close monitoring. Remove tethers instead (catheters, IV lines, oxygen tubing) as soon as they are not needed.",
+          "harmful": true
+        },
+        {
+          "text": "Multicomponent nonpharmacologic delirium measures",
+          "correct": true,
+          "why": "Multicomponent non-drug care is first-line for both preventing and treating delirium: hearing aids and glasses, frequent reorientation (clock, calendar, familiar faces, family at the bedside), daylight and activity during the day, walking with physical therapy as early as possible, a dark quiet night with vital signs and medications grouped so she can sleep, fluids, a bowel regimen, good pain control with fewer opioids, and removing the catheter as soon as possible."
+        }
+      ],
+      "keyPoint": "Delirium care starts without drugs: sensory aids, reorientation, family, daytime activity and mobility, protected night-time sleep, pain and bowel care, and removing tethers. Avoid benzodiazepines, anticholinergics and restraints.",
+      "reveal": {
+        "time": "That night, 11:30 PM",
+        "at": "POD 2 night",
+        "text": [
+          "The plan started in the evening: her daughter brought the hearing aids and glasses, a clock and calendar were put up, and physical therapy helped her to the chair for dinner. Her night vital signs were moved to fit around her sleep. She was calmer at dinner, and her daughter went home at 9 PM.",
+          "At 11:30 PM the nurse calls. Mrs. Murphy insists it is 1975, that her children are alone at home and that she must go and fetch them. She has swung both legs over the side of the bed and tried to stand on her new hip, yanked the catheter tubing taut, and pushed the nurse away, striking her arm. For 20 minutes a nurse and a sitter have tried calm reorientation, dimmed lights and a phone call with her daughter, without effect. She says her hip is fine and does not grimace when the leg is moved. Her last oxycodone, 2.5 mg, was at 9 PM.",
+          "Her evening potassium and magnesium were normal, and a bedside ECG was just obtained. The catheter is draining clear yellow urine."
+        ],
+        "vitals": {
+          "temp": 37.3,
+          "hr": 108,
+          "bp": "164/90",
+          "rr": 22,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Evening chemistry and bedside glucose",
+            "values": {
+              "k": 4,
+              "mg": 2,
+              "poc-glu": 134
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 106. Normal axis. QTc 446 ms. No ST or T-wave changes."
+          }
+        ],
+        "exam": {
+          "general": "Sitting on the edge of the bed, trying to stand, calling for her children. Not sweating.",
+          "extremities": "Left hip dressing dry and intact. Legs of equal length, no rotation of the left leg.",
+          "heent": "Mucous membranes moist. Pupils 3 mm, equal and reactive.",
+          "pulm": "Clear to auscultation on both sides. Breathing fast but not labored.",
+          "neuro": "Moves all four limbs. No rigidity, tremor or new focal deficit.",
+          "mental": "Knows her name only. Believes it is 1975 and she must leave to fetch her children. Cannot be redirected."
+        },
+        "findings": [
+          "iv-line",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-dangerous-agitation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "delirium",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Lorazepam 1 mg intravenously",
+          "why": "Benzodiazepines can deepen delirium, cause paradoxical agitation and depress breathing in an 84-year-old. They are the treatment only when the delirium comes from alcohol or sedative withdrawal, which she does not have.",
+          "harmful": true
+        },
+        {
+          "text": "Diphenhydramine 25 mg intramuscularly",
+          "why": "This would give back one of the drugs that helped cause her delirium and urinary retention. Strongly anticholinergic drugs should be avoided in older adults.",
+          "harmful": true
+        },
+        {
+          "text": "Haloperidol 0.5 mg intravenously",
+          "correct": true,
+          "why": "Non-drug measures were tried and failed, and her agitation is now dangerous: she could dislocate her new hip or fall, pull out the catheter with its balloon inflated, or hurt staff. Her oxygen saturation, glucose, electrolytes and catheter drainage are fine, and her chest is clear, so no new medical cause needs treating first. That is when a low dose of an antipsychotic is acceptable. Start low in older adults (haloperidol 0.25-0.5 mg; oral if she will take it, otherwise intravenous or intramuscular), check the QTc and keep potassium and magnesium normal (her QTc is 446 ms), use as few doses as possible and stop once the delirium settles. Avoid haloperidol in Parkinson disease or dementia with Lewy bodies, where low-dose quetiapine is preferred."
+        },
+        {
+          "text": "Melatonin 3 mg by mouth",
+          "why": "Melatonin is harmless and may help restore a normal sleep-wake rhythm, but evidence that it prevents or treats delirium is mixed, it acts slowly, and she will not reliably swallow anything right now. It does nothing for agitation that is dangerous at this moment."
+        },
+        {
+          "text": "Hydromorphone 0.5 mg intravenously",
+          "why": "Untreated pain can drive delirium, but she denies pain and does not grimace when the leg is moved. An extra opioid would add sedation and confusion without treating the cause of the agitation."
+        }
+      ],
+      "keyPoint": "Antipsychotics in delirium are only for agitation that endangers the patient or others (or severe distress) after non-drug measures fail: lowest dose (haloperidol 0.25-0.5 mg in older adults), check QTc, stop early. Avoid benzodiazepines unless the cause is alcohol or sedative withdrawal.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "POD 5",
+        "text": [
+          "She calmed within 30 minutes of the haloperidol and slept until morning. A repeat ECG showed a QTc of 450 ms. She needed no further doses.",
+          "The catheter was removed on postoperative day 4 and she has been voiding normally. With her hearing aids and glasses, daily walks with a walker and uninterrupted nights, her attention improved each day. The urine culture had no growth.",
+          "Today she is sitting in the chair doing a crossword with her daughter. She remembers little of the first nights and is upset that she hit a nurse."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 76,
+          "bp": "134/76",
+          "rr": 16,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 0.8,
+              "glu": 104,
+              "ca": 9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.8,
+              "hgb": 9.9,
+              "plt": 264
+            }
+          },
+          {
+            "title": "Microbiology",
+            "values": {
+              "ucx": "No growth"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Post-void residual 60 mL (normal under 100 mL)."
+          },
+          {
+            "id": "cam",
+            "result": "CAM negative. Alert, attention intact, thinking organized; no fluctuation over the past 24 hours by nursing report."
+          }
+        ],
+        "exam": {
+          "general": "Sitting in the chair wearing her glasses and hearing aids. Calm and pleasant.",
+          "abdomen": "Soft, not tender, no fullness above the pubic bone.",
+          "mental": "Alert. Oriented to person, place and date. Says the months of the year backward without errors. Recalls little of the first two nights."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-after-delirium",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "delirium",
+      "ask": "She will go to an inpatient rehabilitation unit tomorrow. Her daughter asks whether her mother now has dementia. Which of the following is the most appropriate recommendation?",
+      "options": [
+        {
+          "text": "Continue haloperidol at bedtime for a month to prevent relapse",
+          "why": "An antipsychotic started for delirium should stop once the agitation settles; continuing it adds risk (falls, QT prolongation, movement side effects, higher mortality in older adults with dementia) with no benefit. Antipsychotics started in hospital are often continued by mistake at discharge.",
+          "harmful": true
+        },
+        {
+          "text": "Recheck cognition at follow-up after recovery and plan for recurrence",
+          "correct": true,
+          "why": "Cognition can take weeks to months to return to baseline after delirium, so formal testing now would overstate any deficit. A cognitive screen at follow-up, once she has recovered, shows whether an underlying problem was unmasked. Delirium is linked to later cognitive decline, longer stays, loss of independence and higher mortality, and it can recur with the next illness or surgery. Her family should know the early signs, and her drug list should keep diphenhydramine and oxybutynin off it."
+        },
+        {
+          "text": "Perform a full cognitive screening test today to diagnose dementia",
+          "why": "A major neurocognitive disorder cannot be diagnosed during delirium or just after it, because attention problems lower test scores. Testing now risks a wrong label that could affect where she lives."
+        },
+        {
+          "text": "Start donepezil before discharge to protect her memory",
+          "why": "Donepezil treats Alzheimer disease, which she has not been diagnosed with. It does not prevent decline after delirium and can cause slow heart rate, fainting and stomach upset."
+        },
+        {
+          "text": "Order an MRI of the brain before discharge to look for atrophy",
+          "why": "Brain imaging is part of a dementia work-up only once a persistent decline is confirmed. She is recovering, with no focal signs, and imaging now would not change her care."
+        }
+      ],
+      "keyPoint": "After delirium: stop any antipsychotic, remove deliriogenic drugs from the list, warn the family about recurrence, and assess cognition at follow-up once recovered (not during or right after delirium). Delirium raises the risk of later cognitive decline.",
+      "reveal": {
+        "time": "Next day",
+        "at": "POD 6",
+        "text": [
+          "Mrs. Murphy is discharged to an inpatient rehabilitation unit. Her medications are scheduled acetaminophen, oxycodone 2.5 mg as needed for a short taper, enoxaparin to complete a course of clot prevention after hip fracture surgery, senna and amlodipine. Diphenhydramine and oxybutynin are listed as drugs to avoid; if her urge incontinence returns, her primary care doctor can consider bladder training or a non-anticholinergic drug such as mirabegron. No haloperidol is prescribed.",
+          "A primary care visit is booked in 6 weeks, with a cognitive screen once she is home. Her daughter knows to watch for new confusion, drowsiness or night-time agitation. \"I'm going back to my own sewing machine,\" Mrs. Murphy says, \"and I'm keeping my hearing aids in.\""
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Murphy to Dr. Hale: an 84-year-old woman with mixed-type delirium after hip surgery, the anticholinergic drugs and urinary retention behind it, the non-drug care plan, one dose of low-dose haloperidol for dangerous agitation, and her recovery.",
+    "questions": [
+      {
+        "id": "p1-lewy-body",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "lewy-body-dementia",
+        "lead": "Her visions of children made me think of another condition with fluctuations and hallucinations.",
+        "ask": "A 76-year-old retired engineer has had 14 months of worsening thinking, with clear days and muddled days. He sees small, detailed people and animals in his living room and knows they are not real. For several years his wife has been woken by him punching and shouting in his sleep. On examination he has mild, symmetric rigidity and slow movements, which he had not noticed. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Delirium",
+            "why": "Delirium also fluctuates and causes visual hallucinations, but it develops over hours to days with an acute medical cause. A 14-month course with no illness or new drug points to a neurodegenerative disease."
+          },
+          {
+            "text": "Alzheimer disease",
+            "why": "Alzheimer disease begins with memory loss for recent events. Well-formed visual hallucinations, parkinsonism and dream enactment are not early features."
+          },
+          {
+            "text": "Dementia with Lewy bodies",
+            "correct": true,
+            "why": "The core features are fluctuating cognition, recurrent detailed visual hallucinations, REM sleep behavior disorder (acting out dreams) and parkinsonism, with the cognitive decline starting before or within a year of the movement problems. Patients are very sensitive to antipsychotics: even small doses of haloperidol can cause severe rigidity or a neuroleptic malignant-like reaction. If an antipsychotic is unavoidable, low-dose quetiapine or pimavanserin is used. Cholinesterase inhibitors help cognition and hallucinations."
+          },
+          {
+            "text": "Parkinson disease dementia",
+            "why": "In Parkinson disease dementia, the movement disorder comes first and the dementia begins more than a year later. His thinking problems came first and the parkinsonism is only now detectable."
+          },
+          {
+            "text": "Frontotemporal dementia",
+            "why": "Frontotemporal dementia usually starts before 65 with personality change, disinhibition, apathy or language problems. Hallucinations and parkinsonism are not typical early on."
+          }
+        ],
+        "keyPoint": "Dementia with Lewy bodies = fluctuating cognition + visual hallucinations + REM sleep behavior disorder + parkinsonism, with dementia first or within a year. Avoid typical antipsychotics such as haloperidol."
+      },
+      {
+        "id": "p2-haloperidol-qt",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "torsades-de-pointes",
+        "lead": "You checked her QTc before the haloperidol. Why does that matter?",
+        "ask": "Haloperidol can prolong the QT interval and, rarely, cause torsades de pointes. Which of the following actions on cardiac myocytes is mainly responsible?",
+        "options": [
+          {
+            "text": "Blockade of the rapid delayed rectifier potassium current",
+            "correct": true,
+            "why": "Haloperidol, like many QT-prolonging drugs, blocks the hERG channel that carries the rapid delayed rectifier current (IKr). Less potassium leaves the cell during phase 3, so repolarization and the QT interval lengthen. Early afterdepolarizations can then trigger torsades de pointes, especially with low potassium or magnesium, slow heart rate, female sex or other QT drugs. Risk rises with intravenous use and higher doses; a QTc above 500 ms is a reason to stop."
+          },
+          {
+            "text": "Blockade of fast sodium channels in phase 0",
+            "why": "Sodium channel blockade slows phase 0 and widens the QRS complex. This is the main cardiac danger of tricyclic antidepressant overdose and class I antiarrhythmics, not of haloperidol."
+          },
+          {
+            "text": "Blockade of L-type calcium channels in phase 2",
+            "why": "Calcium channel blockers such as verapamil act here, slowing the heart rate and AV conduction. This shortens rather than lengthens the plateau and does not cause torsades."
+          },
+          {
+            "text": "Opening of ATP-sensitive potassium channels",
+            "why": "Opening potassium channels speeds repolarization and shortens the action potential, the opposite of QT prolongation."
+          },
+          {
+            "text": "Activation of the funny current in pacemaker cells",
+            "why": "The funny current (If) drives phase 4 depolarization in the sinoatrial node and sets the heart rate. Ivabradine blocks it. It does not affect ventricular repolarization."
+          }
+        ],
+        "keyPoint": "QT-prolonging drugs (haloperidol, especially IV; methadone, macrolides, fluoroquinolones, ondansetron, class IA and III antiarrhythmics) block the IKr (hERG) potassium current. Check QTc and keep potassium and magnesium normal; stop if QTc is over 500 ms."
+      },
+      {
+        "id": "p3-femoral-head-blood-supply",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hip-fracture",
+        "lead": "Last one. Back to why she was on the orthopedic ward in the first place.",
+        "ask": "Her fracture ran across the femoral neck inside the joint capsule and was displaced, so the surgeons replaced the femoral head instead of fixing the fracture with screws. Damage to which of the following arteries best explains this choice?",
+        "options": [
+          {
+            "text": "Lateral circumflex femoral artery",
+            "why": "This branch of the deep femoral artery mainly supplies the front of the thigh (the quadriceps) and the greater trochanter region. It adds little blood to the femoral head in adults."
+          },
+          {
+            "text": "Artery to the head of the femur in the round ligament",
+            "why": "This small branch of the obturator artery runs in the ligament of the femoral head. It matters in children but supplies only a small area near the fovea in adults, too little to keep the head alive after a displaced neck fracture."
+          },
+          {
+            "text": "Superior gluteal artery",
+            "why": "The superior gluteal artery supplies the gluteus medius and minimus. It is at risk in posterior hip approaches and pelvic fractures, not in a femoral neck fracture, and it is not the main supply to the femoral head."
+          },
+          {
+            "text": "Medial circumflex femoral artery",
+            "correct": true,
+            "why": "In adults the femoral head gets most of its blood from retinacular branches of the medial circumflex femoral artery (a branch of the deep femoral artery), which climb along the back of the femoral neck inside the capsule. A displaced intracapsular neck fracture tears them, so the head is at high risk of avascular necrosis and the fracture of nonunion. That is why displaced femoral neck fractures in older adults are treated with hemiarthroplasty or total hip replacement, while nondisplaced ones, or fractures in young patients, can be fixed with screws. Intertrochanteric fractures lie outside the capsule, keep their blood supply and are fixed with a nail or a sliding hip screw."
+          },
+          {
+            "text": "Inferior gluteal artery",
+            "why": "The inferior gluteal artery supplies the gluteus maximus and joins the anastomosis around the back of the hip, but it is not the main supply to the femoral head and is not torn by a femoral neck fracture."
+          }
+        ],
+        "keyPoint": "The adult femoral head depends on the medial circumflex femoral artery. Displaced intracapsular femoral neck fracture -> avascular necrosis and nonunion -> arthroplasty in older adults; extracapsular (intertrochanteric) fractures keep their blood supply and are fixed."
+      }
+    ]
+  }
+}
