@@ -46,6 +46,7 @@ The designer keeps a study topic database in a separate local project (its path 
   cue); every option gets a `why`; vary where the correct letter falls.
 - `content/coverage.csv` maps topics -> cases so gaps are visible without opening every case. It is built
   by `npm run coverage` (run it after adding or changing a case; `validate` warns when it is out of date).
+  Like `topic-index.csv`, it holds counts from the private topic database, so it stays local (git-ignored).
 - `content/topic-index.csv` is built by `npm run topic-index -- "<topic database folder>"` (path in
   `CLAUDE.local.md`). It copies only id, name, shelf, systems and how often each topic is tested.
 
