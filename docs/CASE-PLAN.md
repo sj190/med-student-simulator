@@ -28,7 +28,7 @@ Hair styles: short, long, bun, buzz.
 | im-siadh-01 | syndrome-of-inappropriate-adh, hyponatremia, lung-cancer | SIADH from small cell lung cancer; safe correction rate | Mr. Walter Brennan, 66 M, #f1c27d, short #9a9a9a | reviewed |
 | im-afib-01 | atrial-fibrillation, antithrombotic-drugs | AF with rapid ventricular response; rate control; stroke risk and anticoagulation | Mrs. Evelyn Marsh, 74 F, #ffdbac, bun #e8e8e8 | reviewed |
 | im-as-01 | aortic-stenosis, hypertrophic-cardiomyopathy, bicuspid-aortic-valve | Exertional syncope from severe AS; valve replacement | Mr. Frank Delgado, 82 M, #e0ac69, short #e8e8e8 | reviewed |
-| im-varices-01 | esophageal-varices, cirrhosis, upper-gastrointestinal-bleeding, spontaneous-bacterial-peritonitis | Variceal bleed in alcohol cirrhosis; octreotide, antibiotics, banding | Mr. Dale Hutchins, 52 M, #f1c27d, short #6b4a2f | planned |
+| im-varices-01 | esophageal-varices, cirrhosis, upper-gastrointestinal-bleeding, spontaneous-bacterial-peritonitis | Variceal bleed in alcohol cirrhosis; octreotide, antibiotics, banding | Mr. Dale Hutchins, 52 M, #f1c27d, short #6b4a2f | reviewed |
 | im-pyelo-01 | pyelonephritis, septic-shock, nephrolithiasis | Obstructing infected stone: urosepsis needs drainage | Mrs. Lucia Ferreira, 61 F, #e0ac69, long #2b1a10 | planned |
 | im-aki-01 | acute-tubular-necrosis, prerenal-acute-kidney-injury, contrast-induced-nephropathy, acute-interstitial-nephritis | Hospital AKI: prerenal vs ATN (FeNa, casts) | Mr. Hiroshi Tanaka, 69 M, #f1c27d, short #9a9a9a | planned |
 | im-myeloma-01 | multiple-myeloma, hypercalcemia-of-malignancy, primary-hyperparathyroidism | Back pain, high calcium, kidney injury, anemia | Mr. Clarence Booker, 67 M, #5c3a21, buzz #9a9a9a | planned |
@@ -78,7 +78,7 @@ Hair styles: short, long, bun, buzz.
 | ob-gdm-01 | gestational-diabetes-mellitus, neonatal-hypoglycemia | Screening, insulin, macrosomia, shoulder dystocia | Mrs. Maria Gutierrez, 35 F, #c68642, bun #141414 | reviewed |
 | ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | reviewed |
 | ob-endometritis-01 | postpartum-endometritis, septic-pelvic-thrombophlebitis | Fever after cesarean; clindamycin + gentamicin | Mrs. Shanice Harper, 27 F, #5c3a21, short #141414 | reviewed |
-| ob-preterm-labor-01 | preterm-labor, preterm-premature-rupture-of-membranes, group-b-streptococcus-in-pregnancy | 31 weeks: steroids, magnesium, tocolysis, GBS | Mrs. Lina Nguyen, 28 F, #f1c27d, long #141414 | planned |
+| ob-preterm-labor-01 | preterm-labor, preterm-premature-rupture-of-membranes, group-b-streptococcus-in-pregnancy | 31 weeks: steroids, magnesium, tocolysis, GBS | Mrs. Lina Nguyen, 28 F, #f1c27d, long #141414 | reviewed |
 | ob-labor-arrest-01 | labor-protraction-and-arrest, fetal-heart-rate-tracing, normal-labor | Active-phase arrest; decelerations; cesarean | Mrs. Rachel Goldberg, 34 F, #ffdbac, long #6b4a2f | planned |
 | ob-molar-01 | hydatidiform-mole, gestational-trophoblastic-neoplasia, hyperemesis-gravidarum | Very high hCG; suction D&C; hCG follow-up | Ms. Abena Mensah, 22 F, #5c3a21, bun #141414 | planned |
 | ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Mrs. Katarzyna Zielinski, 37 F, #ffdbac, long #6b4a2f | planned |

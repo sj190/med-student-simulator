@@ -1,0 +1,739 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-varices-01",
+  "status": "draft",
+  "title": "Bleeding esophageal varices in alcohol-related cirrhosis, later complicated by spontaneous bacterial peritonitis",
+  "rotation": "im",
+  "guideline": "AASLD Practice Guidance on risk stratification and management of portal hypertension and varices in cirrhosis (2024); AASLD Practice Guidance on ascites, spontaneous bacterial peritonitis and hepatorenal syndrome (2021)",
+  "topics": [
+    {
+      "topicId": "upper-gastrointestinal-bleeding",
+      "name": "Upper GI bleeding with shock: two large-bore IVs and crossmatch before any test",
+      "level": "step2"
+    },
+    {
+      "topicId": "esophageal-varices",
+      "name": "Acute variceal bleeding: octreotide, prophylactic ceftriaxone, endoscopic band ligation within 12 hours",
+      "level": "step2"
+    },
+    {
+      "topicId": "esophageal-varices",
+      "name": "Secondary prophylaxis: nonselective beta-blocker plus repeat banding; TIPS for rebleeding or high-risk patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "cirrhosis",
+      "name": "Restrictive transfusion (threshold 7 g/dL); INR does not predict bleeding in cirrhosis, so no plasma to correct it",
+      "level": "step2"
+    },
+    {
+      "topicId": "cirrhosis",
+      "name": "Signs of cirrhosis and portal hypertension: spider angiomas, palmar erythema, gynecomastia, splenomegaly, low platelets; Child-Pugh class",
+      "level": "step1"
+    },
+    {
+      "topicId": "spontaneous-bacterial-peritonitis",
+      "name": "SBP: ascitic neutrophils 250/uL or more; third-generation cephalosporin plus albumin; long-term prophylaxis afterward",
+      "level": "step2"
+    },
+    {
+      "topicId": "portal-venous-system",
+      "name": "Portosystemic anastomoses: esophageal varices, caput medusae, anorectal varices",
+      "level": "step1"
+    },
+    {
+      "topicId": "hepatic-encephalopathy",
+      "name": "Hepatic encephalopathy as the main complication of TIPS",
+      "level": "step2"
+    },
+    {
+      "topicId": "mallory-weiss-syndrome",
+      "name": "Mallory-Weiss tear as a lookalike for variceal bleeding",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Dale Hutchins",
+    "age": 52,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "I was sanding a fender and it just came up. A lot of blood. My business partner made me get in the truck.",
+    "afterEncounter": "I haven't had a drink since that night. I want to keep it that way."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 52-year-old man is brought to the emergency department by his business partner after vomiting bright red blood twice in the past hour, about two cups each time. He owns a small auto-body repair shop and was working when he became lightheaded and vomited. He had a black, sticky bowel movement this morning. He had no retching or vomiting before the blood came up.",
+      "Fourteen months ago an urgent care clinic found fluid in his abdomen and told him he had cirrhosis. He was referred for an upper endoscopy but never went. He takes spironolactone and furosemide on most days. He has drunk about 12 cans of beer a day for 25 years; his last drink was last night. He takes no pain relievers or blood thinners."
+    ],
+    "exam": {
+      "general": "Pale, sweaty and anxious. Fresh blood on his work shirt. Alert and answering questions. Mild breast enlargement on both sides.",
+      "heent": "Yellow sclerae. Dried blood at the corners of the mouth.",
+      "cardio": "Tachycardic, regular rhythm. Hands cool. Capillary refill 4 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Mildly distended, with shifting dullness. Spleen tip felt 3 cm below the left costal margin. Mild epigastric discomfort, no guarding or rebound.",
+      "rectal": "Black, tarry stool on the glove.",
+      "skin": "Jaundice. Several spider angiomas on the chest and upper back. Reddened palms.",
+      "extremities": "1+ pitting edema at both ankles.",
+      "neuro": "Oriented to person, place and time. No asterixis."
+    },
+    "vitals": {
+      "temp": 36.6,
+      "hr": 124,
+      "bp": "86/52",
+      "rr": 22,
+      "spo2": 96,
+      "weight": 84
+    },
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "jaundice",
+      "ascites",
+      "leg-edema",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-step",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "upper-gastrointestinal-bleeding",
+      "ask": "Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "text": "Urgent upper endoscopy before any other step",
+          "why": "Endoscopy will find and treat the source, but only after resuscitation has started. Sedating and scoping a man with a systolic pressure of 86 before he has IV access and blood ready risks cardiac arrest during the procedure."
+        },
+        {
+          "text": "Nasogastric lavage to confirm an upper source",
+          "why": "He has already vomited bright red blood, so the source is clearly upper GI. Lavage adds nothing, is uncomfortable, and delays resuscitation."
+        },
+        {
+          "text": "Two large-bore IV lines, with blood sent for crossmatch",
+          "correct": true,
+          "why": "He is in hemorrhagic shock (heart rate 124, systolic pressure 86, cool hands, slow capillary refill). The first step in any major GI bleed is access and resuscitation: two large-bore peripheral IVs (18 gauge or larger), blood for a type and crossmatch, a CBC, coagulation tests and a metabolic panel, and a cautious crystalloid bolus while red cells are prepared."
+        },
+        {
+          "text": "CT angiography of the abdomen",
+          "why": "CT angiography can locate a brisk bleed when endoscopy cannot, mostly in lower GI bleeding. It is not a first step in an unstable patient with hematemesis, and it delays the endoscopy that can treat him."
+        },
+        {
+          "text": "Endotracheal intubation to protect the airway",
+          "why": "Intubation is considered before endoscopy if the patient is confused, cannot protect his airway, or keeps vomiting large volumes. He is alert and talking, so access and blood come first."
+        }
+      ],
+      "keyPoint": "Unstable upper GI bleed: two large-bore IVs, type and crossmatch, and resuscitation come before endoscopy or imaging.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "Two 16-gauge IV lines are placed and a 500 mL bolus of lactated Ringer's is running. Blood was sent for a crossmatch. The first results are back."
+        ],
+        "vitals": {
+          "hr": 118,
+          "bp": "92/56"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 6.9,
+              "hct": 21,
+              "mcv": 103,
+              "plt": 72
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 18.5,
+              "inr": 1.6,
+              "ptt": 37,
+              "fibrinogen": 175
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 131,
+              "k": 4.1,
+              "cl": 101,
+              "hco3": 20,
+              "bun": 44,
+              "cr": 1,
+              "glu": 118,
+              "ca": 8.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Liver panel",
+            "values": {
+              "tp": 6.4,
+              "alb": 2.9,
+              "ast": 112,
+              "alt": 44,
+              "alp": 168,
+              "tbili": 2.6,
+              "dbili": 1.3,
+              "ggt": 340
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "lactate": 3.4,
+              "etoh": "Not detected",
+              "abo-rh": "A, Rh(D) positive",
+              "ab-screen": "Negative",
+              "hbsag": "Negative",
+              "hcv-ab": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "emesis-basin",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-source",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "esophageal-varices",
+      "ask": "Which of the following is the most likely cause of his bleeding?",
+      "options": [
+        {
+          "text": "Ruptured esophageal varices",
+          "correct": true,
+          "why": "He has cirrhosis with clear signs of portal hypertension: ascites, a palpable spleen and a platelet count of 72,000 from splenic sequestration. Large-volume bright red hematemesis with shock is the classic presentation of a variceal bleed. An AST about 2.5 times the ALT, a high GGT and a large MCV fit alcohol as the cause, and the negative hepatitis tests make viral causes unlikely. Ulcers still cause a share of bleeds in cirrhosis, so the source is confirmed at endoscopy, but treatment starts as if it were variceal."
+        },
+        {
+          "text": "Bleeding duodenal ulcer",
+          "why": "Peptic ulcer is the most common cause of upper GI bleeding overall, but he takes no NSAIDs and has no history of ulcer pain. With his signs of portal hypertension, varices are more likely."
+        },
+        {
+          "text": "Erosive alcohol-related gastritis",
+          "why": "Gastritis usually causes small-volume or coffee-ground bleeding and rarely produces shock. His bleed is large and brisk."
+        },
+        {
+          "text": "Boerhaave syndrome",
+          "why": "A full-thickness esophageal tear after forceful vomiting causes severe chest pain, air under the skin of the neck and mediastinitis. Hematemesis is not its main feature, and he had no retching before the blood came up."
+        },
+        {
+          "text": "Aortoenteric fistula",
+          "why": "Suspect this in someone with a previous aortic graft who has a small 'herald' bleed followed by a massive one. He has had no aortic surgery."
+        }
+      ],
+      "keyPoint": "Hematemesis in a patient with cirrhosis and signs of portal hypertension (ascites, splenomegaly, low platelets) is treated as a variceal bleed until endoscopy proves otherwise.",
+      "reveal": {
+        "text": [
+          "The resident agrees. While you talk, he vomits another 300 mL of bright red blood. The blood bank calls: two units of crossmatched red cells are ready. The resident asks which blood products to order."
+        ],
+        "vitals": {
+          "hr": 120,
+          "bp": "88/54"
+        }
+      }
+    },
+    {
+      "id": "q3-transfusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cirrhosis",
+      "ask": "Which of the following is the most appropriate transfusion plan?",
+      "options": [
+        {
+          "text": "Red cells until hemoglobin is above 10 g/dL",
+          "why": "Transfusing to a high target raises portal pressure, which increases rebleeding and death in variceal bleeding. A restrictive strategy is better.",
+          "harmful": true
+        },
+        {
+          "text": "Fresh frozen plasma to bring the INR below 1.5",
+          "why": "In cirrhosis the liver makes fewer clotting factors but also fewer natural anticoagulants (proteins C and S), so the INR does not reflect bleeding risk. Plasma does not reliably correct it, and the extra volume raises portal pressure. It is not recommended to correct the INR."
+        },
+        {
+          "text": "Platelets to keep the count above 100,000/uL",
+          "why": "His low platelets come from a large spleen trapping them. Routine platelet transfusion to a set target is not recommended in variceal bleeding, and a target of 100,000 has no basis here."
+        },
+        {
+          "text": "Red cells now, aiming for a hemoglobin of 7-9 g/dL",
+          "correct": true,
+          "why": "Restrictive transfusion: give red cells when hemoglobin is 7 g/dL or lower and aim for 7-9 g/dL. His hemoglobin is 6.9 and he is still bleeding and hypotensive, so he needs blood now. Over-transfusing expands the portal circulation and makes rebleeding more likely. A somewhat higher target is reasonable with active coronary disease. In exsanguinating bleeding, give blood according to his blood pressure and pulse rather than to a number; raising the hemoglobin above 9 still raises portal pressure."
+        },
+        {
+          "text": "No transfusion until hemoglobin falls below 6 g/dL",
+          "why": "He is already below the threshold of 7, is hypotensive and is still vomiting blood. Waiting would let him slide further into shock. Hemoglobin also lags behind blood loss in an acute bleed."
+        }
+      ],
+      "keyPoint": "Variceal bleeding: transfuse red cells at hemoglobin 7 g/dL or lower, target 7-9. Do not give plasma to correct the INR; it does not measure bleeding risk in cirrhosis.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Arrival",
+        "text": [
+          "The first unit of red cells is running and the second is hanging. The intensive care unit is preparing a bed, and the gastroenterology fellow is on the way. The resident asks what else should be started now, alongside the blood and before the endoscopy."
+        ],
+        "findings": [
+          "pallor",
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "emesis-basin",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-drugs-before-egd",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "esophageal-varices",
+      "ask": "Which of the following is the most appropriate pharmacotherapy to start now?",
+      "options": [
+        {
+          "text": "Intravenous propranolol and intravenous pantoprazole",
+          "why": "Beta-blockers lower portal pressure over the long term, but in an acute bleed they blunt the heart rate response he needs to maintain his blood pressure. They are started once the bleeding is controlled and vasoactive drugs are stopped.",
+          "harmful": true
+        },
+        {
+          "text": "Octreotide infusion and intravenous ceftriaxone",
+          "correct": true,
+          "why": "Octreotide narrows the splanchnic vessels and lowers portal inflow and pressure; it is started as soon as a variceal bleed is suspected (a bolus, then an infusion for 2-5 days). Patients with cirrhosis and GI bleeding often develop bacterial infections, which raise the risk of rebleeding and death. A short course of antibiotics, usually ceftriaxone 1 g a day for up to 7 days, prevents infections and improves survival."
+        },
+        {
+          "text": "Tranexamic acid infusion and intravenous vitamin K",
+          "why": "Tranexamic acid did not reduce deaths from GI bleeding in a large trial and increased blood clots. His high INR comes from a failing liver, not vitamin K deficiency, so vitamin K will not fix it quickly."
+        },
+        {
+          "text": "Intravenous pantoprazole alone until endoscopy",
+          "why": "An acid blocker is reasonable before endoscopy while an ulcer is still possible, and is stopped if none is found. Alone, it does nothing to lower portal pressure or prevent infection."
+        },
+        {
+          "text": "Oral lactulose and oral rifaximin",
+          "why": "Blood in the gut can trigger hepatic encephalopathy, and lactulose may help prevent it. He is alert, and neither drug controls the bleeding or prevents infection, which are the priorities now."
+        }
+      ],
+      "keyPoint": "Suspected variceal bleed: start a vasoactive drug (octreotide) and prophylactic antibiotics (ceftriaxone) right away, before endoscopy.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "While the blood ran, octreotide was given as a 50 mcg bolus, followed by an infusion of 50 mcg per hour. Ceftriaxone 1 g IV was given, and a dose of IV pantoprazole until the source is confirmed. Both units of red cells have run in, and he has had no more hematemesis. He is moved to the intensive care unit. The gastroenterology fellow asks when the endoscopy should be done."
+        ],
+        "vitals": {
+          "hr": 102,
+          "bp": "104/62",
+          "rr": 18
+        },
+        "findings": [
+          "pallor",
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "iv-line",
+          "iv-bag"
+        ],
+        "labs": [
+          {
+            "title": "Repeat hemoglobin",
+            "values": {
+              "hgb": 7.8,
+              "hct": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-endoscopy",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "esophageal-varices",
+      "ask": "Which of the following is the most appropriate approach to endoscopy?",
+      "options": [
+        {
+          "text": "Endoscopy after 72 hours of octreotide, once bleeding settles",
+          "why": "Waiting raises the risk of early rebleeding. The bleeding source should be confirmed and treated within 12 hours."
+        },
+        {
+          "text": "Balloon tamponade now, with endoscopy the next morning",
+          "why": "A tamponade balloon is only a temporary bridge for bleeding that cannot be controlled with drugs and endoscopy. It has a high complication rate, including esophageal rupture and aspiration. He is stable now."
+        },
+        {
+          "text": "TIPS tonight, with endoscopy only if bleeding recurs",
+          "why": "A shunt is not the first treatment. Endoscopy confirms the source and treats it. TIPS is used when drugs and banding fail, or, within 72 hours, for selected high-risk patients after the first endoscopy."
+        },
+        {
+          "text": "Endoscopic sclerotherapy within 48 hours",
+          "why": "Injecting sclerosing agents controls bleeding less reliably and causes more ulcers and strictures than band ligation. The timing is also too late."
+        },
+        {
+          "text": "Endoscopy within 12 hours, with band ligation of any varices",
+          "correct": true,
+          "why": "Once resuscitation has started, upper endoscopy should be done within 12 hours of presentation. It confirms that varices are the source and treats them with rubber bands placed around each varix. A dose of IV erythromycin 30-120 minutes beforehand empties the stomach of blood and improves the view."
+        }
+      ],
+      "keyPoint": "Suspected variceal bleed: endoscopy within 12 hours after resuscitation, with band ligation. Balloon tamponade and TIPS are rescue options.",
+      "reveal": {
+        "time": "4 hours after arrival",
+        "at": "Hour 4",
+        "text": [
+          "He received IV erythromycin, and the endoscopy is done in the intensive care unit under sedation. Six bands are placed. With no ulcer found, the IV pantoprazole is stopped and he gets about 10 days of oral acid suppression for the banding sites, then stops it, because long-term acid suppression in cirrhosis raises the risk of SBP and encephalopathy.",
+          "Over the next 3 days he has no further bleeding. Octreotide is stopped after 3 days, and the ceftriaxone course continues to 7 days. He is moved to the medicine floor. Using his bilirubin, albumin, INR and ascites, the team scores him as Child-Pugh class B (8 points)."
+        ],
+        "tests": [
+          {
+            "id": "egd",
+            "result": "Four columns of large varices in the lower third of the esophagus. One varix has a white nipple sign (a platelet plug marking the recent bleeding point), without active spurting. Six bands placed. No gastric varices. Mild portal hypertensive gastropathy. No ulcers in the stomach or duodenum. Old blood in the stomach, cleared."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Day 3 labs",
+            "values": {
+              "hgb": 8.3,
+              "plt": 70,
+              "inr": 1.5,
+              "na": 133,
+              "cr": 0.9,
+              "bun": 18,
+              "tbili": 2.4
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "112/70",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Comfortable, eating a low-sodium diet.",
+          "cardio": "Regular rhythm, normal rate. Hands warm."
+        },
+        "findings": [
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-secondary-prophylaxis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "esophageal-varices",
+      "ask": "He is ready to go home. Which of the following is the most appropriate plan to prevent another variceal bleed?",
+      "options": [
+        {
+          "text": "Propranolol alone, with a repeat endoscopy in 1 year",
+          "why": "After a variceal bleed, about 6 in 10 patients bleed again within a year without prophylaxis. A beta-blocker alone is not enough after a bleed; banding must be repeated until the varices are gone."
+        },
+        {
+          "text": "Band ligation every 2-4 weeks until the varices are gone, with no drug",
+          "why": "Banding alone removes the varices but does not lower portal pressure, so new varices and other complications of portal hypertension remain more likely. The combination works better."
+        },
+        {
+          "text": "Propranolol plus band ligation every 2-4 weeks until the varices are gone",
+          "correct": true,
+          "why": "Secondary prophylaxis combines a nonselective beta-blocker (propranolol, nadolol or carvedilol), titrated to a resting heart rate of 55-60, with a lower maximum dose because he has ascites (propranolol up to 160 mg a day), with repeat banding every 2-4 weeks until the varices are obliterated, then surveillance endoscopy. The beta-blocker starts once octreotide is stopped and he is stable. Stopping alcohol is the most important step of all."
+        },
+        {
+          "text": "Metoprolol plus band ligation every 2-4 weeks until the varices are gone",
+          "why": "Metoprolol blocks only beta-1 receptors. Lowering portal pressure also needs beta-2 blockade, so a nonselective beta-blocker is used."
+        },
+        {
+          "text": "Elective TIPS placement before he leaves the hospital",
+          "why": "TIPS lowers portal pressure very well but often causes hepatic encephalopathy. It is kept for bleeding that recurs despite a beta-blocker and banding, or for high-risk patients (Child-Pugh class C 10-13, or class B with active bleeding at endoscopy). He is class B without active bleeding."
+        }
+      ],
+      "keyPoint": "After a variceal bleed: nonselective beta-blocker plus repeat band ligation every 2-4 weeks until the varices are gone. TIPS is for rebleeding or high-risk patients.",
+      "reveal": {
+        "time": "5 months later",
+        "at": "Month 5",
+        "text": [
+          "He went home on day 5 with propranolol, spironolactone, furosemide and a 2 g sodium diet. Banding was repeated at 3, 6 and 9 weeks, and no varices remained at the last session. He has not had a drink since the bleed and goes to a weekly support group. He received hepatitis A and B vaccines and has a liver ultrasound every 6 months to screen for liver cancer.",
+          "Today his wife brings him back to the emergency department. For 2 days he has had fevers, a dull ache all over his belly, and his abdomen has grown tighter. This morning he was slow to answer and put his shoes on the wrong feet. A diagnostic paracentesis is done in the emergency department."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 102,
+          "bp": "94/58",
+          "rr": 18,
+          "spo2": 97,
+          "weight": 88
+        },
+        "exam": {
+          "general": "Drowsy but wakes to voice. Flushed and warm.",
+          "cardio": "Tachycardic, regular rhythm.",
+          "abdomen": "Tense ascites. Mild tenderness all over, no guarding or rebound.",
+          "neuro": "Oriented to person and place, not to date. Flapping tremor (asterixis) of both outstretched hands.",
+          "skin": "Jaundice. Spider angiomas on the chest."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.4,
+              "hgb": 9.6,
+              "hct": 29,
+              "plt": 64
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 129,
+              "k": 4.6,
+              "cl": 98,
+              "hco3": 21,
+              "bun": 34,
+              "cr": 1.6,
+              "glu": 104,
+              "alb": 2.7,
+              "tbili": 3.1,
+              "inr": 1.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Ascitic fluid",
+            "values": {
+              "asc-pmn": 640,
+              "asc-alb": 0.5,
+              "asc-cx": "Gram stain: no organisms seen. Culture pending."
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "Pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "paracentesis",
+            "result": "30 mL of cloudy yellow fluid removed from the left lower quadrant. Ascitic total protein 0.9 g/dL, glucose 96 mg/dL. Serum-ascites albumin gradient 2.2 g/dL (portal hypertension)."
+          },
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation or effusion."
+          }
+        ],
+        "findings": [
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "drowsy",
+          "flushing",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-sbp-treatment",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "spontaneous-bacterial-peritonitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "IV ceftriaxone alone; add albumin only if creatinine passes 2.0",
+          "why": "Waiting for the creatinine to climb misses the point of albumin, which is to prevent kidney failure. With a creatinine already above 1 mg/dL and a BUN above 30 mg/dL, albumin should start now."
+        },
+        {
+          "text": "IV ceftriaxone plus IV albumin today and again on day 3",
+          "correct": true,
+          "why": "Ascitic neutrophils of 250/uL or more with no surgical source means spontaneous bacterial peritonitis; his count is 640. Start a third-generation cephalosporin (ceftriaxone, or cefotaxime) right away for 5-7 days. Add IV albumin, 1.5 g/kg within 6 hours and 1 g/kg on day 3, when creatinine is above 1 mg/dL, BUN above 30 mg/dL or bilirubin above 4 mg/dL; it lowers the risk of hepatorenal syndrome and death. Hold propranolol while he is hypotensive with acute kidney injury and a sodium under 130."
+        },
+        {
+          "text": "Large-volume paracentesis with albumin, then oral antibiotics",
+          "why": "Removing many liters during an active infection with rising creatinine can tip him into kidney failure. He needs IV antibiotics; oral drugs are for long-term prevention."
+        },
+        {
+          "text": "Await the ascitic culture result before starting antibiotics",
+          "why": "Cultures are often negative in SBP even when it is present, and waiting 1-2 days lets the infection progress to sepsis and kidney failure. The neutrophil count alone is enough to start treatment.",
+          "harmful": true
+        },
+        {
+          "text": "Exploratory laparotomy for a perforated bowel",
+          "why": "Secondary peritonitis from a perforation is suggested by very high ascitic protein (over 1 g/dL), low glucose (under 50 mg/dL), high LDH, several organisms on Gram stain, or free air. His fluid has none of these. Surgery in a patient with cirrhosis and ascites carries high risk."
+        }
+      ],
+      "keyPoint": "SBP = ascitic neutrophils 250/uL or more. Treat with a third-generation cephalosporin plus IV albumin (1.5 g/kg day 1, 1 g/kg day 3) to prevent kidney failure.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Month 5, day 4",
+        "text": [
+          "He received ceftriaxone and two doses of albumin. Propranolol, spironolactone and furosemide were held because of his low blood pressure and kidney injury, and lactulose was started for his hepatic encephalopathy, titrated to 2-3 soft stools a day. By day 2 his fever was gone and his confusion had cleared. The ascitic culture grew Escherichia coli, sensitive to ceftriaxone.",
+          "After the antibiotic course he will take daily ciprofloxacin long term, because one episode of SBP makes another likely. Propranolol and the diuretics will be restarted, at lower doses, once his blood pressure and kidneys allow. With a variceal bleed, ascites, SBP and encephalopathy behind him, the team refers him to a liver transplant center for evaluation."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 88,
+          "bp": "106/64",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Day 4 labs",
+            "values": {
+              "wbc": 7.6,
+              "na": 133,
+              "bun": 20,
+              "cr": 1.1,
+              "tbili": 2.7
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "asc-cx": "Escherichia coli, sensitive to ceftriaxone",
+              "bcx": "No growth at 72 hours"
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake and talking easily.",
+          "abdomen": "Moderate ascites, not tender.",
+          "neuro": "Oriented to person, place and time. No asterixis."
+        },
+        "findings": [
+          "jaundice",
+          "ascites",
+          "leg-edema",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Hutchins to Dr. Hale: the variceal bleed, its treatment and prevention, and his return with spontaneous bacterial peritonitis.",
+    "questions": [
+      {
+        "id": "p1-portosystemic",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "portal-venous-system",
+        "lead": "Let's go back to anatomy.",
+        "ask": "When portal pressure rises, blood flows backward from portal veins into systemic veins where the two systems connect. Which of the following pairs of veins forms the varices that bled in this patient?",
+        "options": [
+          {
+            "text": "Superior rectal vein and middle and inferior rectal veins",
+            "why": "This connection forms anorectal varices. They are distinct from internal hemorrhoids, which are cushions of the anal canal and are not caused by portal hypertension."
+          },
+          {
+            "text": "Paraumbilical veins and superficial epigastric veins",
+            "why": "This connection fills the veins around the umbilicus and produces caput medusae on the abdominal wall."
+          },
+          {
+            "text": "Splenic vein and left renal vein",
+            "why": "A spontaneous splenorenal shunt can form in portal hypertension and is linked to gastric varices and encephalopathy. It does not form esophageal varices."
+          },
+          {
+            "text": "Left gastric vein and esophageal veins draining to the azygos",
+            "correct": true,
+            "why": "The lower esophagus drains both to the left gastric vein (portal) and, through esophageal veins, to the azygos system (systemic). Portal hypertension pushes blood backward through the left gastric vein into these thin-walled submucosal veins, which dilate into varices."
+          },
+          {
+            "text": "Colic veins and retroperitoneal lumbar veins",
+            "why": "These retroperitoneal connections open in portal hypertension, but they lie outside the gut lumen and are not a source of hematemesis."
+          }
+        ],
+        "keyPoint": "Portosystemic anastomoses: left gastric to esophageal/azygos veins = esophageal varices; paraumbilical to superficial epigastric = caput medusae; superior rectal to middle/inferior rectal = anorectal varices."
+      },
+      {
+        "id": "p2-tips-complication",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hepatic-encephalopathy",
+        "lead": "Suppose he had bled again from varices despite propranolol and banding.",
+        "ask": "A transjugular intrahepatic portosystemic shunt (TIPS) is placed, connecting the portal vein to a hepatic vein through the liver. Which of the following complications is he at greatest risk for in the following weeks?",
+        "options": [
+          {
+            "text": "Hepatic encephalopathy",
+            "correct": true,
+            "why": "The shunt sends portal blood, rich in ammonia and other gut-derived toxins, straight into the systemic circulation without passing through the liver. New or worse encephalopathy occurs in about a third to a half of patients after TIPS. It usually responds to lactulose and rifaximin; rarely the shunt has to be narrowed."
+          },
+          {
+            "text": "Worsening ascites",
+            "why": "TIPS lowers portal pressure, so ascites usually improves. It is also used to treat ascites that does not respond to diuretics."
+          },
+          {
+            "text": "Hepatorenal syndrome",
+            "why": "By lowering portal pressure and improving circulating volume, TIPS tends to improve kidney function rather than worsen it."
+          },
+          {
+            "text": "Recurrent variceal bleeding",
+            "why": "Lowering portal pressure is exactly what prevents variceal bleeding; rebleeding after TIPS is uncommon unless the shunt narrows."
+          },
+          {
+            "text": "Acute pancreatitis",
+            "why": "TIPS does not involve the pancreas or its ducts. Pancreatitis is not a recognized complication."
+          }
+        ],
+        "keyPoint": "TIPS bypasses the liver: it treats refractory variceal bleeding and ascites but often causes hepatic encephalopathy. Severe heart failure is a contraindication, because the shunt raises venous return."
+      },
+      {
+        "id": "p3-mallory-weiss",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "mallory-weiss-syndrome",
+        "lead": "Last one: a lookalike.",
+        "ask": "A 29-year-old man with no liver disease comes to the emergency department after a night of heavy drinking. He vomited food and bile many times, and later the vomit was streaked with a small amount of bright red blood. He has no chest pain. Pulse is 88/min and blood pressure 128/78 mm Hg. There is no air under the skin of the neck. Hemoglobin is 14.6 g/dL. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Esophageal varices",
+            "why": "Varices need portal hypertension, usually from cirrhosis, and tend to bleed in large volume from the first episode. He has no liver disease and only streaks of blood."
+          },
+          {
+            "text": "Boerhaave syndrome",
+            "why": "A full-thickness tear causes severe chest or upper abdominal pain, air in the neck or mediastinum, and quickly makes the patient ill. He has no pain and normal vital signs."
+          },
+          {
+            "text": "Bleeding duodenal ulcer",
+            "why": "An ulcer usually causes epigastric pain, melena or coffee-ground emesis, often with NSAID use or H. pylori. Blood appearing only after repeated retching points to a tear."
+          },
+          {
+            "text": "Dieulafoy lesion",
+            "why": "An abnormally large artery under the stomach lining can bleed massively and recur, with no preceding vomiting. His small bleed after retching fits a tear better."
+          },
+          {
+            "text": "Mallory-Weiss tear",
+            "correct": true,
+            "why": "Repeated forceful retching tears the mucosa at the junction of the esophagus and stomach. Blood appears after several episodes of non-bloody vomiting, often after heavy drinking. Most tears stop bleeding on their own; endoscopy confirms it and can treat a tear that is still bleeding."
+          }
+        ],
+        "keyPoint": "Mallory-Weiss tear: blood after repeated non-bloody retching, usually self-limited. Boerhaave is a full-thickness rupture with pain and air in the mediastinum."
+      }
+    ]
+  }
+}
