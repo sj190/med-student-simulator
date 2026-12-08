@@ -1,0 +1,488 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-cystitis-01",
+  "status": "draft",
+  "title": "Acute uncomplicated cystitis, then recurrent UTIs linked to intercourse",
+  "rotation": "fm",
+  "guideline": "IDSA/ESCMID international guideline for acute uncomplicated cystitis in women (2010); AUA/CUA/SUFU guideline on recurrent uncomplicated UTIs in women (2019, amended 2022); IDSA asymptomatic bacteriuria guideline (2019)",
+  "topics": [
+    {
+      "topicId": "urinary-tract-infection",
+      "name": "Acute uncomplicated cystitis: clinical diagnosis, when a dipstick or culture is needed",
+      "level": "step2"
+    },
+    {
+      "topicId": "urinary-tract-infection",
+      "name": "First-line drugs for simple cystitis (nitrofurantoin 5 days, TMP-SMX 3 days if resistance under 20%, fosfomycin); avoid fluoroquinolones",
+      "level": "step2"
+    },
+    {
+      "topicId": "urinary-tract-infection",
+      "name": "Dipstick nitrite = nitrate reduction by gram-negative enteric bacteria; E. coli adhesins (type 1 and P fimbriae)",
+      "level": "step1"
+    },
+    {
+      "topicId": "urinary-tract-infection",
+      "name": "Recurrent UTI: culture each episode, no routine imaging, spermicide as a risk factor, postcoital prophylaxis",
+      "level": "step2"
+    },
+    {
+      "topicId": "interstitial-cystitis",
+      "name": "Interstitial cystitis (bladder pain syndrome) as a lookalike with sterile urine",
+      "level": "step2"
+    },
+    {
+      "topicId": "fluoroquinolones",
+      "name": "Mechanisms of urinary antibiotics; fluoroquinolone adverse effects",
+      "level": "step1"
+    },
+    {
+      "topicId": "bacteriuria-in-pregnancy",
+      "name": "Screen for and treat asymptomatic bacteriuria in pregnancy",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Natalie Duval",
+    "age": 31,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "It burns every time I go, and I'm going every half hour. I had to swap out of a long case in the operating room this morning.",
+    "afterEncounter": "Thanks. I'm going to start carrying a water bottle into work."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 0",
+    "text": [
+      "A 31-year-old woman comes to the family medicine clinic with 2 days of burning when she urinates. She feels a sudden urge to go every 30-45 minutes but passes only a small amount each time, and she has a dull pressure low in her abdomen. This morning the last drops of urine looked pink. She has had no fever, chills, back or flank pain, nausea or vomiting. She has no vaginal discharge, itching, odor or genital sores. Her periods are regular, and her last one started 10 days ago. She had one bladder infection in college and none since.",
+      "She works as a surgical technologist. On days with long operations she can go 6 hours without a bathroom break, and she drinks little water at work so she will not need one. She has had one male partner for 3 years, and both are monogamous. She stopped her combined birth control pill last year after being diagnosed with migraine with aura, and since then they have used a diaphragm with spermicidal gel. Screening for gonorrhea and chlamydia at her annual visit 5 months ago was negative. She takes sumatriptan as needed for migraines, has no drug allergies, does not have diabetes, and has never had kidney problems.",
+      "The urine sample she left at check-in was tested in the clinic."
+    ],
+    "exam": {
+      "general": "Well-appearing, shifting in her chair, in no distress.",
+      "heent": "Mucous membranes moist.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "abdomen": "Soft. Mild tenderness above the pubic bone. No masses, guarding or rebound.",
+      "gu": "No costovertebral angle tenderness on either side."
+    },
+    "vitals": {
+      "temp": 37,
+      "hr": 82,
+      "bp": "118/74",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Urine dipstick (in clinic)",
+        "values": {
+          "ua-color": "Yellow, cloudy",
+          "ua-sg": 1.024,
+          "ua-ph": 6,
+          "ua-le": "Positive (2+)",
+          "ua-nitrite": "Positive",
+          "ua-blood": "Positive (1+)",
+          "ua-protein": "Trace",
+          "ua-glucose": "Negative",
+          "ua-ketones": "Negative"
+        }
+      },
+      {
+        "title": "Urine pregnancy test",
+        "values": {
+          "hcg-urine": "Negative"
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "urinary-tract-infection",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute pyelonephritis",
+          "why": "Infection of the kidney brings fever, chills, flank pain or costovertebral angle tenderness, and often nausea or vomiting. She has none of these, so the infection is limited to the bladder."
+        },
+        {
+          "text": "Chlamydia trachomatis urethritis",
+          "why": "Chlamydia is usually silent in women. When it causes burning with urination, it is suggested by a gradual onset, a new or untreated partner, or cervicitis, and the urine shows white cells without nitrite. She is monogamous and screened negative 5 months ago, and the visible blood and positive nitrite point away from it."
+        },
+        {
+          "text": "Acute uncomplicated cystitis",
+          "correct": true,
+          "why": "Burning with urination plus frequency and urgency, with no vaginal discharge or irritation, makes a bladder infection very likely even before any test. No fever or flank pain means it has not reached the kidney, and she is a healthy, non-pregnant woman with no urinary tract abnormality, so it is uncomplicated. The positive leukocyte esterase and nitrite support it, and a little blood in the urine is common in cystitis."
+        },
+        {
+          "text": "Vulvovaginal candidiasis",
+          "why": "Yeast infection causes itching, a thick white discharge and burning where urine touches inflamed vulvar skin. She has no vaginal symptoms, and yeast does not make the dipstick nitrite-positive."
+        },
+        {
+          "text": "Obstructing ureteral stone",
+          "why": "A stone causes sudden, severe, colicky flank pain spreading to the groin, often with blood in the urine. Her discomfort is mild and above the pubic bone, with burning and frequency instead of colic."
+        }
+      ],
+      "keyPoint": "Dysuria plus frequency or urgency in a woman with no vaginal discharge or irritation is cystitis until proven otherwise. No fever, flank pain or systemic signs means it is limited to the bladder.",
+      "reveal": {
+        "text": [
+          "The nurse asks whether to order anything else."
+        ]
+      }
+    },
+    {
+      "id": "q2-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "urinary-tract-infection",
+      "ask": "Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Urine culture, holding antibiotics until it results",
+          "why": "A culture is not needed for a first, uncomplicated episode in a healthy, non-pregnant woman, and waiting 2 days for it would leave her in pain for no benefit. Cultures are for recurrence, treatment failure, pregnancy, atypical symptoms or suspected kidney infection."
+        },
+        {
+          "text": "Pelvic exam with gonorrhea and chlamydia NAAT",
+          "why": "Look for a sexually transmitted infection when there is vaginal discharge, a new or high-risk partner, or a nitrite-negative urine with white cells. She has none of these and a recent negative screen."
+        },
+        {
+          "text": "Renal and bladder ultrasound",
+          "why": "Imaging is not part of the work-up of simple cystitis. It is used when a kidney infection does not improve or obstruction or an abscess is suspected."
+        },
+        {
+          "text": "Complete blood count and blood cultures",
+          "why": "Blood tests add nothing for a bladder infection in a woman with normal vital signs. Blood cultures belong to suspected sepsis or a severe kidney infection."
+        },
+        {
+          "text": "No further testing; start empiric antibiotics today",
+          "correct": true,
+          "why": "Her symptoms alone make cystitis very likely, so no test is required; the dipstick she gave at check-in simply supports what the history already showed. A dipstick helps when the history is less clear. A culture is not needed for a first uncomplicated episode, because the usual organisms and their resistance patterns are predictable. Treat today."
+        }
+      ],
+      "keyPoint": "Uncomplicated cystitis is a clinical diagnosis: a dipstick helps when the story is unclear, and a culture is reserved for recurrence, treatment failure, pregnancy, atypical symptoms or upper tract infection.",
+      "reveal": {
+        "text": [
+          "Your preceptor pulls up the clinic's yearly antibiogram for urine isolates of Escherichia coli: 24% are resistant to trimethoprim-sulfamethoxazole, 2% to nitrofurantoin and 1% to fosfomycin. Her kidney function was normal at her annual visit."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-line-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "urinary-tract-infection",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Trimethoprim-sulfamethoxazole for 3 days",
+          "why": "A 3-day course is first-line only where local resistance of urinary E. coli is under 20%. Here it is 24%, so about 1 in 4 infections would not respond."
+        },
+        {
+          "text": "Nitrofurantoin for 5 days",
+          "correct": true,
+          "why": "Nitrofurantoin (100 mg twice daily for 5 days) is a first-line choice for simple cystitis. Resistance stays low because it is concentrated in the urine and used for little else, and it spares the gut flora. It does not reach useful levels in the blood or kidney tissue, so it is not used for pyelonephritis, and it is avoided when creatinine clearance is under 30 mL/min. A single 3 g dose of fosfomycin is another first-line option, though slightly less effective."
+        },
+        {
+          "text": "Ciprofloxacin for 3 days",
+          "why": "Fluoroquinolones work, but they are kept for infections that need them, such as pyelonephritis. They carry warnings for tendon rupture, nerve damage and other serious effects, and they drive resistance. They are not first-line for a bladder infection."
+        },
+        {
+          "text": "Amoxicillin for 7 days",
+          "why": "Amoxicillin and ampicillin are poor choices for cystitis: many urinary E. coli are resistant, and cure rates are lower than with first-line drugs."
+        },
+        {
+          "text": "Azithromycin as a single dose",
+          "why": "Azithromycin treats chlamydia but has little activity against E. coli in the urine. It has no role in cystitis."
+        }
+      ],
+      "keyPoint": "Simple cystitis: nitrofurantoin for 5 days, TMP-SMX for 3 days only if local resistance is under 20%, or fosfomycin 3 g once. Fluoroquinolones and beta-lactams are second-line.",
+      "reveal": {
+        "text": [
+          "She is prescribed nitrofurantoin 100 mg twice daily for 5 days. She is told to come back or call if she develops fever, flank pain or vomiting, or is not better within 2-3 days, because then a culture is needed.",
+          "Before she leaves, your preceptor points at the dipstick and asks you a basic science question."
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-nitrite-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "urinary-tract-infection",
+      "ask": "Which of the following best explains the positive nitrite result on her dipstick?",
+      "options": [
+        {
+          "text": "Bacteria reducing dietary nitrate in the bladder urine",
+          "correct": true,
+          "why": "Nitrate from food is normally in urine. E. coli and other gram-negative enteric rods carry nitrate reductase, which turns it into nitrite, and the pad detects nitrite. The conversion takes a few hours in the bladder, so frequent voiding can give a false negative, and organisms without the enzyme, such as Enterococcus and Staphylococcus saprophyticus (the second most common cause of cystitis in young sexually active women), are nitrite-negative. E. coli also uses fimbriae to stick to the urinary lining: type 1 fimbriae (mannose-binding) for the bladder, and P fimbriae, which bind a sugar on uroepithelial cells, help it climb to the kidney."
+        },
+        {
+          "text": "Esterase released from neutrophils in the urine",
+          "why": "That is the leukocyte esterase pad. It shows white cells (pyuria) and is positive with any cause of inflammation, including chlamydia. It says nothing about nitrite."
+        },
+        {
+          "text": "Urease splitting urea into ammonia",
+          "why": "Urease belongs to Proteus and a few other organisms. It raises the urine pH and leads to struvite stones; it does not create nitrite. Her urine pH is 6."
+        },
+        {
+          "text": "Peroxidase activity of hemoglobin from red cells",
+          "why": "That reaction turns the blood pad positive. Her blood pad is positive from the inflamed bladder lining, but it is a separate test."
+        },
+        {
+          "text": "Nitroprusside reacting with acetoacetate in the urine",
+          "why": "That reaction turns the ketone pad positive, as in fasting or diabetic ketoacidosis. Her ketone pad is negative, and ketones have nothing to do with nitrite."
+        }
+      ],
+      "keyPoint": "Nitrite on the dipstick comes from gram-negative enteric bacteria (mainly E. coli) reducing dietary nitrate. It is specific but not sensitive: enterococcus, S. saprophyticus and frequent voiding give negatives.",
+      "reveal": {
+        "time": "7 months later",
+        "at": "Month 7",
+        "text": [
+          "Her first infection cleared within 2 days. Three months ago she had the same symptoms while traveling and went to an urgent care clinic, where a urine culture grew more than 100,000 CFU/mL of E. coli and she was treated with 3 days of ciprofloxacin.",
+          "She returns today with 1 day of burning, urgency and frequency that began the morning after intercourse. Both earlier episodes also started 1-2 days after sex. She has no fever, flank pain or vaginal discharge, and she is not pregnant. She still uses the diaphragm with spermicide each time, often falls asleep without urinating afterward, and still drinks little water at work. She asks why this keeps happening.",
+          "At a routine visit between infections, her urine dipstick showed no blood. She has a strong urine stream, no leakage, and no feeling of incomplete emptying.",
+          "A dipstick is again positive for leukocyte esterase and nitrite, and a urine pregnancy test is negative."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "116/72"
+        },
+        "exam": {
+          "general": "Well-appearing, frustrated.",
+          "abdomen": "Soft. Mild tenderness above the pubic bone.",
+          "gu": "No costovertebral angle tenderness."
+        },
+        "labs": [
+          {
+            "title": "Urine dipstick (in clinic)",
+            "values": {
+              "ua-color": "Yellow, cloudy",
+              "ua-sg": 1.022,
+              "ua-ph": 6,
+              "ua-le": "Positive (2+)",
+              "ua-nitrite": "Positive",
+              "ua-blood": "Trace",
+              "ua-protein": "Negative",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative"
+            }
+          },
+          {
+            "title": "Urine pregnancy test",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-recurrence-culture",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "urinary-tract-infection",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "No testing beyond the dipstick; repeat the first course",
+          "why": "That was right for her first episode, but this is her third infection in 7 months. Recurrence is an indication for a culture: it confirms the diagnosis and gives susceptibilities, which matter more now that she has had two recent courses of antibiotics."
+        },
+        {
+          "text": "CT urography of the kidneys and bladder",
+          "why": "Routine imaging finds little in a young woman with recurrent cystitis and no fever, flank pain, stones, blood in the urine between infections or unusual organisms. It adds radiation and cost without changing care."
+        },
+        {
+          "text": "Cystoscopy by a urologist",
+          "why": "Cystoscopy is not routine for recurrent uncomplicated cystitis in women. It is for persistent blood in the urine after the infection clears, suspected structural problems, or other warning signs."
+        },
+        {
+          "text": "Urine culture with susceptibilities before treatment",
+          "correct": true,
+          "why": "Send a culture before starting antibiotics in any woman with recurrent infections. It documents that each episode is a true infection (recurrent UTI means 2 culture-proven infections in 6 months or 3 in a year), shows which drugs still work, and guides the choice of prophylaxis. Empiric treatment can start while the result is pending."
+        },
+        {
+          "text": "Postvoid residual volume by bladder scan",
+          "why": "Incomplete bladder emptying is a cause of recurrent infection mainly in older women and in people with neurologic disease or prolapse. She empties well and has no such risk factors."
+        }
+      ],
+      "keyPoint": "Recurrent UTI: get a urine culture with susceptibilities before treating each episode. Routine imaging and cystoscopy are not needed in a young woman without warning signs.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Month 7",
+        "text": [
+          "A culture was sent and she started nitrofurantoin for 5 days the same day. Her symptoms are already fading. The culture is back, and she comes in to talk about prevention. She would like to keep avoiding hormonal contraception, and she agrees to stop using spermicide."
+        ],
+        "labs": [
+          {
+            "title": "Urine culture",
+            "values": {
+              "ucx": "Escherichia coli, more than 100,000 CFU/mL. Susceptible: nitrofurantoin, cefazolin (predicts cephalexin), fosfomycin, ciprofloxacin. Resistant: ampicillin, trimethoprim-sulfamethoxazole."
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-prophylaxis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "urinary-tract-infection",
+      "ask": "In addition to stopping the spermicide, which of the following is the most appropriate way to prevent further infections?",
+      "options": [
+        {
+          "text": "Daily ciprofloxacin for 6 months",
+          "why": "Daily prophylaxis is an option, but not with a fluoroquinolone: the risk of tendon, nerve and other serious harm and the push toward resistance outweigh the benefit for prevention. Because her infections follow intercourse, a dose only after sex works as well with much less antibiotic."
+        },
+        {
+          "text": "Daily trimethoprim-sulfamethoxazole for 6 months",
+          "why": "Low-dose TMP-SMX is a standard prophylaxis drug, but her culture shows her E. coli is resistant to it, so it would not prevent her infections. Daily dosing also uses more antibiotic than needed when infections follow sex."
+        },
+        {
+          "text": "Single dose of nitrofurantoin after intercourse",
+          "correct": true,
+          "why": "Her infections reliably follow sex, so one low dose of an antibiotic within 2 hours after intercourse (nitrofurantoin 50-100 mg, or cephalexin 250 mg) prevents most of them with far less total antibiotic than daily dosing. Her culture guides the drug: her E. coli is resistant to TMP-SMX. Stopping spermicide helps because it kills the protective lactobacilli and lets E. coli colonize the vagina and urethral opening; the diaphragm itself also presses on the urethra, which is why moving to another method helps further. Drinking more water and urinating soon after sex are low-cost additions. Cranberry products may be offered, with modest benefit."
+        },
+        {
+          "text": "Vaginal estrogen cream twice weekly",
+          "why": "Vaginal estrogen restores protective flora in postmenopausal women with recurrent infections. She is 31 and premenopausal, so it does not address her problem."
+        },
+        {
+          "text": "Daily D-mannose powder taken by mouth",
+          "why": "D-mannose is meant to block the mannose-binding type 1 fimbriae of E. coli, but a large trial found it did not lower the rate of recurrent infections. It should not replace prophylaxis that works."
+        }
+      ],
+      "keyPoint": "Recurrent cystitis tied to intercourse: stop spermicide, and give a single dose of a culture-guided antibiotic (nitrofurantoin, cephalexin or TMP-SMX if susceptible) after sex. Daily low-dose prophylaxis is used when there is no clear trigger.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 13",
+        "text": [
+          "She had a copper IUD placed, keeps a water bottle in the locker room and drinks it between cases, and takes nitrofurantoin after intercourse. She has had no infections since. Your preceptor plans to reassess whether she still needs prophylaxis in another 6 months, and asks her to tell the clinic if she plans a pregnancy, so the plan can be changed and her urine screened for bacteria early in the pregnancy."
+        ],
+        "exam": {
+          "general": "Well-appearing and relaxed.",
+          "abdomen": "Soft, not tender."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Duval to Dr. Hale: her first bladder infection treated on symptoms alone with nitrofurantoin, the two recurrences after intercourse, the culture that guided care, and the switch from spermicide to postcoital prophylaxis.",
+    "questions": [
+      {
+        "id": "p1-interstitial-cystitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "interstitial-cystitis",
+        "lead": "Not every woman with frequency and urgency has an infection.",
+        "ask": "A 42-year-old woman has had 14 months of pressure and pain above the pubic bone that builds as her bladder fills and eases after she urinates. She urinates about 15 times a day and twice at night, and sex is painful. She also has irritable bowel syndrome. She has been treated for 'bladder infections' four times, but every urinalysis and urine culture has been negative, and antibiotics never helped. Pressing on the bladder during the pelvic exam reproduces her pain. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Recurrent bacterial cystitis",
+            "why": "Recurrent infection needs positive cultures and responds to antibiotics. Hers are all sterile and antibiotics have never helped."
+          },
+          {
+            "text": "Interstitial cystitis (bladder pain syndrome)",
+            "correct": true,
+            "why": "Long-standing bladder pain that worsens with filling and eases with voiding, plus frequency and urgency, with repeatedly sterile urine, fits interstitial cystitis. It often comes with other chronic pain conditions such as irritable bowel syndrome, fibromyalgia or vulvodynia. Care includes education, avoiding trigger foods, pelvic floor physical therapy and oral drugs such as amitriptyline; cystoscopy (which may show Hunner lesions) and bladder instillations are used when symptoms persist."
+          },
+          {
+            "text": "Overactive bladder",
+            "why": "Overactive bladder causes urgency, frequency and often urge leakage, but not pain that builds with filling and eases with voiding."
+          },
+          {
+            "text": "Endometriosis",
+            "why": "Endometriosis causes pelvic pain that follows the menstrual cycle, painful periods and pain with bowel movements. Pain tied to bladder filling and relieved by voiding points to the bladder."
+          },
+          {
+            "text": "Urethral diverticulum",
+            "why": "A diverticulum causes dribbling after voiding, painful sex and a tender mass under the urethra that may express pus, often with recurrent positive cultures. None of these is present."
+          }
+        ],
+        "keyPoint": "Bladder pain that builds with filling and eases with voiding, with frequency, urgency and repeatedly sterile cultures, is interstitial cystitis, not recurrent infection. Stop giving antibiotics."
+      },
+      {
+        "id": "p2-antibiotic-mechanisms",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "fluoroquinolones",
+        "lead": "The urgent care treated her second infection with ciprofloxacin.",
+        "ask": "Which of the following best describes how ciprofloxacin kills bacteria?",
+        "options": [
+          {
+            "text": "It inhibits bacterial dihydrofolate reductase",
+            "why": "That is trimethoprim. Sulfamethoxazole blocks an earlier step (dihydropteroate synthase), so together they block folate synthesis at two points."
+          },
+          {
+            "text": "It is reduced into reactive molecules that damage DNA",
+            "why": "That is nitrofurantoin. Bacterial enzymes convert it into reactive intermediates that damage DNA, ribosomes and other molecules, which may be why resistance stays rare."
+          },
+          {
+            "text": "It blocks the first step of peptidoglycan synthesis",
+            "why": "That is fosfomycin, which inhibits MurA, the enzyme that starts building the cell wall. It is given as a single 3 g oral dose for cystitis."
+          },
+          {
+            "text": "It inhibits DNA gyrase and topoisomerase IV",
+            "correct": true,
+            "why": "Fluoroquinolones block DNA gyrase (topoisomerase II), mainly in gram-negative bacteria, and topoisomerase IV, mainly in gram-positive bacteria, so DNA cannot be unwound and copied. Their serious effects include tendinitis and tendon rupture (more likely over age 60 or with corticosteroids), peripheral neuropathy, confusion, worsening of myasthenia gravis, QT prolongation, swings in blood glucose and aortic aneurysm. They are avoided in pregnancy and in children when alternatives exist. The FDA advises against them for simple cystitis when other options exist."
+          },
+          {
+            "text": "It binds the 30S ribosomal subunit and causes misreading",
+            "why": "That describes aminoglycosides such as gentamicin, which are used for severe or resistant urinary infections, not for simple cystitis."
+          }
+        ],
+        "keyPoint": "Urinary antibiotics: fluoroquinolones inhibit DNA gyrase and topoisomerase IV; trimethoprim blocks dihydrofolate reductase; nitrofurantoin forms reactive intermediates; fosfomycin blocks MurA. Fluoroquinolones carry warnings for tendon rupture, neuropathy, QT prolongation and aortic aneurysm."
+      },
+      {
+        "id": "p3-bacteriuria-pregnancy",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "bacteriuria-in-pregnancy",
+        "lead": "Last one: a different patient.",
+        "ask": "A 27-year-old woman at 15 weeks' gestation feels well. A urine culture sent at her first prenatal visit grows more than 100,000 CFU/mL of Escherichia coli, susceptible to cephalexin and nitrofurantoin. She has no burning, frequency, fever or flank pain. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Cephalexin for 5-7 days, then a repeat culture",
+            "correct": true,
+            "why": "Bacteriuria in pregnancy is treated even without symptoms. Pregnancy relaxes and dilates the ureters, so untreated bacteriuria often ascends to pyelonephritis, which is linked to preterm birth. A culture is sent at the first prenatal visit, a 4-7 day course is chosen by susceptibilities, and the urine is cultured again afterward to confirm cure. Cephalexin is safe throughout pregnancy; nitrofurantoin is acceptable in the second trimester but avoided near term."
+          },
+          {
+            "text": "No treatment unless she develops symptoms",
+            "why": "That is right for non-pregnant adults, where treating bacteriuria without symptoms causes harm and no benefit. Pregnancy is the main exception, because bacteriuria often progresses to pyelonephritis.",
+            "harmful": true
+          },
+          {
+            "text": "Ciprofloxacin for 3 days, then a repeat culture",
+            "why": "Fluoroquinolones are avoided in pregnancy when safer drugs work, and this organism is susceptible to cephalexin and nitrofurantoin."
+          },
+          {
+            "text": "Repeat the urine culture at 28 weeks",
+            "why": "Waiting leaves the bacteriuria untreated for 3 months, during which it may become a kidney infection. One positive culture of a single organism in pregnancy is treated now."
+          },
+          {
+            "text": "Renal ultrasound before any treatment",
+            "why": "Bacteriuria in pregnancy does not need imaging first. Ultrasound is for pyelonephritis that does not improve or for suspected obstruction."
+          }
+        ],
+        "keyPoint": "Screen every pregnant patient for bacteriuria with a urine culture at the first prenatal visit. Treat it even without symptoms (4-7 days, by susceptibilities) and recheck the culture. In non-pregnant adults, asymptomatic bacteriuria is not treated."
+      }
+    ]
+  }
+}

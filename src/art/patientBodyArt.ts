@@ -1079,6 +1079,18 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x + 1, 21, 3, 1, t.skinDark);
     }
   }
+  // orbital-swelling-right/-left: one eye only, red-purple swollen lids narrowing the eye to a slit, red white
+  for (const [id, x] of [['orbital-swelling-right', 40], ['orbital-swelling-left', 47]] as [string, number][]) {
+    if (!f.has(id)) continue;
+    const swollen = blend(shade(t.skin, 0.15), '#b0405a', 0.4);
+    rect(x, 16, 5, 2, swollen); // puffy upper lid
+    rect(x, 18, 5, 1, blend(t.skinShade, OUT, 0.3)); // lid edge
+    rect(x + 1, 19, 3, 1, blend(t.eyeWhite, '#e0605a', 0.5)); // narrowed, red eye
+    px(x + 2, 19, OUT);
+    rect(x, 20, 5, 2, swollen); // puffy lower lid
+    px(x, 19, swollen);
+    px(x + 4, 19, swollen);
+  }
   // nose
   rect(45, 20, 1, 3, t.skinShade);
   rect(45, 23, 2, 1, t.skinDark);

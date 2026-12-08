@@ -1,0 +1,565 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-sinusitis-01",
+  "status": "draft",
+  "title": "A cold that turned into bacterial sinusitis, then orbital cellulitis",
+  "rotation": "fm",
+  "guideline": "IDSA clinical practice guideline for acute bacterial rhinosinusitis in children and adults (2012); AAO-HNS clinical practice guideline: adult sinusitis (2015 update)",
+  "topics": [
+    {
+      "topicId": "upper-respiratory-tract-infection",
+      "name": "Viral upper respiratory infection: clinical diagnosis, natural course and supportive care; antibiotics do not help",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-bacterial-sinusitis",
+      "name": "When to suspect bacterial rhinosinusitis: 10 days or more without improvement, severe onset, or double worsening",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-bacterial-sinusitis",
+      "name": "Uncomplicated sinusitis is a clinical diagnosis: no imaging or nasal cultures",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-bacterial-sinusitis",
+      "name": "First-line amoxicillin-clavulanate for 5-7 days in adults; when to use the high dose; alternatives for penicillin allergy",
+      "level": "step2"
+    },
+    {
+      "topicId": "orbital-cellulitis",
+      "name": "Orbital cellulitis from sinusitis: recognition, contrast CT, IV antibiotics and consults",
+      "level": "step2"
+    },
+    {
+      "topicId": "preseptal-cellulitis",
+      "name": "Preseptal vs orbital cellulitis: pain with eye movement, proptosis and vision changes",
+      "level": "step2"
+    },
+    {
+      "topicId": "cavernous-sinus-thrombosis",
+      "name": "Cavernous sinus thrombosis as an intracranial complication of facial and sinus infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-bronchitis",
+      "name": "Acute bronchitis: viral, cough lasts up to 3 weeks, no antibiotics or routine chest X-ray",
+      "level": "step2"
+    },
+    {
+      "topicId": "nasal-cavity-anatomy",
+      "name": "Paranasal sinus drainage: maxillary, frontal and anterior ethmoid sinuses drain to the middle meatus",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Craig Hansen",
+    "age": 44,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Morning. My nose has been running for four days straight, and I've got a swim meet to run on Saturday.",
+    "afterEncounter": "Thanks for explaining all that. I'll watch my eye and come straight back if anything changes."
+  },
+  "opening": {
+    "time": "Day 4 of illness",
+    "at": "Day 4",
+    "text": [
+      "A 44-year-old man comes to the family medicine clinic with 4 days of runny nose, sneezing, nasal congestion and a scratchy throat. It started gradually with a scratchy throat, and the nasal symptoms followed the next day. On the first day he measured a temperature of 37.9 C at home; it has been normal since. Since yesterday his nasal discharge has turned thick and yellow. He has a mild dry cough, mostly at night. He has no body aches, ear pain, facial pain, shortness of breath or chest pain. Both of his children had colds last week.",
+      "He teaches chemistry and coaches the swim team at a local high school, and the regional championship meet is in 5 days. He has never smoked, takes no medications and has no drug allergies. He has no history of asthma, seasonal allergies or sinus problems."
+    ],
+    "exam": {
+      "general": "Well appearing. Speaks in full sentences with a congested, nasal voice.",
+      "heent": "Nasal mucosa swollen and red, with thick yellow-white discharge on both sides. Mild redness of the back of the throat without exudate or tonsillar swelling. Tympanic membranes normal. No tenderness over the sinuses. Eyes normal.",
+      "lymph": "No enlarged cervical lymph nodes.",
+      "pulm": "Clear to auscultation on both sides. No wheezes or crackles.",
+      "cardio": "Regular rate and rhythm. No murmurs."
+    },
+    "vitals": {
+      "temp": 37.3,
+      "hr": 82,
+      "bp": "126/78",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 84
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis-cold",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "upper-respiratory-tract-infection",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute bacterial rhinosinusitis",
+          "why": "It is too early to suspect bacteria: he is on day 4, has not worsened after improving, and had no severe start (high fever with facial pain or purulent discharge for several days). Most acute rhinosinusitis at this stage is viral."
+        },
+        {
+          "text": "Allergic rhinitis",
+          "why": "Allergic rhinitis causes sneezing, clear discharge and itchy eyes and nose, often seasonal or after an exposure, and never fever. He has no allergy history, had a low fever and caught this from his sick children."
+        },
+        {
+          "text": "Viral upper respiratory infection",
+          "correct": true,
+          "why": "Runny nose, sneezing, congestion, a scratchy throat and a mild cough after exposure to sick children, with a brief low fever on the first day, is a common cold (most often rhinovirus). Thick yellow discharge on day 3-4 is part of the normal course of a cold and does not mean bacteria. Symptoms peak around day 3 and most people improve within 7-10 days, although cough and congestion can linger longer."
+        },
+        {
+          "text": "Streptococcal pharyngitis",
+          "why": "Strep throat causes fever, a sore throat with tonsillar exudate and tender front neck nodes, usually without cough or runny nose. Cough and nasal symptoms point toward a virus; his throat has no exudate and his nodes are normal."
+        },
+        {
+          "text": "Influenza",
+          "why": "Influenza starts suddenly with high fever, body aches, headache and marked fatigue. His illness began gradually, with a temperature of only 37.9 C for one day and no body aches."
+        }
+      ],
+      "keyPoint": "A common cold (viral URI) causes congestion, rhinorrhea, sore throat and cough; discharge often turns thick and yellow or green by day 3-4. Color alone does not mean bacterial infection.",
+      "reveal": {
+        "text": [
+          "The attending agrees with a viral upper respiratory infection. Mr. Hansen asks for an antibiotic: \"Last winter an urgent care gave me azithromycin and I was better in a couple of days. I can't be sick for the meet.\""
+        ]
+      }
+    },
+    {
+      "id": "q2-cold-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "upper-respiratory-tract-infection",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Amoxicillin-clavulanate for 7 days",
+          "why": "Antibiotics do not shorten a viral cold or prevent bacterial sinusitis. They cause diarrhea, rash and Clostridioides difficile infection and promote resistance. His improvement last winter was the natural course of a cold."
+        },
+        {
+          "text": "Azithromycin for 5 days",
+          "why": "A macrolide has no effect on rhinovirus. Prescribing it because it seemed to work before reinforces a false link; the cold was ending on its own."
+        },
+        {
+          "text": "CT scan of the paranasal sinuses",
+          "why": "The sinuses look inflamed on CT in most people with a cold, so CT cannot separate viral from bacterial disease. Sinus imaging is kept for suspected complications or chronic disease."
+        },
+        {
+          "text": "Oral prednisone for 5 days",
+          "why": "Oral corticosteroids do not relieve cold symptoms in adults and carry side effects (high glucose, insomnia, mood change)."
+        },
+        {
+          "text": "Saline irrigation and analgesics",
+          "correct": true,
+          "why": "Treat the symptoms: saline nasal irrigation, acetaminophen or an NSAID for throat pain and fever, fluids and rest. An oral decongestant or a topical decongestant spray for no more than 3 days (longer use causes rebound congestion) can help. Explain that a cold usually lasts 7-10 days and ask him to return if he is not improving by day 10, gets worse after getting better, or develops high fever, eye swelling or a severe headache."
+        }
+      ],
+      "keyPoint": "Viral URI: supportive care only (saline, analgesics, short-term decongestants) and clear return precautions. Antibiotics do not help and cause harm.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 9",
+        "text": [
+          "Mr. Hansen used saline rinses and ibuprofen. By day 6 his congestion had eased and his throat had stopped hurting, and he went back to coaching. On the evening of day 7 he had chills and a temperature of 38.7 C. Since then he has had a dull pain over his right cheek that is worse when he bends forward, an ache in his right upper teeth, and thick green discharge from his right nostril. He returns to the clinic."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 96,
+          "bp": "128/80"
+        },
+        "exam": {
+          "general": "Tired and uncomfortable, holding his right cheek.",
+          "heent": "Thick green discharge in the right nasal cavity. Tenderness to tapping over the right maxillary sinus. Postnasal drainage at the back of the throat. Teeth and gums normal. No eyelid swelling; eye movements full and painless; vision normal.",
+          "neuro": "Alert. Neck supple. No focal deficits."
+        },
+        "findings": [],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-double-worsening",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-bacterial-sinusitis",
+      "ask": "Which of the following features of his illness most strongly suggests a bacterial infection?",
+      "options": [
+        {
+          "text": "Green color of the nasal discharge",
+          "why": "The green color comes from myeloperoxidase in neutrophils, which flood the nose in viral colds too. Discharge color does not separate viral from bacterial sinusitis."
+        },
+        {
+          "text": "Return of fever and pain after he had improved",
+          "correct": true,
+          "why": "This is double worsening: new fever, headache or discharge after a cold had started to get better. Along with symptoms lasting 10 days or more without improvement and a severe start (fever of 39 C or more with purulent discharge or facial pain for 3-4 days in a row), it is one of the three patterns that point to a bacterial infection of the sinuses."
+        },
+        {
+          "text": "Total illness duration of 9 days",
+          "why": "Duration alone matters only when symptoms have lasted 10 days or more without any improvement. He is on day 9, and he did improve before getting worse."
+        },
+        {
+          "text": "Tenderness over the right maxillary sinus",
+          "why": "Viral colds inflame the sinus lining as well, so facial pressure and tenderness occur in both viral and bacterial sinusitis. It is not specific."
+        },
+        {
+          "text": "Cough that is worse at night",
+          "why": "A night cough comes from postnasal drainage when lying down. It is common in colds and allergic rhinitis and does not suggest bacteria."
+        }
+      ],
+      "keyPoint": "Suspect acute bacterial rhinosinusitis with: symptoms 10 days or more without improvement, severe onset (fever 39 C or more plus purulent discharge or facial pain for 3-4 days), or double worsening. Discharge color and sinus tenderness are not specific.",
+      "reveal": {
+        "text": [
+          "The attending agrees that his course now fits acute bacterial rhinosinusitis. The resident asks what testing is needed before treating him."
+        ]
+      }
+    },
+    {
+      "id": "q4-clinical-diagnosis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-bacterial-sinusitis",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "CT scan of the sinuses without contrast",
+          "why": "CT shows mucosal thickening and fluid in both viral and bacterial sinusitis, so it does not confirm a bacterial cause. It is used when a complication is suspected (with contrast), for chronic or recurrent sinusitis, or before surgery."
+        },
+        {
+          "text": "Plain X-rays of the sinuses",
+          "why": "Sinus X-rays are inaccurate and cannot tell viral from bacterial inflammation. They are no longer recommended."
+        },
+        {
+          "text": "Culture of the nasal discharge",
+          "why": "A swab of the nose grows normal nasal flora that does not match what is in the sinus. The reference standard is a sinus aspirate, which is invasive and kept for treatment failure or immunocompromised patients."
+        },
+        {
+          "text": "No further testing is needed",
+          "correct": true,
+          "why": "Uncomplicated acute bacterial rhinosinusitis is diagnosed from the history and exam. Imaging and cultures do not change treatment unless there are warning signs of spread (eye swelling, vision change, severe headache, neck stiffness, confusion, neurologic deficits), the patient is immunocompromised, or treatment fails."
+        },
+        {
+          "text": "Complete blood count and C-reactive protein",
+          "why": "Blood counts and inflammatory markers are not specific and would not change management in a well patient with uncomplicated sinusitis."
+        }
+      ],
+      "keyPoint": "Uncomplicated acute sinusitis is a clinical diagnosis. Image (contrast CT) only for suspected complications, chronic or recurrent disease, or surgical planning.",
+      "reveal": {
+        "text": [
+          "No tests are ordered. He has no drug allergies, has not taken antibiotics in the past month, has not been in hospital recently and has no condition that weakens his immune system. The attending asks you to choose the antibiotic."
+        ]
+      }
+    },
+    {
+      "id": "q5-antibiotic-choice",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-bacterial-sinusitis",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Amoxicillin-clavulanate for 5 to 7 days",
+          "correct": true,
+          "why": "The main bacteria are Streptococcus pneumoniae, nontypeable Haemophilus influenzae and Moraxella catarrhalis; many of the last two make beta-lactamase, which clavulanate blocks. The standard adult dose is 875/125 mg twice daily for 5-7 days. The high dose (2 g amoxicillin twice daily) is for those at risk of resistant pneumococcus: age 65 or older, antibiotics in the past month, recent hospitalization, immunocompromise or a high-resistance area. With a penicillin allergy, doxycycline or a respiratory fluoroquinolone are alternatives. (The AAO-HNS guideline also allows watchful waiting with assured follow-up in uncomplicated cases; an intranasal corticosteroid and saline irrigation are reasonable add-ons.)"
+        },
+        {
+          "text": "Azithromycin for 5 days",
+          "why": "Pneumococcal resistance to macrolides is about 30% or more in the United States, so macrolides are not recommended for sinusitis."
+        },
+        {
+          "text": "Trimethoprim-sulfamethoxazole for 7 days",
+          "why": "Many S. pneumoniae and H. influenzae strains are resistant to trimethoprim-sulfamethoxazole, so it is not recommended for empiric treatment of sinusitis."
+        },
+        {
+          "text": "Levofloxacin for 5 days",
+          "why": "A respiratory fluoroquinolone works but is kept for penicillin allergy or first-line failure. The FDA advises against fluoroquinolones for uncomplicated sinusitis when other options exist, because of tendon rupture, aortic aneurysm, QT prolongation and C. difficile. He can take a penicillin."
+        },
+        {
+          "text": "Cephalexin for 7 days",
+          "why": "First-generation cephalosporins cover H. influenzae poorly and are not recommended for sinusitis."
+        }
+      ],
+      "keyPoint": "Adult acute bacterial sinusitis: amoxicillin-clavulanate for 5-7 days (high dose if risk of resistance). Avoid macrolides, TMP-SMX and first-generation cephalosporins; doxycycline or a fluoroquinolone if penicillin-allergic.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 11",
+        "text": [
+          "He started amoxicillin-clavulanate 875/125 mg twice daily with saline rinses, and was told to come back at once for eye swelling, vision changes, a severe headache, a stiff neck or confusion.",
+          "Early this morning he woke with his right eyelids swollen almost shut. He has a deep pain behind the right eye that gets worse when he moves it, and he sees double when he looks to the right or up. He had shaking chills overnight. His wife drives him to the emergency department."
+        ],
+        "vitals": {
+          "temp": 39.1,
+          "hr": 106,
+          "bp": "134/82",
+          "rr": 18,
+          "spo2": 98
+        },
+        "exam": {
+          "general": "Flushed and sweating, in pain, but alert and answering clearly.",
+          "heent": "Right upper and lower eyelids swollen, red and warm. Right eye pushed forward (proptosis) with swollen, red conjunctiva. Right eye movements are painful and limited, mostly looking outward and upward. Visual acuity 20/30 right, 20/20 left. Pupils equal and reactive, no relative afferent pupillary defect; color vision normal. Left eye and eyelids normal. Green discharge in the right nasal cavity.",
+          "neuro": "Alert and oriented. Neck supple. Facial sensation normal, including the forehead and cheek. Other cranial nerves normal."
+        },
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 16.4,
+              "hgb": 14.8,
+              "hct": 44,
+              "plt": 288,
+              "neut": 84,
+              "lymph": 9,
+              "mono": 6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 104
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Inflammation",
+            "values": {
+              "crp": 11.2
+            }
+          }
+        ],
+        "findings": [
+          "orbital-swelling-right",
+          "diaphoresis",
+          "flushing",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-orbital-cellulitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "orbital-cellulitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Preseptal cellulitis",
+          "why": "Preseptal (periorbital) cellulitis stays in front of the orbital septum: the eyelids are swollen and red, but the eye moves freely without pain, is not pushed forward and sees normally. His painful, limited eye movements, proptosis and reduced vision mean the infection is behind the septum."
+        },
+        {
+          "text": "Allergic reaction to amoxicillin-clavulanate",
+          "why": "Drug angioedema causes swelling of the lips, face or both eyelids, often with hives and itching, and does not cause fever, proptosis or limited eye movement."
+        },
+        {
+          "text": "Orbital cellulitis",
+          "correct": true,
+          "why": "Infection has spread from the ethmoid and maxillary sinuses into the orbit, most often through the thin medial orbital wall (lamina papyracea). Pain with eye movement, limited movement with double vision, proptosis, chemosis and reduced acuity mark postseptal (orbital) infection. It can threaten vision and spread to the brain, so it is an emergency."
+        },
+        {
+          "text": "Cavernous sinus thrombosis",
+          "why": "Cavernous sinus thrombosis also causes proptosis and limited eye movements, but the patient is usually very sick, with a severe headache, confusion and numbness over the forehead or cheek (V1, V2). He is alert with normal facial sensation. Imaging will still look at the cavernous sinus."
+        },
+        {
+          "text": "Acute dacryocystitis",
+          "why": "Infection of the tear sac causes a tender red swelling at the inner corner of the eye near the nose, with tearing and pus from the punctum. It does not cause proptosis or limited eye movement."
+        }
+      ],
+      "keyPoint": "Eyelid swelling plus pain with eye movement, ophthalmoplegia, proptosis or vision loss = orbital (postseptal) cellulitis, not preseptal. In adults it usually comes from ethmoid sinusitis.",
+      "reveal": {
+        "text": [
+          "The emergency physician agrees and asks you what to do next. Blood cultures have been drawn."
+        ]
+      }
+    },
+    {
+      "id": "q7-orbital-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "orbital-cellulitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Double the oral amoxicillin-clavulanate dose and recheck tomorrow",
+          "why": "Orbital cellulitis needs admission and intravenous antibiotics. Oral treatment and a next-day check risk loss of vision and spread to the cavernous sinus or brain.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous vancomycin and ceftriaxone with a contrast CT of the orbits",
+          "correct": true,
+          "why": "Admit and start broad intravenous antibiotics right away, covering S. pneumoniae, H. influenzae, Moraxella, Staphylococcus aureus including MRSA, and streptococci; add metronidazole if there is intracranial spread. Get a CT of the orbits and sinuses with contrast to look for a subperiosteal or orbital abscess and intracranial spread, and call ophthalmology and ENT. Vision and eye movements are checked often."
+        },
+        {
+          "text": "Urgent surgical drainage of the right sinuses before any imaging",
+          "why": "Surgery is for an abscess, worsening vision or no improvement after 24-48 hours of IV antibiotics. It is planned from the CT, never done blind, and going to the operating room first would delay antibiotics. Many patients without an abscess recover with antibiotics alone.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous methylprednisolone and cold compresses to the eyelids",
+          "why": "Corticosteroids without antibiotics would let the infection spread. Steroids are sometimes added only after IV antibiotics are working, and that is a specialist decision.",
+          "harmful": true
+        },
+        {
+          "text": "MRI of the brain and an ophthalmology clinic visit in 2 days",
+          "why": "Waiting 2 days without intravenous antibiotics risks permanent vision loss. Contrast CT is the first imaging test because it is fast and shows the bones and sinuses well; MRI is added if intracranial spread is suspected.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Orbital cellulitis: admit, IV vancomycin plus ceftriaxone (add metronidazole for intracranial spread), contrast CT of orbits and sinuses, and urgent ophthalmology and ENT consults. Surgery for abscess or worsening vision.",
+      "reveal": {
+        "time": "72 hours later",
+        "at": "Day 14",
+        "text": [
+          "He was admitted and intravenous vancomycin and ceftriaxone were started within the hour. The CT showed postseptal orbital cellulitis without an abscess. Ophthalmology checked his vision every 4 hours on the first day, and ENT agreed that he did not need surgery.",
+          "His fever broke after the first day. The double vision is gone and his eye moves freely without pain. He is switched to oral amoxicillin-clavulanate plus trimethoprim-sulfamethoxazole (added to keep MRSA coverage, not for the sinus pathogens) to complete about 2-3 weeks of treatment, and is discharged with ophthalmology and ENT follow-up within the week."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "124/76",
+          "rr": 14,
+          "spo2": 99
+        },
+        "tests": [
+          {
+            "id": "ct-orbits-sinuses",
+            "result": "Fluid and mucosal thickening filling the right maxillary sinus and right ethmoid air cells. Stranding of the fat in the right orbit behind the septum, along the medial wall, with mild proptosis. No subperiosteal or orbital abscess. Optic nerve normal. Cavernous sinuses enhance normally. No intracranial extension."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Blood cultures",
+            "values": {
+              "bcx": "No growth at 72 hours"
+            }
+          },
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 14.2,
+              "hct": 42,
+              "plt": 302
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable and eating well.",
+          "heent": "Mild residual swelling of the right eyelids. Eye movements full and painless. No proptosis. Visual acuity 20/20 in both eyes. Small amount of clear nasal discharge.",
+          "neuro": "Alert. No focal deficits."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Hansen's case to Dr. Hale: a cold, then double-worsening bacterial sinusitis, then orbital cellulitis treated with IV antibiotics.",
+    "questions": [
+      {
+        "id": "p1-acute-bronchitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-bronchitis",
+        "lead": "Antibiotics were right for him in the end. Here is someone in clinic this afternoon.",
+        "ask": "A 38-year-old woman who has never smoked has had a cough for 12 days, now bringing up yellow sputum. She had a low fever and runny nose during the first 2 days. Temperature is 37.2 C, pulse 82/min, respirations 16/min and oxygen saturation 98% on room air. Scattered rhonchi clear with coughing; there are no crackles or signs of consolidation. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Azithromycin for 5 days",
+            "why": "Acute bronchitis is almost always viral. Antibiotics do not shorten the cough and add side effects and resistance. Yellow sputum comes from inflammatory cells, not proof of bacteria."
+          },
+          {
+            "text": "Chest X-ray before deciding on antibiotics",
+            "why": "A chest X-ray is needed only if pneumonia is suspected: pulse over 100, respirations over 24, temperature 38 C or more, or focal chest findings (crackles, dullness, egophony). She has none of these."
+          },
+          {
+            "text": "Oral prednisone for 5 days",
+            "why": "Oral corticosteroids do not shorten acute bronchitis in people without asthma or COPD."
+          },
+          {
+            "text": "Reassurance and symptom relief; the cough may last 3 weeks",
+            "correct": true,
+            "why": "This is acute bronchitis: a cough with or without sputum after a cold, lasting 1-3 weeks, with normal vital signs and no signs of pneumonia. Treatment is supportive (honey, fluids, cough medicine if needed). Explain the expected course and ask her to return for high fever, shortness of breath or a cough beyond 3 weeks. Consider pertussis if there are coughing fits, a whoop or vomiting after coughing."
+          },
+          {
+            "text": "Amoxicillin-clavulanate for 7 days",
+            "why": "Sputum color and a 12-day cough do not make bronchitis bacterial. Antibiotics are not indicated, even though the same drug was correct for the sinusitis."
+          }
+        ],
+        "keyPoint": "Acute bronchitis is viral: cough for up to 3 weeks, normal vitals, no signs of consolidation. No antibiotics, steroids or routine chest X-ray; X-ray only if vitals or exam suggest pneumonia."
+      },
+      {
+        "id": "p2-cavernous-sinus-thrombosis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cavernous-sinus-thrombosis",
+        "lead": "Now suppose his infection had kept spreading.",
+        "ask": "The orbital veins have no valves and drain backward into the cavernous sinus. Which of the following new findings would most strongly suggest that his infection had caused cavernous sinus thrombosis?",
+        "options": [
+          {
+            "text": "The same eye findings appearing in the other eye",
+            "correct": true,
+            "why": "The two cavernous sinuses connect across the midline, so thrombosis typically spreads to the other side within a day or two. Other clues are numbness over the forehead or cheek (V1, V2), palsy of cranial nerve VI (often first) and III and IV, severe headache and altered mental status. Diagnose with contrast MRI with MR venography (or CT venography); treat with IV antibiotics, often with anticoagulation."
+          },
+          {
+            "text": "More swelling and redness of the right eyelids",
+            "why": "Increasing eyelid swelling fits worsening orbital or preseptal cellulitis but does not show that the infection has reached the cavernous sinus."
+          },
+          {
+            "text": "Pain when moving the right eye",
+            "why": "He already has this; it is the hallmark of orbital cellulitis, not a sign of spread beyond the orbit."
+          },
+          {
+            "text": "Temperature rising above 39.5 C",
+            "why": "Higher fever means ongoing infection anywhere. It does not point to the cavernous sinus."
+          },
+          {
+            "text": "More purulent discharge from the right nostril",
+            "why": "More discharge reflects the sinus infection itself, not spread into the veins behind the orbit."
+          }
+        ],
+        "keyPoint": "Cavernous sinus thrombosis: proptosis and ophthalmoplegia that spread to the other eye, V1/V2 numbness, CN VI palsy often first, headache and confusion. Contrast MRI with MR venography; IV antibiotics, often with anticoagulation."
+      },
+      {
+        "id": "p3-maxillary-drainage",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "nasal-cavity-anatomy",
+        "lead": "Last one, on anatomy.",
+        "ask": "You saw pus in his right nasal cavity. The right maxillary sinus empties into the nasal cavity at which of the following sites?",
+        "options": [
+          {
+            "text": "Inferior meatus",
+            "why": "The inferior meatus, under the inferior turbinate, receives the nasolacrimal duct, which carries tears from the eye. No sinus opens there."
+          },
+          {
+            "text": "Sphenoethmoidal recess",
+            "why": "This recess, above and behind the superior turbinate, receives the sphenoid sinus."
+          },
+          {
+            "text": "Middle meatus, at the hiatus semilunaris",
+            "correct": true,
+            "why": "The maxillary sinus opens into the hiatus semilunaris in the middle meatus, under the middle turbinate, along with the frontal and anterior ethmoid sinuses. Its opening sits high on the medial wall of the sinus, so it drains against gravity and relies on the cilia; when swelling blocks the opening during a cold, mucus pools and bacteria can grow. That is why pus is often seen coming from under the middle turbinate."
+          },
+          {
+            "text": "Pharyngeal opening of the eustachian tube",
+            "why": "The eustachian tube opens into the nasopharynx behind the inferior turbinate and connects to the middle ear, not to a sinus."
+          },
+          {
+            "text": "Superior meatus",
+            "why": "The superior meatus, under the superior turbinate, receives the posterior ethmoid air cells."
+          }
+        ],
+        "keyPoint": "Middle meatus (hiatus semilunaris): maxillary, frontal and anterior ethmoid sinuses. Superior meatus: posterior ethmoid cells. Sphenoethmoidal recess: sphenoid. Inferior meatus: nasolacrimal duct. The maxillary opening sits high, so it drains poorly."
+      }
+    ]
+  }
+}

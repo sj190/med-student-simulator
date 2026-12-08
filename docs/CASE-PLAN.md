@@ -176,8 +176,8 @@ Hair styles: short, long, bun, buzz.
 | fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | reviewed |
 | fm-carpal-tunnel-01 | carpal-tunnel-syndrome, cubital-tunnel-syndrome | Night numbness; exam signs; splint; associated conditions | Ms. Rhonda Wallace, 47 F, #8d5524, long #141414 | reviewed |
 | fm-osteoporosis-01 | osteoporosis | DEXA, fracture risk, bisphosphonates | Mrs. Haruko Ishida, 71 F, #f1c27d, bun #e8e8e8 | reviewed |
-| fm-cystitis-01 | urinary-tract-infection | Uncomplicated cystitis; drug choice; when to culture | Ms. Natalie Duval, 31 F, #e0ac69, long #6b4a2f | planned |
-| fm-sinusitis-01 | acute-bacterial-sinusitis, upper-respiratory-tract-infection, acute-bronchitis | When antibiotics help and when they don't | Mr. Craig Hansen, 44 M, #ffdbac, short #6b4a2f | planned |
+| fm-cystitis-01 | urinary-tract-infection | Uncomplicated cystitis; drug choice; when to culture | Ms. Natalie Duval, 31 F, #e0ac69, long #6b4a2f | reviewed |
+| fm-sinusitis-01 | acute-bacterial-sinusitis, upper-respiratory-tract-infection, acute-bronchitis | When antibiotics help and when they don't | Mr. Craig Hansen, 44 M, #ffdbac, short #6b4a2f | reviewed |
 | fm-ankle-01 | ankle-sprain, stress-fracture | Inversion injury; Ottawa rules | Ms. Tamika Freeman, 19 F, #5c3a21, bun #141414 | planned |
 | fm-shoulder-01 | rotator-cuff-tear | Painful arc; strength testing; imaging | Mr. Gary Pruitt, 61 M, #ffdbac, short #9a9a9a | planned |
 | fm-acne-01 | acne-vulgaris | Stepwise acne treatment; isotretinoin safety | Bianca Lopez, 16 F, #e0ac69, long #6b4a2f | planned |
