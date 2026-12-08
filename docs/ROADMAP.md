@@ -44,6 +44,15 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Original synthesized soundtrack (title, floor + per-floor variations, encounter, summary jingle) and sound effects, all as editable data in `content/audio/` (`docs/AUDIO.md`)
 - [x] Mute / music / sound levels (M, - =, [ ]; speaker button), remembered per browser
 
+## M4.7 — A bigger world
+- [x] Lobby (start of the game): information desk, café, gift shop, waiting area, floor directory
+- [x] Outdoor campus through the lobby doors: courtyard, fountain, School of Medicine and library (locked for now)
+- [x] People on every floor who stand, pace or wander and say a line (`content/dialogue/<floor>-world.json`)
+- [x] Things to look at (boards, windows, locked doors); lit floor-number display over each elevator
+- [x] Surgery OR viewing gallery and surgical family waiting
+- [ ] Designer: write/replace the people's lines (and any humour) in the world files
+- [ ] Open the School of Medicine and the library (classes, studying)
+
 ## M5 — Player
 - [ ] Character creator (skin tone, hair, clothes) with layered sprites
 - [ ] Local save/load + save-code export/import
@@ -60,7 +69,7 @@ Psych 30, Neuro 30, FM 30; launch goal 20 per floor. New findings/catalog entrie
 - [ ] Batch 3+: up to the targets (IM and Peds first)
 
 ## Later
-- A campus map outside the hospital (optional)
+- A wider campus (more buildings, a way between them)
 - Disease Index, shelf grades + transcript
 - Side characters and storyline
 - Mini-games

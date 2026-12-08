@@ -4,13 +4,15 @@
 // Output: public/assets/maps/surgery-floor.tmj and public/assets/tiles/surgery-props.png
 //
 // Layout, west -> east. North side: Elevator | Team room (Dr. Okoye) | OR entrance (open alcove with
-// scrub sinks and the doors to OR 1 and OR 2) | Room 1 (beds 1-2) | Room 2 (beds 3-4).
-// South side: Nurses' station (open alcove) | Rooms 3-5 (beds 5-10) | Clean utility.
+// scrub sinks and the doors to OR 1 and OR 2) | Room 1 (beds 1-2) | Room 2 (beds 3-4) | OR viewing
+// gallery (a big window onto an operation, 4 rows tall).
+// South side: Nurses' station (open alcove) | Rooms 3-5 (beds 5-10) | Clean utility | Surgical family
+// waiting (open alcove with the patient status screen).
 // Rows: 0 cap, 1-2 north faces, 3-7 north rooms, 8 cap, 9-10 hallway wall face, 11-14 hallway,
 //       15 cap, 16-17 south room faces, 18-22 south rooms, 23 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
-import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { C, chairBack, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Surgery's own tiles (surgery-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -46,6 +48,12 @@ const TILES = [
   ['ice-machine', true],
   ['instrument-cart', true],
   ['spirometer-table', true],
+  // OR viewing gallery: the window is one 8x4-tile picture (gallery-c-r, c = 0..7, r = 0..3)
+  ...Array.from({ length: 32 }, (_, i) => [`gallery-${i % 8}-${Math.floor(i / 8)}`, true]),
+  ['gallery-floor', false],
+  ['gallery-seat', true],
+  ['status-screen-l', true],
+  ['status-screen-r', true],
 ];
 
 // surgical greens
@@ -110,7 +118,77 @@ function orBoard(d, part) {
   }
 }
 
+/**
+ * The gallery window: an operation seen through glass, 128x64 px, drawn once and cut into 8x4 tiles.
+ * Painted in the floor's palette; people are simple shapes in gowns, caps and masks.
+ */
+function galleryScene(P) {
+  const Wd = 128;
+  const Ht = 64;
+  // the room behind the glass
+  P.r(0, 0, Wd, Ht, '#a9bec7'); // floor
+  for (let y = 22; y < Ht; y += 8) P.r(0, y, Wd, 1, '#98aeb8');
+  P.r(0, 0, Wd, 18, '#cfdde3'); P.r(0, 17, Wd, 2, '#b8c9d0'); // back wall
+  for (const x of [6, 30, 96]) { P.r(x, 3, 18, 11, '#b8c0c9'); P.r(x, 3, 18, 1, '#dde2e7'); P.r(x + 9, 3, 1, 11, '#7d8794'); } // cabinets
+  P.r(56, 3, 20, 11, '#20252e'); P.r(58, 5, 16, 7, '#1d3b33'); // big monitor
+  for (let x = 58; x < 74; x++) P.p(x, 8 + Math.round(Math.sin(x * 1.3) * (x % 5 === 0 ? 2 : 0.5)), '#44d17a');
+  // anesthesia machine (left)
+  P.r(6, 22, 16, 26, '#7d8794'); P.r(6, 22, 16, 2, '#b8c0c9'); P.r(8, 26, 12, 8, '#20252e'); P.r(9, 27, 10, 6, '#1d3b33');
+  P.r(10, 29, 8, 1, '#44d17a'); P.r(10, 31, 5, 1, '#7cc4ff'); P.r(8, 38, 12, 2, '#4a5568');
+  // the table and the draped patient
+  P.r(34, 48, 4, 10, '#4a5568'); P.r(86, 48, 4, 10, '#4a5568'); P.r(30, 56, 64, 3, '#5d6773'); // base
+  P.r(28, 34, 72, 14, '#3f6f9f'); P.r(28, 34, 72, 3, '#5f8fc0'); P.r(28, 46, 72, 2, '#2f5f8a'); // blue drapes
+  P.r(56, 37, 14, 6, '#8fb5c9'); P.r(57, 38, 12, 4, '#6fa0bf'); // sterile field
+  P.r(32, 28, 3, 10, '#7d8794'); P.r(28, 27, 12, 2, '#7d8794'); // drape screen at the head end
+  P.r(22, 33, 8, 8, '#e8f4fb'); // pillow / head under the drape
+  // surgical lights on arms
+  for (const [x, y, r] of [[52, 16, 10], [80, 18, 9]]) {
+    P.r(x - 1, 0, 2, y - r + 2, '#7d8794');
+    P.ellipse(x + 1, y + 2, r, r * 0.7, '#000000', 0.15);
+    P.ellipse(x, y, r, r * 0.7, '#dde2e7'); P.ellipse(x, y, r - 2, r * 0.7 - 2, '#f6f2e8'); P.ellipse(x, y, r - 5, r * 0.7 - 4, '#fffbe0');
+  }
+  P.ellipse(63, 40, 18, 6, '#ffffff', 0.12); // pool of light on the field
+  // people: [x, y, gown colour, cap colour] (x = centre, y = top of the cap)
+  const person = (x, y, gown, cap, skin) => {
+    P.r(x - 6, y + 9, 12, 14, gown); P.r(x - 6, y + 9, 12, 2, '#ffffff', 0.15); P.r(x - 8, y + 11, 3, 8, gown); P.r(x + 5, y + 11, 3, 8, gown);
+    P.ellipse(x, y + 5, 4.5, 5, skin); P.r(x - 4, y, 9, 4, cap); P.r(x - 3, y + 6, 7, 3, '#e8f4fb'); // cap, mask
+    P.p(x - 2, y + 4, '#1f2633'); P.p(x + 2, y + 4, '#1f2633');
+  };
+  person(14, 12, '#4a7fb0', '#2f5f8a', '#c68642'); // anesthesiologist
+  person(50, 16, '#3f8f6f', '#2c6b52', '#e0ac69'); // surgeon
+  person(72, 16, '#3f8f6f', '#6f9cc8', '#8d5524'); // assistant
+  P.r(100, 32, 16, 4, '#b8c0c9'); P.r(100, 32, 16, 1, '#dde2e7'); P.r(107, 36, 2, 14, '#7d8794'); // instrument (mayo) stand
+  for (const x of [102, 106, 110]) P.r(x, 33, 2, 1, '#7d8794');
+  person(110, 14, '#3f8f6f', '#c9a24a', '#ffdbac'); // scrub tech
+  // glass: tint, reflections, frame
+  P.r(0, 0, Wd, Ht, '#d3eef9', 0.18);
+  for (const [x, w] of [[12, 4], [19, 2], [74, 5], [82, 2]]) for (let y = 0; y < Ht; y++) P.r(x + Math.floor(y / 2), y, w, 1, '#ffffff', 0.12);
+  P.r(0, 0, Wd, 3, '#7d8794'); P.r(0, 0, Wd, 1, '#b8c0c9');
+  P.r(0, Ht - 4, Wd, 4, '#7d8794'); P.r(0, Ht - 4, Wd, 1, '#dde2e7'); P.r(0, Ht - 1, Wd, 1, '#4a5568'); // sill
+  P.r(0, 0, 2, Ht, '#7d8794'); P.r(Wd - 2, 0, 2, Ht, '#4a5568'); P.r(63, 0, 2, Ht - 4, '#7d8794'); // mullion
+}
+
+/** Art for one tile of a picture drawn by `scene` (tile column c, row r). */
+const slice = (scene, c, r) => (d) => {
+  const ox = c * 16;
+  const oy = r * 16;
+  scene({
+    p: (x, y, col, a) => d.p(x - ox, y - oy, col, a),
+    r: (x, y, w, h, col, a) => d.r(x - ox, y - oy, w, h, col, a),
+    ellipse: (cx, cy, rx, ry, col, a) => d.ellipse(cx - ox, cy - oy, rx, ry, col, a),
+  });
+};
+
 const ART = {
+  ...Object.fromEntries(Array.from({ length: 32 }, (_, i) => [`gallery-${i % 8}-${Math.floor(i / 8)}`, slice(galleryScene, i % 8, Math.floor(i / 8))])),
+  'gallery-floor': (d) => {
+    d.r(0, 0, 16, 16, '#3b4a5a');
+    const rnd = rand(29);
+    for (let i = 0; i < 30; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? '#34424f' : '#465768');
+  },
+  'gallery-seat': (d) => chairBack(d, '#3f8f6f', '#2c6b52'),
+  'status-screen-l': (d) => statusScreen(d, true),
+  'status-screen-r': (d) => statusScreen(d, false),
   'surg-hall': (d) => vinyl(d, '#d4e2dc', '#e4eee9', '#bfd1c9', 21),
   'surg-hall-stripe': (d) => {
     vinyl(d, '#d4e2dc', '#e4eee9', '#bfd1c9', 21);
@@ -242,10 +320,24 @@ const ART = {
   },
 };
 
+/** Family waiting status screen on a stand (2 tiles): rows of patient numbers and coloured stages. */
+function statusScreen(d, left) {
+  const X = (x, w = 1) => (left ? x : 16 - x - w);
+  d.shadow(left ? 12 : 4, 15, 6, 1.2);
+  d.r(X(14, 2), 9, 2, 6, C.steelDark); // stand
+  d.r(X(1, 15), 0, 15, 10, '#20252e'); d.r(X(2, 14), 1, 14, 8, '#26313f');
+  const stages = ['#e9c46a', G.light, '#7cc4ff', G.light];
+  for (let row = 0; row < 4; row++) {
+    const y = 2 + row * 2;
+    if (left) { d.r(3, y, 3, 1, '#dde2e7'); d.r(8, y, 8, 1, stages[row]); }
+    else d.r(0, y, [10, 6, 12, 8][row], 1, stages[(row + 1) % 4]);
+  }
+}
+
 // ---------------------------------------------------------------------------------------------
 // Map
 // ---------------------------------------------------------------------------------------------
-const f = createFloor({ id: 'surgery', W: 48, H: 24, tiles: TILES, art: ART });
+const f = createFloor({ id: 'surgery', W: 58, H: 24, tiles: TILES, art: ART });
 const { F, deco, prop } = f;
 f.solid();
 
@@ -282,6 +374,15 @@ for (const r of south) f.door(r.door, 15, F('postop-floor'));
 f.door(utility.door, 15, 'supply-floor');
 
 f.elevator(2, 9);
+
+// OR viewing gallery: the whole north wall (rows 1-4) is the window; seats look up at it
+const gallery = { x0: 49, x1: 56, door: 52 };
+for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) f.put('walls', gallery.x0 + c, 1 + r, F(`gallery-${c}-${r}`));
+f.open(gallery.x0, 5, gallery.x1, 7, F('gallery-floor'));
+f.door(gallery.door, 8, F('surg-hall'));
+// surgical family waiting: open alcove south of the hallway
+const famWait = { x0: 48, x1: 56 };
+f.open(famWait.x0, 15, famWait.x1, 22, F('surg-hall'));
 
 // ---- Wall decorations ---------------------------------------------------------------------
 // team room
@@ -372,6 +473,14 @@ for (const [x, y, name] of [
   [36, 14, 'linen-cart'], [41, 14, 'plant'], [46, 11, 'plant'],
 ]) prop(x, y, name);
 
+// OR gallery seats and the family waiting area
+for (const x of [50, 51, 54, 55]) prop(x, 6, F('gallery-seat'));
+deco(gallery.door - 1, 9, 'face-sign'); deco(gallery.door + 1, 9, 'face-sanitizer');
+prop(51, 16, F('status-screen-l')); prop(52, 16, F('status-screen-r'));
+for (const y of [18, 20]) for (let x = 49; x <= 55; x++) if (x !== 52) prop(x, y, F('gallery-seat'));
+prop(48, 22, 'plant'); prop(56, 22, 'water-cooler'); prop(56, 15, 'plant'); prop(48, 15, 'plant');
+prop(56, 11, 'plant');
+
 // ---- Light, spawns, labels ----------------------------------------------------------------
 f.autoShade();
 f.lights(12, 4, f.W - 2);
@@ -385,6 +494,8 @@ f.label('Operating Rooms', (orBay.x0 + orBay.x1 + 1) / 2, 0, 8);
 for (const r of north) f.label(`Room ${r.room}`, r.door - 2, 8);
 for (const r of south) f.label(`Room ${r.room}`, r.door - 2, 15);
 f.label('Utility', utility.door, 15, 4);
+f.label('OR Gallery', gallery.door, 0, 6);
+f.label('Surgical Waiting', (famWait.x0 + famWait.x1 + 1) / 2, 23, 8);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 23, 8);
 
 // ---- People who work here and things to look at (content/dialogue/surgery-world.json) ---------
@@ -395,6 +506,11 @@ f.person(12, 12, 'resident', { facing: 'right', walk: [20, 0] });
 f.person(8, 13, 'student', { facing: 'up' });
 f.person(16, 20, 'visitor', { facing: 'up' });
 f.look(9, 2, 'or-board', { w: 3 });
+f.look(gallery.x0, 4, 'gallery-window', { w: 8 });
+f.look(51, 16, 'status-screen', { w: 2 });
+f.person(53, 5, 'gallery-student', { facing: 'up' });
+f.person(50, 21, 'family', { facing: 'up' });
+f.person(55, 17, 'liaison', { facing: 'left', walk: [-5, 0] });
 f.look(18, 2, 'or-doors', { w: 2 });
 f.look(22, 2, 'or-doors', { w: 2 });
 

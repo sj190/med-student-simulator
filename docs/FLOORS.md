@@ -12,6 +12,11 @@ just **a map + a floor config + the attending's lines**. No code is copied per f
 | `im` | Internal Medicine | 5 | `content/cases/im/` |
 | `neuro` | Neurology | 6 | `content/cases/neuro/` |
 | `psych` | Psychiatry | 7 | `content/cases/psych/` |
+| `lobby` | Lobby (public area) | L (0) | none |
+| `campus` | Campus (public area, outdoors) | not in the elevator: through the lobby doors | none |
+
+Every place also has **people** who work there or visit, and **things to look at**:
+`content/dialogue/<id>-world.json` (see "People and things to look at" below).
 
 ## Files you create (and only these)
 
@@ -30,6 +35,8 @@ For a floor with id `<id>`:
 3. **`content/dialogue/<id>-attending.json`**: the attending's lines (copy
    `content/dialogue/surgery-attending.json`; every key needs at least one line). Plain and
    functional: **no jokes** (the designer writes the humour). Original names; no NBME text.
+4. **`content/dialogue/<id>-world.json`** (optional): the floor's people and things to look at (copy
+   `content/dialogue/surgery-world.json`).
 
 Then run `npm run validate`: it checks the config, the dialogue keys and the map again.
 
@@ -98,6 +105,41 @@ A wall you look at from the south shows a 2-row **face** (upper + lower) under i
   - Check your sheet by eye: `PREVIEW_DIR=<folder> node scripts/floors/<id>.mjs` also writes a 4x
     enlarged `<id>-props-x4.png` there.
 
+## People and things to look at
+
+Every map can have background people (nurses, residents, students, visitors) and things to look at
+(boards, windows, locked doors). The map says **where**; `content/dialogue/<id>-world.json` says **who
+and what** (so the designer edits the words without touching code):
+
+- `f.person(x, y, 'charge-nurse', { facing: 'down' })`: someone standing still. Add
+  `walk: [dx, dy]` to pace back and forth between the spot and spot + (dx, dy) (a straight line), or
+  `wander: 2` to step around at random within 2 tiles. `counter: true` = they stand behind a desk or
+  counter and you talk to them across it (the tile they face).
+  In the world file: `"people": { "charge-nurse": { "name": "...", "look": { ...appearance }, "lines": [...] } }`.
+  Each talk says the next line. One short, plain line each; no jokes.
+- `f.look(x, y, 'nursery-window', { w: 3 })`: face it and press Space to read
+  `"things": { "nursery-window": ["..."] }`. Put it on solid tiles (a wall face, a prop) next to floor
+  you can walk on. In a line, `{floors}` becomes the list of floors in the elevator.
+
+Rules the checker enforces: people stand on walkable floor and can be walked up to; a person standing
+still must not block a doorway or cut off part of a room (the "can't be reached" warning says where);
+every person/thing in the map has an entry in the world file, and `npm run validate` warns about
+entries that aren't placed. Keep pacing routes clear of props and of people who stand still.
+
+## Public areas, doors and the Above layer
+
+- `createFloor({ ..., kind: 'public' })` makes a map with **no attending and no beds** (the lobby,
+  the campus). Its config has no `attending`/`rotation`, and an `objective` line instead. A public
+  area is in the elevator only if it has a `level` (the lobby: `level: 0`, `levelLabel: "L"`).
+- **Doors to another map**: `f.exit(x, y, { w, to: 'campus', arrival: 'from-lobby' })` on walkable
+  tiles; stepping on them opens floor `to` at its player spawn named `arrival`, made with
+  `f.spawn('from-lobby', x, y, 'down')`. Put the arrival spot one or two tiles away from that map's own
+  exit, so you don't walk straight back out. `npm run validate` checks both ends.
+- `f.above(x, y, tile)`: tiles drawn **over** characters (tree crowns, lamp heads, a shelter roof).
+  They never block; put the solid part (trunk, post) on the Decor layer with `f.prop`.
+- A picture bigger than one tile (the Surgery OR-gallery window, 8x4 tiles) is drawn once and cut into
+  tiles: see `galleryScene` and `slice` in `scripts/floors/surgery.mjs`.
+
 ## Cases
 
 Don't write cases when building a floor. Until a floor's pool (`content/cases/<id>/`) has cases, its
@@ -110,6 +152,7 @@ bottom), run `npm run maps` and `npm run validate`, then ride the elevator there
 
 ## Looking at a floor without the game
 
-`node scripts/render-map.mjs <id> <out.png> [scale]` draws the whole map to a PNG (red boxes = beds,
-yellow = attending, green = start, blue = elevator and arrival spot). Use a folder outside the repo
-for the output.
+`node scripts/render-map.mjs <id> <out.png> [scale] [--clean]` draws the whole map to a PNG (red boxes = beds,
+yellow = attending, green = start, blue = elevator and arrival spots, magenta = people, cyan = things
+to look at, orange = doors; `--clean` = no boxes). Use a
+folder outside the repo for the output.

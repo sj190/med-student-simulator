@@ -116,17 +116,29 @@ CES per patient, shift CES and grade.
 ## 6. World
 
 - One hospital building with **one floor per shelf exam**, connected by an **elevator** (a floor-select
-  menu; number keys pick a floor). All floors are open from the start. Floors (level · look):
-  1 **Family Medicine** (outpatient clinic) · 2 **Pediatrics** (colourful pediatric ward) ·
-  3 **OB/GYN** (labor & delivery and postpartum) · 4 **Surgery** (post-op ward next to the ORs) ·
-  5 **Internal Medicine** (inpatient ward; the game starts here) · 6 **Neurology** (stroke/neuro unit) ·
-  7 **Psychiatry** (inpatient psychiatric unit).
-- Every floor has its own layout and look (own tiles), its own attending in a workroom (or equivalent),
-  an elevator and **10 patient beds**. The IM floor also has a break room next to the workroom.
+  menu; number keys pick a floor, L the lobby). All floors are open from the start. Floors (level · look):
+  L **Lobby** (the game starts here) · 1 **Family Medicine** (outpatient clinic) · 2 **Pediatrics**
+  (colourful pediatric ward) · 3 **OB/GYN** (labor & delivery and postpartum) · 4 **Surgery** (post-op
+  ward next to the ORs) · 5 **Internal Medicine** (inpatient ward) · 6 **Neurology** (stroke/neuro unit) ·
+  7 **Psychiatry** (inpatient psychiatric unit). A lit display over each elevator shows the floor number.
+- Every ward has its own layout and look (own tiles), its own attending in a workroom (or equivalent),
+  an elevator and **10 patient beds**, plus a space that's special to it: IM break room · Surgery OR
+  entrance with scrub sinks, an **OR viewing gallery** (a big window onto an operation) and surgical
+  family waiting · OB/GYN L&D rooms, nursery and nursery window · Peds playroom and growth-check nook ·
+  Psych day room, group room and comfort room · Neuro stroke unit, EEG lab and rehab gym · FM clinic
+  waiting room and exam rooms.
+- **Lobby** (ground floor): information desk, café, gift shop, waiting area, floor directory by the
+  elevators. Its main doors lead out to the **campus**: a courtyard with the hospital front, the
+  **School of Medicine** and the **library** (both locked for now: future areas), a fountain plaza,
+  paths, trees, benches and a shuttle stop. This is the first step toward the open-world campus.
+- **People everywhere**: nurses, residents, students, therapists, visitors. They stand, pace or wander
+  and say one short plain line per talk (the designer edits and adds the lines, and writes any humour,
+  in `content/dialogue/<floor>-world.json`). **Things to look at** (boards, windows, locked doors)
+  say a line too.
 - How a floor is built: `docs/FLOORS.md`. One floor = a map + `content/floors/<id>.json` + the
-  attending's lines; all floors share the same game code.
-- Later: side characters (residents, nurses, classmates), a storyline across the year, mini-games
-  (e.g., suturing, ECG reading, ultrasound), maybe a campus map outside the hospital.
+  attending's lines (+ the world file); all floors share the same game code.
+- Later: the School of Medicine and the library as places to go (classes, studying), side characters
+  with stories, a storyline across the year, mini-games (e.g., suturing, ECG reading, ultrasound).
 
 ### 6a. Shifts and case pools (designer, 2026-12-07)
 - Each floor has a **case pool**: every case in `content/cases/<floor>/`.

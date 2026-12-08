@@ -1,15 +1,17 @@
 // Renders a floor map (all tile layers, plus markers for beds, the attending, spawns and the elevator)
 // to a PNG, so a layout can be checked by eye without opening the game.
-// Run:  node scripts/render-map.mjs <floor-id> [out.png] [scale]
+// Run:  node scripts/render-map.mjs <floor-id> [out.png] [scale] [--clean]
 //   e.g. node scripts/render-map.mjs surgery "%TEMP%/surgery-map.png" 2
 // Markers: red outline = bed (with its number as dots), yellow = attending, green = start,
-// blue = elevator arrival. Labels are not drawn.
+// blue = elevator and arrival spots, magenta = people, cyan = things to look at, orange = doors to
+// another map. --clean draws no markers (a picture of the place). Labels and people are not drawn.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { encodePng } from './lib/pixels.mjs';
 
-const [, , id, outArg, scaleArg] = process.argv;
+const clean = process.argv.includes('--clean');
+const [, , id, outArg, scaleArg] = process.argv.filter((a) => a !== '--clean');
 if (!id) {
   console.log('Usage: node scripts/render-map.mjs <floor-id> [out.png] [scale]');
   process.exit(1);
@@ -85,9 +87,10 @@ const rect = (x0, y0, w, h, [r, g, b]) => {
   for (let y = y0; y < y0 + h; y++) { blend(x0, y, r, g, b, 1); blend(x0 + w - 1, y, r, g, b, 1); }
 };
 const spawns = map.layers.find((l) => l.name === 'Spawns')?.objects ?? [];
-for (const o of spawns) {
+for (const o of clean ? [] : spawns) {
   const prop = (n) => o.properties?.find((p) => p.name === n)?.value;
   const color = o.type === 'bed' ? [230, 40, 40] : o.type === 'npc' ? [250, 210, 40] : o.type === 'elevator' ? [60, 120, 255]
+    : o.type === 'person' ? [220, 60, 220] : o.type === 'look' ? [40, 210, 230] : o.type === 'exit' ? [255, 140, 30]
     : o.name === 'start' ? [40, 200, 80] : [60, 120, 255];
   rect(o.x, o.y, o.width, o.height, color);
   if (o.type === 'bed') for (let i = 0; i < Number(prop('bed')); i++) blend(o.x + 2 + (i % 5) * 2, o.y + o.height - 4 - Math.floor(i / 5) * 2, 230, 40, 40, 1);
