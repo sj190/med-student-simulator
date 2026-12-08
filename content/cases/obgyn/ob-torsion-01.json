@@ -1,0 +1,561 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-torsion-01",
+  "status": "draft",
+  "title": "Ovarian torsion from a mature cystic teratoma",
+  "rotation": "obgyn",
+  "guideline": "ACOG Committee Opinion No. 783, Adnexal Torsion in Adolescents (2019); ACOG Practice Bulletin No. 174, Evaluation and Management of Adnexal Masses (2016); ACR Appropriateness Criteria, Acute Pelvic Pain in the Reproductive Age Group (2018 update)",
+  "topics": [
+    {
+      "topicId": "ovarian-torsion",
+      "name": "Ovarian torsion: sudden one-sided pelvic pain with vomiting, an enlarged ovary, and urgent laparoscopic detorsion",
+      "level": "step2"
+    },
+    {
+      "topicId": "ovarian-torsion",
+      "name": "Preserved Doppler flow does not exclude torsion",
+      "level": "step2"
+    },
+    {
+      "topicId": "ovarian-torsion",
+      "name": "Keep the ovary after detorsion even if it looks dark; oophorectomy only if it is falling apart",
+      "level": "step2"
+    },
+    {
+      "topicId": "pregnancy-diagnosis",
+      "name": "Pregnancy test first in any reproductive-age woman with abdominal or pelvic pain",
+      "level": "step2"
+    },
+    {
+      "topicId": "mature-cystic-teratoma",
+      "name": "Mature cystic teratoma (dermoid): benign germ cell tumor with tissue from all three germ layers; the most common cause of torsion in young women",
+      "level": "step1"
+    },
+    {
+      "topicId": "ectopic-pregnancy",
+      "name": "Ectopic pregnancy as a lookalike excluded by a negative hCG",
+      "level": "step2"
+    },
+    {
+      "topicId": "pelvic-inflammatory-disease",
+      "name": "Tubo-ovarian abscess and PID as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-ligaments",
+      "name": "Suspensory (infundibulopelvic) ligament carries the ovarian artery and vein",
+      "level": "step1"
+    },
+    {
+      "topicId": "corpus-luteum-cyst",
+      "name": "Ruptured hemorrhagic corpus luteum cyst in a stable patient: observe",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Struma ovarii: a dermoid made mostly of thyroid tissue causing hyperthyroidism with low neck uptake",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Sophie Laurent",
+    "age": 19,
+    "sex": "F",
+    "weightKg": 60,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "It hit me all at once on the right side, down low. I've thrown up twice and it just keeps squeezing.",
+    "afterEncounter": "Thank you for taking the pain seriously so fast. I'll know to come in right away if it ever happens again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 19-year-old woman is brought to the emergency department by her manager about 3 hours after sudden, severe pain began in her right lower abdomen. She is a second-year university student who works weekends at a bicycle repair shop, and the pain started the moment she lifted a bike onto a work stand. It is sharp and constant with waves that make her stop talking. She has vomited twice since it began.",
+      "Over the past month she has had two shorter bouts of similar but milder right-sided pain, each lasting less than an hour and going away on its own. Her periods are regular every 28 days; the last one started 15 days ago and was normal. She has had one male partner for the past year and they use condoms, though not every time. She has no fever, vaginal discharge, vaginal bleeding, diarrhea or urinary symptoms. She has no medical history, takes no medicines and has never had surgery."
+    ],
+    "exam": {
+      "general": "Curled on her left side with her knees drawn up, shifting often during waves of pain. Pale and sweaty.",
+      "heent": "Mucous membranes slightly dry.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not distended. Marked tenderness in the right lower quadrant with voluntary guarding. No rebound. Bowel sounds present. No costovertebral angle tenderness.",
+      "pelvic": "Normal external genitalia. Cervix closed with no discharge or bleeding. No cervical motion tenderness. A tender, mobile fullness is felt in the right adnexa. Left adnexa not tender."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 108,
+      "bp": "128/80",
+      "rr": 20,
+      "spo2": 99,
+      "weight": 60
+    },
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pregnancy-diagnosis",
+      "ask": "An intravenous line has been placed. Which of the following tests should be done first?",
+      "options": [
+        {
+          "text": "Serum CA-125",
+          "why": "CA-125 is a marker for epithelial ovarian cancer, which is rare at 19. In premenopausal women it rises with many benign conditions (menses, endometriosis, PID, fibroids), so it neither confirms nor excludes anything here and does not help in the first hour."
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "Before any imaging that uses radiation, her pregnancy status must be known. CT is also not the best first look at the ovaries; ultrasound shows ovarian size, structure and blood flow without radiation."
+        },
+        {
+          "text": "Urine pregnancy test (hCG)",
+          "correct": true,
+          "why": "Every woman of reproductive age with abdominal or pelvic pain gets a pregnancy test first, whatever her contraception or sexual history. A positive test makes ectopic pregnancy the diagnosis to rule out and changes which imaging and drugs are safe. A urine hCG gives an answer in minutes; a serum hCG is used when the urine test is negative but suspicion stays high, or when a level is needed."
+        },
+        {
+          "text": "Gonorrhea and chlamydia nucleic acid amplification test",
+          "why": "Reasonable to send in a sexually active 19-year-old during the pelvic exam, but results take hours to days. She has no discharge, fever or cervical motion tenderness, and an infection does not explain pain that began in one instant."
+        },
+        {
+          "text": "Diagnostic laparoscopy",
+          "why": "Surgery may well be needed, but not before a pregnancy test and imaging. Going to the operating room blind skips the quick tests that confirm what she has and how to approach it."
+        }
+      ],
+      "keyPoint": "Any reproductive-age woman with abdominal or pelvic pain: pregnancy test first, before imaging or treatment.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 0.5",
+        "text": [
+          "Her urine pregnancy test is negative. She received a liter of lactated Ringer's, intravenous ondansetron and intravenous morphine. The nausea has eased, but she still rates the pain 7 out of 10. A gonorrhea and chlamydia test was collected during the pelvic exam and is pending."
+        ],
+        "vitals": {
+          "hr": 102,
+          "bp": "124/78",
+          "rr": 18
+        },
+        "labs": [
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative",
+              "ua-sg": 1.026,
+              "ua-ketones": "Trace",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.6,
+              "neut": 78,
+              "hgb": 13.1,
+              "hct": 39,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.9,
+              "cl": 103,
+              "hco3": 24,
+              "bun": 13,
+              "cr": 0.7,
+              "glu": 106,
+              "ca": 9.4
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "ovarian-torsion",
+      "ask": "Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "CT can show an enlarged ovary or a mass and is useful when the cause of pain is unclear, but it shows ovarian blood flow poorly and adds radiation. With a tender adnexal fullness, ultrasound is the first-line test and is faster to act on."
+        },
+        {
+          "text": "MRI of the pelvis",
+          "why": "MRI describes adnexal masses very well and is used when ultrasound is unclear, especially in pregnancy. It takes much longer to arrange and perform, and time matters when the ovary's blood supply may be cut off."
+        },
+        {
+          "text": "Admission for observation with serial abdominal exams",
+          "why": "Watching and waiting costs the ovary its blood supply. Sudden one-sided pain with vomiting and an adnexal mass is torsion until proven otherwise, and every hour of delay lowers the chance of saving the ovary.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous ceftriaxone, doxycycline and metronidazole",
+          "why": "This treats PID. Her right adnexal tenderness alone would meet the CDC minimal criterion for empiric treatment, but that rule applies only when no other cause of the pain can be found. Here another cause is in plain view: pain that began in an instant with vomiting and a tender adnexal mass. Antibiotics now would only delay the diagnosis."
+        },
+        {
+          "text": "Pelvic ultrasound with color Doppler",
+          "correct": true,
+          "why": "Ultrasound, transvaginal with a transabdominal view, is the first imaging test for acute pelvic pain in a woman with a negative pregnancy test. It shows the size and structure of each ovary, any mass, free fluid and the position of the ovary, and Doppler adds blood flow. It is quick, uses no radiation and can be done at the bedside. When the twisted pedicle itself can be seen, a whirlpool sign is the most specific ultrasound finding of torsion."
+        }
+      ],
+      "keyPoint": "Suspected adnexal torsion: pelvic ultrasound with Doppler is the first imaging test. Do not observe or treat empirically for PID when the pain is sudden and there is an adnexal mass.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The pelvic ultrasound is done. The pain is still 7 out of 10 despite a second dose of morphine. The radiologist calls to say that blood flow to the right ovary is present."
+        ],
+        "tests": [
+          {
+            "id": "us-pelvic",
+            "name": "Pelvic ultrasound (transabdominal and transvaginal) with color Doppler",
+            "result": "Uterus normal in size; endometrium 8 mm. Right ovary enlarged, 7.2 x 5.9 x 5.4 cm (volume about 120 mL; left ovary about 8 mL), lying in the midline just behind the top of the uterus. Its stroma is swollen and uneven, with small follicles pushed to the edges. Inside it is a 5.0 cm cyst with a bright nodule that casts an acoustic shadow and fine bright lines running through the fluid, typical of a mature cystic teratoma. Color and spectral Doppler: arterial and venous waveforms are present in the right ovary, with less venous flow than on the left. Left ovary normal in size, appearance and flow. Small amount of free fluid in the pelvis. Right lower quadrant: normal compressible appendix, 5 mm. Impression: enlarged, swollen right ovary containing a probable dermoid cyst. Arterial and venous flow present."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ovarian-torsion",
+      "ask": "The emergency physician notes that blood flow to the right ovary is preserved. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Ruptured hemorrhagic ovarian cyst",
+          "why": "This also causes sudden one-sided pain, often during exercise or intercourse, but the ultrasound would show a collapsing cyst with a lace-like clot pattern and more free fluid, and the hemoglobin may fall. Her ovary is swollen to many times the size of the other one and holds an intact dermoid, and her hemoglobin is normal."
+        },
+        {
+          "text": "Ovarian torsion",
+          "correct": true,
+          "why": "Sudden severe one-sided pelvic pain during exertion, vomiting, earlier short bouts that resolved on their own (the ovary twisting and untwisting), a tender adnexal mass, and an enlarged, swollen ovary with follicles pushed to the edge and a midline position all fit torsion. A 5 cm dermoid is a classic lead point: masses of 5 cm or more, pregnancy and ovarian stimulation for fertility treatment all raise the risk, and the right side twists more often because the sigmoid colon limits the left ovary's movement. Doppler flow is present in a large share of surgically proven torsion: the ovary has a double blood supply (ovarian artery and a branch of the uterine artery), veins are squeezed shut before arteries, and the twist may be partial or intermittent. Normal flow does not rule torsion out."
+        },
+        {
+          "text": "Tubo-ovarian abscess",
+          "why": "An abscess develops over days in a woman with PID, usually with fever, discharge, cervical motion tenderness and a thick-walled collection on ultrasound. She has none of these, and her mass has the features of a dermoid, not pus."
+        },
+        {
+          "text": "Acute appendicitis",
+          "why": "Appendicitis usually starts as vague pain around the navel that moves to the right lower quadrant over hours, with loss of appetite before vomiting. Her pain began in one moment and her appendix is normal on ultrasound."
+        },
+        {
+          "text": "Ectopic pregnancy",
+          "why": "Ectopic pregnancy needs a positive pregnancy test. Her urine hCG is negative and her last period was normal and on time."
+        },
+        {
+          "text": "Mittelschmerz",
+          "why": "Ovulation pain comes mid-cycle, as she is now, but it is mild, lasts minutes to hours and comes with a normal-sized ovary. It does not cause vomiting, a tachycardia or a swollen ovary."
+        }
+      ],
+      "keyPoint": "Ovarian torsion is a clinical diagnosis supported by an enlarged, swollen ovary on ultrasound. Normal Doppler flow does not exclude it.",
+      "reveal": {
+        "text": [
+          "The gynecology team agrees that torsion is the most likely diagnosis. She has had nothing to eat since breakfast. A type and screen is drawn."
+        ],
+        "labs": [
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "A, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "ovarian-torsion",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Admission with analgesia and a repeat Doppler ultrasound in 6 hours",
+          "why": "A repeat scan cannot prove the ovary is safe, since flow can be present while it is twisted, and 6 more hours of ischemia may cost her the ovary. Strong clinical suspicion is enough to operate.",
+          "harmful": true
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast to confirm the diagnosis",
+          "why": "CT cannot confirm or exclude torsion any better than the ultrasound she has had. It adds radiation and delays the operation that both diagnoses and treats."
+        },
+        {
+          "text": "Tumor markers now and elective cystectomy in 4-6 weeks",
+          "why": "Elective removal of the dermoid would be right if she had no symptoms. With suspected torsion, waiting weeks means losing the ovary. Markers (AFP, LDH, hCG) are sometimes drawn when a mass looks solid or malignant, but they never delay surgery for torsion.",
+          "harmful": true
+        },
+        {
+          "text": "Urgent laparoscopy to untwist the adnexa",
+          "correct": true,
+          "why": "Suspected adnexal torsion is a surgical emergency: laparoscopy both confirms the diagnosis and treats it. The goal is to untwist the ovary and tube and keep the ovary, especially in a young woman who wants future fertility. Surgery should not wait for imaging to show absent flow."
+        },
+        {
+          "text": "Intravenous broad-spectrum antibiotics and reassessment in 24 hours",
+          "why": "Nothing suggests infection: no fever, no discharge, no cervical motion tenderness, and a dermoid rather than an abscess on ultrasound. Antibiotics would only delay detorsion."
+        }
+      ],
+      "keyPoint": "Clinically suspected adnexal torsion goes to urgent laparoscopy for detorsion, even with preserved Doppler flow.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 3",
+        "text": [
+          "She is taken for laparoscopy about 6 hours after the pain began. The right ovary and fallopian tube are twisted two and a half full turns on their vascular pedicle. The ovary is enlarged, swollen and blue-black, the tube is congested, and there is a small amount of blood-tinged fluid in the pelvis. The appendix and the left ovary and tube are normal.",
+          "The surgeon untwists the adnexa. After 10 minutes, the ovary is still dark, with only a little pink color returning at its edges."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "118/72",
+          "rr": 14,
+          "spo2": 100
+        },
+        "findings": [
+          "endotracheal-tube",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-dark-ovary",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ovarian-torsion",
+      "ask": "Which of the following is the most appropriate next step during this operation?",
+      "options": [
+        {
+          "text": "Remove the cyst and leave the ovary in place",
+          "correct": true,
+          "why": "A dark ovary after detorsion is not a dead ovary: color and swelling predict poorly whether it will recover, and most conserved ovaries go on to show normal follicles on later ultrasound. Current guidance is to keep the ovary in a young patient and remove only an ovary that is falling apart. The dermoid will not go away and makes torsion likely to recur, so it is shelled out now; if the ovary is too swollen to do this safely, cystectomy can be done 6-8 weeks later. Serious infection or clotting from leaving a dark ovary is rare."
+        },
+        {
+          "text": "Remove the right ovary and tube",
+          "why": "Removing the adnexa because the ovary looks dark takes away an ovary that would probably recover, lowering her ovarian reserve at 19. Oophorectomy is kept for an ovary that is necrotic to the point of disintegrating, or a mass that looks malignant.",
+          "harmful": true
+        },
+        {
+          "text": "Take a wedge biopsy of the ovary to judge viability",
+          "why": "A biopsy of a swollen, congested ovary bleeds and does not reliably show whether it will recover. The decision to keep the ovary does not depend on it."
+        },
+        {
+          "text": "Fix the normal left ovary to the pelvic side wall",
+          "why": "Fixing the opposite ovary (oophoropexy) is not done routinely and does nothing about the twisted right ovary or the dermoid. It is considered only for unusual cases, such as repeated torsion or a single remaining ovary."
+        },
+        {
+          "text": "Untwist only and leave the cyst with no further surgery",
+          "why": "Detorsion alone saves the ovary for now, but a 5 cm dermoid never shrinks on its own and leaves her at high risk of twisting again. The cyst should be removed, now or at a planned second operation."
+        }
+      ],
+      "keyPoint": "After detorsion, keep the ovary even if it looks blue-black; remove the cyst (now or later). Oophorectomy only for an ovary that is falling apart or a mass suspicious for cancer.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 10",
+        "text": [
+          "The cyst was shelled out of the right ovary into a retrieval bag so that its contents would not spill into the abdomen. It contained thick yellow greasy material and a ball of hair. The ovary was left in place. She went home the day after surgery, eating normally and with little pain.",
+          "She returns today for her post-operative visit. Her gonorrhea and chlamydia test was negative. The pathology report is back."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "116/70",
+          "rr": 14,
+          "spo2": 99
+        },
+        "exam": {
+          "general": "Comfortable and walking easily.",
+          "abdomen": "Small laparoscopic incisions healing well under adhesive strips. Abdomen soft and not tender."
+        },
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Surgical pathology: right ovarian cyst",
+            "result": "Cyst, 5.0 cm, lined by keratinizing squamous epithelium with hair follicles and sebaceous glands, filled with keratin, sebum and hair. A raised nodule in the wall contains mature fat, cartilage, ciliated respiratory-type epithelium and mature glial tissue. No immature neuroepithelium. No malignancy."
+          }
+        ],
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-teratoma",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "mature-cystic-teratoma",
+      "ask": "Which of the following best describes the tumor removed from her ovary?",
+      "options": [
+        {
+          "text": "Benign tumor of the ovarian surface epithelium",
+          "why": "That describes a serous or mucinous cystadenoma, lined by a single layer of tubal-type or mucin-making cells. It does not contain skin, hair, cartilage or brain tissue."
+        },
+        {
+          "text": "Malignant germ cell tumor that secretes alpha-fetoprotein",
+          "why": "This is a yolk sac tumor, a fast-growing malignant tumor of children and young women with Schiller-Duval bodies and a high AFP. Her tumor contains only mature tissues and no malignancy."
+        },
+        {
+          "text": "Sex cord-stromal tumor that secretes estrogen",
+          "why": "This is a granulosa cell tumor, made of granulosa cells with Call-Exner bodies. It can cause early puberty or abnormal bleeding from estrogen, and it does not contain hair or cartilage."
+        },
+        {
+          "text": "Benign germ cell tumor of mature tissues from all three germ layers",
+          "correct": true,
+          "why": "A mature cystic teratoma (dermoid) arises from a germ cell and grows tissues of all three germ layers: ectoderm (skin, hair, sebaceous glands, brain tissue; the most common), mesoderm (fat, cartilage, bone, teeth) and endoderm (respiratory or gut lining, thyroid). It is the most common ovarian germ cell tumor and the most common ovarian tumor in women under 30, it is bilateral in about 10-15%, and its weight makes the ovary prone to twisting. Rare complications are rupture with chemical peritonitis and, mostly after menopause, malignant change into squamous cell carcinoma."
+        },
+        {
+          "text": "Metastasis from an adenocarcinoma of the stomach",
+          "why": "This is a Krukenberg tumor: usually both ovaries, solid, made of mucin-filled signet-ring cells, in an older adult with gastric cancer. It is not a cyst full of hair and sebum."
+        }
+      ],
+      "keyPoint": "Mature cystic teratoma (dermoid) = benign germ cell tumor with mature tissue from all three germ layers (hair, sebum, teeth, cartilage, neural tissue); a common cause of ovarian torsion in young women.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "She is back at classes and at the bike shop with no pain. A follow-up ultrasound shows a right ovary of normal size with several small follicles and normal blood flow; the left ovary is normal with no second dermoid.",
+          "Dr. Hale explains that the ovary has recovered, that torsion can happen again, and that any sudden one-sided pain with vomiting means coming straight to the emergency department."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 70,
+          "bp": "114/70",
+          "rr": 14
+        },
+        "tests": [
+          {
+            "id": "us-pelvic",
+            "name": "Pelvic ultrasound with color Doppler (follow-up)",
+            "result": "Uterus normal. Right ovary 3.4 x 2.3 x 2.1 cm with several small follicles and normal arterial and venous flow. Left ovary normal in size, appearance and flow. No adnexal mass. No free fluid."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Laurent to Dr. Hale: a 19-year-old with sudden right pelvic pain and vomiting, a negative pregnancy test, an enlarged right ovary with preserved Doppler flow, laparoscopic detorsion of a dark ovary that was kept, and removal of a mature cystic teratoma.",
+    "questions": [
+      {
+        "id": "p1-ligament",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "uterine-ligaments",
+        "lead": "Good. Some anatomy first.",
+        "ask": "Her adnexa twisted on the ligament that carries the ovarian artery and vein from the pelvic side wall to the ovary. Which of the following structures is this?",
+        "options": [
+          {
+            "text": "Ovarian ligament",
+            "why": "The ovarian ligament joins the ovary to the side of the uterus, just below the tube. It carries only small connecting branches of the uterine artery, not the ovarian artery and vein."
+          },
+          {
+            "text": "Suspensory ligament of the ovary",
+            "correct": true,
+            "why": "The suspensory (infundibulopelvic) ligament runs from the pelvic side wall to the ovary and carries the ovarian artery, vein, lymphatics and nerves. It is the main pedicle that twists in torsion. When it is tied during oophorectomy, the ureter, which crosses the pelvic brim right next to it, is at risk."
+          },
+          {
+            "text": "Round ligament of the uterus",
+            "why": "The round ligament is a remnant of the gubernaculum that runs from the uterine horn through the inguinal canal to the labia majora. It carries only a tiny artery."
+          },
+          {
+            "text": "Cardinal ligament",
+            "why": "The cardinal (transverse cervical) ligament runs from the cervix to the side wall and carries the uterine artery and vein. It supports the cervix and upper vagina."
+          },
+          {
+            "text": "Uterosacral ligament",
+            "why": "The uterosacral ligaments run from the back of the cervix to the sacrum and support the uterus. They carry no major vessels to the ovary."
+          }
+        ],
+        "keyPoint": "Suspensory (infundibulopelvic) ligament = ovarian vessels, with the ureter close by. Cardinal ligament = uterine vessels. Ovarian ligament = ovary to uterus. Round ligament = through the inguinal canal to the labia majora."
+      },
+      {
+        "id": "p2-hemorrhagic-cyst",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "corpus-luteum-cyst",
+        "lead": "Now a patient who looks like her at first.",
+        "ask": "A 24-year-old woman has sudden right lower abdominal pain that began during intercourse. Her last period started 24 days ago. Urine hCG is negative. Pulse is 86/min and blood pressure 118/74 mm Hg. Hemoglobin is 12.4 g/dL and unchanged 4 hours later. Ultrasound shows a normal-sized right ovary with a 3 cm cyst containing a lace-like internal pattern, normal Doppler flow, and a small amount of free fluid. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Urgent laparoscopy to untwist the ovary",
+            "why": "Her ovary is normal in size and the pain fits a bleeding cyst, not torsion. A stable patient with a ruptured cyst does not need surgery."
+          },
+          {
+            "text": "Intramuscular methotrexate",
+            "why": "Methotrexate treats an ectopic pregnancy. Her pregnancy test is negative."
+          },
+          {
+            "text": "Intravenous antibiotics for a tubo-ovarian abscess",
+            "why": "An abscess comes with fever, discharge and a thick-walled collection. A lace-like cyst in the luteal phase after intercourse is a hemorrhagic corpus luteum."
+          },
+          {
+            "text": "Image-guided drainage of the cyst",
+            "why": "Draining a functional cyst is not needed; it resolves by itself. Drainage adds bleeding and infection risk without benefit."
+          },
+          {
+            "text": "Analgesia, observation and repeat hemoglobin",
+            "correct": true,
+            "why": "This is a ruptured hemorrhagic corpus luteum cyst: sudden pain in the second half of the cycle, often after intercourse or exercise, with a lace-like clot pattern and some free fluid. When she is stable and her hemoglobin holds steady, treatment is pain control and observation; the cyst resolves within a few cycles, which a follow-up ultrasound can confirm. Surgery is for instability, a falling hemoglobin or a large hemoperitoneum."
+          }
+        ],
+        "keyPoint": "Stable patient with a ruptured hemorrhagic corpus luteum cyst: analgesia and observation with serial hemoglobin. Operate only for instability or ongoing bleeding."
+      },
+      {
+        "id": "p3-struma-ovarii",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hyperthyroidism",
+        "lead": "Last one. A referral from the endocrine clinic.",
+        "ask": "A 31-year-old woman has 2 months of palpitations, heat intolerance and a 4 kg weight loss. Her thyroid is not enlarged or tender, and her eyes are normal. TSH is under 0.01 mIU/L and free T4 is 3.1 ng/dL. Radioactive iodine uptake in the neck is 2% at 24 hours (normal 10-30%), and a whole-body scan shows an area of intense uptake in the right pelvis. Pelvic ultrasound shows a 6 cm right ovarian mass with a large solid area. Urine hCG is negative. Which of the following is the most likely cause of her hyperthyroidism?",
+        "options": [
+          {
+            "text": "Graves disease",
+            "why": "Graves disease comes from antibodies that stimulate the TSH receptor, so the thyroid is usually enlarged and takes up iodine diffusely and avidly, often with eye disease. Her neck uptake is almost zero."
+          },
+          {
+            "text": "Painless (silent) thyroiditis",
+            "why": "Thyroiditis releases stored hormone from an inflamed gland, so neck uptake is low, as hers is. It does not explain intense iodine uptake in the pelvis or an ovarian mass."
+          },
+          {
+            "text": "Surreptitious levothyroxine use",
+            "why": "Taking thyroid hormone also gives low neck uptake, with a low serum thyroglobulin. No tissue would show abnormal focal uptake, so the pelvic hot spot argues against it."
+          },
+          {
+            "text": "Struma ovarii",
+            "correct": true,
+            "why": "Struma ovarii is a teratoma (usually a mature cystic teratoma) made mostly of thyroid tissue. Only a minority of cases (about 5-10%) make enough hormone to cause hyperthyroidism; when they do, TSH is suppressed, so the neck gland stops taking up iodine and the radioiodine goes to the pelvis instead. Treatment is removal of the ovarian mass, after the hyperthyroidism is controlled with a beta-blocker and an antithyroid drug, and the removed tissue is checked for rare malignant change (a papillary-type thyroid carcinoma)."
+          },
+          {
+            "text": "Hydatidiform mole",
+            "why": "Very high hCG can stimulate the TSH receptor because hCG and TSH share an alpha subunit, but the neck gland would then take up iodine well. Her pregnancy test is negative."
+          }
+        ],
+        "keyPoint": "Hyperthyroidism with low neck iodine uptake and an ovarian mass that takes up iodine: struma ovarii, a teratoma made mostly of thyroid tissue. Remove the mass after controlling the hyperthyroidism."
+      }
+    ]
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-tobacco-01",
+  "status": "draft",
+  "title": "Quitting smoking, and a nodule on the screening CT",
+  "rotation": "fm",
+  "guideline": "USPSTF 2021 recommendations on tobacco cessation in adults and on lung cancer screening; ATS 2020 tobacco treatment guideline; ACR Lung-RADS v2022; NCCN non-small cell lung cancer guideline (2025)",
+  "topics": [
+    {
+      "topicId": "tobacco-use-disorder",
+      "name": "Smoking cessation: first-line drugs (varenicline, nicotine replacement, bupropion) with counseling; bupropion contraindications",
+      "level": "step2"
+    },
+    {
+      "topicId": "tobacco-use-disorder",
+      "name": "Varenicline: partial agonist at the alpha-4 beta-2 nicotinic receptor",
+      "level": "step1"
+    },
+    {
+      "topicId": "motivational-interviewing",
+      "name": "Stages of change (precontemplation to maintenance) and matching the intervention to readiness",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer-screening",
+      "name": "Annual low-dose CT: age 50-80, 20 or more pack-years, smoking now or quit within 15 years",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer",
+      "name": "Suspicious screen-detected nodule: PET-CT, tissue diagnosis, staging and surgical resection of early non-small cell lung cancer",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer",
+      "name": "Lung cancer histology: adenocarcinoma vs squamous cell, small cell, carcinoid and large cell carcinoma",
+      "level": "step1"
+    },
+    {
+      "topicId": "horner-syndrome",
+      "name": "Pancoast (superior sulcus) tumor: Horner syndrome from invasion of the cervical sympathetic chain",
+      "level": "step1"
+    },
+    {
+      "topicId": "pulmonary-hamartoma",
+      "name": "Benign nodule lookalike: popcorn calcification of a hamartoma",
+      "level": "step2"
+    },
+    {
+      "topicId": "nicotine-withdrawal",
+      "name": "Nicotine withdrawal: timing and features, and how it differs from lookalikes",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Debra Sullivan",
+    "age": 59,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "My granddaughter moves in with me next month. I am not smoking in that house, so I need to quit for real this time.",
+    "afterEncounter": "Thank you for not giving up on me. I still have the ashtray out of my car in the trash."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 59-year-old woman comes to the family medicine clinic because she wants to stop smoking. She runs the parts counter at a farm equipment dealership. She has smoked about 1 pack of cigarettes a day since she was 19 and lights her first cigarette within 10 minutes of waking. Her daughter is being deployed overseas next month, and her 4-year-old granddaughter will live with her for a year. She has picked a quit date 2 weeks from now, told her coworkers, and thrown out the ashtray from her car.",
+      "She has tried to quit twice before. Both times she used nicotine gum alone, chewing a piece only when a craving hit, and both times she was smoking again within 3 weeks.",
+      "She has hypertension treated with lisinopril. She had bulimia nervosa in her twenties, treated with therapy; she has had no binge eating or purging for more than 25 years. She has never had a seizure. She drinks 1-2 glasses of wine a week. She has no cough other than clearing her throat in the morning, no blood in her sputum, no shortness of breath and no weight loss."
+    ],
+    "exam": {
+      "general": "Well-appearing, friendly and talkative. Clothes smell of tobacco smoke. BMI 26.",
+      "heent": "Normal oropharynx. No oral lesions.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides. No wheezes. Normal expiratory phase.",
+      "extremities": "Yellow-brown staining of the right index and middle fingertips. No clubbing. No edema.",
+      "lymph": "No cervical or supraclavicular lymph nodes.",
+      "mental": "Calm and engaged. Mood 'determined.' No signs of depression."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 84,
+      "bp": "134/82",
+      "rr": 14,
+      "spo2": 96,
+      "weight": 68
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel (last month)",
+        "values": {
+          "na": 139,
+          "k": 4.3,
+          "cl": 103,
+          "hco3": 25,
+          "bun": 14,
+          "cr": 0.8,
+          "glu": 94,
+          "ca": 9.4
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-stage-of-change",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "motivational-interviewing",
+      "ask": "Which of the following best describes her current stage of change regarding smoking?",
+      "options": [
+        {
+          "text": "Precontemplation",
+          "why": "A person in precontemplation does not see the behavior as a problem and has no plan to change in the next 6 months. She came in specifically to quit."
+        },
+        {
+          "text": "Contemplation",
+          "why": "Contemplation means thinking about change within the next 6 months while still feeling torn about it. She is past this: she has set a date and taken concrete steps."
+        },
+        {
+          "text": "Preparation",
+          "correct": true,
+          "why": "She intends to quit within the next month and has already acted on that plan: a quit date, telling coworkers, removing the car ashtray. That is the preparation stage. The right response is to help her build the plan: confirm the quit date, offer medication and counseling, and plan for triggers."
+        },
+        {
+          "text": "Action",
+          "why": "Action is the first 6 months after the behavior has actually changed. She is still smoking a pack a day."
+        },
+        {
+          "text": "Maintenance",
+          "why": "Maintenance begins once the change has lasted more than 6 months, when the focus is on preventing relapse. She has not quit yet."
+        }
+      ],
+      "keyPoint": "Stages of change: precontemplation (no plan), contemplation (thinking about it, within 6 months), preparation (plans within 1 month, has taken steps), action (changed, under 6 months), maintenance (over 6 months). Match the intervention to the stage.",
+      "reveal": {
+        "text": [
+          "You tell her she is ready and that a medication plus counseling gives her a far better chance of staying quit than willpower alone. She nods and says her sister quit last year with bupropion and she would like the same pill."
+        ]
+      }
+    },
+    {
+      "id": "q2-cessation-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "tobacco-use-disorder",
+      "ask": "In addition to behavioral counseling, which of the following is the most appropriate pharmacotherapy for this patient?",
+      "options": [
+        {
+          "text": "Bupropion, started 1-2 weeks before the quit date",
+          "harmful": true,
+          "why": "Bupropion is a first-line cessation drug, but it lowers the seizure threshold, and the risk is higher in people with a current or past eating disorder. A prior diagnosis of bulimia or anorexia nervosa is a contraindication, even decades later. Other contraindications: a seizure disorder, abrupt withdrawal from alcohol or sedatives, and use of an MAO inhibitor."
+        },
+        {
+          "text": "Nicotine gum, chewed whenever cravings occur",
+          "why": "A short-acting nicotine product used alone, and only when cravings hit, gives low and uneven nicotine levels. It has already failed her twice. Nicotine replacement works much better as a long-acting patch combined with a short-acting form."
+        },
+        {
+          "text": "Sertraline, started 2 weeks before the quit date",
+          "why": "Selective serotonin reuptake inhibitors do not improve quit rates. She also has no signs of depression that would call for one."
+        },
+        {
+          "text": "Electronic cigarettes as a step-down product",
+          "why": "E-cigarettes are not FDA-approved for quitting, and the USPSTF finds the evidence insufficient to recommend them. Many users end up using both products. Offer an FDA-approved medication first."
+        },
+        {
+          "text": "Varenicline, started 1 week before the quit date",
+          "correct": true,
+          "why": "Varenicline is the most effective single cessation drug, and guidelines prefer it over the nicotine patch and over bupropion. Start 0.5 mg daily for 3 days, then 0.5 mg twice daily, then 1 mg twice daily from day 8, so she reaches a steady level by her quit date. Treat for 12 weeks, with another 12 weeks if she has quit. Her kidney function is normal, so no dose change is needed. Nausea is the most common side effect; vivid dreams and insomnia also occur. Large trials did not show more serious psychiatric events, and the boxed warning was removed in 2016."
+        }
+      ],
+      "keyPoint": "First-line cessation drugs: varenicline (most effective), combination nicotine replacement (patch plus a short-acting form), bupropion. Always pair with counseling. Bupropion is contraindicated with seizures, a current or past eating disorder, abrupt alcohol or sedative withdrawal, and MAO inhibitors.",
+      "reveal": {
+        "text": [
+          "You explain that bupropion is not safe for her because of her history of bulimia. She agrees to start varenicline 1 week before her quit date. You refer her to the state quitline for phone counseling and go over her triggers: the first cigarette with coffee, and the drive home from work. You also tell her that secondhand smoke, even on clothes and in the car, raises a young child's risk of asthma attacks, ear infections and pneumonia, so a smoke-free home and car protect her granddaughter as well.",
+          "She asks how the new pill can make her want cigarettes less without containing any nicotine."
+        ]
+      }
+    },
+    {
+      "id": "q3-varenicline-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "tobacco-use-disorder",
+      "ask": "Which of the following best describes the mechanism of action of varenicline?",
+      "options": [
+        {
+          "text": "Full agonist at nicotinic acetylcholine receptors in the brain",
+          "why": "This describes nicotine itself, which is how nicotine replacement products work. A full agonist would not block the reward from a cigarette."
+        },
+        {
+          "text": "Partial agonist at alpha-4 beta-2 nicotinic acetylcholine receptors",
+          "correct": true,
+          "why": "Varenicline binds tightly to the alpha-4 beta-2 nicotinic receptor and partly activates it. The modest dopamine release in the reward pathway (nucleus accumbens) eases craving and withdrawal. Because it occupies the receptor, nicotine from a cigarette cannot bind as well, so smoking feels less rewarding."
+        },
+        {
+          "text": "Inhibition of dopamine and norepinephrine reuptake",
+          "why": "This is bupropion, which also weakly blocks nicotinic receptors. It is the drug she cannot take."
+        },
+        {
+          "text": "Antagonist at mu-opioid receptors",
+          "why": "This is naltrexone, used for alcohol and opioid use disorders. It does not help people quit smoking."
+        },
+        {
+          "text": "Inhibition of acetylcholinesterase in the synapse",
+          "why": "Acetylcholinesterase inhibitors such as donepezil raise acetylcholine levels at all cholinergic synapses. They are used in dementia and myasthenia gravis, not for smoking."
+        }
+      ],
+      "keyPoint": "Varenicline is a partial agonist at the alpha-4 beta-2 nicotinic receptor: it relieves craving and blocks the reward from smoking. Nicotine replacement is a full agonist; bupropion blocks dopamine and norepinephrine reuptake.",
+      "reveal": {
+        "text": [
+          "Before she leaves, she says a neighbor of hers recently died of lung cancer and asks whether she should have her lungs checked even though she feels well. She has smoked 1 pack a day for 40 years: 40 pack-years."
+        ]
+      }
+    },
+    {
+      "id": "q4-screening-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lung-cancer-screening",
+      "ask": "Which of the following is the most appropriate recommendation regarding lung cancer screening for this patient?",
+      "options": [
+        {
+          "text": "Low-dose CT of the chest every year",
+          "correct": true,
+          "why": "The USPSTF (2021) recommends a yearly low-dose CT for adults aged 50-80 with at least 20 pack-years who smoke now or quit within the past 15 years. She is 59 with 40 pack-years and still smokes. Screening starts with a shared decision-making visit about benefits (fewer lung cancer deaths) and harms (false positives, extra procedures, overdiagnosis, radiation). It does not replace quitting. It stops once she has not smoked for 15 years, turns 81, or could no longer have curative surgery."
+        },
+        {
+          "text": "Posteroanterior and lateral chest x-ray every year",
+          "why": "Large trials showed that yearly chest x-rays do not lower lung cancer deaths. Chest x-ray misses small nodules and is not a screening test for lung cancer."
+        },
+        {
+          "text": "Sputum cytology every year",
+          "why": "Sputum cytology, alone or with chest x-ray, did not reduce lung cancer deaths in trials. It is insensitive, especially for peripheral tumors."
+        },
+        {
+          "text": "CT of the chest with contrast every 3 years",
+          "why": "Screening uses a low-dose CT without contrast, every year. A full-dose contrast CT adds radiation and contrast exposure without benefit for screening, and a 3-year gap is too long."
+        },
+        {
+          "text": "No screening, because she is about to quit",
+          "why": "Quitting lowers her risk only slowly. People who quit stay eligible for screening until they have not smoked for 15 years. She qualifies now."
+        }
+      ],
+      "keyPoint": "Lung cancer screening (USPSTF 2021): yearly low-dose CT for ages 50-80 with 20 or more pack-years who smoke now or quit within 15 years. Not chest x-ray, not sputum cytology.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 5",
+        "text": [
+          "She started varenicline as planned and has not smoked since her quit date 3 weeks ago. She had nausea for the first 2 weeks, which improved once she started taking the pills after meals with a full glass of water. She has gained 1.5 kg and is chewing sugar-free gum on the drive home. She feels well and still has no cough, hemoptysis or weight loss.",
+          "After a shared decision-making visit, she had her first screening low-dose CT last week. She is back to go over the report."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "128/80",
+          "spo2": 97,
+          "weight": 69.5
+        },
+        "exam": {
+          "general": "Well-appearing. No smell of smoke.",
+          "pulm": "Clear to auscultation on both sides."
+        },
+        "tests": [
+          {
+            "id": "ldct",
+            "result": "Solid nodule, 17 mm, in the posterior segment of the right upper lobe, about 2 cm from the pleura. Spiculated margins. No calcification or fat. No enlarged hilar or mediastinal lymph nodes. No pleural effusion. Mild centrilobular emphysema in both upper lobes. Lung-RADS category 4B (very suspicious)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-nodule-next-step",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lung-cancer",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat low-dose CT in 12 months",
+          "harmful": true,
+          "why": "Routine yearly screening is for a negative or benign-looking scan (Lung-RADS 1 or 2). Waiting a year with a very suspicious nodule could let an early, curable cancer spread."
+        },
+        {
+          "text": "Repeat low-dose CT in 3 months",
+          "why": "A 3-month follow-up scan is used for Lung-RADS 4A nodules (for example a solid nodule 8 to under 15 mm). Her nodule is 17 mm and spiculated (4B), so it needs active work-up now."
+        },
+        {
+          "text": "Sputum cytology on 3 morning samples",
+          "why": "Sputum cytology rarely finds peripheral tumors, and a negative result would not change the plan. It does not give the staging information she needs."
+        },
+        {
+          "text": "Whole-body FDG PET-CT",
+          "correct": true,
+          "why": "A solid nodule of 8 mm or more with suspicious features (spiculated, upper lobe, in a long-time smoker with emphysema) needs further work-up. FDG PET-CT shows whether the nodule is metabolically active and, just as important, whether any lymph nodes or distant sites take up the tracer. That staging decides whether she can go straight to surgery and how tissue should be obtained."
+        },
+        {
+          "text": "Oral antibiotics and repeat CT",
+          "why": "Antibiotics are tried only when the scan or symptoms suggest infection. She has no fever, cough or sputum, and a spiculated solid nodule is far more likely cancer than pneumonia."
+        }
+      ],
+      "keyPoint": "Lung-RADS 4B or 4X (for example a solid nodule of 15 mm or more, or a suspicious-looking one): work up now with PET-CT and tissue sampling, not a follow-up scan.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 7",
+        "text": [
+          "The PET-CT is done, followed by a CT-guided core needle biopsy of the nodule. A small pneumothorax after the biopsy needed no treatment. Pulmonary function tests were done to plan possible surgery."
+        ],
+        "tests": [
+          {
+            "id": "pet-ct",
+            "result": "Right upper lobe nodule, 17 mm, with intense FDG uptake (SUVmax 6.1). No FDG-avid hilar or mediastinal lymph nodes. No uptake in the adrenal glands, liver or bones. No other suspicious lesions."
+          },
+          {
+            "id": "pathology",
+            "result": "CT-guided core biopsy, right upper lobe nodule: malignant epithelial cells forming glands, with intracellular mucin. Immunostains: TTF-1 positive, napsin A positive, p40 negative, chromogranin and synaptophysin negative."
+          },
+          {
+            "id": "pfts",
+            "result": "FEV1 2.18 L (86% predicted). FVC 2.95 L (90% predicted). FEV1/FVC 0.74. DLCO 79% predicted. No significant obstruction; mildly reduced diffusing capacity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-histology",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "lung-cancer",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Small cell carcinoma",
+          "why": "Small cell carcinoma is usually central and spreads early. It shows small, dark cells with scant cytoplasm and stains for neuroendocrine markers (chromogranin, synaptophysin), which are negative here."
+        },
+        {
+          "text": "Squamous cell carcinoma",
+          "why": "Squamous cell carcinoma is usually central and shows keratin pearls and intercellular bridges. It stains for p40 and p63 and is negative for TTF-1. Her tumor is p40 negative and forms glands."
+        },
+        {
+          "text": "Bronchial carcinoid tumor",
+          "why": "Carcinoid is a low-grade neuroendocrine tumor, often central and endobronchial in younger nonsmokers, with nests of uniform cells that stain for chromogranin and synaptophysin. Both stains are negative."
+        },
+        {
+          "text": "Large cell carcinoma",
+          "why": "Large cell carcinoma is a diagnosis of exclusion: large anaplastic cells with no glands, no mucin and no squamous or neuroendocrine features. Her tumor forms glands and makes mucin."
+        },
+        {
+          "text": "Adenocarcinoma",
+          "correct": true,
+          "why": "Gland formation, mucin and TTF-1 and napsin A positivity define lung adenocarcinoma. It is the most common lung cancer overall, the most common in women and in people who never smoked, and it usually arises in the periphery, like her nodule."
+        }
+      ],
+      "keyPoint": "Adenocarcinoma: peripheral, glands and mucin, TTF-1 and napsin A positive. Squamous: central, keratin pearls, p40 positive, PTHrP. Small cell: central, neuroendocrine markers, early spread and paraneoplastic syndromes.",
+      "reveal": {
+        "text": [
+          "The thoracic tumor board reviews her case. The tumor is 17 mm with no nodal or distant disease on PET-CT: clinical stage IA2 (T1b N0 M0) adenocarcinoma. Because the tumor is peripheral, under 3 cm, and the mediastinal nodes look normal on CT and PET, invasive mediastinal staging before surgery is not needed."
+        ]
+      }
+    },
+    {
+      "id": "q7-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lung-cancer",
+      "ask": "Which of the following is the most appropriate treatment for her cancer?",
+      "options": [
+        {
+          "text": "Stereotactic body radiation therapy",
+          "why": "Stereotactic radiation is an excellent option for early lung cancer in patients who cannot have or decline surgery. She is fit, with good lung function, so surgery is preferred."
+        },
+        {
+          "text": "Platinum-based chemotherapy alone",
+          "why": "Chemotherapy alone does not cure early lung cancer. For stage I disease the curative treatment is removing the tumor; chemotherapy is used after surgery only in higher stages."
+        },
+        {
+          "text": "Surgical resection with lymph node sampling",
+          "correct": true,
+          "why": "Surgery offers the best chance of cure for stage I non-small cell lung cancer in a patient who can tolerate it. Lobectomy has long been the standard; for a peripheral tumor of 2 cm or less with negative nodes, a segmentectomy is an accepted alternative based on recent trials. Hilar and mediastinal lymph nodes are sampled during the operation to confirm the stage. Staying off cigarettes lowers her risk of complications after surgery."
+        },
+        {
+          "text": "Pembrolizumab every 3 weeks",
+          "why": "Immune checkpoint inhibitors are used for advanced disease and around surgery in higher stages. They are not a substitute for removing a stage I tumor."
+        },
+        {
+          "text": "Repeat PET-CT in 3 months",
+          "why": "Tissue has confirmed cancer. Waiting gives the tumor time to grow or spread and removes nothing.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Stage I non-small cell lung cancer in a fit patient: surgical resection (lobectomy, or segmentectomy for small peripheral tumors) with lymph node sampling. Stereotactic radiation if she cannot have surgery.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 11",
+        "text": [
+          "She had a minimally invasive right upper lobe segmentectomy with lymph node sampling yesterday. Final pathology: 1.7 cm invasive adenocarcinoma, margins clear, 0 of 12 lymph nodes involved (pathologic stage IA2). No chemotherapy is needed. She will have a chest CT every 6 months for 2-3 years, then yearly.",
+          "The chest tube is draining only a little fluid and should come out tomorrow. She has not smoked in 9 weeks. Because she has quit, after she finishes the first 12 weeks of varenicline she will continue it for another 12 weeks to protect against relapse. She says she wants to be home and smoke-free when her granddaughter's first school photos arrive."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 88,
+          "bp": "124/76",
+          "rr": 16,
+          "spo2": 95,
+          "o2": "2 L nasal cannula",
+          "weight": 69
+        },
+        "exam": {
+          "general": "Comfortable at rest, sitting up in a chair.",
+          "pulm": "Slightly reduced breath sounds at the right apex. Chest tube in place with a small amount of serous drainage and no air leak.",
+          "skin": "Small port-site incisions on the right chest wall, clean and dry."
+        },
+        "findings": [
+          "chest-tube",
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Sullivan to Dr. Hale: her readiness to quit, why she got varenicline and not bupropion, her screening low-dose CT, and how the suspicious nodule was worked up and removed.",
+    "questions": [
+      {
+        "id": "p1-pancoast",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "horner-syndrome",
+        "lead": "Her tumor was small and peripheral. A tumor at the very top of the lung behaves differently.",
+        "ask": "A 63-year-old man with 45 pack-years of smoking has had 3 months of right shoulder pain that now runs down the inner arm to the ring and little fingers. His right hand grip is weak. His right upper eyelid droops, his right pupil is smaller than the left, and the right side of his face does not sweat. CT shows a mass at the apex of the right lung invading the chest wall. Damage to which of the following structures best explains his eye and face findings?",
+        "options": [
+          {
+            "text": "Phrenic nerve",
+            "why": "Phrenic nerve invasion paralyzes the diaphragm on that side (an elevated hemidiaphragm and breathlessness). It carries no fibers to the eye or the sweat glands of the face."
+          },
+          {
+            "text": "Recurrent laryngeal nerve",
+            "why": "Invasion of the recurrent laryngeal nerve, usually the left one as it loops under the aortic arch, causes hoarseness. It does not affect the eyelid, pupil or sweating."
+          },
+          {
+            "text": "Superior vena cava",
+            "why": "Compression of the superior vena cava causes swelling and flushing of the face and arms with distended neck veins, not a droopy lid and a small pupil."
+          },
+          {
+            "text": "Cervical sympathetic chain",
+            "correct": true,
+            "why": "An apical (Pancoast) tumor can invade the sympathetic chain and stellate ganglion at the top of the chest, interrupting the second-order sympathetic neurons to the face. Loss of sympathetic tone gives Horner syndrome on the same side: ptosis (weak superior tarsal muscle), miosis and anhidrosis. Invasion of the lower brachial plexus (C8-T1) explains his arm pain and weak hand."
+          },
+          {
+            "text": "Long thoracic nerve",
+            "why": "Injury to the long thoracic nerve weakens the serratus anterior and causes a winged scapula. It has nothing to do with the eye or facial sweating."
+          }
+        ],
+        "keyPoint": "Pancoast (superior sulcus) tumor: shoulder and inner-arm pain with hand weakness (lower brachial plexus) plus ipsilateral Horner syndrome (ptosis, miosis, anhidrosis) from invasion of the cervical sympathetic chain."
+      },
+      {
+        "id": "p2-popcorn-nodule",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "pulmonary-hamartoma",
+        "lead": "Not every nodule is cancer. Here is one that is not.",
+        "ask": "A 46-year-old woman who has never smoked has a 14 mm well-circumscribed nodule in the left lower lobe with scattered, clumped 'popcorn' calcifications and small areas of fat density. It is unchanged from a CT done 3 years ago. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Pulmonary hamartoma",
+            "correct": true,
+            "why": "Hamartoma is the most common benign lung tumor: a disorganized mix of cartilage, fat and connective tissue. Popcorn calcification and fat inside a smooth nodule are classic, and no growth over 2 years or more confirms a benign course. No further work-up is needed."
+          },
+          {
+            "text": "Lung adenocarcinoma",
+            "why": "Adenocarcinoma tends to be spiculated or partly ground-glass and grows over time. Popcorn calcification, fat and 3 years of stability argue strongly against it."
+          },
+          {
+            "text": "Healed granuloma",
+            "why": "Old granulomas from tuberculosis or histoplasmosis are benign too, but they calcify centrally, in rings or completely, not in popcorn clumps, and they do not contain fat."
+          },
+          {
+            "text": "Bronchial carcinoid tumor",
+            "why": "Carcinoids are usually central, sit in a bronchus and enhance strongly with contrast. They do not contain fat."
+          },
+          {
+            "text": "Metastasis from another cancer",
+            "why": "Metastases are usually multiple, round, and grow between scans. She has no known cancer, and the nodule has not changed."
+          }
+        ],
+        "keyPoint": "Benign nodule patterns: popcorn calcification and fat (hamartoma); central, laminated or complete calcification (granuloma); no growth of a solid nodule for 2 years. Spiculation and growth suggest cancer."
+      },
+      {
+        "id": "p3-withdrawal",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "nicotine-withdrawal",
+        "lead": "Last one: a patient from the walk-in clinic.",
+        "ask": "A 41-year-old man has felt irritable, anxious and restless for 2 days. He cannot concentrate at work, sleeps poorly and is hungry all the time. He stopped smoking 3 days ago after 20 years of a pack a day and still drinks his usual 5 cups of coffee each day. Pulse is 58/min and blood pressure 118/74 mm Hg. He has no tremor and is not sweating. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Caffeine intoxication",
+            "why": "A real trap after quitting: chemicals in tobacco smoke induce CYP1A2, the liver enzyme that clears caffeine, so caffeine levels can rise 2-3 times once someone stops smoking (the same applies to clozapine and olanzapine). Caffeine excess causes restlessness and insomnia, but with a fast pulse, tremor, stomach upset and frequent urination. His slow pulse, hunger and poor concentration fit nicotine withdrawal; cutting back on coffee is still sensible advice."
+          },
+          {
+            "text": "Nicotine withdrawal",
+            "correct": true,
+            "why": "Withdrawal begins within a day of stopping, peaks over the first few days and fades over 2-4 weeks. Typical features are irritability, anxiety, restlessness, poor concentration, low mood, insomnia, increased appetite with weight gain and a slower heart rate. It is unpleasant but not dangerous. Nicotine replacement or varenicline eases it and makes relapse less likely."
+          },
+          {
+            "text": "Alcohol withdrawal",
+            "why": "Alcohol withdrawal causes tremor, sweating, a fast heart rate and high blood pressure, and it can lead to seizures. He has a slow pulse and no autonomic signs."
+          },
+          {
+            "text": "Hyperthyroidism",
+            "why": "Hyperthyroidism can cause anxiety and poor sleep, but it brings a fast pulse, tremor and weight loss despite a good appetite, and it develops over weeks to months."
+          },
+          {
+            "text": "Major depressive episode",
+            "why": "Low mood, poor sleep and poor concentration overlap, but a depressive episode needs at least 2 weeks of symptoms. His began within a day of stopping cigarettes."
+          }
+        ],
+        "keyPoint": "Nicotine withdrawal: starts within 24 hours of stopping, peaks in the first days, lasts 2-4 weeks: irritability, anxiety, poor concentration, insomnia, increased appetite and a slower pulse. After quitting, caffeine (and clozapine or olanzapine) levels rise because CYP1A2 is no longer induced."
+      }
+    ]
+  }
+}

@@ -73,7 +73,7 @@ Hair styles: short, long, bun, buzz.
 | ob-abruption-01 | placental-abruption, placenta-previa | Painful third-trimester bleeding with cocaine use; DIC | Ms. Tanya Greene, 24 F, #8d5524, long #141414 | reviewed |
 | ob-pid-01 | pelvic-inflammatory-disease, gonorrhea, chlamydia | PID with tubo-ovarian abscess; admission criteria | Ms. Jasmine Torres, 21 F, #c68642, long #2b1a10 | reviewed |
 | ob-endometrial-01 | endometrial-cancer | Postmenopausal bleeding; stripe thickness; endometrial biopsy | Mrs. Linda Hargrove, 63 F, #ffdbac, short #d8b45a | reviewed |
-| ob-torsion-01 | ovarian-torsion, mature-cystic-teratoma | Sudden one-sided pain; Doppler; laparoscopic detorsion | Ms. Sophie Laurent, 19 F, #ffdbac, long #d8b45a | planned |
+| ob-torsion-01 | ovarian-torsion, mature-cystic-teratoma | Sudden one-sided pain; Doppler; laparoscopic detorsion | Ms. Sophie Laurent, 19 F, #ffdbac, long #d8b45a | reviewed |
 | ob-pcos-01 | polycystic-ovary-syndrome, infertility | Irregular periods, hirsutism; metabolic screening; letrozole | Ms. Anjali Rao, 25 F, #a8723f, long #141414 | planned |
 | ob-gdm-01 | gestational-diabetes-mellitus, neonatal-hypoglycemia | Screening, insulin, macrosomia, shoulder dystocia | Mrs. Maria Gutierrez, 35 F, #c68642, bun #141414 | reviewed |
 | ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | planned |
@@ -173,7 +173,7 @@ Hair styles: short, long, bun, buzz.
 | fm-oa-01 | osteoarthritis, rheumatoid-arthritis | Knee osteoarthritis vs inflammatory arthritis; stepwise treatment | Mrs. Phyllis Graham, 67 F, #ffdbac, short #e8e8e8 | reviewed |
 | fm-lbp-01 | lumbar-disc-herniation, acute-low-back-pain, cauda-equina-syndrome | Sciatica; red flags; when to image | Mr. Brandon Ellis, 38 M, #ffdbac, short #6b4a2f | reviewed |
 | fm-urethritis-01 | chlamydia, gonorrhea | Urethritis in a young man; testing; partner treatment | Mr. Jordan Pierce, 22 M, #8d5524, buzz #141414 | reviewed |
-| fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | planned |
+| fm-tobacco-01 | tobacco-use-disorder, lung-cancer | Wants to quit; pharmacotherapy; lung cancer screening | Mrs. Debra Sullivan, 59 F, #ffdbac, short #6b4a2f | reviewed |
 | fm-carpal-tunnel-01 | carpal-tunnel-syndrome, cubital-tunnel-syndrome | Night numbness; exam signs; splint; associated conditions | Ms. Rhonda Wallace, 47 F, #8d5524, long #141414 | planned |
 | fm-osteoporosis-01 | osteoporosis | DEXA, fracture risk, bisphosphonates | Mrs. Haruko Ishida, 71 F, #f1c27d, bun #e8e8e8 | planned |
 | fm-cystitis-01 | urinary-tract-infection | Uncomplicated cystitis; drug choice; when to culture | Ms. Natalie Duval, 31 F, #e0ac69, long #6b4a2f | planned |
