@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { fill, summaryText as t, type ShiftInfo } from '../content';
+import { countText, fill, summaryText as t, ui, type ShiftInfo } from '../content';
 import { scoring } from '../systems/scoring';
 import type { ShiftResult } from '../systems/ShiftState';
 import { ScreenTransition } from '../systems/transitions';
@@ -64,7 +64,7 @@ export class SummaryScene extends Phaser.Scene {
       h(
         'tr',
         {},
-        h('td', {}, String(p.room)),
+        h('td', {}, p.place),
         h('td', {}, p.name),
         h('td', { class: 'case' }, p.caseTitle),
         h('td', { class: 'num' }, `${p.caseCorrect} / ${p.caseTotal}`),
@@ -78,6 +78,15 @@ export class SummaryScene extends Phaser.Scene {
       const range = i === 0 ? `≥ ${g.min}` : i === grades.length - 1 ? `< ${grades[i - 1].min}` : `${g.min}${upper}`;
       return h('span', { class: `grade-chip${g.name === result.grade ? ' current' : ''}` }, `${g.name} ${range}`);
     });
+    const graded = result.patients.length > 0;
+    const note = !graded
+      ? t.noneFinished
+      : result.endedEarly
+        ? fill(t.endedEarly, {
+            done: countText(result.patients.length, ui.patient, ui.patients),
+            skipped: countText(result.notFinished, ui.patient, ui.patients),
+          })
+        : '';
     const box = h(
       'div',
       { class: 'box summary' },
@@ -90,6 +99,7 @@ export class SummaryScene extends Phaser.Scene {
       h(
         'div',
         { class: 'qbody scroll' },
+        note ? h('p', { class: 'summary-note' }, note) : null,
         h(
           'table',
           { class: 'sheet results' },
@@ -105,8 +115,8 @@ export class SummaryScene extends Phaser.Scene {
         h(
           'div',
           { class: 'totals' },
-          h('div', { class: 'total' }, h('div', { class: 'label' }, t.shiftCes), h('div', { class: 'big' }, String(result.ces))),
-          h('div', { class: 'total' }, h('div', { class: 'label' }, t.grade), h('div', { class: 'big grade' }, result.grade)),
+          h('div', { class: 'total' }, h('div', { class: 'label' }, t.shiftCes), h('div', { class: 'big' }, graded ? String(result.ces) : '–')),
+          h('div', { class: 'total' }, h('div', { class: 'label' }, t.grade), h('div', { class: 'big grade' }, graded ? result.grade : t.noGrade)),
         ),
         h('div', { class: 'scale' }, h('span', { class: 'muted' }, `${t.scale}: `), scale),
         h('p', { class: 'muted small' }, t.howScored),

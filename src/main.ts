@@ -4,6 +4,7 @@ import { FloorScene } from './scenes/FloorScene';
 import { SummaryScene } from './scenes/SummaryScene';
 import { HudScene } from './scenes/HudScene';
 import { EncounterScene } from './scenes/EncounterScene';
+import { ElevatorScene } from './scenes/ElevatorScene';
 
 // Base resolution. Everything is drawn at this size, then scaled up crisply to fit the window.
 export const GAME_WIDTH = 640;
@@ -21,7 +22,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene],
+  scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene, ElevatorScene],
 });
 
 // Handy for testing in the browser console during development (not included in the public build).

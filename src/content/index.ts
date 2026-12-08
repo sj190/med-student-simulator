@@ -6,6 +6,9 @@ import uiJson from '../../content/dialogue/ui.json';
 import playerDefaultJson from '../../content/characters/player-default.json';
 import encounterTextJson from '../../content/dialogue/encounter.json';
 import summaryTextJson from '../../content/dialogue/summary.json';
+import elevatorTextJson from '../../content/dialogue/elevator.json';
+import elevatorJson from '../../content/floors/elevator.json';
+import placeholderJson from '../../content/characters/placeholder-patients.json';
 import { cases } from './catalogs';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
@@ -35,8 +38,11 @@ export interface PartialAppearance {
 
 export interface PatientInfo {
   id: string;
-  room: number;
-  /** Set when this patient is played from a case file (content/cases/...). */
+  /** Bed number on the floor map (1-10). */
+  bed: number;
+  /** What the game calls the bed, e.g. "Room 4" or "Room 2B" (from the map). */
+  place: string;
+  /** Set when this patient is played from a case file (content/cases/...). Unset = "case coming soon". */
   caseId?: string;
   name: string;
   age: number;
@@ -56,30 +62,58 @@ export interface AttendingInfo {
   dialogue: string;
 }
 
+/** One hospital floor (content/floors/<id>.json). The map and this file are all a floor needs. */
+export interface FloorInfo {
+  id: string;
+  name: string;
+  /** Floor number shown in the elevator. */
+  level: number;
+  /** Case pool: every case in content/cases/<rotation>/. */
+  rotation: string;
+  /** Map name: public/assets/maps/<map>.tmj */
+  map: string;
+  /** Colour used for this floor in the elevator and the arrival banner. */
+  accent: string;
+  description?: string;
+  attending: AttendingInfo;
+}
+
+/** One shift on a floor: built when the student checks in (see systems/casePool.ts). */
 export interface ShiftInfo {
   id: string;
+  floorId: string;
   /** Shown on the shift summary, e.g. "Internal Medicine, shift 1". */
   title: string;
-  /** Map name: public/assets/maps/<floor>.tmj */
-  floor: string;
   attending: AttendingInfo;
+  /** One per bed, in bed order: patients with a case and "case coming soon" placeholders. */
   patients: PatientInfo[];
 }
 
 /** What an attending says (content/dialogue/<attending.dialogue>.json). Each entry is a list of lines. */
 export interface AttendingDialogue {
   greeting: string[];
+  shiftStart: string[];
+  noCases: string[];
+  newShiftAsk: string[];
   reminder: string[];
   presentAsk: string[];
   presentResume: string[];
   afterPresent: string[];
   allPresented: string[];
   summaryAgain: string[];
+  endEarlyConfirm: string[];
+  endEarlyNone: string[];
+  endedEarly: string[];
+  endedEarlyNone: string[];
 }
+const DIALOGUE_KEYS: (keyof AttendingDialogue)[] = [
+  'greeting', 'shiftStart', 'noCases', 'newShiftAsk', 'reminder', 'presentAsk', 'presentResume', 'afterPresent',
+  'allPresented', 'summaryAgain', 'endEarlyConfirm', 'endEarlyNone', 'endedEarly', 'endedEarlyNone',
+];
 
 export interface Settings {
-  /** The shift (content/shifts/<id>.json) the game starts on. */
-  startShift: string;
+  /** The floor (content/floors/<id>.json) the game starts on. */
+  startFloor: string;
   cameraZoom: number;
   walkStepMs: number;
   turnDelayMs: number;
@@ -87,54 +121,73 @@ export interface Settings {
 }
 
 export const settings: Settings = settingsJson;
-/** A shift entry is either a full patient, or just {id, room, caseId} with the rest taken from the case. */
-type ShiftPatientJson = Partial<PatientInfo> & { id: string; room: number; caseId?: string };
 
-function toPatient(p: ShiftPatientJson): PatientInfo {
-  const c = p.caseId ? cases[p.caseId] : undefined;
-  if (p.caseId && !c) console.warn(`Shift patient ${p.id}: case "${p.caseId}" not found in content/cases/`);
-  const from = c?.patient;
-  return {
-    id: p.id,
-    room: p.room,
-    caseId: c ? c.id : undefined,
-    name: p.name ?? from?.name ?? 'Patient',
-    age: p.age ?? from?.age ?? 0,
-    sex: p.sex ?? from?.sex ?? '',
-    appearance: p.appearance ?? from?.appearance,
-    greeting: p.greeting ?? from?.greeting ?? '',
-    afterEncounter: p.afterEncounter ?? from?.afterEncounter ?? '',
-  };
+// Every floor file in content/floors/ and dialogue file in content/dialogue/ is loaded automatically,
+// so a new floor only needs its JSON + map, not new code. (elevator.json is the elevator's list.)
+const floorModules = import.meta.glob<{ default: FloorInfo }>('../../content/floors/*.json', { eager: true });
+export const floors: Record<string, FloorInfo> = {};
+for (const [path, mod] of Object.entries(floorModules)) {
+  if (path.endsWith('/elevator.json')) continue;
+  floors[mod.default.id] = mod.default;
 }
-
-type ShiftJson = Omit<ShiftInfo, 'patients'> & { patients: ShiftPatientJson[] };
-
-// Every shift file in content/shifts/ and dialogue file in content/dialogue/ is loaded automatically,
-// so a new floor only needs its JSON (shift -> attending + patients), not new code.
-const shiftModules = import.meta.glob<{ default: ShiftJson }>('../../content/shifts/*.json', { eager: true });
-export const shifts: Record<string, ShiftInfo> = {};
-for (const mod of Object.values(shiftModules)) {
-  const s = mod.default;
-  shifts[s.id] = { ...s, patients: s.patients.map(toPatient) };
-}
+/** Floors shown in the elevator, top to bottom (content/floors/elevator.json). */
+export const elevatorFloors: FloorInfo[] = elevatorJson.floors.flatMap((id) => {
+  if (!floors[id]) console.warn(`content/floors/elevator.json: floor "${id}" not found`);
+  return floors[id] ? [floors[id]] : [];
+});
 
 const dialogueModules = import.meta.glob<{ default: unknown }>('../../content/dialogue/*.json', { eager: true });
 const dialogues: Record<string, unknown> = {};
 for (const [path, mod] of Object.entries(dialogueModules)) {
-  dialogues[path.split('/').pop()!.replace(/\.json$/, '')] = mod.default;
+  dialogues[path.split('/').pop()!.replace(/.json$/, '')] = mod.default;
 }
 
-/** The attending's lines for a shift (missing entries become empty lists, so a typo can't crash the game). */
-export function attendingDialogue(s: ShiftInfo): AttendingDialogue {
-  const d = (dialogues[s.attending.dialogue] ?? {}) as Partial<AttendingDialogue>;
-  if (!dialogues[s.attending.dialogue]) console.warn(`Shift ${s.id}: dialogue "${s.attending.dialogue}" not found in content/dialogue/`);
-  const keys: (keyof AttendingDialogue)[] = ['greeting', 'reminder', 'presentAsk', 'presentResume', 'afterPresent', 'allPresented', 'summaryAgain'];
-  return Object.fromEntries(keys.map((k) => [k, d[k] ?? []])) as unknown as AttendingDialogue;
+/** The attending's lines for a floor (missing entries become empty lists, so a typo can't crash the game). */
+export function attendingDialogue(f: FloorInfo): AttendingDialogue {
+  const d = (dialogues[f.attending.dialogue] ?? {}) as Partial<AttendingDialogue>;
+  if (!dialogues[f.attending.dialogue]) console.warn(`Floor ${f.id}: dialogue "${f.attending.dialogue}" not found in content/dialogue/`);
+  return Object.fromEntries(DIALOGUE_KEYS.map((k) => [k, d[k] ?? []])) as unknown as AttendingDialogue;
+}
+
+/** A patient played from a case file, in a given bed. */
+export function patientFromCase(id: string, caseId: string, bed: number, place: string): PatientInfo {
+  const c = cases[caseId];
+  const from = c.patient;
+  return {
+    id, bed, place, caseId,
+    name: from.name, age: from.age, sex: from.sex, appearance: from.appearance,
+    greeting: from.greeting, afterEncounter: from.afterEncounter,
+  };
+}
+
+interface PlaceholderJson {
+  greeting: string;
+  patients: { name: string; age: number; sex: string; appearance?: PartialAppearance }[];
+}
+const placeholders = placeholderJson as PlaceholderJson;
+export const placeholderCount = placeholders.patients.length;
+
+/** A "case coming soon" patient (number n of content/characters/placeholder-patients.json). */
+export function placeholderPatient(id: string, n: number, bed: number, place: string): PatientInfo {
+  const p = placeholders.patients[n % placeholders.patients.length];
+  return { id, bed, place, ...p, greeting: placeholders.greeting, afterEncounter: placeholders.greeting };
 }
 
 export const ui = uiJson;
 export const encounterText = encounterTextJson;
 export const summaryText = summaryTextJson;
+export const elevatorText = elevatorTextJson;
+
+/** "1 patient", "3 patients" */
+export function countText(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+/** "Room 2", "Room 2 and Room 5", "Room 1, Room 2 and Room 5" */
+export function listText(items: string[], and: string): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
+}
 
 const HAIR_STYLES: HairStyle[] = ['short', 'long', 'bun', 'buzz'];
 const COAT_STYLES: CoatStyle[] = ['short', 'long', 'none'];

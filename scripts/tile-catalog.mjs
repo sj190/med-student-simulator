@@ -1,6 +1,7 @@
-// The list of tiles in each tileset, in order. Shared by make-tilesets.mjs (draws them) and
-// make-im-map.mjs (places them). Adding a tile: append it to a list (never reorder — the map stores
-// tile numbers) and add a drawing function with the same name in make-tilesets.mjs.
+// The SHARED tilesets (used by every floor), in order. Shared by make-tilesets.mjs (draws them) and
+// the floor scripts in scripts/floors/ (place them). Adding a tile: APPEND it to a list (never reorder
+// or remove: maps store tile numbers) and add a drawing function with the same name in make-tilesets.mjs.
+// A floor's own special tiles go in that floor's own sheet instead (see docs/FLOORS.md).
 //
 // [name, blocks movement?]
 
@@ -40,6 +41,14 @@ export const STRUCTURE = [
   ['face-gas', true],
   ['face-picture', true],
   ['face-arrow', true],
+  // elevator (2 wide, set into a wall face: upper row + lower row), call button, sign; break room floor
+  ['elevator-upper-l', true],
+  ['elevator-upper-r', true],
+  ['elevator-lower-l', true],
+  ['elevator-lower-r', true],
+  ['elevator-call', true],
+  ['face-elevator-sign', true],
+  ['break-floor', false],
 ];
 
 export const PROPS = [
@@ -71,9 +80,25 @@ export const PROPS = [
   ['wet-floor', true],
   ['wow', true],
   ['med-cart', true],
+  // break room
+  ['vending-upper', true],
+  ['vending-lower', true],
+  ['fridge-upper', true],
+  ['fridge-lower', true],
+  ['kitchen-counter', true],
+  ['kitchen-sink', true],
+  ['microwave', true],
+  ['break-table', true],
+  ['break-chair', true],
+  ['couch-l', true],
+  ['couch-r', true],
+  ['water-cooler', true],
 ];
 
 export const TILE = 16;
+// Tile numbers ("gids") each tileset starts at inside a map. Fixed gaps (256 tiles each) so that adding
+// tiles to a shared sheet never shifts the numbers of the sheets after it.
+export const FIRSTGID = { structure: 1, props: 257, floor: 513 };
 export const COLUMNS = 16;
 export const SHEETS = [
   { name: 'hospital-structure', tiles: STRUCTURE },

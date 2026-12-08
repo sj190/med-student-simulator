@@ -232,7 +232,7 @@ export class EncounterView {
       'div',
       { class: 'box info' },
       h('div', { class: 'who' }, this.patient.name),
-      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · Room ${this.patient.room}`),
+      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · ${this.patient.place}`),
       h('div', { class: 'vitals-head' }, h('span', {}, t.vitalsTitle), h('span', { class: 'muted' }, now.at)),
       vitals,
       h('div', { class: 'progress-row' }, this.dots(), this.pointsTag()),
@@ -247,7 +247,7 @@ export class EncounterView {
       'div',
       { class: 'box info' },
       h('div', { class: 'who' }, fill(t.presentWho, { name: this.patient.name })),
-      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · Room ${this.patient.room} · ${fill(t.presentWhoSub, { attending })}`),
+      h('div', { class: 'who-sub' }, `${p.age} y · ${p.sex} · ${this.patient.place} · ${fill(t.presentWhoSub, { attending })}`),
       h('div', { class: 'case-title' }, this.c.title),
       h(
         'div',

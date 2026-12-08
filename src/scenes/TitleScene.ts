@@ -48,7 +48,7 @@ export class TitleScene extends Phaser.Scene {
     const start = () => {
       this.cameras.main.fadeOut(300, 0, 0, 0);
       this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-        this.scene.start('Floor', { shiftId: settings.startShift });
+        this.scene.start('Floor', { floorId: settings.startFloor });
       });
     };
     this.input.keyboard?.once('keydown-SPACE', start);

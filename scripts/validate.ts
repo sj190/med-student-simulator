@@ -1,8 +1,9 @@
-// `npm run validate`: checks every case file and shift file in content/.
+// `npm run validate`: checks every case file and floor in content/.
 //  1. Case files against content/schema/case.schema.json (shape, required fields, 5-7 questions...).
 //  2. Cross-references the schema can't see (src/content/caseChecks.ts): lab / test / exam / finding
 //     ids exist in content/catalog, option letters mentioned in text exist, answer-position patterns.
-//  3. Shift files: rooms are unique and every caseId has a case file.
+//  3. Floors (content/floors/*.json): required fields, attending dialogue, the map (10 beds, elevator,
+//     everything reachable on foot: scripts/lib/map-check.mjs), its tileset images, the elevator list.
 //  4. Topics: topic ids exist in content/topic-index.csv and appear in content/coverage.csv.
 // Errors make the command fail (and the build, which runs this first). Warnings are advice.
 // Runs on Node 23.6+ directly (Node strips the TypeScript types itself).
@@ -12,6 +13,7 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { checkCase, type Catalogs } from '../src/content/caseChecks.ts';
 import type { CaseFile } from '../src/content/catalogs.ts';
+import { checkFloorMap } from './lib/map-check.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 const contentDir = path.join(root, 'content');
@@ -124,26 +126,71 @@ for (const file of jsonFiles(path.join(contentDir, 'cases'))) {
   report(rel(file), errors, warnings);
 }
 
-// ---------------- shifts
-console.log('Shifts');
-for (const file of jsonFiles(path.join(contentDir, 'shifts'))) {
+// ---------------- floors
+console.log('Floors');
+const floorDir = path.join(contentDir, 'floors');
+const floorIds = new Set<string>();
+const levels = new Map<number, string>();
+const ROTATIONS = ['im', 'surgery', 'obgyn', 'psych', 'neuro', 'peds', 'fm', 'em'];
+for (const file of jsonFiles(floorDir)) {
+  if (path.basename(file) === 'elevator.json') continue;
   const errors: string[] = [];
   const warnings: string[] = [];
-  const s = readJson(file);
-  if (!s.id) errors.push('missing "id"');
-  if (!s.floor) errors.push('missing "floor" (the map name)');
-  if (!s.attending?.name || !s.attending?.shortName) errors.push('attending needs "name" and "shortName"');
-  if (s.attending?.dialogue && !fs.existsSync(path.join(contentDir, 'dialogue', `${s.attending.dialogue}.json`))) {
-    errors.push(`attending dialogue "content/dialogue/${s.attending.dialogue}.json" not found`);
+  const f = readJson(file);
+  const expectedId = path.basename(file, '.json');
+  if (f.id !== expectedId) errors.push(`id "${f.id}" should match the file name "${expectedId}"`);
+  for (const k of ['name', 'map', 'rotation', 'accent']) if (!f[k]) errors.push(`missing "${k}"`);
+  if (typeof f.level !== 'number') errors.push('"level" (the floor number) must be a number');
+  else if (levels.has(f.level)) errors.push(`level ${f.level} is also used by floor "${levels.get(f.level)}"`);
+  else levels.set(f.level, f.id);
+  if (f.rotation && !ROTATIONS.includes(f.rotation)) errors.push(`rotation "${f.rotation}" is not one of ${ROTATIONS.join(', ')}`);
+  if (f.accent && !/^#[0-9a-fA-F]{6}$/.test(f.accent)) errors.push('"accent" must be a colour like "#2f7f7a"');
+  const att = f.attending ?? {};
+  if (!att.id || !att.name || !att.shortName) errors.push('attending needs "id", "name" and "shortName"');
+  if (!att.dialogue) errors.push('attending needs "dialogue" (a file in content/dialogue/)');
+  else {
+    const dPath = path.join(contentDir, 'dialogue', `${att.dialogue}.json`);
+    if (!fs.existsSync(dPath)) errors.push(`attending dialogue "content/dialogue/${att.dialogue}.json" not found`);
+    else {
+      const d = readJson(dPath);
+      const keys = ['greeting', 'shiftStart', 'noCases', 'newShiftAsk', 'reminder', 'presentAsk', 'presentResume', 'afterPresent',
+        'allPresented', 'summaryAgain', 'endEarlyConfirm', 'endEarlyNone', 'endedEarly', 'endedEarlyNone'];
+      for (const k of keys) if (!Array.isArray(d[k]) || d[k].length === 0) errors.push(`dialogue ${att.dialogue}.json: "${k}" needs at least one line`);
+    }
   }
-  const rooms = new Set<number>();
-  for (const p of s.patients ?? []) {
-    if (rooms.has(p.room)) errors.push(`room ${p.room} has two patients`);
-    rooms.add(p.room);
-    if (p.caseId && !cases.has(p.caseId)) errors.push(`patient ${p.id}: case "${p.caseId}" not found in content/cases/`);
-    if (!p.caseId) warnings.push(`patient ${p.id} (room ${p.room}) has no case yet`);
+  if (f.map) {
+    const mapPath = path.join(root, 'public', 'assets', 'maps', `${f.map}.tmj`);
+    if (!fs.existsSync(mapPath)) errors.push(`map "public/assets/maps/${f.map}.tmj" not found`);
+    else {
+      const map = readJson(mapPath);
+      const res = checkFloorMap(map);
+      errors.push(...res.errors.map((e: string) => `map: ${e}`));
+      warnings.push(...res.warnings.map((w: string) => `map: ${w}`));
+      for (const ts of map.tilesets ?? []) {
+        const img = path.join(root, 'public', 'assets', 'tiles', `${ts.name}.png`);
+        if (!fs.existsSync(img)) errors.push(`map tileset image "public/assets/tiles/${ts.name}.png" not found`);
+      }
+      const npc = (map.layers ?? []).find((l: { name: string }) => l.name === 'Spawns')?.objects?.find(
+        (o: { type: string; properties?: { name: string; value: unknown }[] }) =>
+          o.type === 'npc' && o.properties?.some((p) => p.name === 'npcId' && p.value === att.id),
+      );
+      if (att.id && !npc) errors.push(`map has no npc spawn with npcId "${att.id}" (attending.id)`);
+    }
   }
+  const pool = [...cases.values()].filter((c) => c.rotation === f.rotation).length;
+  if (pool < 10) warnings.push(`case pool has ${pool} case(s); the other ${10 - pool} beds get "case coming soon" patients`);
+  floorIds.add(f.id);
   report(rel(file), errors, warnings);
+}
+{
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const el = readJson(path.join(floorDir, 'elevator.json'));
+  for (const id of el.floors ?? []) if (!floorIds.has(id)) errors.push(`floor "${id}" has no file content/floors/${id}.json`);
+  for (const id of floorIds) if (!(el.floors ?? []).includes(id)) warnings.push(`floor "${id}" is not in the elevator yet`);
+  const settings = readJson(path.join(contentDir, 'settings.json'));
+  if (!floorIds.has(settings.startFloor)) errors.push(`settings.json startFloor "${settings.startFloor}" is not a floor`);
+  report('content/floors/elevator.json', errors, warnings);
 }
 
 // ---------------- coverage

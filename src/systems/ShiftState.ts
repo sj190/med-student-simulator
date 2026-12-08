@@ -1,4 +1,4 @@
-import type { PatientInfo, ShiftInfo } from '../content';
+import { listText, ui, type PatientInfo, type ShiftInfo } from '../content';
 import { cases } from '../content/catalogs';
 import { EncounterState } from './EncounterState';
 import { caseScore, gradeFor, questionsFor } from './scoring';
@@ -6,7 +6,7 @@ import { caseScore, gradeFor, questionsFor } from './scoring';
 export interface PatientResult {
   patientId: string;
   name: string;
-  room: number;
+  place: string;
   caseId: string;
   caseTitle: string;
   caseCorrect: number;
@@ -19,20 +19,25 @@ export interface PatientResult {
 /** The end-of-shift result shown on the summary screen (kept in memory; M5 saves it). */
 export interface ShiftResult {
   shiftId: string;
+  /** Patients graded: every case patient for a full shift; only finished ones if ended early. */
   patients: PatientResult[];
-  /** average of the patients' CES, 0-100 */
+  /** average of the graded patients' CES, 0-100 (0 if none) */
   ces: number;
+  /** '' when nothing could be graded */
   grade: string;
+  endedEarly: boolean;
+  /** case patients not finished (not counted) when the shift ended early */
+  notFinished: number;
 }
 
 /**
- * Progress through one shift: has the attending assigned the patients, which have been seen, which
- * cases are finished and presented. Works for any floor: everything comes from the shift file.
+ * Progress through one shift: which patients have been seen, which cases are finished and presented.
+ * Only patients with a case count; "case coming soon" placeholders just lie in their beds.
+ * Works for any floor: everything comes from the ShiftInfo built by drawShift().
  * Kept in memory for now; M5 (saving) will store and restore this.
  */
 export class ShiftState {
-  assigned = false;
-  /** Set once the summary has been shown (the shift result is kept in `result`). */
+  /** Set once the shift is over (all presented, or ended early); the shift result. */
   result?: ShiftResult;
   private seen = new Set<string>();
   /** Encounter progress per patient id, so reopening an encounter keeps what was done. */
@@ -44,17 +49,25 @@ export class ShiftState {
     return this.info.patients;
   }
 
-  /** Patients with a case file (the ones that are played, presented and scored). */
+  get over(): boolean {
+    return this.result !== undefined;
+  }
+
+  /** Patients with a case file (the ones that are played, presented and scored), in bed order. */
   get casePatients(): PatientInfo[] {
     return this.info.patients.filter((p) => p.caseId && cases[p.caseId]);
   }
 
-  patientInRoom(room: number): PatientInfo | undefined {
-    return this.info.patients.find((p) => p.room === room);
+  patientInBed(bed: number): PatientInfo | undefined {
+    return this.info.patients.find((p) => p.bed === bed);
   }
 
   markSeen(patientId: string): void {
     this.seen.add(patientId);
+  }
+
+  hasSeen(patientId: string): boolean {
+    return this.seen.has(patientId);
   }
 
   /** The encounter for a patient played from a case (created on first use). */
@@ -68,14 +81,10 @@ export class ShiftState {
     return e;
   }
 
-  hasSeen(patientId: string): boolean {
-    return this.seen.has(patientId);
-  }
-
-  /** The case's questions are all answered. Patients without a case count as finished once seen. */
+  /** The case's questions are all answered. (Placeholders are never "finished": they don't count.) */
   caseFinished(p: PatientInfo): boolean {
     const e = this.encounterFor(p);
-    if (!e) return this.seen.has(p.id);
+    if (!e) return false;
     return e.isDone('case', cases[p.caseId!].questions.length);
   }
 
@@ -85,63 +94,71 @@ export class ShiftState {
     return e.isDone('present', questionsFor(cases[p.caseId!], 'present').length);
   }
 
-  /** Patients whose case is finished but who have not been presented yet, in room order. */
+  /** Patients whose case is finished but who have not been presented yet, in bed order. */
   get readyToPresent(): PatientInfo[] {
     return this.casePatients.filter((p) => this.caseFinished(p) && !this.presented(p));
   }
 
-  get seenCount(): number {
-    return this.patients.filter((p) => this.seen.has(p.id)).length;
-  }
-
   get finishedCount(): number {
-    return this.patients.filter((p) => this.caseFinished(p)).length;
+    return this.casePatients.filter((p) => this.caseFinished(p)).length;
   }
 
   get presentedCount(): number {
-    return this.casePatients.filter((p) => this.presented(p)).length;
-  }
-
-  get allSeen(): boolean {
-    return this.seenCount === this.patients.length;
+    return this.casePatients.filter((p) => this.caseFinished(p) && this.presented(p)).length;
   }
 
   get allFinished(): boolean {
-    return this.finishedCount === this.patients.length;
+    return this.casePatients.every((p) => this.caseFinished(p));
   }
 
-  /** Every patient seen, every case finished and presented: time for the shift summary. */
+  /** Every case finished and presented: time for the shift summary. */
   get allPresented(): boolean {
-    return this.allFinished && this.casePatients.every((p) => this.presented(p));
+    return this.casePatients.length > 0 && this.allFinished && this.casePatients.every((p) => this.presented(p));
   }
 
-  /** e.g. "Room 2 and Room 3": rooms whose case is not finished yet */
-  remainingRoomsText(): string {
-    const rooms = this.patients.filter((p) => !this.caseFinished(p)).map((p) => `Room ${p.room}`);
-    if (rooms.length <= 1) return rooms.join('');
-    return `${rooms.slice(0, -1).join(', ')} and ${rooms[rooms.length - 1]}`;
+  /** e.g. "Room 2, Room 5 and Room 9": beds whose case is not finished yet */
+  remainingText(): string {
+    return listText(this.casePatients.filter((p) => !this.caseFinished(p)).map((p) => p.place), ui.and);
   }
 
-  /** Works out the shift result from every patient's answers and keeps it. */
-  computeResult(): ShiftResult {
-    const patients: PatientResult[] = this.casePatients.map((p) => {
+  /**
+   * Works out the shift result and ends the shift.
+   * Full shift: every case patient. Ended early: only patients whose case is finished; for those not
+   * (fully) presented, only the presentation questions actually answered count.
+   */
+  finish(endedEarly = false): ShiftResult {
+    const graded = this.casePatients.filter((p) => this.caseFinished(p));
+    const patients: PatientResult[] = graded.map((p) => {
       const c = cases[p.caseId!];
       const e = this.encounterFor(p)!;
+      const presentTotal = questionsFor(c, 'present').length;
+      const presentAnswered = e.data.present.results.length;
       return {
         patientId: p.id,
         name: p.name,
-        room: p.room,
+        place: p.place,
         caseId: c.id,
         caseTitle: c.title,
         caseCorrect: e.correctCount('case'),
         caseTotal: c.questions.length,
         presentCorrect: e.correctCount('present'),
-        presentTotal: questionsFor(c, 'present').length,
-        ces: caseScore(c, { case: e.data.case.results, present: e.data.present.results }).ces,
+        presentTotal: this.presented(p) ? presentTotal : presentAnswered,
+        ces: caseScore(
+          c,
+          { case: e.data.case.results, present: e.data.present.results },
+          this.presented(p) ? undefined : presentAnswered,
+        ).ces,
       };
     });
     const ces = patients.length ? Math.round(patients.reduce((s, p) => s + p.ces, 0) / patients.length) : 0;
-    this.result = { shiftId: this.info.id, patients, ces, grade: gradeFor(ces) };
+    this.result = {
+      shiftId: this.info.id,
+      patients,
+      ces,
+      grade: patients.length ? gradeFor(ces) : '',
+      endedEarly,
+      notFinished: this.casePatients.length - graded.length,
+    };
     return this.result;
   }
 }

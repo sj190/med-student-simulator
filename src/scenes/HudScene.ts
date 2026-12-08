@@ -46,6 +46,23 @@ export class HudScene extends Phaser.Scene {
     this.objective.setText(text).setVisible(text.length > 0);
   }
 
+  /** A big title in the middle of the screen that fades away (e.g. "Floor 4 · Surgery" on arrival). */
+  showBanner(text: string, accent: string): void {
+    const { width, height } = this.scale;
+    const color = Phaser.Display.Color.HexStringToColor(accent).color;
+    const label = this.add
+      .text(width / 2, height * 0.3, text, { fontFamily: 'monospace', fontSize: '20px', fontStyle: 'bold', color: '#f4f1de' })
+      .setOrigin(0.5);
+    const bg = this.add
+      .rectangle(width / 2, height * 0.3, label.width + 40, label.height + 16, 0x10141f, 0.92)
+      .setStrokeStyle(2, color);
+    const bar = this.add.rectangle(width / 2, height * 0.3 + label.height / 2 + 8, label.width + 40, 4, color);
+    const parts = [bg, bar, label];
+    parts.forEach((o) => o.setDepth(20).setAlpha(0));
+    this.tweens.add({ targets: parts, alpha: 1, duration: 250 });
+    this.tweens.add({ targets: parts, alpha: 0, delay: 1800, duration: 500, onComplete: () => parts.forEach((o) => o.destroy()) });
+  }
+
   /** Shows "SPACE: talk to ..." in the corner; pass '' to hide. Hidden while dialogue is open. */
   setPrompt(text: string): void {
     this.prompt.setText(text).setVisible(text.length > 0 && !this.dialogue.isOpen);

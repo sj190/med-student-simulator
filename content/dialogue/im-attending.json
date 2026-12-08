@@ -1,14 +1,24 @@
 {
-  "_help": "What the IM attending says. Each entry is a list of lines shown one at a time. {student} = player's title, {remaining} = rooms whose case isn't finished, {count} = number of patients, {name} = the patient being presented. Lines in (parentheses) are narration with no speaker.",
+  "_help": "What the IM attending says. Each entry is a list of lines shown one at a time. {student} = player's title, {patients} = e.g. '3 patients', {remaining} = rooms whose case isn't finished, {name} = the patient being presented, {done} = patients finished so far. Lines in (parentheses) are narration with no speaker. 'greeting' is the first meeting; 'shiftStart' follows whenever a shift starts; 'newShiftAsk' is asked when no shift is running.",
   "greeting": [
     "Good morning, {student}! I'm Dr. Hale, your attending on the Internal Medicine floor this week.",
     "This is the workroom. Grab a desk whenever you need one; the coffee is terrible but free.",
-    "We have {count} new admissions today. Head out the door and follow the teal line down the hallway to Rooms 1 to 3.",
-    "See each patient and work through their case.",
-    "Each time you finish with a patient, come back here and present them to me. I'll have a few questions for you."
+    "The break room is next door, and the elevator beside it goes to the other floors.",
+    "See each patient and work through their case. Each time you finish with a patient, come back here and present them to me. I'll have a few questions for you.",
+    "A full shift is long. If you need to stop, talk to me and you can end the shift early. I'll grade the patients you finished."
+  ],
+  "shiftStart": [
+    "You have {patients} today: {remaining}.",
+    "Follow the teal line down the hallway. Their rooms are marked with a !"
+  ],
+  "noCases": [
+    "There are no patients ready for you on this floor yet. Check back in a future update."
+  ],
+  "newShiftAsk": [
+    "Ready to start a shift?"
   ],
   "reminder": [
-    "You still need to see {remaining}. Follow the teal line down the hallway.",
+    "You still need to see {remaining}.",
     "When you finish with a patient, come back here and present them to me."
   ],
   "presentAsk": [
@@ -24,6 +34,18 @@
     "That's every patient on the list. Let's go over how the shift went."
   ],
   "summaryAgain": [
-    "Here's how your shift went."
+    "Here's how your last shift went."
+  ],
+  "endEarlyConfirm": [
+    "If you stop now, I'll grade you on the {done} you've finished. Patients you haven't finished won't count. End the shift?"
+  ],
+  "endEarlyNone": [
+    "You haven't finished any patients yet, so there's nothing to grade. End the shift anyway?"
+  ],
+  "endedEarly": [
+    "All right. Let's go over the patients you finished."
+  ],
+  "endedEarlyNone": [
+    "All right. The team will take it from here."
   ]
 }

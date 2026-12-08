@@ -1,41 +1,54 @@
 import * as Phaser from 'phaser';
 import {
   attendingDialogue,
+  countText,
   fill,
+  floors,
   playerAppearance,
   settings,
-  shifts,
   toAppearance,
   ui,
   type AttendingDialogue,
   type Facing,
+  type FloorInfo,
   type PatientInfo,
-  type ShiftInfo,
 } from '../content';
 import { buildAlertTexture, buildPatientInBedTexture } from '../art/characterArt';
 import { Character } from '../entities/Character';
 import { Player } from '../entities/Player';
+import { drawShift, poolFor, type Bed } from '../systems/casePool';
 import { Controls, OPPOSITE } from '../systems/Controls';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
 import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
+import { floorProgress, progress, type FloorProgress } from '../systems/progress';
 import { ShiftState } from '../systems/ShiftState';
+import type { ElevatorSceneData } from './ElevatorScene';
 import type { HudScene } from './HudScene';
 import type { SummarySceneData } from './SummaryScene';
 
 export interface FloorSceneData {
-  /** Shift file id (content/shifts/<id>.json); defaults to settings.startShift. */
-  shiftId?: string;
+  /** Floor id (content/floors/<id>.json); defaults to settings.startFloor. */
+  floorId?: string;
+  /** Where the player appears: the map's "start" spawn (new game) or in front of the elevator. */
+  arrival?: 'start' | 'elevator';
 }
 
-/** Someone the player can talk to by facing them and pressing Space/Enter. */
+/** Someone or something the player can use by facing it and pressing Space/Enter. */
 interface Interactable {
-  name: string;
   tiles: { x: number; y: number }[];
-  alert: Phaser.GameObjects.Image;
+  /** "SPACE: talk to Dr. Hale" */
+  prompt: string;
+  alert?: Phaser.GameObjects.Image;
   /** True while the player should come and talk to them (shows the "!" marker). */
   wantsVisit: () => boolean;
-  talk: () => Promise<void>;
+  use: () => Promise<void>;
+}
+
+/** A patient lying in a bed during a shift (removed when the shift ends). */
+interface BedPatient {
+  image: Phaser.GameObjects.Image;
+  interactable: Interactable;
 }
 
 const FACINGS: Facing[] = ['down', 'up', 'left', 'right'];
@@ -51,20 +64,24 @@ function toLines(texts: string[], speaker: string, values: Record<string, string
 }
 
 /**
- * A hospital floor during one shift: walk around, see the patients, present them to the attending,
- * get the shift summary. Everything specific (map, attending, their lines, patients) comes from the
- * shift file, so another floor reuses this scene with a different shift id.
+ * Any hospital floor: walk around, check in with the attending to start a shift (10 patients drawn
+ * from the floor's case pool), see the patients, present them, get the shift summary, ride the
+ * elevator. Everything specific (map, attending, lines, case pool) comes from content/floors/<id>.json,
+ * so every floor uses this one scene.
  */
 export class FloorScene extends Phaser.Scene {
-  private shift!: ShiftInfo;
+  private floor!: FloorInfo;
+  private arrival: 'start' | 'elevator' = 'start';
   private lines!: AttendingDialogue;
   private grid!: GridMap;
   private player!: Player;
   private controls!: Controls;
   private hud!: HudScene;
-  private state!: ShiftState;
   private interactables: Interactable[] = [];
+  private beds: (Bed & { spawn: SpawnObject })[] = [];
+  private bedPatients: BedPatient[] = [];
   private busy = false;
+  private bannerShown = false;
   /** How far (world px) the camera may currently go below the map; grows while dialogue is open. */
   private extraBelow = 0;
 
@@ -72,48 +89,67 @@ export class FloorScene extends Phaser.Scene {
     super('Floor');
   }
 
+  private get fp(): FloorProgress {
+    return floorProgress(this.floor.id);
+  }
+
+  /** The shift running on this floor (undefined if none, or if the last one is over). */
+  private get shift(): ShiftState | undefined {
+    const s = this.fp.shift;
+    return s && !s.over ? s : undefined;
+  }
+
   init(data: FloorSceneData): void {
-    const id = data?.shiftId ?? settings.startShift;
-    const s = shifts[id];
-    if (!s) throw new Error(`Shift "${id}" not found in content/shifts/`);
-    this.shift = s;
-    this.lines = attendingDialogue(s);
+    const id = data?.floorId ?? settings.startFloor;
+    const f = floors[id];
+    if (!f) throw new Error(`Floor "${id}" not found in content/floors/`);
+    this.floor = f;
+    this.arrival = data?.arrival ?? 'start';
+    this.lines = attendingDialogue(f);
   }
 
   preload(): void {
-    this.load.tilemapTiledJSON(this.shift.floor, `assets/maps/${this.shift.floor}.tmj`);
-    // texture keys = tileset names inside the map
-    this.load.image('hospital-structure', 'assets/tiles/hospital-structure.png');
-    this.load.image('hospital-props', 'assets/tiles/hospital-props.png');
+    const key = this.floor.map;
+    // Each tileset named in the map is loaded from public/assets/tiles/<name>.png (key = its name).
+    const loadTilesets = () => {
+      const data = this.cache.tilemap.get(key)?.data as { tilesets?: { name: string }[] } | undefined;
+      for (const ts of data?.tilesets ?? []) {
+        if (!this.textures.exists(ts.name)) this.load.image(ts.name, `assets/tiles/${ts.name}.png`);
+      }
+    };
+    if (this.cache.tilemap.exists(key)) loadTilesets();
+    else {
+      this.load.once(`filecomplete-tilemapJSON-${key}`, loadTilesets);
+      this.load.tilemapTiledJSON(key, `assets/maps/${key}.tmj`);
+    }
   }
 
   create(): void {
     this.interactables = [];
+    this.bedPatients = [];
     this.busy = false;
-    this.state = new ShiftState(this.shift);
+    this.bannerShown = false;
     this.controls = new Controls(this);
-    this.grid = new GridMap(this, this.shift.floor);
+    this.grid = new GridMap(this, this.floor.map);
     this.grid.addLabels(this, 'Labels');
     buildAlertTexture(this, 'alert');
 
     const spawns = this.grid.objects('Spawns');
-    const playerSpawn = spawns.find((s) => s.type === 'player');
-    if (!playerSpawn) throw new Error('Map has no player spawn');
-    this.player = new Player(
-      this,
-      playerAppearance,
-      playerSpawn.tileX,
-      playerSpawn.tileY,
-      asFacing(playerSpawn.props.facing, 'up'),
-    );
+    const spawnName = this.arrival === 'elevator' ? 'elevator' : 'start';
+    const playerSpawn =
+      spawns.find((s) => s.type === 'player' && s.name === spawnName) ?? spawns.find((s) => s.type === 'player');
+    if (!playerSpawn) throw new Error(`Map ${this.floor.map} has no player spawn`);
+    this.player = new Player(this, playerAppearance, playerSpawn.tileX, playerSpawn.tileY, asFacing(playerSpawn.props.facing, 'up'));
 
+    this.beds = spawns
+      .filter((s) => s.type === 'bed')
+      .map((s) => ({ spawn: s, bed: Number(s.props.bed), place: String(s.props.place ?? `Bed ${s.props.bed}`) }))
+      .sort((a, b) => a.bed - b.bed);
     for (const s of spawns) {
-      if (s.type === 'npc' && s.props.npcId === this.shift.attending.id) this.addAttending(s);
-      if (s.type === 'bed') {
-        const patient = this.state.patientInRoom(Number(s.props.room));
-        if (patient) this.addPatient(s, patient);
-      }
+      if (s.type === 'npc' && s.props.npcId === this.floor.attending.id) this.addAttending(s);
+      if (s.type === 'elevator') this.addElevator(s);
     }
+    this.fillBeds();
 
     const cam = this.cameras.main;
     cam.setZoom(settings.cameraZoom);
@@ -122,7 +158,7 @@ export class FloorScene extends Phaser.Scene {
     cam.startFollow(this.player.sprite, true);
     cam.fadeIn(300, 0, 0, 0);
 
-    this.scene.launch('Hud', { controlsHint: ui.controlsHint });
+    this.scene.launch('Hud', { controlsHint: this.arrival === 'start' ? ui.controlsHint : undefined });
     this.hud = this.scene.get('Hud') as HudScene;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop('Hud'));
   }
@@ -130,6 +166,11 @@ export class FloorScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     const confirm = this.controls.confirmPressed();
     if (!this.hud.dialogue) return; // HUD starts one frame later
+    if (!this.bannerShown) {
+      this.bannerShown = true;
+      this.hud.dialogue.setChoiceHint(ui.choiceHint);
+      this.hud.showBanner(fill(ui.floorBanner, { level: this.floor.level, name: this.floor.name }), this.floor.accent);
+    }
     this.refreshMarkers();
     this.fitCamera(delta);
 
@@ -147,11 +188,11 @@ export class FloorScene extends Phaser.Scene {
     }
 
     const target = this.facedInteractable();
-    this.hud.setPrompt(target ? fill(ui.talkPrompt, { name: target.name }) : '');
+    this.hud.setPrompt(target ? target.prompt : '');
     if (target && confirm) {
       this.busy = true;
       target
-        .talk()
+        .use()
         .catch((err) => console.error(err))
         .finally(() => (this.busy = false));
     }
@@ -184,18 +225,31 @@ export class FloorScene extends Phaser.Scene {
     return img;
   }
 
+  private tilesOf(s: SpawnObject): { x: number; y: number }[] {
+    const tiles: { x: number; y: number }[] = [];
+    for (let dy = 0; dy < s.tileH; dy++) for (let dx = 0; dx < s.tileW; dx++) tiles.push({ x: s.tileX + dx, y: s.tileY + dy });
+    return tiles;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Attending
+  // ---------------------------------------------------------------------------------------------
+
   private addAttending(s: SpawnObject): void {
-    const info = this.shift.attending;
+    const info = this.floor.attending;
     const homeFacing = asFacing(s.props.facing, 'down');
-    const npc = new Character(this, `char-${info.id}`, toAppearance(info.appearance), s.tileX, s.tileY, homeFacing);
+    const npc = new Character(this, `char-${this.floor.id}-${info.id}`, toAppearance(info.appearance), s.tileX, s.tileY, homeFacing);
     this.grid.occupy(s.tileX, s.tileY);
     this.interactables.push({
-      name: info.shortName,
       tiles: [{ x: s.tileX, y: s.tileY }],
+      prompt: fill(ui.talkPrompt, { name: info.shortName }),
       alert: this.makeAlert(npc.sprite.x, npc.sprite.y - 20),
-      wantsVisit: () =>
-        !this.state.assigned || this.state.readyToPresent.length > 0 || (this.state.allPresented && !this.state.result),
-      talk: async () => {
+      wantsVisit: () => {
+        const shift = this.shift;
+        if (shift) return shift.readyToPresent.length > 0;
+        return !this.fp.met || poolFor(this.floor).length > 0;
+      },
+      use: async () => {
         npc.face(OPPOSITE[this.player.facing]);
         await this.talkToAttending();
         npc.face(homeFacing);
@@ -203,120 +257,239 @@ export class FloorScene extends Phaser.Scene {
     });
   }
 
+  private say(texts: string[], extra: Record<string, string | number> = {}): Promise<void> {
+    return this.hud.dialogue.show(toLines(texts, this.floor.attending.shortName, this.values(extra)));
+  }
+
+  private ask(texts: string[], options: string[], cancel: number, extra: Record<string, string | number> = {}): Promise<number> {
+    return this.hud.dialogue.choose(toLines(texts, this.floor.attending.shortName, this.values(extra)), options, cancel);
+  }
+
+  private values(extra: Record<string, string | number>): Record<string, string | number> {
+    const shift = this.shift;
+    return {
+      student: ui.studentTitle,
+      patients: countText(shift?.casePatients.length ?? 0, ui.patient, ui.patients),
+      remaining: shift?.remainingText() ?? '',
+      done: countText(shift?.finishedCount ?? 0, ui.patient, ui.patients),
+      ...extra,
+    };
+  }
+
   /** What happens when the player talks to the attending, depending on how far the shift is. */
   private async talkToAttending(): Promise<void> {
-    const { state, lines } = this;
-    const info = this.shift.attending;
-    const say = (texts: string[], extra: Record<string, string | number> = {}) =>
-      this.hud.dialogue.show(
-        toLines(texts, info.shortName, {
-          student: ui.studentTitle,
-          count: state.patients.length,
-          remaining: state.remainingRoomsText(),
-          ...extra,
-        }),
-      );
+    const { lines, fp } = this;
+    const shift = this.shift;
+    const c = ui.choices;
 
-    if (!state.assigned) {
-      await say(lines.greeting);
-      state.assigned = true;
+    if (!shift) {
+      if (!fp.met) {
+        await this.say(lines.greeting);
+        fp.met = true;
+        await this.startShift();
+        return;
+      }
+      if (poolFor(this.floor).length === 0) {
+        await this.say(lines.noCases);
+        return;
+      }
+      const last = fp.shift?.result ? fp.shift : undefined;
+      const options = last ? [c.newShift, c.lastSummary, c.notNow] : [c.newShift, c.notNow];
+      const pick = await this.ask(lines.newShiftAsk, options, options.length - 1);
+      if (pick === 0) await this.startShift();
+      else if (last && pick === 1) {
+        await this.say(lines.summaryAgain);
+        await this.showSummary(last);
+      }
       return;
     }
-    const next = state.readyToPresent[0];
+
+    const next = shift.readyToPresent[0];
     if (next) {
-      const enc = state.encounterFor(next)!;
+      const enc = shift.encounterFor(next)!;
       const started = enc.data.present.results.length > 0;
-      await say(started ? lines.presentResume : lines.presentAsk, { name: next.name });
+      const options = [fill(c.present, { name: next.name }), c.endEarly, c.notNow];
+      const pick = await this.ask(started ? lines.presentResume : lines.presentAsk, options, 2, { name: next.name });
+      if (pick === 1) {
+        await this.offerEndEarly(shift);
+        return;
+      }
+      if (pick !== 0) return;
       await startEncounter({
         scene: this,
         dialogue: this.hud.dialogue,
         patient: next,
-        attending: info,
+        attending: this.floor.attending,
         state: enc,
         track: 'present',
       });
-      if (!state.presented(next)) return; // stepped away mid-presentation; pick up next time
-      await say(lines.afterPresent, { name: next.name });
-      if (state.allPresented) {
-        await say(lines.allPresented);
-        await this.showSummary();
+      if (!shift.presented(next)) return; // stepped away mid-presentation; pick up next time
+      await this.say(lines.afterPresent, { name: next.name });
+      if (shift.allPresented) {
+        await this.say(lines.allPresented);
+        this.endShift(false);
+        await this.showSummary(shift);
       }
       return;
     }
-    if (state.allPresented) {
-      await say(lines.summaryAgain);
-      await this.showSummary();
-      return;
-    }
-    await say(lines.reminder);
+
+    // nothing to present yet: remind, and offer to end the shift early
+    const pick = await this.ask(lines.reminder, [c.keepWorking, c.endEarly], 0);
+    if (pick === 1) await this.offerEndEarly(shift);
   }
 
-  /** End-of-shift summary (CES per patient, shift CES, grade). Kept in memory in the shift state. */
-  private async showSummary(): Promise<void> {
-    const result = this.state.computeResult();
-    const data: Omit<SummarySceneData, 'onClose'> = { shift: this.shift, result };
+  /** "End the shift?" with the attending's confirmation; grades the patients finished so far. */
+  private async offerEndEarly(shift: ShiftState): Promise<void> {
+    const { lines } = this;
+    const c = ui.choices;
+    const done = shift.finishedCount;
+    const confirm = await this.ask(done ? lines.endEarlyConfirm : lines.endEarlyNone, [c.confirmEnd, c.cancelEnd], 1);
+    if (confirm !== 0) return;
+    this.endShift(true);
+    if (done) {
+      await this.say(lines.endedEarly);
+      await this.showSummary(shift);
+    } else {
+      await this.say(lines.endedEarlyNone);
+    }
+  }
+
+  /** Draws 10 patients from the floor's case pool into the beds and tells the student about them. */
+  private async startShift(): Promise<void> {
+    if (poolFor(this.floor).length === 0) {
+      await this.say(this.lines.noCases);
+      return;
+    }
+    const fp = this.fp;
+    fp.shiftsStarted++;
+    const info = drawShift(this.floor, this.beds, progress.history, fp.shiftsStarted);
+    fp.shift = new ShiftState(info);
+    this.fillBeds();
+    await this.say(this.lines.shiftStart);
+  }
+
+  /** Ends the shift (works out the result) and empties the beds. */
+  private endShift(early: boolean): void {
+    const shift = this.shift;
+    if (!shift) return;
+    this.fp.results.push(shift.finish(early));
+    this.fillBeds();
+  }
+
+  /** Shift summary (CES per patient, shift CES, grade). */
+  private async showSummary(shift: ShiftState): Promise<void> {
+    if (!shift.result) return;
+    const data: Omit<SummarySceneData, 'onClose'> = { shift: shift.info, result: shift.result };
     await runOverScene(this, 'Summary', data);
   }
 
-  private addPatient(s: SpawnObject, patient: PatientInfo): void {
-    const key = `patient-${patient.id}`;
-    buildPatientInBedTexture(this, key, toAppearance(patient.appearance));
-    const x = s.tileX * TILE + TILE / 2;
-    const y = s.tileY * TILE;
-    this.add.image(x, y, key).setOrigin(0.5, 0).setDepth(y + s.tileH * TILE);
+  // ---------------------------------------------------------------------------------------------
+  // Elevator
+  // ---------------------------------------------------------------------------------------------
 
-    const tiles: { x: number; y: number }[] = [];
-    for (let dy = 0; dy < s.tileH; dy++) for (let dx = 0; dx < s.tileW; dx++) tiles.push({ x: s.tileX + dx, y: s.tileY + dy });
-
+  private addElevator(s: SpawnObject): void {
     this.interactables.push({
-      name: patient.name,
-      tiles,
-      alert: this.makeAlert(x, y + 2),
-      wantsVisit: () => this.state.assigned && !this.state.caseFinished(patient),
-      talk: async () => {
-        const values = { name: patient.name, attending: this.shift.attending.shortName };
-        const encounter = {
-          scene: this,
-          dialogue: this.hud.dialogue,
-          patient,
-          attending: this.shift.attending,
-          state: this.state.encounterFor(patient),
-        };
-        if (!this.state.assigned) {
-          await this.hud.dialogue.show(toLines(ui.patientBeforeAssigned, patient.name, values));
-        } else if (!this.state.hasSeen(patient.id)) {
-          await this.hud.dialogue.show(toLines([patient.greeting], patient.name, values));
-          await startEncounter(encounter);
-          this.state.markSeen(patient.id);
-        } else if (encounter.state) {
-          // patients with a case: reopen the chart where the player left off
-          await startEncounter(encounter);
-        } else {
-          await this.hud.dialogue.show(toLines([patient.afterEncounter], patient.name, values));
-        }
+      tiles: this.tilesOf(s),
+      prompt: ui.elevatorPrompt,
+      wantsVisit: () => false,
+      use: async () => {
+        const result: ElevatorSceneData['result'] = {};
+        const data: Omit<ElevatorSceneData, 'onClose'> = { currentFloorId: this.floor.id, result };
+        await runOverScene(this, 'Elevator', data);
+        if (!result.floorId) return;
+        const cam = this.cameras.main;
+        cam.resetFX();
+        cam.fadeOut(1, 16, 20, 31);
+        const next: FloorSceneData = { floorId: result.floorId, arrival: 'elevator' };
+        this.scene.restart(next);
       },
     });
   }
 
+  // ---------------------------------------------------------------------------------------------
+  // Patients
+  // ---------------------------------------------------------------------------------------------
+
+  /**
+   * Puts the shift's patients in their beds (or empties the beds when no shift is running). A floor with
+   * no cases at all shows "case coming soon" patients so it doesn't look empty.
+   */
+  private fillBeds(): void {
+    for (const bp of this.bedPatients) {
+      bp.image.destroy();
+      bp.interactable.alert?.destroy();
+      this.interactables = this.interactables.filter((it) => it !== bp.interactable);
+    }
+    this.bedPatients = [];
+    const shift = this.shift;
+    let patients: PatientInfo[] = [];
+    if (shift) patients = shift.patients;
+    else if (poolFor(this.floor).length === 0) patients = drawShift(this.floor, this.beds, progress.history, 0).patients;
+    for (const p of patients) {
+      const bed = this.beds.find((b) => b.bed === p.bed);
+      if (bed) this.addPatient(bed.spawn, p, shift);
+    }
+  }
+
+  private addPatient(s: SpawnObject, patient: PatientInfo, shift: ShiftState | undefined): void {
+    const key = `patient-${patient.id}`;
+    buildPatientInBedTexture(this, key, toAppearance(patient.appearance));
+    const x = s.tileX * TILE + TILE / 2;
+    const y = s.tileY * TILE;
+    const image = this.add.image(x, y, key).setOrigin(0.5, 0).setDepth(y + s.tileH * TILE);
+
+    const interactable: Interactable = {
+      tiles: this.tilesOf(s),
+      prompt: fill(ui.talkPrompt, { name: patient.name }),
+      alert: this.makeAlert(x, y + 2),
+      wantsVisit: () => !!shift && !shift.over && !!patient.caseId && !shift.caseFinished(patient),
+      use: async () => {
+        const values = { name: patient.name, attending: this.floor.attending.shortName };
+        const encounter = {
+          scene: this,
+          dialogue: this.hud.dialogue,
+          patient,
+          attending: this.floor.attending,
+          state: shift?.encounterFor(patient),
+        };
+        const firstTalk = !shift || !shift.hasSeen(patient.id);
+        if (firstTalk) await this.hud.dialogue.show(toLines([patient.greeting], patient.name, values));
+        if (shift && patient.caseId) progress.history.markSeen(patient.caseId);
+        shift?.markSeen(patient.id);
+        await startEncounter(encounter); // patients without a case show the "case coming soon" note
+      },
+    };
+    this.interactables.push(interactable);
+    this.bedPatients.push({ image, interactable });
+  }
+
   /** "!" over whoever the player should talk to next, plus the objective text in the corner. */
   private refreshMarkers(): void {
-    const { state } = this;
-    const attending = this.shift.attending.shortName;
+    const attending = this.floor.attending.shortName;
     for (const it of this.interactables) {
+      if (!it.alert) continue;
       const show = it.wantsVisit();
       if (it.alert.visible !== show) it.alert.setVisible(show);
     }
+    const shift = this.shift;
     let objective: string;
-    if (!state.assigned) objective = fill(ui.objectiveStart, { attending });
-    else if (state.result) objective = fill(ui.objectiveShiftDone, { ces: state.result.ces, grade: state.result.grade });
-    else if (state.allPresented) objective = fill(ui.objectiveSummary, { attending });
-    else if (state.allFinished) objective = fill(ui.objectiveDone, { attending });
-    else {
-      const total = state.patients.length;
-      objective = fill(ui.objective, { seen: state.finishedCount, presented: state.presentedCount, total });
-      const ready = state.readyToPresent[0];
+    if (shift) {
+      if (shift.allFinished) objective = fill(ui.objectiveDone, { attending });
+      else {
+        const total = shift.casePatients.length;
+        objective = fill(ui.objective, { seen: shift.finishedCount, presented: shift.presentedCount, total });
+      }
+      const ready = shift.readyToPresent[0];
       if (ready) objective += `\n${fill(ui.objectivePresent, { name: ready.name, attending })}`;
+    } else if (!this.fp.met) objective = fill(ui.objectiveStart, { attending });
+    else if (poolFor(this.floor).length === 0) objective = ui.objectiveNoCases;
+    else {
+      const r = this.fp.shift?.result;
+      objective = '';
+      if (r) objective = r.patients.length ? fill(ui.objectiveShiftDone, { ces: r.ces, grade: r.grade }) : ui.objectiveShiftEnded;
+      objective += `${objective ? '\n' : ''}${fill(ui.objectiveNoShift, { attending })}`;
     }
-    this.hud.setObjective(objective);
+    const header = fill(ui.floorHeader, { name: this.floor.name, level: this.floor.level });
+    this.hud.setObjective(`${header}\n${objective}`);
   }
 }

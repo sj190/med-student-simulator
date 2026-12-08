@@ -52,11 +52,21 @@ export interface CaseScore {
   ces: number;
 }
 
-/** CES for one patient from the recorded results of both tracks. */
-export function caseScore(c: CaseFile, results: { case: QuestionResult[]; present: QuestionResult[] }): CaseScore {
+/**
+ * CES for one patient from the recorded results of both tracks.
+ * `presentCount`: count only the first N presentation questions as possible (used when a shift ends
+ * early before the patient was fully presented); default = all of them.
+ */
+export function caseScore(
+  c: CaseFile,
+  results: { case: QuestionResult[]; present: QuestionResult[] },
+  presentCount?: number,
+): CaseScore {
   const sum = (rs: QuestionResult[]) => rs.reduce((s, r) => s + r.points, 0);
   const caseMax = c.questions.reduce((s, q) => s + maxPoints(q, 'case'), 0);
-  const presentMax = questionsFor(c, 'present').reduce((s, q) => s + maxPoints(q, 'present'), 0);
+  const presentMax = questionsFor(c, 'present')
+    .slice(0, presentCount ?? Infinity)
+    .reduce((s, q) => s + maxPoints(q, 'present'), 0);
   const possible = caseMax + (scoring.presentation.asBonus ? 0 : presentMax);
   const earned = sum(results.case) + sum(results.present);
   const ces = possible > 0 ? Math.max(0, Math.min(100, Math.round((earned / possible) * 100))) : 0;
