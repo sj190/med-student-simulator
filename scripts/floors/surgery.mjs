@@ -387,4 +387,15 @@ for (const r of south) f.label(`Room ${r.room}`, r.door - 2, 15);
 f.label('Utility', utility.door, 15, 4);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 23, 8);
 
+// ---- People who work here and things to look at (content/dialogue/surgery-world.json) ---------
+f.person(5, 18, 'charge-nurse', { facing: 'up', counter: true });
+f.person(18, 7, 'or-nurse', { facing: 'right', walk: [6, 0] });
+f.person(17, 4, 'scrub-tech', { facing: 'up' });
+f.person(12, 12, 'resident', { facing: 'right', walk: [20, 0] });
+f.person(8, 13, 'student', { facing: 'up' });
+f.person(16, 20, 'visitor', { facing: 'up' });
+f.look(9, 2, 'or-board', { w: 3 });
+f.look(18, 2, 'or-doors', { w: 2 });
+f.look(22, 2, 'or-doors', { w: 2 });
+
 f.write();

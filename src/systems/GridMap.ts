@@ -34,7 +34,8 @@ export class GridMap {
     this.map.layers.forEach((data, i) => {
       const layer = this.map.createLayer(data.name, tilesets, 0, 0) as Phaser.Tilemaps.TilemapLayer | null;
       if (!layer) return;
-      layer.setDepth(i - 100); // tile layers sit under characters
+      // tile layers sit under characters, except "Above" (tree tops, lamp heads, archways) which is drawn over them
+      layer.setDepth(data.name === 'Above' ? 8000 : i - 100);
       layer.setCollisionByProperty({ collides: true });
       this.layers.push(layer);
     });

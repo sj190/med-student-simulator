@@ -662,4 +662,15 @@ for (const r of rooms) f.label(`Room ${r.room}`, r.x0 + 3, 17, 4);
 f.label('Supply', (supply.x0 + supply.x1 + 1) / 2, 17, 3.5);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 25, 8);
 
+// ---- People who work here and things to look at (content/dialogue/neuro-world.json) ------------
+f.person(3, 19, 'charge-nurse', { facing: 'up', counter: true });
+f.person(22, 7, 'stroke-nurse', { facing: 'right', walk: [6, 0] });
+f.person(38, 5, 'eeg-tech', { facing: 'left' });
+f.person(50, 8, 'physio', { facing: 'down', wander: 2 });
+f.person(47, 13, 'rehab-patient', { facing: 'right', walk: [6, 0] });
+f.person(20, 14, 'resident', { facing: 'right', walk: [16, 0] });
+f.person(8, 6, 'student', { facing: 'up' });
+f.look(36, 3, 'eeg-machine');
+f.look(22, 2, 'stroke-board', { w: 2 });
+
 f.write();

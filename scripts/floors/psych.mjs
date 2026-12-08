@@ -776,4 +776,13 @@ f.label('Comfort Room', 4, 24, 6);
 for (const r of south) f.label(`Room ${r.room}`, r.x0 + 2.5, 24, 5);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 24, 8);
 
+// ---- People who work here and things to look at (content/dialogue/psych-world.json) ------------
+f.person(23, 18, 'charge-nurse', { facing: 'up', counter: true });
+f.person(24, 7, 'rec-therapist', { facing: 'down', wander: 2 });
+f.person(35, 5, 'group-leader', { facing: 'right' });
+f.person(35, 13, 'tech', { facing: 'right', walk: [20, 0] });
+f.person(8, 13, 'resident', { facing: 'down', walk: [0, 2] });
+f.person(13, 6, 'student', { facing: 'up' });
+f.look(37, 2, 'group-board', { w: 3 });
+
 f.write();

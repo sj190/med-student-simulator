@@ -1,0 +1,91 @@
+{
+  "_help": "People in the lobby and things you can look at. people: each id matches a spot in the map (scripts/floors/lobby.mjs). 'name' is shown over their line; 'look' is how they look (same fields as a patient: skin, hair {style: short/long/bun/buzz, color}, shirt, pants, shoes, coat: none/short/long); 'lines' are said one per talk, in turn. things: what the game says when you look at something. {floors} = the list of floors in the elevator.",
+  "people": {
+    "receptionist": {
+      "name": "Grace (Information)",
+      "look": { "skin": "#8d5524", "hair": { "style": "bun", "color": "#2b1b10" }, "shirt": "#2d4a6b", "pants": "#2d3e50" },
+      "lines": [
+        "Good morning. The elevators are straight ahead; pick your floor inside.",
+        "The floor directory is on the wall next to the elevators.",
+        "Visiting hours run until eight in the evening."
+      ]
+    },
+    "volunteer": {
+      "name": "Hal (Volunteer)",
+      "look": { "skin": "#f1c27d", "hair": { "style": "short", "color": "#d8d8d8" }, "shirt": "#b5577a", "pants": "#4a4a52" },
+      "lines": [
+        "I help visitors find their way around the hospital.",
+        "Wheelchairs are by the main doors if anyone needs one."
+      ]
+    },
+    "security": {
+      "name": "Officer Lee",
+      "look": { "skin": "#e0ac69", "hair": { "style": "buzz", "color": "#1b1b1b" }, "shirt": "#2a313d", "pants": "#1f2633" },
+      "lines": [
+        "Good morning. Keep your badge where people can see it.",
+        "The main doors lead out to the campus."
+      ]
+    },
+    "barista": {
+      "name": "Sam (Café)",
+      "look": { "skin": "#c68642", "hair": { "style": "short", "color": "#3b2416" }, "shirt": "#7a5236", "pants": "#2b2b2f" },
+      "lines": [
+        "Coffee, tea, soup and sandwiches. What can I get you?",
+        "The café stays open until the evening shift change."
+      ]
+    },
+    "gift-cashier": {
+      "name": "Rosa (Gift Shop)",
+      "look": { "skin": "#d9a066", "hair": { "style": "long", "color": "#5a3a22" }, "shirt": "#e07aa0", "pants": "#3b4455" },
+      "lines": [
+        "Welcome in. Flowers and cards are by the window.",
+        "We can deliver flowers to any floor."
+      ]
+    },
+    "gift-visitor": {
+      "name": "Visitor",
+      "look": { "skin": "#f1c27d", "hair": { "style": "long", "color": "#c9a24a" }, "shirt": "#62b06f", "pants": "#4a7fb0" },
+      "lines": ["I'm picking out flowers for my grandmother."]
+    },
+    "family-waiting": {
+      "name": "Visitor",
+      "look": { "skin": "#8d5524", "hair": { "style": "short", "color": "#1b1b1b" }, "shirt": "#e9c46a", "pants": "#2d3e50" },
+      "lines": ["We're waiting for my father's test results."]
+    },
+    "visitor-waiting": {
+      "name": "Visitor",
+      "look": { "skin": "#ffdbac", "hair": { "style": "bun", "color": "#8a5a3a" }, "shirt": "#7a4fa0", "pants": "#2d3e50" },
+      "lines": ["Internal Medicine is on floor 5, isn't it? I'll check the directory."]
+    },
+    "student-cafe": {
+      "name": "Jordan (MS3)",
+      "look": { "skin": "#e0ac69", "hair": { "style": "short", "color": "#4a2f1d" }, "shirt": "#4a9a8c", "pants": "#4a9a8c", "coat": "short" },
+      "lines": [
+        "I have a surgery shift on floor 4 this afternoon.",
+        "Get a coffee before you go up. Shifts are long."
+      ]
+    },
+    "resident-cafe": {
+      "name": "Dr. Baptiste (Resident)",
+      "look": { "skin": "#5c3a21", "hair": { "style": "short", "color": "#141414" }, "shirt": "#3f6fb5", "pants": "#3f6fb5", "coat": "long" },
+      "lines": [
+        "Pediatrics is on floor 2 if you're looking for it.",
+        "Present your patients clearly and in order. It makes rounds faster."
+      ]
+    },
+    "resident-elevator": {
+      "name": "Dr. Osei (Resident)",
+      "look": { "skin": "#8d5524", "hair": { "style": "buzz", "color": "#1b1b1b" }, "shirt": "#2f7f7a", "pants": "#2f7f7a", "coat": "long" },
+      "lines": [
+        "Morning. I'm headed up to Neurology.",
+        "The elevators get busy at shift change."
+      ]
+    }
+  },
+  "things": {
+    "directory": ["Floor directory:", "{floors}"],
+    "gift-window": ["Flowers, balloons, cards and small gifts in the window."],
+    "cafe-menu": ["Coffee, tea, soup of the day, sandwiches and fruit."],
+    "campus-map": ["Campus map: the School of Medicine to the west, the hospital in the middle and the library to the east. The main doors lead outside."]
+  }
+}

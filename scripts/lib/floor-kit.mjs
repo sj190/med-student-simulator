@@ -33,12 +33,13 @@ const P_INDEX = index(PROPS);
  * @param {number} o.H       height in tiles
  * @param {Array}  [o.tiles] this floor's own tiles: [[name, blocks], ...] (append only once a map uses them)
  * @param {object} [o.art]   drawing functions for o.tiles (see scripts/lib/pixels.mjs)
+ * @param {string} [o.kind]  'ward' (attending, 10 beds, shifts) or 'public' (lobby, campus: no beds)
  */
-export function createFloor({ id, W, H, tiles = [], art = {} }) {
+export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
   const own = index(tiles);
   const sheetName = `${id}-props`;
   const grid = () => Array.from({ length: H }, () => new Array(W).fill(0));
-  const L = { floor: grid(), shade: grid(), walls: grid(), decor: grid() };
+  const L = { floor: grid(), shade: grid(), walls: grid(), decor: grid(), above: grid() };
 
   const S = (name) => {
     if (!S_INDEX.has(name)) throw new Error(`Unknown structure tile "${name}"`);
@@ -67,7 +68,7 @@ export function createFloor({ id, W, H, tiles = [], art = {} }) {
   const labels = [];
   let nextId = 1;
   const propList = (props) =>
-    Object.entries(props).map(([k, v]) => ({ name: k, type: typeof v === 'number' ? 'int' : 'string', value: v }));
+    Object.entries(props).map(([k, v]) => ({ name: k, type: typeof v === 'number' ? 'int' : typeof v === 'boolean' ? 'bool' : 'string', value: v }));
   const obj = (name, type, x, y, w, h, props = {}) => {
     spawns.push({ id: nextId++, name, type, x: x * T, y: y * T, width: w * T, height: h * T, rotation: 0, visible: true, properties: propList(props) });
   };
@@ -112,7 +113,7 @@ export function createFloor({ id, W, H, tiles = [], art = {} }) {
      * faceY+1. Adds the call button at x+2 (lower row), the sign at x-1 (upper row), the elevator object
      * and the arrival spawn on the tile below the left door. The tile row faceY+2 must be walkable floor.
      */
-    elevator(x, faceY, { sign = true, call = true } = {}) {
+    elevator(x, faceY, { sign = true, call = true, arrival = true } = {}) {
       put('walls', x, faceY, 'elevator-upper-l');
       put('walls', x + 1, faceY, 'elevator-upper-r');
       put('walls', x, faceY + 1, 'elevator-lower-l');
@@ -120,7 +121,7 @@ export function createFloor({ id, W, H, tiles = [], art = {} }) {
       if (call) put('walls', x + 2, faceY + 1, 'elevator-call');
       if (sign) put('walls', x - 1, faceY, 'face-elevator-sign');
       obj('elevator', 'elevator', x, faceY + 1, 2, 1);
-      obj('elevator', 'player', x, faceY + 2, 1, 1, { facing: 'down' });
+      if (arrival) obj('elevator', 'player', x, faceY + 2, 1, 1, { facing: 'down' });
     },
     /** Something drawn on a wall face (structure tile or own tile), e.g. a clock or window. */
     deco(x, y, t) {
@@ -138,6 +139,37 @@ export function createFloor({ id, W, H, tiles = [], art = {} }) {
       put('decor', x, y, head);
       put('decor', x, y + 1, foot);
       obj(`bed-${bed}`, 'bed', x, y, 1, 2, { bed, place });
+    },
+    /** Drawn OVER characters (tree tops, lamp heads, the top of an archway). Never blocks. */
+    above(x, y, t) {
+      put('above', x, y, typeof t === 'number' ? t : P(t));
+    },
+    /**
+     * Someone who works here or visits (content/dialogue/<id>-world.json "people"). They stand, pace
+     * back and forth (walk: [dx, dy] from their spot) or wander (wander: max tiles from their spot).
+     * counter: true = they stand behind a counter/desk and you talk to them across it (they don't move).
+     */
+    person(x, y, personId, { facing = 'down', walk, wander, counter } = {}) {
+      const props = { personId, facing };
+      if (counter) props.counter = true;
+      if (walk) props.walk = `${walk[0]},${walk[1]}`;
+      if (wander) props.wander = wander;
+      obj(personId, 'person', x, y, 1, 1, props);
+    },
+    /**
+     * Something to look at (sign, window, board, locked door): face it and press Space to read its
+     * text from content/dialogue/<id>-world.json "things". Put it on solid tiles next to a walkable one.
+     */
+    look(x, y, lookId, { w = 1, h = 1, prompt } = {}) {
+      obj(lookId, 'look', x, y, w, h, prompt ? { lookId, prompt } : { lookId });
+    },
+    /** A doorway to another map: stepping on it opens floor `to` at its player spawn named `arrival`. */
+    exit(x, y, { to, arrival, w = 1, h = 1 }) {
+      obj(`to-${to}`, 'exit', x, y, w, h, { to, arrival });
+    },
+    /** A named player spawn (where you appear when you come in through a door, e.g. "from-lobby"). */
+    spawn(name, x, y, facing = 'down') {
+      obj(name, 'player', x, y, 1, 1, { facing });
     },
     /** Where a new game starts on this floor (used by the floor the game opens on). */
     start(x, y, facing = 'up') {
@@ -193,14 +225,17 @@ export function createFloor({ id, W, H, tiles = [], art = {} }) {
       });
       const tilesets = [tileset(FIRSTGID.structure, 'hospital-structure', STRUCTURE), tileset(FIRSTGID.props, 'hospital-props', PROPS)];
       if (tiles.length) tilesets.push(tileset(FIRSTGID.floor, sheetName, tiles));
+      const hasAbove = L.above.some((row) => row.some((t) => t));
       const map = {
         type: 'map', version: '1.10', tiledversion: '1.11.0', orientation: 'orthogonal', renderorder: 'right-down',
-        width: W, height: H, tilewidth: T, tileheight: T, infinite: false, nextlayerid: 7, nextobjectid: nextId,
+        width: W, height: H, tilewidth: T, tileheight: T, infinite: false, nextlayerid: 8, nextobjectid: nextId,
+        ...(kind === 'ward' ? {} : { properties: [{ name: 'kind', type: 'string', value: kind }] }),
         layers: [
           tileLayer(1, 'Floor', L.floor),
           tileLayer(2, 'Shade', L.shade),
           tileLayer(3, 'Walls', L.walls),
           tileLayer(4, 'Decor', L.decor),
+          ...(hasAbove ? [tileLayer(7, 'Above', L.above)] : []),
           { id: 5, name: 'Spawns', type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects: spawns },
           { id: 6, name: 'Labels', type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects: labels },
         ],

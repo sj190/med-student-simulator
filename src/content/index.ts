@@ -62,20 +62,54 @@ export interface AttendingInfo {
   dialogue: string;
 }
 
-/** One hospital floor (content/floors/<id>.json). The map and this file are all a floor needs. */
+/**
+ * One place in the game world (content/floors/<id>.json): a hospital floor, the lobby or the campus.
+ * The map and this file are all it needs. A "ward" has an attending and a case pool (shifts happen
+ * there); a public area (lobby, campus) has neither and shows `objective` instead.
+ */
 export interface FloorInfo {
   id: string;
   name: string;
-  /** Floor number shown in the elevator. */
-  level: number;
-  /** Case pool: every case in content/cases/<rotation>/. */
-  rotation: string;
+  /** Floor number shown in the elevator (needed for floors the elevator stops at). */
+  level?: number;
+  /** Shown instead of the number, e.g. "L" for the lobby. */
+  levelLabel?: string;
+  /** Case pool: every case in content/cases/<rotation>/ (wards only). */
+  rotation?: string;
   /** Map name: public/assets/maps/<map>.tmj */
   map: string;
   /** Colour used for this floor in the elevator and the arrival banner. */
   accent: string;
   description?: string;
-  attending: AttendingInfo;
+  /** Wards only: the attending who runs shifts here. */
+  attending?: AttendingInfo;
+  /** Public areas: the line shown in the objective panel. */
+  objective?: string;
+}
+
+/** A floor with an attending and a case pool: shifts happen here. */
+export type WardFloor = FloorInfo & { attending: AttendingInfo; rotation: string };
+export const isWard = (f: FloorInfo): f is WardFloor => !!f.attending && !!f.rotation;
+
+/** "5", or the floor's label ("L"); "" for places off the elevator. */
+export function levelText(f: FloorInfo): string {
+  return f.levelLabel ?? (f.level === undefined ? '' : String(f.level));
+}
+
+/** Someone who works on or visits a floor (not a patient): content/dialogue/<floor>-world.json. */
+export interface PersonInfo {
+  name: string;
+  /** What they look like (same fields as a patient's appearance). */
+  look?: PartialAppearance;
+  /** One line per talk, in turn. Lines in (parentheses) are narration. */
+  lines: string[];
+}
+
+/** People and things to look at on one floor (content/dialogue/<floor>-world.json). */
+export interface WorldText {
+  people: Record<string, PersonInfo>;
+  /** Signs, windows, boards...: what the game says when you look at them. "{floors}" = the floor list. */
+  things: Record<string, string[]>;
 }
 
 /** One shift on a floor: built when the student checks in (see systems/casePool.ts). */
@@ -143,10 +177,16 @@ for (const [path, mod] of Object.entries(dialogueModules)) {
 }
 
 /** The attending's lines for a floor (missing entries become empty lists, so a typo can't crash the game). */
-export function attendingDialogue(f: FloorInfo): AttendingDialogue {
+export function attendingDialogue(f: WardFloor): AttendingDialogue {
   const d = (dialogues[f.attending.dialogue] ?? {}) as Partial<AttendingDialogue>;
   if (!dialogues[f.attending.dialogue]) console.warn(`Floor ${f.id}: dialogue "${f.attending.dialogue}" not found in content/dialogue/`);
   return Object.fromEntries(DIALOGUE_KEYS.map((k) => [k, d[k] ?? []])) as unknown as AttendingDialogue;
+}
+
+/** The people and things on a floor (empty if the floor has no world file). */
+export function worldText(floorId: string): WorldText {
+  const d = (dialogues[`${floorId}-world`] ?? {}) as Partial<WorldText>;
+  return { people: d.people ?? {}, things: d.things ?? {} };
 }
 
 /** A patient played from a case file, in a given bed. */

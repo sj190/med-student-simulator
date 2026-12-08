@@ -1,6 +1,6 @@
 // Drawing a shift's patients from a floor's case pool, and remembering which cases the student has seen.
 
-import { patientFromCase, placeholderCount, placeholderPatient, type FloorInfo, type ShiftInfo } from '../content';
+import { patientFromCase, placeholderCount, placeholderPatient, type FloorInfo, type ShiftInfo, type WardFloor } from '../content';
 import { cases } from '../content/catalogs';
 
 /**
@@ -35,6 +35,7 @@ export interface Bed {
 
 /** Every case in the floor's pool (content/cases/<rotation>/), sorted by id. */
 export function poolFor(floor: FloorInfo): string[] {
+  if (!floor.rotation) return [];
   return Object.values(cases)
     .filter((c) => c.rotation === floor.rotation)
     .map((c) => c.id)
@@ -66,7 +67,7 @@ export function pickCases(pool: string[], count: number, history: CaseHistory, r
  * over get "case coming soon" placeholder patients.
  */
 export function drawShift(
-  floor: FloorInfo,
+  floor: WardFloor,
   beds: Bed[],
   history: CaseHistory,
   shiftNumber: number,

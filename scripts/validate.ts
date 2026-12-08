@@ -2,7 +2,8 @@
 //  1. Case files against content/schema/case.schema.json (shape, required fields, 5-7 questions...).
 //  2. Cross-references the schema can't see (src/content/caseChecks.ts): lab / test / exam / finding
 //     ids exist in content/catalog, option letters mentioned in text exist, answer-position patterns.
-//  3. Floors (content/floors/*.json): required fields, attending dialogue, the map (10 beds, elevator,
+//  3. Floors (content/floors/*.json): required fields, attending dialogue, people and things to look at
+//     (content/dialogue/<id>-world.json), doors between maps, the map (10 beds, elevator,
 //     everything reachable on foot: scripts/lib/map-check.mjs), its tileset images, the elevator list.
 //  4. Topics: topic ids exist in content/topic-index.csv and appear in content/coverage.csv.
 // Errors make the command fail (and the build, which runs this first). Warnings are advice.
@@ -132,6 +133,12 @@ const floorDir = path.join(contentDir, 'floors');
 const floorIds = new Set<string>();
 const levels = new Map<number, string>();
 const ROTATIONS = ['im', 'surgery', 'obgyn', 'psych', 'neuro', 'peds', 'fm', 'em'];
+type MapObject = { name: string; type: string; x: number; y: number; properties?: { name: string; value: unknown }[] };
+const prop = (o: MapObject, k: string) => o.properties?.find((p) => p.name === k)?.value;
+const floorMaps = new Map<string, MapObject[]>(); // floor id -> its map's spawn objects
+const floorFiles = new Map<string, string>();
+const floorLevels = new Map<string, unknown>();
+const exitsToCheck: { from: string; file: string; to: string; arrival: string }[] = [];
 for (const file of jsonFiles(floorDir)) {
   if (path.basename(file) === 'elevator.json') continue;
   const errors: string[] = [];
@@ -139,25 +146,46 @@ for (const file of jsonFiles(floorDir)) {
   const f = readJson(file);
   const expectedId = path.basename(file, '.json');
   if (f.id !== expectedId) errors.push(`id "${f.id}" should match the file name "${expectedId}"`);
-  for (const k of ['name', 'map', 'rotation', 'accent']) if (!f[k]) errors.push(`missing "${k}"`);
-  if (typeof f.level !== 'number') errors.push('"level" (the floor number) must be a number');
-  else if (levels.has(f.level)) errors.push(`level ${f.level} is also used by floor "${levels.get(f.level)}"`);
-  else levels.set(f.level, f.id);
-  if (f.rotation && !ROTATIONS.includes(f.rotation)) errors.push(`rotation "${f.rotation}" is not one of ${ROTATIONS.join(', ')}`);
-  if (f.accent && !/^#[0-9a-fA-F]{6}$/.test(f.accent)) errors.push('"accent" must be a colour like "#2f7f7a"');
-  const att = f.attending ?? {};
-  if (!att.id || !att.name || !att.shortName) errors.push('attending needs "id", "name" and "shortName"');
-  if (!att.dialogue) errors.push('attending needs "dialogue" (a file in content/dialogue/)');
-  else {
-    const dPath = path.join(contentDir, 'dialogue', `${att.dialogue}.json`);
-    if (!fs.existsSync(dPath)) errors.push(`attending dialogue "content/dialogue/${att.dialogue}.json" not found`);
-    else {
-      const d = readJson(dPath);
-      const keys = ['greeting', 'shiftStart', 'noCases', 'newShiftAsk', 'reminder', 'presentAsk', 'presentResume', 'afterPresent',
-        'allPresented', 'summaryAgain', 'endEarlyConfirm', 'endEarlyNone', 'endedEarly', 'endedEarlyNone'];
-      for (const k of keys) if (!Array.isArray(d[k]) || d[k].length === 0) errors.push(`dialogue ${att.dialogue}.json: "${k}" needs at least one line`);
-    }
+  for (const k of ['name', 'map', 'accent']) if (!f[k]) errors.push(`missing "${k}"`);
+  if (f.level !== undefined) {
+    if (typeof f.level !== 'number') errors.push('"level" (the floor number) must be a number');
+    else if (levels.has(f.level)) errors.push(`level ${f.level} is also used by floor "${levels.get(f.level)}"`);
+    else levels.set(f.level, f.id);
   }
+  if (f.accent && !/^#[0-9a-fA-F]{6}$/.test(f.accent)) errors.push('"accent" must be a colour like "#2f7f7a"');
+  // a ward has an attending and a case pool; a public area (lobby, campus) has neither
+  const ward = !!(f.attending || f.rotation);
+  if (ward) {
+    if (!f.rotation) errors.push('a floor with an attending needs "rotation" (its case pool)');
+    else if (!ROTATIONS.includes(f.rotation)) errors.push(`rotation "${f.rotation}" is not one of ${ROTATIONS.join(', ')}`);
+    const att = f.attending ?? {};
+    if (!att.id || !att.name || !att.shortName) errors.push('attending needs "id", "name" and "shortName"');
+    if (!att.dialogue) errors.push('attending needs "dialogue" (a file in content/dialogue/)');
+    else {
+      const dPath = path.join(contentDir, 'dialogue', `${att.dialogue}.json`);
+      if (!fs.existsSync(dPath)) errors.push(`attending dialogue "content/dialogue/${att.dialogue}.json" not found`);
+      else {
+        const d = readJson(dPath);
+        const keys = ['greeting', 'shiftStart', 'noCases', 'newShiftAsk', 'reminder', 'presentAsk', 'presentResume', 'afterPresent',
+          'allPresented', 'summaryAgain', 'endEarlyConfirm', 'endEarlyNone', 'endedEarly', 'endedEarlyNone'];
+        for (const k of keys) if (!Array.isArray(d[k]) || d[k].length === 0) errors.push(`dialogue ${att.dialogue}.json: "${k}" needs at least one line`);
+      }
+    }
+  } else if (!f.objective) warnings.push('a public area (no attending) usually has an "objective" line');
+
+  // people and things to look at (content/dialogue/<id>-world.json)
+  const worldPath = path.join(contentDir, 'dialogue', `${f.id}-world.json`);
+  const world = fs.existsSync(worldPath) ? readJson(worldPath) : { people: {}, things: {} };
+  const people: Record<string, { name?: string; lines?: unknown }> = world.people ?? {};
+  const things: Record<string, unknown> = world.things ?? {};
+  for (const [id, p] of Object.entries(people)) {
+    if (!p.name) errors.push(`${f.id}-world.json: person "${id}" needs a "name"`);
+    if (!Array.isArray(p.lines) || !p.lines.length || p.lines.some((l) => typeof l !== 'string')) errors.push(`${f.id}-world.json: person "${id}" needs "lines" (a list of text)`);
+  }
+  for (const [id, t] of Object.entries(things)) {
+    if (!Array.isArray(t) || !t.length || t.some((l) => typeof l !== 'string')) errors.push(`${f.id}-world.json: thing "${id}" needs a list of text`);
+  }
+
   if (f.map) {
     const mapPath = path.join(root, 'public', 'assets', 'maps', `${f.map}.tmj`);
     if (!fs.existsSync(mapPath)) errors.push(`map "public/assets/maps/${f.map}.tmj" not found`);
@@ -166,28 +194,67 @@ for (const file of jsonFiles(floorDir)) {
       const res = checkFloorMap(map);
       errors.push(...res.errors.map((e: string) => `map: ${e}`));
       warnings.push(...res.warnings.map((w: string) => `map: ${w}`));
+      const kind = (map.properties ?? []).find((p: { name: string }) => p.name === 'kind')?.value ?? 'ward';
+      if (ward && kind !== 'ward') errors.push(`this floor has an attending but its map is a "${kind}" map`);
+      if (!ward && kind === 'ward') errors.push('this is a public area (no attending) but its map is a ward map (createFloor kind: "public")');
       for (const ts of map.tilesets ?? []) {
         const img = path.join(root, 'public', 'assets', 'tiles', `${ts.name}.png`);
         if (!fs.existsSync(img)) errors.push(`map tileset image "public/assets/tiles/${ts.name}.png" not found`);
       }
-      const npc = (map.layers ?? []).find((l: { name: string }) => l.name === 'Spawns')?.objects?.find(
-        (o: { type: string; properties?: { name: string; value: unknown }[] }) =>
-          o.type === 'npc' && o.properties?.some((p) => p.name === 'npcId' && p.value === att.id),
-      );
-      if (att.id && !npc) errors.push(`map has no npc spawn with npcId "${att.id}" (attending.id)`);
+      const objects: MapObject[] = (map.layers ?? []).find((l: { name: string }) => l.name === 'Spawns')?.objects ?? [];
+      floorMaps.set(f.id, objects);
+      if (ward && f.attending?.id && !objects.some((o) => o.type === 'npc' && prop(o, 'npcId') === f.attending.id)) {
+        errors.push(`map has no npc spawn with npcId "${f.attending.id}" (attending.id)`);
+      }
+      const used = { people: new Set<string>(), things: new Set<string>() };
+      for (const o of objects) {
+        if (o.type === 'person') {
+          const id = String(prop(o, 'personId'));
+          used.people.add(id);
+          if (!people[id]) errors.push(`map has person "${id}" but content/dialogue/${f.id}-world.json has no such person`);
+        }
+        if (o.type === 'look') {
+          const id = String(prop(o, 'lookId'));
+          used.things.add(id);
+          if (!things[id]) errors.push(`map has thing "${id}" to look at but content/dialogue/${f.id}-world.json has no such thing`);
+        }
+        if (o.type === 'exit') exitsToCheck.push({ from: f.id, file: rel(file), to: String(prop(o, 'to')), arrival: String(prop(o, 'arrival')) });
+      }
+      for (const id of Object.keys(people)) if (!used.people.has(id)) warnings.push(`${f.id}-world.json: person "${id}" isn't placed in the map`);
+      for (const id of Object.keys(things)) if (!used.things.has(id)) warnings.push(`${f.id}-world.json: thing "${id}" isn't placed in the map`);
     }
   }
-  const pool = [...cases.values()].filter((c) => c.rotation === f.rotation).length;
-  if (pool < 10) warnings.push(`case pool has ${pool} case(s); the other ${10 - pool} beds get "case coming soon" patients`);
+  if (ward) {
+    const pool = [...cases.values()].filter((c) => c.rotation === f.rotation).length;
+    if (pool < 10) warnings.push(`case pool has ${pool} case(s); the other ${10 - pool} beds get "case coming soon" patients`);
+  }
   floorIds.add(f.id);
+  floorFiles.set(f.id, rel(file));
+  floorLevels.set(f.id, f.level);
   report(rel(file), errors, warnings);
 }
 {
+  // doors between maps, the elevator list, the start floor
   const errors: string[] = [];
   const warnings: string[] = [];
+  for (const e of exitsToCheck) {
+    const target = floorMaps.get(e.to);
+    if (!floorIds.has(e.to)) errors.push(`${e.file}: a door leads to "${e.to}", which is not a floor`);
+    else if (target && !target.some((o) => o.type === 'player' && o.name === e.arrival)) {
+      errors.push(`${e.file}: a door leads to "${e.to}" at spawn "${e.arrival}", but that map has no player spawn with that name`);
+    }
+  }
   const el = readJson(path.join(floorDir, 'elevator.json'));
-  for (const id of el.floors ?? []) if (!floorIds.has(id)) errors.push(`floor "${id}" has no file content/floors/${id}.json`);
-  for (const id of floorIds) if (!(el.floors ?? []).includes(id)) warnings.push(`floor "${id}" is not in the elevator yet`);
+  for (const id of el.floors ?? []) {
+    if (!floorIds.has(id)) errors.push(`floor "${id}" has no file content/floors/${id}.json`);
+    else {
+      if (typeof floorLevels.get(id) !== 'number') errors.push(`floor "${id}" is in the elevator but has no "level"`);
+      if (!floorMaps.get(id)?.some((o) => o.type === 'elevator')) errors.push(`floor "${id}" is in the elevator but its map has no elevator`);
+    }
+  }
+  const reachable = new Set<string>(el.floors ?? []);
+  for (const e of exitsToCheck) if (reachable.has(e.from)) reachable.add(e.to);
+  for (const id of floorIds) if (!reachable.has(id)) warnings.push(`floor "${id}" can't be reached: it is not in the elevator and no door leads there`);
   const settings = readJson(path.join(contentDir, 'settings.json'));
   if (!floorIds.has(settings.startFloor)) errors.push(`settings.json startFloor "${settings.startFloor}" is not a floor`);
   report('content/floors/elevator.json', errors, warnings);

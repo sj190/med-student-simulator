@@ -582,4 +582,14 @@ for (const r of pp) f.label(`Postpartum ${r.n}`, r.x0 + 2, 17, 4);
 f.label('Supply', 52.5, 17, 3);
 f.label('Lounge', 58.5, 17, 3);
 
+// ---- People who work here and things to look at (content/dialogue/obgyn-world.json) ------------
+f.person(31, 15, 'charge-nurse', { facing: 'up', counter: true });
+f.person(22, 7, 'nursery-nurse', { facing: 'down', wander: 1 });
+f.person(41, 6, 'midwife', { facing: 'left' });
+f.person(14, 16, 'resident', { facing: 'right', walk: [11, 0] });
+f.person(50, 13, 'partner', { facing: 'right', walk: [8, 0] });
+f.person(15, 22, 'lactation', { facing: 'down' });
+f.person(6, 22, 'triage-nurse', { facing: 'up' });
+f.look(21, 11, 'nursery-window', { w: 3 });
+
 f.write();

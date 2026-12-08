@@ -752,4 +752,16 @@ f.label('Vaccines', 19, 13, 4);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 13, 8);
 f.label('Supply', 45, 19, 4);
 
+// ---- People who work here and things to look at (content/dialogue/fm-world.json) ---------------
+f.person(12, 5, 'front-desk', { facing: 'down', counter: true });
+f.person(34, 18, 'charge-nurse', { facing: 'down', counter: true });
+f.person(20, 17, 'vaccine-nurse', { facing: 'down' });
+f.person(4, 30, 'medical-assistant', { facing: 'up' });
+f.person(12, 30, 'lab-tech', { facing: 'down' });
+f.person(28, 22, 'resident', { facing: 'right', walk: [13, 0] });
+f.person(5, 4, 'visitor', { facing: 'down' });
+f.person(3, 20, 'visitor-2', { facing: 'right', walk: [8, 0] });
+f.look(9, 2, 'waiting-tv');
+f.look(3, 2, 'clinic-entrance', { w: 2 });
+
 f.write();

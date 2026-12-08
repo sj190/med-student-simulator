@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { elevatorFloors, elevatorText as t, fill, type FloorInfo } from '../content';
+import { elevatorFloors, elevatorText as t, fill, isWard, levelText, type FloorInfo } from '../content';
 import { poolFor } from '../systems/casePool';
 import { floorProgress } from '../systems/progress';
 import { ScreenTransition } from '../systems/transitions';
@@ -56,6 +56,7 @@ export class ElevatorScene extends Phaser.Scene {
 
   private status(f: FloorInfo): string {
     if (f.id === this.data_.currentFloorId) return t.here;
+    if (!isWard(f)) return '';
     const shift = floorProgress(f.id).shift;
     if (shift && !shift.over) {
       return fill(t.shiftInProgress, { done: shift.finishedCount, total: shift.casePatients.length });
@@ -71,7 +72,7 @@ export class ElevatorScene extends Phaser.Scene {
       const b = h(
         'button',
         { class: `floor-btn${here ? ' here' : ''}`, onclick: () => this.go(i), onmouseenter: () => this.focus(i) },
-        h('span', { class: 'level', style: `background:${f.accent}` }, String(f.level)),
+        h('span', { class: 'level', style: `background:${f.accent}` }, levelText(f)),
         h('span', { class: 'fname' }, h('b', {}, f.name), h('span', { class: 'muted' }, f.description ?? '')),
         h('span', { class: 'fstatus' }, this.status(f)),
       ) as HTMLButtonElement;
@@ -105,7 +106,7 @@ export class ElevatorScene extends Phaser.Scene {
     else if (e.key === 'Enter' || e.key === ' ') this.go(this.selected);
     else if (e.key === 'Escape') void this.close();
     else if (/^[0-9]$/.test(e.key)) {
-      const i = elevatorFloors.findIndex((f) => f.level === Number(e.key));
+      const i = elevatorFloors.findIndex((f) => levelText(f) === e.key || f.level === Number(e.key));
       if (i >= 0) this.go(i);
       else return;
     } else return;

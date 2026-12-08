@@ -1,13 +1,17 @@
 // Checks a floor map (.tmj) for layout problems the game would trip over. Used by the floor kit right
 // after a map is written and by `npm run validate`.
 //
-// A floor map must have, in its "Spawns" object layer:
+// A WARD map (the default) must have, in its "Spawns" object layer:
 //   - one `player` spawn named "start"     (where a new game starts on this floor)
 //   - one `player` spawn named "elevator"  (where you step out of the elevator)
 //   - one `elevator` object                (the elevator doors; face them and press Space)
 //   - one `npc` spawn                      (the attending; its npcId matches the floor config)
 //   - exactly BEDS `bed` objects, numbered 1..BEDS (`bed` property) with a `place` label
-// and every one of them must be reachable on foot from the elevator.
+// A PUBLIC map (map property kind = "public": lobby, campus) needs only a player spawn; beds and an
+// attending are not allowed there.
+// Every map may also have `person` spawns (people who work there), `look` objects (things to look at)
+// and `exit` objects (doorways to other maps). Everything must be reachable on foot from where you
+// arrive (the elevator, or the first player spawn on maps without one).
 
 export const BEDS = 10;
 
@@ -15,6 +19,8 @@ export const BEDS = 10;
 export function checkFloorMap(map) {
   const errors = [];
   const warnings = [];
+  const kind = (map.properties ?? []).find((p) => p.name === 'kind')?.value ?? 'ward';
+  const ward = kind === 'ward';
   const W = map.width;
   const H = map.height;
 
@@ -48,16 +54,36 @@ export function checkFloorMap(map) {
     return out;
   };
 
-  const start = objs.find((o) => o.type === 'player' && o.name === 'start');
-  const arrival = objs.find((o) => o.type === 'player' && o.name === 'elevator');
+  const players = objs.filter((o) => o.type === 'player');
+  const start = players.find((o) => o.name === 'start');
+  const elevatorSpawn = players.find((o) => o.name === 'elevator');
+  const arrival = elevatorSpawn ?? start ?? players[0];
   const elevator = objs.filter((o) => o.type === 'elevator');
   const npcs = objs.filter((o) => o.type === 'npc');
   const beds = objs.filter((o) => o.type === 'bed');
-  if (!start) errors.push('no player spawn named "start"');
-  if (!arrival) errors.push('no player spawn named "elevator" (where you step out of the elevator)');
-  if (elevator.length !== 1) errors.push(`needs exactly 1 elevator object (found ${elevator.length})`);
-  if (npcs.length < 1) errors.push('no npc spawn for the attending');
-  if (beds.length !== BEDS) errors.push(`needs exactly ${BEDS} beds (found ${beds.length})`);
+  const people = objs.filter((o) => o.type === 'person');
+  const looks = objs.filter((o) => o.type === 'look');
+  const exits = objs.filter((o) => o.type === 'exit');
+  if (ward) {
+    if (!start) errors.push('no player spawn named "start"');
+    if (!elevatorSpawn) errors.push('no player spawn named "elevator" (where you step out of the elevator)');
+    if (elevator.length !== 1) errors.push(`needs exactly 1 elevator object (found ${elevator.length})`);
+    if (npcs.length < 1) errors.push('no npc spawn for the attending');
+    if (beds.length !== BEDS) errors.push(`needs exactly ${BEDS} beds (found ${beds.length})`);
+  } else {
+    if (!players.length) errors.push('no player spawn');
+    if (elevator.length && !elevatorSpawn) errors.push('has an elevator but no player spawn named "elevator"');
+    if (beds.length) errors.push(`a public map has no beds (found ${beds.length})`);
+    if (npcs.length) errors.push('a public map has no attending (npc spawn); use people instead');
+  }
+  const names = new Set();
+  for (const o of players) {
+    if (names.has(o.name)) errors.push(`two player spawns are named "${o.name}"`);
+    names.add(o.name);
+  }
+  for (const o of people) if (!o.props.personId) errors.push(`person at (${o.x},${o.y}) has no personId`);
+  for (const o of looks) if (!o.props.lookId) errors.push(`look object at (${o.x},${o.y}) has no lookId`);
+  for (const o of exits) if (!o.props.to || !o.props.arrival) errors.push(`exit at (${o.x},${o.y}) needs "to" and "arrival"`);
   const numbers = beds.map((b) => Number(b.props.bed)).sort((a, b) => a - b);
   const expected = Array.from({ length: BEDS }, (_, i) => i + 1);
   if (beds.length === BEDS && numbers.join() !== expected.join()) errors.push(`beds must be numbered 1-${BEDS} once each (found ${numbers.join(', ')})`);
@@ -65,12 +91,13 @@ export function checkFloorMap(map) {
   const places = beds.map((b) => b.props.place);
   if (new Set(places).size !== places.length) errors.push('two beds share the same "place" label');
 
-  // walk from the elevator
-  const npcTiles = new Set(npcs.map((n) => `${n.x},${n.y}`));
+  // walk from the elevator (or the first spawn); people who stand still block their tile like the attending
+  const still = people.filter((p) => !p.props.walk && !p.props.wander);
+  const npcTiles = new Set([...npcs, ...still].map((n) => `${n.x},${n.y}`));
   const walkable = (x, y) => !blocked(x, y) && !npcTiles.has(`${x},${y}`);
   const seen = new Set();
   if (arrival) {
-    if (!walkable(arrival.x, arrival.y)) errors.push(`the elevator arrival spot (${arrival.x},${arrival.y}) is blocked`);
+    if (!walkable(arrival.x, arrival.y)) errors.push(`the arrival spot "${arrival.name}" (${arrival.x},${arrival.y}) is blocked`);
     const queue = [[arrival.x, arrival.y]];
     seen.add(`${arrival.x},${arrival.y}`);
     while (queue.length) {
@@ -84,7 +111,13 @@ export function checkFloorMap(map) {
   const reachableNextTo = (o) =>
     tilesOf(o).some(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has(`${x + dx},${y + dy}`)));
   if (arrival) {
-    if (start && !seen.has(`${start.x},${start.y}`)) errors.push(`the start spawn (${start.x},${start.y}) can't be reached from the elevator`);
+    for (const o of players) if (!seen.has(`${o.x},${o.y}`)) errors.push(`player spawn "${o.name}" (${o.x},${o.y}) can't be reached on foot`);
+    for (const o of people) {
+      if (blocked(o.x, o.y)) errors.push(`person "${o.props.personId}" stands on a solid tile (${o.x},${o.y})`);
+      else if (!reachableNextTo(o)) errors.push(`can't walk up to person "${o.props.personId}" (${o.x},${o.y})`);
+    }
+    for (const o of looks) if (!reachableNextTo(o)) errors.push(`can't walk up to "${o.props.lookId}" (${o.x},${o.y})`);
+    for (const o of exits) if (!tilesOf(o).some(([x, y]) => seen.has(`${x},${y}`))) errors.push(`can't walk onto the exit to "${o.props.to}" (${o.x},${o.y})`);
     for (const e of elevator) {
       if (!tilesOf(e).every(([x, y]) => blocked(x, y))) warnings.push('the elevator object should sit on the (solid) elevator door tiles');
       if (!tilesOf(e).some(([x, y]) => seen.has(`${x},${y + 1}`))) errors.push('no walkable tile right below the elevator doors');
@@ -100,7 +133,7 @@ export function checkFloorMap(map) {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (floorLayer?.data[y * W + x] && walkable(x, y) && !seen.has(`${x},${y}`)) stranded.push(`(${x},${y})`);
     }
-    if (stranded.length) warnings.push(`${stranded.length} walkable floor tile(s) can't be reached from the elevator (closed-off corner?): ${stranded.slice(0, 6).join(' ')}${stranded.length > 6 ? ' ...' : ''}`);
+    if (stranded.length) warnings.push(`${stranded.length} walkable floor tile(s) can't be reached from "${arrival.name}" (closed-off corner?): ${stranded.slice(0, 6).join(' ')}${stranded.length > 6 ? ' ...' : ''}`);
   }
   return { errors, warnings };
 }

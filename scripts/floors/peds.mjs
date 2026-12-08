@@ -716,4 +716,14 @@ f.label('Playroom', (play.x0 + play.x1 + 1) / 2, 0, 6);
 f.label('Growth Check', (nook.x0 + nook.x1 + 1) / 2, 0, 7);
 for (const r of rooms) f.label(`Room ${r.n}`, r.door - 2, r.doorCap);
 
+// ---- People who work here and things to look at (content/dialogue/peds-world.json) -------------
+f.person(30, 19, 'charge-nurse', { facing: 'up', counter: true });
+f.person(24, 8, 'child-life', { facing: 'down', wander: 2 });
+f.person(60, 8, 'growth-nurse', { facing: 'down' });
+f.person(20, 12, 'resident', { facing: 'right', walk: [25, 0] });
+f.person(40, 27, 'parent', { facing: 'right', walk: [15, 0] });
+f.person(11, 7, 'student', { facing: 'up' });
+f.look(20, 2, 'mural', { w: 8 });
+f.look(57, 3, 'height-chart');
+
 f.write();

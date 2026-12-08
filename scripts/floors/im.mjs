@@ -158,4 +158,16 @@ f.label('Elevator', 3, 8, 4);
 f.label("Nurses' Station", (station.x0 + station.x1 + 1) / 2, 0, 8);
 f.label('Family Waiting', (waiting.x0 + waiting.x1 + 1) / 2, 23, 8);
 
+// ---- People who work here and things to look at (content/dialogue/im-world.json) ---------------
+f.person(45, 7, 'charge-nurse', { facing: 'down', counter: true });
+f.person(30, 13, 'nurse', { facing: 'right', walk: [20, 0] });
+f.person(60, 12, 'pharmacist', { facing: 'left', walk: [-22, 0] });
+f.person(16, 6, 'resident', { facing: 'up' });
+f.person(11, 6, 'student', { facing: 'left' });
+f.person(6, 20, 'visitor', { facing: 'up' });
+f.person(10, 17, 'visitor-2', { facing: 'down', walk: [0, 3] });
+f.look(20, 2, 'team-board', { w: 3 });
+f.look(45, 2, 'station-board', { w: 3 });
+f.look(6, 3, 'vending');
+
 f.write();
