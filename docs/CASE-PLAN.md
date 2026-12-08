@@ -77,7 +77,7 @@ Hair styles: short, long, bun, buzz.
 | ob-pcos-01 | polycystic-ovary-syndrome, infertility | Irregular periods, hirsutism; metabolic screening; letrozole | Ms. Anjali Rao, 25 F, #a8723f, long #141414 | reviewed |
 | ob-gdm-01 | gestational-diabetes-mellitus, neonatal-hypoglycemia | Screening, insulin, macrosomia, shoulder dystocia | Mrs. Maria Gutierrez, 35 F, #c68642, bun #141414 | reviewed |
 | ob-rh-01 | rh-alloimmunization, prenatal-care | Rh-negative mother; anti-D timing; antibody screen; fetal anemia | Mrs. Ingrid Larsen, 29 F, #ffdbac, long #d8b45a | reviewed |
-| ob-endometritis-01 | postpartum-endometritis, septic-pelvic-thrombophlebitis | Fever after cesarean; clindamycin + gentamicin | Mrs. Shanice Harper, 27 F, #5c3a21, short #141414 | planned |
+| ob-endometritis-01 | postpartum-endometritis, septic-pelvic-thrombophlebitis | Fever after cesarean; clindamycin + gentamicin | Mrs. Shanice Harper, 27 F, #5c3a21, short #141414 | reviewed |
 | ob-preterm-labor-01 | preterm-labor, preterm-premature-rupture-of-membranes, group-b-streptococcus-in-pregnancy | 31 weeks: steroids, magnesium, tocolysis, GBS | Mrs. Lina Nguyen, 28 F, #f1c27d, long #141414 | planned |
 | ob-labor-arrest-01 | labor-protraction-and-arrest, fetal-heart-rate-tracing, normal-labor | Active-phase arrest; decelerations; cesarean | Mrs. Rachel Goldberg, 34 F, #ffdbac, long #6b4a2f | planned |
 | ob-molar-01 | hydatidiform-mole, gestational-trophoblastic-neoplasia, hyperemesis-gravidarum | Very high hCG; suction D&C; hCG follow-up | Ms. Abena Mensah, 22 F, #5c3a21, bun #141414 | planned |
@@ -129,7 +129,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-parkinson-01 | parkinson-disease, lewy-body-dementia | Resting tremor; levodopa; drug-induced lookalike | Mr. Howard Klein, 70 M, #ffdbac, short #9a9a9a | reviewed |
 | neuro-alzheimer-01 | alzheimer-disease, vascular-dementia | Memory loss; reversible causes; cholinesterase inhibitor | Mrs. Beatrice Holloway, 78 F, #ffdbac, bun #e8e8e8 | reviewed |
 | neuro-nph-01 | normal-pressure-hydrocephalus | Gait, urine, memory; large-volume tap test | Mr. Ernesto Vega, 74 M, #e0ac69, short #e8e8e8 | reviewed |
-| neuro-iih-01 | idiopathic-intracranial-hypertension, abducens-nerve-palsy | Headache, papilledema, CN VI palsy; acetazolamide | Ms. Tiffany Morgan, 27 F, #8d5524, long #141414 | planned |
+| neuro-iih-01 | idiopathic-intracranial-hypertension, abducens-nerve-palsy | Headache, papilledema, CN VI palsy; acetazolamide | Ms. Tiffany Morgan, 27 F, #8d5524, long #141414 | reviewed |
 | neuro-migraine-01 | migraine, cluster-headache | Migraine with aura; triptans; estrogen and aura | Ms. Leah Rosen, 30 F, #ffdbac, long #6b4a2f | planned |
 | neuro-tia-01 | transient-ischemic-attack, amaurosis-fugax | Transient monocular loss + hand weakness; carotid work-up | Mr. Clifford Barnes, 72 M, #8d5524, short #9a9a9a | planned |
 | neuro-bell-01 | bell-palsy | Whole-face weakness vs stroke; steroids; eye care | Mr. Takeshi Mori, 52 M, #f1c27d, short #141414 | planned |

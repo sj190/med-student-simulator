@@ -1,0 +1,635 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-endometritis-01",
+  "status": "draft",
+  "title": "Endometritis after a cesarean in labor, then septic pelvic thrombophlebitis",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin No. 199, Use of Prophylactic Antibiotics in Labor and Delivery (2018); IDSA/SHEA focused update on Clostridioides difficile infection (2021); ASH guideline on heparin-induced thrombocytopenia (2018); Academy of Breastfeeding Medicine Protocol #36, the mastitis spectrum (2022)",
+  "topics": [
+    {
+      "topicId": "postpartum-endometritis",
+      "name": "Postpartum endometritis: risk factors (cesarean in labor, long rupture of membranes, many exams) and clinical diagnosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "postpartum-endometritis",
+      "name": "Polymicrobial infection treated with IV clindamycin plus gentamicin; ampicillin if no response; stop once afebrile",
+      "level": "step2"
+    },
+    {
+      "topicId": "aminoglycosides",
+      "name": "Aminoglycosides need oxygen-dependent uptake, so they do not cover anaerobes",
+      "level": "step1"
+    },
+    {
+      "topicId": "septic-pelvic-thrombophlebitis",
+      "name": "Persistent postpartum fever despite antibiotics: imaging, then septic pelvic thrombophlebitis as a diagnosis of exclusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-pelvic-thrombophlebitis",
+      "name": "Treatment: therapeutic anticoagulation added to antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "lactational-mastitis",
+      "name": "Lactational mastitis as a later cause of postpartum fever: antibiotics and keep breastfeeding",
+      "level": "step2"
+    },
+    {
+      "topicId": "warfarin",
+      "name": "Anticoagulation while breastfeeding: warfarin overlapped with LMWH; DOACs not advised",
+      "level": "step2"
+    },
+    {
+      "topicId": "clostridioides-difficile-infection",
+      "name": "C. difficile infection after clindamycin: first-episode treatment",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Shanice Harper",
+    "age": 27,
+    "sex": "F",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "I was doing fine yesterday. Then last night I was shaking under three blankets, and now it hurts low in my belly, below the stitches.",
+    "afterEncounter": "He's feeding well. I just want to be able to hold him without the chills."
+  },
+  "opening": {
+    "time": "Postpartum day 2",
+    "at": "POD 2",
+    "text": [
+      "A 27-year-old woman, a city bus driver, had her first baby by cesarean delivery 40 hours ago. Labor was induced at 41 weeks. Her membranes were ruptured early in labor, about 23 hours before delivery, and an intrauterine pressure catheter was placed. She had nine cervical exams. Her cervix stayed at 7 cm for 5 hours despite strong contractions, and a cesarean was done for arrest of dilation. She received cefazolin and azithromycin before the incision. She had no fever during labor. Her group B streptococcus culture at 36 weeks was negative.",
+      "Last night she had shaking chills. This morning she has constant lower abdominal pain that feels deeper than the incision, and she noticed a bad smell from her pad. Her urinary catheter came out yesterday, and she has no burning or frequency. She is breastfeeding her son, who is rooming in with her."
+    ],
+    "exam": {
+      "general": "Flushed and uncomfortable, holding her lower abdomen when she moves.",
+      "breast": "Both breasts soft and filling. Nipples intact. No redness, warmth or masses.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Low transverse incision dry, edges together, with no redness, swelling or drainage. Uterine fundus firm, 1 cm below the umbilicus and clearly tender. No rebound. No costovertebral angle tenderness.",
+      "pelvic": "Moderate dark red lochia with a foul odor. Uterus tender on bimanual exam, worse on moving the cervix. No adnexal mass.",
+      "extremities": "No calf swelling or tenderness."
+    },
+    "vitals": {
+      "temp": 38.9,
+      "hr": 114,
+      "bp": "112/68",
+      "rr": 18,
+      "spo2": 98,
+      "weight": 78
+    },
+    "findings": [
+      "flushing",
+      "iv-line",
+      "abdominal-dressing"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "postpartum-endometritis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Surgical site infection of the incision",
+          "why": "Wound infections usually appear 4-7 days after surgery with a red, firm, tender incision or drainage. Her incision is clean and dry, and the tenderness is in the uterus itself."
+        },
+        {
+          "text": "Lactational mastitis",
+          "why": "Mastitis usually starts 1-3 weeks after delivery with a red, warm, tender area of one breast. Her breasts are soft and normal."
+        },
+        {
+          "text": "Postpartum endometritis",
+          "correct": true,
+          "why": "Fever after delivery with a tender uterus and foul-smelling lochia is endometritis. Cesarean delivery after labor is its strongest risk factor, and she has more: membranes ruptured for about 23 hours, an internal pressure catheter and many cervical exams. Bacteria from the vagina and cervix climb into the injured uterine lining, usually several species together, aerobes and anaerobes. The diagnosis is clinical; no test is needed to make it."
+        },
+        {
+          "text": "Acute pyelonephritis",
+          "why": "Catheters do raise the risk of urinary infection, but pyelonephritis gives flank pain, costovertebral angle tenderness and often urinary symptoms. She has none, and her tenderness is over the uterus."
+        },
+        {
+          "text": "Postoperative atelectasis",
+          "why": "Collapsed lung segments are common after surgery, but studies do not support them as a cause of fever. Her lungs are clear, and she has a clear source in the uterus."
+        }
+      ],
+      "keyPoint": "Fever with uterine tenderness after delivery, especially a cesarean done in labor, is endometritis. It is a clinical diagnosis.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "POD 2",
+        "text": [
+          "Because her fever is high and her heart rate fast, blood cultures were drawn before treatment. The first results are back."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 19.6,
+              "neut": 82,
+              "bands": 9,
+              "hgb": 10.4,
+              "hct": 31,
+              "plt": 228
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1.4
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "5-10 /hpf",
+              "ua-blood": "Small"
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "Pending",
+              "ucx": "Pending"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postpartum-endometritis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Intravenous cefazolin alone",
+          "why": "Cefazolin is the drug used to prevent infection at the time of cesarean; for a cesarean done in labor or after the membranes have ruptured, adding one dose of azithromycin, as she received, roughly halves the rate of endometritis. As treatment, cefazolin alone does not cover the anaerobes, such as Bacteroides, that are a large part of this infection."
+        },
+        {
+          "text": "Oral doxycycline and metronidazole",
+          "why": "This is an outpatient regimen for pelvic inflammatory disease. A febrile, tachycardic patient with endometritis after a cesarean needs intravenous treatment, and this pair covers the aerobic gram-negative rods poorly."
+        },
+        {
+          "text": "Intravenous vancomycin alone",
+          "why": "Vancomycin covers gram-positive bacteria, including resistant staphylococci. It misses both the gram-negative rods and the anaerobes that cause most endometritis."
+        },
+        {
+          "text": "Intravenous clindamycin and gentamicin",
+          "correct": true,
+          "why": "Endometritis is a mixed infection, so treatment must cover anaerobes and aerobic gram-negative rods together. Clindamycin covers anaerobes (Bacteroides, Prevotella, Peptostreptococcus) and many gram-positive cocci; gentamicin, given once a day, covers gram-negative rods such as E. coli. This pair cures about 90% of cases and is safe with breastfeeding. If she is not better after 48-72 hours, ampicillin is added for enterococcus and other causes are looked for."
+        },
+        {
+          "text": "Dilation and curettage of the uterus",
+          "why": "Curettage is for retained placental tissue, which usually shows up as heavy bleeding with an enlarged uterus and an open cervix. Her bleeding is normal, and the placenta was removed under direct view at cesarean. The infection needs antibiotics."
+        }
+      ],
+      "keyPoint": "Postpartum endometritis is polymicrobial: treat with IV clindamycin plus gentamicin, and add ampicillin if there is no response after 48-72 hours.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "POD 3",
+        "text": [
+          "Clindamycin 900 mg every 8 hours and gentamicin 5 mg/kg once a day were started within the hour. She slept a little better but still had a fever overnight. On rounds, the intern asks why gentamicin cannot be used alone."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 104,
+          "bp": "114/70"
+        },
+        "findings": [
+          "flushing",
+          "iv-bag",
+          "abdominal-dressing"
+        ]
+      }
+    },
+    {
+      "id": "q3-aminoglycoside-anaerobes",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "aminoglycosides",
+      "ask": "Which of the following best explains why gentamicin has no activity against anaerobic bacteria?",
+      "options": [
+        {
+          "text": "Its entry into the bacterium requires oxygen-dependent transport",
+          "correct": true,
+          "why": "Aminoglycosides are pulled across the bacterial inner membrane by a process that depends on the electron transport chain and oxygen. Strict anaerobes lack this, so the drug never reaches its target, the 30S ribosomal subunit. That is why it is paired with clindamycin or metronidazole when anaerobes matter."
+        },
+        {
+          "text": "Anaerobic bacteria lack a 30S ribosomal subunit",
+          "why": "All bacteria, anaerobes included, have 70S ribosomes made of 30S and 50S subunits. The target is present; the drug just cannot get to it."
+        },
+        {
+          "text": "Anaerobic bacteria lack a peptidoglycan cell wall",
+          "why": "Anaerobes such as Bacteroides do have peptidoglycan. Aminoglycosides do not act on the cell wall in any case; they bind the ribosome."
+        },
+        {
+          "text": "Anaerobic bacteria routinely make aminoglycoside-modifying enzymes",
+          "why": "Enzymes that acetylate, phosphorylate or adenylate aminoglycosides are an acquired resistance mechanism of some aerobic gram-negative rods, staphylococci and enterococci. Anaerobes are resistant by nature, without needing such enzymes."
+        },
+        {
+          "text": "Gentamicin blocks a folate enzyme that anaerobes do not use",
+          "why": "Folate enzymes are blocked by trimethoprim and sulfonamides. Gentamicin binds the 30S ribosomal subunit and causes misreading of messenger RNA."
+        }
+      ],
+      "keyPoint": "Aminoglycosides need oxygen-dependent uptake into bacteria, so they never cover anaerobes. Pair them with an anaerobic drug for mixed infections.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "POD 5",
+        "text": [
+          "She has now had 72 hours of clindamycin and gentamicin and has had fever every day, at every point of that course. When she was still febrile at 48 hours, ampicillin was added for enterococcus, and the spikes have continued unchanged since.",
+          "Her uterus is now only mildly tender, and the lochia no longer smells. She is eating, walking the halls and breastfeeding. But her temperature still spikes to about 39 C twice a day, in the late afternoon and before dawn, with a fast pulse during each spike. Between spikes it falls to about 37.3 C and she feels well. She has no cough, diarrhea, leg pain or urinary symptoms."
+        ],
+        "vitals": {
+          "temp": 39.1,
+          "hr": 110,
+          "bp": "116/70"
+        },
+        "exam": {
+          "general": "Flushed during the fever spike but talking comfortably.",
+          "abdomen": "Incision clean and dry, edges together, no fluid under it. Fundus 3 cm below the umbilicus, mildly tender. No guarding or rebound. No palpable mass.",
+          "pelvic": "Small amount of dark red lochia without odor.",
+          "breast": "Soft, no redness.",
+          "skin": "No rash.",
+          "extremities": "No swelling or tenderness of either leg."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.4,
+              "neut": 74,
+              "bands": 2,
+              "eos": 2,
+              "hgb": 10.1,
+              "hct": 30,
+              "plt": 362
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 9,
+              "cr": 0.7,
+              "glu": 92,
+              "ca": 8.9
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "No growth at 3 days",
+              "ucx": "No growth"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation, effusion or pneumothorax. Normal heart size."
+          }
+        ],
+        "findings": [
+          "flushing",
+          "iv-bag",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "septic-pelvic-thrombophlebitis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "Endocarditis is very unlikely: she has no murmur and her blood cultures show no growth. An echocardiogram would not look at the pelvis, where her infection started."
+        },
+        {
+          "text": "Venous duplex ultrasound of both legs",
+          "why": "She has no leg swelling or pain, and leg ultrasound cannot see the ovarian or deep pelvic veins, which are the veins at risk after a pelvic infection."
+        },
+        {
+          "text": "Repeat blood cultures and reassess in 48 hours",
+          "why": "Fever that lasts beyond 72 hours of appropriate antibiotics, including ampicillin, calls for a search for a cause that antibiotics alone cannot fix. Waiting another 2 days without imaging only delays finding it."
+        },
+        {
+          "text": "Exploratory laparotomy",
+          "why": "She has no signs of peritonitis and is not in shock. Surgery comes only after imaging shows something that needs it, such as an abscess that cannot be drained through the skin.",
+          "harmful": true
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "correct": true,
+          "why": "When postpartum fever persists after 72 hours of the right antibiotics, the next step is imaging. Contrast CT finds pelvic or incisional abscesses, infected hematomas and retained tissue, and can show clot in the ovarian veins. Pelvic ultrasound is a good first look for retained tissue but sees deep collections and the ovarian veins less well. She can keep breastfeeding after iodinated contrast."
+        }
+      ],
+      "keyPoint": "Postpartum fever that persists after 72 hours of appropriate antibiotics: get a contrast CT of the abdomen and pelvis to look for abscess, hematoma or pelvic vein thrombosis.",
+      "reveal": {
+        "time": "That evening",
+        "at": "POD 5",
+        "text": [
+          "The CT is back. Her temperature spiked again to 39.0 C an hour ago. She is sitting up feeding her son."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 108,
+          "bp": "118/72"
+        },
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "Enlarged uterus as expected 5 days after delivery. Lower uterine incision intact, with no fluid collection at the incision, the bladder flap or under the skin. No pelvic or abdominal abscess. No hematoma. No retained tissue seen. Ovarian, iliac and pelvic veins fill with contrast without a definite clot. Kidneys normal without hydronephrosis. Lung bases clear."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-persistent-fever",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "septic-pelvic-thrombophlebitis",
+      "ask": "Which of the following is the most likely cause of her persistent fever?",
+      "options": [
+        {
+          "text": "Pelvic abscess",
+          "why": "An abscess is a common reason for fever that will not settle on antibiotics, which is why she had the CT. It showed no fluid collection anywhere in the pelvis or abdomen."
+        },
+        {
+          "text": "Septic pelvic thrombophlebitis",
+          "correct": true,
+          "why": "Infection of the pelvic veins with clot, after endometritis and especially after cesarean. Pregnancy makes blood clot more easily, the large pelvic veins drain slowly after delivery, and infection and surgery injure the vein wall. The deep pelvic form looks exactly like this: spiking fevers that do not respond to antibiotics in a woman who feels well between spikes, with negative cultures and often normal imaging. It is a diagnosis of exclusion, and a quick response to anticoagulation supports it. The ovarian vein form is different: pain on one side, often the right, sometimes a tender rope-like mass, and a clot seen on CT."
+        },
+        {
+          "text": "Drug fever from the antibiotics",
+          "why": "Her fever began before the treatment antibiotics were started; the single doses of cefazolin and azithromycin at surgery are an unlikely cause, and drug fever usually appears 7-10 days into a course. It often comes with a rash, eosinophilia or a pulse slower than expected for the temperature; she has no rash, normal eosinophils and a fast pulse with each spike."
+        },
+        {
+          "text": "Infection of the cesarean incision",
+          "why": "Her incision is clean and dry, and the CT showed no collection under the skin or at the fascia."
+        },
+        {
+          "text": "Endometritis from an organism resistant to her antibiotics",
+          "why": "Clindamycin, gentamicin and ampicillin together cover almost all organisms that cause endometritis, including enterococcus. Her uterus is now barely tender and the lochia is normal, so the infection there is responding; the fever is coming from somewhere else."
+        }
+      ],
+      "keyPoint": "Spiking postpartum fever despite broad antibiotics, in a patient who looks well between spikes, with negative cultures and imaging: think septic pelvic thrombophlebitis, a diagnosis of exclusion.",
+      "reveal": {
+        "text": [
+          "The attending agrees that septic pelvic thrombophlebitis is the most likely cause and asks for your plan."
+        ]
+      }
+    },
+    {
+      "id": "q6-anticoagulation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "septic-pelvic-thrombophlebitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop all antibiotics and observe for 48 hours",
+          "why": "The pelvic veins are infected as well as clotted. Antibiotics continue until she has been afebrile for about 48 hours; stopping now leaves the infection untreated."
+        },
+        {
+          "text": "Placement of an inferior vena cava filter",
+          "why": "A filter is for patients who cannot be anticoagulated or who have emboli despite anticoagulation. She has no reason she cannot take heparin, and a filter would not treat the infected clot."
+        },
+        {
+          "text": "Therapeutic heparin, continuing the antibiotics",
+          "correct": true,
+          "why": "Treatment is antibiotics plus full-dose anticoagulation, either an unfractionated heparin infusion or weight-based low-molecular-weight heparin. The fever usually breaks within 48-72 hours, which also supports the diagnosis. Both forms of heparin are safe with breastfeeding. Platelet counts are checked every few days on heparin to catch heparin-induced thrombocytopenia. The evidence for adding heparin is limited (one small randomized trial), but anticoagulation remains standard practice. How long to anticoagulate depends on what imaging showed: with no clot seen, many experts stop soon after the fever has been gone about 48 hours; a clot seen in the ovarian or pelvic veins is usually treated for 6 weeks or longer."
+        },
+        {
+          "text": "Hysterectomy with removal of the pelvic veins",
+          "why": "Surgery is kept for the rare patient who gets worse despite anticoagulation and antibiotics, or who has an abscess that cannot be drained. Removing the uterus of a 27-year-old for a problem that heparin treats would cause lasting harm.",
+          "harmful": true
+        },
+        {
+          "text": "Switch antibiotics to meropenem and vancomycin",
+          "why": "Her current antibiotics already cover the likely organisms, and the uterus is responding. Broader antibiotics do not treat infected clot in a vein; anticoagulation does."
+        }
+      ],
+      "keyPoint": "Septic pelvic thrombophlebitis: keep the antibiotics and add therapeutic anticoagulation (unfractionated or low-molecular-weight heparin). Fever usually breaks within 48-72 hours.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "POD 7",
+        "text": [
+          "A weight-based unfractionated heparin infusion was started that evening and adjusted to her aPTT, with the three antibiotics continued. She had one more spike, to 38.3 C, 6 hours after the heparin started. She has had no fever since, for about 48 hours. She says she finally feels like herself."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "118/72"
+        },
+        "exam": {
+          "general": "Comfortable, no flushing.",
+          "abdomen": "Incision healing well. Fundus nontender."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.1,
+              "neut": 64,
+              "bands": 1,
+              "hgb": 10.3,
+              "hct": 31,
+              "plt": 352
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "ptt": 68
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "No growth at 5 days (final)",
+              "ucx": "No growth (final)"
+            }
+          }
+        ],
+        "findings": [
+          "iv-bag",
+          "heparin-drip",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-stop-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postpartum-endometritis",
+      "ask": "She has been afebrile for 48 hours and her cultures are negative. Which of the following is the most appropriate plan for her antibiotics?",
+      "options": [
+        {
+          "text": "Continue intravenous antibiotics for a total of 14 days",
+          "why": "There is no fixed long course for endometritis or for septic pelvic thrombophlebitis without bacteremia. Extra days add drug side effects, including C. difficile infection, without benefit."
+        },
+        {
+          "text": "Switch to oral amoxicillin-clavulanate for 7 days",
+          "why": "Studies of endometritis show no benefit from an oral course after successful intravenous treatment. It adds side effects and cost."
+        },
+        {
+          "text": "Switch to oral clindamycin for 10 days",
+          "why": "An oral step-down is not needed once she is afebrile and well, and clindamycin carries one of the highest risks of C. difficile infection."
+        },
+        {
+          "text": "Continue intravenous antibiotics until the white count is below 7,000/uL",
+          "why": "The white count often stays mildly raised for days after delivery and surgery, and her 9,100 is already normal. Antibiotics are stopped by how she is doing, fever-free and improving, not by a target white count."
+        },
+        {
+          "text": "Stop the antibiotics with no oral course to follow",
+          "correct": true,
+          "why": "Intravenous antibiotics for endometritis stop once the patient has been afebrile and clinically better for 24-48 hours; with septic pelvic thrombophlebitis the usual point is about 48 hours without fever. No oral antibiotics are needed afterward unless blood cultures were positive. Hers grew nothing."
+        }
+      ],
+      "keyPoint": "Stop IV antibiotics for endometritis once she is afebrile and improving for 24-48 hours. No oral course is needed afterward unless she had bacteremia.",
+      "reveal": {
+        "time": "Next day",
+        "at": "POD 8",
+        "text": [
+          "The antibiotics were stopped. Because no clot was seen on CT, the heparin was stopped too once she had been afebrile for 48 hours. She stayed afebrile for another day off both and went home on postpartum day 8, still breastfeeding.",
+          "Before discharge the team reviewed when to come back: fever, worsening pelvic pain, heavy bleeding, a red or draining incision, a painful red area of the breast, leg swelling or shortness of breath. She has an incision check in 1 week and a postpartum visit in 3 weeks."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "116/72"
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Harper to Dr. Hale: a cesarean for arrest of dilation after a long labor with long-ruptured membranes, endometritis on postpartum day 2 treated with clindamycin and gentamicin, fever that persisted despite added ampicillin with negative cultures and a negative CT, and a quick response to heparin for septic pelvic thrombophlebitis.",
+    "questions": [
+      {
+        "id": "p1-mastitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "lactational-mastitis",
+        "lead": "Fever after delivery has a timeline. Here is one that comes later.",
+        "ask": "A 30-year-old woman who is breastfeeding her 2-week-old daughter has had 2 days of aches and a painful left breast that has not improved with ice, ibuprofen and feeding as usual. Temperature is 38.7 C. The upper outer left breast has a red, warm, tender, wedge-shaped area with no fluctuant mass. Her nipple has a small crack. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Stop feeding from the left breast until the infection clears",
+            "why": "Milk left in the breast makes inflammation worse, and the milk is safe for the baby. She should keep feeding from both breasts as the baby wants."
+          },
+          {
+            "text": "Oral cephalexin and continued breastfeeding from both breasts",
+            "correct": true,
+            "why": "This is infectious mastitis: fever, systemic symptoms and a red wedge of breast that did not settle with conservative care. Most cases are caused by Staphylococcus aureus entering through a cracked nipple. Treat with an antistaphylococcal drug such as cephalexin or dicloxacillin and keep breastfeeding. Ultrasound is added if a fluctuant mass appears or she does not improve within 48-72 hours."
+          },
+          {
+            "text": "Incision and drainage of the breast",
+            "why": "Drainage is for an abscess, usually found as a fluctuant mass and confirmed on ultrasound, then often drained with a needle. She has no mass."
+          },
+          {
+            "text": "Diagnostic mammography",
+            "why": "Mammography is not part of the workup of acute mastitis. Imaging, when needed, is ultrasound. Inflammatory breast cancer is considered only if redness persists despite treatment."
+          },
+          {
+            "text": "Hospital admission for intravenous vancomycin",
+            "why": "Intravenous treatment is for women who are septic or cannot take oral drugs, or for known resistant staphylococci that fail oral options. She is well enough for oral treatment at home."
+          }
+        ],
+        "keyPoint": "Lactational mastitis (usually 1-3 weeks postpartum): antistaphylococcal oral antibiotic such as cephalexin or dicloxacillin, and keep breastfeeding. Ultrasound if a mass or no improvement."
+      },
+      {
+        "id": "p2-breastfeeding-anticoagulation",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "warfarin",
+        "lead": "A different CT result.",
+        "ask": "Suppose her CT had shown a clot in the right ovarian vein, and the team planned 6 weeks of anticoagulation. She has been switched to enoxaparin, is going home soon and will keep breastfeeding. She asks for a pill instead of daily injections. Her creatinine and liver tests are normal. Which of the following is the most appropriate plan?",
+        "options": [
+          {
+            "text": "Switch to apixaban now and stop the enoxaparin",
+            "why": "Direct oral anticoagulants such as apixaban pass into breast milk in animal studies, and data in nursing infants are lacking. US guidance advises against them while breastfeeding."
+          },
+          {
+            "text": "Stop the enoxaparin and take low-dose aspirin for 6 weeks",
+            "why": "Aspirin is an antiplatelet drug. It does not adequately treat a venous clot, and its use as the only treatment would leave the clot free to grow or embolize."
+          },
+          {
+            "text": "Stop breastfeeding and switch to rivaroxaban",
+            "why": "Giving up breastfeeding is not necessary. Warfarin and heparins are compatible with breastfeeding, so she can have an oral drug without weaning her baby."
+          },
+          {
+            "text": "Start warfarin and continue enoxaparin until the INR is 2-3",
+            "correct": true,
+            "why": "Warfarin is compatible with breastfeeding: almost none reaches the milk in active form. It takes days to work and briefly lowers protein C first, so the enoxaparin continues for at least 5 days and until the INR has been 2-3 for 24 hours. Enoxaparin alone for the whole course is also safe while breastfeeding and is a fine choice for women who accept injections, but she has asked for a pill."
+          },
+          {
+            "text": "Stop the enoxaparin and start warfarin alone",
+            "why": "Warfarin lowers protein C, a natural anticoagulant with a short half-life, before it lowers the clotting factors. Without heparin cover in the first days, she is briefly more likely to clot, and skin necrosis can occur.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Anticoagulation while breastfeeding: heparins and warfarin are compatible; avoid DOACs. Start warfarin with at least 5 days of heparin overlap, until the INR is 2-3 for 24 hours."
+      },
+      {
+        "id": "p3-c-diff",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "clostridioides-difficile-infection",
+        "lead": "Last one. Clindamycin has a well-known risk.",
+        "ask": "Suppose that 6 days after going home she calls with seven watery stools a day and crampy lower abdominal pain. She is seen the same day. Temperature is 37.8 C. White cell count is 12,400/uL and creatinine 0.7 mg/dL. A stool test is positive for C. difficile toxin. She is still breastfeeding. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral fidaxomicin for 10 days",
+            "correct": true,
+            "why": "This is a first, non-severe episode (white count under 15,000 and creatinine under 1.5). Current US guidance prefers oral fidaxomicin, with oral vancomycin as an alternative. Both stay in the gut; fidaxomicin spares more of the normal colon flora and lowers the chance of recurrence. Very little is absorbed, so breastfeeding can continue."
+          },
+          {
+            "text": "Intravenous vancomycin for 10 days",
+            "why": "Intravenous vancomycin does not reach the inside of the colon. For C. difficile, vancomycin works only when swallowed."
+          },
+          {
+            "text": "Loperamide until the diarrhea slows",
+            "why": "Slowing the bowel keeps the toxin in the colon longer and may raise the risk of toxic megacolon. She needs treatment of the infection.",
+            "harmful": true
+          },
+          {
+            "text": "Fecal microbiota transplantation",
+            "why": "Restoring the gut flora is for repeated recurrences after standard treatment, not a first episode."
+          },
+          {
+            "text": "Oral metronidazole for 10 days",
+            "why": "Metronidazole is less effective than fidaxomicin or vancomycin and is now used for a non-severe first episode only when neither of those is available."
+          }
+        ],
+        "keyPoint": "First non-severe C. difficile episode: oral fidaxomicin (preferred) or oral vancomycin. IV vancomycin does not reach the colon; metronidazole only if neither is available."
+      }
+    ]
+  }
+}

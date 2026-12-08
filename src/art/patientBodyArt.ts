@@ -1079,6 +1079,12 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x + 1, 21, 3, 1, t.skinDark);
     }
   }
+  // esotropia-right/-left: one eye turned in toward the nose (the pupil sits at the inner corner)
+  for (const [id, x, inner] of [['esotropia-right', 41, 43], ['esotropia-left', 48, 48]] as [string, number, number][]) {
+    if (!f.has(id)) continue;
+    rect(x, 18, 3, 2, t.eyeWhite);
+    rect(inner, 18, 1, 2, OUT);
+  }
   // orbital-swelling-right/-left: one eye only, red-purple swollen lids narrowing the eye to a slit, red white
   for (const [id, x] of [['orbital-swelling-right', 40], ['orbital-swelling-left', 47]] as [string, number][]) {
     if (!f.has(id)) continue;
