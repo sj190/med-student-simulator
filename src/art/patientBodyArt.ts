@@ -846,6 +846,14 @@ function paintNeckFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     rect(43, 30, 4, 1, t.skinLight);
     px(45, 33, t.skinShade); // faint dip between the two lobes
   }
+  if (f.has('retractions')) {
+    // skin sucked in above the breastbone and along the collarbones with each breath
+    rect(45, 33, 2, 2, t.skinDark);
+    px(44, 34, t.skinShade);
+    px(47, 34, t.skinShade);
+    rect(42, 34, 2, 1, t.skinDark);
+    rect(48, 34, 2, 1, t.skinDark);
+  }
   if (f.has('acanthosis-nigricans')) {
     // dark, velvety skin in the folds on the sides of the lower neck (kept off the chin so it can't read as a beard)
     const dark = blend(t.skin, '#2a1d14', 0.4);
@@ -1040,6 +1048,11 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   // nose
   rect(45, 20, 1, 3, t.skinShade);
   rect(45, 23, 2, 1, t.skinDark);
+  if (f.has('retractions')) {
+    // nostrils flaring out with each breath
+    px(44, 23, t.skinDark);
+    px(47, 23, t.skinDark);
+  }
 
   // mouth
   const lipsDark = shade(t.lips, -0.3);

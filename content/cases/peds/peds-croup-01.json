@@ -1,0 +1,491 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-croup-01",
+  "status": "draft",
+  "title": "Croup with stridor at rest in a 2-year-old: dexamethasone, racemic epinephrine and a night on the ward",
+  "rotation": "peds",
+  "guideline": "AAFP review: Croup: Diagnosis and Management (2018); Cochrane review of glucocorticoids for croup (2018). There is no formal AAP croup guideline.",
+  "topics": [
+    {
+      "topicId": "croup",
+      "name": "Croup: clinical diagnosis, severity grading (stridor at rest), single-dose dexamethasone for all, racemic epinephrine for stridor at rest, observation and admission",
+      "level": "step2"
+    },
+    {
+      "topicId": "croup",
+      "name": "Croup pathophysiology: parainfluenza virus, subglottic swelling, resistance rises steeply as the airway radius shrinks",
+      "level": "step1"
+    },
+    {
+      "topicId": "autonomic-drugs",
+      "name": "Racemic epinephrine: alpha-1 vasoconstriction shrinks subglottic mucosal edema",
+      "level": "step1"
+    },
+    {
+      "topicId": "epiglottitis",
+      "name": "Epiglottitis: toxic, drooling, tripod; keep calm, airway secured in the operating room, then antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacterial-tracheitis",
+      "name": "Bacterial tracheitis: croup that turns toxic and does not respond to epinephrine; S. aureus",
+      "level": "step2"
+    },
+    {
+      "topicId": "conjugate-vaccines",
+      "name": "Hib conjugate vaccine: protein carrier makes a T-cell-dependent response that works in infants",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Oliver Novak",
+    "age": 2,
+    "ageLabel": "2 years",
+    "sex": "M",
+    "weightKg": 12.5,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "His father: Listen to that cough. He sounds like a seal, and every time he breathes in there's this high squeak. The steamy bathroom didn't help at all.",
+    "afterEncounter": "His father: He's playing again, and that squeaky noise is gone. Thank you for staying with us last night."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 2-year-old boy is brought to the pediatric emergency department at 2 a.m. in late October by his father. Oliver has had a runny nose and a mild cough for 2 days. Tonight his father, who was getting ready for a 4 a.m. shift at a bakery, heard him wake up crying with a loud cough that sounds like a seal, a hoarse cry and a high-pitched noise each time he breathes in. Holding him in a steamy bathroom for 15 minutes did not help. His temperature at home was 38.3 C. He drank a cup of milk at bedtime and has had his usual number of wet diapers.",
+      "He has not been drooling or refusing to swallow, and there was no choking or coughing fit while eating or playing. He was born at term, has no medical problems and his vaccinations, including Haemophilus influenzae type b, are up to date. He goes to daycare two mornings a week, where several children have colds. His mother is away on a work trip and is on the phone with his father."
+    ],
+    "exam": {
+      "general": "Alert, sitting upright on his father's lap. Anxious but consolable. Not toxic-appearing. Swallowing his saliva without difficulty.",
+      "heent": "Clear nasal discharge. Hoarse cry. Mild throat redness seen while he cries; no pooled secretions. Moist mucous membranes. Neck supple with full range of motion and no swelling.",
+      "cardio": "Tachycardic, regular rhythm, no murmur. Capillary refill under 2 seconds.",
+      "pulm": "Barking cough. Inspiratory stridor heard at rest while he is calm, louder when he cries. Suprasternal and subcostal retractions. Good air entry on both sides. No wheezes or crackles.",
+      "skin": "Pink. No cyanosis, no rash.",
+      "neuro": "Alert and interactive. Moves all limbs. Normal tone."
+    },
+    "vitals": {
+      "temp": 38.2,
+      "hr": 152,
+      "bp": "98/58",
+      "rr": 40,
+      "spo2": 95,
+      "weight": 12.5
+    },
+    "findings": [
+      "tachypnea",
+      "retractions"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Epiglottitis",
+          "why": "Epiglottitis starts suddenly with high fever, a toxic look, drooling, trouble swallowing, a muffled voice and a child who leans forward to breathe. A barking cough is unusual. Oliver had 2 days of a cold first, has a barking cough and hoarse voice, swallows normally and is vaccinated against Haemophilus influenzae type b."
+        },
+        {
+          "text": "Foreign body aspiration",
+          "why": "Toddlers do inhale small objects, but the story is a sudden choking or coughing fit in a well child, usually with no fever or cold beforehand. Oliver had a 2-day cold, a fever and symptoms that began at night after sleep."
+        },
+        {
+          "text": "Croup",
+          "correct": true,
+          "why": "Croup (viral laryngotracheitis) is the most common cause of stridor with fever in children from 6 months to 3 years. A day or two of cold symptoms is followed by a barking cough, hoarse voice and inspiratory stridor, typically worse at night. Parainfluenza virus causes most cases, mostly in the fall. The virus inflames the larynx and the subglottic trachea, the narrowest part of a young child's airway, so a little swelling narrows it a lot."
+        },
+        {
+          "text": "Bronchiolitis",
+          "why": "Bronchiolitis affects the small lower airways of children under 2, causing wheezes, crackles and a long expiration. Oliver has inspiratory stridor from the upper airway and a clear chest without wheezes."
+        },
+        {
+          "text": "Retropharyngeal abscess",
+          "why": "A deep neck infection causes fever, neck pain or stiffness, refusal to move the neck, trouble swallowing and drooling, often after a throat infection. Oliver's neck moves freely and he swallows normally; his barking cough points to the larynx."
+        }
+      ],
+      "keyPoint": "Cold for 1-2 days, then a barking cough, hoarse voice and inspiratory stridor at night in a child 6 months to 3 years = croup (parainfluenza virus, subglottic swelling).",
+      "reveal": {
+        "text": [
+          "The resident agrees and asks whether any tests are needed before treatment."
+        ]
+      }
+    },
+    {
+      "id": "q2-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following is most appropriate before starting treatment?",
+      "options": [
+        {
+          "text": "Anteroposterior radiograph of the neck",
+          "why": "A neck film in croup may show the steeple sign (the subglottic trachea narrowing to a point), but it does not change treatment and is not needed. Imaging is for an unusual course, such as suspected foreign body or no response to treatment, and a child with stridor at rest should not be sent away from monitoring for it."
+        },
+        {
+          "text": "Nasopharyngeal viral PCR panel",
+          "why": "Naming the virus does not change care: croup is treated the same whatever the virus. Swabbing also makes a toddler cry, which worsens the stridor."
+        },
+        {
+          "text": "Arterial blood gas",
+          "why": "Severity in croup is judged by looking and listening: stridor, retractions, air entry, color and alertness. A painful arterial stick upsets the child and worsens the obstruction, and the gas does not guide treatment."
+        },
+        {
+          "text": "Bedside flexible laryngoscopy",
+          "why": "Passing a scope through a narrowed, swollen upper airway can trigger laryngospasm or complete obstruction. It is not needed for typical croup; direct airway evaluation is for recurrent or atypical stridor once the child is stable.",
+          "harmful": true
+        },
+        {
+          "text": "No testing; the diagnosis is clinical",
+          "correct": true,
+          "why": "Croup is diagnosed from the history and exam. A typical story (cold, then barking cough, hoarseness and stridor) needs no radiograph, labs or viral testing. Keeping the child calm on the parent's lap and starting treatment matters more than any test."
+        }
+      ],
+      "keyPoint": "Croup is a clinical diagnosis: no imaging or labs. A neck radiograph (steeple sign) is only for an atypical course, and agitating the child worsens the stridor.",
+      "reveal": {
+        "text": [
+          "Before choosing treatment, the attending asks you how severe Oliver's croup is and why."
+        ]
+      }
+    },
+    {
+      "id": "q3-severity",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following findings best indicates that his croup is moderate rather than mild?",
+      "options": [
+        {
+          "text": "Barking cough",
+          "why": "A barking cough is the hallmark of croup at every severity. Cough is not part of the Westley score; severity rests on stridor at rest, retractions, air entry, color and level of consciousness."
+        },
+        {
+          "text": "Stridor at rest with retractions",
+          "correct": true,
+          "why": "Stridor that is heard while the child is calm, with chest wall retractions, means moderate croup. Mild croup has stridor only with crying or activity and little or no retraction. Severe croup adds marked retractions with agitation or distress. Tiredness, a lower level of alertness, cyanosis, or stridor that gets quieter because less air is moving all signal impending respiratory failure. The Westley croup score puts numbers on this (stridor, retractions, air entry, cyanosis, level of consciousness): 2 or less is mild, 3-5 moderate, 6-11 severe, 12 or more impending failure. Oliver scores about 4 (stridor at rest 2, moderate retractions 2, normal air entry)."
+        },
+        {
+          "text": "Temperature of 38.2 C",
+          "why": "Low-grade fever is common in viral croup and does not grade severity. A very high fever with a toxic look would instead raise concern for epiglottitis or bacterial tracheitis."
+        },
+        {
+          "text": "Hoarse voice and cry",
+          "why": "Hoarseness comes from inflammation of the vocal cords and is part of the diagnosis, not a measure of how narrow the airway is."
+        },
+        {
+          "text": "Symptoms that began at night",
+          "why": "Croup is typically worse at night, whatever its severity. Timing helps make the diagnosis but does not grade it."
+        }
+      ],
+      "keyPoint": "Croup severity: mild = no stridor at rest; moderate = stridor at rest with retractions; severe = marked retractions with agitation; quiet stridor, fatigue or cyanosis = impending failure. Low oxygen saturation is a late sign.",
+      "reveal": {
+        "text": [
+          "You grade his croup as moderate. The nurse dims the lights and lets Oliver stay on his father's lap while the orders are written."
+        ]
+      }
+    },
+    {
+      "id": "q4-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral dexamethasone alone, then discharge home today",
+          "why": "Single-dose dexamethasone and discharge fits mild croup with no stridor at rest. Oliver has stridor at rest and retractions, so he also needs nebulized epinephrine and a period of observation before anyone considers sending him home.",
+          "harmful": true
+        },
+        {
+          "text": "Nebulized albuterol and a 5-day course of oral prednisolone",
+          "why": "Albuterol relaxes bronchial smooth muscle and helps wheezing in asthma. Croup is swelling of the larynx and subglottic trachea, so a beta-2 agonist does not help. Dexamethasone is the steroid best studied in croup."
+        },
+        {
+          "text": "Oral amoxicillin for 10 days and supportive care",
+          "why": "Croup is viral. Antibiotics do not shorten it and add side effects. Bacterial infection is considered only if the child turns toxic or fails to respond, as in bacterial tracheitis."
+        },
+        {
+          "text": "Oral dexamethasone and nebulized racemic epinephrine",
+          "correct": true,
+          "why": "Every child with croup, even mild, gets one dose of dexamethasone (0.6 mg/kg orally, maximum 16 mg; here 7.5 mg). It reduces airway swelling, starts working within a few hours and lasts long enough to cover the illness. Because Oliver has stridor at rest, he also gets nebulized racemic epinephrine (0.5 mL of 2.25% solution in saline), which works within minutes. Oxygen is added only if saturation falls below normal. Lower dexamethasone doses (0.15-0.3 mg/kg) also work; if the child is vomiting, an intramuscular or intravenous dose works as well as oral. L-epinephrine 1:1000 (0.5 mL/kg, maximum 5 mL, nebulized) can be used in place of the racemic form."
+        },
+        {
+          "text": "Humidified cool mist delivered in a croup tent overnight",
+          "why": "Trials show no benefit from humidified air in the emergency department. A tent also separates the child from the parent, which upsets him and can worsen the stridor."
+        }
+      ],
+      "keyPoint": "Croup: one dose of oral dexamethasone (0.6 mg/kg) for every child; add nebulized racemic epinephrine when there is stridor at rest. No antibiotics, albuterol or mist.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "30 min",
+        "text": [
+          "Oliver swallowed the dexamethasone mixed in a little juice. His father held the nebulizer mask near his face while he watched a video. Twenty minutes after the racemic epinephrine, he is calmer and his breathing is much quieter."
+        ],
+        "exam": {
+          "general": "Calm on his father's lap, sipping juice.",
+          "cardio": "Tachycardic after the epinephrine, regular rhythm.",
+          "pulm": "No stridor at rest; soft stridor only when he cries. Minimal suprasternal retractions. Good air entry."
+        },
+        "vitals": {
+          "hr": 158,
+          "rr": 30,
+          "spo2": 98
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-epinephrine-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "autonomic-drugs",
+      "ask": "His stridor improved within minutes of the nebulized epinephrine. Which of the following best explains this rapid effect?",
+      "options": [
+        {
+          "text": "Alpha-1 receptor constriction of mucosal blood vessels",
+          "correct": true,
+          "why": "Epinephrine acting on alpha-1 receptors constricts the small vessels of the laryngeal and subglottic mucosa, so less fluid leaks into the tissue and the swelling shrinks. Airflow resistance varies inversely with the fourth power of the radius (Poiseuille's law), so even a small gain in radius makes breathing much easier. The effect lasts about 1-2 hours."
+        },
+        {
+          "text": "Beta-2 receptor relaxation of bronchial smooth muscle",
+          "why": "This is how albuterol helps asthma. The problem in croup is mucosal swelling inside the cartilage ring of the subglottis, not bronchial muscle spasm."
+        },
+        {
+          "text": "Glucocorticoid receptor changes in gene transcription",
+          "why": "That is how dexamethasone works: it binds an intracellular receptor and reduces inflammatory gene expression. This takes hours, not minutes."
+        },
+        {
+          "text": "Beta-1 receptor increase in cardiac output",
+          "why": "Epinephrine does stimulate beta-1 receptors, which explains his faster heart rate, but more cardiac output does not open a swollen airway."
+        },
+        {
+          "text": "Muscarinic receptor block reducing airway secretions",
+          "why": "Epinephrine does not block muscarinic receptors. Anticholinergic drugs such as ipratropium dry secretions but have no role in croup."
+        }
+      ],
+      "keyPoint": "Racemic epinephrine shrinks subglottic edema through alpha-1 vasoconstriction within minutes; the effect wears off in about 1-2 hours. Dexamethasone acts on gene transcription over hours.",
+      "reveal": {
+        "text": [
+          "Oliver's father asks whether they can go home now that the noise is gone. He is due at work in an hour."
+        ]
+      }
+    },
+    {
+      "id": "q6-observation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Discharge home now with return precautions",
+          "why": "The epinephrine wears off in about 1-2 hours, before the dexamethasone has fully taken effect, so stridor at rest can come back. Discharging him minutes after the dose would send him home just as that window opens."
+        },
+        {
+          "text": "Admit to the pediatric intensive care unit",
+          "why": "He responded well to a single dose and has no stridor at rest, no distress and normal oxygen saturation. Intensive care is for severe croup that needs repeated epinephrine doses close together or shows signs of respiratory failure."
+        },
+        {
+          "text": "Observe in the emergency department for 2-4 hours",
+          "correct": true,
+          "why": "After racemic epinephrine, watch the child for 2-4 hours. If there is no stridor at rest, breathing is comfortable, he is drinking, and the family can return quickly, he can go home. If stridor at rest returns, treat again and reconsider the plan."
+        },
+        {
+          "text": "Give racemic epinephrine every 2 hours on a schedule",
+          "why": "Epinephrine is given as needed for stridor at rest, not on a schedule. He has no stridor at rest now, and extra doses only add tachycardia and other side effects."
+        },
+        {
+          "text": "Add nebulized budesonide twice daily",
+          "why": "He has already had dexamethasone, which covers the illness. Nebulized budesonide is an alternative steroid for a child who cannot take or keep down an oral dose; adding it brings no extra benefit."
+        }
+      ],
+      "keyPoint": "After racemic epinephrine, observe for 2-4 hours before discharge: the epinephrine wears off in 1-2 hours and stridor at rest can return.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 3",
+        "text": [
+          "Oliver's father called in to say he would miss his shift. Oliver slept for an hour, then woke up crying. Stridor at rest came back with suprasternal and subcostal retractions, and his respiratory rate rose to 42. A second dose of racemic epinephrine was given. Twenty minutes later the stridor at rest is gone again. He drank only a few sips of juice overnight."
+        ],
+        "exam": {
+          "general": "Tired but consolable. Not toxic-appearing. Swallowing normally.",
+          "cardio": "Tachycardic, regular rhythm. Capillary refill under 2 seconds.",
+          "pulm": "Before the second dose: stridor at rest with suprasternal and subcostal retractions. Now: no stridor at rest, mild suprasternal retractions, good air entry."
+        },
+        "vitals": {
+          "temp": 37.9,
+          "hr": 160,
+          "rr": 34,
+          "spo2": 97
+        },
+        "findings": [],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-admission",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "croup",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Discharge home now that the second dose has worked",
+          "why": "Stridor at rest came back after the first dose even with dexamethasone on board, and the second dose will also wear off in 1-2 hours. Sending him home now risks severe obstruction at home.",
+          "harmful": true
+        },
+        {
+          "text": "Repeat the oral dexamethasone dose",
+          "why": "A single dose of dexamethasone lasts for the usual course of croup. Repeat doses have not been shown to help and are not needed 3 hours after the first."
+        },
+        {
+          "text": "Start intravenous ceftriaxone for bacterial tracheitis",
+          "why": "Bacterial tracheitis is suspected when a child with croup becomes toxic with high fever and stridor that does not respond to epinephrine. Oliver's fever is mild, he does not look toxic and he responds to each dose."
+        },
+        {
+          "text": "Obtain a lateral radiograph of the neck",
+          "why": "His course fits croup that needs more time to settle. A radiograph would not change the plan and moves a child with an unstable airway away from monitoring."
+        },
+        {
+          "text": "Admit to the pediatric ward for monitoring",
+          "correct": true,
+          "why": "Admit a child with croup who needs repeated doses of racemic epinephrine, has stridor at rest or retractions that persist several hours after dexamethasone, cannot drink enough, or whose family cannot return quickly. On the ward he has continuous pulse oximetry, a calm setting with his father, and epinephrine ready if stridor at rest returns. Needing doses close together, or signs of fatigue, would mean moving to intensive care, where heliox (a helium-oxygen mix that flows more easily through a narrow airway) can serve as a short bridge in severe croup. A child with recurrent croup, or croup outside the usual age range, needs airway evaluation for problems such as subglottic stenosis or a subglottic hemangioma."
+        }
+      ],
+      "keyPoint": "Admit croup when stridor at rest needs repeated epinephrine, symptoms persist hours after dexamethasone, intake is poor, or follow-up is unreliable.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Oliver was admitted to the pediatric ward with continuous pulse oximetry. He needed no more epinephrine, slept through the rest of the night on his father's chest and drank well after waking. By late morning he has only an occasional barking cough and no stridor, even when he cries.",
+          "Before discharge, the nurse explains to his father that the cough may last a few more nights and that croup is often worse at night. He should bring Oliver back right away for stridor at rest, pulling in at the ribs or neck, drooling or trouble swallowing, blue or gray color, unusual sleepiness, or not drinking."
+        ],
+        "exam": {
+          "general": "Playful, eating breakfast.",
+          "cardio": "Regular rhythm, normal rate.",
+          "pulm": "Occasional barking cough. No stridor at rest or with crying. No retractions. Clear breath sounds."
+        },
+        "vitals": {
+          "temp": 37.2,
+          "hr": 118,
+          "rr": 26,
+          "spo2": 99
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Oliver to Dr. Hale: a 2-year-old with moderate croup who needed two doses of racemic epinephrine, was admitted overnight and is going home.",
+    "questions": [
+      {
+        "id": "p1-epiglottitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "epiglottitis",
+        "lead": "Good. Now a child who does not have croup.",
+        "ask": "A 3-year-old girl whose parents declined all vaccines has had a fever of 40.1 C and a sore throat for 6 hours. She sits leaning forward on her hands with her neck extended, drooling, and speaks in a muffled voice. She has soft inspiratory stridor and no cough, and she looks toxic. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Lateral neck radiograph in the radiology department",
+            "why": "A lateral film may show a swollen epiglottis (thumbprint sign), but it delays the airway, takes the child away from airway equipment and may require lying flat, which can close the airway. The diagnosis is clinical.",
+            "harmful": true
+          },
+          {
+            "text": "Intubation in the operating room by anesthesia and ENT",
+            "correct": true,
+            "why": "This is epiglottitis until proven otherwise: sudden high fever, toxic look, drooling, muffled voice and the tripod position. Let her stay upright with her parent, avoid anything that upsets her, and have anesthesia and an ENT surgeon intubate her in the operating room, ready to perform a surgical airway. After the airway is secure, draw blood cultures and start intravenous ceftriaxone (or cefotaxime) with vancomycin. Close contacts of a Haemophilus influenzae type b case may need rifampin prophylaxis."
+          },
+          {
+            "text": "Tongue-depressor examination of the throat at the bedside",
+            "why": "Pressing on the tongue can upset her and set off laryngospasm and complete obstruction. The throat is not examined until airway experts and equipment are ready.",
+            "harmful": true
+          },
+          {
+            "text": "Place an IV and draw blood cultures before anything else",
+            "why": "A needle stick makes the child cry and can turn a partial obstruction into a complete one. IV access, cultures and antibiotics come right after the airway is secured.",
+            "harmful": true
+          },
+          {
+            "text": "Nebulized racemic epinephrine and oral dexamethasone",
+            "why": "This treats croup, which is swelling below the vocal cords from a virus. Epiglottitis is a bacterial cellulitis of the supraglottis; she cannot swallow, and delaying the airway for these drugs is dangerous."
+          }
+        ],
+        "keyPoint": "Epiglottitis (toxic, drooling, tripod, muffled voice): do not agitate the child or examine the throat; secure the airway in the operating room, then give antibiotics. Hib is the classic cause in unvaccinated children."
+      },
+      {
+        "id": "p2-bacterial-tracheitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "bacterial-tracheitis",
+        "lead": "Another lookalike, this time one that starts like croup.",
+        "ask": "A 3-year-old boy has had a barking cough and mild stridor for 3 days after a cold. Today his temperature rose to 39.9 C, he looks toxic, and he coughs up thick yellow secretions. His stridor at rest does not improve after two doses of nebulized racemic epinephrine. He is not drooling and swallows normally. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Epiglottitis",
+            "why": "Epiglottitis begins suddenly without a croup-like prodrome and causes drooling, trouble swallowing and a muffled voice, usually without a barking cough. This child swallows normally and had days of typical croup first."
+          },
+          {
+            "text": "Retropharyngeal abscess",
+            "why": "A deep neck abscess causes neck pain or stiffness, trouble swallowing and drooling, and often a bulge in the back of the throat. It does not produce thick secretions from the trachea."
+          },
+          {
+            "text": "Severe viral croup",
+            "why": "Viral croup improves, at least for a while, with racemic epinephrine, and children rarely look toxic or have a high fever with purulent secretions."
+          },
+          {
+            "text": "Bacterial tracheitis",
+            "correct": true,
+            "why": "A bacterial infection of the trachea, often on top of a viral croup. The classic picture is a child with croup who becomes toxic with high fever and thick purulent secretions, and whose stridor does not respond to epinephrine. Staphylococcus aureus, including MRSA, is the most common cause. Treatment is airway support (often intubation), bronchoscopy to clear the membranes, and intravenous vancomycin plus ceftriaxone or ampicillin-sulbactam."
+          },
+          {
+            "text": "Foreign body aspiration",
+            "why": "An inhaled object can cause stridor that does not respond to epinephrine, but the story is a sudden choking episode in a well child, not 3 days of croup followed by high fever and purulent sputum."
+          }
+        ],
+        "keyPoint": "Croup that turns toxic, with high fever, thick secretions and no response to epinephrine = bacterial tracheitis (most often S. aureus): secure the airway and give IV antibiotics."
+      },
+      {
+        "id": "p3-conjugate-vaccine",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "conjugate-vaccines",
+        "lead": "Last one. Epiglottitis has become rare in vaccinated children.",
+        "ask": "The Haemophilus influenzae type b vaccine links the bacterium's capsular polysaccharide to a carrier protein. Which of the following best explains why this conjugate vaccine protects infants when the plain polysaccharide does not?",
+        "options": [
+          {
+            "text": "The polysaccharide is presented on MHC class I to CD8+ T cells",
+            "why": "MHC class I presents peptides made inside the cell to cytotoxic T cells. Polysaccharides are not presented on MHC molecules, and CD8+ T cells do not help B cells make antibody."
+          },
+          {
+            "text": "It contains live attenuated bacteria that keep replicating",
+            "why": "The Hib vaccine is a subunit vaccine with no live organisms. Live attenuated vaccines include measles-mumps-rubella, varicella and rotavirus."
+          },
+          {
+            "text": "Carrier protein peptides recruit CD4+ T-cell help for B cells",
+            "correct": true,
+            "why": "B cells that recognize the polysaccharide take up the whole conjugate and present peptides from the carrier protein on MHC class II to CD4+ helper T cells. The T-cell help drives class switching to IgG, affinity maturation and memory B cells, which young infants can make. A plain polysaccharide gives only a T-cell-independent response: mostly IgM, no memory, and a weak response under 2 years of age."
+          },
+          {
+            "text": "It induces mainly IgM from marginal zone B cells",
+            "why": "That describes the response to a plain polysaccharide, which is T-cell independent. It is the weakness the conjugate vaccine was designed to fix."
+          },
+          {
+            "text": "It is a toxoid that neutralizes a bacterial exotoxin",
+            "why": "Toxoid vaccines, such as tetanus and diphtheria, target exotoxins. Protection against Hib comes from antibody against its polyribosylribitol phosphate capsule. Some Hib vaccines use tetanus toxoid only as the carrier protein."
+          }
+        ],
+        "keyPoint": "Plain polysaccharide vaccines give a T-cell-independent IgM response with no memory and work poorly under age 2. Conjugating to a protein (Hib, pneumococcal, meningococcal) makes the response T-cell dependent: IgG, memory, protection in infants."
+      }
+    ]
+  }
+}
