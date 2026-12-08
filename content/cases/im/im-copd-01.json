@@ -1,0 +1,648 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-copd-01",
+  "status": "draft",
+  "title": "COPD exacerbation with hypercapnic respiratory failure made worse by high-flow oxygen",
+  "rotation": "im",
+  "guideline": "GOLD Global Strategy for COPD (2026 report); ERS/ATS guideline on noninvasive ventilation for acute respiratory failure (2017)",
+  "topics": [
+    {
+      "topicId": "copd",
+      "name": "COPD exacerbation: inhaled bronchodilators, 5-day systemic glucocorticoid, antibiotics for purulent sputum or ventilatory support",
+      "level": "step2"
+    },
+    {
+      "topicId": "copd",
+      "name": "Oxygen target of 88-92% in COPD exacerbations; long-term oxygen criteria (resting PaO2 55 mm Hg or less, or SpO2 88% or less)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypercapnic-respiratory-failure",
+      "name": "BiPAP for pH under 7.35 with PaCO2 over 45; when to intubate instead",
+      "level": "step2"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "Acute, chronic and acute-on-chronic respiratory acidosis: expected bicarbonate compensation",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypoxic-pulmonary-vasoconstriction",
+      "name": "Why high-flow oxygen raises PaCO2 in COPD: release of hypoxic vasoconstriction (V/Q mismatch) and the Haldane effect",
+      "level": "step1"
+    },
+    {
+      "topicId": "cor-pulmonale",
+      "name": "Right heart failure from pulmonary hypertension due to chronic hypoxic lung disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "secondary-polycythemia",
+      "name": "Raised hemoglobin from chronic hypoxemia (erythropoietin-driven)",
+      "level": "step1"
+    },
+    {
+      "topicId": "alpha-1-antitrypsin-deficiency",
+      "name": "Alpha-1-antitrypsin deficiency: panacinar lower-lobe emphysema and liver disease in a young never-smoker",
+      "level": "step1"
+    },
+    {
+      "topicId": "autonomic-drugs",
+      "name": "Tiotropium and ipratropium: muscarinic (M3) antagonists in COPD",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Doris Kowalczyk",
+    "age": 68,
+    "sex": "F",
+    "weightKg": 56,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Can't... get my breath. So sleepy...",
+    "afterEncounter": "Thank you. I didn't know too much oxygen could make things worse. I'll keep it on the setting they gave me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 68-year-old woman with severe COPD is brought to the emergency department by ambulance. For 5 days she has had more cough and more breathlessness, and her sputum has changed from white to thick yellow-green. Ten days ago she looked after her grandson while he had a cold. This morning her husband found her too short of breath to finish a sentence and called 911. The paramedics measured an SpO2 of 81% on room air and put her on a non-rebreather mask at 15 L/min. Her husband says she was talking with him before the ambulance came; during the 35-minute ride she became sleepier and stopped answering questions.",
+      "COPD was diagnosed 8 years ago. Spirometry last year showed an FEV1/FVC ratio of 0.46 and an FEV1 of 36% of predicted. She uses tiotropium once a day and albuterol as needed; this week she has used the albuterol every 2 hours. Last winter she was treated at home with prednisone for a flare. She smoked a pack a day for 49 years and quit 3 years ago. She does not use oxygen at home. For the past year her ankles have swollen by evening. She sorted mail at the post office until she retired and lives with her husband."
+    ],
+    "exam": {
+      "general": "Drowsy. Opens her eyes to voice, answers in 2-3 word phrases, then drifts off. Breathing with pursed lips and using her neck muscles.",
+      "heent": "No cyanosis of the lips while on the mask. Mucous membranes moist.",
+      "pulm": "Barrel chest, hyperresonant to percussion. Diffuse expiratory wheezes with a prolonged expiratory phase; breath sounds quiet at both bases. No crackles.",
+      "cardio": "Tachycardic, regular. Loud pulmonic component of the second heart sound. Jugular venous pressure about 10 cm.",
+      "extremities": "Warm. 2+ pitting edema of both ankles.",
+      "skin": "Warm, flushed skin.",
+      "neuro": "Drowsy but follows simple commands and moves all limbs. Coarse flapping tremor of the outstretched hands. Pupils equal and reactive."
+    },
+    "vitals": {
+      "temp": 37.9,
+      "hr": 112,
+      "bp": "152/88",
+      "rr": 26,
+      "spo2": 99,
+      "o2": "15 L non-rebreather mask",
+      "weight": 56
+    },
+    "findings": [
+      "drowsy",
+      "tachypnea",
+      "flushing",
+      "face-mask",
+      "jvd",
+      "leg-edema",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-blood-gas",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "copd",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT scan of the head without contrast",
+          "why": "Her drowsiness came on gradually during a breathing illness, she has no focal deficits, and she has a flapping tremor, which points to a metabolic cause such as carbon dioxide retention. Head imaging is for focal signs, trauma, or confusion that the blood gas does not explain."
+        },
+        {
+          "text": "Serum ammonia level",
+          "why": "A flapping tremor can come from hepatic encephalopathy, but she has no history of liver disease. In a person with severe COPD who became sleepy on high-flow oxygen, carbon dioxide retention is far more likely."
+        },
+        {
+          "text": "Arterial blood gas",
+          "correct": true,
+          "why": "A person with severe COPD who becomes drowsy on high-flow oxygen should be assumed to be retaining carbon dioxide until proven otherwise. Pulse oximetry only measures oxygen saturation, so her SpO2 of 99% says nothing about her carbon dioxide or pH. The arterial gas gives the pH and PaCO2 (how severe the acidosis is and whether ventilatory support is needed) and the bicarbonate (whether the problem is new or acute on top of chronic retention). As soon as the gas is drawn, turn the oxygen down to a target SpO2 of 88-92%; lower it in steps rather than stopping it, because stopping it suddenly can cause a dangerous rebound drop in oxygen."
+        },
+        {
+          "text": "Spirometry with bronchodilator testing",
+          "why": "Spirometry confirms and grades COPD when the patient is stable. It is not done during an exacerbation, and a drowsy patient cannot perform it."
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "Her raised neck veins and ankle swelling deserve an echocardiogram during the admission, but it will not explain her drowsiness or decide her breathing support right now."
+        }
+      ],
+      "keyPoint": "A COPD patient who becomes drowsy, especially on high-flow oxygen, needs an arterial blood gas: a normal SpO2 does not rule out dangerous carbon dioxide retention.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The arterial gas was drawn on the non-rebreather mask. Right after it was drawn, the non-rebreather was replaced by a Venturi mask delivering 28% oxygen, adjusted to keep her SpO2 between 88% and 92%. Her last gas, from a pulmonology clinic visit 6 months ago when she was well, showed pH 7.38, PaCO2 52 mm Hg and bicarbonate 30 mEq/L."
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas (15 L non-rebreather)",
+            "values": {
+              "abg-ph": 7.23,
+              "abg-pco2": 82,
+              "abg-po2": 205,
+              "abg-hco3": 33,
+              "abg-sao2": 100
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.6,
+              "cl": 94,
+              "hco3": 34,
+              "bun": 18,
+              "cr": 0.8,
+              "glu": 141,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.6,
+              "hgb": 16.4,
+              "hct": 50,
+              "plt": 268
+            }
+          },
+          {
+            "title": "Respiratory viral PCR",
+            "values": {
+              "rvp": "Not detected"
+            }
+          }
+        ],
+        "vitals": {
+          "spo2": 92,
+          "o2": "Venturi mask, 28% oxygen"
+        },
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Hyperinflated lungs with flattened hemidiaphragms and a widened space behind the sternum. Enlarged central pulmonary arteries. No consolidation, pleural effusion or pneumothorax. Heart size normal."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 112. Right axis deviation. Tall, peaked P waves in leads II, III and aVF. No ST-segment or T-wave changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-acid-base",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "acid-base-disorders",
+      "ask": "Which of the following best describes her acid-base status?",
+      "options": [
+        {
+          "text": "Acute respiratory acidosis",
+          "why": "In a purely acute rise, bicarbonate climbs only about 1 mEq/L for each 10 mm Hg of PaCO2, so a PaCO2 of 82 would give a bicarbonate near 28 and a pH near 7.06. Her bicarbonate is higher and her pH less low, because her kidneys had already adapted to chronic carbon dioxide retention."
+        },
+        {
+          "text": "Acute-on-chronic respiratory acidosis",
+          "correct": true,
+          "why": "The pH is low and the PaCO2 is high, so the primary problem is respiratory acidosis. Her bicarbonate of 33 sits between what an acute rise would give (about 28) and what a fully chronic rise would give (about 39-41), and her pH of 7.23 sits between the acute and chronic predictions too. That fits her history: chronic retention at a baseline of 52 mm Hg (with a bicarbonate of 30 from kidney compensation), plus an acute rise of about 30 mm Hg from the exacerbation and the high-flow oxygen."
+        },
+        {
+          "text": "Chronic respiratory acidosis",
+          "why": "She does retain carbon dioxide chronically, but chronic compensation raises bicarbonate about 3.5-4 mEq/L per 10 mm Hg, so a stable PaCO2 of 82 would come with a bicarbonate near 39-41 and a pH near 7.27. Her bicarbonate is too low and her pH too low for a purely chronic state: something new has been added on top."
+        },
+        {
+          "text": "Metabolic alkalosis with respiratory compensation",
+          "why": "A primary metabolic alkalosis would give a high pH. Respiratory compensation for it raises PaCO2 only about 0.7 mm Hg per 1 mEq/L of bicarbonate, rarely above 55. Her pH is low and her PaCO2 is 82."
+        },
+        {
+          "text": "Respiratory acidosis with anion gap metabolic acidosis",
+          "why": "Her anion gap is 10, which is normal, and her bicarbonate is high rather than low. There is no added metabolic acidosis."
+        }
+      ],
+      "keyPoint": "Respiratory acidosis: acute = bicarbonate up about 1 and pH down about 0.08 per 10 mm Hg rise in PaCO2; chronic = bicarbonate up about 3.5-4 and pH down about 0.03 per 10. Values in between mean acute on chronic.",
+      "reveal": {
+        "text": [
+          "The resident agrees. She is given nebulized albuterol with ipratropium, driven by compressed air rather than oxygen so that she does not get extra oxygen with each treatment; the Venturi mask stays on between treatments. The resident points out that she was awake at home and became drowsy only after the ride on high-flow oxygen."
+        ],
+        "vitals": {
+          "spo2": 91,
+          "o2": "Venturi mask, 28% oxygen"
+        }
+      }
+    },
+    {
+      "id": "q3-oxygen-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hypoxic-pulmonary-vasoconstriction",
+      "ask": "Which of the following best explains why the high-flow oxygen raised her PaCO2?",
+      "options": [
+        {
+          "text": "Increased carbon dioxide production by better-oxygenated tissues",
+          "why": "Carbon dioxide production depends on metabolic rate, which extra oxygen does not meaningfully raise. Her rise in PaCO2 comes from poorer clearance, not more production."
+        },
+        {
+          "text": "Rightward shift of the oxygen-hemoglobin dissociation curve",
+          "why": "This is the Bohr effect: acid and carbon dioxide lower hemoglobin's grip on oxygen. It describes oxygen unloading in the tissues and does not explain a rise in PaCO2. The related effect that does matter here is the Haldane effect (oxygenated hemoglobin carries less carbon dioxide)."
+        },
+        {
+          "text": "Loss of the hypoxic stimulus to the brainstem respiratory centers",
+          "why": "This is the traditional explanation, but measurements show minute ventilation falls only slightly and briefly when oxygen is given. It accounts for only a small part of the rise in PaCO2."
+        },
+        {
+          "text": "Collapse of alveoli as nitrogen is washed out of the lungs",
+          "why": "Absorption atelectasis can occur with very high oxygen concentrations, but it mainly adds shunt (a cause of low oxygen). It is not the main reason carbon dioxide rises in COPD."
+        },
+        {
+          "text": "Increased blood flow to poorly ventilated lung units",
+          "correct": true,
+          "why": "In COPD, poorly ventilated alveoli have a low oxygen level, and hypoxic pulmonary vasoconstriction diverts blood away from them toward better-ventilated areas. High inspired oxygen raises the oxygen level even in those poorly ventilated units, relaxes their arterioles and sends blood back to alveoli that cannot clear carbon dioxide, so ventilation-perfusion mismatch and effective dead space increase. The Haldane effect adds to it: as more hemoglobin is saturated with oxygen, it releases the carbon dioxide it was carrying. This is why the oxygen target in COPD is 88-92%."
+        }
+      ],
+      "keyPoint": "Too much oxygen in COPD raises PaCO2 mainly by releasing hypoxic pulmonary vasoconstriction (worse V/Q mismatch, more dead space) and by the Haldane effect, not mainly by removing the hypoxic drive to breathe. Target SpO2 88-92%.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "She has had two albuterol-ipratropium nebulizers. On the Venturi mask her SpO2 is 90%, but she is no more awake: she opens her eyes when spoken to loudly and drifts off mid-sentence. She still coughs up and spits out thick sputum, swallows without trouble and follows commands. A repeat arterial gas is drawn."
+        ],
+        "vitals": {
+          "hr": 116,
+          "rr": 28,
+          "spo2": 90
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (Venturi mask, 28% oxygen)",
+            "values": {
+              "abg-ph": 7.21,
+              "abg-pco2": 85,
+              "abg-po2": 70,
+              "abg-hco3": 33,
+              "abg-sao2": 90
+            }
+          }
+        ],
+        "exam": {
+          "pulm": "Diffuse expiratory wheezes, slightly better air movement than on arrival. Using neck and abdominal muscles to breathe.",
+          "neuro": "Drowsy, rousable to a loud voice. Follows simple commands. Strong cough. Flapping tremor persists."
+        }
+      }
+    },
+    {
+      "id": "q4-bipap",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypercapnic-respiratory-failure",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Bilevel positive airway pressure (BiPAP)",
+          "correct": true,
+          "why": "A COPD exacerbation with pH 7.35 or lower and PaCO2 over 45 despite initial treatment is the clearest indication for noninvasive ventilation. Pressure support on breathing in raises her tidal volume and rests her tired muscles, and pressure on breathing out offsets the air trapping; together they lower the PaCO2. It reduces the need for intubation and lowers mortality. Drowsiness from carbon dioxide is not a reason to skip it while she can be roused, cough and protect her airway, but she must be watched closely, with a repeat gas in 1-2 hours."
+        },
+        {
+          "text": "Endotracheal intubation and mechanical ventilation",
+          "why": "Intubation is for patients who cannot protect their airway, stop breathing, are hemodynamically unstable, cannot clear secretions, or fail or cannot tolerate noninvasive ventilation. She is rousable, coughing and swallowing, so she should first get a trial of BiPAP, with intubation ready if she does not improve."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate infusion",
+          "harmful": true,
+          "why": "Her acidosis comes from carbon dioxide she cannot breathe out. Bicarbonate is converted to more carbon dioxide, which she cannot clear, and it can blunt her drive to breathe. It treats the number, not the cause."
+        },
+        {
+          "text": "Intravenous aminophylline infusion",
+          "why": "Methylxanthines add little to inhaled bronchodilators in an exacerbation and cause nausea, arrhythmias and seizures at levels close to the useful range. They are not recommended."
+        },
+        {
+          "text": "Return to the non-rebreather mask at 15 L/min",
+          "harmful": true,
+          "why": "Her SpO2 of 90% is on target. More oxygen would worsen the ventilation-perfusion mismatch and raise her carbon dioxide further, which is how she became drowsy in the first place."
+        }
+      ],
+      "keyPoint": "COPD exacerbation with pH 7.35 or lower and PaCO2 over 45: start BiPAP. Recheck the gas in 1-2 hours; intubate if she worsens, cannot protect her airway or cannot tolerate the mask.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "She is moved to the intermediate care unit and BiPAP is started with an inspiratory pressure of 14 and an expiratory pressure of 5 cm H2O. Oxygen is bled into the circuit to keep her SpO2 between 88% and 92%. Albuterol and ipratropium continue through the circuit every 4 hours. Her sputum is thick and yellow-green."
+        ],
+        "vitals": {
+          "rr": 24,
+          "spo2": 90,
+          "o2": "BiPAP 14/5, 30% oxygen"
+        }
+      }
+    },
+    {
+      "id": "q5-steroids-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "copd",
+      "ask": "In addition to inhaled bronchodilators, which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "An antibiotic, without a systemic glucocorticoid",
+          "why": "An antibiotic is indicated, but leaving out the systemic glucocorticoid gives up a treatment that shortens recovery, improves lung function and oxygenation and lowers the chance of early relapse."
+        },
+        {
+          "text": "A 5-day systemic glucocorticoid, without an antibiotic",
+          "why": "The glucocorticoid is right, but she also needs an antibiotic: her sputum has turned purulent with more breathlessness, and she needs ventilatory support. A negative viral PCR does not change this; it does not test for many common cold viruses, and purulence still predicts benefit."
+        },
+        {
+          "text": "A 5-day systemic glucocorticoid plus an antibiotic",
+          "correct": true,
+          "why": "Systemic glucocorticoids (prednisone 40 mg a day for 5 days, or an IV equivalent while she cannot swallow safely) speed recovery and lower treatment failure. Antibiotics are indicated when sputum purulence comes with more breathlessness or more sputum, or when the patient needs invasive or noninvasive ventilation; she meets both. Typical choices are amoxicillin-clavulanate, doxycycline or a macrolide, chosen by local resistance, for 5-7 days."
+        },
+        {
+          "text": "A 14-day systemic glucocorticoid plus an antibiotic",
+          "why": "A 14-day course works no better than 5 days (this comparison set the 5-day standard) and add more hyperglycemia, infection, muscle weakness and bone loss. Short courses are the standard."
+        },
+        {
+          "text": "Montelukast plus a high-dose inhaled glucocorticoid",
+          "why": "Montelukast is an asthma and allergy drug with no proven role in COPD. An inhaled glucocorticoid is a long-term maintenance option for some patients, not a substitute for a systemic course during an exacerbation."
+        }
+      ],
+      "keyPoint": "COPD exacerbation: short-acting bronchodilators, prednisone 40 mg for 5 days, and an antibiotic for 5-7 days if sputum is purulent with more dyspnea or volume, or if any ventilatory support is needed.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 4",
+        "text": [
+          "She received IV methylprednisolone 40 mg (to switch to oral prednisone once she can swallow safely, 5 days in total) and IV ceftriaxone (to switch to oral amoxicillin-clavulanate once she is off the mask). She is now more alert, answers in full sentences between breaths and asks for her husband. A repeat gas is back.",
+          "Her nurse sees an SpO2 of 90% and asks whether she should turn the oxygen up to reach 95%, as she would for most patients."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 98,
+          "bp": "142/84",
+          "rr": 20,
+          "spo2": 90
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (BiPAP, 30% oxygen)",
+            "values": {
+              "abg-ph": 7.32,
+              "abg-pco2": 66,
+              "abg-po2": 63,
+              "abg-hco3": 33,
+              "abg-sao2": 90
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake, talking in full sentences between breaths. Less use of neck muscles.",
+          "neuro": "Alert and oriented. Mild flapping tremor."
+        },
+        "findings": [
+          "face-mask",
+          "jvd",
+          "leg-edema",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-oxygen-target",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "copd",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase the oxygen to keep her SpO2 above 95%",
+          "harmful": true,
+          "why": "A target above 95% is right for most patients but not for someone who retains carbon dioxide. Extra oxygen would push her PaCO2 back up and could make her drowsy again."
+        },
+        {
+          "text": "Stop BiPAP and change to 2 L/min nasal cannula",
+          "why": "Too early. Her pH is 7.32, still below 7.35. BiPAP is weaned once the acidosis has resolved and she is comfortable for longer periods off the mask."
+        },
+        {
+          "text": "Intubate because her pH is still below 7.35",
+          "why": "The trend matters more than a single value. After about 2 hours on BiPAP her pH has risen from 7.21 to 7.32, her PaCO2 fell from 85 to 66 and she woke up: BiPAP is working. Intubation is for worsening or failure to improve."
+        },
+        {
+          "text": "Continue BiPAP at the current oxygen and repeat the gas",
+          "correct": true,
+          "why": "She is improving on all counts (pH, PaCO2, alertness, breathing rate), and her SpO2 of 90% is exactly on target for a patient who retains carbon dioxide (88-92%, which matches a PaO2 of roughly 60-70 mm Hg; hers is 63). Keep the same settings, keep giving bronchodilators, glucocorticoid and antibiotic, and repeat the gas in a few hours to guide weaning."
+        },
+        {
+          "text": "Lower the oxygen to keep her SpO2 at 82-85%",
+          "harmful": true,
+          "why": "Below about 88% the risk of tissue hypoxia, arrhythmias and worse pulmonary hypertension rises. The goal is to avoid both too much and too little oxygen."
+        }
+      ],
+      "keyPoint": "In a COPD exacerbation with carbon dioxide retention, target SpO2 88-92%. An improving pH and PaCO2 on BiPAP means continue and reassess, not escalate or stop early.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "Her pH was 7.37 the next morning, and BiPAP was weaned off on day 2. She has been on 1 L/min nasal cannula since and now walks to the bathroom with mild breathlessness. An echocardiogram was done because of her ankle swelling. Before discharge, an arterial gas is drawn at rest after 30 minutes on room air."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 88,
+          "bp": "138/80",
+          "rr": 18,
+          "spo2": 87,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (room air, at rest)",
+            "values": {
+              "abg-ph": 7.38,
+              "abg-pco2": 54,
+              "abg-po2": 53,
+              "abg-hco3": 31,
+              "abg-sao2": 87
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal left ventricular size and function, ejection fraction about 60%. Dilated, thickened right ventricle with mildly reduced function. Flattened interventricular septum. Estimated pulmonary artery systolic pressure 48 mm Hg. No significant left-sided valve disease."
+          }
+        ],
+        "exam": {
+          "general": "Comfortable at rest. Pursed-lip breathing when walking.",
+          "pulm": "Scattered end-expiratory wheezes, prolonged expiration, much better air movement.",
+          "cardio": "Regular, rate 88. Loud pulmonic component of the second heart sound. Lifting impulse at the left lower sternal border. Jugular venous pressure about 9 cm.",
+          "extremities": "1+ pitting edema of both ankles.",
+          "skin": "Warm, normal color.",
+          "neuro": "Alert and oriented. No tremor."
+        },
+        "findings": [
+          "jvd",
+          "leg-edema",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-home-oxygen",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "copd",
+      "ask": "Which of the following interventions is most likely to prolong her survival?",
+      "options": [
+        {
+          "text": "Daily low-dose oral prednisone",
+          "harmful": true,
+          "why": "Long-term systemic glucocorticoids do not slow COPD and cause muscle weakness, osteoporosis, diabetes and infections, with higher mortality. They are used only in short courses for exacerbations."
+        },
+        {
+          "text": "Long-term oxygen for at least 15 hours a day",
+          "correct": true,
+          "why": "Her resting room-air PaO2 is 53 mm Hg (55 or less) and her SpO2 87% (88% or less), so she meets the criteria for long-term oxygen, which prolongs survival in severe resting hypoxemia; she also has cor pulmonale. Use it at least 15 hours a day, including sleep and exertion, at a flow that keeps SpO2 at 88-92%. Because she was hypoxemic just after an exacerbation, she should be re-tested in 60-90 days to confirm she still needs it. Along with stopping smoking, which she has already done, it is one of the treatments classically shown to prolong life in COPD. Newer evidence adds pulmonary rehabilitation after a hospital stay, triple inhaler therapy in frequent exacerbators, home noninvasive ventilation for persistent hypercapnia and lung volume reduction in selected patients."
+        },
+        {
+          "text": "Daily roflumilast",
+          "why": "Roflumilast, a phosphodiesterase-4 inhibitor, lowers exacerbations in severe COPD with chronic bronchitis and frequent flares. It has not been shown to prolong survival, and it causes diarrhea and weight loss."
+        },
+        {
+          "text": "Oxygen used only during exertion",
+          "why": "Oxygen limited to exertion may ease breathlessness, but it has not been shown to prolong survival. Her hypoxemia is present at rest, so she needs long-term oxygen for most of the day."
+        },
+        {
+          "text": "Daily azithromycin",
+          "why": "Long-term azithromycin reduces exacerbations in selected patients who still flare despite optimal inhalers, but it has not been shown to prolong survival and can cause hearing loss, QT prolongation and resistance."
+        }
+      ],
+      "keyPoint": "Long-term oxygen (at least 15 h/day) prolongs survival when resting PaO2 is 55 mm Hg or less or SpO2 88% or less (or PaO2 56-59 with cor pulmonale or a hematocrit over 55%). Smoking cessation and long-term oxygen are the treatments classically shown to prolong life in COPD; newer evidence adds pulmonary rehab after admission, triple inhaler therapy, home NIV for persistent hypercapnia and lung volume reduction in selected patients.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 5",
+        "text": [
+          "She goes home on 2 L/min of oxygen by nasal cannula at rest, during sleep and with walking, with her SpO2 at 89-91%. Her tiotropium is changed to a combined long-acting muscarinic antagonist and long-acting beta-agonist inhaler, and she finishes her prednisone and antibiotic at home.",
+          "She is referred to pulmonary rehabilitation within 4 weeks, her vaccines are brought up to date, and she has clinic follow-up in 1 week. Because she retains carbon dioxide, a repeat gas in 2-4 weeks will decide whether she also needs noninvasive ventilation at home at night."
+        ],
+        "vitals": {
+          "hr": 84,
+          "rr": 16,
+          "spo2": 90,
+          "o2": "2 L nasal cannula"
+        },
+        "findings": [
+          "nasal-cannula",
+          "jvd",
+          "leg-edema"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Kowalczyk to Dr. Hale: a 68-year-old woman with severe COPD admitted with an exacerbation and acute-on-chronic hypercapnic respiratory failure made worse by high-flow oxygen, treated with BiPAP, bronchodilators, a glucocorticoid and an antibiotic, and going home on long-term oxygen.",
+    "questions": [
+      {
+        "id": "p1-cor-pulmonale",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cor-pulmonale",
+        "lead": "Good. Let's talk about her swollen ankles.",
+        "ask": "Her echocardiogram showed a dilated, thickened right ventricle with a pulmonary artery systolic pressure of 48 mm Hg and a normal left ventricle. Which of the following is the main cause of these right heart changes?",
+        "options": [
+          {
+            "text": "Raised left atrial pressure transmitted back to the lungs",
+            "why": "That is pulmonary hypertension from left heart disease, the most common type overall. Her left ventricle and left-sided valves are normal and she has no pulmonary edema, so it does not fit."
+          },
+          {
+            "text": "Recurrent small blood clots blocking the pulmonary arteries",
+            "why": "Chronic thromboembolic pulmonary hypertension is worth considering when pressures are out of proportion to the lung disease or there is a history of clots. She has severe COPD with chronic hypoxemia, which fully explains a moderate rise in pressure."
+          },
+          {
+            "text": "High cardiac output from her raised red cell mass",
+            "why": "Her hemoglobin of 16.4 is secondary polycythemia: chronic hypoxemia drives the kidneys to make more erythropoietin. Thicker blood adds a little resistance, but it is a consequence of hypoxemia, not the main cause of her pulmonary hypertension, and it does not create a high-output state."
+          },
+          {
+            "text": "Hypoxic vasoconstriction and remodeling of pulmonary arterioles",
+            "correct": true,
+            "why": "Long-standing alveolar hypoxia constricts the small pulmonary arteries, and over years their walls thicken and stiffen; emphysema also destroys part of the capillary bed. Pulmonary vascular resistance rises, the right ventricle thickens and dilates against the higher afterload, and eventually it fails: raised neck veins, ankle edema, a loud pulmonic second sound, a right ventricular lift, right axis deviation and peaked P waves on the ECG. This is cor pulmonale. The same chronic hypoxemia explains her hemoglobin of 16.4 and hematocrit of 50: the kidneys sense low oxygen and make more erythropoietin (secondary polycythemia, with a high erythropoietin level, unlike polycythemia vera). Correcting hypoxemia with long-term oxygen is the treatment that slows it; diuretics ease the edema."
+          },
+          {
+            "text": "Constriction of the heart by a thickened pericardium",
+            "why": "Constrictive pericarditis limits filling of both ventricles and raises the neck veins, but the ventricles are not dilated or thickened and pulmonary artery pressure is not raised."
+          }
+        ],
+        "keyPoint": "Cor pulmonale is right ventricular enlargement and failure caused by pulmonary hypertension from lung disease or chronic hypoxia, with a normal left ventricle. In COPD the driver is chronic hypoxic vasoconstriction with vascular remodeling; long-term oxygen is the key treatment."
+      },
+      {
+        "id": "p2-alpha-1-antitrypsin",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "alpha-1-antitrypsin-deficiency",
+        "lead": "Now a lookalike from her family.",
+        "ask": "Her 41-year-old nephew has never smoked. He has worsening breathlessness on exertion and mildly raised liver enzymes, and his chest CT shows emphysema. Which of the following best describes the lung damage expected in his most likely condition?",
+        "options": [
+          {
+            "text": "Panacinar emphysema, worst in the lower lobes",
+            "correct": true,
+            "why": "Emphysema at a young age in a never-smoker, with liver involvement, suggests alpha-1-antitrypsin deficiency (SERPINA1 gene, codominant inheritance). Alpha-1-antitrypsin is a protease inhibitor made in the liver that neutralizes neutrophil elastase. Without it, elastase destroys the whole acinus evenly, most severely in the lower lobes. The abnormal (Z) protein folds badly and is trapped in hepatocytes, which causes liver injury and cirrhosis. Test with a serum alpha-1-antitrypsin level followed by phenotyping; every person with COPD, including his aunt, should be tested once."
+          },
+          {
+            "text": "Centriacinar emphysema, worst in the upper lobes",
+            "why": "This is the smoking pattern, seen in his aunt: damage centered on the respiratory bronchioles, mainly in the upper lobes. He has never smoked."
+          },
+          {
+            "text": "Paraseptal emphysema beneath the pleura at the apices",
+            "why": "Paraseptal emphysema lines the pleura and the septa and can form apical blebs that rupture, causing spontaneous pneumothorax in tall young people. It does not explain liver disease."
+          },
+          {
+            "text": "Permanently dilated bronchi with thick, inflamed walls",
+            "why": "This is bronchiectasis, which causes chronic cough with large amounts of sputum and recurrent infections, as in cystic fibrosis. His CT shows emphysema."
+          },
+          {
+            "text": "Interstitial fibrosis with honeycombing at the bases",
+            "why": "Idiopathic pulmonary fibrosis is a restrictive disease of older adults with dry crackles and a scarred, shrunken lung, not emphysema."
+          }
+        ],
+        "keyPoint": "Alpha-1-antitrypsin deficiency: unopposed neutrophil elastase causes panacinar, lower-lobe emphysema at a young age; misfolded protein trapped in hepatocytes causes cirrhosis. Test every COPD patient once with a serum level."
+      },
+      {
+        "id": "p3-tiotropium",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "autonomic-drugs",
+        "lead": "Last one: her home inhaler.",
+        "ask": "She uses tiotropium once a day. Which of the following best describes how it improves airflow?",
+        "options": [
+          {
+            "text": "Stimulates beta-2 receptors, raising cAMP in airway smooth muscle",
+            "why": "That is how beta-2 agonists work: albuterol (short-acting) and salmeterol or formoterol (long-acting). Her new combination inhaler adds one of these to a muscarinic antagonist."
+          },
+          {
+            "text": "Inhibits phosphodiesterase-4, reducing airway inflammation",
+            "why": "That is roflumilast, an oral add-on for severe COPD with chronic bronchitis and frequent exacerbations."
+          },
+          {
+            "text": "Blocks M3 muscarinic receptors on airway smooth muscle",
+            "correct": true,
+            "why": "Vagal nerves release acetylcholine onto M3 receptors (Gq: IP3 and calcium) in airway smooth muscle and mucous glands, which narrows the airways and increases mucus. In COPD this vagal tone is the main reversible part of the obstruction. Tiotropium is a long-acting muscarinic antagonist (once daily); ipratropium is the short-acting version used in her nebulizers. Both are quaternary amines, poorly absorbed from the airway, so dry mouth is the main side effect; use caution with urinary retention and narrow-angle glaucoma."
+          },
+          {
+            "text": "Blocks cysteinyl leukotriene receptors in the airway",
+            "why": "That is montelukast, used in asthma and allergic rhinitis. It has no established role in COPD."
+          },
+          {
+            "text": "Stabilizes mast cells so they release less histamine",
+            "why": "That is cromolyn, a preventive drug for allergic asthma and allergic conjunctivitis. Mast cells are not the main driver of COPD."
+          }
+        ],
+        "keyPoint": "Tiotropium (long-acting) and ipratropium (short-acting) block M3 muscarinic receptors, reversing vagally mediated bronchoconstriction and mucus secretion; main side effect is dry mouth."
+      }
+    ]
+  }
+}

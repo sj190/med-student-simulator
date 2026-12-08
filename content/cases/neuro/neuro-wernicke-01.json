@@ -1,0 +1,603 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-wernicke-01",
+  "status": "draft",
+  "title": "Wernicke encephalopathy in a malnourished heavy drinker, progressing to Korsakoff syndrome",
+  "rotation": "neuro",
+  "guideline": "Thiamine dosing follows common US and Royal College of Physicians practice (500 mg IV three times daily); the EFNS guideline on Wernicke encephalopathy (2010) recommends at least 200 mg IV three times daily. Withdrawal monitoring: ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)",
+  "topics": [
+    {
+      "topicId": "wernicke-korsakoff-syndrome",
+      "name": "Wernicke encephalopathy: clinical diagnosis (confusion, eye movement findings, ataxia) and immediate high-dose IV thiamine before glucose",
+      "level": "step2"
+    },
+    {
+      "topicId": "wernicke-korsakoff-syndrome",
+      "name": "Thiamine pyrophosphate-dependent enzymes; mammillary body and medial thalamic injury",
+      "level": "step1"
+    },
+    {
+      "topicId": "wernicke-korsakoff-syndrome",
+      "name": "Korsakoff syndrome: anterograde and retrograde amnesia with confabulation, attention preserved",
+      "level": "step2"
+    },
+    {
+      "topicId": "subdural-hematoma",
+      "name": "Noncontrast head CT in a confused drinker with falls",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypomagnesemia",
+      "name": "Magnesium must be replaced for thiamine to work; low magnesium keeps potassium low",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatic-encephalopathy",
+      "name": "Hepatic encephalopathy as a lookalike (asterixis, no eye movement palsy)",
+      "level": "step2"
+    },
+    {
+      "topicId": "vitamin-b12-deficiency",
+      "name": "B12 deficiency as a lookalike (subacute combined degeneration, no ophthalmoplegia)",
+      "level": "step2"
+    },
+    {
+      "topicId": "normal-pressure-hydrocephalus",
+      "name": "Normal pressure hydrocephalus as a lookalike for gait and memory problems",
+      "level": "step2"
+    },
+    {
+      "topicId": "starvation-ketoacidosis",
+      "name": "Alcoholic ketoacidosis as a lookalike: beta-hydroxybutyrate-predominant ketones, falsely low urine dipstick; thiamine then dextrose-saline, no insulin",
+      "level": "step2"
+    },
+    {
+      "topicId": "refeeding-syndrome",
+      "name": "Refeeding syndrome: hypophosphatemia when a malnourished patient starts eating",
+      "level": "step2"
+    },
+    {
+      "topicId": "alcohol-use-disorder",
+      "name": "Medications for alcohol use disorder (naltrexone, acamprosate, disulfiram)",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Stanley Mercer",
+    "age": 59,
+    "sex": "M",
+    "weightKg": 61,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My sister says I'm not making sense. Everything keeps doubling up on me... and the floor won't stay still. Who did you say you were?",
+    "afterEncounter": "You're one of the doctors, right? My sister says you've been in before. I'll take her word for it."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 59-year-old man is brought to the emergency department by his sister, who found him sitting in his kitchen unable to tell her what day it was. For 3 days he has been 'not himself': he got lost walking to the corner store he has used for 20 years, fell twice in his apartment, and has complained that he sees two of everything.",
+      "He ran a printing press for 30 years until the shop closed last year. He lives alone and since then has been drinking about a pint of vodka a day. He has eaten little more than crackers and soup for months and has lost about 10 kg. For the past week he has vomited most mornings, and his last drink was 2 days ago because he could not keep it down. He takes no medications and has never had a withdrawal seizure."
+    ],
+    "exam": {
+      "general": "Thin, unwashed man with temporal wasting. Drowsy but rousable to voice. Not sweating, no tremor.",
+      "heent": "Dry mucous membranes. Pupils equal and reactive to light. No scleral icterus.",
+      "cardio": "Regular rhythm, no murmur. No jugular venous distension.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Liver edge palpable 2 cm below the costal margin. No ascites.",
+      "skin": "Bruises of different ages on both forearms and shins. No spider angiomas, no palmar erythema.",
+      "extremities": "No edema.",
+      "mental": "Inattentive: cannot name the months backward past October. Oriented to his name only. Apathetic, with slow, sparse answers.",
+      "neuro": "Horizontal nystagmus on looking to either side. Neither eye moves fully outward (weakness of both lateral rectus muscles). Strength normal in all limbs. No asterixis. Ankle reflexes absent and vibration sense reduced at both great toes. Finger-to-nose mildly clumsy. Stands only with his feet wide apart and sways when he tries to walk; cannot walk without holding on."
+    },
+    "vitals": {
+      "temp": 36.3,
+      "hr": 98,
+      "bp": "104/66",
+      "rr": 16,
+      "spo2": 97,
+      "weight": 61
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 84
+        }
+      }
+    ],
+    "findings": [
+      "drowsy",
+      "thin-wasted",
+      "unkempt",
+      "ecchymoses",
+      "dry-mucosa"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "wernicke-korsakoff-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Hepatic encephalopathy",
+          "why": "Confusion in a heavy drinker raises this possibility, but he has no asterixis, no jaundice, no ascites and no other signs of cirrhosis. Eye movement palsies and nystagmus are not features of hepatic encephalopathy."
+        },
+        {
+          "text": "Alcohol withdrawal delirium",
+          "why": "Withdrawal delirium starts 48-96 hours after the last drink and comes with autonomic overdrive: tremor, sweating, fast heart rate, high blood pressure, fever and often hallucinations. He is drowsy and apathetic with a heart rate of 98, no tremor and no sweating. Withdrawal does not cause eye movement palsies."
+        },
+        {
+          "text": "Wernicke encephalopathy",
+          "correct": true,
+          "why": "He has all three classic features: an acute confusional state, abnormal eye movements (nystagmus and weakness of both lateral rectus muscles) and a wide-based, unsteady gait. The cause is thiamine (vitamin B1) deficiency, and his risk is high: heavy drinking, months of poor intake, weight loss and a week of vomiting. Only a minority of patients show the full triad, so a malnourished drinker with even one or two of these features should be treated as Wernicke. Other causes of thiamine deficiency include bariatric surgery, hyperemesis gravidarum, cancer and starvation. His absent ankle reflexes and reduced vibration sense reflect a peripheral neuropathy (dry beriberi from thiamine deficiency, or alcohol's direct toxicity); thiamine deficiency can also cause high-output heart failure (wet beriberi), which he does not have."
+        },
+        {
+          "text": "Subdural hematoma",
+          "why": "His falls and bruises make this a real concern that needs imaging. A subdural hematoma causes headache, fluctuating alertness and one-sided weakness; it does not explain symmetric weakness of both lateral rectus muscles with nystagmus and truncal ataxia."
+        },
+        {
+          "text": "Vitamin B12 deficiency",
+          "why": "B12 deficiency develops over months and damages the dorsal columns and corticospinal tracts (subacute combined degeneration), giving loss of position sense, a positive Romberg sign and spasticity. It does not cause sudden confusion with nystagmus and eye movement palsies."
+        }
+      ],
+      "keyPoint": "Confusion + eye movement findings (nystagmus, lateral rectus weakness) + ataxia in a malnourished drinker = Wernicke encephalopathy. Most patients have only part of the triad; treat on suspicion.",
+      "reveal": {
+        "text": [
+          "The resident agrees and asks what should be done first. Blood has already been sent for the usual tests."
+        ]
+      }
+    },
+    {
+      "id": "q2-thiamine",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "wernicke-korsakoff-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous 5% dextrose in saline for his poor intake",
+          "why": "Giving glucose to a thiamine-deficient patient speeds up glucose metabolism, which uses up the little thiamine left and can make Wernicke encephalopathy worse. His glucose is 84, so there is no reason to give dextrose before thiamine. (If a patient is hypoglycemic, glucose must not be delayed: give thiamine at the same time.)",
+          "harmful": true
+        },
+        {
+          "text": "Whole-blood thiamine level, then treat if it is low",
+          "why": "The level takes days to come back and a normal result does not rule out the diagnosis. Wernicke encephalopathy is a clinical diagnosis. Draw the sample before the first dose if you like, but never wait for it."
+        },
+        {
+          "text": "Oral thiamine 100 mg once daily",
+          "why": "This is the dose used to prevent deficiency in people who drink heavily. Absorption from the gut is poor and limited in alcohol use, and it cannot raise brain levels quickly enough to treat active Wernicke encephalopathy."
+        },
+        {
+          "text": "Intravenous lorazepam for alcohol withdrawal",
+          "why": "He has no signs of withdrawal (no tremor, sweating, tachycardia or hallucinations). A benzodiazepine would deepen his drowsiness and confusion and worsen his unsteadiness, without treating the cause."
+        },
+        {
+          "text": "Intravenous thiamine 500 mg, given now before any glucose",
+          "correct": true,
+          "why": "Untreated Wernicke encephalopathy can progress to coma and death or leave permanent memory loss, and thiamine is cheap and safe. Give high-dose intravenous thiamine at once. Common US practice is 500 mg three times a day for 2-3 days, then 250 mg daily for several more days, then oral thiamine; the European (EFNS) guideline recommends at least 200 mg three times a day. Give it before or together with any glucose-containing fluid."
+        }
+      ],
+      "keyPoint": "Suspected Wernicke encephalopathy: high-dose IV thiamine immediately, before or with glucose. Do not wait for a thiamine level or imaging.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "A blood sample for a whole-blood thiamine level was drawn and sent to the outside lab (results in several days). Thiamine 500 mg IV is infused over 30 minutes, and only then are fluids with dextrose started.",
+          "While the thiamine runs, you examine him again from head to toe. He has no headache and moves all limbs equally."
+        ],
+        "exam": {
+          "skin": "Fading bruise over the left forehead. Bruises of different ages on both forearms and shins."
+        },
+        "findings": [
+          "drowsy",
+          "thin-wasted",
+          "unkempt",
+          "ecchymoses",
+          "dry-mucosa",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-head-ct",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "subdural-hematoma",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain with and without contrast",
+          "why": "MRI is the best test to show the brain changes of Wernicke encephalopathy, but it takes longer and is harder to get in a confused patient. The urgent question right now is bleeding after a head injury, and a noncontrast CT answers that within minutes. MRI can follow once he is stable."
+        },
+        {
+          "text": "CT scan of the head without contrast",
+          "correct": true,
+          "why": "A heavy drinker with confusion, repeated falls and a head injury needs bleeding ruled out quickly. Alcohol-related brain shrinkage stretches the bridging veins and low platelets add to the risk, so subdural hematomas are common in this group and may cause few focal signs. Noncontrast CT is fast and sensitive for acute blood."
+        },
+        {
+          "text": "Lumbar puncture with cerebrospinal fluid analysis",
+          "why": "He has no fever, neck stiffness or headache to suggest meningitis. A possible intracranial bleed must be excluded with imaging before a lumbar puncture is considered."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "EEG looks for nonconvulsive seizures, which can cause unexplained confusion. He has no seizure history or twitching, and his eye and gait findings are already explained; EEG does not exclude a bleed."
+        },
+        {
+          "text": "CT angiogram of the head and neck",
+          "why": "CT angiography looks for blocked or abnormal blood vessels in suspected stroke or aneurysm. It adds contrast and time without helping the question at hand, which is whether he has bled after a fall."
+        }
+      ],
+      "keyPoint": "Confused heavy drinker with falls or head injury: noncontrast head CT to exclude a subdural hematoma. Wernicke changes are best seen on MRI, but MRI is not the first test.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The CT and the first blood results are back. He has not shown any signs of withdrawal; his CIWA-Ar score is 4."
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No intracranial hemorrhage, mass or acute infarct. Generalized brain volume loss, more than expected for age, most marked in the upper cerebellar vermis. Ventricles in proportion to the sulci. Soft-tissue swelling over the left forehead; no fracture."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 94. Normal axis. QTc 482 ms. Small U waves in the precordial leads. No ST changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 3.2,
+              "cl": 95,
+              "hco3": 27,
+              "bun": 8,
+              "cr": 0.7,
+              "glu": 86,
+              "ca": 8.3,
+              "tp": 6.1,
+              "alb": 3,
+              "ast": 124,
+              "alt": 52,
+              "alp": 110,
+              "tbili": 1.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.1,
+              "phos": 2.3,
+              "ggt": 310,
+              "ammonia": 39,
+              "lactate": 1.6
+            }
+          },
+          {
+            "title": "Complete blood count and coagulation",
+            "values": {
+              "wbc": 6.1,
+              "hgb": 12.4,
+              "hct": 37,
+              "mcv": 104,
+              "plt": 118,
+              "inr": 1.1
+            }
+          },
+          {
+            "title": "Vitamins",
+            "values": {
+              "b12": 410,
+              "folate": 3.4
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "etoh": "Not detected",
+              "uds": "Negative for all drugs tested"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-magnesium",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypomagnesemia",
+      "ask": "Thiamine 500 mg IV three times daily is continued. Which of the following is the most appropriate addition to his treatment now?",
+      "options": [
+        {
+          "text": "Intravenous potassium chloride alone",
+          "why": "His potassium of 3.2 does need replacing, but while magnesium is low the kidneys keep wasting potassium, so the level will not hold. Potassium also does nothing to help thiamine work. Give it together with magnesium, not on its own."
+        },
+        {
+          "text": "Platelet transfusion",
+          "why": "A platelet count of 118 is mildly low, typical of alcohol's direct toxic effect on the marrow (and in some patients an enlarged spleen). He is not bleeding and needs no procedure, so a transfusion is not indicated."
+        },
+        {
+          "text": "Oral lactulose three times daily",
+          "why": "Lactulose treats hepatic encephalopathy. He has no asterixis or signs of cirrhosis, his ammonia is normal, and his eye findings point to thiamine deficiency."
+        },
+        {
+          "text": "Intravenous magnesium sulfate",
+          "correct": true,
+          "why": "His magnesium is 1.1 mg/dL. Magnesium is needed to turn thiamine into its active form (thiamine pyrophosphate) and for the thiamine-dependent enzymes to work, so Wernicke encephalopathy can fail to improve with thiamine until magnesium is replaced. Low magnesium also makes the kidneys waste potassium, so his potassium of 3.2 will not correct until magnesium does, and both add to his prolonged QTc. Give IV magnesium and potassium together and recheck."
+        },
+        {
+          "text": "Intramuscular cyanocobalamin",
+          "why": "His B12 is normal at 410 pg/mL. His large red cells (MCV 104) are explained by alcohol's direct effect on the marrow and borderline folate, which is replaced with oral folic acid."
+        }
+      ],
+      "keyPoint": "Replace magnesium in Wernicke encephalopathy: it is a cofactor for thiamine's activation and its enzymes, and hypokalemia will not correct until magnesium does.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "He received 4 g of IV magnesium sulfate with oral and IV potassium and IV potassium phosphate, plus daily folic acid and a multivitamin. Thiamine continues at 500 mg IV three times a day. His CIWA-Ar scores have stayed between 2 and 5, so no benzodiazepine has been needed.",
+          "He is awake and follows the conversation. His double vision has gone. He knows he is in a hospital but not which one or what the date is. An MRI of the brain was done this morning."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "116/72"
+        },
+        "exam": {
+          "general": "Awake and calm. Not sweating, no tremor.",
+          "heent": "Mucous membranes moist.",
+          "mental": "Attention improved: names the months backward with two errors. Oriented to person and to being in a hospital, not to date.",
+          "neuro": "Both eyes now move fully outward. Fine horizontal nystagmus only at the far ends of gaze. Still stands with his feet apart; walks a few steps with a walker and an assistant."
+        },
+        "labs": [
+          {
+            "title": "Electrolytes",
+            "values": {
+              "na": 135,
+              "k": 3.9,
+              "mg": 1.9,
+              "phos": 2.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "Symmetric T2/FLAIR bright signal in the medial thalami on both sides and around the cerebral aqueduct (periaqueductal gray). The mammillary bodies enhance after contrast. Hippocampi normal in size. No infarct or hemorrhage. Findings fit Wernicke encephalopathy."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "ecchymoses",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-thiamine-enzymes",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "wernicke-korsakoff-syndrome",
+      "ask": "The regions damaged on his MRI have very high energy needs. Thiamine pyrophosphate is a required cofactor for which of the following enzymes?",
+      "options": [
+        {
+          "text": "Pyruvate dehydrogenase",
+          "correct": true,
+          "why": "Pyruvate dehydrogenase links glycolysis to the citric acid cycle by turning pyruvate into acetyl-CoA, and it needs thiamine pyrophosphate. So do alpha-ketoglutarate dehydrogenase (in the citric acid cycle), branched-chain alpha-ketoacid dehydrogenase and transketolase (in the pentose phosphate pathway). Without thiamine, brain cells in high-demand areas cannot make enough ATP and are injured. A glucose load pushes more flux through these enzymes, which is why glucose without thiamine can make things worse."
+        },
+        {
+          "text": "Pyruvate carboxylase",
+          "why": "Pyruvate carboxylase turns pyruvate into oxaloacetate for gluconeogenesis. It needs biotin, not thiamine."
+        },
+        {
+          "text": "Glycogen phosphorylase",
+          "why": "Glycogen phosphorylase releases glucose-1-phosphate from glycogen and uses pyridoxal phosphate (from vitamin B6) as its cofactor."
+        },
+        {
+          "text": "Methylmalonyl-CoA mutase",
+          "why": "This enzyme needs vitamin B12 (adenosylcobalamin). Its failure raises methylmalonic acid, a marker of B12 deficiency."
+        },
+        {
+          "text": "Lactate dehydrogenase",
+          "why": "Lactate dehydrogenase turns pyruvate into lactate using NADH, which comes from niacin (vitamin B3). It does not need thiamine. In thiamine deficiency more pyruvate goes to lactate because pyruvate dehydrogenase is blocked."
+        }
+      ],
+      "keyPoint": "Thiamine pyrophosphate is the cofactor for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, branched-chain alpha-ketoacid dehydrogenase and transketolase. Deficiency starves high-demand brain regions (mammillary bodies, medial thalami, periaqueductal gray) of energy.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "The thiamine level drawn on arrival has come back low. Thiamine has been reduced to 250 mg IV once daily. He is eating full meals.",
+          "His eye movements are now normal and he walks the length of the hallway with a walker. His attention is good: he names the months backward without error. But when you come in, he greets you as if you have never met. He repeats three words right away but recalls none of them 5 minutes later. Asked what he did this morning, he describes a shift at the print shop, which closed last year. He cannot recall most events of the past few years, though he talks easily about his childhood."
+        ],
+        "labs": [
+          {
+            "title": "Send-out result (drawn on arrival)",
+            "values": {
+              "thiamine": 41
+            }
+          }
+        ],
+        "exam": {
+          "mental": "Alert and fully attentive. Oriented to person and place, not to date. Recalls 0 of 3 words at 5 minutes. Fills gaps in his memory with confident, made-up accounts. Remote childhood memories intact.",
+          "neuro": "Eye movements full, no nystagmus. Walks with a slightly wide base using a walker. Ankle reflexes still absent."
+        },
+        "findings": [
+          "thin-wasted",
+          "ecchymoses",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-korsakoff",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "wernicke-korsakoff-syndrome",
+      "ask": "Which of the following best explains his current memory findings?",
+      "options": [
+        {
+          "text": "Persistent delirium",
+          "why": "Delirium is a disturbance of attention that comes and goes. His attention is now normal and steady, yet he still cannot form new memories. A memory problem with intact attention is not delirium."
+        },
+        {
+          "text": "Transient global amnesia",
+          "why": "Transient global amnesia is a sudden loss of new memory that resolves within 24 hours, without confabulation, in someone who is otherwise well. His amnesia has lasted days and followed Wernicke encephalopathy."
+        },
+        {
+          "text": "Korsakoff syndrome",
+          "correct": true,
+          "why": "Korsakoff syndrome is the chronic memory disorder that follows Wernicke encephalopathy, linked to damage of the mammillary bodies and medial thalami. He cannot form new memories (anterograde amnesia), has lost memories of recent years while keeping older ones (retrograde amnesia), and fills the gaps with made-up stories (confabulation), while attention and alertness are preserved. Many patients improve only partly, so continued thiamine and abstinence matter."
+        },
+        {
+          "text": "Early-onset Alzheimer disease",
+          "why": "Alzheimer disease causes a gradual decline over years with early loss of new memories, and confabulation is not a typical feature. His memory loss appeared with an acute thiamine deficiency illness, and his MRI shows thalamic and mammillary changes rather than hippocampal atrophy."
+        },
+        {
+          "text": "Normal pressure hydrocephalus",
+          "why": "Normal pressure hydrocephalus causes a magnetic, shuffling gait, urinary incontinence and slowed thinking, with ventricles enlarged out of proportion to the sulci. His CT showed ventricles in proportion to the sulci, and his gait problem was ataxia that improved with thiamine."
+        }
+      ],
+      "keyPoint": "Korsakoff syndrome follows Wernicke encephalopathy: anterograde and retrograde amnesia with confabulation and preserved attention, from mammillary body and medial thalamic damage. It is often permanent; preventing it is why thiamine must be given early.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 9",
+        "text": [
+          "His thiamine has been switched to 100 mg by mouth daily, to be continued long term along with folic acid and a multivitamin. His walking has improved and he no longer needs the walker in the hallway. His recent memory is a little better but still poor: he needs written reminders for the day's schedule.",
+          "The team meets with Mr. Mercer and his sister. He will go home, his sister will check on him every day, and he will attend an outpatient alcohol treatment program where the addiction medicine team will follow him. His sister has started clearing the alcohol out of his apartment."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "118/74",
+          "weight": 63
+        },
+        "exam": {
+          "mental": "Alert and attentive. Recalls 1 of 3 words at 5 minutes. Still confabulates when unsure.",
+          "neuro": "Eye movements full. Walks unaided with a slightly wide base."
+        },
+        "findings": [
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Mercer's case to the attending: how he arrived, why you diagnosed Wernicke encephalopathy on clinical grounds, the thiamine and magnesium, and his lasting memory problem.",
+    "questions": [
+      {
+        "id": "p1-alcoholic-ketoacidosis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "starvation-ketoacidosis",
+        "lead": "Here is a lookalike that arrives from the same kind of history.",
+        "ask": "A 47-year-old man who drinks heavily stopped drinking 2 days ago because he could not stop vomiting. He is alert, with normal eye movements and gait. Sodium 136 mEq/L, chloride 98 mEq/L, bicarbonate 11 mEq/L, glucose 104 mg/dL, venous pH 7.24, beta-hydroxybutyrate 7.0 mmol/L, lactate 2.0 mmol/L and a normal osmolal gap. The urine dipstick shows only small ketones. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Intravenous regular insulin infusion",
+            "why": "His glucose is 104, so this is not diabetic ketoacidosis. Insulin is not needed to switch off ketone production here and would risk hypoglycemia and a fall in potassium; dextrose does the job by raising his own insulin.",
+            "harmful": true
+          },
+          {
+            "text": "Intravenous sodium bicarbonate infusion",
+            "why": "The acidosis corrects quickly once ketone production stops. Bicarbonate is reserved for extreme acidemia and does not treat the cause."
+          },
+          {
+            "text": "Intravenous fomepizole and nephrology consult",
+            "why": "Fomepizole treats methanol or ethylene glycol poisoning, which raises the osmolal gap. His osmolal gap is normal and his beta-hydroxybutyrate explains the anion gap of 27."
+          },
+          {
+            "text": "Intravenous thiamine, then 5% dextrose in saline",
+            "correct": true,
+            "why": "This is alcoholic ketoacidosis: a binge, then vomiting and no food, with an anion gap of 27 and a near-normal glucose. Alcohol metabolism raises the NADH/NAD+ ratio, so most ketones are beta-hydroxybutyrate. The urine dipstick (nitroprusside test) detects acetoacetate but not beta-hydroxybutyrate, so it can look falsely reassuring, and may turn more positive as he improves. Give thiamine first, then dextrose-containing saline: the dextrose raises insulin and lowers glucagon, which stops ketone production, and the saline restores volume. Replace potassium, magnesium and phosphate as needed."
+          },
+          {
+            "text": "Urgent hemodialysis for the acidosis",
+            "why": "Dialysis is for toxic alcohols, severe kidney failure or refractory acidosis. Alcoholic ketoacidosis responds to dextrose and fluids within hours."
+          }
+        ],
+        "keyPoint": "Alcoholic ketoacidosis: anion gap acidosis with normal or low glucose after a binge and poor intake; ketones are mostly beta-hydroxybutyrate, so the urine dipstick underestimates them. Treat with thiamine, then dextrose-containing saline; no insulin."
+      },
+      {
+        "id": "p2-refeeding",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "refeeding-syndrome",
+        "lead": "He had eaten almost nothing for months and then started full meals here.",
+        "ask": "In a severely malnourished patient who starts eating again, which of the following laboratory changes is most characteristic of refeeding syndrome?",
+        "options": [
+          {
+            "text": "Rising serum potassium",
+            "why": "Potassium falls in refeeding syndrome, because insulin drives it into cells along with glucose."
+          },
+          {
+            "text": "Falling serum phosphate",
+            "correct": true,
+            "why": "Feeding raises insulin, which drives glucose, phosphate, potassium and magnesium into cells. Phosphate is used to make ATP and is already depleted, so the serum level drops sharply. Severe hypophosphatemia causes muscle weakness, breathing failure, heart failure, arrhythmias and red cell breakdown. Prevent it by starting feeding slowly, giving thiamine before feeding, and checking phosphate, potassium and magnesium daily for the first several days."
+          },
+          {
+            "text": "Falling serum calcium",
+            "why": "Calcium can fall a little, mostly when low magnesium blunts parathyroid hormone, but it is not the hallmark. Phosphate is the electrolyte that drops most and causes the dangerous effects."
+          },
+          {
+            "text": "Falling serum glucose",
+            "why": "Glucose tends to rise, not fall, when feeding restarts after starvation, because insulin secretion and sensitivity have adapted to fasting."
+          },
+          {
+            "text": "Rising serum magnesium",
+            "why": "Magnesium shifts into cells with feeding, so the serum level falls, adding to arrhythmia risk."
+          }
+        ],
+        "keyPoint": "Refeeding syndrome: insulin released with feeding drives phosphate (hallmark), potassium and magnesium into cells. Feed slowly, give thiamine first, and monitor electrolytes daily."
+      },
+      {
+        "id": "p3-aud-medication",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "alcohol-use-disorder",
+        "lead": "Last one: keeping him from drinking.",
+        "ask": "He wants help to stay sober. His AST has fallen to 70 U/L, his bilirubin and INR are normal, his kidney function is normal, he takes no opioids, and his memory problems make it hard for him to take pills several times a day. Which of the following is the most appropriate medication for his alcohol use disorder?",
+        "options": [
+          {
+            "text": "Acamprosate three times daily",
+            "why": "Acamprosate is a good choice in liver disease because the kidneys clear it, but it is taken three times a day. With his memory problems he is unlikely to manage that schedule."
+          },
+          {
+            "text": "Disulfiram once daily",
+            "why": "Disulfiram blocks aldehyde dehydrogenase so that drinking causes flushing, vomiting and low blood pressure. It works only when the patient remembers and chooses to avoid alcohol, and it is avoided in cognitive impairment because he could drink without realizing the danger."
+          },
+          {
+            "text": "Topiramate twice daily",
+            "why": "Topiramate reduces heavy drinking but is an off-label option, and its common side effects of slowed thinking and word-finding trouble would add to his memory problems."
+          },
+          {
+            "text": "Chlordiazepoxide long term",
+            "why": "Benzodiazepines are used only for short-term withdrawal. Long-term use in someone with alcohol use disorder risks dependence, falls and further cognitive decline, and they are dangerous if combined with alcohol."
+          },
+          {
+            "text": "Extended-release injectable naltrexone monthly",
+            "correct": true,
+            "why": "Naltrexone blocks mu-opioid receptors and lowers the reward from drinking, reducing heavy drinking. The monthly injection removes the need to remember daily pills. His mildly raised, improving liver enzymes are not a reason to avoid it; it is avoided in acute hepatitis, liver failure and anyone taking opioids."
+          }
+        ],
+        "keyPoint": "Alcohol use disorder: naltrexone (opioid antagonist; oral daily or monthly injection; no opioids, avoid in liver failure) and acamprosate (three times daily, kidney-cleared, fine in liver disease) are first line. Disulfiram needs a motivated, cognitively intact patient."
+      }
+    ]
+  }
+}

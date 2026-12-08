@@ -1,0 +1,587 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-ms-01",
+  "status": "draft",
+  "title": "Multiple sclerosis presenting as optic neuritis, with an early relapse as internuclear ophthalmoplegia",
+  "rotation": "neuro",
+  "guideline": "2017 McDonald criteria for multiple sclerosis (with the 2024 revision); AAN practice guideline on disease-modifying therapies for adults with MS (2018)",
+  "topics": [
+    {
+      "topicId": "multiple-sclerosis",
+      "name": "MS diagnosis: dissemination in space and time on MRI (McDonald criteria)",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-sclerosis",
+      "name": "Start disease-modifying therapy at diagnosis; steroids treat attacks only",
+      "level": "step2"
+    },
+    {
+      "topicId": "optic-neuritis",
+      "name": "Optic neuritis: painful eye movement, RAPD, red desaturation, normal disc; high-dose IV methylprednisolone, not standard-dose oral prednisone",
+      "level": "step2"
+    },
+    {
+      "topicId": "internuclear-ophthalmoplegia",
+      "name": "INO: adduction failure on the side of the MLF lesion, abducting nystagmus in the other eye, convergence spared",
+      "level": "step1"
+    },
+    {
+      "topicId": "rituximab",
+      "name": "Anti-CD20 antibodies (rituximab, ocrelizumab): screen for hepatitis B before starting",
+      "level": "step2"
+    },
+    {
+      "topicId": "neuromyelitis-optica",
+      "name": "NMOSD: aquaporin-4 antibodies, long cord lesions, area postrema syndrome",
+      "level": "step2"
+    },
+    {
+      "topicId": "stretch-reflex",
+      "name": "Spasticity in MS: baclofen is a GABA-B agonist",
+      "level": "step1"
+    },
+    {
+      "topicId": "urinary-incontinence",
+      "name": "Urge incontinence from detrusor overactivity in MS",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Caitlin Moore",
+    "age": 28,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "Hi. My left eye has been blurry for four days, and it aches every time I look around. I check color proofs all day at work, and I can't do that like this.",
+    "afterEncounter": "Thanks for walking me through all of it. Knowing the plan makes this easier."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Day 1",
+    "text": [
+      "A 28-year-old woman comes to the emergency department because the vision in her left eye has been blurry for 4 days. It started as a gray smudge in the center of what she sees with that eye and has slowly spread. She has a dull ache behind the left eye that turns sharp whenever she moves her eyes. She is a graphic designer at a print shop, and yesterday, with her right eye covered, the red on a poster proof looked faded and brownish.",
+      "She has no headache, jaw pain when chewing, scalp tenderness or fever. She has not seen flashes of light, new floaters or a curtain over her vision. She has never had a neurologic problem. Her only medication is a combined oral contraceptive pill. She does not smoke. Her maternal aunt has multiple sclerosis."
+    ],
+    "exam": {
+      "general": "Well appearing but worried. Keeps pressing on her closed left eye.",
+      "heent": "Visual acuity 20/20 in the right eye and 20/100 in the left. Color plates: 14 of 14 correct with the right eye, 3 of 14 with the left; red looks washed out to the left eye. Central blind spot in the left eye on confrontation testing. Swinging flashlight test: both pupils dilate when the light moves from the right eye to the left eye. Eye movements are full; moving the left eye hurts.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "neuro": "Alert and oriented. Other cranial nerves normal. Strength 5/5 throughout. Reflexes 2+ and symmetric, toes down-going. Sensation, coordination and gait normal."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 78,
+      "bp": "116/72",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 64
+    },
+    "tests": [
+      {
+        "id": "fundoscopy",
+        "result": "Both optic discs pink with sharp margins. No disc swelling, pallor or hemorrhage. Normal retinal vessels and macula in both eyes."
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "optic-neuritis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Central retinal artery occlusion",
+          "why": "Causes sudden, painless, severe loss of vision over seconds, usually in an older person with vascular risk factors. The retina looks pale and swollen with a cherry-red spot at the macula. Her loss came on over days, hurts with eye movement, and her retina is normal."
+        },
+        {
+          "text": "Nonarteritic anterior ischemic optic neuropathy",
+          "why": "Ischemia of the front of the optic nerve, usually in people over 50 with diabetes, hypertension or sleep apnea. Vision loss is painless, often noticed on waking, and the disc is swollen at onset. She is 28, has pain with eye movement and a normal disc."
+        },
+        {
+          "text": "Optic neuritis",
+          "correct": true,
+          "why": "Inflammatory demyelination of the optic nerve. The classic picture is a young woman with vision loss in one eye over hours to days, pain that worsens with eye movement, poor color vision (red looks faded), a central blind spot and a relative afferent pupillary defect. In two-thirds of cases the inflammation is behind the eye (retrobulbar), so the disc looks normal at first: the patient sees nothing and the doctor sees nothing."
+        },
+        {
+          "text": "Papilledema from idiopathic intracranial hypertension",
+          "why": "Raised intracranial pressure swells both optic discs, with headache, brief graying of vision when standing and sometimes double vision. Central acuity and color vision stay normal until late. Her discs are normal and only one eye is affected."
+        },
+        {
+          "text": "Retinal detachment",
+          "why": "Begins with flashes and new floaters, then a shadow or curtain spreading across the vision. It is painless and the detached retina is seen on fundus exam. She has none of these features."
+        }
+      ],
+      "keyPoint": "Young adult + monocular vision loss over days + pain with eye movement + red desaturation + RAPD + normal-looking disc = optic neuritis.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 1",
+        "text": [
+          "The emergency physician agrees and calls neurology. The first blood tests are back."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.7,
+              "glu": 92,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 13.1,
+              "hct": 39,
+              "mcv": 88,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Inflammation and pregnancy",
+            "values": {
+              "esr": 9,
+              "crp": 0.2,
+              "hcg-urine": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-mri",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "multiple-sclerosis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain and orbits with and without gadolinium",
+          "correct": true,
+          "why": "MRI confirms optic nerve inflammation (a swollen, enhancing nerve) and, more importantly, looks for other demyelinating lesions in the brain. White matter lesions are the strongest predictor of who goes on to have multiple sclerosis after a first episode of optic neuritis, and with the right pattern they can establish the diagnosis today. Gadolinium shows which lesions are active right now. Spine MRI is often added."
+        },
+        {
+          "text": "CT scan of the head without contrast",
+          "why": "CT barely shows white matter demyelination or optic nerve inflammation. It is the first test for bleeding or trauma, not for suspected demyelinating disease."
+        },
+        {
+          "text": "Lumbar puncture for cerebrospinal fluid analysis",
+          "why": "Oligoclonal bands in the spinal fluid can support a diagnosis of multiple sclerosis, but the lumbar puncture comes after MRI, and only if the MRI leaves the diagnosis uncertain or the picture is unusual. MRI is less invasive and gives more information."
+        },
+        {
+          "text": "Visual evoked potentials",
+          "why": "A slowed signal along the visual pathway confirms that the optic nerve is affected, which the exam already shows. It tells you nothing about lesions elsewhere, which is what decides her risk of multiple sclerosis."
+        },
+        {
+          "text": "Serum vitamin B12 level",
+          "why": "B12 deficiency can damage the optic nerves, but it does so slowly, painlessly and in both eyes, usually with numbness from spinal cord or nerve involvement. Her loss is in one eye, recent and painful."
+        }
+      ],
+      "keyPoint": "Every patient with optic neuritis needs MRI of the brain and orbits with gadolinium: it confirms the diagnosis and looks for the white matter lesions that predict, or prove, multiple sclerosis.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 1",
+        "text": [
+          "Neurology admits her for observation and orders MRI. The reports are back."
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "name": "MRI brain and orbits, with and without gadolinium",
+            "result": "Orbits: short segment of swelling and enhancement in the middle of the left optic nerve inside the orbit. The optic chiasm and right optic nerve are normal. Brain: seven ovoid T2/FLAIR bright lesions, 3-8 mm. Five are periventricular and point outward at right angles from the lateral ventricles, one of them along the underside of the corpus callosum. One touches the cortex of the right frontal lobe (juxtacortical). One is in the left middle cerebellar peduncle (infratentorial). One periventricular lesion enhances with gadolinium; the other six do not. No mass effect and no meningeal enhancement."
+          },
+          {
+            "id": "mri-spine",
+            "name": "MRI cervical and thoracic spine, with and without gadolinium",
+            "result": "One small T2 bright lesion in the back of the cord at C3, shorter than one vertebral segment, not enhancing. The cord is not swollen. No other lesions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-ms-criteria",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "multiple-sclerosis",
+      "ask": "Based on these findings, which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute disseminated encephalomyelitis",
+          "why": "A single, widespread demyelinating illness, mostly in children after an infection or vaccine. It causes encephalopathy (confusion, drowsiness) with large, fuzzy lesions that are all the same age. She is fully alert, had no recent infection, and her lesions are small, ovoid and of different ages."
+        },
+        {
+          "text": "Clinically isolated syndrome",
+          "why": "This label applies to a first demyelinating attack when the criteria for multiple sclerosis are not yet met. Her MRI already meets them, so the diagnosis can be made now rather than waiting for a second attack."
+        },
+        {
+          "text": "Neuromyelitis optica spectrum disorder",
+          "why": "Optic neuritis in that disease tends to be severe, often in both eyes, and involves long stretches of the nerve back to the chiasm. Its cord lesions span 3 or more vertebral segments. Hers is a short optic nerve segment, a cord lesion under one segment, and brain lesions typical of multiple sclerosis."
+        },
+        {
+          "text": "Relapsing-remitting multiple sclerosis",
+          "correct": true,
+          "why": "The McDonald criteria need lesions separated in space and in time. Space: T2 lesions in at least 2 typical regions (periventricular, cortical or juxtacortical, infratentorial, spinal cord); she has all four. (The 2024 revision also counts the optic nerve as a fifth region.) Time: a gadolinium-enhancing lesion next to non-enhancing ones means lesions formed at different times; CSF oligoclonal bands can stand in for this. One clinical attack plus these findings is enough, so a lumbar puncture is not required. Underneath, T cells and macrophages strip myelin and kill oligodendrocytes around small veins, leaving plaques; risk is linked to HLA-DR2, a family history and low vitamin D. Later, a cervical cord lesion can cause Lhermitte sign, an electric shock down the spine when the neck bends forward."
+        },
+        {
+          "text": "Small-vessel ischemic disease",
+          "why": "Small strokes from hypertension, diabetes or smoking give scattered white matter spots in older adults. They do not cause optic neuritis, rarely sit at right angles to the ventricles or under the corpus callosum, and do not enhance in this pattern. She is 28 with no vascular risk factors."
+        }
+      ],
+      "keyPoint": "MS = dissemination in space (T2 lesions in 2 or more of periventricular, juxtacortical/cortical, infratentorial, spinal cord) plus dissemination in time (a new attack, a new or enhancing lesion alongside old ones, or CSF oligoclonal bands).",
+      "reveal": {
+        "time": "That night",
+        "at": "Day 1",
+        "text": [
+          "The neurology attending explains the diagnosis to her and her partner. Overnight the ache behind her eye gets worse and her vision dims further. She asks whether anything can speed up her recovery: she has a large print job due in 2 weeks and cannot read proofs."
+        ],
+        "exam": {
+          "heent": "Visual acuity 20/20 in the right eye and 20/200 in the left. Left relative afferent pupillary defect. Pain with eye movement on the left. Optic discs still look normal."
+        }
+      }
+    },
+    {
+      "id": "q4-steroids",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "optic-neuritis",
+      "ask": "Which of the following is the most appropriate treatment for her optic neuritis?",
+      "options": [
+        {
+          "text": "Oral prednisone 1 mg/kg daily for 2 weeks",
+          "why": "In the large trial that set practice for optic neuritis, standard-dose oral prednisone alone did not speed recovery and was followed by more new attacks of optic neuritis than placebo. It should not be used on its own for this.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous methylprednisolone 1 g daily for 3 days",
+          "correct": true,
+          "why": "High-dose steroids make vision come back faster, but they do not change how well she will see in a year, which is usually near normal either way. In the same trial, IV methylprednisolone also delayed a second attack (conversion to multiple sclerosis) for about 2 years, but the effect was gone by 3 years. Because she wants faster recovery, they are reasonable here. High-dose oral methylprednisolone in an equivalent dose is an accepted alternative. Expect insomnia, mood change, stomach upset and a rise in glucose."
+        },
+        {
+          "text": "Plasma exchange over 10 days",
+          "why": "Used for severe attacks that do not improve with high-dose steroids, and earlier in neuromyelitis optica. It is not first-line for typical optic neuritis."
+        },
+        {
+          "text": "Intravenous immune globulin for 5 days",
+          "why": "Trials in optic neuritis and multiple sclerosis attacks showed no benefit. It is a treatment for conditions such as Guillain-Barre syndrome and myasthenic crisis, not for demyelinating attacks of the brain and optic nerve."
+        },
+        {
+          "text": "Prednisolone eye drops for 2 weeks",
+          "why": "Steroid drops treat inflammation in the front of the eye, such as anterior uveitis. They do not reach the optic nerve behind the eye, so they do nothing for optic neuritis."
+        }
+      ],
+      "keyPoint": "Optic neuritis: high-dose IV methylprednisolone speeds visual recovery but does not change final vision. Standard-dose oral prednisone alone is avoided because it was followed by more recurrences.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "She received the first dose of methylprednisolone in the hospital and went home the next morning, returning to the infusion center for the rest. She is now getting her third and last dose. No oral taper is planned. She has slept badly, and her fingerstick glucose was 168 mg/dL after the second dose. The eye pain is gone and colors are starting to come back."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "124/76"
+        },
+        "labs": [
+          {
+            "title": "Fingerstick after the second dose",
+            "values": {
+              "poc-glu": 168
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, a little restless.",
+          "heent": "Visual acuity 20/20 in the right eye and 20/60 in the left. Red still slightly faded to the left eye. Left relative afferent pupillary defect, milder. Eye movements painless."
+        },
+        "findings": [
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-dmt",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "multiple-sclerosis",
+      "ask": "During the infusion she asks what will keep this from happening again. Which of the following is the most appropriate next step in long-term management?",
+      "options": [
+        {
+          "text": "Start disease-modifying therapy only after a second clinical attack",
+          "why": "Her diagnosis is already established. Lesions keep forming between attacks, often silently, and early treatment reduces relapses, new MRI lesions and later disability. Waiting for another attack gives up that benefit."
+        },
+        {
+          "text": "Repeat MRI in 6 months and treat only if new lesions appear",
+          "why": "Watchful waiting with MRI is an option for a clinically isolated syndrome that does not meet the criteria. She already has multiple sclerosis, and every month untreated is a chance for new lesions and lasting damage."
+        },
+        {
+          "text": "Start daily low-dose oral prednisone and continue it long term",
+          "why": "Long-term steroids do not prevent attacks or disability in multiple sclerosis and cause osteoporosis, weight gain, diabetes, cataracts and adrenal suppression in a young woman.",
+          "harmful": true
+        },
+        {
+          "text": "Start disease-modifying therapy only if disability begins to build up",
+          "why": "Disability in multiple sclerosis builds up from attacks and silent lesions and is largely permanent once present. The aim of treatment is to prevent it, not to react to it."
+        },
+        {
+          "text": "Start disease-modifying therapy now, at diagnosis",
+          "correct": true,
+          "why": "Disease-modifying therapy is offered as soon as relapsing multiple sclerosis is diagnosed. Choices range from injections (interferon beta, glatiramer acetate) and pills (dimethyl fumarate, teriflunomide, sphingosine-1-phosphate receptor modulators such as fingolimod) to high-efficacy antibodies (anti-CD20 agents such as ocrelizumab, or natalizumab). Her high lesion load, with infratentorial and spinal cord lesions (signs of a worse outlook), favors a high-efficacy drug. Pregnancy plans matter: teriflunomide, for example, is teratogenic. Also advise vitamin D replacement if low and no smoking."
+        }
+      ],
+      "keyPoint": "Steroids treat attacks; they do not change the course. Start disease-modifying therapy as soon as relapsing MS is diagnosed.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 10",
+        "text": [
+          "At her neurology clinic visit her left-eye vision is 20/30. After going over the options, and because she does not plan a pregnancy for at least 2 years, she chooses ocrelizumab: an anti-CD20 antibody infusion given every 6 months, with the first dose split into two infusions 2 weeks apart. She will keep taking her contraceptive pill.",
+          "Before the first infusion can be booked, the attending asks you to complete her pre-treatment checklist."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "114/70"
+        },
+        "exam": {
+          "general": "Well appearing.",
+          "heent": "Visual acuity 20/20 in the right eye and 20/30 in the left. Mild left relative afferent pupillary defect."
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "q6-hbv-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "rituximab",
+      "ask": "Which of the following must be checked before her first infusion?",
+      "options": [
+        {
+          "text": "JC virus antibody index",
+          "why": "This is checked before natalizumab, which blocks alpha-4 integrin and carries a risk of progressive multifocal leukoencephalopathy that rises with JC virus antibodies. It is not the required screen for an anti-CD20 drug."
+        },
+        {
+          "text": "Electrocardiogram before the first dose",
+          "why": "Needed before fingolimod and other sphingosine-1-phosphate receptor modulators, which can slow the heart and cause heart block with the first dose. Anti-CD20 antibodies do not do this."
+        },
+        {
+          "text": "Hepatitis B surface antigen and core antibody",
+          "correct": true,
+          "why": "Removing B cells can let hidden hepatitis B virus multiply again (reactivation), occasionally causing liver failure. Anyone starting an anti-CD20 antibody (ocrelizumab, rituximab, ofatumumab) is screened first, and the drug is not given with active infection. A positive core antibody without surface antigen needs a hepatology plan. Serum immunoglobulin levels are also checked at baseline, and vaccines are brought up to date beforehand, because B-cell depletion blunts the response."
+        },
+        {
+          "text": "Thiopurine methyltransferase activity",
+          "why": "Checked before azathioprine or mercaptopurine, because low enzyme activity causes severe bone marrow suppression. It has nothing to do with anti-CD20 drugs."
+        },
+        {
+          "text": "Dilated eye exam for macular edema",
+          "why": "Fingolimod and related drugs can cause macular edema, so an eye exam is done before and after starting them. It is not part of the screen for ocrelizumab."
+        }
+      ],
+      "keyPoint": "Before any anti-CD20 antibody (rituximab, ocrelizumab, ofatumumab), check hepatitis B surface antigen and core antibody: B-cell depletion can reactivate hepatitis B.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 5",
+        "text": [
+          "Her screening came back clear and she had her seasonal influenza vaccine. The first infusion was booked for this week, more than 2 weeks after the vaccine.",
+          "Two days before it, she wakes with double vision. Images sit side by side and are worst when she looks to the left; covering either eye makes it go away. She has no fever, no burning with urination and has not been in a hot bath or sauna. Her left eye has kept improving."
+        ],
+        "labs": [
+          {
+            "title": "Pre-treatment screening (Week 2)",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbc": "Negative",
+              "anti-hbs": "Positive (vaccinated)",
+              "varicella-igg": "Immune",
+              "quantiferon": "Negative"
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 80,
+          "bp": "118/74"
+        },
+        "exam": {
+          "general": "Anxious, holding one hand over her right eye to stop the double vision.",
+          "heent": "Eyes aligned looking straight ahead. On gaze to the left, the right eye stops at the midline while the left eye moves fully outward with jerking nystagmus. On gaze to the right, both eyes move normally. Looking at a near target, both eyes turn inward normally. No ptosis. Pupils equal; mild left relative afferent pupillary defect. Visual acuity 20/20 in the right eye and 20/25 in the left.",
+          "neuro": "Strength, reflexes, sensation, coordination and gait normal."
+        },
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-ino",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "internuclear-ophthalmoplegia",
+      "ask": "Which of the following is the most likely location of her new lesion?",
+      "options": [
+        {
+          "text": "Left abducens nucleus",
+          "why": "The abducens nucleus drives both the same-side lateral rectus and, through its interneurons, the opposite medial rectus. A lesion here causes a gaze palsy to the left in which neither eye moves left. Her left eye abducts fully."
+        },
+        {
+          "text": "Left paramedian pontine reticular formation",
+          "why": "This is the horizontal gaze center that triggers gaze toward its own side. A lesion causes a left gaze palsy with neither eye able to look left, not a single eye that fails to adduct."
+        },
+        {
+          "text": "Right oculomotor nerve",
+          "why": "A third nerve palsy would also weaken elevation and depression, cause ptosis and often a dilated pupil, and the eye would rest down and out. Her right eye turns in normally for near vision, which proves the nerve and medial rectus work."
+        },
+        {
+          "text": "Right medial longitudinal fasciculus",
+          "correct": true,
+          "why": "To look left, the left abducens nucleus fires the left lateral rectus and sends interneurons that cross at once and climb in the right medial longitudinal fasciculus to the right oculomotor nucleus, which moves the right medial rectus. A right-sided lesion cuts that link: the right eye fails to adduct on left gaze and the left eye overshoots with nystagmus. Convergence uses a separate midbrain pathway, so it is spared. This is a right internuclear ophthalmoplegia, named for the eye that cannot adduct. In a young adult (especially if both sides are affected) the usual cause is multiple sclerosis; in an older adult, a small pontine stroke."
+        },
+        {
+          "text": "Left medial longitudinal fasciculus",
+          "why": "A left-sided lesion would stop the left eye from adducting when she looks to the right. Her problem is the right eye on left gaze."
+        }
+      ],
+      "keyPoint": "Internuclear ophthalmoplegia: the eye on the side of the MLF lesion cannot adduct on lateral gaze, the other eye abducts with nystagmus, and convergence is spared.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 9",
+        "text": [
+          "MRI on the day of the double vision showed a new lesion in the right dorsal pons. An attack before therapy has started is not a treatment failure, so the plan stays the same. Because the double vision kept her from driving and working, she received another 3-day course of IV methylprednisolone 1 g daily. Her first ocrelizumab infusions were moved back a week and given without problems after premedication with methylprednisolone 100 mg, an antihistamine and acetaminophen to prevent infusion reactions.",
+          "Her double vision faded over 3 weeks. At this visit her eye movements are full and her left-eye vision is 20/25. She will have a repeat MRI in 6 months. The attending reminds her that heat or a fever can briefly bring back old symptoms without a new attack, and that she should call about any new symptom lasting more than a day."
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "name": "MRI brain with and without gadolinium (Week 5)",
+            "result": "New 5 mm T2 bright lesion in the right dorsal pons near the floor of the fourth ventricle, in the region of the medial longitudinal fasciculus, enhancing with gadolinium. The earlier lesions are unchanged; the periventricular lesion that enhanced before no longer enhances."
+          }
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "114/72"
+        },
+        "exam": {
+          "general": "Well appearing, back at work.",
+          "heent": "Full eye movements without nystagmus. Visual acuity 20/20 in the right eye and 20/25 in the left. Mild left relative afferent pupillary defect.",
+          "neuro": "Normal."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Moore to Dr. Liu: a 28-year-old designer whose first attack was left optic neuritis, the MRI that confirmed multiple sclerosis, her steroid course, the choice of ocrelizumab after hepatitis B screening, and the right internuclear ophthalmoplegia 5 weeks later.",
+    "questions": [
+      {
+        "id": "p1-nmosd",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "neuromyelitis-optica",
+        "lead": "Good. Let's look at a disease that can be mistaken for hers.",
+        "ask": "A 41-year-old woman had 10 days of hiccups and vomiting that would not stop, followed by loss of vision in both eyes and then weakness and numbness of both legs with urinary retention. MRI shows swelling of both optic nerves reaching back to the chiasm and a spinal cord lesion stretching from C5 to T2. The brain is otherwise normal. Antibodies against which of the following are most likely causing her illness?",
+        "options": [
+          {
+            "text": "Acetylcholine receptors at the neuromuscular junction",
+            "why": "These cause myasthenia gravis: weakness that worsens with use, ptosis and double vision with normal pupils and sensation. They do not cause vision loss, sensory loss or cord lesions."
+          },
+          {
+            "text": "Aquaporin-4 water channels on astrocytes",
+            "correct": true,
+            "why": "This is neuromyelitis optica spectrum disorder. Antibodies attack aquaporin-4 on astrocyte foot processes, causing severe optic neuritis (often both eyes, long segments to the chiasm), cord lesions spanning 3 or more segments, and area postrema syndrome (hiccups, nausea, vomiting). Oligoclonal bands are usually absent. Attacks are treated with high-dose steroids and often plasma exchange; relapses are prevented with eculizumab, inebilizumab, satralizumab or rituximab. Some MS drugs, including interferon beta, natalizumab and fingolimod, can make it worse, so the distinction matters."
+          },
+          {
+            "text": "GQ1b gangliosides on cranial nerves",
+            "why": "These mark Miller Fisher syndrome, a Guillain-Barre variant with weak eye muscles, ataxia and lost reflexes. Vision and the spinal cord are spared."
+          },
+          {
+            "text": "Voltage-gated calcium channels on nerve terminals",
+            "why": "These cause Lambert-Eaton syndrome, often with small cell lung cancer: proximal weakness that improves with use, dry mouth and low reflexes. No optic or cord lesions."
+          },
+          {
+            "text": "NMDA receptors on cortical neurons",
+            "why": "This causes an autoimmune encephalitis, often in young women with an ovarian teratoma: psychiatric symptoms, seizures, abnormal movements and autonomic instability, not optic neuritis with a long cord lesion."
+          }
+        ],
+        "keyPoint": "Optic neuritis plus a cord lesion of 3 or more segments, or intractable hiccups and vomiting: think neuromyelitis optica and test for aquaporin-4 antibodies."
+      },
+      {
+        "id": "p2-baclofen",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "stretch-reflex",
+        "lead": "Now a drug question.",
+        "ask": "A 47-year-old man with long-standing multiple sclerosis has stiff legs and painful spasms, with brisk knee jerks and sustained ankle clonus. Baclofen is started. Which of the following best describes how it relieves spasticity?",
+        "options": [
+          {
+            "text": "Blocks calcium release from the sarcoplasmic reticulum of muscle",
+            "why": "That is dantrolene, which blocks the ryanodine receptor inside the muscle. It is used mainly for malignant hyperthermia and neuroleptic malignant syndrome."
+          },
+          {
+            "text": "Stimulates central alpha-2 adrenergic receptors",
+            "why": "That is tizanidine, another antispasticity drug. It can lower blood pressure and cause dry mouth and liver enzyme rises."
+          },
+          {
+            "text": "Blocks nicotinic receptors at the neuromuscular junction",
+            "why": "Neuromuscular blockers such as rocuronium paralyze muscle completely and are used for intubation and surgery, not for spasticity."
+          },
+          {
+            "text": "Increases chloride channel opening at GABA-A receptors",
+            "why": "That is how benzodiazepines work. Diazepam can reduce spasticity, but sedation limits its use, and it is not how baclofen acts."
+          },
+          {
+            "text": "Activates GABA-B receptors in the spinal cord",
+            "correct": true,
+            "why": "Baclofen is a GABA-B agonist. These G-protein-coupled receptors open potassium channels and reduce calcium entry, which lowers transmitter release from sensory afferents and calms the overactive stretch reflex. It causes drowsiness and weakness, and stopping it suddenly can cause withdrawal with seizures, hallucinations and high fever, especially from an intrathecal pump."
+          }
+        ],
+        "keyPoint": "Baclofen = GABA-B agonist (first-line for MS spasticity; never stop abruptly). Tizanidine = alpha-2 agonist. Dantrolene = ryanodine receptor blocker in muscle."
+      },
+      {
+        "id": "p3-urge-incontinence",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "urinary-incontinence",
+        "lead": "Last one: a common problem in multiple sclerosis.",
+        "ask": "Another patient with multiple sclerosis has sudden, strong urges to urinate and often leaks before reaching the bathroom. Urinalysis is normal and her post-void residual volume is 30 mL. Which of the following best explains her incontinence?",
+        "options": [
+          {
+            "text": "Uninhibited detrusor contractions from upper motor neuron lesions",
+            "correct": true,
+            "why": "Lesions in the brain or spinal cord above the sacral micturition center remove the brain's inhibition of the bladder reflex, so the detrusor contracts as the bladder fills: urgency, frequency and urge incontinence with a normal residual volume. After ruling out infection, treat with bladder training, timed voiding, and an antimuscarinic such as oxybutynin or the beta-3 agonist mirabegron."
+          },
+          {
+            "text": "Weak detrusor contraction with incomplete emptying and overflow",
+            "why": "A weak detrusor fails to empty the bladder, so the residual volume is high and urine dribbles constantly. Her residual is normal."
+          },
+          {
+            "text": "Weak pelvic floor support with urethral hypermobility",
+            "why": "This is stress incontinence: small leaks with coughing, sneezing or lifting, without a sudden urge. Her leaks follow urgency."
+          },
+          {
+            "text": "Obstruction of the bladder outlet with urinary retention",
+            "why": "Outlet obstruction, such as from an enlarged prostate in men, causes a weak stream, straining and a high residual volume, with overflow leakage."
+          },
+          {
+            "text": "Inflammation of the bladder wall from a urinary infection",
+            "why": "A urinary tract infection can cause urgency and must be excluded, especially when symptoms are new, but her urinalysis is normal."
+          }
+        ],
+        "keyPoint": "MS bladder: upper motor neuron lesions cause detrusor overactivity (urge incontinence, normal residual). Check urinalysis and post-void residual, then treat with bladder training and an antimuscarinic or mirabegron."
+      }
+    ]
+  }
+}

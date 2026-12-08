@@ -1,0 +1,614 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-hld-01",
+  "status": "draft",
+  "title": "High cholesterol in a seamstress who smokes: risk estimate, high-intensity statin, muscle aches and ezetimibe",
+  "rotation": "fm",
+  "guideline": "2018 AHA/ACC multisociety Guideline on the Management of Blood Cholesterol, with the 2022 ACC Expert Consensus Decision Pathway on nonstatin therapies for LDL-C lowering",
+  "topics": [
+    {
+      "topicId": "hyperlipidemia",
+      "name": "Who gets a statin: the four statin benefit groups; estimate 10-year ASCVD risk for adults 40-75 with LDL 70-189 and no diabetes",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperlipidemia",
+      "name": "Nonfasting lipid panels; risk enhancers; coronary calcium scoring only for uncertain intermediate risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperlipidemia",
+      "name": "Statin intensity: high intensity (LDL down 50% or more) for risk 20% or more, LDL 190 or more, or clinical ASCVD",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperlipidemia",
+      "name": "Not at goal on the maximally tolerated statin: add ezetimibe before a PCSK9 inhibitor; no outcome benefit from fibrates or niacin",
+      "level": "step2"
+    },
+    {
+      "topicId": "statins",
+      "name": "Statin mechanism: HMG-CoA reductase inhibition raises hepatic LDL-receptor expression",
+      "level": "step1"
+    },
+    {
+      "topicId": "statin-induced-myopathy",
+      "name": "Statin-associated muscle symptoms: check CK and TSH; hold, then rechallenge at a lower dose or with another statin",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Rhabdomyolysis vs statin myalgia: CK over 10 times normal, dark urine, kidney injury",
+      "level": "step2"
+    },
+    {
+      "topicId": "polymyalgia-rheumatica",
+      "name": "Polymyalgia rheumatica as a lookalike: shoulder and hip girdle stiffness, high ESR, normal CK",
+      "level": "step2"
+    },
+    {
+      "topicId": "fibrates",
+      "name": "Gemfibrozil with a statin raises the risk of myopathy",
+      "level": "step1"
+    },
+    {
+      "topicId": "metabolic-syndrome",
+      "name": "Metabolic syndrome as a risk enhancer",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytochrome-p450-drug-interactions",
+      "name": "CYP3A4 inhibitors (clarithromycin, azoles, grapefruit) raise simvastatin levels and cause rhabdomyolysis",
+      "level": "step1"
+    },
+    {
+      "topicId": "hashimoto-thyroiditis",
+      "name": "Hypothyroidism as a secondary cause of high LDL: check TSH before starting a statin",
+      "level": "step2"
+    },
+    {
+      "topicId": "familial-hypercholesterolemia",
+      "name": "Familial hypercholesterolemia: LDL-receptor defect, tendon xanthomas, premature heart disease",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Karen Lindsey",
+    "age": 58,
+    "sex": "F",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "My brother had a heart attack at fifty-four, and his heart doctor told all of us to get our cholesterol checked. I brought the results. I'd like to know how bad they are.",
+    "afterEncounter": "No aches on the new pills, and I haven't smoked in months. I walk every evening now."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 58-year-old woman comes to the family medicine clinic to review blood tests drawn last week. Two months ago her older brother had a heart attack at age 54 and needed a stent; his cardiologist advised his siblings to have their cholesterol checked. She has never been told her cholesterol was high and has never taken medicine for it.",
+      "She has hypertension treated with lisinopril 20 mg daily for 6 years. She has no chest pain, shortness of breath on exertion, leg pain when walking, or history of stroke or transient neurologic symptoms. She has never been told she has diabetes. She has smoked a pack of cigarettes a day since she was 19. She drinks a glass of wine on weekends. She went through menopause at 52 and takes no hormone therapy.",
+      "She runs a small alterations shop and sews at a machine most of the day; she rarely exercises. Her blood was drawn in the afternoon after lunch. She is 165 cm tall (BMI 31) with a waist circumference of 98 cm. Two seated readings average 152/88 mm Hg."
+    ],
+    "exam": {
+      "general": "Well-appearing woman in no distress. Smells of cigarette smoke.",
+      "heent": "No corneal arcus. No xanthelasma. Thyroid not enlarged.",
+      "cardio": "Regular rate and rhythm. No murmurs. No carotid bruits. Radial, femoral, popliteal and pedal pulses strong and equal.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Obese, soft, not tender. No bruits.",
+      "skin": "No xanthomas on the hands, elbows or knees.",
+      "extremities": "No edema. Achilles tendons not thickened."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 84,
+      "bp": "152/88",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Lipid panel (nonfasting)",
+        "values": {
+          "chol": 282,
+          "ldl": 182,
+          "hdl": 34,
+          "tg": 330
+        }
+      },
+      {
+        "title": "Comprehensive metabolic panel",
+        "values": {
+          "na": 140,
+          "k": 4.3,
+          "cl": 103,
+          "hco3": 25,
+          "bun": 15,
+          "cr": 0.8,
+          "glu": 104,
+          "ca": 9.4,
+          "tp": 7.2,
+          "alb": 4.3,
+          "ast": 22,
+          "alt": 28,
+          "alp": 82,
+          "tbili": 0.6
+        }
+      },
+      {
+        "title": "Hemoglobin A1c",
+        "values": {
+          "a1c": 5.8
+        }
+      },
+      {
+        "title": "Thyroid",
+        "values": {
+          "tsh": 2.2
+        }
+      },
+      {
+        "title": "Urinalysis",
+        "values": {
+          "ua-protein": "Negative",
+          "ua-glucose": "Negative",
+          "ua-blood": "Negative"
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-risk-estimate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hyperlipidemia",
+      "ask": "Which of the following is the most appropriate next step in deciding whether she needs a statin?",
+      "options": [
+        {
+          "text": "Repeat the lipid panel after a 12-hour fast",
+          "why": "A nonfasting panel is fine for deciding on treatment. Fasting changes LDL and total cholesterol very little. A fasting repeat is needed only if nonfasting triglycerides are 400 mg/dL or higher, when the calculated LDL becomes unreliable. Hers are 330."
+        },
+        {
+          "text": "Order a coronary artery calcium scan",
+          "why": "A calcium score helps when the calculated risk is borderline or intermediate and the decision to treat is still uncertain. It is not a substitute for the risk estimate, which has not been done yet. A score of zero is also less reassuring in someone who smokes."
+        },
+        {
+          "text": "Estimate her 10-year ASCVD risk",
+          "correct": true,
+          "why": "She is 40-75, her LDL is between 70 and 189, and she has neither diabetes nor known atherosclerotic disease. That places her in the one statin benefit group where the decision rests on calculated risk. The calculators (the pooled cohort equations on most exams) use age, sex, total and HDL cholesterol, systolic pressure, whether it is treated, diabetes and smoking. The other three groups (clinical ASCVD, LDL 190 or more, diabetes at age 40-75) get a statin without a calculation. Lipoprotein(a), which newer guidance suggests measuring once in every adult, is another risk enhancer."
+        },
+        {
+          "text": "Advise diet and exercise alone and repeat the panel in 1 year",
+          "why": "Lifestyle change is the base of every plan, but she smokes, has treated hypertension, low HDL and a brother with a heart attack at 54. Deciding on drug therapy should not wait a year when her risk can be estimated today."
+        },
+        {
+          "text": "Start fenofibrate for her elevated triglycerides",
+          "why": "Triglycerides of 175-499 mg/dL are treated with lifestyle change and, when indicated, a statin; they count as a risk enhancer. Fibrates are mainly used for triglycerides of 500 or more to prevent pancreatitis, and they do not lower heart attack or stroke risk when added to a statin."
+        }
+      ],
+      "keyPoint": "Adults 40-75 with LDL 70-189 mg/dL, no diabetes and no clinical ASCVD: calculate 10-year ASCVD risk to decide on a statin. Clinical ASCVD, LDL 190 or more, and diabetes at 40-75 need a statin without a calculation.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 0",
+        "text": [
+          "You enter her values into the pooled cohort equations: a 58-year-old white woman, total cholesterol 282, HDL 34, systolic pressure 152 on treatment, current smoker, no diabetes. Her estimated 10-year risk of heart attack or stroke is 20.8%.",
+          "She also has several risk enhancers: a brother with a heart attack before 55, LDL of 160 or more, triglycerides of 175 or more (to be confirmed on a repeat panel), and the metabolic syndrome (large waist, high triglycerides, low HDL, high blood pressure).",
+          "Her lisinopril is increased to 40 mg daily. She agrees to set a quit date and starts nicotine patches with counseling from the state quit line."
+        ]
+      }
+    },
+    {
+      "id": "q2-statin-intensity",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hyperlipidemia",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Pravastatin 20 mg daily",
+          "why": "This is a low-intensity statin that lowers LDL by less than 30%. Her risk is high enough to call for a 50% reduction."
+        },
+        {
+          "text": "Simvastatin 20 mg daily",
+          "why": "This is a moderate-intensity statin (LDL down 30-49%), the usual choice for intermediate risk of 7.5% to under 20%. With a 10-year risk over 20%, she needs a high-intensity statin."
+        },
+        {
+          "text": "Ezetimibe 10 mg daily",
+          "why": "Ezetimibe lowers LDL by only about 20-25% and is used as an add-on. Statins have the strongest evidence for preventing heart attack and stroke and are first-line."
+        },
+        {
+          "text": "Atorvastatin 40 mg daily",
+          "correct": true,
+          "why": "High-intensity statins (atorvastatin 40-80 mg, rosuvastatin 20-40 mg) lower LDL by 50% or more. They are used for clinical ASCVD, LDL 190 or more, and primary prevention with a 10-year risk of 20% or more, as here. Her risk enhancers make the case for treatment even stronger. Her baseline ALT is normal; a baseline CK is not needed. Recheck lipids 4-12 weeks after starting. (These cutoffs follow the 2018 guideline and the pooled cohort equations; newer calculators such as PREVENT give lower numbers and use different cutoffs.)"
+        },
+        {
+          "text": "Fenofibrate 145 mg daily",
+          "why": "Fenofibrate mainly lowers triglycerides and has little effect on LDL. It has not been shown to prevent cardiovascular events in people like her, and her triglycerides are well below 500."
+        }
+      ],
+      "keyPoint": "High-intensity statin (atorvastatin 40-80 mg or rosuvastatin 20-40 mg; LDL down 50% or more) for clinical ASCVD, LDL 190 or more, or 10-year risk 20% or more. Intermediate risk (7.5% to under 20%): moderate intensity, with risk enhancers favoring treatment.",
+      "reveal": {
+        "text": [
+          "She starts atorvastatin 40 mg once daily. You explain that the drug lowers her risk whether or not she feels any different, and that she should call if she develops muscle pain. A lipid panel is planned in 2-3 months."
+        ]
+      }
+    },
+    {
+      "id": "q3-statin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "statins",
+      "ask": "Which of the following best explains how atorvastatin lowers her serum LDL cholesterol?",
+      "options": [
+        {
+          "text": "Increased LDL-receptor expression on hepatocytes",
+          "correct": true,
+          "why": "Atorvastatin inhibits HMG-CoA reductase, the rate-limiting enzyme that turns HMG-CoA into mevalonate. With less cholesterol made inside the liver cell, the transcription factor SREBP-2 is activated and the cell makes more LDL receptors. The liver then pulls more LDL out of the blood. Statins also lower triglycerides modestly and raise HDL slightly."
+        },
+        {
+          "text": "Reduced cholesterol uptake at the intestinal brush border",
+          "why": "This is ezetimibe, which blocks the NPC1L1 transporter in the small intestine."
+        },
+        {
+          "text": "Activation of PPAR-alpha with more lipoprotein lipase activity",
+          "why": "This is how fibrates work. More lipoprotein lipase clears triglyceride-rich particles, so the main effect is on triglycerides, not LDL."
+        },
+        {
+          "text": "Binding of bile acids within the intestinal lumen",
+          "why": "This is how bile acid sequestrants such as cholestyramine work. The liver then uses its cholesterol to make new bile acids. They can raise triglycerides."
+        },
+        {
+          "text": "Blocking PCSK9-mediated breakdown of LDL receptors",
+          "why": "This is how evolocumab and alirocumab work. Statins actually raise PCSK9 levels somewhat, which is one reason the two classes add together well."
+        }
+      ],
+      "keyPoint": "Statins inhibit HMG-CoA reductase. Lower cholesterol inside the liver cell activates SREBP-2, more LDL receptors are made, and LDL is cleared from the blood.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "Mrs. Lindsey comes back before her planned visit. About 2 weeks ago she began having a dull, constant ache in both thighs and calves, worse after climbing the stairs to her shop and at the end of the day. She has started skipping about every third dose because of it.",
+          "She can get up from a chair, climb stairs and lift bolts of fabric without trouble. She has no morning stiffness, fever, rash, joint swelling or dark urine. She has not started any other medicine or supplement and has not done any unusual exercise. She is down to 5 cigarettes a day."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "136/82",
+          "weight": 83
+        },
+        "exam": {
+          "msk": "Mild tenderness of both thighs and calves. No joint swelling. Full, painless range of motion of the shoulders and hips.",
+          "neuro": "Strength 5/5 in the shoulder, hip and leg muscles. Reflexes 2+ and symmetric with normal relaxation.",
+          "skin": "No rash on the eyelids, knuckles or chest."
+        }
+      }
+    },
+    {
+      "id": "q4-muscle-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "statin-induced-myopathy",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Erythrocyte sedimentation rate and C-reactive protein",
+          "why": "These would support polymyalgia rheumatica or an inflammatory myositis, but they are nonspecific. Her symmetric leg aches began soon after starting a statin, and she has no morning stiffness of the shoulders or hips."
+        },
+        {
+          "text": "Serum creatine kinase and TSH",
+          "correct": true,
+          "why": "CK shows whether there is muscle injury and how much: normal or mildly raised fits statin muscle symptoms, while a level over 10 times normal points to myopathy or rhabdomyolysis that needs the statin stopped. TSH looks for hypothyroidism, which causes muscle aches by itself and raises the risk of statin muscle toxicity."
+        },
+        {
+          "text": "Electromyography and nerve conduction studies",
+          "why": "These separate nerve from muscle disease when there is true weakness or numbness. Her strength and reflexes are normal."
+        },
+        {
+          "text": "Biopsy of the quadriceps muscle",
+          "why": "Biopsy is invasive and is kept for weakness with a high CK that does not settle after the statin is stopped, or for suspected inflammatory or inherited myopathy."
+        },
+        {
+          "text": "Anti-HMG-CoA reductase antibodies",
+          "why": "These identify the rare immune-mediated necrotizing myopathy that some statin users develop, with true proximal weakness and a very high CK that persists after stopping the drug. They are not a first test for aches without weakness."
+        }
+      ],
+      "keyPoint": "Muscle symptoms on a statin: check CK (muscle injury, rhabdomyolysis) and TSH (hypothyroidism causes myopathy and raises statin risk). EMG, biopsy and antibodies are for weakness or symptoms that persist after stopping.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Week 6",
+        "text": [
+          "The results are back."
+        ],
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "ck": 228,
+              "tsh": 2.4,
+              "bun": 15,
+              "cr": 0.8,
+              "ast": 26,
+              "alt": 29
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Yellow, clear",
+              "ua-blood": "Negative",
+              "ua-protein": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-muscle-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "statin-induced-myopathy",
+      "ask": "Which of the following is the most likely cause of her muscle symptoms?",
+      "options": [
+        {
+          "text": "Polymyalgia rheumatica",
+          "why": "This also affects people over 50, but it causes aching and morning stiffness of the shoulders, neck and hip girdle with a high ESR and a normal CK. Her pain is in the thighs and calves, follows exertion, and began soon after a new statin."
+        },
+        {
+          "text": "Hypothyroid myopathy",
+          "why": "Hypothyroidism can cause aches, cramps and a raised CK, but her TSH is normal."
+        },
+        {
+          "text": "Rhabdomyolysis",
+          "why": "Rhabdomyolysis gives a CK above 10 times normal (often in the thousands), dark urine that is positive for blood without red cells, and often kidney injury. Her CK is 228, only slightly above the upper limit of 170, and her urine and creatinine are normal."
+        },
+        {
+          "text": "Statin-induced immune-mediated necrotizing myopathy",
+          "why": "This rare autoimmune disease causes true proximal weakness and a CK usually many times normal that keeps rising after the statin is stopped. She has full strength and a nearly normal CK."
+        },
+        {
+          "text": "Statin-associated muscle symptoms",
+          "correct": true,
+          "why": "Symmetric aching of large muscles (thighs, calves, hips, back) that starts weeks to months after a statin is started or increased, without real weakness, and with a normal or mildly raised CK. Her high-intensity dose and female sex add to the risk; others are hypothyroidism, kidney or liver disease and interacting drugs. The aches usually go away within weeks of stopping the drug."
+        }
+      ],
+      "keyPoint": "Statin-associated muscle symptoms: symmetric aches (often thighs and calves) weeks after starting or raising a statin, no true weakness, CK normal or mildly raised. CK over 10 times normal with dark urine means rhabdomyolysis.",
+      "reveal": {
+        "text": [
+          "She asks whether she has to keep taking the pill. The aches have stopped her from the evening walks she started, and she is worried that she will have to give up on lowering her cholesterol."
+        ]
+      }
+    },
+    {
+      "id": "q6-hold-rechallenge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "statin-induced-myopathy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue atorvastatin 40 mg and add coenzyme Q10",
+          "why": "Trials have not shown that coenzyme Q10 relieves statin muscle symptoms. Her symptoms are already making her skip doses, so staying on the same dose will not give her the benefit of the drug."
+        },
+        {
+          "text": "Stop statins for good and rely on diet and exercise",
+          "why": "Most people with statin muscle symptoms tolerate a statin again at a lower dose or a different agent. Giving up on statins would leave a woman with a 10-year risk over 20% without the treatment with the best evidence."
+        },
+        {
+          "text": "Hold atorvastatin, then rechallenge at a lower dose",
+          "correct": true,
+          "why": "Her CK is under 10 times normal and her urine and kidney function are normal, so this is not dangerous muscle injury, but the aches are limiting her and causing missed doses. Pause the statin. If the aches go away within 2-4 weeks, that supports the statin as the cause. Then rechallenge with a lower dose or a different statin (for example rosuvastatin or pravastatin), increasing as tolerated. Stopping for good is for rhabdomyolysis, CK over 10 times normal, or symptoms that persist off the drug."
+        },
+        {
+          "text": "Switch to evolocumab injections every 2 weeks",
+          "why": "PCSK9 inhibitors are considered for statin intolerance only after at least two statins, including a low dose, have failed, and ezetimibe comes first in primary prevention. She has tried one statin at one dose."
+        },
+        {
+          "text": "Continue atorvastatin 40 mg and recheck CK in 2 weeks",
+          "why": "A mild CK rise is not dangerous by itself, but the aches are limiting her activity and making her miss doses. Continuing unchanged does not address the symptoms or confirm whether the statin is the cause."
+        }
+      ],
+      "keyPoint": "Bothersome statin muscle symptoms with CK under 10 times normal: stop the statin until symptoms resolve (usually 2-4 weeks), then rechallenge with a lower dose or another statin. Stop for good only for rhabdomyolysis, CK over 10 times normal, or persistent symptoms off the drug.",
+      "reveal": {
+        "time": "18 weeks later",
+        "at": "Week 24",
+        "text": [
+          "Her aches went away 2 weeks after she stopped atorvastatin. She then started rosuvastatin 10 mg daily without problems. When the dose was raised to 20 mg, the same thigh ache came back within 2 weeks and settled again once she went back to 10 mg. She has now taken rosuvastatin 10 mg for 8 weeks with no symptoms.",
+          "She quit smoking 10 weeks ago and walks most evenings. Her latest results are back."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "128/78",
+          "weight": 82
+        },
+        "exam": {
+          "msk": "No muscle tenderness.",
+          "neuro": "Strength 5/5 throughout."
+        },
+        "labs": [
+          {
+            "title": "Lipid panel on rosuvastatin 10 mg",
+            "values": {
+              "chol": 190,
+              "ldl": 110,
+              "hdl": 38,
+              "tg": 210
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "alt": 26,
+              "ck": 118
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-add-ezetimibe",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyperlipidemia",
+      "ask": "Her LDL has fallen 40% from 182 mg/dL. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue rosuvastatin 10 mg with no other changes",
+          "why": "With a 10-year risk of 20% or more, the 2022 ACC pathway aims for an LDL reduction of 50% or more and an LDL under 100 mg/dL. Her reduction is under 50% and her LDL is still 100 or more on the highest statin dose she tolerates."
+        },
+        {
+          "text": "Add ezetimibe 10 mg daily",
+          "correct": true,
+          "why": "Rosuvastatin 10 mg is her maximally tolerated statin, since 20 mg brought the aches back. Her LDL has fallen less than 50% and is still 100 or more, so a nonstatin should be added. Ezetimibe is the first nonstatin to add: it is an oral pill, inexpensive, well tolerated, lowers LDL by roughly another 20-30%, and, added to a statin after an acute coronary syndrome, reduced cardiovascular events. Recheck lipids 4-12 weeks after adding it."
+        },
+        {
+          "text": "Add gemfibrozil 600 mg twice daily",
+          "harmful": true,
+          "why": "Gemfibrozil blocks the breakdown of statins, raises their blood levels and sharply increases the risk of myopathy and rhabdomyolysis, in a woman who has already had statin muscle symptoms. Fibrates also do not reduce cardiovascular events on top of a statin."
+        },
+        {
+          "text": "Add extended-release niacin",
+          "why": "Adding niacin to a statin did not reduce cardiovascular events in large trials. It causes flushing and itching, can raise glucose (she has prediabetes) and uric acid, and adds to statin muscle toxicity."
+        },
+        {
+          "text": "Add evolocumab every 2 weeks",
+          "why": "PCSK9 inhibitors lower LDL by about 60%, but in primary prevention they come after ezetimibe. They are injections and cost much more, and they are mainly used for clinical ASCVD or LDL 190 or more when a statin plus ezetimibe is not enough."
+        }
+      ],
+      "keyPoint": "Not at the LDL target on the maximally tolerated statin: add ezetimibe first. PCSK9 inhibitors come next, mainly for clinical ASCVD or LDL 190 or more. Fibrates and niacin do not reduce events on top of a statin.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Week 36",
+        "text": [
+          "She takes rosuvastatin 10 mg and ezetimibe 10 mg every evening and has had no muscle symptoms. Her LDL is now 78 mg/dL, 57% below where she started. She has not smoked for 5 months, and her blood pressure is at goal on lisinopril.",
+          "The plan is a lipid panel every 6-12 months, yearly blood pressure and A1c checks, and continued walking."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "126/76",
+          "weight": 81
+        },
+        "labs": [
+          {
+            "title": "Lipid panel on rosuvastatin and ezetimibe",
+            "values": {
+              "chol": 154,
+              "ldl": 78,
+              "hdl": 40,
+              "tg": 180
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Lindsey to Dr. Hale: her risk estimate, why she needed a high-intensity statin, how her muscle aches were worked up and managed, and why ezetimibe was added.",
+    "questions": [
+      {
+        "id": "p1-cyp3a4-interaction",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "cytochrome-p450-drug-interactions",
+        "lead": "Good. Not every statin is equally safe with other drugs.",
+        "ask": "A 66-year-old man who takes simvastatin 40 mg daily is prescribed clarithromycin for community-acquired pneumonia. Six days later he has severe aching in both legs and dark urine, and his CK is 21,000 U/L. Which of the following best explains this complication?",
+        "options": [
+          {
+            "text": "Induction of hepatic CYP3A4 by clarithromycin",
+            "why": "Inducers such as rifampin, carbamazepine and St John's wort speed up statin breakdown and lower statin levels. That would make the statin less effective, not toxic."
+          },
+          {
+            "text": "Inhibition of hepatic CYP3A4 by clarithromycin",
+            "correct": true,
+            "why": "Simvastatin and lovastatin (and to a lesser degree atorvastatin) are broken down by CYP3A4. Clarithromycin is a strong CYP3A4 inhibitor, so simvastatin levels rise many-fold and muscle toxicity follows. Other culprits are azole antifungals, HIV protease inhibitors, verapamil, diltiazem and large amounts of grapefruit juice. Pravastatin and rosuvastatin depend little on CYP3A4; alternatively the statin can be paused during a short antibiotic course."
+          },
+          {
+            "text": "Displacement of simvastatin from albumin binding sites",
+            "why": "Protein-binding displacement only briefly raises the free drug level before clearance catches up, and it is rarely the cause of a serious interaction."
+          },
+          {
+            "text": "Inhibition of simvastatin glucuronidation in the liver",
+            "why": "This is how gemfibrozil raises statin levels. Clarithromycin acts through CYP3A4."
+          },
+          {
+            "text": "Direct toxic injury of skeletal muscle by clarithromycin",
+            "why": "Macrolides do not damage muscle by themselves. The muscle injury comes from the high statin level."
+          }
+        ],
+        "keyPoint": "Strong CYP3A4 inhibitors (clarithromycin, erythromycin, azoles, protease inhibitors, diltiazem, verapamil, grapefruit juice) raise simvastatin and lovastatin levels and can cause rhabdomyolysis. Pravastatin and rosuvastatin are largely spared."
+      },
+      {
+        "id": "p2-hypothyroid-ldl",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hashimoto-thyroiditis",
+        "lead": "Now a patient whose high LDL has a cause you can fix.",
+        "ask": "A 47-year-old woman's LDL cholesterol has risen from 121 to 204 mg/dL over 2 years. She has gained 6 kg, feels tired and cold, and is constipated. Her skin is dry, and her ankle reflexes relax slowly. She does not smoke and does not have diabetes. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Start atorvastatin 40 mg daily",
+            "why": "An LDL of 190 or more usually calls for a high-intensity statin, but a secondary cause must be looked for first. Her symptoms point to hypothyroidism, which also raises the risk of statin muscle toxicity."
+          },
+          {
+            "text": "Genetic testing for familial hypercholesterolemia",
+            "why": "Familial hypercholesterolemia raises LDL from birth. Her LDL was 121 two years ago, so this is a new, acquired rise."
+          },
+          {
+            "text": "Measure serum TSH",
+            "correct": true,
+            "why": "Weight gain, cold intolerance, constipation, dry skin and slow reflex relaxation suggest hypothyroidism, most often from Hashimoto thyroiditis. Thyroid hormone drives the liver's production of LDL receptors, so hypothyroidism lowers LDL clearance and raises LDL. Treating it with levothyroxine often brings LDL down a long way; lipids are rechecked once she is euthyroid before deciding on a statin."
+          },
+          {
+            "text": "Start ezetimibe 10 mg daily",
+            "why": "Ezetimibe is an add-on to a statin and does nothing for the underlying cause of her rising LDL."
+          },
+          {
+            "text": "Order a coronary artery calcium scan",
+            "why": "A calcium score refines borderline or intermediate risk. It does not answer why her LDL has suddenly risen."
+          }
+        ],
+        "keyPoint": "Before treating a new or sharply rising LDL, look for secondary causes: hypothyroidism (TSH), nephrotic syndrome (urine protein), cholestatic liver disease, poorly controlled diabetes, and drugs such as glucocorticoids, anabolic steroids and some antiretrovirals."
+      },
+      {
+        "id": "p3-familial-hypercholesterolemia",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "familial-hypercholesterolemia",
+        "lead": "Last one, from the basic sciences.",
+        "ask": "A 31-year-old man has firm nodules along both Achilles tendons and a white ring at the edge of each cornea. His LDL cholesterol is 312 mg/dL and triglycerides are 118 mg/dL. His father had a heart attack at 42. A defect in which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Lipoprotein lipase",
+            "why": "Lipoprotein lipase deficiency (familial chylomicronemia) causes very high triglycerides, eruptive xanthomas and pancreatitis. His triglycerides are normal."
+          },
+          {
+            "text": "Apolipoprotein E",
+            "why": "Apo E defects cause dysbetalipoproteinemia: remnant particles build up, both cholesterol and triglycerides are high, and xanthomas form in the palm creases."
+          },
+          {
+            "text": "Microsomal triglyceride transfer protein",
+            "why": "Loss of this protein causes abetalipoproteinemia, with very low lipids, fat malabsorption, acanthocytes and vitamin E deficiency."
+          },
+          {
+            "text": "Hepatic LDL receptor",
+            "correct": true,
+            "why": "Familial hypercholesterolemia is autosomal dominant. A faulty LDL receptor (less often apolipoprotein B-100, or a gain-of-function PCSK9) means the liver cannot clear LDL, so LDL is very high from childhood with normal triglycerides. Cholesterol deposits in tendons and the cornea, and heart disease comes decades early. Treatment is a high-intensity statin, often with ezetimibe and a PCSK9 inhibitor, and first-degree relatives should be screened."
+          },
+          {
+            "text": "Lecithin-cholesterol acyltransferase",
+            "why": "LCAT deficiency causes very low HDL, cloudy corneas, anemia and kidney disease, not a high LDL with tendon xanthomas."
+          }
+        ],
+        "keyPoint": "Familial hypercholesterolemia: autosomal dominant defect in the LDL receptor (or apoB-100, or gain-of-function PCSK9); very high LDL with normal triglycerides, tendon xanthomas, early arcus and premature heart disease. Treat with a high-intensity statin and screen relatives."
+      }
+    ]
+  }
+}

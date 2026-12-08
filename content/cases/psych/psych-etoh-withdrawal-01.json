@@ -1,0 +1,677 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-etoh-withdrawal-01",
+  "status": "draft",
+  "title": "Alcohol withdrawal after surgery that progresses to delirium tremens",
+  "rotation": "psych",
+  "guideline": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020); APA Practice Guideline for the Pharmacological Treatment of Patients With Alcohol Use Disorder (2018)",
+  "topics": [
+    {
+      "topicId": "alcohol-withdrawal",
+      "name": "Alcohol withdrawal: timeline (tremor, hallucinosis, seizures, delirium tremens) and recognition in hospitalized patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "alcohol-withdrawal",
+      "name": "CIWA-Ar scoring and symptom-triggered benzodiazepines; thiamine, folate and magnesium",
+      "level": "step2"
+    },
+    {
+      "topicId": "alcohol-withdrawal",
+      "name": "Neurobiology: chronic alcohol lowers GABA-A function and raises NMDA glutamate activity",
+      "level": "step1"
+    },
+    {
+      "topicId": "alcohol-withdrawal",
+      "name": "Delirium tremens: diagnosis and escalating IV benzodiazepines in the ICU",
+      "level": "step2"
+    },
+    {
+      "topicId": "alcohol-use-disorder",
+      "name": "Relapse-prevention medications (naltrexone, acamprosate, disulfiram) and choosing among them; CAGE and AUDIT-C screening",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-withdrawal",
+      "name": "Opioid withdrawal as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "fat-embolism-syndrome",
+      "name": "Fat embolism syndrome after a fracture as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "wernicke-korsakoff-syndrome",
+      "name": "Wernicke encephalopathy vs delirium tremens; thiamine before glucose",
+      "level": "step2"
+    },
+    {
+      "topicId": "benzodiazepines",
+      "name": "Benzodiazepines vs barbiturates at the GABA-A receptor",
+      "level": "step1"
+    },
+    {
+      "topicId": "epilepsy",
+      "name": "Alcohol withdrawal seizures vs epilepsy: benzodiazepines, not phenytoin",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatic-encephalopathy",
+      "name": "Hepatic encephalopathy as a lookalike; lactulose; avoid benzodiazepines",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Patrick Doyle",
+    "age": 54,
+    "sex": "M",
+    "weightKg": 88,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#b5651d"
+      }
+    },
+    "greeting": "I need to get out of here. I haven't slept in two nights, and I've got a shop to run.",
+    "afterEncounter": "My daughter told me what those nights were like. I don't want to go through that again."
+  },
+  "opening": {
+    "time": "Post-operative day 2, 7 AM",
+    "at": "POD 2, 7 AM",
+    "text": [
+      "You are on the consultation-liaison psychiatry service. Orthopedic surgery asks you to see a 54-year-old man who is 'very anxious and asking to leave.' On Monday afternoon he fell down the basement stairs at home and broke his right radius and ulna. The bone broke through the skin, so he was given IV antibiotics and had open reduction and internal fixation that evening. He did not hit his head, and a CT of the head in the emergency department was normal. It is now Wednesday morning.",
+      "Overnight he barely slept, soaked his sheets with sweat and asked the nurse twice if he could go home. This morning his hands shook so much that he spilled his coffee. He says his arm hurts very little. He takes oxycodone 5 mg as needed (last dose 10 hours ago) and enoxaparin to prevent blood clots. On admission he told the nurse he drinks 'socially.'",
+      "His daughter, who is visiting, tells you privately that he has run his own auto-body shop for 25 years. Since his divorce three years ago he drinks about 12 beers a day, plus whiskey on weekends, and he often has a drink in the morning 'to steady his hands.' His last drink was around noon on Monday, about 43 hours ago, shortly before the fall."
+    ],
+    "exam": {
+      "general": "Restless, sweating, keeps glancing at the door. Answers questions appropriately.",
+      "heent": "Pupils equal and reactive. Eye movements full, no nystagmus. No lid lag. Thyroid not enlarged. No tearing or runny nose.",
+      "cardio": "Tachycardic, regular rhythm.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Liver edge felt 2 cm below the right costal margin.",
+      "skin": "Warm and moist. A few spider angiomas on the upper chest. No petechiae.",
+      "extremities": "Right forearm in a well-padded splint; fingers warm with brisk capillary refill.",
+      "neuro": "Coarse tremor of both outstretched hands. Reflexes brisk and symmetric. No asterixis.",
+      "mental": "Alert and oriented to person, place and date. Says the months of the year backward without errors. Anxious and irritable. Denies hallucinations."
+    },
+    "vitals": {
+      "temp": 37.6,
+      "hr": 112,
+      "bp": "158/94",
+      "rr": 20,
+      "spo2": 97,
+      "weight": 88
+    },
+    "findings": [
+      "tremor",
+      "diaphoresis",
+      "cast-arm",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following is the most likely cause of his symptoms?",
+      "options": [
+        {
+          "text": "Opioid withdrawal",
+          "why": "He is still receiving oxycodone, and two days of small as-needed doses do not create physical dependence. Opioid withdrawal also looks different: yawning, tearing, runny nose, dilated pupils, gooseflesh, cramps and diarrhea, usually with little rise in temperature or blood pressure."
+        },
+        {
+          "text": "Fat embolism syndrome",
+          "why": "Fat embolism appears 24-72 hours after a fracture, mostly of the femur or pelvis. Its hallmarks are low oxygen, confusion and a petechial rash on the chest, armpits or conjunctivae. His oxygen saturation is normal, he is fully oriented and there are no petechiae."
+        },
+        {
+          "text": "Alcohol withdrawal",
+          "correct": true,
+          "why": "He drinks heavily every day, has morning drinking to steady a tremor (a sign of physical dependence), and stopped abruptly when he was admitted 43 hours ago. Tremor, sweating, anxiety, insomnia, fast heart rate, high blood pressure and a slightly raised temperature fit withdrawal, which usually starts 6-24 hours after the last drink. Patients often underreport drinking on admission, so withdrawal in the hospital is easy to miss; surgery, anesthesia and opioids can blur the first signs."
+        },
+        {
+          "text": "Thyrotoxicosis",
+          "why": "An overactive thyroid can cause tremor, sweating and a fast heart rate, but it develops over weeks and would not start right after stopping alcohol. He has no goiter or eye signs. TSH can be checked if symptoms do not fit withdrawal."
+        },
+        {
+          "text": "Generalized anxiety disorder",
+          "why": "Generalized anxiety disorder needs at least 6 months of excessive worry and does not cause fever, a tremor this coarse or a surge in heart rate and blood pressure. Anxiety is part of his withdrawal, not a separate disorder."
+        }
+      ],
+      "keyPoint": "A hospitalized patient with tremor, sweating, anxiety, insomnia and rising heart rate and blood pressure 1-2 days after admission has alcohol withdrawal until proven otherwise. Ask about drinking directly, and ask the family.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "POD 2, 8 AM",
+        "text": [
+          "When you ask him directly, he admits he drinks 'more than I should' and has had 'the shakes' before when he tried to stop. The labs drawn this morning are back."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 3.4,
+              "cl": 98,
+              "hco3": 23,
+              "bun": 9,
+              "cr": 0.8,
+              "glu": 104,
+              "ca": 8.6,
+              "tp": 6.8,
+              "alb": 3.4,
+              "ast": 96,
+              "alt": 41,
+              "alp": 110,
+              "tbili": 1.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.4,
+              "phos": 2.3,
+              "ggt": 212,
+              "inr": 1.2,
+              "etoh": "Not detected"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 12.9,
+              "hct": 38,
+              "mcv": 103,
+              "plt": 118
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-severity-tool",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following is the most appropriate way to measure the severity of his symptoms and guide medication dosing?",
+      "options": [
+        {
+          "text": "CIWA-Ar withdrawal scale",
+          "correct": true,
+          "why": "The CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol, revised) scores 10 items (nausea, tremor, sweating, anxiety, agitation, touch, hearing and visual disturbances, headache, orientation). Under 10 is mild, 10-18 moderate, 19 or more severe. Repeated every 1-4 hours, it tells the nurse when to give a dose of benzodiazepine. It needs a patient who can answer questions, so it stops being reliable once delirium sets in."
+        },
+        {
+          "text": "CAGE questionnaire",
+          "why": "CAGE (cut down, annoyed, guilty, eye-opener) screens for problem drinking. It tells you whether someone may have an alcohol use disorder, not how severe withdrawal is right now."
+        },
+        {
+          "text": "AUDIT-C questionnaire",
+          "why": "AUDIT-C is a three-question screen for unhealthy drinking, used in primary care. It measures drinking habits, not withdrawal signs."
+        },
+        {
+          "text": "Serial serum ethanol levels",
+          "why": "His ethanol level is already zero. Withdrawal severity does not track blood alcohol, and in heavy drinkers withdrawal can begin while alcohol is still detectable."
+        },
+        {
+          "text": "Montreal Cognitive Assessment (MoCA)",
+          "why": "The MoCA screens for mild cognitive impairment and dementia. It takes time, does not measure autonomic signs and is not used to dose withdrawal medication."
+        }
+      ],
+      "keyPoint": "Use the CIWA-Ar to grade alcohol withdrawal (under 10 mild, 10-18 moderate, 19 or more severe) and to trigger benzodiazepine doses. CAGE and AUDIT-C screen for drinking problems, not withdrawal.",
+      "reveal": {
+        "text": [
+          "The nurse scores the CIWA-Ar at 16: marked tremor, drenching sweat, moderate anxiety and restlessness, mild headache, nausea and itching. This is moderate withdrawal."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Haloperidol given intramuscularly as needed",
+          "why": "Haloperidol does not treat the cause of withdrawal and lowers the seizure threshold. It is only an add-on for hallucinations or agitation that benzodiazepines have not controlled.",
+          "harmful": true
+        },
+        {
+          "text": "Clonidine given by mouth on a fixed schedule",
+          "why": "Clonidine lowers heart rate and blood pressure, but it does not prevent seizures or delirium tremens. Used alone it hides the very signs you use to judge severity."
+        },
+        {
+          "text": "Gabapentin given by mouth as the only drug",
+          "why": "Gabapentin is an alternative only for mild or moderate withdrawal in patients at low risk of complications. He is at high risk: moderate symptoms that are still rising, withdrawal symptoms in the past, years of heavy daily drinking, and low platelets and potassium. He needs a benzodiazepine, which reliably prevents seizures and delirium tremens."
+        },
+        {
+          "text": "Lorazepam given as needed by CIWA-Ar score",
+          "correct": true,
+          "why": "Benzodiazepines are the first-line treatment: they act on the same GABA-A receptors alcohol did, calm the symptoms and prevent seizures and delirium tremens. Symptom-triggered dosing (a dose whenever the CIWA-Ar is 10 or more) uses less drug than a fixed schedule. Long-acting chlordiazepoxide or diazepam give a smoother course when the liver is healthy; lorazepam is chosen here because he may have cirrhosis (AST about twice ALT, platelets 118, INR 1.2, low albumin, spider angiomas), and it is cleared by glucuronidation without forming active metabolites. Give thiamine 100 mg IV before any glucose, plus folate, and replace magnesium and potassium."
+        },
+        {
+          "text": "Oxycodone given at a higher scheduled dose",
+          "why": "Opioids do not treat alcohol withdrawal, and his pain is mild. Adding more opioid would only add sedation and slowed breathing once benzodiazepines start."
+        }
+      ],
+      "keyPoint": "Treat alcohol withdrawal with benzodiazepines, ideally symptom-triggered by CIWA-Ar. Prefer long-acting agents unless there is significant liver disease or old age (then lorazepam or oxazepam). Give thiamine to every patient in withdrawal and replace magnesium and potassium.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "POD 2, 1 PM",
+        "text": [
+          "He has received lorazepam 2 mg by mouth twice, at 8 AM and 10 AM. Thiamine 100 mg IV, folic acid and a multivitamin were given, along with magnesium sulfate 4 g IV and potassium chloride 40 mEq by mouth. He ate some lunch. His CIWA-Ar is now 7 and he has stopped asking to leave."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 94,
+          "bp": "142/86",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Repeat electrolytes",
+            "values": {
+              "k": 3.9,
+              "mg": 1.9,
+              "phos": 2.6
+            }
+          }
+        ],
+        "exam": {
+          "general": "Calmer, lying in bed. Mild sweating.",
+          "neuro": "Fine tremor of the outstretched hands, much less than this morning."
+        },
+        "findings": [
+          "tremor",
+          "cast-arm",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following best explains why stopping alcohol produces his symptoms?",
+      "options": [
+        {
+          "text": "Excess GABA-A receptor activity once alcohol has cleared",
+          "why": "It is the opposite. Alcohol boosts GABA-A signaling, and the brain adapts by turning GABA-A function down. When alcohol is gone, inhibition is too weak, not too strong."
+        },
+        {
+          "text": "Unopposed NMDA glutamate activity with reduced GABA-A function",
+          "correct": true,
+          "why": "Alcohol enhances inhibitory GABA-A signaling and blocks excitatory NMDA glutamate receptors. With months of heavy drinking, the brain compensates: fewer or less sensitive GABA-A receptors and more NMDA receptors. Remove alcohol suddenly and the brain is left over-excited, with noradrenergic surges that cause tremor, sweating, fast pulse, high blood pressure, seizures and, at the extreme, delirium. Benzodiazepines work by restoring GABA-A inhibition."
+        },
+        {
+          "text": "Increased dopamine release in the nucleus accumbens",
+          "why": "Dopamine release in the reward pathway explains why alcohol is rewarding and craved. During withdrawal dopamine signaling actually falls; it does not explain tremor or autonomic overactivity."
+        },
+        {
+          "text": "Thiamine deficiency impairing glucose use in the brain",
+          "why": "Thiamine deficiency causes Wernicke encephalopathy (confusion, eye-movement problems, unsteady gait), not the hyperadrenergic picture of withdrawal. He has received thiamine."
+        },
+        {
+          "text": "Depletion of serotonin from the raphe nuclei",
+          "why": "Serotonin changes may affect mood and craving in heavy drinkers, but they do not explain tremor, sweating, seizures or rising blood pressure after stopping."
+        }
+      ],
+      "keyPoint": "Chronic alcohol down-regulates GABA-A and up-regulates NMDA glutamate receptors. Stopping suddenly leaves the brain over-excited, causing tremor, autonomic surge, seizures and delirium.",
+      "reveal": {
+        "time": "13 hours later",
+        "at": "POD 3, 2 AM",
+        "text": [
+          "In the evening his CIWA-Ar scores rose again (12, then 17) and he received lorazepam 2 mg by mouth each time. At 2 AM, about 62 hours after his last drink, the night nurse calls you. He has pulled out one IV and is trying to climb out of bed. He says there are spiders on the wall and keeps picking at the sheets. He thinks he is at his shop and does not know the day.",
+          "The splint is dry and the fingers are warm. A fingerstick glucose is 116 mg/dL. Labs, a urinalysis and a chest X-ray are sent."
+        ],
+        "vitals": {
+          "temp": 38.5,
+          "hr": 138,
+          "bp": "184/104",
+          "rr": 26,
+          "spo2": 96
+        },
+        "exam": {
+          "general": "Agitated, soaked in sweat, trying to get out of bed.",
+          "heent": "Pupils 5 mm, reactive. Eyes move fully when he tracks your finger for a moment; no nystagmus seen.",
+          "cardio": "Tachycardic, regular rhythm.",
+          "pulm": "Clear to auscultation on both sides.",
+          "abdomen": "Soft, not tender.",
+          "skin": "Flushed and wet. No petechiae or rash. IV site clean.",
+          "neuro": "Coarse tremor of the hands and tongue. Moves all limbs. Asterixis cannot be tested.",
+          "mental": "Oriented to person only. Cannot keep attention on a question. Reports seeing insects on the walls and feeling them on his skin."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.8,
+              "cl": 101,
+              "hco3": 22,
+              "bun": 10,
+              "cr": 0.9,
+              "glu": 116,
+              "ca": 8.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 12.8,
+              "plt": 112
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation or effusion. Normal heart size."
+          }
+        ],
+        "findings": [
+          "tremor",
+          "diaphoresis",
+          "flushing",
+          "cast-arm",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-new-confusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following is the most likely cause of his change in condition?",
+      "options": [
+        {
+          "text": "Alcoholic hallucinosis",
+          "why": "Alcoholic hallucinosis usually appears 12-48 hours after the last drink, with mostly visual hallucinations but a clear mind and fairly normal vital signs. He is disoriented, inattentive and has a severe autonomic storm."
+        },
+        {
+          "text": "Fat embolism syndrome",
+          "why": "Fat embolism can cause confusion after a fracture, but it comes with low oxygen and a petechial rash. His oxygen saturation is 96% on room air, his lungs and chest X-ray are clear, and there are no petechiae."
+        },
+        {
+          "text": "Wernicke encephalopathy",
+          "why": "Wernicke encephalopathy causes quiet confusion with eye-movement problems and an unsteady gait, not hallucinations with fever, sweating and a racing pulse. He has also been receiving thiamine. It can coexist with withdrawal, which is why thiamine is given to every heavy drinker."
+        },
+        {
+          "text": "Hepatic encephalopathy",
+          "why": "Hepatic encephalopathy makes patients drowsy and slowed, with asterixis, and is usually triggered by bleeding, infection or constipation in known cirrhosis. It does not cause fever, drenching sweats, hypertension and vivid hallucinations."
+        },
+        {
+          "text": "Delirium tremens",
+          "correct": true,
+          "why": "Delirium tremens starts 48-96 hours after the last drink (his was 62 hours ago) and combines delirium (sudden confusion, poor attention, disorientation), vivid visual and tactile hallucinations, and autonomic overactivity: fever, tachycardia, hypertension, heavy sweating. Risk factors he has include heavy daily drinking for years, moderate withdrawal already, low platelets and low potassium and magnesium. Other causes of fever and confusion were looked for: glucose is normal, the urine and chest X-ray are clean, the wound looks fine and he did not hit his head."
+        }
+      ],
+      "keyPoint": "Delirium tremens = delirium plus hallucinations plus autonomic overactivity (fever, tachycardia, hypertension, sweating), 48-96 hours after the last drink. Hallucinosis has a clear mind and near-normal vitals.",
+      "reveal": {
+        "text": [
+          "The resident agrees. The CIWA-Ar can no longer be scored because he cannot answer questions reliably. The resident asks what to do next."
+        ]
+      }
+    },
+    {
+      "id": "q6-dt-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "alcohol-withdrawal",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous lorazepam in repeated, escalating doses",
+          "correct": true,
+          "why": "Delirium tremens can be fatal (arrhythmias, seizures, aspiration, hyperthermia). Treat in the ICU with IV benzodiazepines given every few minutes, raising the dose until he is calm but rousable; large totals are often needed. Add thiamine, fluids, electrolytes and cardiac monitoring. If very high benzodiazepine doses do not work, add phenobarbital or, with intubation, propofol."
+        },
+        {
+          "text": "Intravenous haloperidol as the only sedative",
+          "why": "Haloperidol calms hallucinations but does not treat the GABA deficit, lowers the seizure threshold and can prolong the QT interval. It is only an add-on once benzodiazepines are running.",
+          "harmful": true
+        },
+        {
+          "text": "Four-point restraints and no sedation until morning",
+          "why": "Restraining a patient in delirium tremens without treating it raises the risk of hyperthermia, muscle breakdown, injury and death. Restraints are a brief bridge while medication takes effect, never the treatment.",
+          "harmful": true
+        },
+        {
+          "text": "Oral chlordiazepoxide on a fixed tapering schedule",
+          "why": "A delirious, agitated patient cannot reliably swallow pills, and oral doses act too slowly to control delirium tremens. A long-acting oral drug would also build up in his damaged liver."
+        },
+        {
+          "text": "Dexmedetomidine infusion as the only treatment",
+          "why": "Dexmedetomidine, an alpha-2 agonist, can calm agitation and autonomic signs, but it does not prevent seizures. It is only an add-on to benzodiazepines or phenobarbital."
+        }
+      ],
+      "keyPoint": "Delirium tremens: ICU, IV benzodiazepines in escalating doses until calm but rousable; phenobarbital or propofol if refractory. Antipsychotics, alpha-2 agonists and restraints are adjuncts only.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "POD 7",
+        "text": [
+          "In the ICU he received IV lorazepam boluses every 10-15 minutes, 24 mg in the first 2 hours, until he was calm and sleeping lightly. He needed falling doses for 2 more days, had no seizures and was never intubated. His delirium cleared on post-operative day 5, and he moved back to the orthopedic floor, where the last lorazepam dose was given yesterday.",
+          "Today he is calm, fully oriented and has no tremor. He remembers little of the ICU. With his daughter at the bedside, he tells you he wants to stop drinking for good and asks whether a medication could help. He meets criteria for a severe alcohol use disorder. Orthopedics plans to discharge him tomorrow with oxycodone for 5 more days of fracture pain."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "132/82",
+          "rr": 14,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.8,
+              "glu": 92,
+              "ca": 9,
+              "tp": 6.9,
+              "alb": 3.5,
+              "ast": 62,
+              "alt": 38,
+              "alp": 104,
+              "tbili": 0.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 2,
+              "phos": 3.2
+            }
+          }
+        ],
+        "exam": {
+          "general": "Calm, sitting up in a chair, talking easily.",
+          "heent": "Pupils equal and reactive.",
+          "skin": "Dry. Spider angiomas on the upper chest.",
+          "neuro": "No tremor. Gait steady with assistance for the splinted arm.",
+          "mental": "Alert, oriented, attentive. No hallucinations."
+        },
+        "findings": [
+          "cast-arm"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-relapse-prevention",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "alcohol-use-disorder",
+      "ask": "Which of the following medications is most appropriate to help him stay abstinent?",
+      "options": [
+        {
+          "text": "Naltrexone by mouth once daily",
+          "why": "Naltrexone is a first-line option and works well, but it is an opioid antagonist. While he still needs oxycodone it would block his pain relief, and it should start only after 7-10 days without opioids. It can be considered once his opioid course ends."
+        },
+        {
+          "text": "Disulfiram by mouth once daily",
+          "why": "Disulfiram makes drinking cause flushing, nausea and palpitations, so it works only for highly motivated people with someone supervising each dose. It can injure the liver and is avoided in liver disease. It is not a first choice."
+        },
+        {
+          "text": "Acamprosate by mouth three times daily",
+          "correct": true,
+          "why": "Acamprosate is a first-line drug that eases the lingering over-excitation and craving after withdrawal, helping people who have already stopped stay stopped. It is cleared unchanged by the kidneys, so his liver disease does not matter, and it does not interact with opioids. His kidney function is normal; the dose is lowered when creatinine clearance is 30-50 mL/min, and it is not used below 30."
+        },
+        {
+          "text": "Chlordiazepoxide by mouth for long-term use",
+          "why": "Benzodiazepines are for withdrawal only. Taken long term they cause dependence, and combined with alcohol or opioids they can stop his breathing.",
+          "harmful": true
+        },
+        {
+          "text": "Buprenorphine-naloxone under the tongue daily",
+          "why": "Buprenorphine treats opioid use disorder, which he does not have. It has no role in alcohol use disorder and would add another opioid."
+        }
+      ],
+      "keyPoint": "Alcohol use disorder: first-line drugs are naltrexone (avoid with opioids or liver failure) and acamprosate (renally cleared; safe in liver disease and with opioids; avoid if CrCl 30 or less). Disulfiram needs strong motivation and supervision.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Discharge",
+        "text": [
+          "He starts acamprosate 666 mg three times a day. You arrange an appointment at the outpatient addiction clinic next week and give him information about mutual-help groups; his daughter will drive him to the first meeting. He will see orthopedics in 10 days, and his primary care doctor will recheck his liver tests and talk about switching to or adding naltrexone once he is off opioids if cravings continue."
+        ],
+        "findings": [
+          "cast-arm"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Doyle to Dr. Hale: a 54-year-old man whose heavy drinking was missed on admission, who developed alcohol withdrawal on post-operative day 2 and delirium tremens on day 3, and who left on acamprosate.",
+    "questions": [
+      {
+        "id": "p1-benzodiazepine-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "benzodiazepines",
+        "lead": "Lorazepam worked for him. If it hadn't, the ICU might have added phenobarbital.",
+        "ask": "Both lorazepam and phenobarbital act on the GABA-A receptor. Which of the following best describes how lorazepam enhances GABA's effect?",
+        "options": [
+          {
+            "text": "It makes the chloride channel stay open longer each time",
+            "why": "Prolonging each opening is how barbiturates such as phenobarbital work."
+          },
+          {
+            "text": "It makes the chloride channel open more often",
+            "correct": true,
+            "why": "Benzodiazepines bind between the alpha and gamma subunits of the GABA-A receptor and increase how often the chloride channel opens when GABA binds. They need GABA to be present, which gives them a ceiling and makes them safer alone in overdose. Flumazenil blocks this binding site."
+          },
+          {
+            "text": "It opens the chloride channel directly without GABA",
+            "why": "At high doses barbiturates can open the channel even without GABA, which is why they are more dangerous in overdose. Benzodiazepines cannot."
+          },
+          {
+            "text": "It blocks NMDA glutamate receptors in the cortex",
+            "why": "NMDA blockade describes ketamine, memantine and part of alcohol's own effect, not benzodiazepines."
+          },
+          {
+            "text": "It blocks the reuptake of GABA from the synapse",
+            "why": "Blocking GABA reuptake is how tiagabine, an antiseizure drug, works."
+          }
+        ],
+        "keyPoint": "Benzodiazepines increase the frequency of GABA-A chloride channel opening; barbiturates increase its duration and, at high doses, open it directly. Flumazenil reverses benzodiazepines."
+      },
+      {
+        "id": "p2-withdrawal-seizure",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "epilepsy",
+        "lead": "He never had a seizure, but many patients in withdrawal do.",
+        "ask": "Suppose that on the night of his surgery, about 16 hours after his last drink, he had a generalized tonic-clonic seizure lasting 1 minute. Fifteen minutes later he is drowsy but answers questions, with no focal weakness. Fingerstick glucose is 102 mg/dL and sodium 136 mEq/L. His head CT that day was normal. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Load intravenous phenytoin to prevent another seizure",
+            "why": "Phenytoin neither prevents nor treats alcohol withdrawal seizures, which come from the loss of GABA-A inhibition rather than an epileptic focus. It adds side effects without benefit."
+          },
+          {
+            "text": "Obtain an EEG before giving any medication",
+            "why": "The cause is clear and treatment should not wait. An EEG is for unexplained seizures or suspected ongoing nonconvulsive seizures, not a typical withdrawal seizure in a patient who is waking up."
+          },
+          {
+            "text": "Give intravenous lorazepam and start withdrawal treatment",
+            "correct": true,
+            "why": "Withdrawal seizures usually occur 6-48 hours after the last drink, are generalized and brief, and often come in a cluster. A seizure means withdrawal is severe and may progress to delirium tremens. A benzodiazepine (IV lorazepam or diazepam) treats the seizure and prevents more, and it should be followed by ongoing benzodiazepine-based withdrawal treatment. Check glucose, sodium and magnesium, and image the head if there is trauma, a first-ever seizure with focal signs, or slow recovery."
+          },
+          {
+            "text": "Perform a lumbar puncture to rule out meningitis",
+            "why": "He has no fever or neck stiffness, and he is recovering as expected after a seizure. A lumbar puncture is for suspected infection, not a typical withdrawal seizure."
+          },
+          {
+            "text": "Observe without medication since he is waking up",
+            "why": "One withdrawal seizure is a warning: more seizures and delirium tremens often follow. He needs benzodiazepine treatment now, not watchful waiting.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Alcohol withdrawal seizures (6-48 hours after the last drink, generalized, brief): treat with a benzodiazepine and continue withdrawal treatment. Phenytoin does not prevent or treat them."
+      },
+      {
+        "id": "p3-hepatic-encephalopathy",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hepatic-encephalopathy",
+        "lead": "Last one: not every confused heavy drinker is in withdrawal.",
+        "ask": "A 58-year-old woman with alcohol-related cirrhosis who has not had a drink in 3 months is brought in for 2 days of increasing sleepiness and confusion. She had black stools yesterday. Temperature is 37.0 C, pulse 92/min and blood pressure 108/66 mm Hg. She is drowsy but rousable, does not know the date, and her hands flap when she holds her wrists extended. She is not sweating or hallucinating. Besides treating the bleeding, which of the following is the most appropriate treatment for her confusion?",
+        "options": [
+          {
+            "text": "Intravenous lorazepam on a symptom-triggered schedule",
+            "why": "She is not in withdrawal: her last drink was 3 months ago and she has no autonomic signs. Benzodiazepines are cleared slowly in cirrhosis and can deepen hepatic encephalopathy into coma.",
+            "harmful": true
+          },
+          {
+            "text": "A strict low-protein diet until she wakes up",
+            "why": "Protein restriction is no longer recommended. Patients with cirrhosis are often malnourished and need normal protein intake."
+          },
+          {
+            "text": "Oral neomycin to reduce gut bacteria",
+            "why": "Neomycin is an older option that can damage the kidneys and hearing. When an antibiotic is added, rifaximin is used, and only on top of lactulose."
+          },
+          {
+            "text": "Lactulose titrated to 2-3 soft stools a day",
+            "correct": true,
+            "why": "This is hepatic encephalopathy: confusion and sleepiness with asterixis in known cirrhosis, triggered by a gastrointestinal bleed (blood in the gut is a large protein load that raises ammonia). Lactulose is broken down by colon bacteria into acids that trap ammonia as ammonium and speed its removal in the stool. Rifaximin is added for recurrences. The trigger must also be treated."
+          },
+          {
+            "text": "Intramuscular haloperidol to control agitation",
+            "why": "She is drowsy, not agitated. Sedating her hides the trend in her mental status and does nothing to lower ammonia."
+          }
+        ],
+        "keyPoint": "Hepatic encephalopathy: drowsy confusion with asterixis in cirrhosis, often after bleeding, infection or constipation. Treat with lactulose (rifaximin added for recurrences) and fix the trigger; avoid benzodiazepines."
+      }
+    ]
+  }
+}

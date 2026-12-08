@@ -1,0 +1,691 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-abruption-01",
+  "status": "draft",
+  "title": "Placental abruption after cocaine use, complicated by DIC",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin 183 (Postpartum hemorrhage, 2017; reaffirmed) and ACOG Practice Bulletin 181 (Prevention of Rh D alloimmunization, 2017)",
+  "topics": [
+    {
+      "topicId": "placental-abruption",
+      "name": "Placental abruption: painful third-trimester bleeding, risk factors (cocaine, smoking, hypertension, trauma), clinical diagnosis and delivery decisions",
+      "level": "step2"
+    },
+    {
+      "topicId": "placenta-previa",
+      "name": "Third-trimester bleeding: locate the placenta by ultrasound before any digital cervical exam",
+      "level": "step2"
+    },
+    {
+      "topicId": "cocaine-intoxication",
+      "name": "Cocaine blocks norepinephrine reuptake: vasoconstriction of the uteroplacental vessels",
+      "level": "step1"
+    },
+    {
+      "topicId": "fetal-heart-rate-tracing",
+      "name": "Category III tracing (absent variability with recurrent late decelerations) needs expedited delivery",
+      "level": "step2"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "DIC from placental tissue factor: low platelets and fibrinogen, long PT/aPTT, high D-dimer, schistocytes",
+      "level": "step1"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "Obstetric DIC: deliver (remove the cause) and replace fibrinogen with cryoprecipitate",
+      "level": "step2"
+    },
+    {
+      "topicId": "rh-alloimmunization",
+      "name": "Rh(D)-negative mother after a large fetomaternal bleed: Kleihauer-Betke test to dose anti-D immune globulin",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-rupture",
+      "name": "Uterine rupture as a lookalike (scarred uterus, loss of station)",
+      "level": "step2"
+    },
+    {
+      "topicId": "vasa-previa",
+      "name": "Vasa previa: painless bleeding at membrane rupture with fetal bradycardia; emergency cesarean",
+      "level": "step2"
+    },
+    {
+      "topicId": "transfusion-reactions",
+      "name": "TRALI vs TACO and other transfusion reactions after massive transfusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "intrauterine-fetal-demise",
+      "name": "Abruption with fetal death: vaginal delivery if the mother is stable",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Tanya Greene",
+    "age": 24,
+    "sex": "F",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Please, something is wrong with the baby. The pain came on all at once and it won't let up, not even for a second.",
+    "afterEncounter": "They let me hold her in the NICU this morning. My mom is bringing my son up to meet her tonight."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 24-year-old woman, gravida 2 para 1, at 34 weeks 1 day by a first-trimester ultrasound, is brought by ambulance to labor and delivery triage at 6 a.m. About an hour ago she felt a sudden, constant pain across her lower abdomen and back, then soaked a pad with dark red blood. She says the baby has moved less since then.",
+      "She stocks shelves on the night shift at a grocery distribution warehouse. After her shift ended at 2 a.m. she went to a friend's apartment. When asked about alcohol or drug use she says she was only there to see friends and changes the subject. She smokes about half a pack of cigarettes a day. She denies falls, blows to the abdomen or recent intercourse.",
+      "Her prenatal care started with a dating ultrasound at 11 weeks; she missed the 20-week anatomy scan and three visits since then, so the location of her placenta has never been documented. Her son was born vaginally 4 years ago without complications. She has had no surgery on her uterus.",
+      "The nurse has placed a large-bore IV, sent blood for testing and started continuous fetal monitoring."
+    ],
+    "exam": {
+      "general": "Restless and sweating, lying on her left side and holding her abdomen.",
+      "heent": "Pupils 6 mm, equal and reactive.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Gravid. Uterus firm and tender everywhere, and it stays tense between contractions.",
+      "obstetric": "Fundal height 34 cm. Small, frequent contractions every 2 minutes. Fetal heart rate baseline 155/min with minimal variability, no accelerations, no decelerations so far.",
+      "pelvic": "About 150 mL of dark red blood with small clots on the pad and perineum. No vaginal examination has been done yet."
+    },
+    "vitals": {
+      "temp": 37.2,
+      "hr": 112,
+      "bp": "132/84",
+      "rr": 20,
+      "spo2": 99,
+      "weight": 74
+    },
+    "findings": [
+      "gravid-abdomen",
+      "fetal-monitor",
+      "diaphoresis",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-locate-placenta",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "placenta-previa",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Digital examination of the cervix",
+          "why": "Never put a finger into the cervix of a bleeding woman after 20 weeks until ultrasound has shown where the placenta is. If the placenta covers the os (previa), a digital exam can tear it and cause sudden heavy bleeding. Her placental location has never been documented.",
+          "harmful": true
+        },
+        {
+          "text": "Transabdominal obstetric ultrasound",
+          "correct": true,
+          "why": "In any bleeding after 20 weeks, ultrasound comes first to find the placenta and rule out previa, and it also checks fetal heart activity, position and size. A careful speculum exam is safe once the placenta is located; a digital exam is safe only once previa is excluded. Ultrasound can also show a clot behind the placenta, but it misses many abruptions."
+        },
+        {
+          "text": "Kleihauer-Betke test",
+          "why": "This measures how much fetal blood has entered the mother's circulation. It is used to dose anti-D immune globulin in Rh(D)-negative women, not to find the cause of bleeding."
+        },
+        {
+          "text": "MRI of the pelvis",
+          "why": "MRI can map the placenta in detail (for example, to look for placenta accreta), but it is slow and has no place in the first evaluation of a woman who is actively bleeding."
+        },
+        {
+          "text": "Oxytocin contraction stress test",
+          "why": "Giving oxytocin to provoke contractions is contraindicated with third-trimester bleeding of unknown cause. She is already contracting every 2 minutes, and stronger contractions could worsen a previa or an abruption.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Bleeding after 20 weeks: ultrasound to locate the placenta before any digital cervical exam.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "20 min",
+        "text": [
+          "Bedside ultrasound is done, followed by a gentle speculum exam, which shows dark blood with clots coming from the cervical os; the cervix looks about 2 cm open, there is no pooling of amniotic fluid and the membranes appear intact, and the vagina and cervix have no lesions. The first blood results are back. Her hemoglobin at 11 weeks was 12.1 g/dL. Fibrinogen normally rises to 350-650 mg/dL in late pregnancy."
+        ],
+        "tests": [
+          {
+            "id": "us-ob",
+            "result": "Single live fetus, head down, estimated weight 2,250 g, consistent with 34 weeks. Placenta on the upper posterior wall, its lower edge more than 5 cm from the internal cervical os. An irregular 5 x 3 cm area of mixed echoes behind the lower edge of the placenta. Normal amniotic fluid. Fetal heart rate 150/min."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "hgb": 10.4,
+              "hct": 31,
+              "plt": 162
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.8,
+              "inr": 1,
+              "ptt": 30,
+              "fibrinogen": 260
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) negative",
+              "ab-screen": "Negative"
+            }
+          },
+          {
+            "title": "Urine drug screen",
+            "values": {
+              "uds": "Positive for cocaine metabolite (benzoylecgonine). Negative for other drugs tested."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "placental-abruption",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Bloody show with preterm labor",
+          "why": "Bloody show is a small amount of blood-streaked mucus as the cervix starts to open. It does not explain constant severe pain, a uterus that stays tense between contractions, 150 mL of dark blood with clots and a fast maternal heart rate."
+        },
+        {
+          "text": "Placenta previa",
+          "why": "Previa causes painless, bright red bleeding with a soft, non-tender uterus. Her ultrasound shows the placenta high on the posterior wall, well away from the os."
+        },
+        {
+          "text": "Uterine rupture",
+          "why": "Rupture happens almost only in a scarred uterus (previous cesarean or myomectomy), usually during labor, with loss of fetal station, fetal parts easily felt through the abdomen and contractions that stop. Her uterus has never had surgery and her fetus is still in the uterus."
+        },
+        {
+          "text": "Placental abruption",
+          "correct": true,
+          "why": "Abruption is the early separation of a normally placed placenta from the uterine wall. Typical signs are sudden constant abdominal or back pain, dark vaginal bleeding, a firm tender uterus with small frequent contractions, and fetal heart rate changes. Her risk factors are cocaine use and smoking (the most common risk factor overall is hypertension, including preeclampsia; others are abdominal trauma and a previous abruption). It is a clinical diagnosis: ultrasound misses many abruptions, so a normal scan does not rule it out. Bleeding can be trapped behind the placenta, so the blood on the pad often underestimates the loss; her hemoglobin has already fallen from 12.1 to 10.4."
+        },
+        {
+          "text": "Vasa previa",
+          "why": "In vasa previa, fetal vessels run through the membranes over the cervix. It bleeds painlessly when the membranes rupture, with sudden fetal bradycardia while the mother stays stable. Her membranes are intact and she has severe pain."
+        }
+      ],
+      "keyPoint": "Painful third-trimester bleeding with a firm, tender uterus = abruption until proven otherwise; painless bleeding with a soft uterus = previa. Abruption is a clinical diagnosis.",
+      "reveal": {
+        "text": [
+          "She is admitted to labor and delivery. A second large-bore IV is placed and 2 units of O, Rh(D)-negative red cells are crossmatched. When the results are explained, she says quietly that she smoked crack cocaine with friends between 3 and 5 a.m., for the first time since she found out she was pregnant."
+        ],
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor",
+          "diaphoresis",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-cocaine-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "cocaine-intoxication",
+      "ask": "Which of the following best explains how cocaine contributes to this complication?",
+      "options": [
+        {
+          "text": "Blocks reuptake of norepinephrine into presynaptic nerve terminals",
+          "correct": true,
+          "why": "Cocaine blocks the transporters that pump norepinephrine, dopamine and serotonin back into the nerve terminal. Norepinephrine builds up at alpha-1 receptors on vascular smooth muscle, causing intense vasoconstriction and sudden surges in blood pressure. The spiral arteries feeding the placenta clamp down, the decidua becomes ischemic and its vessels tear, and blood collects between the placenta and the uterine wall, pushing them apart. (For the same reason, cocaine-related hypertension or chest pain is treated first with benzodiazepines, and a beta-blocker alone is avoided because it leaves alpha-1 stimulation unopposed.)"
+        },
+        {
+          "text": "Inhibits monoamine oxidase in sympathetic nerve terminals",
+          "why": "This is how MAO inhibitors such as phenelzine raise monoamine levels. Cocaine does not block the enzyme; it blocks the reuptake transporters."
+        },
+        {
+          "text": "Releases norepinephrine from storage vesicles into the synapse",
+          "why": "This is how amphetamines work: they reverse the transporters and push stored norepinephrine out. Cocaine leaves release alone and stops reuptake."
+        },
+        {
+          "text": "Blocks voltage-gated sodium channels in the myometrium",
+          "why": "Sodium channel blockade is cocaine's local anesthetic action. It acts on nerves, does not separate the placenta, and would if anything relax tissue rather than cause bleeding."
+        },
+        {
+          "text": "Directly stimulates oxytocin receptors on the myometrium",
+          "why": "Cocaine does not act on oxytocin receptors. Her frequent contractions are caused by blood irritating the uterine muscle, not by a direct drug effect on the receptor."
+        }
+      ],
+      "keyPoint": "Cocaine blocks reuptake of norepinephrine, dopamine and serotonin. The excess norepinephrine constricts the uteroplacental vessels and spikes blood pressure, which can tear the placenta away from the uterine wall.",
+      "reveal": {
+        "time": "25 minutes later",
+        "at": "45 min",
+        "text": [
+          "Her pain is worse and she is now pale. The uterus is hard as wood and does not relax between contractions. Bleeding has continued, and blood is oozing around both IV sites. The fetal monitor has changed, and repeat blood results are back."
+        ],
+        "vitals": {
+          "hr": 128,
+          "bp": "94/56",
+          "rr": 24
+        },
+        "exam": {
+          "abdomen": "Uterus rigid and very tender, with no relaxation between contractions.",
+          "obstetric": "Fetal heart rate baseline 165/min with absent variability. A late deceleration follows every contraction for the past 20 minutes.",
+          "pelvic": "Another 250 mL of dark blood with clots.",
+          "skin": "Oozing of blood around both IV sites."
+        },
+        "tests": [
+          {
+            "id": "nst",
+            "name": "Continuous fetal heart rate tracing",
+            "result": "Baseline 165/min, absent variability, no accelerations. Recurrent late decelerations with every contraction (contractions every 2 minutes). Category III."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 8.6,
+              "hct": 26,
+              "plt": 104
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 15.8,
+              "inr": 1.4,
+              "ptt": 38,
+              "fibrinogen": 150,
+              "ddimer": 6800
+            }
+          }
+        ],
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor",
+          "diaphoresis",
+          "pallor",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-delivery",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "placental-abruption",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Betamethasone and delay of delivery for 48 hours",
+          "why": "Corticosteroids help fetal lungs, but they must never delay delivery when the mother is unstable or the fetal tracing is Category III. Late-preterm steroids (34-36 weeks) are only given when they do not delay an indicated delivery. Waiting 48 hours here risks fetal death and worsening maternal hemorrhage and coagulopathy.",
+          "harmful": true
+        },
+        {
+          "text": "Nifedipine to stop the contractions",
+          "why": "Tocolysis is not used at 34 weeks or later, and it is contraindicated in abruption with maternal instability or fetal compromise. It does not stop the placenta separating, and it can lower her blood pressure further.",
+          "harmful": true
+        },
+        {
+          "text": "Amniotomy and oxytocin for vaginal delivery",
+          "why": "Vaginal delivery is reasonable in abruption when the mother is stable and the fetal tracing is reassuring. Her cervix is only 2 cm open, so labor would take hours that this fetus does not have, and she is bleeding into shock."
+        },
+        {
+          "text": "Intrauterine resuscitation and repeat assessment in 1 hour",
+          "why": "Turning her on her side, giving fluids and stopping any oxytocin are reasonable while preparing, but a Category III tracing that does not improve quickly needs delivery, not an hour of waiting. The cause here, a separating placenta, will not correct itself.",
+          "harmful": true
+        },
+        {
+          "text": "Emergency cesarean delivery with blood product resuscitation",
+          "correct": true,
+          "why": "She has a live, viable fetus with a Category III tracing (absent variability with recurrent late decelerations), a worsening maternal blood pressure and a developing coagulopathy. Delivery is the treatment for the abruption and also removes the cause of the coagulopathy. Cesarean is the fastest route here; blood products are given at the same time. Neuraxial anesthesia is avoided when platelets and clotting are falling, so general anesthesia is usually used."
+        }
+      ],
+      "keyPoint": "Abruption with a live fetus and a Category III tracing or an unstable mother: emergency cesarean while resuscitating. Stable mother and reassuring tracing at 34 weeks or later: deliver, and vaginal delivery is reasonable. No tocolysis.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "OR",
+        "text": [
+          "Under general anesthesia, a baby girl weighing 2,300 g is delivered by cesarean within 2 minutes of the skin incision, 15 minutes after the decision to operate. Her Apgar scores are 3 and 7, and she goes to the neonatal intensive care unit on CPAP. About 900 mL of dark clot is removed from behind the placenta, which has separated from half of its surface. The uterus has patchy blue-purple bruising of its wall (Couvelaire uterus) but contracts well after uterotonics.",
+          "The massive transfusion protocol was activated when the decision to operate was made; before and during surgery she has received 1 liter of crystalloid, 2 units of O, Rh(D)-negative red cells and 2 units of plasma. While the incision is being closed, blood keeps oozing from the wound edges, the needle holes and the IV sites. Estimated total blood loss is 1,800 mL. Repeat results arrive."
+        ],
+        "vitals": {
+          "hr": 124,
+          "bp": "92/54",
+          "rr": 14,
+          "spo2": 100,
+          "o2": "Ventilator, FiO2 40%"
+        },
+        "exam": {
+          "general": "Intubated and sedated.",
+          "abdomen": "Lower transverse incision; diffuse oozing from the wound edges and needle holes.",
+          "obstetric": "Uterus firm after delivery.",
+          "skin": "Oozing from all IV sites."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 7.2,
+              "hct": 22,
+              "plt": 78
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 18.6,
+              "inr": 1.7,
+              "ptt": 46,
+              "fibrinogen": 95,
+              "ddimer": 12400
+            }
+          },
+          {
+            "title": "Peripheral smear",
+            "values": {
+              "smear": "Scattered schistocytes. Platelets decreased."
+            }
+          }
+        ],
+        "findings": [
+          "endotracheal-tube",
+          "pallor",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-dic-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "disseminated-intravascular-coagulation",
+      "ask": "Which of the following best explains her bleeding?",
+      "options": [
+        {
+          "text": "Dilution of clotting factors and platelets by fluids and red cells",
+          "why": "Dilution matters after very large volumes, but she has had only 1 liter of crystalloid, 2 units of red cells and 2 units of plasma, and her clotting tests were already worsening before any transfusion. Dilution also does not raise D-dimer or create schistocytes."
+        },
+        {
+          "text": "Antibody-mediated destruction of platelets",
+          "why": "Immune thrombocytopenia lowers platelets alone. PT, aPTT and fibrinogen stay normal. She has low fibrinogen, long clotting times and a very high D-dimer."
+        },
+        {
+          "text": "Release of placental tissue factor activating coagulation throughout the circulation",
+          "correct": true,
+          "why": "This is disseminated intravascular coagulation. The damaged placenta and decidua release large amounts of tissue factor into the mother's blood, switching on the extrinsic pathway everywhere at once. Small clots form throughout the vessels and use up platelets, fibrinogen and clotting factors (low platelets and fibrinogen, long PT and aPTT). Fibrinolysis breaks the clots down (high D-dimer), and red cells shear on fibrin strands (schistocytes). With nothing left to clot with, she oozes from every wound."
+        },
+        {
+          "text": "Deficiency of the von Willebrand factor-cleaving protease (ADAMTS13)",
+          "why": "This is thrombotic thrombocytopenic purpura: low platelets and schistocytes, but PT, aPTT and fibrinogen are normal because the clotting cascade is not consumed."
+        },
+        {
+          "text": "Deficiency of vitamin K-dependent clotting factors",
+          "why": "Vitamin K deficiency lengthens the PT first, with normal platelets, normal fibrinogen and no rise in D-dimer. It develops over days, not within an hour."
+        }
+      ],
+      "keyPoint": "Abruption is a classic cause of DIC: placental tissue factor triggers widespread clotting that consumes platelets and fibrinogen (low), lengthens PT and aPTT, raises D-dimer and can produce schistocytes.",
+      "reveal": {
+        "text": [
+          "The obstetrician holds pressure on the oozing edges. Two more units of red cells and 2 more units of plasma are running. The anesthesiologist reviews the latest results and asks what else should be given."
+        ]
+      }
+    },
+    {
+      "id": "q6-cryoprecipitate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "disseminated-intravascular-coagulation",
+      "ask": "In addition to red cells and fresh frozen plasma, which of the following is most appropriate to give now?",
+      "options": [
+        {
+          "text": "Heparin infusion",
+          "why": "Heparin is used in a few chronic, clot-dominant forms of DIC (for example with some cancers). In a woman who is actively bleeding with a fibrinogen of 95 mg/dL, it would make the bleeding worse.",
+          "harmful": true
+        },
+        {
+          "text": "Cryoprecipitate",
+          "correct": true,
+          "why": "Cryoprecipitate is a concentrated source of fibrinogen (with factor VIII, von Willebrand factor and factor XIII). Fresh frozen plasma alone contains too little fibrinogen per volume to raise a level of 95 mg/dL quickly. In obstetric hemorrhage, a fibrinogen under 200 mg/dL predicts severe bleeding; aim to keep it above about 150-200. A 10-unit dose raises an adult's fibrinogen by roughly 70-100 mg/dL; fibrinogen concentrate is an alternative. Tranexamic acid (1 g IV within 3 hours of the start of bleeding) is a reasonable add-on in obstetric hemorrhage, but it does not replace the fibrinogen she has used up. Platelets are added if the count falls below about 50,000 with bleeding."
+        },
+        {
+          "text": "Intravenous vitamin K",
+          "why": "Vitamin K helps the liver make new factors II, VII, IX and X over many hours. Her problem is consumption, not lack of vitamin K, and it does nothing for fibrinogen."
+        },
+        {
+          "text": "Desmopressin",
+          "why": "Desmopressin releases stored von Willebrand factor and factor VIII. It is used for mild von Willebrand disease, mild hemophilia A and uremic bleeding. It does not replace fibrinogen."
+        },
+        {
+          "text": "Protamine sulfate",
+          "why": "Protamine reverses heparin. She has not received heparin, so there is nothing to reverse."
+        }
+      ],
+      "keyPoint": "DIC treatment = remove the cause (here, delivery) and replace what was used up: cryoprecipitate (or fibrinogen concentrate) for low fibrinogen, plasma for long PT/aPTT, platelets if under about 50,000 with bleeding.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Post-op",
+        "text": [
+          "She received 10 units of cryoprecipitate, and in total 6 units of red cells (all Rh(D) negative) and 4 units of plasma. The oozing stopped, the incision was closed and she was extubated in the recovery room. She is now in the obstetric intensive care unit. Her daughter, in the NICU, is breathing comfortably on CPAP; her blood type is O, Rh(D) positive."
+        ],
+        "vitals": {
+          "hr": 98,
+          "bp": "112/68",
+          "rr": 16,
+          "spo2": 98,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Awake, tired, answering questions.",
+          "abdomen": "Dressing dry. Uterus firm, 2 cm below the umbilicus.",
+          "skin": "No further oozing from IV sites."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 9.1,
+              "hct": 27,
+              "plt": 72
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 14.2,
+              "inr": 1.2,
+              "ptt": 34,
+              "fibrinogen": 210
+            }
+          }
+        ],
+        "findings": [
+          "nasal-cannula",
+          "pallor",
+          "iv-bag",
+          "foley-catheter",
+          "abdominal-dressing"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-anti-d",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "rh-alloimmunization",
+      "ask": "Which of the following is the most appropriate next step to prevent Rh(D) alloimmunization?",
+      "options": [
+        {
+          "text": "Give anti-D immune globulin to the newborn",
+          "why": "Anti-D protects the mother by clearing fetal Rh(D)-positive cells from her blood before her immune system reacts to them. Giving it to the baby would coat and destroy the baby's own red cells.",
+          "harmful": true
+        },
+        {
+          "text": "No treatment, because her admission antibody screen was negative",
+          "why": "A negative screen means she has not yet made anti-D, which is exactly why she still needs prevention. Once she makes her own anti-D, it is too late to prevent it."
+        },
+        {
+          "text": "Anti-D immune globulin at 28 weeks of her next pregnancy only",
+          "why": "Routine 28-week anti-D is part of every Rh(D)-negative pregnancy, but sensitization from this delivery has to be prevented now, within 72 hours."
+        },
+        {
+          "text": "Kleihauer-Betke test, then anti-D immune globulin dosed to the result",
+          "correct": true,
+          "why": "Her baby is Rh(D) positive, and abruption plus cesarean delivery can push a large volume of fetal blood into her circulation. A standard 300 mcg dose covers about 30 mL of fetal whole blood. After delivery, a screening test (rosette) is done and, if positive or in a high-risk event like this, the fetal bleed is measured with a Kleihauer-Betke test or flow cytometry, and the dose is increased to match. Give it within 72 hours."
+        },
+        {
+          "text": "A single 300 mcg dose of anti-D immune globulin without further testing",
+          "why": "A single 300 mcg dose is standard after an uncomplicated delivery, but it covers only about 30 mL of fetal whole blood. Abruption and cesarean delivery can cause a much larger fetomaternal bleed, so the bleed has to be measured; giving one dose and stopping there can leave her sensitized."
+        }
+      ],
+      "keyPoint": "Rh(D)-negative mother, Rh(D)-positive baby: anti-D immune globulin within 72 hours. After high-risk events such as abruption, measure the fetomaternal bleed (Kleihauer-Betke or flow cytometry) to dose it; 300 mcg covers about 30 mL of fetal blood.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Her Kleihauer-Betke test showed fetal cells making up about 0.8% of her red cells, an estimated 40 mL of fetal blood, so she received two 300 mcg doses of anti-D immune globulin within 72 hours of delivery.",
+          "She is now on the postpartum floor, walking and eating. Her daughter is off CPAP and feeding from a bottle. A social worker and an addiction medicine physician met with her; she accepted a referral to an outpatient treatment program and help quitting smoking, and she chose a contraceptive implant before discharge."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 86,
+          "bp": "116/72",
+          "rr": 14,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 8.8,
+              "hct": 26,
+              "plt": 124
+            }
+          },
+          {
+            "title": "Kleihauer-Betke",
+            "values": {
+              "kleihauer": "Fetal red cells 0.8% of maternal red cells (about 40 mL of fetal whole blood)"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Greene's case to the attending obstetrician: her presentation, the diagnosis, the emergency cesarean and how her coagulopathy was treated.",
+    "questions": [
+      {
+        "id": "p1-vasa-previa",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vasa-previa",
+        "lead": "Let's compare her with a different kind of third-trimester bleeding.",
+        "ask": "A 33-year-old woman at 39 weeks whose pregnancy was conceived by in vitro fertilization is in labor at 5 cm. Her 20-week scan showed a low-lying placenta that later moved up. Moments after her membranes rupture, there is a gush of bright red fluid. She has no pain beyond her contractions and her vital signs are normal, but the fetal heart rate falls from 140/min to 70/min and stays there. Which of the following is the most likely source of the bleeding?",
+        "options": [
+          {
+            "text": "Separation of a normally placed placenta",
+            "why": "Abruption causes constant pain with a firm, tender uterus, and the bleeding is maternal. Her bleeding started exactly when the membranes ruptured, without pain."
+          },
+          {
+            "text": "Placenta covering the internal cervical os",
+            "why": "Her placenta moved away from the cervix as the uterus grew. Previa bleeds from the mother, and the mother would become unstable before the fetus."
+          },
+          {
+            "text": "Fetal vessels running through the membranes over the cervix",
+            "correct": true,
+            "why": "This is vasa previa: unprotected fetal vessels cross the membranes over the os, often with a velamentous cord insertion or a succenturiate lobe. Risk factors include IVF and a low-lying placenta earlier in pregnancy. When the membranes rupture, the vessels tear and the fetus bleeds. The mother is stable, but a term fetus has only about 300 mL of blood, so the heart rate drops quickly. Treatment is emergency cesarean; if found on prenatal ultrasound, planned cesarean at about 34-37 weeks before labor."
+          },
+          {
+            "text": "Tear through an old uterine scar",
+            "why": "Uterine rupture needs a scarred uterus and usually causes pain, loss of fetal station and maternal instability. She has had no uterine surgery."
+          },
+          {
+            "text": "Inflamed glandular tissue on the cervix",
+            "why": "Cervical ectropion can cause light spotting, often after intercourse. It does not cause a sudden gush at membrane rupture with fetal bradycardia."
+          }
+        ],
+        "keyPoint": "Painless bleeding at membrane rupture with sudden fetal bradycardia and a stable mother = vasa previa (fetal blood loss). Emergency cesarean."
+      },
+      {
+        "id": "p2-trali",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "transfusion-reactions",
+        "lead": "She received a lot of blood products. Suppose one of them had caused trouble.",
+        "ask": "Suppose that 2 hours after her plasma and cryoprecipitate, she had become short of breath with SpO2 84% on room air, temperature 38.2 C and blood pressure 90/56. A chest x-ray shows new bilateral infiltrates. Her jugular veins are not distended, her BNP is normal and a bedside echocardiogram shows normal heart function. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Transfusion-related acute lung injury",
+            "correct": true,
+            "why": "TRALI is noncardiogenic pulmonary edema within 6 hours of a transfusion. Antibodies in the donor product (against the recipient's HLA or neutrophil antigens) often from donors who were pregnant several times, activate her neutrophils in the lung capillaries, which then leak. It is most often linked to plasma-rich products such as plasma and platelets. Fever and low blood pressure fit; normal filling pressures and heart function separate it from overload. Treatment is supportive (oxygen, ventilation if needed); diuretics do not help. Stop the transfusion and report it to the blood bank."
+          },
+          {
+            "text": "Transfusion-associated circulatory overload",
+            "why": "TACO is fluid overload: high blood pressure, distended neck veins, raised BNP and a response to diuretics. Her neck veins are flat, BNP normal and blood pressure low."
+          },
+          {
+            "text": "Acute hemolytic transfusion reaction",
+            "why": "ABO-mismatched red cells cause fever, flank pain, red-brown urine, low blood pressure and DIC within minutes. Lung infiltrates with severe hypoxemia are not the main feature."
+          },
+          {
+            "text": "Anaphylactic transfusion reaction",
+            "why": "Anaphylaxis (for example, in IgA deficiency) starts within minutes with hives, wheezing, swelling and low blood pressure, usually without fever. It does not cause bilateral infiltrates hours later."
+          },
+          {
+            "text": "Febrile nonhemolytic transfusion reaction",
+            "why": "Cytokines from donor white cells cause fever and chills, but not hypoxemia or lung infiltrates. It is the most common reaction and is benign."
+          }
+        ],
+        "keyPoint": "Hypoxemia with bilateral infiltrates within 6 hours of transfusion: TRALI if neck veins, BNP and heart function are normal (often fever, low BP); TACO if volume overloaded (high BP, high BNP, responds to diuretics)."
+      },
+      {
+        "id": "p3-fetal-demise",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "intrauterine-fetal-demise",
+        "lead": "Last one: a different ending to the same story.",
+        "ask": "Suppose that on arrival, ultrasound had shown no fetal heart activity. Her blood pressure was 118/74, heart rate 96/min, hemoglobin 10.6 g/dL, platelets 140,000/uL and fibrinogen 190 mg/dL, and her cervix was 4 cm dilated. Which of the following is the most appropriate plan for delivery?",
+        "options": [
+          {
+            "text": "Immediate cesarean delivery",
+            "why": "Once the fetus has died, there is no fetal reason to operate. Surgery adds bleeding in a woman at high risk of coagulopathy. Cesarean is kept for maternal instability or the usual obstetric reasons."
+          },
+          {
+            "text": "Expectant management in hospital until spontaneous labor",
+            "why": "Abruption with fetal death usually means a large separation and a high risk of DIC, which grows the longer the placenta stays in. Waiting for labor to start on its own is not appropriate; she should be delivered promptly."
+          },
+          {
+            "text": "Nifedipine tocolysis and observation",
+            "why": "There is no reason to delay delivery. Tocolysis is contraindicated in abruption and the fetus has already died."
+          },
+          {
+            "text": "Heparin infusion to prevent DIC before delivery",
+            "why": "Heparin would worsen bleeding in a woman with an active abruption and a low fibrinogen. The way to stop the DIC is to deliver the placenta."
+          },
+          {
+            "text": "Amniotomy and oxytocin for vaginal delivery",
+            "correct": true,
+            "why": "With fetal death and a stable mother, vaginal delivery is preferred. It avoids a surgical wound in a woman whose clotting may fail, and labor after abruption often moves quickly. Monitor her vital signs, blood count and fibrinogen closely and replace blood products as needed; switch to cesarean only if she becomes unstable."
+          }
+        ],
+        "keyPoint": "Abruption with fetal death and a stable mother: prompt vaginal delivery, watching for DIC. Cesarean only for maternal instability or other obstetric reasons."
+      }
+    ]
+  }
+}

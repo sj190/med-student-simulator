@@ -1,0 +1,643 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-t2dm-01",
+  "status": "draft",
+  "title": "New type 2 diabetes in an auto shop owner: diagnosis, first drugs and early kidney disease",
+  "rotation": "fm",
+  "guideline": "ADA Standards of Care in Diabetes (2026); KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease",
+  "topics": [
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Diagnostic criteria for diabetes; fingerstick meters are not for diagnosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Type 2 diabetes vs LADA, MODY and secondary diabetes",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "First drug: metformin with lifestyle changes; when to start with insulin",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Complication screening at diagnosis: eye exam, UACR and eGFR, foot exam",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-nephropathy",
+      "name": "Confirming albuminuria: 2 of 3 samples over 3-6 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-nephropathy",
+      "name": "ACE inhibitor or ARB for albuminuria; SGLT2 inhibitor for diabetic kidney disease; no dual RAAS blockade",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-nephropathy",
+      "name": "How ACE inhibitors and SGLT2 inhibitors lower pressure inside the glomerulus",
+      "level": "step1"
+    },
+    {
+      "topicId": "metformin",
+      "name": "Metformin: lowers hepatic glucose production; GI effects, B12 deficiency, lactic acidosis",
+      "level": "step1"
+    },
+    {
+      "topicId": "vitamin-b12-deficiency",
+      "name": "B12 deficiency from long-term metformin as a lookalike of diabetic neuropathy",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-retinopathy",
+      "name": "Nonproliferative vs proliferative diabetic retinopathy and its lookalikes",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Arturo Ramirez",
+    "age": 54,
+    "sex": "M",
+    "weightKg": 104,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My wife made this appointment. I'm up three times a night to use the bathroom and thirsty all day at the shop. My mother had sugar problems, so she's worried.",
+    "afterEncounter": "I switched the sodas for water and I walk after dinner now. I bring my numbers to every visit."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 54-year-old man comes to the family medicine clinic because of 3 months of increased thirst and urination. He wakes up 3 times a night to urinate and keeps a large jug of water at the auto repair shop he owns, where he works 10-hour days, six days a week. By late afternoon the work orders look blurrier than they do in the morning. His weight has been stable. He has had no abdominal pain, vomiting, numbness in the feet, chest pain or leg pain when walking.",
+      "Two years ago an urgent care clinic found high blood pressure and started amlodipine 5 mg daily, which he takes every morning. He has not had a checkup since. Most days he drinks 3-4 regular sodas and a large sweetened coffee, and he buys lunch from a food truck near the shop. He has never smoked and has 1-2 beers on Sundays. His mother had diabetes and was on dialysis in her 60s; his older brother takes pills for diabetes.",
+      "He is 175 cm tall and weighs 104 kg (BMI 34). A fingerstick glucose in clinic, about 2 hours after lunch, is 251 mg/dL."
+    ],
+    "exam": {
+      "general": "Heavyset man in a grease-stained work shirt, in no distress.",
+      "heent": "Undilated fundi: limited view, no hemorrhages seen. Moist mucous membranes. Thyroid not enlarged.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Obese, soft, not tender. Waist circumference 112 cm.",
+      "skin": "Velvety, darkened, thickened skin on the back of the neck and in both armpits. Several skin tags on the neck. No striae or bruising.",
+      "neuro": "10-g monofilament felt at every site tested on both feet. Vibration with a 128-Hz tuning fork normal at both big toes. Ankle reflexes 2+ and equal.",
+      "extremities": "Dorsalis pedis and posterior tibial pulses 2+ on both sides. No ulcers, calluses or nail changes. No edema."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 78,
+      "bp": "128/78",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 104
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 251
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-confirm-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate next step to establish the diagnosis?",
+      "options": [
+        {
+          "text": "Fasting C-peptide and insulin levels",
+          "why": "C-peptide shows how much insulin the pancreas still makes. It can help when the type of diabetes is unclear, but it does not establish whether he has diabetes, and his picture already fits type 2."
+        },
+        {
+          "text": "Hemoglobin A1c and plasma glucose",
+          "correct": true,
+          "why": "Fingerstick meters are made for monitoring, not for diagnosis. A laboratory plasma glucose of 200 mg/dL or more with classic symptoms (thirst, frequent urination) is diagnostic by itself. An A1c drawn from the same sample confirms it if it is 6.5% or more, and it is the baseline used to set his treatment goal. When two different tests from one sample are both above their cutoffs, no repeat sample is needed."
+        },
+        {
+          "text": "GAD65 and islet cell autoantibodies",
+          "why": "Autoantibodies are checked when type 1 diabetes or latent autoimmune diabetes is suspected: a lean patient, rapid weight loss, ketosis or other autoimmune disease. They do not confirm diabetes itself, and his features point to type 2."
+        },
+        {
+          "text": "Two-hour oral glucose tolerance test",
+          "why": "A 2-hour value of 200 mg/dL or more is diagnostic, but the test needs an overnight fast and a 2-hour visit. It is used mainly in pregnancy and when other results are borderline. With classic symptoms and a glucose this high, simpler tests answer the question today."
+        },
+        {
+          "text": "Repeat fingerstick glucose in 3 months",
+          "why": "A meter reading cannot make the diagnosis no matter when it is taken, and waiting 3 months leaves a symptomatic patient untreated."
+        }
+      ],
+      "keyPoint": "Diagnose diabetes with laboratory tests, not a fingerstick: A1c 6.5% or more, fasting glucose 126 or more, 2-hour glucose tolerance value 200 or more, or a random glucose 200 or more with classic symptoms. Without classic symptoms, two abnormal results are needed (two tests on one sample or the same test on two samples).",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "He comes back to go over his results. The A1c and the plasma glucose were drawn from the same blood sample at his first visit, about 3 hours after lunch. A urine sample was collected at that visit too."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel (not fasting)",
+            "values": {
+              "na": 137,
+              "k": 4.4,
+              "cl": 101,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 1,
+              "glu": 236,
+              "ca": 9.4,
+              "tp": 7.3,
+              "alb": 4.3,
+              "ast": 31,
+              "alt": 44,
+              "alp": 82,
+              "tbili": 0.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Diabetes and kidney screening",
+            "values": {
+              "a1c": 8.2,
+              "egfr": 89,
+              "uacr": 86
+            }
+          },
+          {
+            "title": "Lipid panel",
+            "values": {
+              "chol": 212,
+              "ldl": 124,
+              "hdl": 36,
+              "tg": 260
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-glucose": "2+",
+              "ua-protein": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Prediabetes",
+          "why": "Prediabetes is an A1c of 5.7-6.4% or a fasting glucose of 100-125 mg/dL. His A1c of 8.2% and plasma glucose of 236 with symptoms are well into the diabetes range."
+        },
+        {
+          "text": "Latent autoimmune diabetes in adults",
+          "why": "This is slowly developing autoimmune (type 1-like) diabetes in adults. Patients are usually lean, have positive GAD antibodies and need insulin within months to a few years. His obesity, acanthosis nigricans and high triglycerides with low HDL point to insulin resistance instead."
+        },
+        {
+          "text": "Maturity-onset diabetes of the young",
+          "why": "This single-gene, autosomal dominant diabetes usually starts before age 25-35 in lean people, with diabetes in each generation. A family history of diabetes is common in type 2 as well, and his age and body type fit type 2."
+        },
+        {
+          "text": "Type 2 diabetes mellitus",
+          "correct": true,
+          "why": "Both tests from one sample are above the cutoffs (A1c 6.5% or more, glucose 200 or more with symptoms), so the diagnosis is confirmed. Everything fits type 2: age over 35, obesity with a large waist, acanthosis nigricans and skin tags (signs of insulin resistance), hypertension, high triglycerides with low HDL, a strong family history and no ketones. The problem is insulin resistance with high insulin levels at first, followed by beta cells that can no longer keep up."
+        },
+        {
+          "text": "Cushing syndrome",
+          "why": "Cushing syndrome can cause diabetes, but it comes with purple striae, easy bruising, proximal muscle weakness and a round face. He has none of these, so screening for it is not needed."
+        }
+      ],
+      "keyPoint": "Type 2 diabetes: an adult with obesity, signs of insulin resistance (acanthosis nigricans), family history and no ketosis. Consider LADA or MODY when the patient is lean, young or does not fit the usual picture.",
+      "reveal": {
+        "text": [
+          "You explain the diagnosis to Mr. Ramirez. He says he can cut out the sodas and walk after dinner, but asks whether he also needs medicine. His A1c goal is under 7%."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "In addition to diet, exercise and weight-loss counseling, which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Start metformin",
+          "correct": true,
+          "why": "Metformin is the usual first drug for type 2 diabetes with adequate kidney function (his eGFR is 89). It lowers A1c by about 1-1.5%, does not cause hypoglycemia on its own, does not cause weight gain and is inexpensive. Start 500 mg with the evening meal and increase weekly toward 1000 mg twice daily to limit nausea and diarrhea; the extended-release form helps if stomach upset persists. Do not start it if eGFR is 30-45, and do not use it if eGFR is under 30. If he had heart disease, heart failure or kidney disease, an SGLT2 inhibitor or GLP-1 receptor agonist would be added for organ protection. With a BMI of 34, a GLP-1 receptor agonist (or tirzepatide) is also a reasonable early addition when weight loss is a priority."
+        },
+        {
+          "text": "Start glipizide",
+          "why": "Sulfonylureas lower glucose well and are cheap, but they cause hypoglycemia and weight gain and do not protect the heart or kidneys. They are not the preferred first drug."
+        },
+        {
+          "text": "Start pioglitazone",
+          "why": "Pioglitazone improves insulin sensitivity but causes weight gain, fluid retention and fractures, and it can worsen heart failure. It is a later add-on for selected patients, not the first drug."
+        },
+        {
+          "text": "Start insulin glargine",
+          "why": "Starting with insulin is for an A1c over 10%, glucose of 300 mg/dL or more, or signs of insulin deficiency such as weight loss or ketosis. His A1c is 8.2%, his weight is stable and he has no ketones."
+        },
+        {
+          "text": "No drug for now; recheck A1c in 3 months",
+          "why": "Lifestyle changes are essential, but with an A1c of 8.2% they are unlikely to reach the goal alone. Starting metformin at diagnosis along with lifestyle changes is recommended."
+        }
+      ],
+      "keyPoint": "Start metformin with lifestyle changes when type 2 diabetes is diagnosed. Start with insulin when A1c is over 10%, glucose is 300 or more, or there is weight loss or ketosis; add an SGLT2 inhibitor or GLP-1 receptor agonist when there is heart disease, heart failure or kidney disease.",
+      "reveal": {
+        "text": [
+          "He starts metformin 500 mg with dinner, with a plan to increase it every week to 1000 mg twice daily. Because he has diabetes, is between 40 and 75 and has other risk factors (hypertension, low HDL), atorvastatin 40 mg (a high-intensity statin) is also started. He is referred to diabetes self-management education and gets a glucose meter.",
+          "His feet were examined at the first visit and his kidney screening has been sent. You review what other screening he needs now that diabetes is diagnosed."
+        ]
+      }
+    },
+    {
+      "id": "q4-complication-screening",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate additional screening at this time?",
+      "options": [
+        {
+          "text": "Exercise treadmill stress test",
+          "why": "Screening for coronary disease in people with diabetes who have no symptoms and a normal ECG does not improve outcomes. Stress testing is for typical or atypical chest symptoms, unexplained shortness of breath or an abnormal resting ECG. His heart risk is lowered with a statin and blood pressure and glucose control instead."
+        },
+        {
+          "text": "Nerve conduction studies of the legs",
+          "why": "Diabetic neuropathy is screened for clinically: a 10-g monofilament plus one other test (vibration, pinprick, temperature or ankle reflexes) at diagnosis and every year. His exam today was normal. Nerve studies are for atypical patterns, such as weakness or one-sided findings."
+        },
+        {
+          "text": "Carotid duplex ultrasound",
+          "why": "Screening carotid ultrasound is not recommended in people without symptoms or a bruit. Finding a narrowing would not change his treatment, which already includes a statin."
+        },
+        {
+          "text": "Gastric emptying study",
+          "why": "Diabetic gastroparesis is tested for only when there are symptoms such as early fullness, nausea, vomiting of old food or erratic glucose readings after meals. He has none, and it is not a screening test."
+        },
+        {
+          "text": "Dilated eye exam now",
+          "correct": true,
+          "why": "Adults with type 2 diabetes need a dilated eye exam by an ophthalmologist or optometrist at the time of diagnosis, because years of unrecognized high glucose may already have damaged the retina. (In type 1 diabetes, where onset is abrupt and recognized, the first exam is within 5 years of onset.) Retinopathy causes no symptoms until late. If the exam is normal and glucose is controlled, it is repeated every 1-2 years; any retinopathy means at least yearly exams. His blurry vision is most likely from lens swelling with high glucose, which settles as the glucose comes down."
+        }
+      ],
+      "keyPoint": "Type 2 diabetes: dilated eye exam at diagnosis (type 1: within 5 years of onset), then every 1-2 years if normal. Also at diagnosis and every year: UACR with eGFR, and a foot exam with a monofilament plus one other test.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 4",
+        "text": [
+          "He had loose stools for the first week of metformin, which settled once he took it with food; he now takes 1000 mg twice daily. He has stopped regular soda and walks for 20 minutes after dinner. He gets up once a night at most, and his late-day blurriness is gone.",
+          "The eye doctor's report has arrived. You now return to the urine result from his first visit."
+        ],
+        "tests": [
+          {
+            "id": "fundoscopy",
+            "result": "Both eyes: sharp optic discs, no microaneurysms, hemorrhages, exudates or new vessels. No macular swelling. No diabetic retinopathy. Repeat in 1-2 years."
+          }
+        ],
+        "vitals": {
+          "weight": 102
+        }
+      }
+    },
+    {
+      "id": "q5-confirm-albuminuria",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "diabetic-nephropathy",
+      "ask": "His urine albumin-to-creatinine ratio at diagnosis was 86 mg/g. Which of the following is the most appropriate next step regarding this result?",
+      "options": [
+        {
+          "text": "Kidney ultrasound to look for structural disease",
+          "why": "Ultrasound is for blood in the urine, a falling eGFR without a clear cause, suspected obstruction or a family history of cystic kidneys. His eGFR is normal and his urinalysis shows no blood."
+        },
+        {
+          "text": "24-hour urine collection for total protein",
+          "why": "A timed collection is cumbersome and often collected incorrectly. A spot albumin-to-creatinine ratio is the standard screening and follow-up test for kidney disease in diabetes."
+        },
+        {
+          "text": "Repeat urine albumin-to-creatinine ratio in 3 months",
+          "correct": true,
+          "why": "A single raised UACR does not confirm albuminuria. Hard exercise, infection, fever, heart failure, very high glucose or blood pressure, and menstruation can raise it for a while, and his glucose was very high when this sample was taken. Albuminuria is confirmed when 2 of 3 samples collected over 3-6 months are 30 mg/g or more. A level of 30-299 is moderately increased albuminuria (the old term was microalbuminuria), the earliest clinical sign of diabetic kidney disease. The routine dipstick is usually negative at this stage, as his was."
+        },
+        {
+          "text": "Nephrology referral for a kidney biopsy",
+          "why": "Biopsy is for features that do not fit diabetic kidney disease: red cells or red cell casts in the urine, a rapid rise in albuminuria, a fast fall in eGFR or signs of another systemic disease. A single, mildly raised UACR does not qualify."
+        },
+        {
+          "text": "Add losartan to his amlodipine today",
+          "why": "An ARB or ACE inhibitor is the right drug once albuminuria is confirmed in someone with diabetes and high blood pressure. Today his blood pressure is at goal and the albuminuria may be temporary, so the first step is to confirm it."
+        }
+      ],
+      "keyPoint": "One high UACR is not enough: albuminuria (30 mg/g or more) is confirmed when 2 of 3 samples over 3-6 months are high, because exercise, infection, fever and very high glucose or blood pressure can raise it for a while.",
+      "reveal": {
+        "time": "2 months later",
+        "at": "Month 3",
+        "text": [
+          "He has lost 4 kg since diagnosis. He did not exercise on the morning of the urine test and has had no recent illness. His home blood pressure log over the last 2 weeks averages 134/84 mm Hg.",
+          "The fasting results from this visit are back."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "136/84",
+          "weight": 100
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (fasting)",
+            "values": {
+              "na": 139,
+              "k": 4.5,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 1,
+              "glu": 138,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Diabetes and kidney follow-up",
+            "values": {
+              "a1c": 7.1,
+              "egfr": 89,
+              "uacr": 124
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-albuminuria-bp",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "diabetic-nephropathy",
+      "ask": "Which of the following is the most appropriate change to his treatment?",
+      "options": [
+        {
+          "text": "Add hydrochlorothiazide to amlodipine",
+          "why": "A thiazide would lower his blood pressure, but it does not reduce albuminuria the way blocking the renin-angiotensin system does. With confirmed albuminuria, an ACE inhibitor or ARB comes first."
+        },
+        {
+          "text": "Add lisinopril to amlodipine",
+          "correct": true,
+          "why": "His albuminuria is now confirmed (86 and then 124 mg/g), so he has diabetic kidney disease with moderately increased albuminuria, and his blood pressure is above the goal of under 130/80. An ACE inhibitor or ARB, raised to the highest dose he tolerates, slows kidney damage: angiotensin II constricts the efferent arteriole, so blocking it lowers pressure inside the glomerulus and reduces albumin leak. (Underneath, years of high glucose glycate basement membrane and arteriolar proteins without enzymes: the glomerular basement membrane thickens, the efferent arteriole becomes hyalinized and the mesangium expands into nodules called Kimmelstiel-Wilson lesions.) Check creatinine and potassium 1-2 weeks after starting and after each dose increase; a creatinine rise of up to 30% is expected and not a reason to stop."
+        },
+        {
+          "text": "Increase amlodipine to 10 mg daily",
+          "why": "This would lower his blood pressure, but dihydropyridines dilate mainly the afferent arteriole and do little to lower pressure inside the glomerulus, so they do not reduce albuminuria. They are added after an ACE inhibitor or ARB, not instead of one."
+        },
+        {
+          "text": "Add metoprolol to amlodipine",
+          "why": "Beta-blockers are not first-line for blood pressure unless there is another reason for them, such as a recent heart attack, heart failure with reduced ejection fraction or rate control. They do not protect the kidneys."
+        },
+        {
+          "text": "Continue current treatment and recheck in 1 year",
+          "why": "Confirmed albuminuria with blood pressure over goal needs treatment now. Without it, albuminuria tends to rise and the eGFR to fall over the years, as happened to his mother."
+        }
+      ],
+      "keyPoint": "Diabetes with confirmed albuminuria (UACR 30 mg/g or more) and high blood pressure: ACE inhibitor or ARB at the highest tolerated dose, with creatinine and potassium checked 1-2 weeks after each change. Blood pressure goal under 130/80.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 9",
+        "text": [
+          "Lisinopril 10 mg was added. Two weeks later his creatinine was 1.1 mg/dL (from 1.0) and his potassium 4.7 mEq/L, an expected change, and the dose was raised step by step to 40 mg daily. He keeps taking amlodipine 5 mg, metformin 1000 mg twice daily and atorvastatin. At the visit when lisinopril was started, you also raised a second medicine to protect his kidneys, but he asked to start only one new drug at a time until the lisinopril dose was settled.",
+          "The shop has had its busiest season. He has skipped most of his evening walks and gone back to some sweetened coffee. His home blood pressures average 122/74. Today's results are back."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "124/76",
+          "weight": 101
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (fasting)",
+            "values": {
+              "na": 139,
+              "k": 4.7,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 17,
+              "cr": 1.1,
+              "glu": 148,
+              "ca": 9.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Diabetes and kidney follow-up",
+            "values": {
+              "a1c": 7.4,
+              "egfr": 80,
+              "uacr": 78
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-add-sglt2",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "He is now ready to add another medicine. Which of the following is the most appropriate addition to his treatment?",
+      "options": [
+        {
+          "text": "Add glipizide",
+          "why": "Glipizide would lower his A1c but adds a risk of hypoglycemia and weight gain, and it does nothing to slow his kidney disease."
+        },
+        {
+          "text": "Add losartan",
+          "harmful": true,
+          "why": "Combining an ARB with an ACE inhibitor raises the risk of hyperkalemia and acute kidney injury without improving kidney or heart outcomes. Dual renin-angiotensin blockade is avoided."
+        },
+        {
+          "text": "Add sitagliptin",
+          "why": "DPP-4 inhibitors lower A1c modestly and are well tolerated, but they do not slow kidney disease or reduce heart failure. They are a weaker choice when a drug with kidney benefit is available."
+        },
+        {
+          "text": "Add empagliflozin",
+          "correct": true,
+          "why": "SGLT2 inhibitors are recommended for type 2 diabetes with kidney disease (albuminuria or eGFR under 60) as long as eGFR is 20 or more, whatever the A1c, alongside the ACE inhibitor or ARB. It was indicated as soon as his albuminuria was confirmed and was delayed here only at his request. They slow the loss of kidney function, lower albuminuria and reduce heart failure hospitalizations, and they also lower his glucose. By sending more sodium to the macula densa, they constrict the afferent arteriole and lower pressure inside the glomerulus, so a small early eGFR dip is expected. Counsel him about genital yeast infections and dehydration, and to stop the drug for at least 3 days before surgery and while acutely ill (risk of ketoacidosis with near-normal glucose). If albuminuria still persists, finerenone can be added later."
+        },
+        {
+          "text": "Add bedtime insulin glargine",
+          "why": "His A1c is only 0.4% above goal, and he has no signs of insulin deficiency. Insulin would add hypoglycemia and weight gain and would not protect his kidneys."
+        }
+      ],
+      "keyPoint": "Type 2 diabetes with kidney disease (albuminuria or eGFR under 60) and eGFR 20 or more: add an SGLT2 inhibitor for kidney and heart protection, whatever the A1c. Never combine an ACE inhibitor with an ARB.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Year 1",
+        "text": [
+          "Empagliflozin 10 mg was added. His eGFR dipped to 72 at the 4-week check and then returned to its earlier level. He had one genital yeast infection in the second month, treated with a topical antifungal, and has had none since.",
+          "A year after diagnosis he has lost 6 kg, walks again most evenings and drinks water at the shop. His annual foot exam is normal, and his next eye exam is due next year. He brings his glucose log to the visit, and his brother has booked a checkup.",
+          "His UACR has fallen to 41 mg/g but is still above 30. If it stays up at the next check, finerenone or a GLP-1 receptor agonist with proven kidney benefit will be considered."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "122/74",
+          "weight": 98
+        },
+        "exam": {
+          "neuro": "Annual foot screen: monofilament felt at every site, vibration normal at both big toes, ankle reflexes 2+.",
+          "extremities": "Pedal pulses 2+. Skin intact, no calluses or ulcers."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (fasting)",
+            "values": {
+              "na": 140,
+              "k": 4.6,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 1.1,
+              "glu": 124,
+              "ca": 9.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Diabetes and kidney follow-up",
+            "values": {
+              "a1c": 6.8,
+              "egfr": 79,
+              "uacr": 41
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Ramirez to Dr. Herrera: how his diabetes was diagnosed, the first drugs, his complication screening, and how his albuminuria was confirmed and treated.",
+    "questions": [
+      {
+        "id": "p1-metformin-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "metformin",
+        "lead": "Good. Start with the first drug he was given.",
+        "ask": "Which of the following best describes the main way metformin lowers his blood glucose?",
+        "options": [
+          {
+            "text": "Stimulates insulin release from beta cells",
+            "why": "That is how sulfonylureas and meglitinides work, by closing ATP-sensitive potassium channels on beta cells. Metformin does not raise insulin secretion, which is why it does not cause hypoglycemia on its own."
+          },
+          {
+            "text": "Activates PPAR-gamma in fat and muscle",
+            "why": "This is the mechanism of thiazolidinediones such as pioglitazone. They change gene expression to make tissues more sensitive to insulin."
+          },
+          {
+            "text": "Decreases glucose production by the liver",
+            "correct": true,
+            "why": "Metformin, a biguanide, mainly reduces hepatic gluconeogenesis. It acts on liver mitochondria, raising AMP and activating AMP-activated protein kinase, and it also modestly improves glucose uptake in muscle. Main side effects: nausea and diarrhea, lower vitamin B12 with long-term use, and rarely lactic acidosis, so it is avoided when eGFR is under 30 and in states of poor tissue perfusion or liver failure."
+          },
+          {
+            "text": "Blocks glucose reabsorption in the kidney",
+            "why": "This is the mechanism of SGLT2 inhibitors such as empagliflozin, which block the sodium-glucose cotransporter in the proximal tubule so glucose is lost in the urine."
+          },
+          {
+            "text": "Slows breakdown of incretin hormones",
+            "why": "This is the mechanism of DPP-4 inhibitors such as sitagliptin. They prolong the action of GLP-1 and GIP, increasing insulin release after meals."
+          }
+        ],
+        "keyPoint": "Metformin lowers hepatic gluconeogenesis (AMP-kinase activation) and does not cause hypoglycemia alone. Watch for GI upset, B12 deficiency and, rarely, lactic acidosis; do not use with eGFR under 30."
+      },
+      {
+        "id": "p2-b12-lookalike",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vitamin-b12-deficiency",
+        "lead": "Let's jump ahead a few years.",
+        "ask": "Suppose that 5 years from now he reports 3 months of tingling in both feet and feeling unsteady in the dark. He still takes metformin, and his A1c has stayed near 7%. Vibration and joint-position sense are reduced at the toes, and he sways with his eyes closed. Hemoglobin is 12.6 g/dL with an MCV of 104 fL. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Start pregabalin at bedtime",
+            "why": "Pregabalin treats painful diabetic neuropathy, but treating symptoms before finding a reversible cause would miss the problem. His big red cells point to something other than diabetes."
+          },
+          {
+            "text": "Nerve conduction studies",
+            "why": "These would show a length-dependent neuropathy without telling you its cause. A simple blood test for a treatable cause comes first."
+          },
+          {
+            "text": "MRI of the lumbar spine",
+            "why": "Lumbar nerve root compression causes back pain with symptoms in one nerve root's area, not symmetric loss of vibration and position sense in both feet with a macrocytic anemia."
+          },
+          {
+            "text": "Stop metformin and start insulin",
+            "why": "His glucose control is good, and the likely problem is treatable with B12. Metformin can usually continue once B12 is replaced."
+          },
+          {
+            "text": "Measure serum vitamin B12",
+            "correct": true,
+            "why": "Long-term metformin lowers B12 absorption in the terminal ileum, where uptake of the B12-intrinsic factor complex depends on calcium. B12 deficiency causes a neuropathy that looks like diabetic neuropathy, but it also damages the dorsal columns (loss of position sense, unsteadiness with eyes closed) and causes a macrocytic anemia, as here. Check B12 periodically in people on long-term metformin, especially with neuropathy or anemia; if the level is borderline, a high methylmalonic acid confirms it. Treat with B12."
+          }
+        ],
+        "keyPoint": "Neuropathy in a patient on long-term metformin: check vitamin B12, especially with dorsal column signs or macrocytic anemia. Borderline levels are confirmed with methylmalonic acid."
+      },
+      {
+        "id": "p3-retinopathy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "diabetic-retinopathy",
+        "lead": "Last one: his eyes.",
+        "ask": "Suppose that at a routine visit 7 years after diagnosis, his dilated eye exam shows scattered microaneurysms, dot-blot hemorrhages and yellow hard exudates in both eyes, away from the macula. There are no new vessels on the optic disc or elsewhere. His vision is 20/25 in each eye. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Nonproliferative diabetic retinopathy",
+            "correct": true,
+            "why": "Microaneurysms, dot-blot hemorrhages, hard exudates (leaked lipid) and cotton-wool spots without new vessels are nonproliferative diabetic retinopathy. High glucose damages the capillary wall and the pericytes that support it, so the vessels bulge and leak. Better glucose, blood pressure and lipid control slows it, and the eye exam becomes at least yearly."
+          },
+          {
+            "text": "Proliferative diabetic retinopathy",
+            "why": "The proliferative stage is defined by new vessels on the disc or retina, driven by VEGF released from oxygen-starved retina. They bleed into the vitreous and can detach the retina. It is treated with laser photocoagulation or anti-VEGF injections. He has no new vessels."
+          },
+          {
+            "text": "Hypertensive retinopathy",
+            "why": "Hypertensive retinopathy shows narrowed arterioles, arteriovenous nicking and copper or silver wiring, with flame hemorrhages and disc swelling in severe cases. His blood pressure is controlled, and microaneurysms with dot-blot hemorrhages are typical of diabetes."
+          },
+          {
+            "text": "Central retinal vein occlusion",
+            "why": "This causes sudden, painless vision loss in one eye with swollen, twisted veins and hemorrhages throughout the retina. His findings are in both eyes and his vision is preserved."
+          },
+          {
+            "text": "Age-related macular degeneration",
+            "why": "Macular degeneration affects the macula, with drusen (dry form) or bleeding under the retina (wet form), and causes loss of central vision. His findings spare the macula."
+          }
+        ],
+        "keyPoint": "Microaneurysms, dot-blot hemorrhages, hard exudates and cotton-wool spots = nonproliferative diabetic retinopathy. New vessels = proliferative: laser or anti-VEGF. Macular swelling with vision loss = diabetic macular edema: anti-VEGF injections."
+      }
+    ]
+  }
+}

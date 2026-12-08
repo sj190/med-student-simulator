@@ -1,0 +1,683 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-pph-01",
+  "status": "draft",
+  "title": "Postpartum hemorrhage from uterine atony after a long labor",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin No. 183, Postpartum Hemorrhage (2017, reaffirmed), with the AIM Obstetric Hemorrhage patient safety bundle",
+  "topics": [
+    {
+      "topicId": "postpartum-hemorrhage",
+      "name": "Postpartum hemorrhage: definition, the four causes (tone, trauma, tissue, thrombin) and stepwise management of atony",
+      "level": "step2"
+    },
+    {
+      "topicId": "postpartum-hemorrhage",
+      "name": "Second-line uterotonics chosen by history: carboprost (dosing, side effects), methylergonovine avoided in hypertension",
+      "level": "step1"
+    },
+    {
+      "topicId": "chronic-hypertension-in-pregnancy",
+      "name": "Chronic hypertension: ergot alkaloids are contraindicated; relative hypotension in a hypertensive patient",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Tranexamic acid: antifibrinolytic, the opposite of tPA",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypovolemic-shock",
+      "name": "Hemorrhagic shock: massive transfusion with balanced ratios, no large crystalloid volumes",
+      "level": "step2"
+    },
+    {
+      "topicId": "dilutional-thrombocytopenia",
+      "name": "Dilutional coagulopathy from crystalloid and red cells alone",
+      "level": "step2"
+    },
+    {
+      "topicId": "retained-products-of-conception",
+      "name": "Retained placental tissue as a cause of postpartum bleeding; bedside ultrasound",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-inversion",
+      "name": "Uterine inversion and genital tract lacerations as lookalikes of atony",
+      "level": "step2"
+    },
+    {
+      "topicId": "oxytocin",
+      "name": "Oxytocin receptor signaling in the myometrium",
+      "level": "step1"
+    },
+    {
+      "topicId": "sheehan-syndrome",
+      "name": "Sheehan syndrome after severe postpartum hemorrhage",
+      "level": "step2"
+    },
+    {
+      "topicId": "amniotic-fluid-embolism",
+      "name": "Amniotic fluid embolism: sudden collapse, hypoxia and DIC around delivery",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Carmen Solis",
+    "age": 30,
+    "sex": "F",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Why is everyone rushing in? I feel dizzy, like the room is tilting. Is the baby okay?",
+    "afterEncounter": "My husband says I gave everyone a scare. Thank you for staying with me the whole time."
+  },
+  "opening": {
+    "time": "25 minutes after birth",
+    "at": "Birth +25 min",
+    "text": [
+      "A 30-year-old woman, gravida 2 para 2, gave birth vaginally to a 4,350 g boy 25 minutes ago at 40 weeks 3 days. Her labor lasted 23 hours: the active phase was slow and needed oxytocin augmentation for 14 hours, and she pushed for 3 hours with an epidural. The placenta came out on its own 8 minutes after the birth, and the routine postpartum oxytocin infusion was started. Since then the nurse has weighed soaked pads and clots: the measured blood loss is now 1,050 mL. Mrs. Solis says she feels dizzy.",
+      "She has had chronic hypertension for 5 years and took extended-release nifedipine throughout the pregnancy. Her blood pressure stayed in the 130s-140s over 80s-90s, and on admission it was 142/90 with a normal platelet count, normal liver enzymes and no protein in the urine; she never developed preeclampsia. She has no other medical problems. Her first child, a 4-year-old daughter, was born vaginally without problems. She and her husband run a small bakery; he is holding the baby by the window."
+    ],
+    "exam": {
+      "general": "Pale, sweaty and anxious. Answers questions appropriately.",
+      "cardio": "Tachycardic, regular rhythm. Capillary refill 3 seconds.",
+      "pulm": "Clear on both sides. No wheezing.",
+      "abdomen": "Fundus 2 cm above the umbilicus, soft and boggy. A gush of blood and clots comes out with gentle fundal pressure.",
+      "pelvic": "Dark red blood and clots pooling at the introitus. The cervix and vagina have not yet been fully inspected.",
+      "obstetric": "Placenta inspected after delivery: complete, with intact membranes and no vessels running off its edge."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 114,
+      "bp": "102/62",
+      "rr": 20,
+      "spo2": 98,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Admission labs (yesterday)",
+        "values": {
+          "hgb": 11.8,
+          "hct": 35,
+          "plt": 214,
+          "abo-rh": "O, Rh(D) positive",
+          "ab-screen": "Negative"
+        }
+      }
+    ],
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "iv-line",
+      "iv-bag"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "postpartum-hemorrhage",
+      "ask": "Which of the following is the most likely cause of this patient's bleeding?",
+      "options": [
+        {
+          "text": "Cervical or vaginal laceration",
+          "why": "Lacerations bleed bright red blood steadily while the uterus stays firm and well contracted. Her uterus is soft and boggy, which points to the muscle itself. The lower genital tract still needs to be inspected, because more than one cause can coexist."
+        },
+        {
+          "text": "Retained placental tissue",
+          "why": "A retained piece of placenta keeps the uterus from contracting fully, so it can look like atony. Her placenta was complete with intact membranes and no torn vessels at its edge, which makes a missing lobe unlikely."
+        },
+        {
+          "text": "Uterine atony",
+          "correct": true,
+          "why": "Atony causes most postpartum hemorrhages. A soft, boggy fundus that sits high and pushes out clots with pressure is the classic finding. She has several risk factors for an overstretched or tired uterus: a large baby, a 23-hour labor and many hours of oxytocin, which leave the oxytocin receptors less responsive. Her nifedipine, a calcium channel blocker, may add slightly by relaxing uterine smooth muscle."
+        },
+        {
+          "text": "Uterine inversion",
+          "why": "When the uterus turns inside out, the fundus can no longer be felt in the abdomen, or a dimple is felt where it should be, and a smooth mass appears in the vagina. Her fundus is easy to feel above the umbilicus. Inversion is treated by stopping uterotonics, pushing the fundus back by hand right away (with a uterine relaxant such as terbutaline or nitroglycerin if needed), and only then giving uterotonics."
+        },
+        {
+          "text": "Disseminated intravascular coagulation",
+          "why": "DIC follows a trigger such as abruption, amniotic fluid embolism or sepsis, and causes oozing from IV sites and the gums as well. Nothing in her story suggests a trigger, her admission platelet count was normal, and her bleeding is coming from a boggy uterus."
+        }
+      ],
+      "keyPoint": "Postpartum hemorrhage is a cumulative blood loss of 1,000 mL or more, or any bleeding with signs of hypovolemia, within 24 hours of birth. Causes are the four Ts: tone (atony, most common), trauma, tissue and thrombin. A soft, boggy uterus means atony.",
+      "reveal": {
+        "time": "2 minutes later",
+        "at": "Birth +27 min",
+        "text": [
+          "The nurse activates the hospital's obstetric hemorrhage protocol. A second large-bore IV line is placed, and blood is sent for a blood count, coagulation tests, fibrinogen and a crossmatch for 2 units of red cells. The attending obstetrician is on the way and asks you to start treatment."
+        ],
+        "vitals": {
+          "hr": 118,
+          "bp": "100/60"
+        }
+      }
+    },
+    {
+      "id": "q2-first-step",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postpartum-hemorrhage",
+      "ask": "Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "text": "Bimanual uterine massage and a faster oxytocin infusion",
+          "correct": true,
+          "why": "Massage squeezes the uterus from both sides (one hand in the vagina, one on the abdomen) and stimulates it to contract, and oxytocin is the first-line uterotonic. Run 10-40 units in 500-1,000 mL of fluid quickly, never as an undiluted push. Empty the bladder at the same time, since a full bladder keeps the uterus from contracting."
+        },
+        {
+          "text": "Rectal misoprostol before any other measure",
+          "why": "Misoprostol is a second-line uterotonic, added when massage and oxytocin are not enough. It is also slower to act than the first-line measures, and she has not had a full trial of them yet."
+        },
+        {
+          "text": "Transfer to interventional radiology for embolization",
+          "why": "Uterine artery embolization is for a stable patient with ongoing bleeding after simpler measures fail. Moving her now would delay treatment that works in most patients within minutes."
+        },
+        {
+          "text": "Immediate laparotomy and hysterectomy",
+          "why": "Hysterectomy ends her fertility and is the last step, used when drugs, tamponade and other surgical measures fail. Most atony responds to massage and uterotonics.",
+          "harmful": true
+        },
+        {
+          "text": "Repeat the pad count in 30 minutes",
+          "why": "She has already lost over 1,000 mL and is tachycardic and dizzy. Her blood pressure of 102/62 looks acceptable on paper, but her usual pressure is in the 130s-140s, so for her it is already low. Waiting lets the bleeding continue and is how hemorrhages become fatal.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Atony: start with bimanual uterine massage, IV oxytocin and an empty bladder, while calling for help and preparing blood.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Birth +37 min",
+        "text": [
+          "The oxytocin infusion is running wide open and a urinary catheter has emptied 200 mL of urine from her bladder. The uterus firms up during massage but turns soft again as soon as the massage stops. The cervix and vagina have been inspected under good light: there is only a small first-degree perineal tear, which was repaired and is not bleeding. Measured blood loss is now 1,500 mL. Her first results are back.",
+          "The attending obstetrician asks which drug to add next."
+        ],
+        "vitals": {
+          "hr": 122,
+          "bp": "94/56",
+          "rr": 22
+        },
+        "exam": {
+          "abdomen": "Fundus at the umbilicus. Firm during massage, soft again within a minute after it stops.",
+          "pelvic": "Small first-degree perineal tear, repaired and not bleeding. Cervix and vaginal walls intact. Steady flow of blood and clots from the cervical os."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 9.6,
+              "hct": 29,
+              "plt": 176
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 13,
+              "inr": 1.1,
+              "ptt": 31,
+              "fibrinogen": 290
+            }
+          },
+          {
+            "title": "Blood bank",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "iv-line",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q3-second-uterotonic",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "postpartum-hemorrhage",
+      "ask": "Which of the following is the most appropriate drug to give next?",
+      "options": [
+        {
+          "text": "Subcutaneous terbutaline",
+          "why": "Terbutaline is a beta-2 agonist that relaxes the uterus; it is used to slow contractions, for example in preterm labor or uterine inversion. Relaxing an atonic uterus would make the bleeding worse.",
+          "harmful": true
+        },
+        {
+          "text": "Intramuscular methylergonovine",
+          "why": "Methylergonovine, an ergot alkaloid, contracts the uterus but also constricts blood vessels throughout the body. It can cause a hypertensive crisis, stroke or myocardial ischemia, so it is contraindicated in chronic hypertension and preeclampsia. Her pressure is low right now only because she is bleeding; it will climb as she is resuscitated.",
+          "harmful": true
+        },
+        {
+          "text": "Undiluted oxytocin as a rapid IV push",
+          "why": "A rapid undiluted push can cause sudden hypotension and arrhythmias, which she cannot afford. Her oxytocin receptors are already exposed to a full infusion; the next step is a drug that works another way.",
+          "harmful": true
+        },
+        {
+          "text": "Intramuscular carboprost",
+          "correct": true,
+          "why": "Carboprost (15-methyl prostaglandin F2-alpha) causes strong contractions of the myometrium. The dose is 0.25 mg IM (it can also be injected into the myometrium), repeated every 15-90 minutes up to 8 doses. Side effects come from smooth muscle elsewhere: diarrhea, nausea, vomiting, fever and bronchospasm, so it is avoided in asthma. She has chronic hypertension but no asthma, which makes carboprost the right second-line drug. Misoprostol is another option but acts more slowly and is less effective."
+        },
+        {
+          "text": "Intravenous recombinant factor VIIa",
+          "why": "Factor VIIa is a last-resort, off-label option for bleeding that continues despite all other measures, and it raises the risk of clots. Her clotting tests are normal, and uterotonics have not been exhausted."
+        }
+      ],
+      "keyPoint": "With chronic hypertension or preeclampsia, never give methylergonovine (vasoconstriction). Carboprost 0.25 mg IM every 15-90 minutes (up to 8 doses) is the second-line choice unless she has asthma.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Birth +42 min",
+        "text": [
+          "Carboprost 0.25 mg is given into her thigh. Because she is bleeding within 3 hours of the birth, the anesthesiologist also gives tranexamic acid 1 g IV over 10 minutes. The 2 crossmatched units of red cells arrive and the first is started. The uterus feels firmer for a few minutes."
+        ]
+      }
+    },
+    {
+      "id": "q4-txa-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "antithrombotic-drugs",
+      "ask": "Which of the following best describes how tranexamic acid reduces bleeding?",
+      "options": [
+        {
+          "text": "It converts plasminogen into active plasmin",
+          "why": "That is how thrombolytics such as alteplase (tPA) work: they dissolve clots. Tranexamic acid does the opposite."
+        },
+        {
+          "text": "It blocks the lysine-binding sites of plasminogen",
+          "correct": true,
+          "why": "Tranexamic acid is a lysine analog. It occupies the lysine-binding sites on plasminogen, so plasminogen cannot attach to fibrin and be turned into plasmin there. Clots that have formed are not broken down. Childbirth sharply raises fibrinolysis, which is why it helps in postpartum hemorrhage; it works best within 3 hours of birth. Aminocaproic acid works the same way."
+        },
+        {
+          "text": "It inhibits vitamin K epoxide reductase",
+          "why": "This is warfarin, which stops the liver from making active factors II, VII, IX and X. It is an anticoagulant, the opposite of what she needs."
+        },
+        {
+          "text": "It releases von Willebrand factor from endothelium",
+          "why": "This is desmopressin, used in mild von Willebrand disease and hemophilia A. It does not act on fibrinolysis."
+        },
+        {
+          "text": "It increases the activity of antithrombin",
+          "why": "This is heparin, which speeds up antithrombin's inactivation of thrombin and factor Xa. It is an anticoagulant."
+        }
+      ],
+      "keyPoint": "Tranexamic acid is an antifibrinolytic: a lysine analog that keeps plasminogen from binding fibrin. In postpartum hemorrhage, give 1 g IV within 3 hours of birth, with a second dose if bleeding continues after 30 minutes.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Birth +62 min",
+        "text": [
+          "The uterus has softened again and bleeding continues in gushes, despite a second dose of carboprost 15 minutes after the first. She has received about 1.5 liters of crystalloid and both units of red cells. Measured blood loss is now 2,300 mL. She is confused about where she is and her skin is cold and clammy. Oxygen is started by face mask, and repeat labs are back."
+        ],
+        "vitals": {
+          "hr": 134,
+          "bp": "78/44",
+          "rr": 26,
+          "spo2": 98,
+          "o2": "10 L non-rebreather mask"
+        },
+        "exam": {
+          "general": "Pale, cold and clammy. Drowsy and confused about where she is.",
+          "cardio": "Tachycardic, thready pulses. Capillary refill 5 seconds.",
+          "abdomen": "Fundus 1 cm above the umbilicus, soft despite massage."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 7.4,
+              "hct": 22,
+              "plt": 128
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 15.4,
+              "inr": 1.4,
+              "ptt": 39,
+              "fibrinogen": 160
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 3.9
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "drowsy",
+          "face-mask",
+          "iv-line",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-resuscitation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypovolemic-shock",
+      "ask": "While the team keeps working to stop the bleeding, which of the following is the most appropriate way to support her circulation?",
+      "options": [
+        {
+          "text": "Two more liters of crystalloid before giving any blood",
+          "why": "Large crystalloid volumes dilute the clotting factors and platelets that are left, cool the patient and worsen acidosis, which together make bleeding worse. She has already had 1.5 liters; she needs blood products, not more salt water.",
+          "harmful": true
+        },
+        {
+          "text": "Red cells only, rechecking hemoglobin after each unit",
+          "why": "Red cells carry oxygen but contain almost no clotting factors or platelets. Giving only red cells in massive bleeding leads to dilutional coagulopathy, and her fibrinogen and INR show it has already started."
+        },
+        {
+          "text": "Wait for fully crossmatched blood before transfusing",
+          "why": "Products must not be held back while she is in shock. Her antibody screen is negative, so crossmatched units come quickly, but if any delay arises, give uncrossmatched type O blood (Rh-negative for women who may become pregnant, when supplies allow) or type-specific blood until crossmatched units are ready.",
+          "harmful": true
+        },
+        {
+          "text": "Norepinephrine to bring the blood pressure up",
+          "why": "Her shock is from blood loss. Vasopressors squeeze an empty circulation and can hide how much volume is missing; they are not a substitute for replacing blood."
+        },
+        {
+          "text": "Massive transfusion of red cells, plasma and platelets",
+          "correct": true,
+          "why": "She has lost about 2.3 liters with shock despite 2 units of red cells, a falling hemoglobin and early coagulopathy. A massive transfusion protocol sends red cells, plasma and platelets in a fixed ratio (about 1:1:1) so the products that clot are replaced along with the oxygen carriers. A fibrinogen under 200 mg/dL predicts severe postpartum hemorrhage, so add cryoprecipitate or fibrinogen concentrate. Check calcium, since the citrate in stored blood lowers it."
+        }
+      ],
+      "keyPoint": "Obstetric hemorrhage with shock: activate massive transfusion (red cells, plasma and platelets in about a 1:1:1 ratio), keep fibrinogen above 200 mg/dL, and limit crystalloid.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Birth +82 min",
+        "text": [
+          "Over the next 20 minutes she receives 4 more units of red cells, 4 units of plasma, 1 unit of apheresis platelets and 10 units of cryoprecipitate, plus calcium, and a second dose of tranexamic acid because bleeding continued 30 minutes after the first. Misoprostol 800 micrograms is given rectally, without effect. Once her pressure has improved she is moved to the operating room and given general anesthesia. A full exam under anesthesia finds no other tears in the cervix or vagina. The uterus is still soft, and blood keeps coming from the cervical os at about 100 mL every 10 minutes. Measured blood loss is 2,550 mL."
+        ],
+        "vitals": {
+          "hr": 112,
+          "bp": "96/58",
+          "rr": 14,
+          "spo2": 99,
+          "o2": "Ventilator via endotracheal tube"
+        },
+        "exam": {
+          "general": "Pale. Intubated under general anesthesia.",
+          "cardio": "Tachycardic, regular. Pulses stronger. Capillary refill 3 seconds."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 8.6,
+              "hct": 26,
+              "plt": 141
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 13.9,
+              "inr": 1.2,
+              "ptt": 33,
+              "fibrinogen": 235
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "endotracheal-tube",
+          "iv-line",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q6-check-cavity",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "retained-products-of-conception",
+      "ask": "Before escalating to procedures for refractory bleeding, which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT of the abdomen and pelvis with contrast",
+          "why": "CT means moving a bleeding patient out of the operating room and adds nothing a bedside scan cannot show about the uterine cavity. It is not used to evaluate active postpartum bleeding."
+        },
+        {
+          "text": "Quantitative serum hCG",
+          "why": "hCG falls slowly for weeks after any birth, so a level tells you nothing about retained tissue today. It is used weeks later when a molar pregnancy or persistent trophoblastic tissue is a concern."
+        },
+        {
+          "text": "Bedside ultrasound of the uterus",
+          "correct": true,
+          "why": "A boggy uterus that keeps relaxing despite uterotonics may be holding a retained piece of placenta or a large clot, even when the placenta looked complete. A bedside scan in the operating room shows within minutes whether the cavity is empty; under anesthesia, manual exploration of the cavity with a gloved hand is an equally good way to check. If tissue is seen, it is removed by hand or with a large curette before moving on."
+        },
+        {
+          "text": "MRI of the pelvis",
+          "why": "MRI is used before delivery to map placenta accreta, whose main risk factors are a previous cesarean and a placenta previa; she has neither. It takes too long and cannot be done during active bleeding in the operating room."
+        },
+        {
+          "text": "Peripheral blood smear",
+          "why": "A smear looks for schistocytes in microangiopathic processes such as DIC or HELLP. Her coagulation tests are improving with transfusion, and the bleeding source is clearly the uterus."
+        }
+      ],
+      "keyPoint": "When atony does not respond to uterotonics, check for the other Ts: inspect the lower genital tract for trauma and use bedside ultrasound to look for retained tissue in the uterine cavity.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Birth +87 min",
+        "text": [
+          "The scan shows an empty uterine cavity with no retained tissue, so the bleeding is from atony alone. Bleeding continues despite the uterotonics, and measured blood loss is now 2,650 mL. The attending turns to you."
+        ],
+        "tests": [
+          {
+            "id": "us-pelvic",
+            "name": "Bedside ultrasound of the uterus",
+            "result": "Enlarged postpartum uterus. Thin endometrial stripe with a small amount of blood in the cavity. No echogenic mass and no internal blood flow to suggest retained placenta. No free fluid in the pelvis."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-tamponade",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postpartum-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Total hysterectomy now",
+          "why": "Hysterectomy is definitive, but it ends her fertility and is the last step. It is chosen when tamponade, uterine compression sutures or embolization fail, or immediately if she becomes unstable despite transfusion."
+        },
+        {
+          "text": "Intrauterine balloon tamponade",
+          "correct": true,
+          "why": "A balloon placed in the uterus and filled with several hundred milliliters of saline presses on the bleeding placental bed from inside. It is quick, can be placed at the bedside or in the operating room, and controls atonic bleeding in most patients who failed uterotonics. The oxytocin infusion keeps running while it is in, and antibiotics are usually given. If it fails, the next options are compression sutures, vessel ligation, embolization (if stable) and finally hysterectomy."
+        },
+        {
+          "text": "Sharp curettage of the uterine cavity",
+          "why": "The ultrasound shows an empty cavity, so there is nothing to remove. Curetting a soft postpartum uterus risks perforation and later scarring of the lining (Asherman syndrome)."
+        },
+        {
+          "text": "Intramuscular methylergonovine",
+          "why": "She has chronic hypertension. Methylergonovine's vasoconstriction can cause a hypertensive crisis or stroke once her volume is restored, and more drugs are unlikely to work after three uterotonics have failed.",
+          "harmful": true
+        },
+        {
+          "text": "Continue transfusion and observe for 1 hour",
+          "why": "She is still losing about 100 mL every 10 minutes. Transfusion buys time but does not stop the bleeding; each step up the ladder should follow quickly when the last one fails.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Atony not controlled by uterotonics: intrauterine balloon tamponade next, then surgical options (compression sutures, vessel ligation), embolization if stable, and hysterectomy last.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 1",
+        "text": [
+          "A balloon was placed in the uterus and filled with 400 mL of saline. Within 15 minutes the bleeding slowed to a trickle. Her total measured blood loss was 2,800 mL. She spent the night on the labor unit's high-acuity bed, and the balloon was slowly emptied and removed 18 hours later without more bleeding. The urinary catheter was removed after that.",
+          "This afternoon she is sitting up and holding her son. She feels tired and her husband has brought their daughter in to meet her brother. She asks when she can start breastfeeding properly. Her nifedipine is restarted as her pressure returns toward its usual range. She is started on oral iron, and the team plans to check her hemoglobin again before discharge."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 88,
+          "bp": "128/82",
+          "rr": 16,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Tired but comfortable, talking easily.",
+          "cardio": "Regular rhythm, rate 88. Capillary refill under 2 seconds.",
+          "abdomen": "Fundus firm, 2 cm below the umbilicus, nontender.",
+          "pelvic": "Light bleeding (lochia rubra), soaking less than 1 pad in 4 hours."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 8.2,
+              "hct": 25,
+              "plt": 152
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "inr": 1,
+              "fibrinogen": 310
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4,
+              "cr": 0.8
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Solis to Dr. Hale: a long, oxytocin-augmented labor with a large baby, atonic postpartum hemorrhage of 2,800 mL, uterotonics chosen around her chronic hypertension, massive transfusion and balloon tamponade.",
+    "questions": [
+      {
+        "id": "p1-oxytocin-signaling",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "oxytocin",
+        "lead": "Start with the first drug she got.",
+        "ask": "Oxytocin binds receptors on myometrial cells. Which of the following events most directly leads to the resulting contraction?",
+        "options": [
+          {
+            "text": "Rise in cAMP that activates protein kinase A",
+            "why": "This is the beta-2 (Gs) pathway used by terbutaline. In smooth muscle, protein kinase A inhibits myosin light-chain kinase and relaxes the uterus."
+          },
+          {
+            "text": "Rise in cGMP that activates protein kinase G",
+            "why": "Nitric oxide relaxes smooth muscle through cGMP. Nitroglycerin is sometimes used to relax the uterus, for example to replace an inverted uterus."
+          },
+          {
+            "text": "Opening of potassium channels that hyperpolarizes the cell",
+            "why": "Hyperpolarization makes smooth muscle less excitable and relaxes it. This is how drugs such as minoxidil relax vascular smooth muscle."
+          },
+          {
+            "text": "Gq signaling that raises IP3 and intracellular calcium",
+            "correct": true,
+            "why": "The oxytocin receptor is a Gq-coupled receptor. Phospholipase C makes IP3, which releases calcium from the sarcoplasmic reticulum, and calcium also enters through membrane channels. Calcium binds calmodulin, which activates myosin light-chain kinase; phosphorylated myosin forms cross-bridges and the muscle contracts. Receptor numbers rise sharply near term, and long exposure in labor makes them less responsive, one reason prolonged oxytocin use is a risk factor for atony."
+          },
+          {
+            "text": "Inhibition of cyclooxygenase and prostaglandin synthesis",
+            "why": "Blocking prostaglandin synthesis (for example with indomethacin) reduces contractions; it is used as a tocolytic, not to contract the uterus."
+          }
+        ],
+        "keyPoint": "Oxytocin acts on a Gq receptor: IP3 and calcium rise, calcium-calmodulin activates myosin light-chain kinase, and the myometrium contracts. Beta-2 agonists (cAMP) and nitric oxide (cGMP) relax it."
+      },
+      {
+        "id": "p2-sheehan",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "sheehan-syndrome",
+        "lead": "She lost a lot of blood. What should we watch for in the coming weeks?",
+        "ask": "Suppose that on day 5 her breasts have still not filled and she cannot express milk. At 7 weeks she reports constant fatigue, feeling cold, no return of her periods and lightheadedness on standing. Her sodium is 130 mEq/L. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Ischemic necrosis of the anterior pituitary",
+            "correct": true,
+            "why": "This is Sheehan syndrome. The pituitary nearly doubles in size during pregnancy while its blood supply does not keep pace, so severe hemorrhage with shock can infarct it. Failure to start lactation (no prolactin) is often the first sign, followed by low cortisol, thyroid hormone and gonadotropins. Check morning cortisol, free T4 with TSH, and prolactin, and replace cortisol before thyroid hormone."
+          },
+          {
+            "text": "Lymphocytic hypophysitis",
+            "why": "This autoimmune inflammation of the pituitary also appears late in pregnancy or after delivery, but it is not caused by blood loss and usually brings headache and an enlarged pituitary on MRI. Her story follows a massive hemorrhage with shock."
+          },
+          {
+            "text": "Postpartum thyroiditis",
+            "why": "Postpartum thyroiditis usually starts 1-4 months after birth, often with a hyperthyroid phase. It does not stop milk from coming in and does not explain the low sodium or orthostatic symptoms."
+          },
+          {
+            "text": "Postpartum depression",
+            "why": "Fatigue can be part of depression, but depression does not prevent lactation, stop periods or lower the sodium. These point to missing hormones."
+          },
+          {
+            "text": "Prolactin-secreting pituitary adenoma",
+            "why": "A prolactinoma raises prolactin, causing milk discharge and absent periods. Her problem is the opposite: she cannot make milk at all."
+          }
+        ],
+        "keyPoint": "Sheehan syndrome: pituitary infarction after severe postpartum hemorrhage. The first clue is often failure to lactate, followed by adrenal insufficiency, hypothyroidism and amenorrhea. Replace cortisol first."
+      },
+      {
+        "id": "p3-afe",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "amniotic-fluid-embolism",
+        "lead": "Last one: a different patient who also bleeds right after birth.",
+        "ask": "A 36-year-old woman gives birth vaginally after a fast labor. Within 2 minutes she becomes acutely short of breath and agitated, then unresponsive. Oxygen saturation is 78% and blood pressure is 64/30 mm Hg. Twenty minutes later she is bleeding from her IV sites and vagina even though her uterus is firm. Fibrinogen is 70 mg/dL. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Uterine atony",
+            "why": "Atony causes heavy bleeding from a soft uterus, and shock follows the blood loss. It does not cause sudden hypoxia and collapse before the bleeding, and her uterus is firm."
+          },
+          {
+            "text": "Eclampsia",
+            "why": "Eclampsia brings seizures, usually with high blood pressure. It does not cause sudden profound hypoxia and immediate cardiovascular collapse with DIC."
+          },
+          {
+            "text": "Septic shock from intra-amniotic infection",
+            "why": "Sepsis develops over hours with fever and a rising heart rate. It would not cause collapse within minutes of a birth in a woman who was well during labor."
+          },
+          {
+            "text": "Anaphylaxis to the oxytocin infusion",
+            "why": "Anaphylaxis brings hives, wheezing and swelling with hypotension, but it does not cause this degree of DIC with a fibrinogen of 70."
+          },
+          {
+            "text": "Amniotic fluid embolism",
+            "correct": true,
+            "why": "Amniotic fluid embolism strikes during labor or right after birth: sudden respiratory distress and hypoxia, then cardiovascular collapse, often with seizures, followed by severe DIC with a very low fibrinogen. It is a clinical diagnosis. Treatment is supportive: airway and ventilation, high-quality CPR if needed, vasopressors and inotropes for right heart failure, and aggressive replacement of blood products, especially fibrinogen."
+          }
+        ],
+        "keyPoint": "Sudden hypoxia, hypotension and collapse during or right after delivery, followed by DIC with very low fibrinogen, is amniotic fluid embolism. Treatment is supportive with early, aggressive blood product replacement."
+      }
+    ]
+  }
+}
