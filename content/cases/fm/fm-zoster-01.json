@@ -1,0 +1,567 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-zoster-01",
+  "status": "draft",
+  "title": "Herpes zoster of the chest wall, then postherpetic neuralgia",
+  "rotation": "fm",
+  "guideline": "CDC Clinical Overview of Shingles and ACIP recommendations for recombinant zoster vaccine (2022); CDC recommendations for VariZIG after varicella exposure (2013); AGS Beers Criteria (2023)",
+  "topics": [
+    {
+      "topicId": "postherpetic-neuralgia",
+      "name": "Herpes zoster: dermatomal pain before the rash, clinical diagnosis, oral valacyclovir within 72 hours of rash onset",
+      "level": "step2"
+    },
+    {
+      "topicId": "postherpetic-neuralgia",
+      "name": "VZV latency in dorsal root ganglion sensory neurons; reactivation as cell-mediated immunity wanes",
+      "level": "step1"
+    },
+    {
+      "topicId": "postherpetic-neuralgia",
+      "name": "Postherpetic neuralgia: gabapentinoids, topical lidocaine, nortriptyline over amitriptyline; dose limits and falls in older adults",
+      "level": "step2"
+    },
+    {
+      "topicId": "varicella",
+      "name": "Zoster spreads as chickenpox to non-immune contacts; VariZIG for an exposed non-immune pregnant woman; live vaccine contraindicated in pregnancy",
+      "level": "step2"
+    },
+    {
+      "topicId": "falls-in-older-adults",
+      "name": "Sedating drugs and falls in older adults (Beers Criteria)",
+      "level": "step2"
+    },
+    {
+      "topicId": "adult-immunizations",
+      "name": "Recombinant zoster vaccine: 2 doses for adults 50 and older, also after zoster or a prior live zoster vaccine",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-coronary-syndrome",
+      "name": "Rule out acute coronary syndrome with an ECG before blaming chest pain on a nerve",
+      "level": "step2"
+    },
+    {
+      "topicId": "postherpetic-neuralgia",
+      "name": "Herpes zoster ophthalmicus and the Hutchinson sign: antiviral regardless of timing plus urgent ophthalmology",
+      "level": "step2"
+    },
+    {
+      "topicId": "acyclovir",
+      "name": "Acyclovir and valacyclovir: activation by viral thymidine kinase, DNA polymerase inhibition, crystal nephropathy",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Dorothy Fields",
+    "age": 73,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good morning. This pain on my right side has kept me up three nights running. Even my blouse touching the skin hurts.",
+    "afterEncounter": "Thank you for sorting out that pain. I can sit at the piano with my students again."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 1",
+    "text": [
+      "A 73-year-old woman comes to the office because of 3 days of pain on the right side of her chest. It began under her right shoulder blade and now wraps around her side to just below the right breast. She describes a constant burning with sudden stabbing jolts that wake her at night. The skin there is so sensitive that she has stopped wearing a bra, and her blouse rubbing on it hurts. She first blamed a strained muscle from moving her piano bench.",
+      "The pain does not change with walking up stairs, eating or deep breaths. She has had no shortness of breath, cough, fever, nausea or rash. She is a retired piano teacher who still teaches four children at home each week.",
+      "She has hypertension and high cholesterol and takes amlodipine and atorvastatin, plus acetaminophen for knee osteoarthritis. She had chickenpox as a child. She has never smoked and does not drink alcohol."
+    ],
+    "exam": {
+      "general": "Alert older woman, holding her blouse away from her right side.",
+      "cardio": "Regular rate and rhythm. No murmurs, rubs or gallops.",
+      "pulm": "Clear to auscultation on both sides. No pain with deep breaths.",
+      "abdomen": "Soft and nontender. No tenderness under the right ribs with deep breathing.",
+      "skin": "On the right side, in a band from beside the spine around the flank to below the breast, light touch with a cotton swab causes burning pain. The skin looks normal there: no redness, blisters or bruising.",
+      "msk": "No tenderness of the ribs or the thoracic spine. Full range of motion of the back.",
+      "neuro": "Strength and reflexes normal in all four limbs."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 82,
+      "bp": "146/84",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 64
+    },
+    "findings": [],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-chest-pain-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the thoracic spine",
+          "why": "Spine imaging is for back pain with red flags such as weakness, numbness in the legs, bladder or bowel changes, fever or a history of cancer. She has none, and her neurologic exam is normal."
+        },
+        {
+          "text": "12-lead ECG",
+          "correct": true,
+          "why": "Burning one-sided pain in a band with skin that hurts to light touch strongly suggests the pain that comes before a shingles rash. But she is 73 with hypertension and high cholesterol, and older women often have heart attacks with unusual pain. An ECG (with a troponin) is quick and safe, and must come before the pain is blamed on a nerve."
+        },
+        {
+          "text": "CT pulmonary angiography",
+          "why": "Her heart rate, breathing and oxygen level are normal, the pain does not change with breathing and she has no leg swelling or recent immobility. Pulmonary embolism is unlikely, and if it were a concern a D-dimer would come before contrast CT."
+        },
+        {
+          "text": "Ultrasound of the right upper quadrant",
+          "why": "Gallbladder pain can spread to the right shoulder blade, but it comes after meals with nausea and tenderness under the right ribs. Her pain follows a band of skin, ignores meals and her abdomen is nontender."
+        },
+        {
+          "text": "Serum varicella-zoster IgG",
+          "why": "Almost every adult who had chickenpox is IgG positive for life. A positive result shows past infection, not reactivation, and would not explain her pain."
+        }
+      ],
+      "keyPoint": "Zoster pain can start days before the rash and mimic angina, gallbladder pain or a pinched nerve. In an older adult with chest pain, get an ECG and troponin before blaming a nerve.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "The ECG and troponin were normal, and she went home with acetaminophen and instructions to return if a rash appeared. She is back 2 days later. Yesterday evening she noticed red bumps where the pain is, and by this morning they had turned into blisters. The pain is 7 out of 10."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 80. Normal axis and intervals. No ST-segment or T-wave changes. Unchanged from an ECG 2 years ago."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Day 1",
+            "values": {
+              "trop": 0.01
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 84,
+          "bp": "142/82"
+        },
+        "exam": {
+          "general": "Uncomfortable, sitting very still.",
+          "skin": "Clusters of clear blisters on red, slightly swollen skin in a band about 5 cm wide, running from beside the spine on the right, around the flank, to just below the right breast at the level of the xiphoid. The band stops at the midline in front and in back. No lesions on the face, eyes, ears, scalp or anywhere else.",
+          "lymph": "A few small tender nodes in the right armpit."
+        },
+        "findings": ["rash-vesicular-band"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "postherpetic-neuralgia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Allergic contact dermatitis",
+          "why": "Contact dermatitis can form blisters, but it itches rather than burns, follows the shape of what touched the skin, and is not preceded by days of nerve pain in a band."
+        },
+        {
+          "text": "Bullous pemphigoid",
+          "why": "Bullous pemphigoid affects older adults, but it causes large, tense, itchy blisters on both sides of the body, often on the flexures, not small grouped blisters in a single band."
+        },
+        {
+          "text": "Herpes simplex reactivation",
+          "why": "Herpes simplex can make grouped blisters on a red base, but it usually recurs in a small patch at the same site each time. A first episode at 73 with days of nerve pain and a wide one-sided band fits zoster much better. When the picture is unclear, PCR of blister fluid tells the two apart."
+        },
+        {
+          "text": "Herpes zoster",
+          "correct": true,
+          "why": "Days of burning pain and skin sensitivity, then grouped blisters on a red base in one band on one side that stops at the midline: this is shingles, here in the right T6 dermatome (the level of the xiphoid). It is most common after age 50 and in people with weak cell-mediated immunity."
+        },
+        {
+          "text": "Bullous impetigo",
+          "why": "Bullous impetigo is a staphylococcal skin infection, mostly in young children, with flaccid blisters that leave a thin brown crust. It does not follow a dermatome or start with nerve pain."
+        }
+      ],
+      "keyPoint": "Herpes zoster: burning or tingling pain in a dermatome, then grouped vesicles on a red base in that band, on one side and not crossing the midline. Thoracic dermatomes are the most common site.",
+      "reveal": {
+        "text": [
+          "She asks whether the blisters need to be tested and what can be done. A routine checkup last month included kidney function."
+        ],
+        "labs": [
+          {
+            "title": "Last month (routine visit)",
+            "values": {
+              "cr": 0.9,
+              "egfr": 67
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-antiviral",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postherpetic-neuralgia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral valacyclovir for 7 days, without testing",
+          "correct": true,
+          "why": "Zoster is a clinical diagnosis when the rash is typical. Her rash appeared yesterday evening, so it is less than a day old, well within the 72 hours in which an oral antiviral speeds healing and shortens pain, and she is over 50. Valacyclovir 1 g three times daily (or famciclovir) is easier to take than acyclovir 5 times a day. Her kidney function allows the full dose."
+        },
+        {
+          "text": "PCR of blister fluid, then treat only if positive",
+          "why": "PCR of fluid from an opened blister is the most accurate test, but it is used when the rash is unusual (no dermatome, an immunocompromised host, or possible herpes simplex). Here it would only delay treatment that works best when started early."
+        },
+        {
+          "text": "Topical acyclovir cream applied to the band",
+          "why": "Topical antivirals do not reach the infected nerve and do not help shingles. Treatment is by mouth, or by vein for severe disease."
+        },
+        {
+          "text": "Oral valacyclovir plus a 3-week prednisone taper",
+          "why": "Adding a glucocorticoid does not prevent postherpetic neuralgia. In a 73-year-old it adds risks such as high glucose and blood pressure, mood change and infection, so it is not routine."
+        },
+        {
+          "text": "Admission for intravenous acyclovir",
+          "why": "Intravenous acyclovir is for disseminated zoster, a severely immunocompromised patient, or nerve, brain or eye complications. She is otherwise healthy with one dermatome involved and can be treated at home."
+        }
+      ],
+      "keyPoint": "Typical zoster needs no test. Give an oral antiviral (valacyclovir, famciclovir or acyclovir) within 72 hours of rash onset. Treat at any time if new blisters are still forming, the eye is involved, the rash is disseminated, or the patient is immunocompromised.",
+      "reveal": {
+        "text": [
+          "Valacyclovir 1 g three times daily for 7 days is started, with acetaminophen on a schedule. As she is leaving, she mentions her granddaughter Leah, 27, who has been staying with her since her lease ended. Leah is 30 weeks pregnant. Last night she helped her grandmother put calamine lotion on the blisters on her back.",
+          "Leah never had chickenpox and does not think she was vaccinated. Her varicella IgG at her first prenatal visit was negative, and her obstetrician planned to vaccinate her after delivery. Leah feels well and has no rash."
+        ]
+      }
+    },
+    {
+      "id": "q4-pregnant-contact",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "varicella",
+      "ask": "Which of the following is the most appropriate recommendation for her granddaughter?",
+      "options": [
+        {
+          "text": "Reassurance, since localized zoster spreads only through the air",
+          "why": "It is the other way around. Localized zoster in a healthy person spreads mainly by direct contact with blister fluid, which is full of live virus; airborne spread is the concern with disseminated zoster or an immunocompromised patient. A person who is not immune and touches the fluid can catch chickenpox, not shingles. Leah had direct contact with uncovered blisters."
+        },
+        {
+          "text": "Live varicella vaccine today, within 5 days of exposure",
+          "why": "The varicella vaccine can prevent disease after an exposure in healthy non-pregnant people, but it is a live vaccine and is contraindicated in pregnancy. Leah's vaccination was correctly planned for after delivery."
+        },
+        {
+          "text": "Varicella zoster immune globulin as soon as possible",
+          "correct": true,
+          "why": "Leah is pregnant, not immune and had close contact with an infectious lesion. Chickenpox in pregnancy can cause severe varicella pneumonia in the mother. Congenital varicella syndrome is mainly a risk before 20 weeks; at 30 weeks the concerns are her own illness and, if she is infected near delivery, neonatal varicella. Varicella zoster immune globulin (VariZIG) gives ready-made antibody; it works best given right away and can be given up to 10 days after exposure."
+        },
+        {
+          "text": "Repeat varicella IgG in 3 weeks before deciding",
+          "why": "Waiting to see whether she becomes infected loses the window for prevention. Her negative IgG is already documented, so there is no reason to delay."
+        },
+        {
+          "text": "Oral acyclovir for 7 days starting today",
+          "why": "An antiviral is the treatment if chickenpox appears (best started within 24 hours of the rash). Immune globulin is the preferred prevention for a non-immune pregnant contact; antivirals after exposure are only considered when immune globulin cannot be obtained."
+        }
+      ],
+      "keyPoint": "Localized zoster spreads by contact with blister fluid until all lesions crust; disseminated zoster or zoster in an immunocompromised patient can also spread through the air. Exposed non-immune pregnant women and immunocompromised people get VariZIG within 10 days, as do newborns whose mother's chickenpox began from 5 days before to 2 days after delivery and certain exposed preterm infants. Live varicella vaccine is contraindicated in pregnancy.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 10",
+        "text": [
+          "Leah received immune globulin at her obstetrician's office that afternoon and moved to her mother's house until the blisters crusted. She will be watched for 28 days, since immune globulin can lengthen the incubation period. Mrs. Fields kept the rash covered and paused her piano lessons.",
+          "At follow-up, no new blisters have appeared since the third day of valacyclovir, and every lesion has crusted. Her pain is 4 out of 10. She asks: \"I had chickenpox when I was seven. How could it come back after sixty-six years?\""
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "138/80"
+        },
+        "exam": {
+          "general": "Comfortable at rest.",
+          "skin": "Dry crusts in the right T6 band on a fading red base. No new or open blisters. The band is still sensitive to light touch.",
+          "lymph": "No enlarged nodes."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-latency",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "postherpetic-neuralgia",
+      "ask": "Between her childhood chickenpox and this illness, the virus was most likely located in which of the following?",
+      "options": [
+        {
+          "text": "Basal keratinocytes of the affected skin",
+          "why": "The virus multiplies in skin cells to make the blisters, but only during active infection. It does not stay hidden in the skin for decades."
+        },
+        {
+          "text": "Anterior horn motor neurons of the spinal cord",
+          "why": "Poliovirus injures anterior horn motor neurons. Varicella-zoster virus hides in sensory neurons, which is why zoster causes pain and a rash rather than weakness in most cases."
+        },
+        {
+          "text": "Memory B cells in the lymph nodes",
+          "why": "Epstein-Barr virus stays latent in memory B cells. Varicella-zoster virus does not."
+        },
+        {
+          "text": "Monocytes and bone marrow progenitor cells",
+          "why": "Cytomegalovirus stays latent in monocytes and myeloid progenitor cells. Varicella-zoster virus does not."
+        },
+        {
+          "text": "Sensory neurons of a dorsal root ganglion",
+          "correct": true,
+          "why": "During chickenpox the virus travels up sensory nerves and stays latent in the dorsal root (or cranial nerve) ganglia. As T-cell immunity to the virus fades with age or immune suppression, it reactivates in one ganglion and travels down that nerve to the skin it supplies. That is why the rash fills one dermatome on one side."
+        }
+      ],
+      "keyPoint": "Varicella-zoster virus stays latent in sensory ganglion neurons (dorsal root or cranial nerve ganglia) and reactivates when cell-mediated immunity declines, producing a one-sided dermatomal rash. Herpes simplex also hides in sensory ganglia; EBV in B cells; CMV in monocytes.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "The rash healed completely within 4 weeks, but the burning in the same band has never gone away. Clothing touching the area is still painful, and she has jolts of stabbing pain several times a day. She sleeps about 4 hours a night and has not restarted her lessons. Acetaminophen 1 g three times daily helps only a little.",
+          "Leah never developed chickenpox and delivered a healthy baby girl at term 3 weeks ago."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "136/80"
+        },
+        "exam": {
+          "general": "Tired, with a flat tone when she talks about the pain.",
+          "skin": "Faint pale and pink scars in the right T6 band. Stroking the band with a cotton swab causes burning pain. Pinprick feels dull there compared with the left side.",
+          "mental": "Mood \"worn out\" from poor sleep. No thoughts of self-harm."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 16,
+              "cr": 0.9,
+              "glu": 96,
+              "ca": 9.4,
+              "egfr": 67
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-phn-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "postherpetic-neuralgia",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Gabapentin 100 mg at bedtime, raised slowly",
+          "correct": true,
+          "why": "Pain that lasts 3 months after the rash is postherpetic neuralgia. Gabapentin (or pregabalin) is a first-line drug; it binds the alpha-2-delta subunit of calcium channels and calms overactive pain nerves. In an older adult, start low (100-300 mg at bedtime), raise slowly and keep the total within the limit for her kidney function."
+        },
+        {
+          "text": "Amitriptyline 25 mg at bedtime, raised weekly",
+          "why": "Tricyclics do treat nerve pain, but amitriptyline is strongly anticholinergic and causes sedation, confusion, dizziness on standing and falls. The Beers Criteria advise avoiding it in older adults. If a tricyclic is used, low-dose nortriptyline is the better choice."
+        },
+        {
+          "text": "Oxycodone 5 mg every 6 hours as needed",
+          "why": "Opioids are not first-line for nerve pain. In older adults they cause constipation, sedation, confusion and falls, and carry a risk of dependence."
+        },
+        {
+          "text": "Carbamazepine 100 mg twice daily, raised slowly",
+          "why": "Carbamazepine is the first-line drug for trigeminal neuralgia, not for postherpetic neuralgia. It also causes low sodium, dizziness and many drug interactions in older adults."
+        },
+        {
+          "text": "A second 7-day course of oral valacyclovir",
+          "why": "Postherpetic neuralgia is pain from nerve damage, not ongoing viral replication. Antivirals do not treat it."
+        }
+      ],
+      "keyPoint": "Postherpetic neuralgia is pain lasting 3 months or more after the zoster rash. First-line options are gabapentin or pregabalin (adjusted for kidney function), topical 5% lidocaine, or a tricyclic; in older adults choose nortriptyline over amitriptyline.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Month 4",
+        "text": [
+          "Gabapentin was started at 100 mg at bedtime and raised every few days to 300 mg in the morning and 600 mg at bedtime. Her pain is now 5 out of 10 and she sleeps better.",
+          "Two nights ago she got up to use the bathroom, felt dizzy and unsteady, and fell against her dresser. She did not hit her head or lose consciousness and has a bruise on her left hip. She has felt sleepy during the day, and her ankles have been swollen for a week."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "134/80"
+        },
+        "exam": {
+          "general": "Drowsy but fully oriented.",
+          "extremities": "1+ pitting edema of both ankles.",
+          "msk": "Large bruise over the left lateral hip. Full painless range of motion of the hip; walks without a limp.",
+          "neuro": "Slow, slightly unsteady gait; cannot walk heel to toe. No focal weakness. Blood pressure and heart rate do not change on standing."
+        },
+        "findings": ["leg-edema"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-fall-on-gabapentin",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "falls-in-older-adults",
+      "ask": "Which of the following is the most appropriate change in her treatment?",
+      "options": [
+        {
+          "text": "Switch gabapentin to pregabalin at an equal-strength dose",
+          "why": "Pregabalin works the same way, on the same calcium-channel subunit, and causes the same dizziness, sleepiness and ankle swelling. Switching at an equal dose would not lower her fall risk."
+        },
+        {
+          "text": "Add amitriptyline at bedtime for better pain control",
+          "why": "Adding a strongly anticholinergic, sedating drug that lowers blood pressure on standing would raise her fall risk further. The Beers Criteria advise against amitriptyline in older adults."
+        },
+        {
+          "text": "Continue the same dose until the sleepiness fades",
+          "why": "Her drowsiness has already caused a fall, and the ankle swelling shows she is having more side effects. Waiting puts her at risk of a hip fracture."
+        },
+        {
+          "text": "Lower the gabapentin dose and add lidocaine 5% patches",
+          "correct": true,
+          "why": "Her pain is in one band of skin, which suits a lidocaine patch: it calms the nerve endings locally with almost no effect on the rest of the body. Up to 3 patches can be worn for 12 hours, then off for 12 hours, on healed skin. A lower gabapentin dose should ease the dizziness, sleepiness and swelling. Her amlodipine dose has not changed in years and the ankle swelling began only after the gabapentin increase, so gabapentin is the likely cause. The Beers Criteria (2023) advise lowering gabapentinoid doses when creatinine clearance is below 60 (hers is about 56) and avoiding them together with opioids."
+        },
+        {
+          "text": "Add oxycodone at bedtime for the stabbing pain",
+          "harmful": true,
+          "why": "Combining an opioid with gabapentin adds sedation and can slow breathing, and the FDA warns about this combination in older adults. In someone who just fell from drowsiness, it makes another fall more likely."
+        }
+      ],
+      "keyPoint": "Gabapentinoids commonly cause dizziness, sleepiness, ankle edema and falls in older adults. For localized postherpetic neuralgia, lower the dose and use topical 5% lidocaine, which has almost no systemic side effects; avoid stacking sedating drugs.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Month 5",
+        "text": [
+          "Gabapentin was lowered to 300 mg at bedtime, and she wears lidocaine patches over the band 12 hours a day. Her pain is 2 to 3 out of 10, she sleeps 7 hours a night and she has not fallen again. The ankle swelling and daytime sleepiness are gone.",
+          "She has started teaching again and has met her great-granddaughter. She asks whether shingles can come back."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "132/78"
+        },
+        "exam": {
+          "general": "Alert and comfortable.",
+          "extremities": "No edema.",
+          "neuro": "Steady gait, walks heel to toe normally."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "The attending listens to the whole course, from the chest pain to the lidocaine patches, and has three more questions.",
+    "questions": [
+      {
+        "id": "p1-zoster-vaccine",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "adult-immunizations",
+        "lead": "She wants to know how to avoid another episode. Her pharmacy record shows one dose of the old live shingles vaccine at age 64.",
+        "ask": "Which of the following is the most appropriate recommendation regarding zoster vaccination?",
+        "options": [
+          {
+            "text": "No vaccine, because this episode gives lasting immunity",
+            "why": "Zoster can recur, and the risk rises with age. Vaccination is recommended after an episode, once the rash has healed."
+          },
+          {
+            "text": "No vaccine, because she already had the live zoster vaccine",
+            "why": "Protection from the old live vaccine fades within several years. Anyone who received it should get the recombinant vaccine, at least 8 weeks later."
+          },
+          {
+            "text": "Two doses of recombinant zoster vaccine, 2 to 6 months apart",
+            "correct": true,
+            "why": "The recombinant vaccine (a viral glycoprotein with an adjuvant, not a live virus) is recommended as 2 doses for all adults 50 and older, including after an episode of shingles or a prior live zoster vaccine. Because it is not live, it is also given to immunocompromised adults from age 19."
+          },
+          {
+            "text": "One dose of live attenuated zoster vaccine now",
+            "why": "The live zoster vaccine was less effective and is no longer available in the US. Like other live vaccines, it could not be given in pregnancy or with significant immune suppression."
+          },
+          {
+            "text": "Two doses of the childhood varicella vaccine",
+            "why": "The chickenpox vaccine is for people who are not immune. She is already immune from childhood chickenpox, and this vaccine is not used to prevent shingles."
+          }
+        ],
+        "keyPoint": "Recombinant zoster vaccine: 2 doses 2-6 months apart for adults 50 and older (19 and older if immunocompromised), also after zoster or a prior live zoster vaccine. Live vaccines (varicella, MMR) are avoided in pregnancy and significant immunosuppression."
+      },
+      {
+        "id": "p2-zoster-ophthalmicus",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "postherpetic-neuralgia",
+        "lead": "Her rash was on the trunk. A rash on the face is a different problem.",
+        "ask": "A 70-year-old man has had painful blisters on the left forehead for 4 days. Today there are blisters on the tip of his nose and his left eye is red and watering. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Pain medicine only, since the rash is over 72 hours old",
+            "why": "The 72-hour window does not apply when the eye may be involved. Antivirals are given at any point in zoster ophthalmicus, as they are for immunocompromised patients and disseminated disease."
+          },
+          {
+            "text": "Oral valacyclovir and same-day ophthalmology evaluation",
+            "correct": true,
+            "why": "Blisters on the tip of the nose (Hutchinson sign) mean the nasociliary branch of the ophthalmic nerve is involved, which predicts eye disease. With a red eye he needs an antiviral now and a slit-lamp exam the same day to look for keratitis, uveitis or retinal involvement that can threaten vision."
+          },
+          {
+            "text": "Oral valacyclovir and a routine visit in 2 weeks",
+            "why": "The antiviral is right, but eye complications can damage vision within days. A red eye with zoster on the forehead and nose needs an eye specialist the same day."
+          },
+          {
+            "text": "Prednisolone eye drops alone, with a recheck in 1 week",
+            "harmful": true,
+            "why": "Steroid drops without an antiviral and without a slit-lamp exam can worsen a viral infection of the cornea. Ophthalmology decides whether steroid drops are needed."
+          },
+          {
+            "text": "Topical acyclovir ointment on the forehead blisters",
+            "why": "Topical antivirals do not help zoster and do nothing to protect the eye. Treatment is an oral antiviral plus urgent eye care."
+          }
+        ],
+        "keyPoint": "Herpes zoster ophthalmicus: blisters on the tip of the nose (Hutchinson sign) predict eye involvement. Give an oral antiviral regardless of the 72-hour window and arrange same-day ophthalmology."
+      },
+      {
+        "id": "p3-acyclovir-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "acyclovir",
+        "lead": "You chose valacyclovir. Tell me how it works.",
+        "ask": "Which of the following best explains why valacyclovir acts mainly in virus-infected cells?",
+        "options": [
+          {
+            "text": "It blocks the viral neuraminidase that releases new virions",
+            "why": "That is how oseltamivir and zanamivir work against influenza."
+          },
+          {
+            "text": "It binds the viral DNA polymerase without any activation",
+            "why": "That describes foscarnet, a pyrophosphate analog that needs no activation. This is why foscarnet still works against herpesviruses that lack thymidine kinase."
+          },
+          {
+            "text": "It blocks a viral ion channel and prevents uncoating",
+            "why": "That is how amantadine acts on the M2 channel of influenza A. It has no role against herpesviruses."
+          },
+          {
+            "text": "It inhibits the reverse transcriptase that copies viral RNA",
+            "why": "Reverse transcriptase inhibitors such as tenofovir act on HIV and hepatitis B. Herpesviruses are DNA viruses and copy themselves with a DNA polymerase."
+          },
+          {
+            "text": "It must first be phosphorylated by a viral thymidine kinase",
+            "correct": true,
+            "why": "Valacyclovir is a prodrug that the body converts to acyclovir, with better absorption. Acyclovir is a guanosine analog: the virus's own thymidine kinase adds the first phosphate, so the drug is activated almost only in infected cells. Host kinases finish the job, and the triphosphate blocks viral DNA polymerase and ends the DNA chain. Resistance comes from thymidine kinase mutations. The main toxicity is crystal kidney injury, so dose by kidney function and keep the patient hydrated."
+          }
+        ],
+        "keyPoint": "Acyclovir and valacyclovir are guanosine analogs activated by viral thymidine kinase, then they inhibit viral DNA polymerase. Thymidine kinase-deficient strains are resistant (use foscarnet); watch for crystal nephropathy."
+      }
+    ]
+  }
+}
