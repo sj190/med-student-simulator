@@ -1,0 +1,627 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-cgd-01",
+  "status": "draft",
+  "title": "X-linked chronic granulomatous disease with an abscessed neck node and Aspergillus pneumonia",
+  "rotation": "peds",
+  "guideline": "IDSA Practice Guidelines for the Diagnosis and Management of Aspergillosis (2016); AAP Red Book 2024-2027 (immunization in primary immunodeficiency)",
+  "topics": [
+    {
+      "topicId": "chronic-granulomatous-disease",
+      "name": "Approach to recurrent infections by pattern: antibody, T-cell, phagocyte, complement, spleen",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-granulomatous-disease",
+      "name": "CGD: catalase-positive organisms, suppurative lymphadenitis, abscesses, Aspergillus pneumonia; DHR flow cytometry; X-linked carrier mothers",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-granulomatous-disease",
+      "name": "CGD management: drain and culture, voriconazole for Aspergillus, lifelong TMP-SMX + itraconazole, no BCG, stem cell transplant",
+      "level": "step2"
+    },
+    {
+      "topicId": "neutrophil-respiratory-burst",
+      "name": "Respiratory burst: NADPH oxidase -> superoxide -> H2O2 -> myeloperoxidase -> hypochlorous acid; why catalase matters",
+      "level": "step1"
+    },
+    {
+      "topicId": "myeloperoxidase-deficiency",
+      "name": "Myeloperoxidase deficiency as a mild lookalike",
+      "level": "step1"
+    },
+    {
+      "topicId": "x-linked-agammaglobulinemia",
+      "name": "Bruton agammaglobulinemia (BTK) as an X-linked lookalike",
+      "level": "step1"
+    },
+    {
+      "topicId": "leukocyte-adhesion-deficiency",
+      "name": "LAD type 1: CD18 integrin defect, delayed cord separation, no pus, marked neutrophilia",
+      "level": "step1"
+    },
+    {
+      "topicId": "chediak-higashi-syndrome",
+      "name": "Chediak-Higashi syndrome: LYST, giant granules, albinism, neuropathy",
+      "level": "step1"
+    },
+    {
+      "topicId": "azole-antifungals",
+      "name": "Voriconazole phototoxicity and skin cancer risk; azoles block lanosterol 14-alpha-demethylase",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Yosef Mizrahi",
+    "age": 4,
+    "sex": "M",
+    "weightKg": 15,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "His mother: It's another lump in his neck, just like last year. And this cough has gone on for three weeks now, with fevers every evening. (Yosef, quietly:) It hurts when I turn my head.",
+    "afterEncounter": "His mother: He finished a whole bowl of soup today and asked when he can see his sister. Thank you for going through everything so slowly with us."
+  },
+  "opening": {
+    "time": "On admission",
+    "at": "Day 1",
+    "text": [
+      "A 4-year-old boy is admitted from the pediatric emergency department with 3 weeks of cough, evening fevers and tiredness, and 4 days of a painful swelling on the left side of his neck. He has eaten less and lost 1 kg over the past month. About 4 weeks ago he spent a weekend with his grandfather, helping him spread wood-chip mulch and turn the compost heap in the vegetable garden.",
+      "His mother lists his past infections: an abscess near the anus drained at 10 months, an abscess on the thigh drained at 2 years, and a swollen, pus-filled lymph node on the right side of the neck drained at 3 years. Both drained abscesses grew Staphylococcus aureus, and each took weeks to heal. He has never had ear infections, thrush or chronic diarrhea. His umbilical cord fell off at about 10 days. His vaccines are up to date on the US schedule.",
+      "His parents run a small bakery together. His 7-year-old sister is healthy. His mother's younger brother died at 5 years of age of a lung infection; she was told it was 'a weak immune system' but never learned more. His mother herself gets a red rash on her cheeks in summer and occasional mouth sores."
+    ],
+    "exam": {
+      "general": "Thin, pale, tired boy sitting on his mother's lap. Breathing a little fast. Normal skin and hair color for his family.",
+      "heent": "No thrush. Normal primary teeth for age, mild gingival redness. Tympanic membranes normal.",
+      "lymph": "Left anterior cervical node about 3 cm, red, warm, tender and fluctuant. Old drainage scar on the right side of the neck. Small, firm nodes in both axillae.",
+      "pulm": "Mild tachypnea. Fine crackles at the right base and over the left mid-chest. No wheeze.",
+      "cardio": "Tachycardic, regular. No murmur.",
+      "abdomen": "Soft. Liver edge 3 cm below the right costal margin, not tender. Spleen tip palpable.",
+      "skin": "Healed scars on the left thigh and near the anus. No eczema, no petechiae."
+    },
+    "vitals": {
+      "temp": 38.7,
+      "hr": 132,
+      "bp": "98/58",
+      "rr": 34,
+      "spo2": 93,
+      "weight": 15
+    },
+    "labs": [
+      {
+        "title": "CBC with differential",
+        "values": {
+          "wbc": 17.2,
+          "neut": 74,
+          "bands": 4,
+          "lymph": 16,
+          "mono": 5,
+          "eos": 1,
+          "hgb": 9.8,
+          "hct": 30,
+          "mcv": 73,
+          "plt": 512
+        }
+      },
+      {
+        "title": "Inflammatory markers",
+        "values": {
+          "esr": 84,
+          "crp": 9.8
+        }
+      },
+      {
+        "title": "Comprehensive metabolic panel",
+        "values": {
+          "na": 137,
+          "k": 4.2,
+          "cl": 103,
+          "hco3": 22,
+          "bun": 9,
+          "cr": 0.3,
+          "glu": 96,
+          "ca": 9.2,
+          "tp": 8.6,
+          "alb": 3.1,
+          "ast": 32,
+          "alt": 24,
+          "alp": 210,
+          "tbili": 0.4
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Several round, nodular opacities in both lungs, the largest about 2 cm in the right lower lobe. No pleural effusion. No hilar mass. Heart size normal."
+      }
+    ],
+    "findings": [
+      "neck-lymph-nodes",
+      "tachypnea",
+      "pallor"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-infection-pattern",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "chronic-granulomatous-disease",
+      "ask": "His pattern of infections most strongly suggests a defect in which of the following parts of the immune system?",
+      "options": [
+        {
+          "text": "Antibody production by B cells",
+          "why": "Antibody defects show up after about 6 months, once the mother's IgG fades, as repeated sinus, ear and lung infections with encapsulated bacteria such as pneumococcus and Haemophilus influenzae, plus Giardia and enteroviruses. Deep staphylococcal abscesses and pus-filled lymph nodes are not their pattern, and he has never had ear infections."
+        },
+        {
+          "text": "Cell-mediated immunity by T cells",
+          "why": "T-cell defects present early with thrush, Pneumocystis pneumonia, severe or chronic viral infections, chronic diarrhea and poor growth, and live vaccines can cause disease. He has none of these. His problem is pus-forming bacterial abscesses."
+        },
+        {
+          "text": "Microbial killing by phagocytes",
+          "correct": true,
+          "why": "Repeated deep abscesses (perianal, thigh), suppurative lymph nodes, Staphylococcus aureus each time, slow healing, an enlarged liver and spleen, and now lung nodules after heavy exposure to mulch and compost (a classic source of Aspergillus spores) all point to neutrophils that reach the site and make pus but cannot kill what they swallow. A maternal uncle who died young of a lung infection hints at an X-linked disorder. Other typical sites in this group are liver abscesses and osteomyelitis."
+        },
+        {
+          "text": "Terminal complement components (C5-C9)",
+          "why": "Missing the membrane attack complex leaves a person open to repeated Neisseria infections (meningococcal meningitis or sepsis, disseminated gonococcal infection), usually in adolescence or adulthood. It does not cause staphylococcal abscesses."
+        },
+        {
+          "text": "Splenic clearance of encapsulated bacteria",
+          "why": "Asplenia (or the functional asplenia of sickle cell disease) causes sudden, overwhelming sepsis from encapsulated organisms such as pneumococcus. His spleen is actually enlarged, and his infections are slow, deep abscesses rather than bloodstream sepsis."
+        }
+      ],
+      "keyPoint": "Read recurrent infections by pattern: encapsulated sinopulmonary bacteria = antibody defect; viral, fungal and opportunistic = T-cell defect; staphylococcal abscesses, suppurative nodes and Aspergillus = phagocyte defect; Neisseria = terminal complement; sudden pneumococcal sepsis = asplenia.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 1",
+        "text": [
+          "Neck ultrasound shows a fluid collection inside the node. Pediatric surgery drains it in the procedure room; thick pus is sent for Gram stain and culture. Blood cultures are drawn, and intravenous vancomycin and meropenem are started. He is placed on 1 L of oxygen by nasal cannula.",
+          "The first immune screening results are back."
+        ],
+        "vitals": {
+          "spo2": 96,
+          "o2": "1 L nasal cannula"
+        },
+        "tests": [
+          {
+            "id": "us-neck",
+            "name": "Neck ultrasound",
+            "result": "Enlarged left anterior cervical node (3.1 x 2.4 cm) with a central fluid collection and surrounding inflammation, consistent with suppurative lymphadenitis with abscess. Smaller reactive nodes nearby."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Immunoglobulins and screening",
+            "values": {
+              "immunoglobulins": "IgG 1,520 mg/dL (high for age), IgA 140 mg/dL (normal), IgM 95 mg/dL (normal). Tetanus and pneumococcal antibody titers protective.",
+              "hiv": "Nonreactive"
+            }
+          },
+          {
+            "title": "Lymph node aspirate",
+            "values": {
+              "wound-cx": "Gram stain: many neutrophils, gram-positive cocci in clusters. Culture pending."
+            }
+          }
+        ],
+        "findings": [
+          "neck-dressing-left",
+          "iv-line",
+          "nasal-cannula",
+          "tachypnea",
+          "pallor"
+        ]
+      }
+    },
+    {
+      "id": "q2-confirm-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "chronic-granulomatous-disease",
+      "ask": "Which of the following is the most appropriate test to confirm the suspected diagnosis?",
+      "options": [
+        {
+          "text": "Sweat chloride testing",
+          "why": "Cystic fibrosis can bring Staphylococcus aureus lung infections and Aspergillus problems, but it causes chronic productive cough, bronchiectasis and poor weight gain with fatty stools, not abscesses in the skin and lymph nodes. His pattern points to the phagocyte."
+        },
+        {
+          "text": "Lymphocyte subset flow cytometry",
+          "why": "Counting T, B and NK cells helps when a combined or T-cell defect is suspected (thrush, Pneumocystis, severe viral infections in infancy). His antibody levels are high and his infections are bacterial abscesses, which point away from a lymphocyte problem."
+        },
+        {
+          "text": "Total hemolytic complement (CH50)",
+          "why": "CH50 screens the classical complement pathway and is the right test after repeated Neisseria infections. Complement defects do not cause staphylococcal abscesses."
+        },
+        {
+          "text": "Serum IgE level",
+          "why": "A very high IgE supports hyper-IgE (Job) syndrome, which also causes staphylococcal abscesses. But those abscesses are 'cold' (little redness or warmth), and the syndrome comes with eczema, retained primary teeth and a coarse face. His node was hot and red, and he has no eczema. IgE also rises in many other conditions, so it would not confirm anything."
+        },
+        {
+          "text": "Dihydrorhodamine 123 flow cytometry",
+          "correct": true,
+          "why": "The DHR test measures the neutrophil oxidative burst. Neutrophils are loaded with a dye and stimulated; the hydrogen peroxide made by a working NADPH oxidase oxidizes the dye to a fluorescent form that flow cytometry detects. In chronic granulomatous disease the fluorescence barely changes. It is quantitative, can suggest which gene is involved, and can identify carrier mothers. It has replaced the older nitroblue tetrazolium (NBT) slide test, in which normal neutrophils turn the yellow dye dark blue and CGD neutrophils leave it pale."
+        }
+      ],
+      "keyPoint": "Suspected chronic granulomatous disease: confirm with dihydrorhodamine (DHR) flow cytometry, which shows an absent or reduced neutrophil oxidative burst. The old NBT test (normal turns blue, CGD stays pale) is no longer the test of choice.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "His fever is lower but still returns each evening. The neck wound is draining less. Vancomycin is stopped once the culture shows a methicillin-susceptible organism; meropenem continues while the lung nodules are investigated. With the family's consent, his mother's blood was tested at the same time as his."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 124,
+          "rr": 30
+        },
+        "labs": [
+          {
+            "title": "Yosef: neutrophil oxidative burst",
+            "values": {
+              "dhr": "Abnormal: after stimulation, almost no increase in fluorescence in any of his neutrophils (one single population, stimulation index 1.3). Oxidative burst absent."
+            }
+          },
+          {
+            "title": "Mother: neutrophil oxidative burst",
+            "values": {
+              "dhr": "Abnormal: two separate populations after stimulation. About 45% of her neutrophils shift strongly (normal), and about 55% show no shift."
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "wound-cx": "Staphylococcus aureus, methicillin-susceptible (catalase-positive).",
+              "bcx": "No growth at 48 hours"
+            }
+          }
+        ],
+        "findings": [
+          "neck-dressing-left",
+          "iv-bag",
+          "nasal-cannula",
+          "tachypnea",
+          "pallor"
+        ]
+      }
+    },
+    {
+      "id": "q3-which-disorder",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chronic-granulomatous-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "X-linked chronic granulomatous disease",
+          "correct": true,
+          "why": "His neutrophils make no oxidative burst, and his mother has two neutrophil populations, one normal and one absent. That mosaic pattern comes from random X-inactivation in a woman carrying a defective CYBB gene (which encodes gp91phox), the most common cause of CGD (about two thirds of cases). It also explains the uncle who died young. Carrier women can have lupus-like symptoms such as photosensitive rashes and mouth ulcers, like hers, and those with very few normal neutrophils can have infections themselves."
+        },
+        {
+          "text": "Autosomal recessive chronic granulomatous disease",
+          "why": "Recessive forms (most often in the p47phox gene, NCF1) also abolish or reduce the oxidative burst, often with a little residual DHR signal. But both parents are healthy carriers whose own DHR tests are normal. His mother's mosaic pattern can only come from an X-linked gene."
+        },
+        {
+          "text": "Myeloperoxidase deficiency",
+          "why": "Myeloperoxidase deficiency is common and usually silent; a few people, often with diabetes, get Candida infections. Their neutrophils still make superoxide and hydrogen peroxide, and the NBT test is normal. Because DHR oxidation partly depends on myeloperoxidase, the DHR result can look falsely low in this condition, a known lab pitfall. But it does not cause repeated staphylococcal abscesses, and it would not give the mother a two-population DHR pattern."
+        },
+        {
+          "text": "Hyper-IgE (Job) syndrome",
+          "why": "Usually a dominant STAT3 defect that blocks Th17 cells, giving cold staphylococcal abscesses, eczema, pneumatoceles, retained primary teeth and a very high IgE. The oxidative burst is normal. He has no eczema, his teeth are normal, and his abscesses are hot."
+        },
+        {
+          "text": "X-linked (Bruton) agammaglobulinemia",
+          "why": "Also X-linked and seen in boys, but a BTK defect stops B-cell maturation, so all immunoglobulins are very low, lymph nodes and tonsils are tiny, and infections are encapsulated sinopulmonary bacteria. His IgG is high, his nodes are large, and his burst test is abnormal."
+        }
+      ],
+      "keyPoint": "Absent neutrophil oxidative burst in a boy with a mosaic (two-population) DHR pattern in his mother = X-linked CGD (CYBB, gp91phox), the most common form. Autosomal recessive forms (p47phox most often) have parents with normal DHR.",
+      "reveal": {
+        "text": [
+          "The team diagnoses X-linked chronic granulomatous disease and sends CYBB gene testing. A genetic counselor is asked to meet the family. Because the evening fevers continue on meropenem and the lung nodules have not changed, a chest CT is done. An abdominal ultrasound is done to look at the enlarged liver and spleen, since liver abscess is common in this disease."
+        ],
+        "tests": [
+          {
+            "id": "us-abd",
+            "result": "Liver mildly enlarged with uniform echotexture; no abscess or other focal lesion. Spleen mildly enlarged (10.5 cm) without focal lesions. Gallbladder, kidneys and pancreas normal. No free fluid."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Multiple solid nodules in both lungs, the largest 2.5 cm in the right lower lobe. Several have a faint rim of ground-glass opacity around them (halo). No cavitation. Small hilar and mediastinal lymph nodes. No pleural effusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-catalase-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "neutrophil-respiratory-burst",
+      "ask": "Yosef has never had a serious streptococcal infection, yet his neutrophils cannot kill Staphylococcus aureus. Which of the following best explains this difference?",
+      "options": [
+        {
+          "text": "Streptococci are cleared mainly by the membrane attack complex",
+          "why": "Gram-positive bacteria have a thick peptidoglycan wall that the membrane attack complex cannot pierce; it matters mainly against Neisseria. Streptococci are cleared mostly by opsonization and phagocytosis."
+        },
+        {
+          "text": "Staphylococcal protein A prevents phagocytosis by binding IgG",
+          "why": "Protein A binds the Fc portion of IgG and is a real virulence factor, but it affects everyone equally. It does not explain why a defect in the oxidative burst spares streptococci and not staphylococci."
+        },
+        {
+          "text": "Streptococci are killed by eosinophil major basic protein",
+          "why": "Major basic protein is an eosinophil product aimed mainly at helminths. Neutrophils are the main killers of streptococci."
+        },
+        {
+          "text": "Streptococci lack catalase, so neutrophils can use their peroxide",
+          "correct": true,
+          "why": "This is the classic explanation. Normally NADPH oxidase turns oxygen into superoxide, which becomes hydrogen peroxide; myeloperoxidase then combines hydrogen peroxide with chloride to make hypochlorous acid (bleach). Without NADPH oxidase, the neutrophil can still borrow hydrogen peroxide made by the microbe itself. Catalase-negative organisms such as streptococci leave their peroxide intact, and his working myeloperoxidase uses it to kill them. Catalase-positive organisms (Staphylococcus aureus, Serratia, Burkholderia cepacia, Nocardia, Aspergillus) destroy their own peroxide and survive. (Catalase-negative strains of staphylococci and Aspergillus still cause disease in CGD, so catalase is a helpful rule rather than the whole story.)"
+        },
+        {
+          "text": "Staphylococci resist lysozyme inside the phagolysosome",
+          "why": "Lysozyme and other granule proteins still work in CGD and are not what separates these two organisms. The key difference is whether the organism breaks down its own hydrogen peroxide."
+        }
+      ],
+      "keyPoint": "Respiratory burst: NADPH oxidase -> superoxide -> hydrogen peroxide -> myeloperoxidase -> hypochlorous acid. In CGD, catalase-positive organisms (S. aureus, Serratia, Burkholderia cepacia, Nocardia, Aspergillus) destroy their own peroxide and cannot be killed.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "Pediatric pulmonology performs a flexible bronchoscopy under sedation, with lavage of the right lower lobe. A serum galactomannan sent on admission is negative."
+        ],
+        "tests": [
+          {
+            "id": "bronchoscopy",
+            "name": "Bronchoscopy with bronchoalveolar lavage",
+            "result": "Airways normal apart from mild redness. Lavage fluid: galactomannan index 2.4 (positive). Fungal stain shows narrow septate hyphae branching at acute angles. Bacterial and acid-fast stains negative. Fungal culture pending."
+          }
+        ],
+        "findings": [
+          "neck-dressing-left",
+          "iv-bag",
+          "nasal-cannula",
+          "tachypnea",
+          "pallor"
+        ]
+      }
+    },
+    {
+      "id": "q5-aspergillus-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-granulomatous-disease",
+      "ask": "Which of the following is the most appropriate treatment for his lung infection?",
+      "options": [
+        {
+          "text": "Intravenous fluconazole",
+          "why": "Fluconazole is active against most Candida and Cryptococcus but has no useful activity against Aspergillus."
+        },
+        {
+          "text": "Intravenous voriconazole",
+          "correct": true,
+          "why": "Septate hyphae branching at acute angles with a positive lavage galactomannan mean invasive aspergillosis, a leading cause of death in CGD. In CGD the fungus invades blood vessels less than it does in neutropenic patients, so serum galactomannan is often negative (as his was) and the halo sign is often missing; lavage or biopsy is usually needed. Voriconazole is the first-line drug for invasive aspergillosis in children and adults. In children it is started intravenously at weight-based doses, with trough levels checked (target about 1-5.5 mcg/mL) because children clear it quickly and unpredictably. Treatment lasts many weeks, usually at least 6-12, guided by imaging. Liposomal amphotericin B or isavuconazole are alternatives if voriconazole cannot be used."
+        },
+        {
+          "text": "Intravenous caspofungin alone",
+          "why": "Echinocandins inhibit fungal cell wall synthesis and are used for salvage or in combination, not as single first-line therapy for invasive aspergillosis."
+        },
+        {
+          "text": "Oral itraconazole at prophylaxis dose",
+          "why": "Itraconazole is the standard long-term preventive drug in CGD, but a preventive dose is not treatment for an active invasive infection. An active invasive infection needs full treatment doses of a first-line drug."
+        },
+        {
+          "text": "High-dose prednisone for the granulomas",
+          "why": "Steroids do help some inflammatory complications of CGD, such as colitis or granulomas blocking the bowel or bladder, but they weaken antifungal defenses further and would let an untreated Aspergillus infection spread.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Invasive aspergillosis (septate hyphae at acute angles, positive galactomannan, halo nodules): treat with voriconazole, with trough level monitoring in children. Fluconazole does not cover Aspergillus.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 11",
+        "text": [
+          "Voriconazole was started on day 4 and the fungal culture grew Aspergillus fumigatus. His fevers stopped on day 7, and he came off oxygen on day 8. His voriconazole trough is 2.6 mcg/mL. Meropenem was stopped after 10 days. The neck wound has closed. He is eating well and asking to go home, and the team switches voriconazole to the oral liquid. Children absorb oral voriconazole less completely, so the oral dose is higher than the IV dose (about 9 mg/kg twice daily, up to 350 mg per dose); the trough will be rechecked in about a week.",
+          "Before discharge, his parents ask what can be done to keep this from happening again."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 104,
+          "bp": "100/62",
+          "rr": 24,
+          "spo2": 98,
+          "o2": "Room air"
+        },
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 10.4,
+              "neut": 56,
+              "bands": 0,
+              "lymph": 34,
+              "mono": 7,
+              "eos": 3,
+              "hgb": 10.4,
+              "hct": 32,
+              "mcv": 74,
+              "plt": 388
+            }
+          },
+          {
+            "title": "Inflammatory markers and liver tests",
+            "values": {
+              "esr": 48,
+              "crp": 1.4,
+              "ast": 36,
+              "alt": 40,
+              "alp": 205,
+              "tbili": 0.4
+            }
+          }
+        ],
+        "exam": {
+          "general": "Playful, sitting up and eating.",
+          "lymph": "Left neck incision healed. No new fluctuant nodes.",
+          "pulm": "Breathing comfortably. A few crackles at the right base."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-long-term-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-granulomatous-disease",
+      "ask": "In addition to completing his course of voriconazole, which of the following is the most appropriate long-term plan to prevent future infections?",
+      "options": [
+        {
+          "text": "Monthly intravenous immune globulin and yearly chest imaging",
+          "why": "Immune globulin replaces missing antibodies in disorders such as Bruton agammaglobulinemia or common variable immunodeficiency. His antibody levels are already high; his problem is neutrophil killing, which immune globulin does not fix."
+        },
+        {
+          "text": "Daily oral penicillin and extra meningococcal vaccination",
+          "why": "This is prevention for asplenia or sickle cell disease (penicillin) and complement deficiency (meningococcal vaccines). Penicillin does not prevent staphylococcal or fungal infections in CGD."
+        },
+        {
+          "text": "Lifelong TMP-SMX and itraconazole; transplant referral",
+          "correct": true,
+          "why": "Daily trimethoprim-sulfamethoxazole sharply reduces bacterial infections in CGD, and daily itraconazole (started when the voriconazole treatment course ends) reduces fungal infections. Interferon-gamma injections three times a week are added at some centers. Hematopoietic stem cell transplant is the only established cure, and outcomes are best when done early with a well-matched donor, so referral should start now; his sister can be HLA-typed and DHR-tested. He should also avoid mulch, compost, hay and building dust, and never receive BCG or other live bacterial vaccines."
+        },
+        {
+          "text": "No prophylaxis, with prompt antibiotics for each new infection",
+          "why": "Waiting to treat each infection is how CGD used to be managed, and serious infections, especially Aspergillus, were frequent and often fatal. Lifelong prophylaxis is standard."
+        },
+        {
+          "text": "BCG vaccination and a yearly tuberculin skin test",
+          "why": "BCG is a live attenuated bacterium. In CGD it can cause severe local and spreading infection (BCG-itis or disseminated disease), so it is contraindicated. Live viral vaccines such as MMR and varicella are safe in CGD.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "CGD long term: lifelong TMP-SMX plus itraconazole (with or without interferon-gamma), avoid live bacterial vaccines (BCG) and mulch or compost, and refer for hematopoietic stem cell transplant, the only established cure.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 13",
+        "text": [
+          "Yosef goes home on oral voriconazole and daily TMP-SMX, with a plan to switch to itraconazole when his antifungal course is complete. A repeat chest CT is booked for 4 weeks. The family has a written plan: any fever, new lump, cough or belly pain means a same-day call to the immunology team.",
+          "CYBB testing later confirms a disease-causing variant. The genetic counselor explains that nothing either parent did caused this, that his mother is a carrier, that each of her sons has a 1 in 2 chance of being affected and each daughter a 1 in 2 chance of being a carrier, and that her brother very likely had the same disease. His sister will be tested as a possible carrier and as a donor. His mother is referred to a rheumatologist for her rashes and mouth sores, and the transplant team will meet the family next month."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 100,
+          "rr": 22
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Yosef to Dr. Nwosu: a 4-year-old boy with repeated staphylococcal abscesses and suppurative lymphadenitis, now with Aspergillus pneumonia, diagnosed with X-linked chronic granulomatous disease by DHR testing.",
+    "questions": [
+      {
+        "id": "p1-lad-lookalike",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "leukocyte-adhesion-deficiency",
+        "lead": "Good. Here is another phagocyte disorder that looks very different on the ward.",
+        "ask": "A 5-week-old boy still has his umbilical cord stump attached. The skin around the umbilicus is red and swollen, but there is no pus. His white blood cell count is 46,000/uL, mostly neutrophils. A neutrophil oxidative burst test is normal. Which of the following molecules is most likely defective?",
+        "options": [
+          {
+            "text": "gp91phox subunit of NADPH oxidase",
+            "why": "This is the defect in X-linked CGD. Those neutrophils reach tissues and make plenty of pus but cannot kill catalase-positive organisms, and the burst test would be abnormal. This infant's burst is normal."
+          },
+          {
+            "text": "CD18 subunit of beta-2 integrins",
+            "correct": true,
+            "why": "Leukocyte adhesion deficiency type 1 is an autosomal recessive loss of CD18, the shared beta chain of LFA-1 and Mac-1. Neutrophils roll along the vessel wall but cannot stick firmly and squeeze out into tissue. They pile up in the blood (marked neutrophilia), infections form no pus, the cord separates late (after about 30 days, often with omphalitis), and later come severe gum disease and poor wound healing."
+          },
+          {
+            "text": "Lysosomal trafficking regulator (LYST)",
+            "why": "LYST defects cause Chediak-Higashi syndrome: giant granules in neutrophils, partial albinism, bleeding and neuropathy. Neutrophils are low, not high, and the cord separates normally."
+          },
+          {
+            "text": "Signal transducer STAT3",
+            "why": "STAT3 defects cause hyper-IgE syndrome, with cold staphylococcal abscesses, eczema and retained primary teeth. Neutrophils still leave the blood and the cord separates on time."
+          },
+          {
+            "text": "Bruton tyrosine kinase (BTK)",
+            "why": "BTK defects stop B-cell development. Infections start after about 6 months as maternal antibody fades, and neutrophil counts and cord separation are normal."
+          }
+        ],
+        "keyPoint": "Delayed umbilical cord separation, infections without pus and a very high neutrophil count = leukocyte adhesion deficiency type 1 (CD18, beta-2 integrin), with a normal oxidative burst."
+      },
+      {
+        "id": "p2-chediak-higashi",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "chediak-higashi-syndrome",
+        "lead": "One more phagocyte disorder.",
+        "ask": "A 2-year-old girl has had repeated skin and lung infections with Staphylococcus aureus. She has silvery-gray hair, very light skin and pale blue eyes, unlike the rest of her family, and bruises easily. Her blood smear shows very large purple granules inside her neutrophils. Which of the following processes is most likely defective?",
+        "options": [
+          {
+            "text": "Generation of superoxide by NADPH oxidase",
+            "why": "That is CGD. Pigment, granules and platelets are normal in CGD, and the smear looks ordinary."
+          },
+          {
+            "text": "Firm adhesion of leukocytes to endothelium",
+            "why": "That is leukocyte adhesion deficiency, with infections without pus, delayed cord separation and high neutrophil counts. It does not affect hair or skin color or granule size."
+          },
+          {
+            "text": "Conversion of tyrosine to melanin by tyrosinase",
+            "why": "Isolated oculocutaneous albinism from a tyrosinase defect lightens skin, hair and eyes but does not cause infections, bruising or giant granules."
+          },
+          {
+            "text": "Oxidation of chloride by myeloperoxidase",
+            "why": "Myeloperoxidase deficiency is usually silent, at most causing Candida infections. It does not affect pigment or platelets or create giant granules."
+          },
+          {
+            "text": "Lysosome trafficking and phagolysosome fusion",
+            "correct": true,
+            "why": "Chediak-Higashi syndrome is an autosomal recessive LYST defect that disturbs lysosome formation and movement. Neutrophil granules fuse into giant ones that cannot empty into phagosomes, melanosomes are not delivered to skin and hair (partial albinism), platelet granules are abnormal (easy bruising), and peripheral neuropathy develops later. Many children enter a hemophagocytic 'accelerated phase'. Stem cell transplant treats the blood and immune problems."
+          }
+        ],
+        "keyPoint": "Recurrent pyogenic infections + partial albinism + giant neutrophil granules + neuropathy and easy bruising = Chediak-Higashi syndrome (autosomal recessive LYST defect in lysosome trafficking)."
+      },
+      {
+        "id": "p3-voriconazole-phototoxicity",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "azole-antifungals",
+        "lead": "Last one: a clinic visit a few weeks later.",
+        "ask": "Ten weeks into his voriconazole course, Yosef comes to clinic the day after an afternoon in the park. He has red, burning, sunburn-like patches on his face, ears, neck and the backs of his hands that stop sharply at his sleeves and collar, and over the past month his mother has noticed several new freckles on his cheeks. He has no fever, his mouth and lips are normal, and his blood counts are unchanged. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Staphylococcal cellulitis of the face and hands",
+            "why": "Cellulitis in CGD would be a warm, tender, spreading area at one site, often with fever. A symmetric burn limited to sun-exposed skin with a sharp edge at the clothing line is a light-triggered reaction, not an infection."
+          },
+          {
+            "text": "Drug reaction with eosinophilia and systemic symptoms",
+            "why": "DRESS starts 2-8 weeks after a new drug with fever, facial swelling, a widespread rash, eosinophilia and liver or kidney involvement. He has no fever, his counts are unchanged, and the rash follows the sun, not the whole body."
+          },
+          {
+            "text": "Stevens-Johnson syndrome from TMP-SMX",
+            "why": "Sulfonamides can cause Stevens-Johnson syndrome, but it brings fever, painful dusky or blistering skin that peels, and sores of the mouth, eyes or genitals. His mouth and lips are normal and the rash is limited to sun-exposed skin."
+          },
+          {
+            "text": "Phototoxic reaction to voriconazole",
+            "correct": true,
+            "why": "Voriconazole, like other azoles, blocks lanosterol 14-alpha-demethylase, a fungal cytochrome P450 enzyme, so the fungus cannot make ergosterol for its membrane. With long courses it often makes the skin react to sunlight: burning, sunburn-like rashes on exposed skin, new freckles (lentigines), and sometimes pseudoporphyria (blisters and fragile skin on the backs of the hands). Over months to years this raises the risk of cutaneous squamous cell carcinoma and melanoma, so children on it need strict sun protection and regular skin checks for as long as they take it. TMP-SMX can also sensitize the skin to sun, but much less strongly, and new freckling is typical of voriconazole. His planned switch to itraconazole when the treatment course ends removes the cause; if the reaction is severe before then, another mold-active azole (posaconazole or isavuconazole) can replace it. Its other adverse effects are brief visual changes, liver injury, hallucinations, QT prolongation and many P450 drug interactions."
+          },
+          {
+            "text": "Polymorphous light eruption",
+            "why": "Polymorphous light eruption gives itchy papules or plaques a few hours after the first strong sun of spring and tends to come back each spring, easing as the skin adapts over the summer. It is not tied to a drug and does not cause new freckles. A painful burn on exposed skin with new freckles during a voriconazole course points to the drug."
+          }
+        ],
+        "keyPoint": "Long-term voriconazole: phototoxic sunburn-like rashes, new freckles and pseudoporphyria, with a later risk of squamous cell carcinoma and melanoma; counsel strict sun protection and do regular skin checks. Azoles block lanosterol 14-alpha-demethylase (ergosterol synthesis); voriconazole also causes visual changes, liver injury and QT prolongation."
+      }
+    ]
+  }
+}
