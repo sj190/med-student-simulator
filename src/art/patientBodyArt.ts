@@ -1018,6 +1018,13 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('urticaria')) {
     for (const [x, y] of [[27, 47], [28, 53], [61, 46], [62, 54]]) paintWelt(p, t, x, y);
   }
+  if (f.has('av-fistula-right')) {
+    // healed radiocephalic fistula on the patient's right forearm: a raised, winding vein with a short scar near the wrist
+    const vein = blend(t.skin, '#5d6fa3', 0.35);
+    for (const [vx, vy] of [[29, 46], [29, 47], [28, 48], [28, 49], [29, 50], [29, 51], [28, 52], [28, 53], [29, 54]]) px(vx, vy, vein);
+    for (const [vx, vy] of [[30, 47], [29, 49], [30, 51], [29, 53]]) px(vx, vy, t.skinLight); // highlight on the bulging vein
+    rect(28, 56, 3, 1, blend(t.skin, '#c98b84', 0.5)); // healed incision
+  }
   if (f.has('erythema-migrans')) paintBullseye(p, t, 61, 50, 4, 6); // a ring on the patient's left forearm, below where an IV sits
   if (f.has('ecchymoses')) {
     const bruise = blend(t.skin, '#5b3f86', 0.55);
