@@ -111,7 +111,7 @@ Hair styles: short, long, bun, buzz.
 | psych-bpd-01 | borderline-personality-disorder | Self-harm after a break-up; DBT | Ms. Madison Clarke, 23 F, #ffdbac, long #2b1a10 | reviewed |
 | psych-gad-01 | generalized-anxiety-disorder, social-anxiety-disorder | Months of worry; SSRI/SNRI; buspirone | Mr. Wei Zhang, 41 M, #f1c27d, short #141414 | reviewed |
 | psych-eps-01 | acute-dystonic-reaction, tardive-dyskinesia, antipsychotic-induced-parkinsonism | Dystonia after haloperidol; other movement side effects | Mr. Ricardo Santos, 27 M, #c68642, short #141414 | reviewed |
-| psych-pcp-01 | phencyclidine-intoxication, methamphetamine-use-disorder | Agitation with vertical nystagmus | Mr. Travis Dalton, 25 M, #ffdbac, buzz #d8b45a | planned |
+| psych-pcp-01 | phencyclidine-intoxication, methamphetamine-use-disorder | Agitation with vertical nystagmus | Mr. Travis Dalton, 25 M, #ffdbac, buzz #d8b45a | reviewed |
 
 ## Neurology (neuro)
 
