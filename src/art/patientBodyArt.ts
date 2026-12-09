@@ -394,6 +394,27 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     rect(x + w - 2, 72, 2, 12, blend(t.skinShade, '#d8d4d0', 0.5));
     for (const [mx, my] of [[1, 76], [4, 78], [2, 80], [5, 81], [1, 83], [4, 83]]) rect(x + mx, my, 2, 1, blend(pale, '#7d6aa8', 0.45));
   }
+  if (f.has('leg-splint-right')) {
+    // padded splint along the patient's right leg, held with a tan elastic wrap
+    const { x, w } = legs[0];
+    rect(x - 1, 72, w + 2, 11, '#efe9da');
+    for (let y = 73; y < 83; y += 3) rect(x - 1, y, w + 2, 1, '#c9a77c');
+    rect(x + w, 72, 1, 11, '#d9d0bb');
+  }
+  if (f.has('hip-spica-cast')) {
+    // hip spica cast: white cast over the hips and lap, the whole right leg and the left leg to the knee, with a bar between
+    const cast = '#f3f1ea';
+    const castShade = '#d9d6cc';
+    rect(32, 59, 28, 11, cast);
+    rect(32, 69, 28, 1, castShade);
+    rect(44, 63, 4, 6, '#e4e1d8'); // opening at the diaper area
+    const [r, l] = legs;
+    rect(r.x - 1, 70, r.w + 2, 14, cast);
+    rect(r.x + r.w - 1, 70, 2, 14, castShade);
+    rect(l.x - 1, 70, l.w + 2, 6, cast);
+    rect(l.x + l.w - 1, 70, 2, 6, castShade);
+    rect(r.x + r.w + 1, 74, l.x - r.x - r.w - 2, 2, '#c9b98e'); // wooden bar between the legs
+  }
   if (f.has('leg-dressing-right')) {
     // gauze wrapped around the patient's right shin (fasciotomy or wound dressing)
     const { x, w } = legs[0];
