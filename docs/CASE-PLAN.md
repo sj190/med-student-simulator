@@ -246,7 +246,7 @@ Hair styles: short, long, bun, buzz.
 | fm-obesity-01 | obesity, metabolic-syndrome, nonalcoholic-fatty-liver-disease | Weight-related risks; lifestyle, medication, surgery | Mrs. Latoya Edwards, 44 F, #8d5524, long #141414 | reviewed |
 | fm-hypothyroid-01 | hashimoto-thyroiditis | Fatigue and weight gain; TSH; levothyroxine dosing | Mrs. Svetlana Ivanova, 52 F, #ffdbac, short #d8b45a | reviewed |
 | fm-gout-01 | gout, calcium-pyrophosphate-deposition-disease | Acute podagra; joint fluid; flare treatment; urate lowering later | Mr. Sione Tuilagi, 48 M, #a8723f, short #141414 | reviewed |
-| fm-wellvisit-01 | colorectal-cancer-screening, adult-immunizations | Health maintenance visit at 50; a positive stool test | Mr. Hector Navarro, 50 M, #c68642, short #9a9a9a | planned |
+| fm-wellvisit-01 | colorectal-cancer-screening, adult-immunizations | Health maintenance visit at 50; a positive stool test | Mr. Hector Navarro, 50 M, #c68642, short #9a9a9a | reviewed |
 | fm-zoster-01 | postherpetic-neuralgia, varicella | Shingles rash; antivirals; vaccine; nerve pain after | Mrs. Dorothy Fields, 73 F, #ffdbac, short #e8e8e8 | reviewed |
 | fm-osa-01 | obstructive-sleep-apnea, obesity-hypoventilation-syndrome | Loud snoring, daytime sleepiness, resistant blood pressure; sleep study; CPAP | Mr. Roberto Salazar, 52 M, #c68642, short #555555 | planned |
 | fm-latent-tb-01 | latent-tuberculosis, isoniazid-toxicity | Positive TB test at a work screening; exclude active disease; treatment choice | Ms. Lan Pham, 37 F, #f1c27d, bun #141414 | planned |

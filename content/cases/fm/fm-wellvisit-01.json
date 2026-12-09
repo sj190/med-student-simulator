@@ -1,0 +1,498 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-wellvisit-01",
+  "status": "draft",
+  "title": "Health maintenance at 50: screening tests, adult vaccines, a positive FIT and an advanced adenoma",
+  "rotation": "fm",
+  "guideline": "USPSTF colorectal cancer screening (2021) with USMSTF post-polypectomy surveillance (2020); CDC/ACIP adult immunization schedule; USPSTF hepatitis C (2020) and prostate cancer (2018) screening; ACS and AUA (2023) prostate cancer early detection",
+  "topics": [
+    {
+      "topicId": "colorectal-cancer-screening",
+      "name": "Average-risk colorectal cancer screening from 45: test choices and intervals",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer-screening",
+      "name": "A positive stool test needs a colonoscopy, not a repeat stool test",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer-screening",
+      "name": "Surveillance intervals after adenoma removal (USMSTF 2020)",
+      "level": "step2"
+    },
+    {
+      "topicId": "colonic-adenoma",
+      "name": "Advanced adenoma: 10 mm or larger, villous features or high-grade dysplasia",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-c",
+      "name": "One-time hepatitis C screening for adults 18-79",
+      "level": "step2"
+    },
+    {
+      "topicId": "hiv-screening",
+      "name": "One-time HIV screening for ages 15-65",
+      "level": "step2"
+    },
+    {
+      "topicId": "abdominal-aortic-aneurysm",
+      "name": "AAA ultrasound only for men 65-75 who ever smoked",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer-screening",
+      "name": "Low-dose CT only with a qualifying smoking history",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Diabetes screening at 35-70 with overweight or obesity",
+      "level": "step2"
+    },
+    {
+      "topicId": "adult-immunizations",
+      "name": "Vaccines at 50: hepatitis B (19-59), recombinant zoster, pneumococcal conjugate, influenza, Td/Tdap every 10 years",
+      "level": "step2"
+    },
+    {
+      "topicId": "adult-immunizations",
+      "name": "Recombinant adjuvanted subunit vaccine vs live attenuated vaccine",
+      "level": "step1"
+    },
+    {
+      "topicId": "colorectal-cancer-screening",
+      "name": "Family history of colorectal cancer: start at 40 or 10 years before the relative's diagnosis, colonoscopy every 5 years",
+      "level": "step2"
+    },
+    {
+      "topicId": "prostate-cancer-screening",
+      "name": "PSA screening as a shared decision; earlier discussion for higher-risk men",
+      "level": "step2"
+    },
+    {
+      "topicId": "study-design-bias",
+      "name": "Lead-time bias in screening studies",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Hector Navarro",
+    "age": 50,
+    "sex": "M",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Morning. My daughter booked this for my birthday. I feel fine, so tell me what we need to check and I'll get back to work.",
+    "afterEncounter": "The next colonoscopy date is on my calendar now. My daughter made sure of it."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 50-year-old man comes to the family medicine clinic for a health maintenance visit. He feels well and has no complaints. He has not seen a physician in 9 years; his daughter, who is in nursing school, made the appointment after his 50th birthday last month.",
+      "He repairs refrigeration units and ice machines for restaurants, works alone, and is on call most nights. He has no known medical problems and takes no medications. He has never smoked, drinks 2 or 3 beers on weekends, and has never used injection drugs. He has been married for 26 years and has had no other sexual partners in that time. An HIV test done 8 years ago for a life insurance application was negative.",
+      "He has no rectal bleeding, change in bowel habits, abdominal pain or weight loss. He has never had a colonoscopy or any other colorectal cancer screening. His father died of a heart attack at 74; his mother is 76 and has hypertension. His two younger brothers are healthy. No relative has had colon, prostate or other cancers that he knows of.",
+      "His pharmacy record shows a Tdap dose 4 years ago, after he cut his hand on a sheet-metal panel, and an influenza vaccine 3 weeks ago. His childhood clinic records document 2 doses of MMR vaccine and chickenpox at age 7. He has never received hepatitis B, zoster or pneumococcal vaccines.",
+      "He is 175 cm tall (BMI 28). Two seated blood pressure readings average 124/78 mm Hg. The nurse has already added a lipid panel and a hemoglobin A1c to today's blood draw."
+    ],
+    "exam": {
+      "general": "Well-appearing man in no distress.",
+      "heent": "Normal. Thyroid not enlarged.",
+      "cardio": "Regular rate and rhythm. No murmurs. No carotid bruits.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. No masses. No pulsatile mass. No liver or spleen enlargement.",
+      "skin": "No suspicious moles or rashes.",
+      "extremities": "No edema. Pedal pulses normal."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 68,
+      "bp": "124/78",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 86
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-other-screening",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hepatitis-c",
+      "ask": "Colorectal cancer screening will be discussed next. Which of the following additional screening tests is recommended for him today?",
+      "options": [
+        {
+          "text": "Resting 12-lead ECG",
+          "why": "The USPSTF recommends against screening ECGs in adults at low cardiovascular risk who have no symptoms. Abnormal findings in low-risk people are usually false alarms that lead to more testing without benefit."
+        },
+        {
+          "text": "Low-dose CT of the chest",
+          "why": "Yearly low-dose CT is for adults 50-80 with at least 20 pack-years who still smoke or quit within the past 15 years. He has never smoked."
+        },
+        {
+          "text": "Ultrasound of the abdominal aorta",
+          "why": "A one-time aortic ultrasound is recommended for men 65-75 who have ever smoked. He is 50 and has never smoked."
+        },
+        {
+          "text": "Hepatitis C antibody test",
+          "correct": true,
+          "why": "The USPSTF recommends a one-time hepatitis C antibody test for all adults 18-79, whatever their risk. Chronic hepatitis C can stay silent for decades while it scars the liver, and oral antivirals now cure more than 95% of infections. He has never had one. Repeat testing is only for ongoing risk such as injection drug use. HIV screening is also recommended once for everyone 15-65; his negative test 8 years ago, with no new risk since, already covers it."
+        },
+        {
+          "text": "Prostate-specific antigen level",
+          "why": "The USPSTF advises an individual decision about PSA testing for men 55-69, made after discussing benefits and harms. At 50, with no family history and no other added risk, some groups start the discussion at 45-50, but it stays a shared decision, not a recommended routine test like the one that is correct here."
+        }
+      ],
+      "keyPoint": "Adults 18-79: one-time hepatitis C antibody test. Ages 15-65: one-time HIV test. Aortic ultrasound and low-dose chest CT require a smoking history, and screening ECGs are not recommended for low-risk adults. The A1c the nurse added covers USPSTF diabetes screening for adults 35-70 with a BMI of 25 or more.",
+      "reveal": {
+        "text": [
+          "A hepatitis C antibody test is added to his blood work. Following CDC advice that every adult have hepatitis B tested once, the nurse also adds a hepatitis B panel. Blood is drawn before anything else is done today.",
+          "You bring up colorectal cancer screening. He says he cannot take a day off for a colonoscopy: he is the only technician his restaurant clients call, and he has no one free to drive him home after sedation. He asks whether there is something he can do at home."
+        ]
+      }
+    },
+    {
+      "id": "q2-crc-screening-test",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "colorectal-cancer-screening",
+      "ask": "He declines colonoscopy. Which of the following is the most appropriate colorectal cancer screening plan for him?",
+      "options": [
+        {
+          "text": "Guaiac test on stool from a rectal exam today",
+          "why": "A single stool sample collected during an office rectal exam misses most cancers and is not an accepted screening method. Guaiac-based testing, when used, needs 3 home samples every year."
+        },
+        {
+          "text": "Fecal immunochemical test at home every year",
+          "correct": true,
+          "why": "The USPSTF recommends screening for average-risk adults from 45 to 75, so at 50 he is overdue. When a patient will not have a colonoscopy, the best test is the one he will actually do. FIT uses antibodies against human hemoglobin, so it needs only one sample and no diet or medicine changes, and it must be repeated every year. Other accepted options are colonoscopy every 10 years, stool DNA-FIT every 1-3 years, and CT colonography or flexible sigmoidoscopy every 5 years."
+        },
+        {
+          "text": "Multitarget stool DNA test every 5 years",
+          "why": "The stool DNA-FIT test is an accepted option, but it is repeated every 1-3 years (the label says every 3). A 5-year interval would leave gaps."
+        },
+        {
+          "text": "CT colonography every 10 years",
+          "why": "CT colonography is an accepted option, but it is repeated every 5 years, not 10. It also needs a full bowel prep, and a polyp of 6 mm or larger leads to a colonoscopy."
+        },
+        {
+          "text": "Serum CEA level every year",
+          "why": "CEA is a tumor marker used to follow patients after colon cancer treatment. It is often normal in early cancer and raised by smoking and other conditions, so it is not a screening test."
+        }
+      ],
+      "keyPoint": "Average-risk colorectal cancer screening runs from 45 to 75: colonoscopy every 10 years, FIT every year, stool DNA-FIT every 1-3 years, or CT colonography or flexible sigmoidoscopy every 5 years. From 76 to 85 it is an individual decision; after 85 it is not done.",
+      "reveal": {
+        "text": [
+          "He takes a FIT kit home. The nurse explains: one sample from one bowel movement, no diet or medicine changes, mail it back within a day of collecting it.",
+          "Next you review his vaccines. The nurse has prepared the first dose of recombinant zoster vaccine and a dose of pneumococcal conjugate vaccine, both now recommended for every adult from age 50."
+        ]
+      }
+    },
+    {
+      "id": "q3-hep-b-vaccine",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "adult-immunizations",
+      "ask": "Besides the zoster and pneumococcal vaccines, which of the following vaccines should be offered to him today?",
+      "options": [
+        {
+          "text": "Hepatitis B vaccine series",
+          "correct": true,
+          "why": "Since 2022, ACIP recommends hepatitis B vaccination for all adults 19-59, without asking about risk factors (adults 60 and older get it if they have risk factors or want it). He was born before routine infant vaccination began and has no record of it. Testing first is not required; the panel drawn today can be checked later. A 2-dose adjuvanted vaccine given 1 month apart or a 3-dose series over 6 months both work."
+        },
+        {
+          "text": "Tetanus-diphtheria booster",
+          "why": "Adults need a Td or Tdap booster every 10 years. He had Tdap 4 years ago, so he is not due for 6 more years. A dirty wound would need a booster sooner, after 5 years."
+        },
+        {
+          "text": "Human papillomavirus vaccine",
+          "why": "HPV vaccine is routine through age 26 and may be considered after shared decision-making from 27 to 45. It is not used at 50."
+        },
+        {
+          "text": "Meningococcal conjugate vaccine",
+          "why": "Adults need it only for specific risks: asplenia, complement deficiency or complement inhibitor use, HIV, lab work with meningococcus, travel to areas where it is common, or military recruits and new college dorm residents. He has none."
+        },
+        {
+          "text": "Varicella vaccine, two doses",
+          "why": "He has documented chickenpox, which counts as immunity. Varicella vaccine is for adults without evidence of immunity. His zoster protection comes from the recombinant zoster vaccine."
+        }
+      ],
+      "keyPoint": "Hepatitis B vaccine is routine for every adult 19-59. At 50 he also needs recombinant zoster (2 doses), a pneumococcal conjugate vaccine, influenza every year and Td/Tdap every 10 years.",
+      "reveal": {
+        "text": [
+          "He agrees to the hepatitis B vaccine and chooses the 2-dose series. Before the nurse gives the injections, he hesitates. A friend told him the shingles shot puts the virus into you, and he does not want to get shingles from it."
+        ]
+      }
+    },
+    {
+      "id": "q4-rzv-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "adult-immunizations",
+      "ask": "Which of the following best describes the zoster vaccine he is about to receive?",
+      "options": [
+        {
+          "text": "Live varicella-zoster virus weakened by passage in cell culture",
+          "why": "That was the older zoster vaccine: a single dose of live attenuated virus, about 14 times the amount in the childhood varicella vaccine. It protected less well, its effect faded, it could not be given to immunocompromised patients, and it is no longer sold in the US."
+        },
+        {
+          "text": "Whole varicella-zoster virus killed with a chemical such as formalin",
+          "why": "Whole inactivated vaccines include inactivated polio, hepatitis A and rabies vaccines. No whole killed varicella-zoster vaccine is in use."
+        },
+        {
+          "text": "Inactivated toxin produced by a bacterium and treated to remove its toxicity",
+          "why": "That is a toxoid, such as the tetanus and diphtheria components of Tdap. Toxoids teach the body to neutralize a bacterial toxin and have no role against a virus."
+        },
+        {
+          "text": "Capsular polysaccharide chemically linked to a carrier protein",
+          "why": "That is a conjugate vaccine, such as the pneumococcal vaccine he is also getting today, Hib or meningococcal conjugate vaccines. Linking the sugar to a protein recruits helper T cells so that infants and adults make lasting antibody."
+        },
+        {
+          "text": "A single viral surface glycoprotein made by recombinant DNA, with an adjuvant",
+          "correct": true,
+          "why": "The recombinant zoster vaccine contains glycoprotein E of varicella-zoster virus, made in cultured cells, plus an adjuvant that strongly activates innate immunity. It boosts the virus-specific CD4 T cells that keep the latent virus in check, and protects more than 90% of adults from shingles. Because it contains no virus, it cannot cause chickenpox or shingles and is safe in immunocompromised adults. A sore arm, tiredness and muscle aches for 1-3 days are common. It is given as 2 doses 2-6 months apart from age 50, whatever the history of chickenpox, shingles or the old live vaccine."
+        }
+      ],
+      "keyPoint": "Recombinant zoster vaccine = one viral protein (glycoprotein E) plus an adjuvant. No live virus, so it cannot cause shingles and is safe in immunocompromised adults.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 2",
+        "text": [
+          "Reassured, he received all three vaccines that day. He mailed back his FIT 5 days after the visit, and all of his results are now back. His estimated 10-year risk of atherosclerotic cardiovascular disease is about 3%, so you plan to recommend diet and exercise rather than a statin.",
+          "When you call him about the FIT, he says he was treated for hemorrhoids with a cream 3 years ago and wonders whether they caused it. He has still had no visible bleeding. He asks if he can simply repeat the home test."
+        ],
+        "labs": [
+          {
+            "title": "Hepatitis panel (drawn before vaccination)",
+            "values": {
+              "hcv-ab": "Negative",
+              "hbsag": "Negative",
+              "anti-hbs": "Negative",
+              "anti-hbc": "Negative"
+            }
+          },
+          {
+            "title": "Lipid panel and hemoglobin A1c",
+            "values": {
+              "chol": 196,
+              "ldl": 124,
+              "hdl": 48,
+              "tg": 120,
+              "a1c": 5.4
+            }
+          },
+          {
+            "title": "Fecal immunochemical test",
+            "values": {
+              "fit": "Positive"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-positive-fit",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "colorectal-cancer-screening",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat the FIT in 3 months",
+          "harmful": true,
+          "why": "A positive FIT cannot be cancelled by a negative one later. Bleeding from polyps and cancers comes and goes, so a second negative test would only give false reassurance."
+        },
+        {
+          "text": "CT colonography in the next few weeks",
+          "why": "After a positive stool test, the colon must be examined in a way that can also remove or sample what is found. CT colonography cannot do either, so any finding would still need a colonoscopy."
+        },
+        {
+          "text": "Colonoscopy in the next few weeks",
+          "correct": true,
+          "why": "Any positive non-colonoscopy screening test must be followed by a colonoscopy, which looks at the whole colon and lets polyps be removed in the same procedure. It should be done promptly, ideally within 6 months; delays beyond 9-12 months are linked to cancers found at a later stage. The colonoscopy completes his screening; it is not optional."
+        },
+        {
+          "text": "Flexible sigmoidoscopy in the next few weeks",
+          "why": "A sigmoidoscope reaches only the rectum and sigmoid colon. The bleeding source could be anywhere in the colon, including the right side, which this test cannot see."
+        },
+        {
+          "text": "Hemorrhoid cream, then a FIT next year",
+          "harmful": true,
+          "why": "Blaming a positive FIT on hemorrhoids is a classic error. Hemorrhoids are common and can bleed, but a positive FIT can never be blamed on them without a colonoscopy, because a polyp or cancer may be bleeding at the same time. This would delay the diagnosis of a polyp or cancer by a year or more."
+        }
+      ],
+      "keyPoint": "A positive FIT or stool DNA test, or a CT colonography showing a polyp of 6 mm or larger, needs a colonoscopy, ideally within 6 months. Never repeat the stool test or blame hemorrhoids.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 7",
+        "text": [
+          "His daughter takes a day off to drive him. He has a colonoscopy under moderate sedation and is now in the recovery area. The pathology report arrives 4 days later."
+        ],
+        "tests": [
+          {
+            "id": "colonoscopy",
+            "result": "Complete examination to the cecum; appendiceal opening and ileocecal valve seen. Bowel preparation adequate. Sigmoid colon: 15 mm pedunculated polyp, removed in one piece with a hot snare; a clip was placed on the stalk. Transverse colon: 4 mm flat polyp; ascending colon: 5 mm flat polyp; both removed with a cold snare. Small internal hemorrhoids. No other lesions."
+          },
+          {
+            "id": "pathology",
+            "result": "Sigmoid polyp (15 mm): tubular adenoma with low-grade dysplasia; stalk margin free of dysplasia; no invasive carcinoma. Transverse and ascending colon polyps (4 mm and 5 mm): tubular adenomas with low-grade dysplasia."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-surveillance",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "colorectal-cancer-screening",
+      "ask": "Which of the following is the most appropriate plan for his next colonoscopy?",
+      "options": [
+        {
+          "text": "Repeat colonoscopy in 1 year",
+          "why": "Very short intervals are for special situations: a large polyp removed in pieces (recheck at 6 months), a poor bowel preparation, or Lynch syndrome. His exam was complete, the prep adequate and the large polyp came out in one piece."
+        },
+        {
+          "text": "Repeat colonoscopy in 5 years",
+          "why": "Too long for an advanced adenoma. 3-5 years fits 3-4 small tubular adenomas, and 5 years is the interval for people with a first-degree relative who had colon cancer before 60."
+        },
+        {
+          "text": "Repeat colonoscopy in 10 years",
+          "why": "10 years is for a normal colonoscopy, or fewer than 20 hyperplastic polyps under 10 mm. He had 3 adenomas, one of them 15 mm."
+        },
+        {
+          "text": "Repeat colonoscopy in 3 years",
+          "correct": true,
+          "why": "Any adenoma 10 mm or larger is an advanced adenoma, as is one with villous features or high-grade dysplasia. It carries a higher risk of later advanced neoplasia, so the 2020 US Multi-Society Task Force advises surveillance colonoscopy in 3 years. For comparison: 1-2 tubular adenomas under 10 mm, 7-10 years; 3-4 under 10 mm, 3-5 years; 5-10 adenomas, 3 years."
+        },
+        {
+          "text": "Return to yearly FIT, starting next year",
+          "why": "Once adenomas have been found, follow-up is by colonoscopy, so that new polyps can be seen and removed. Stool tests are for average-risk screening, not surveillance after adenomas."
+        }
+      ],
+      "keyPoint": "After polypectomy (USMSTF 2020): 1-2 tubular adenomas under 10 mm, 7-10 years; 3-4 under 10 mm, 3-5 years; an adenoma 10 mm or larger, villous features, high-grade dysplasia or 5-10 adenomas, 3 years; normal exam, 10 years.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 9",
+        "text": [
+          "He returns to the clinic. He had his second hepatitis B dose 1 month after the first, completing that series, and today he gets his second recombinant zoster vaccine dose. His surveillance colonoscopy is booked for 3 years from now.",
+          "You give him a copy of his pathology report. Because an advanced adenoma found before 60 can move a first-degree relative's screening earlier, he plans to share it with his brothers and his children so they can bring it to their own doctors."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Navarro to Dr. Hale: a well man at 50 with his first screening tests and vaccines, the positive FIT that led to colonoscopy, and the advanced adenoma that set his surveillance at 3 years.",
+    "questions": [
+      {
+        "id": "p1-family-history",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "colorectal-cancer-screening",
+        "lead": "Family history changes the screening plan. Try this one.",
+        "ask": "A 34-year-old woman feels well and has no symptoms. Her father was diagnosed with colon cancer at age 52; his tumor showed normal mismatch repair proteins. No other relatives have had cancer. Which of the following is the most appropriate colorectal cancer screening plan for her?",
+        "options": [
+          {
+            "text": "Colonoscopy starting at 45, repeated every 10 years",
+            "why": "That is the average-risk schedule. A first-degree relative with colon cancer before 60 roughly doubles to triples her risk and moves screening earlier."
+          },
+          {
+            "text": "Colonoscopy starting at 40, repeated every 5 years",
+            "correct": true,
+            "why": "With one first-degree relative diagnosed with colorectal cancer before 60 (or two at any age), screening starts at 40 or 10 years before the youngest relative's diagnosis, whichever comes first, with colonoscopy every 5 years. Ten years before 52 is 42, so 40 comes first."
+          },
+          {
+            "text": "Colonoscopy starting at 42, repeated every 5 years",
+            "why": "The rule uses whichever age is earlier: 40, or 10 years before the relative's diagnosis. 40 comes before 42."
+          },
+          {
+            "text": "Yearly FIT starting at 40 instead of colonoscopy",
+            "why": "For people with a first-degree relative diagnosed before 60, colonoscopy is the recommended test. Stool tests are designed for average-risk screening."
+          },
+          {
+            "text": "Colonoscopy now, repeated every 1-2 years",
+            "why": "Colonoscopy every 1-2 years starting in the 20s is for Lynch syndrome. Her father's tumor kept its mismatch repair proteins, and the family history does not suggest a hereditary syndrome."
+          }
+        ],
+        "keyPoint": "One first-degree relative with colorectal cancer before 60 (or two at any age): colonoscopy every 5 years, starting at 40 or 10 years before the youngest diagnosis, whichever is earlier."
+      },
+      {
+        "id": "p2-psa-higher-risk",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "prostate-cancer-screening",
+        "lead": "Men his age often ask about the PSA test.",
+        "ask": "A 47-year-old Black man feels well and has no urinary symptoms. His father was diagnosed with prostate cancer at age 62. He asks whether he should have a PSA test. Which of the following is the most appropriate response?",
+        "options": [
+          {
+            "text": "Advise him to wait until he turns 55 to consider testing",
+            "why": "55 is when the USPSTF starts the PSA discussion for average-risk men. Black men and men whose father or brother was diagnosed before 65 get prostate cancer earlier and die of it more often, so the discussion should not be put off."
+          },
+          {
+            "text": "Order a PSA level and a rectal exam every year",
+            "why": "Ordering screening without first discussing benefits and harms skips the decision he is entitled to make. The rectal exam is no longer recommended as a screening test because it adds little to the PSA."
+          },
+          {
+            "text": "Order prostate MRI as his first screening test",
+            "why": "MRI is used after an abnormal PSA or exam to decide who needs a biopsy. It is not a first-line screening test."
+          },
+          {
+            "text": "Tell him prostate screening is not recommended at any age",
+            "why": "The USPSTF recommends against PSA screening only from age 70. Before that, screening can reduce deaths from prostate cancer in men who choose it."
+          },
+          {
+            "text": "Discuss benefits and harms and decide together",
+            "correct": true,
+            "why": "PSA screening is a shared decision. Possible benefit: a small reduction in prostate cancer deaths. Possible harms: false positives, biopsies with bleeding and infection, and treatment of slow cancers that would never have caused harm, with risks of incontinence and erectile dysfunction. Because he is Black and his father was diagnosed before 65, groups such as the ACS and AUA advise having this discussion from about 45 (40 if several close relatives were affected young) rather than waiting until 55. If he chooses testing, a PSA is drawn."
+          }
+        ],
+        "keyPoint": "PSA screening is a shared decision for men 55-69, and should be discussed earlier (from about 45) with Black men and men with a first-degree relative diagnosed before 65. Not recommended from 70."
+      },
+      {
+        "id": "p3-lead-time-bias",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "study-design-bias",
+        "lead": "Last one: how screening studies can mislead.",
+        "ask": "A study compares people whose colon cancer was found by a new blood screening test with people diagnosed after symptoms appeared. Mean survival after diagnosis is 7 years with the blood test and 5 years without it, but the average age at death from colon cancer is the same in both groups. Which of the following best explains the apparent survival benefit?",
+        "options": [
+          {
+            "text": "Length-time bias",
+            "why": "Length-time bias happens because screening tends to find slow-growing tumors, which have a better outlook anyway. It needs slower-growing tumors in the screened group; nothing here suggests different tumor behavior, and an identical age at death with a 2-year gap in survival shows that only the start of the clock moved."
+          },
+          {
+            "text": "Selection bias",
+            "why": "Selection bias arises when the groups differ from the start, for example healthier volunteers choosing to be screened. Nothing here suggests that; the clue is the unchanged age at death."
+          },
+          {
+            "text": "Lead-time bias",
+            "correct": true,
+            "why": "The blood test makes the diagnosis about 2 years earlier, so the clock for survival starts earlier, but the course of the disease and the time of death do not change. Survival from diagnosis looks longer only because the starting point moved. Comparing death rates (mortality) rather than survival time avoids this bias."
+          },
+          {
+            "text": "Overdiagnosis",
+            "why": "Overdiagnosis is finding cancers that would never have caused symptoms or death. Here the cancers still caused death at the same age, so they were not harmless."
+          },
+          {
+            "text": "Recall bias",
+            "why": "Recall bias affects studies that rely on people remembering past exposures, mainly case-control studies. Survival and age at death are recorded outcomes, not memories."
+          }
+        ],
+        "keyPoint": "Lead-time bias: earlier diagnosis makes survival look longer without changing when the patient dies. Judge a screening test by whether it lowers mortality."
+      }
+    ]
+  }
+}
