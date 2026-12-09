@@ -1,0 +1,668 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-ida-01",
+  "status": "draft",
+  "title": "Iron deficiency anemia from a bleeding cecal cancer",
+  "rotation": "im",
+  "guideline": "AGA Clinical Practice Guidelines on the Gastrointestinal Evaluation of Iron Deficiency Anemia (2020); NCCN Guidelines for Colon Cancer (2025); AABB International Guidelines for Red Blood Cell Transfusion (2023)",
+  "topics": [
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Microcytic anemia: ferritin is the best first test; low ferritin confirms iron deficiency",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Iron deficiency in older adults and postmenopausal women: GI blood loss until proven otherwise; EGD plus colonoscopy even with a negative stool test",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "IV iron when oral iron fails, is not tolerated or time is short (before surgery); restrictive transfusion threshold of 7 g/dL (8 with cardiovascular disease)",
+      "level": "step2"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Right-sided colon cancer bleeds occultly (iron deficiency); left-sided cancer narrows and obstructs",
+      "level": "step1"
+    },
+    {
+      "topicId": "colorectal-cancer",
+      "name": "Colon cancer staging: CT chest, abdomen and pelvis with contrast plus baseline CEA; right hemicolectomy; surveillance",
+      "level": "step2"
+    },
+    {
+      "topicId": "lynch-syndrome",
+      "name": "Universal MMR/MSI testing of colorectal cancer; MLH1 loss: MLH1 promoter methylation or BRAF V600E testing before germline testing",
+      "level": "step2"
+    },
+    {
+      "topicId": "thalassemia",
+      "name": "Thalassemia trait vs iron deficiency: high RBC count, normal RDW, Mentzer index under 13, raised HbA2",
+      "level": "step2"
+    },
+    {
+      "topicId": "anemia-of-chronic-disease",
+      "name": "Anemia of chronic disease: inflammation raises hepcidin, which degrades ferroportin and traps iron",
+      "level": "step1"
+    },
+    {
+      "topicId": "lead-poisoning",
+      "name": "Lead poisoning: inhibits ALA dehydratase and ferrochelatase; basophilic stippling",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Gloria Mendez",
+    "age": 72,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Good morning, doctor. My granddaughter says I look gray. I get tired so fast now, and I can't stop chewing ice.",
+    "afterEncounter": "Thank you for explaining every step to me. I want to be back in the choir by spring."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 1",
+    "text": [
+      "A 72-year-old woman is referred to the internal medicine clinic for anemia. She is a retired seamstress who still does alterations for her neighbors and sings in her church choir. For 4 months she has felt worn out by midafternoon, and she now has to stop halfway up the stairs to the choir loft to catch her breath. She keeps a cup of ice by her sewing machine and chews it all day. Her granddaughter, who lives with her, noticed she looks pale.",
+      "She has not seen black or bloody stools, and her bowel habits have not changed. She has no abdominal pain, chest pain or fainting. She thinks she has lost about 2 kg without trying. Her menopause was at 51 and she has had no vaginal bleeding since. She eats chicken or beef several times a week. She has hypertension treated with amlodipine and takes naproxen 220 mg a few times a week for knee osteoarthritis. She has never had a colonoscopy; she turned one down years ago because she dreaded the bowel preparation. She has no known heart disease.",
+      "A blood count 3 years ago was normal, with a hemoglobin of 13.1 g/dL. Her primary care physician repeated it last week."
+    ],
+    "exam": {
+      "general": "Thin, pale older woman, alert and cooperative. Comfortable at rest.",
+      "heent": "Pale conjunctivae. Smooth, shiny tongue. Small cracks at both corners of the mouth.",
+      "cardio": "Regular rhythm, rate in the 90s. Soft 2/6 midsystolic murmur at the left sternal border without radiation.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender, not distended. No masses. No enlarged liver or spleen.",
+      "rectal": "Normal sphincter tone. No masses. Small amount of brown stool.",
+      "extremities": "Thin fingernails that are flattened and slightly spoon-shaped. Pale palmar creases. No edema.",
+      "neuro": "Alert and oriented. Normal strength, sensation and gait."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 94,
+      "bp": "128/70",
+      "rr": 16,
+      "spo2": 98,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Complete blood count (last week)",
+        "values": {
+          "wbc": 6.4,
+          "hgb": 8.4,
+          "hct": 27,
+          "mcv": 72,
+          "plt": 438
+        }
+      },
+      {
+        "title": "Red cell indices (last week)",
+        "values": {
+          "rbc": 3.75,
+          "rdw": 18.6
+        }
+      }
+    ],
+    "findings": [
+      "pallor"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-ferritin",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most appropriate next step in evaluation of her anemia?",
+      "options": [
+        {
+          "text": "Hemoglobin electrophoresis",
+          "why": "Electrophoresis looks for thalassemia trait or other hemoglobin variants. Thalassemia trait is lifelong and gives a high or normal red cell count with a narrow RDW. Her count was normal 3 years ago, her RBC count is low and her RDW is wide, so iron should be checked first."
+        },
+        {
+          "text": "Serum vitamin B12 and folate levels",
+          "why": "B12 and folate deficiency make large red cells (high MCV). Her MCV of 72 points to a problem making hemoglobin, such as too little iron."
+        },
+        {
+          "text": "Serum ferritin",
+          "correct": true,
+          "why": "Ferritin reflects the body's iron stores and is the single most useful first test for a microcytic anemia. A low value (under 30 ng/mL, and the AGA uses under 45 ng/mL when deciding on GI evaluation) confirms iron deficiency; nothing else lowers ferritin. It is usually ordered with serum iron, TIBC and transferrin saturation. Ferritin also rises with inflammation, so a normal value does not fully exclude iron deficiency in someone who is acutely ill."
+        },
+        {
+          "text": "Bone marrow aspirate with iron stain",
+          "why": "An absent marrow iron stain is the historical reference standard, but marrow sampling is invasive and almost never needed. A blood ferritin answers the question."
+        },
+        {
+          "text": "Blood lead level",
+          "why": "Lead poisoning can cause a microcytic anemia, but adults get it from work or renovation exposure, often with abdominal pain or neuropathy. She has no exposure, and iron deficiency is far more common."
+        }
+      ],
+      "keyPoint": "Microcytic anemia: check ferritin first. A low ferritin confirms iron deficiency; a normal or high ferritin can still hide it when inflammation is present.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "Her iron studies and blood smear are back. Her primary care physician also sent a fecal immunochemical test last week, which was negative.",
+          "A basic and hepatic panel are normal."
+        ],
+        "labs": [
+          {
+            "title": "Iron studies",
+            "values": {
+              "iron": 24,
+              "tibc": 452,
+              "tsat": 5,
+              "ferritin": 6
+            }
+          },
+          {
+            "title": "Reticulocytes",
+            "values": {
+              "retic": 0.9
+            }
+          },
+          {
+            "title": "Peripheral smear",
+            "values": {
+              "smear": "Small, pale red cells with a wide central pallor and marked variation in size. Scattered long, thin pencil cells. No target cells, basophilic stippling or fragmented cells. Platelets mildly increased."
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 0.8,
+              "glu": 94,
+              "ca": 9.2,
+              "tp": 6.8,
+              "alb": 3.9,
+              "ast": 18,
+              "alt": 14,
+              "alp": 82,
+              "tbili": 0.4
+            }
+          },
+          {
+            "title": "Stool test (last week)",
+            "values": {
+              "fit": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most likely cause of her anemia?",
+      "options": [
+        {
+          "text": "Too little iron in her diet",
+          "why": "Adults lose only about 1 mg of iron a day, and she eats meat several times a week. Diet alone rarely empties iron stores in an adult; when it seems to, a source of blood loss must still be excluded."
+        },
+        {
+          "text": "Slow blood loss from the gastrointestinal tract",
+          "correct": true,
+          "why": "Her ferritin of 6, transferrin saturation of 5% and high TIBC show empty iron stores. She has had no menstrual bleeding for 20 years, so in a woman her age the iron is almost always being lost from the gut: a colon cancer or large polyp, an ulcer or erosions (she takes naproxen), or vascular malformations. Her weight loss makes a cancer a real concern."
+        },
+        {
+          "text": "Anemia of chronic inflammation",
+          "why": "Inflammation traps iron in storage, so ferritin is normal or high and TIBC is low. Her ferritin is 6 and her TIBC is high: the stores are empty, not locked away."
+        },
+        {
+          "text": "Beta-thalassemia trait",
+          "why": "Thalassemia trait is present from birth, with a normal or high RBC count, a normal RDW and normal iron studies. Her blood count was normal 3 years ago, her Mentzer index (MCV divided by RBC count) is about 19, and her ferritin is very low."
+        },
+        {
+          "text": "Poor iron absorption from celiac disease",
+          "why": "Celiac disease can cause iron deficiency at any age and is usually checked with duodenal biopsies or a tTG antibody test during the workup. In a 72-year-old with weight loss, bleeding from the gut is far more likely and more urgent to find."
+        }
+      ],
+      "keyPoint": "Iron deficiency in a man or a postmenopausal woman is gastrointestinal blood loss until proven otherwise, even without visible blood in the stool.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Mrs. Mendez asks whether she can simply take iron pills and skip any procedures."
+        ]
+      }
+    },
+    {
+      "id": "q3-bidirectional-endoscopy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral iron, with further testing only if the anemia does not improve",
+          "harmful": true,
+          "why": "Her hemoglobin would likely rise on iron, but that would not stop the bleeding or show its cause. A cancer could keep growing for months while the numbers look better. Iron should be given alongside the workup, not in place of it."
+        },
+        {
+          "text": "Repeat the fecal immunochemical test on three samples",
+          "why": "Stool tests are screening tools for people without symptoms. Bleeding from tumors comes and goes, and a negative result does not rule out a cancer in someone who already has iron deficiency."
+        },
+        {
+          "text": "Video capsule endoscopy of the small bowel",
+          "why": "The capsule looks at the small bowel. It is used when both upper endoscopy and colonoscopy are negative and the anemia persists or comes back despite iron. It cannot take biopsies and is not the first test."
+        },
+        {
+          "text": "Upper endoscopy and colonoscopy",
+          "correct": true,
+          "why": "Bidirectional endoscopy is recommended for every man and postmenopausal woman with iron deficiency, whatever the stool test showed. Colonoscopy looks for colon cancer, large polyps and vascular malformations; upper endoscopy looks for ulcers, erosions (she takes naproxen) and cancer. Both can be done at the same session. The work-up also includes celiac serology (tTG-IgA, with duodenal biopsies if positive or if suspicion is high) and testing for Helicobacter pylori, which can itself cause iron deficiency. She should stop the naproxen and can start oral iron in the meantime."
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "CT can miss flat or small lesions of the bowel lining and cannot take biopsies or remove polyps. It is not the test for finding the source of chronic bleeding."
+        }
+      ],
+      "keyPoint": "Iron deficiency in a man or a postmenopausal woman: upper endoscopy and colonoscopy, even if a stool test is negative. Small-bowel capsule only if both are negative and the anemia persists or recurs.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 8",
+        "text": [
+          "She stopped the naproxen and started ferrous sulfate 325 mg once a day. Upper endoscopy and colonoscopy were done the same morning under sedation.",
+          "Biopsies were taken from the cecal mass, which was marked with an ink tattoo for the surgeon. The two small polyps were removed."
+        ],
+        "tests": [
+          {
+            "id": "egd",
+            "result": "Mild patchy redness of the gastric antrum without ulcers or erosions. Normal esophagus and duodenum. Biopsies taken from the duodenum and the stomach."
+          },
+          {
+            "id": "colonoscopy",
+            "result": "A 4-cm friable, ulcerated mass on the wall of the cecum next to the ileocecal valve, oozing blood when touched. The scope passes it easily and reaches the terminal ileum. Two 4-mm polyps in the sigmoid colon, removed with a snare. No other lesions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-right-sided-bleeding",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "colorectal-cancer",
+      "ask": "Her cecal mass caused anemia without any change in bowel habits or signs of blockage. Which of the following best explains why tumors in this part of the colon usually present this way?",
+      "options": [
+        {
+          "text": "Wide lumen and liquid stool let tumors bleed before they obstruct",
+          "correct": true,
+          "why": "The cecum and ascending colon have the widest diameter in the colon, and their contents are still liquid. Tumors here tend to grow as bulky masses into the lumen and ooze small amounts of blood that mix into the stool unseen. The usual result is fatigue and iron deficiency anemia, often discovered late. In the narrower left colon, where stool is formed, tumors more often encircle the wall and cause changing bowel habits, thin stools, visible blood and obstruction."
+        },
+        {
+          "text": "Tumors here usually grow in a ring that narrows the lumen",
+          "why": "The ring-shaped (annular, napkin-ring) growth that narrows the lumen is typical of left-sided cancers, which present with obstruction and changing bowel habits."
+        },
+        {
+          "text": "Blood from the right colon is reabsorbed before it reaches the rectum",
+          "why": "The colon does not reabsorb red cells or their iron. The blood is lost in the stool, which is exactly why the iron stores run down."
+        },
+        {
+          "text": "Right-sided tumors are usually mucinous and rarely ulcerate",
+          "why": "Mucinous adenocarcinomas are somewhat more common on the right, but most right-sided cancers are not mucinous, and ulceration is common. Her tumor is an ulcerated mass that oozes blood."
+        },
+        {
+          "text": "Tumors here are usually flat serrated lesions that rarely bleed",
+          "why": "Serrated polyps are more common on the right and can be flat and easy to miss, but her lesion is an ulcerated mass that bleeds on contact."
+        }
+      ],
+      "keyPoint": "Right-sided colon cancer: occult bleeding, iron deficiency anemia and fatigue. Left-sided colon cancer: changing bowel habits, thin stools, visible blood and obstruction.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 12",
+        "text": [
+          "The pathology results are back. A baseline CEA was drawn. She has been referred to a colorectal surgeon, who asks for the next study before planning the operation."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Endoscopic biopsies",
+            "result": "Cecal mass: moderately differentiated invasive adenocarcinoma. Sigmoid polyps: two tubular adenomas without high-grade dysplasia. Duodenum: normal villi, no increase in lymphocytes (no celiac disease). Stomach: mild chronic gastritis, no Helicobacter pylori."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Tumor marker",
+            "values": {
+              "cea": 6.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-staging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "colorectal-cancer",
+      "ask": "Which of the following is the most appropriate next step to stage her cancer?",
+      "options": [
+        {
+          "text": "MRI of the pelvis with contrast",
+          "why": "Pelvic MRI stages rectal cancer, where the depth of invasion and the margin to the pelvic wall decide whether radiation is given before surgery. Her tumor is in the cecum."
+        },
+        {
+          "text": "PET-CT from skull base to mid-thigh",
+          "why": "PET-CT is not part of routine staging. It is used to clarify an unclear finding on CT or before surgery for metastases that may be removable."
+        },
+        {
+          "text": "Chest radiograph and liver ultrasound",
+          "why": "Ultrasound is less sensitive than CT for liver metastases, a chest radiograph misses small lung nodules, and neither shows the lymph nodes well."
+        },
+        {
+          "text": "Whole-body bone scintigraphy",
+          "why": "Bone metastases from colon cancer are uncommon. A bone scan is done only for bone pain or other signs of bone spread."
+        },
+        {
+          "text": "CT chest, abdomen and pelvis with contrast",
+          "correct": true,
+          "why": "Colon cancer spreads mainly to the liver and lungs, and to lymph nodes near the tumor. A contrast CT of the chest, abdomen and pelvis shows all three and is the standard staging study, together with a baseline CEA and a complete colonoscopy to look for a second tumor, both of which she has had."
+        }
+      ],
+      "keyPoint": "Colon cancer staging: CT chest, abdomen and pelvis with IV contrast, baseline CEA and a complete colonoscopy. Pelvic MRI is for rectal cancer; PET-CT is not routine.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 19",
+        "text": [
+          "There is no sign of spread. The surgeon schedules a laparoscopic right hemicolectomy in 3 weeks.",
+          "At the preoperative visit Mrs. Mendez says she stopped the ferrous sulfate after 10 days because of nausea, stomach cramps and hard stools, even when she took it with food. She still gets winded walking in from the parking lot but has no chest pain, lightheadedness or fainting."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "A 4.5-cm mass of the cecal wall with mild stranding of the surrounding fat and three nearby lymph nodes under 1 cm. Normal liver. No peritoneal nodules, no ascites."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Clear lungs without nodules. No enlarged lymph nodes. Normal pleura."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.1,
+              "hgb": 8.2,
+              "hct": 26,
+              "mcv": 71,
+              "plt": 451
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "126/72"
+        }
+      }
+    },
+    {
+      "id": "q6-preop-iv-iron",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most appropriate management of her anemia before surgery?",
+      "options": [
+        {
+          "text": "Transfusion of 2 units of packed red cells now",
+          "why": "Transfusion is reserved for a hemoglobin under 7 g/dL (under 8 with cardiovascular disease) or for symptoms such as chest pain, low blood pressure or active heavy bleeding. Her hemoglobin is 8.2, she is stable and she has no heart disease. Transfusion brings risks (reactions, volume overload, infection) and does not refill her iron stores."
+        },
+        {
+          "text": "Weekly epoetin alfa injections until surgery",
+          "why": "Her marrow is not short of erythropoietin; it is short of iron. Erythropoiesis-stimulating agents do not work without iron and increase the risk of blood clots and stroke, especially in patients with cancer."
+        },
+        {
+          "text": "Intravenous iron before the operation",
+          "correct": true,
+          "why": "IV iron is preferred when oral iron is not tolerated or not absorbed, when blood loss outpaces it, or when time is short. She cannot tolerate the tablets, the tumor keeps bleeding, and surgery is 3 weeks away. A full dose can be given in one or two infusions (for example ferric carboxymaltose, ferric derisomaltose or iron sucrose); the reticulocyte count rises within about a week and hemoglobin rises meaningfully over 2-4 weeks. Starting surgery with a higher hemoglobin lowers the chance of needing a transfusion."
+        },
+        {
+          "text": "Postpone surgery for 3 months to replace iron by mouth",
+          "why": "Delaying cancer surgery lets the tumor grow and keep bleeding, and she has already shown she cannot take oral iron. Her anemia can be corrected within the 3 weeks with IV iron."
+        },
+        {
+          "text": "Switch to every-other-day oral iron until surgery",
+          "why": "A lower or less frequent oral dose can be easier to tolerate, but oral iron raises hemoglobin slowly, and her tumor is still bleeding. With only 3 weeks until surgery, it is unlikely to raise her hemoglobin or refill her stores in time."
+        }
+      ],
+      "keyPoint": "Give IV iron when oral iron is not tolerated or absorbed, cannot keep up with ongoing loss, or time is short (such as before surgery). Transfuse a stable patient only below 7 g/dL (below 8 with cardiovascular disease).",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Day 42",
+        "text": [
+          "She received two infusions of ferric carboxymaltose, one week apart, without reaction. By the day of surgery her hemoglobin had risen to 10.0 g/dL. Her phosphate was mildly low, a known effect of ferric carboxymaltose, and is being followed.",
+          "She underwent a laparoscopic right hemicolectomy without complications and needed no transfusion. It is now the second day after surgery. She is walking in the hallway, passing gas and drinking clear liquids. The surgical pathology report has just been released, including the mismatch repair staining that is done on every colorectal cancer. She has no family history of colon, uterine or other cancers."
+        ],
+        "labs": [
+          {
+            "title": "Day of surgery",
+            "values": {
+              "hgb": 10,
+              "hct": 31,
+              "mcv": 77,
+              "rdw": 19.8,
+              "ferritin": 290,
+              "phos": 2.3
+            }
+          },
+          {
+            "title": "Postoperative day 2",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 9.2,
+              "hct": 28,
+              "mcv": 78,
+              "plt": 318
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Right hemicolectomy specimen",
+            "result": "4.6-cm moderately differentiated adenocarcinoma of the cecum, growing through the muscle layer into the fat around the colon (pT3). No tumor in 0 of 24 lymph nodes (N0). All margins clear. No lymphovascular or perineural invasion."
+          },
+          {
+            "id": "pathology",
+            "name": "Mismatch repair immunohistochemistry (tumor)",
+            "result": "Loss of nuclear staining for MLH1 and PMS2 in tumor cells, with normal staining in the surrounding normal tissue. MSH2 and MSH6 staining intact."
+          }
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 84,
+          "bp": "124/72"
+        },
+        "exam": {
+          "general": "Comfortable, walking with a nurse.",
+          "abdomen": "Soft, appropriately tender around small laparoscopic incisions, which are clean and dry. Bowel sounds present."
+        },
+        "findings": [
+          "pallor",
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-mlh1-loss",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lynch-syndrome",
+      "ask": "Her tumor has lost MLH1 and PMS2 staining. Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Germline multigene panel testing for Lynch syndrome",
+          "why": "Germline testing is the right step when the tumor pattern points to an inherited cause, such as loss of MSH2 or MSH6, or MLH1 loss without methylation or BRAF V600E. In a 72-year-old with no family history, MLH1 loss is usually sporadic, and a quick test on the tumor settles that first."
+        },
+        {
+          "text": "Adjuvant capecitabine for 6 months",
+          "harmful": true,
+          "why": "Her cancer is stage II and mismatch repair deficient, which carries a good prognosis. Fluoropyrimidine chemotherapy alone does not help stage II MMR-deficient tumors and may even do harm, so it is not given."
+        },
+        {
+          "text": "Pembrolizumab for 1 year after surgery",
+          "why": "MMR-deficient tumors respond very well to immune checkpoint inhibitors, but they are used for metastatic MMR-deficient disease and, in some stage III or locally advanced MMR-deficient tumors, around the time of surgery (for example, added to adjuvant chemotherapy for stage III). A completely removed stage II tumor without high-risk features is not treated with immunotherapy."
+        },
+        {
+          "text": "Tumor testing for BRAF V600E or MLH1 promoter methylation",
+          "correct": true,
+          "why": "Loss of MLH1 with its partner PMS2 has two main causes. Most often, especially in older women with right-sided tumors, the MLH1 promoter has been silenced by methylation in the tumor only: a sporadic cancer, usually with a BRAF V600E mutation. Less often it is Lynch syndrome from an inherited MLH1 variant. Testing the tumor for MLH1 promoter methylation (or BRAF V600E) separates the two. A methylated promoter or BRAF V600E means sporadic, and no germline testing is needed. If BRAF is normal, check promoter methylation too, because a normal BRAF alone does not exclude it; if both are absent, she needs germline testing for Lynch syndrome. (BRAF testing applies to colorectal cancer, not to endometrial cancer.)"
+        },
+        {
+          "text": "Colonoscopy every 1-2 years for her children, starting now",
+          "why": "This is the surveillance plan for relatives who carry a Lynch syndrome variant. Lynch syndrome has not been shown, and most MLH1 loss at her age is sporadic. Family screening depends on the next result."
+        }
+      ],
+      "keyPoint": "Tumor MLH1/PMS2 loss: test the tumor for MLH1 promoter methylation or BRAF V600E first. Either one means a sporadic cancer; if both BRAF V600E and promoter methylation are absent, order germline testing for Lynch syndrome. Loss of MSH2 or MSH6 goes straight to germline testing.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 12",
+        "text": [
+          "Tumor testing showed MLH1 promoter hypermethylation and a BRAF V600E mutation: her cancer is sporadic, not Lynch syndrome, so she needs no germline testing and her children need no Lynch syndrome surveillance. Because their mother was diagnosed at 60 or older, they start colon cancer screening at 40 with the usual average-risk tests and intervals. Her cancer is stage II (pT3 N0 M0) and mismatch repair deficient, which carries a good prognosis, so the oncologist recommends surveillance without chemotherapy: an office visit and CEA every 3-6 months for 2 years and then every 6 months to 5 years, CT of the chest, abdomen and pelvis every 6-12 months for up to 5 years, and a colonoscopy 1 year after surgery.",
+          "At her follow-up visit she no longer craves ice, and she climbed the stairs to the choir loft last Sunday without stopping. She uses acetaminophen instead of naproxen for her knees."
+        ],
+        "labs": [
+          {
+            "title": "Follow-up",
+            "values": {
+              "hgb": 12.3,
+              "hct": 38,
+              "mcv": 84,
+              "rdw": 16.1,
+              "ferritin": 182,
+              "cea": 1.9
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.6,
+          "hr": 76,
+          "bp": "130/76"
+        },
+        "exam": {
+          "general": "Well appearing, good color.",
+          "heent": "Pink conjunctivae.",
+          "abdomen": "Small healed incisions. Soft, not tender."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Mendez to Dr. Hale: a 72-year-old seamstress with iron deficiency anemia from a bleeding cecal adenocarcinoma, found by bidirectional endoscopy, treated with IV iron and a right hemicolectomy.",
+    "questions": [
+      {
+        "id": "p1-thal-trait",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "thalassemia",
+        "lead": "Good. Not every small red cell means iron deficiency.",
+        "ask": "A 26-year-old woman whose parents grew up in southern Greece feels well and has a pre-employment blood count. Hemoglobin is 11.3 g/dL, MCV 63 fL, RBC count 5.6 million/uL and RDW 13.6%. Ferritin is 85 ng/mL. A blood count at age 18 was similar. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Oral iron for 3 months, then repeat the blood count",
+            "why": "Her ferritin is normal, so she is not iron deficient. Iron will not fix the small cells, and long-term iron in someone who does not need it can add to iron loading."
+          },
+          {
+            "text": "Colonoscopy",
+            "why": "A young woman with normal iron stores and a stable, lifelong mild anemia does not need a search for blood loss."
+          },
+          {
+            "text": "Blood lead level",
+            "why": "Lead poisoning follows exposure and usually comes with abdominal pain, fatigue or neuropathy. Her lifelong stable counts and high RBC count fit an inherited cause."
+          },
+          {
+            "text": "Hemoglobin electrophoresis",
+            "correct": true,
+            "why": "A very low MCV with only mild anemia, a high RBC count, a normal RDW and a normal ferritin point to thalassemia trait. Her Mentzer index (63 divided by 5.6) is about 11; under 13 favors thalassemia, over 13 favors iron deficiency. Electrophoresis showing HbA2 above 3.5% (sometimes with a little more HbF) confirms beta-thalassemia trait. If electrophoresis is normal, alpha-thalassemia trait is likely and needs DNA testing. No treatment is needed, but she should know her diagnosis before a pregnancy so her partner can be tested."
+          },
+          {
+            "text": "Bone marrow biopsy",
+            "why": "Marrow sampling is not needed for a mild, stable anemia that blood tests can explain."
+          }
+        ],
+        "keyPoint": "Microcytosis with mild anemia, high RBC count, normal RDW, Mentzer index under 13 and normal ferritin: thalassemia trait. Beta-thalassemia trait shows HbA2 above 3.5% on electrophoresis. Do not give iron."
+      },
+      {
+        "id": "p2-hepcidin",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "anemia-of-chronic-disease",
+        "lead": "Now the anemia that is most often confused with iron deficiency.",
+        "ask": "A 66-year-old man with active rheumatoid arthritis has a hemoglobin of 10.2 g/dL and MCV 81 fL. Serum iron is 38 mcg/dL, TIBC 210 mcg/dL and ferritin 340 ng/mL. Which of the following best explains his low serum iron despite ample iron stores?",
+        "options": [
+          {
+            "text": "Increased hepcidin lowers ferroportin on gut cells and macrophages",
+            "correct": true,
+            "why": "Inflammatory cytokines, mainly IL-6, make the liver produce more hepcidin. Hepcidin binds ferroportin, the only channel that exports iron out of cells, and causes it to be destroyed. Iron then stays trapped in macrophages and in duodenal cells (which are shed), so serum iron falls while ferritin stays normal or high. The liver also makes less transferrin, so TIBC is low. Cytokines also blunt the marrow's response to erythropoietin."
+          },
+          {
+            "text": "Decreased hepcidin raises ferroportin on gut cells and macrophages",
+            "why": "This is the pattern in iron deficiency and in hereditary hemochromatosis, where low hepcidin lets more iron leave cells. It would raise serum iron, not lower it."
+          },
+          {
+            "text": "Loss of DMT1 transport into duodenal cells",
+            "why": "DMT1 carries ferrous iron from the gut lumen into duodenal cells. A transport defect would empty the stores and give a low ferritin, not a ferritin of 340."
+          },
+          {
+            "text": "Increased transferrin production by the liver",
+            "why": "Inflammation lowers transferrin production, which is why his TIBC is low. High transferrin (high TIBC) is the signature of iron deficiency."
+          },
+          {
+            "text": "Urinary loss of transferrin through damaged glomeruli",
+            "why": "Transferrin can be lost in heavy proteinuria such as nephrotic syndrome, but nothing suggests kidney disease, and this would not explain a high ferritin."
+          }
+        ],
+        "keyPoint": "Anemia of chronic disease: IL-6 raises hepcidin, which degrades ferroportin and traps iron in macrophages. Low serum iron, low TIBC, normal or high ferritin."
+      },
+      {
+        "id": "p3-lead",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "lead-poisoning",
+        "lead": "Last one: a microcytic anemia with a clue on the smear.",
+        "ask": "A 44-year-old man has spent the past 3 months scraping and sanding the paint in a 1920s house he is restoring. He has crampy abdominal pain, constipation, fatigue and trouble concentrating. Hemoglobin is 10.1 g/dL and MCV 74 fL. The smear shows many red cells with coarse blue dots throughout. Ferritin is normal. Inhibition of which of the following enzymes best explains his anemia?",
+        "options": [
+          {
+            "text": "ALA synthase",
+            "why": "ALA synthase is the first, rate-limiting step of heme synthesis and needs vitamin B6. Its loss (inherited X-linked defect, or B6 deficiency from isoniazid or alcohol) causes sideroblastic anemia, but lead does not act here."
+          },
+          {
+            "text": "Uroporphyrinogen decarboxylase",
+            "why": "Deficiency of this enzyme causes porphyria cutanea tarda, with blistering of sun-exposed skin, not anemia with stippled red cells."
+          },
+          {
+            "text": "Ferrochelatase",
+            "correct": true,
+            "why": "Lead binds sulfhydryl groups and blocks ferrochelatase, the enzyme that puts iron into protoporphyrin to make heme, as well as the earlier enzyme ALA dehydratase. Heme synthesis stalls, ALA builds up in blood and urine, and zinc takes iron's place, raising zinc protoporphyrin. The result is a microcytic anemia with basophilic stippling (lead also blocks the enzyme that clears ribosomal RNA) and ringed sideroblasts in the marrow. Treatment is removing the exposure and chelation for high levels (oral succimer; dimercaprol plus calcium EDTA for encephalopathy or very high levels)."
+          },
+          {
+            "text": "Porphobilinogen deaminase",
+            "why": "Deficiency of this enzyme causes acute intermittent porphyria, with attacks of abdominal pain, neuropathy and psychiatric symptoms but no anemia or stippling."
+          },
+          {
+            "text": "Glucose-6-phosphate dehydrogenase",
+            "why": "G6PD deficiency causes episodes of hemolysis after oxidant stress, with bite cells and Heinz bodies and a normal MCV."
+          }
+        ],
+        "keyPoint": "Lead blocks ALA dehydratase and ferrochelatase: microcytic anemia, basophilic stippling, ringed sideroblasts, high zinc protoporphyrin. Remove the exposure; chelate high levels."
+      }
+    ]
+  }
+}
