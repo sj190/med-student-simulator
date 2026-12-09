@@ -1,0 +1,738 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-thyroid-storm-01",
+  "status": "draft",
+  "title": "Thyroid storm from untreated Graves disease, set off by pneumonia",
+  "rotation": "im",
+  "guideline": "American Thyroid Association guidelines for the diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis (2016); ATA guidelines for thyroid nodules and differentiated thyroid cancer (2015)",
+  "topics": [
+    {
+      "topicId": "thyroid-storm",
+      "name": "Thyroid storm: clinical diagnosis (Burch-Wartofsky score), triggers, and the order of treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Thionamides: PTU in storm, then switch to methimazole; PTU liver toxicity, methimazole first-trimester birth defects",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroid-hormone-synthesis-and-transport",
+      "name": "Why iodide follows the thionamide: iodide as substrate (Jod-Basedow) vs. high-dose block (Wolff-Chaikoff) and its escape",
+      "level": "step1"
+    },
+    {
+      "topicId": "graves-disease",
+      "name": "Graves disease: TSH receptor-stimulating antibodies (type II hypersensitivity), orbitopathy and pretibial myxedema",
+      "level": "step1"
+    },
+    {
+      "topicId": "graves-disease",
+      "name": "Definitive therapy: radioiodine can worsen active eye disease and is contraindicated in pregnancy; surgery or long-term methimazole",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroxine-binding-globulin",
+      "name": "Aspirin displaces T4 from binding proteins and raises free hormone: use acetaminophen for fever in storm",
+      "level": "step1"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Atrial fibrillation in thyrotoxicosis: rate control with a beta-blocker; it often reverts once thyroid levels fall",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithyroid-drug-agranulocytosis",
+      "name": "Thionamide agranulocytosis: fever or sore throat means stop the drug and check a CBC; never switch to the other thionamide",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroid-nodule",
+      "name": "Thyroid nodule workup: TSH and ultrasound first; low TSH -> uptake scan (hot nodules rarely cancer); suspicious nodule -> FNA",
+      "level": "step2"
+    },
+    {
+      "topicId": "papillary-thyroid-cancer",
+      "name": "Papillary carcinoma: clear grooved nuclei, psammoma bodies, lymphatic spread",
+      "level": "step1"
+    },
+    {
+      "topicId": "postpartum-thyroiditis",
+      "name": "Painless postpartum thyroiditis: low uptake, beta-blocker only, watch for a hypothyroid phase",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Fatima Haddad",
+    "age": 38,
+    "sex": "F",
+    "weightKg": 57,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Who are you? It's so hot in here... my heart won't slow down. Where is my husband?",
+    "afterEncounter": "My hands are finally steady. I might be able to thread a needle again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 38-year-old woman is brought to the emergency department by her husband because she has become confused and agitated over the past 12 hours. She runs a small tailoring and alterations shop. Over the past 5 months she has lost 9 kg even though she eats more than usual, keeps the shop windows open while her coworkers wear sweaters, has had loose stools 3-4 times a day, and her hands have shaken so much that she can no longer thread a needle. She blamed the busy wedding season and never saw a doctor about it. Her husband says her eyes have looked 'wide and staring' for several months.",
+      "Four days ago she developed a fever and a cough with yellow sputum. Since last night she has vomited 6 times, had watery diarrhea, and become restless; this morning she insisted there were strangers in the hallway.",
+      "She takes no regular medicines. She smokes about 8 cigarettes a day and does not drink alcohol or use other drugs. Her periods have become light and irregular; the last one was 10 days ago. Her mother had an underactive thyroid."
+    ],
+    "exam": {
+      "general": "Thin, restless and agitated, picking at the sheets. Skin hot, flushed and moist. She has pulled off her oxygen twice.",
+      "heent": "Both eyes protrude, with lid retraction and lid lag; conjunctivae mildly red. Thyroid diffusely enlarged to about 3 times normal size, smooth and not tender, with a bruit over both lobes. Dry lips.",
+      "cardio": "Rapid, irregularly irregular rhythm. Bounding pulses. Jugular venous pressure about 9 cm.",
+      "pulm": "Fine crackles at both bases. Bronchial breath sounds and coarse crackles over the right lower back.",
+      "abdomen": "Soft, mild diffuse tenderness without guarding. Hyperactive bowel sounds.",
+      "neuro": "Oriented to person only. Fine tremor of the outstretched hands. Reflexes brisk throughout. No neck stiffness. No focal weakness.",
+      "skin": "Warm and moist. Firm, raised, slightly orange-brown plaques with a peau d'orange surface over both shins.",
+      "extremities": "Mild pitting edema at both ankles."
+    },
+    "vitals": {
+      "temp": 39.7,
+      "hr": 152,
+      "bp": "156/58",
+      "rr": 26,
+      "spo2": 95,
+      "o2": "2 L nasal cannula",
+      "weight": 57
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 164
+        }
+      }
+    ],
+    "findings": [
+      "proptosis",
+      "conjunctival-injection",
+      "goiter",
+      "diaphoresis",
+      "flushing",
+      "tremor",
+      "tachypnea",
+      "thin-wasted",
+      "nasal-cannula",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "thyroid-storm",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Sepsis from community-acquired pneumonia",
+          "why": "She does have pneumonia, and infection can cause fever, a fast pulse and confusion. But her blood pressure is high with a wide pulse pressure rather than low, and sepsis does not explain months of weight loss with a big appetite, a goiter with a bruit, bulging eyes, tremor and brisk reflexes. The pneumonia is the trigger, not the whole story."
+        },
+        {
+          "text": "Thyroid storm triggered by pneumonia",
+          "correct": true,
+          "why": "Months of untreated hyperthyroidism (weight loss with good appetite, heat intolerance, loose stools, tremor, light periods) plus a diffuse goiter with a bruit and eye disease point to Graves disease. An acute stress, here pneumonia, has tipped her into decompensation: high fever, a ventricular rate over 140 in atrial fibrillation, delirium, vomiting and diarrhea, and heart failure signs. On the Burch-Wartofsky scale she scores well above 45 (fever 25, delirium 20, GI symptoms 10, rate 25, heart failure 10, atrial fibrillation 10, trigger 10), which is highly suggestive of storm. The diagnosis is clinical; lab values do not separate storm from uncomplicated thyrotoxicosis."
+        },
+        {
+          "text": "Serotonin syndrome",
+          "why": "Serotonin syndrome also causes fever, agitation, tachycardia, diarrhea and brisk reflexes, but it needs a serotonergic drug, and clonus (often worse in the legs) is the key sign. She takes no medicines, and it would not explain a goiter or months of weight loss."
+        },
+        {
+          "text": "Pheochromocytoma crisis",
+          "why": "A catecholamine crisis causes spells of severe hypertension, headache, sweating and palpitations. It does not cause a diffuse goiter with a bruit, eye protrusion with lid retraction, or plaques on the shins."
+        },
+        {
+          "text": "Acute bacterial meningitis",
+          "why": "Fever and confusion raise this concern, but she has no headache history, no neck stiffness, and a clear alternative source of fever in the lung. The thyroid findings tie her picture together."
+        }
+      ],
+      "keyPoint": "Thyroid storm is a clinical diagnosis: thyrotoxicosis plus fever, marked tachycardia (often atrial fibrillation), CNS changes, GI symptoms and heart failure, usually after a trigger such as infection, surgery or stopping a thionamide. Burch-Wartofsky 45 or more is highly suggestive.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The emergency physician agrees that this looks like thyroid storm. Blood and sputum cultures are drawn, and ceftriaxone and azithromycin are started for community-acquired pneumonia. Blood has been sent for TSH, free T4, T3, thyroid antibodies, a metabolic panel and a CBC. A urine pregnancy test is negative.",
+          "The thyroid results will take about 2 hours. The resident asks you what to give first."
+        ],
+        "labs": [
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Atrial fibrillation with a ventricular rate of 148. Narrow QRS, no delta waves. No ST elevation; nonspecific ST changes from the rate."
+          },
+          {
+            "id": "cxr",
+            "result": "Dense consolidation in the right lower lobe with air bronchograms. Mildly enlarged heart and prominent upper-lobe vessels. No large effusion."
+          },
+          {
+            "id": "tte",
+            "name": "Bedside echocardiogram",
+            "result": "Hyperdynamic left ventricle with an estimated ejection fraction of 70%. Mildly dilated left atrium. No pericardial effusion. Inferior vena cava 2.2 cm with little respiratory variation."
+          }
+        ],
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "goiter",
+          "diaphoresis",
+          "flushing",
+          "tremor",
+          "tachypnea",
+          "thin-wasted",
+          "nasal-cannula",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "thyroid-storm",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Await the free T4 and T3 before treating",
+          "why": "Thyroid storm is diagnosed at the bedside, and its death rate is high. Hormone levels in storm overlap with those of ordinary thyrotoxicosis and do not change the decision. Treatment starts as soon as the diagnosis is suspected."
+        },
+        {
+          "text": "Oral potassium iodide (SSKI) right away",
+          "harmful": true,
+          "why": "Iodide is part of storm treatment, but it must wait until at least 1 hour after a thionamide has been given. It also does nothing for the dangerous heart rate right now."
+        },
+        {
+          "text": "Synchronized electrical cardioversion",
+          "harmful": true,
+          "why": "She is hypertensive, not in shock, so rate control is the goal. AF driven by thyrotoxicosis rarely stays converted until hormone levels fall, and her AF has lasted an unknown time without anticoagulation, so a shock could dislodge a clot."
+        },
+        {
+          "text": "Intravenous propranolol",
+          "correct": true,
+          "why": "A beta-blocker comes first: it slows the ventricular rate, eases the tremor, agitation and heat, and lowers oxygen demand. Propranolol at high doses also blocks some conversion of T4 to the more active T3. Her echocardiogram shows a hyperdynamic ventricle (high-output state), so beta-blockade is safe; if the ejection fraction were low or she had asthma, a short-acting, cardioselective drug such as esmolol would be chosen. Oral dosing is about 60-80 mg every 4 hours once she can keep pills down."
+        },
+        {
+          "text": "Aspirin and a cooling blanket for the fever",
+          "harmful": true,
+          "why": "Cooling is right, but aspirin is avoided in thyroid storm: salicylates push T4 and T3 off their binding proteins (thyroxine-binding globulin and transthyretin) and raise the free hormone level. Acetaminophen is the antipyretic to use. Fever control alone also leaves the main problem untreated."
+        }
+      ],
+      "keyPoint": "Thyroid storm: treat on clinical suspicion. Start with a beta-blocker (propranolol, or esmolol if the heart is weak), cool with acetaminophen and external cooling (no aspirin), treat the trigger, and give fluids as needed.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "She received 1 mg of intravenous propranolol slowly, repeated twice, then 60 mg by mouth every 4 hours after an antiemetic. Acetaminophen and a cooling blanket were started. Despite the vomiting and diarrhea, intravenous fluids are being held for now because she is volume overloaded (raised jugular venous pressure, crackles, ankle edema and a full inferior vena cava). She has been admitted to the intensive care unit. The laboratory results are back; her calcium of 10.7 and alkaline phosphatase of 142 reflect faster bone turnover driven by thyroid hormone."
+        ],
+        "vitals": {
+          "temp": 39.1,
+          "hr": 118,
+          "bp": "142/60",
+          "rr": 22,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Thyroid function",
+            "values": {
+              "tsh": 0.01,
+              "ft4": 6.4,
+              "t3": 560
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 3.6,
+              "cl": 103,
+              "hco3": 21,
+              "bun": 22,
+              "cr": 0.9,
+              "glu": 158,
+              "ca": 10.7,
+              "tp": 6.6,
+              "alb": 3.4,
+              "ast": 36,
+              "alt": 41,
+              "alp": 142,
+              "tbili": 1.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 13.6,
+              "hgb": 12.1,
+              "hct": 37,
+              "mcv": 84,
+              "plt": 228,
+              "neut": 84,
+              "lymph": 10
+            }
+          }
+        ],
+        "exam": {
+          "general": "Still restless but less agitated. Skin hot and moist.",
+          "cardio": "Irregularly irregular, rate about 118. Bounding pulses."
+        }
+      }
+    },
+    {
+      "id": "q3-thionamide",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hyperthyroidism",
+      "ask": "Her rate is slowing on propranolol. Which of the following is the most appropriate next medication?",
+      "options": [
+        {
+          "text": "Propylthiouracil",
+          "correct": true,
+          "why": "The next step is a thionamide to stop new hormone from being made. Thionamides block thyroid peroxidase, the enzyme that attaches iodine to thyroglobulin and couples the iodinated tyrosines. PTU is often preferred in storm because it also blocks type 1 deiodinase, which converts T4 to T3 in the tissues, so active hormone falls faster. A typical regimen is a 500-1000 mg loading dose and then 250 mg every 4 hours. Methimazole at high doses is an acceptable alternative. Baseline liver tests and a neutrophil count are checked first because both drugs can harm the liver and the bone marrow."
+        },
+        {
+          "text": "Oral cholestyramine",
+          "why": "Cholestyramine binds thyroid hormone excreted in bile and lowers levels a little by interrupting its recirculation from the gut. It is an optional add-on in severe cases, not a substitute for blocking new hormone synthesis."
+        },
+        {
+          "text": "Radioactive iodine (I-131) ablation",
+          "harmful": true,
+          "why": "Radioiodine takes weeks to months to work and can briefly release more hormone as the gland is damaged, which could worsen the storm. It is a definitive treatment for later, not an emergency drug."
+        },
+        {
+          "text": "Total thyroidectomy today",
+          "harmful": true,
+          "why": "Operating on a patient in storm carries a high risk of worsening the crisis. Surgery is done once she is euthyroid on medicines, unless medical treatment fails or cannot be used."
+        },
+        {
+          "text": "Therapeutic plasma exchange",
+          "why": "Plasma exchange removes circulating hormone and is a rescue option when storm does not respond to standard drugs or the drugs cannot be given. It is not the next step for a patient already improving on a beta-blocker."
+        }
+      ],
+      "keyPoint": "Storm treatment order: beta-blocker, then a thionamide (PTU often preferred in storm because it also blocks peripheral T4-to-T3 conversion), then iodide at least 1 hour later, plus glucocorticoids and treatment of the trigger.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "She received a 500 mg loading dose of propylthiouracil by mouth and will take 250 mg every 4 hours. Her vomiting has eased. The resident now writes an order for potassium iodide (SSKI), 5 drops by mouth every 6 hours, to start 1 hour after the PTU dose."
+        ],
+        "vitals": {
+          "temp": 38.8,
+          "hr": 112,
+          "rr": 22
+        },
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "goiter",
+          "diaphoresis",
+          "tremor",
+          "tachypnea",
+          "thin-wasted",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-iodide-timing",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "thyroid-hormone-synthesis-and-transport",
+      "ask": "Which of the following best explains why the iodide is started only after the thionamide has been given?",
+      "options": [
+        {
+          "text": "Iodide speeds the breakdown of the thionamide in the liver",
+          "why": "Iodide does not change how the liver handles PTU or methimazole. The timing rule is about what the thyroid itself does with the iodide."
+        },
+        {
+          "text": "The thionamide is needed to block iodide entry into the follicular cell",
+          "why": "Thionamides do not block the sodium-iodide symporter; perchlorate and pertechnetate compete there. Thionamides act inside the gland by blocking thyroid peroxidase."
+        },
+        {
+          "text": "Iodide given first would supply more substrate for hormone synthesis",
+          "correct": true,
+          "why": "Thyroid peroxidase uses iodide to iodinate tyrosine residues on thyroglobulin. High-dose iodide on its own briefly shuts down organification (the Wolff-Chaikoff effect) and, most usefully, stops the gland from releasing stored hormone, so levels fall within hours. But the gland escapes that block within days to 1-2 weeks, and an overactive gland that is not blocked by a thionamide can then turn the large iodide load into still more stored hormone (the Jod-Basedow effect). Giving the thionamide first means the extra iodide cannot be used to make hormone, whatever happens to the iodide block."
+        },
+        {
+          "text": "Iodide given first would cause the gland to release its stored hormone",
+          "why": "It is the reverse: high-dose iodide inhibits the breakdown of thyroglobulin and the release of stored T4 and T3. That rapid block on release is why iodide is useful in storm."
+        },
+        {
+          "text": "Iodide given first would increase peripheral conversion of T4 to T3",
+          "why": "Iodide has no meaningful effect on the deiodinases. Conversion is reduced by PTU, propranolol, glucocorticoids and iodinated contrast agents such as ipodate."
+        }
+      ],
+      "keyPoint": "Give iodide at least 1 hour after the thionamide. High-dose iodide blocks hormone release and organification (Wolff-Chaikoff) but the gland escapes within 1-2 weeks; without a thionamide, the iodide load then fuels more hormone (Jod-Basedow).",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Potassium iodide started 1 hour after the PTU. She was also given intravenous hydrocortisone, 300 mg and then 100 mg every 8 hours: glucocorticoids reduce conversion of T4 to T3 and cover a possible relative shortage of cortisol under this stress.",
+          "This morning she knows where she is and recognizes her husband. She has not vomited since last night and has taken some soup."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 96,
+          "bp": "134/66",
+          "rr": 18,
+          "spo2": 96,
+          "o2": "1 L nasal cannula"
+        },
+        "exam": {
+          "general": "Calm and oriented. Skin warm, less moist.",
+          "cardio": "Irregularly irregular, rate about 96.",
+          "neuro": "Oriented to person, place and time. Fine tremor persists. Reflexes brisk."
+        },
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "goiter",
+          "tremor",
+          "thin-wasted",
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-graves-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "graves-disease",
+      "ask": "Which of the following best describes the mechanism of her hyperthyroidism?",
+      "options": [
+        {
+          "text": "Cytotoxic T cells destroying thyroid follicles and releasing stored hormone",
+          "why": "Cell-mediated destruction of follicles is Hashimoto thyroiditis (type IV hypersensitivity). It can cause a brief hormone leak early on, with low radioiodine uptake, but it does not keep the gland overactive for months."
+        },
+        {
+          "text": "Immune complexes deposited in the thyroid that activate complement",
+          "why": "That describes type III hypersensitivity, as in serum sickness or lupus nephritis. It is not how Graves disease affects the thyroid."
+        },
+        {
+          "text": "A pituitary adenoma that secretes TSH",
+          "why": "A TSH-secreting adenoma gives a high or inappropriately normal TSH with a high free T4. Her TSH is suppressed."
+        },
+        {
+          "text": "An activating mutation of the TSH receptor in a single nodule",
+          "why": "This is a toxic adenoma: one autonomous 'hot' nodule with the rest of the gland suppressed. Toxic multinodular goiter is the same idea in several nodules, usually in older adults, with patchy uptake, and it is sometimes unmasked by an iodine load such as contrast or amiodarone. She has a smooth, diffusely enlarged gland, eye disease and shin plaques, which no nodular cause produces."
+        },
+        {
+          "text": "IgG antibodies that bind and stimulate the TSH receptor",
+          "correct": true,
+          "why": "Graves disease is a type II hypersensitivity in which the antibody stimulates its target rather than destroying it. Thyroid-stimulating immunoglobulins mimic TSH, so the gland grows (diffuse goiter, increased blood flow causing a bruit) and makes excess hormone, which suppresses the pituitary's TSH. The same receptor on orbital fibroblasts and fat cells drives the eye disease: T cells and the antibodies activate the fibroblasts, which lay down glycosaminoglycans and swell the muscles and fat behind the eye. The same process in the skin of the shins causes pretibial myxedema."
+        }
+      ],
+      "keyPoint": "Graves disease: stimulating IgG against the TSH receptor (type II hypersensitivity). Ophthalmopathy and pretibial myxedema (fibroblast activation with glycosaminoglycan deposition) are unique to Graves among causes of hyperthyroidism.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "She is afebrile, eating full meals and off oxygen. Yesterday her rhythm changed to sinus on its own. Because her AF lasted more than 48 hours before it converted, cardiology started apixaban for at least 4 weeks; after that, her stroke risk score (female sex and heart failure, which may prove temporary) will decide whether it continues once she is euthyroid, and it will be stopped before any surgery. Her thyroid antibody results are back as well. Her sputum culture grew Streptococcus pneumoniae, and her antibiotics have been narrowed. She asks when she can go back to her shop.",
+          "The latest results are back."
+        ],
+        "vitals": {
+          "temp": 37.0,
+          "hr": 84,
+          "bp": "126/70",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "Room air"
+        },
+        "labs": [
+          {
+            "title": "Thyroid antibodies (sent on arrival)",
+            "values": {
+              "tsi": "Positive (high)",
+              "tpo": "Positive"
+            }
+          },
+          {
+            "title": "Thyroid function",
+            "values": {
+              "tsh": 0.01,
+              "ft4": 2.6,
+              "t3": 176
+            }
+          },
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "alb": 3.5,
+              "ast": 30,
+              "alt": 35,
+              "alp": 128,
+              "tbili": 0.8
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 11.2,
+              "hgb": 11.9,
+              "plt": 246,
+              "neut": 78
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 84. Normal intervals. No ST changes."
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, sitting up and talking easily.",
+          "cardio": "Regular rhythm, rate 84. Soft flow murmur.",
+          "pulm": "Faint crackles at the right base only.",
+          "neuro": "Oriented. Very slight tremor. Reflexes normal.",
+          "extremities": "No ankle edema."
+        },
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "goiter",
+          "thin-wasted",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-switch-to-methimazole",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyperthyroidism",
+      "ask": "Which of the following is the most appropriate change to her antithyroid treatment?",
+      "options": [
+        {
+          "text": "Continue propylthiouracil as her long-term drug",
+          "why": "PTU carries a boxed warning for severe, sometimes fatal liver injury, so it is not used long term when methimazole is an option. Its main remaining uses are storm and the first trimester of pregnancy."
+        },
+        {
+          "text": "Switch from propylthiouracil to methimazole",
+          "correct": true,
+          "why": "Her storm has resolved: she is afebrile, oriented, in sinus rhythm, and her T3 is normal with free T4 falling. Methimazole is the preferred thionamide for everyone else because it is safer for the liver and taken once a day. It is avoided in the first trimester of pregnancy because it can cause birth defects such as scalp defects (aplasia cutis) and choanal or esophageal atresia, so she needs reliable contraception while she takes it. The hydrocortisone and iodide are tapered off as her levels fall, and propranolol continues until she is euthyroid."
+        },
+        {
+          "text": "Stop propylthiouracil and keep the potassium iodide alone",
+          "harmful": true,
+          "why": "Iodide alone loses its effect within 1-2 weeks as the gland escapes the block, and a gland loaded with iodide can then release a large burst of hormone. Iodide is always paired with a thionamide."
+        },
+        {
+          "text": "Stop all antithyroid drugs now that she has improved",
+          "harmful": true,
+          "why": "Her free T4 is still high and the antibodies driving her Graves disease are still there. Without a thionamide, thyrotoxicosis and possibly storm would return."
+        },
+        {
+          "text": "Add levothyroxine to the propylthiouracil",
+          "why": "'Block and replace' (a thionamide plus thyroid hormone) needs higher thionamide doses and causes more side effects without a better outcome, so it is not recommended. Adding hormone to a patient who is still thyrotoxic would also worsen her symptoms."
+        }
+      ],
+      "keyPoint": "After thyroid storm resolves, switch PTU to methimazole and taper the glucocorticoid and iodide. PTU is kept for storm, the first trimester and methimazole intolerance because of liver toxicity; methimazole is teratogenic in the first trimester.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 5",
+        "text": [
+          "She is switched to methimazole 30 mg once a day, and the hydrocortisone and potassium iodide are tapered off. Propranolol is lowered to 40 mg every 6 hours. She agrees to start a contraceptive implant before discharge.",
+          "An ophthalmologist examines her eyes: both eyes protrude 23 mm, the lids are red and swollen, the eyes ache when she looks up, and she sees double when looking up and to the side. Vision and color vision are normal. The eye disease is active and moderate to severe. She is advised to stop smoking, which worsens Graves eye disease and its response to treatment, and to use lubricating drops.",
+          "Before going home she asks about a permanent solution for her thyroid."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "122/72"
+        },
+        "exam": {
+          "heent": "Proptosis on both sides with lid retraction, mild lid swelling and redness of the conjunctivae. Double vision on upward and lateral gaze. Goiter smaller and the bruit softer."
+        },
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "periorbital-edema",
+          "goiter",
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q7-definitive-therapy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "graves-disease",
+      "ask": "Which of the following treatments is most likely to worsen her eye disease?",
+      "options": [
+        {
+          "text": "Total thyroidectomy once she is euthyroid",
+          "why": "Surgery removes the source of hormone and, over time, the antigen that drives the antibodies, and it does not worsen eye disease. It is a good choice for her: active moderate-to-severe eye disease, a large goiter, a recent storm, and a wish to avoid radiation. Risks are hypoparathyroidism (low calcium) and recurrent laryngeal nerve injury; she will need lifelong levothyroxine."
+        },
+        {
+          "text": "Long-term low-dose methimazole",
+          "why": "Keeping her euthyroid with methimazole does not harm the eyes, and long-term methimazole is reasonable in active eye disease. Remission is less likely with a large goiter and very high antibody levels."
+        },
+        {
+          "text": "Radioactive iodine ablation",
+          "correct": true,
+          "why": "Radioiodine releases thyroid antigens as the gland is destroyed, so TSH receptor antibody levels rise for months and eye disease can flare or appear, especially in smokers and in those with high antibody levels or active disease. It is avoided in active moderate-to-severe or sight-threatening eye disease; in mild active disease it may be given with a short course of prednisone. It is also contraindicated in pregnancy and breastfeeding, and pregnancy should be avoided for 6 months afterward."
+        },
+        {
+          "text": "Oral selenium supplements",
+          "why": "Selenium is sometimes given for mild active Graves eye disease to slow progression, mainly where selenium intake is low. It does not worsen the eyes."
+        },
+        {
+          "text": "Intravenous methylprednisolone pulses",
+          "why": "IV glucocorticoid pulses are a first-line treatment for active moderate-to-severe Graves eye disease. They calm the inflammation; they do not worsen it."
+        }
+      ],
+      "keyPoint": "Definitive therapy for Graves disease: radioiodine, surgery or long-term methimazole. Radioiodine can worsen Graves eye disease (avoid it in active moderate-to-severe disease; steroid cover if mild) and is contraindicated in pregnancy. Smoking is the main modifiable risk factor for eye disease.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 6",
+        "text": [
+          "After talking it over with the endocrinologist, she chooses a total thyroidectomy in about 6-8 weeks, once methimazole has made her euthyroid; she will take potassium iodide for about 10 days before surgery to reduce the gland's blood flow. Ophthalmology will start treatment for her eye disease.",
+          "She goes home on methimazole, propranolol, apixaban and amoxicillin to finish her pneumonia treatment, with a nicotine patch and a smoking-cessation referral. Before discharge, the nurse goes over the warning signs that need a call to the clinic right away, including fever, sore throat or mouth sores, yellow skin or dark urine. Her husband will help run the shop until she is back."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "120/72",
+          "rr": 14
+        },
+        "findings": [
+          "proptosis",
+          "conjunctival-injection",
+          "periorbital-edema",
+          "goiter",
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Haddad to Dr. Hale: untreated Graves disease, thyroid storm set off by pneumococcal pneumonia, treated with propranolol, PTU, then iodide and hydrocortisone, now on methimazole and planned for thyroidectomy.",
+    "questions": [
+      {
+        "id": "p1-agranulocytosis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "antithyroid-drug-agranulocytosis",
+        "lead": "Good. Let's look ahead a few weeks.",
+        "ask": "Three weeks after discharge, Ms. Haddad calls because of a sore throat and fever. In clinic her temperature is 38.7 C and her throat is red with white patches. WBC is 1.2 x10^3/uL with an absolute neutrophil count of 150/uL. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Switch methimazole to propylthiouracil",
+            "harmful": true,
+            "why": "Agranulocytosis can recur with the other thionamide (cross-reactivity), so neither drug can be used again. Her hyperthyroidism is controlled with beta-blockade and, if needed, iodide until surgery."
+          },
+          {
+            "text": "Rapid strep test and continue methimazole",
+            "why": "Testing for strep misses the main problem. With a neutrophil count of 150, methimazole must be stopped at once; continuing it keeps her marrow suppressed while she is infected."
+          },
+          {
+            "text": "Lower the methimazole dose and recheck the CBC in 1 week",
+            "why": "Agranulocytosis is an idiosyncratic reaction that needs the drug stopped, not reduced. A week of a neutrophil count this low with fever is dangerous."
+          },
+          {
+            "text": "Stop methimazole, admit and start IV broad-spectrum antibiotics",
+            "correct": true,
+            "why": "This is thionamide-induced agranulocytosis with neutropenic fever. Both thionamides can cause it, usually in the first 3 months. The drug is stopped permanently, and fever with an absolute neutrophil count under 500 is treated as a medical emergency: admission, blood cultures and prompt intravenous broad-spectrum antibiotics. Granulocyte colony-stimulating factor may help recovery. Her surgery then becomes the definitive plan once the count recovers."
+          },
+          {
+            "text": "Stop methimazole and give radioactive iodine this week",
+            "harmful": true,
+            "why": "Stopping the drug is right, but this leaves a febrile patient with a neutrophil count of 150 untreated, and that is the emergency. Radioiodine is also a poor definitive choice for her because it can worsen her active moderate-to-severe eye disease; surgery is planned once her count recovers."
+          }
+        ],
+        "keyPoint": "Fever or sore throat on a thionamide: stop the drug and check a CBC with differential. Agranulocytosis (ANC under 500) is a permanent contraindication to both thionamides; with fever, give IV broad-spectrum antibiotics."
+      },
+      {
+        "id": "p2-thyroid-nodule",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "thyroid-nodule",
+        "lead": "A different thyroid problem now.",
+        "ask": "A 45-year-old man has a firm 2.2-cm nodule in the right lobe of his thyroid found on a routine exam. He has no symptoms. TSH is 1.9 mIU/L. Ultrasound shows a solid, hypoechoic nodule with irregular margins and tiny bright calcifications, and no enlarged lymph nodes. Which of the following is the most appropriate next step in evaluation?",
+        "options": [
+          {
+            "text": "Radioactive iodine uptake scan",
+            "why": "An uptake scan is done when the TSH is low, to see whether the nodule is 'hot' (autonomous and rarely malignant, so no biopsy). With a normal TSH, the nodule is presumed nonfunctioning, and the scan adds nothing."
+          },
+          {
+            "text": "Ultrasound-guided fine-needle aspiration",
+            "correct": true,
+            "why": "Every nodule gets a TSH and an ultrasound first. With a normal TSH, the decision to biopsy depends on size and ultrasound pattern: this solid, hypoechoic nodule with irregular margins and microcalcifications is high suspicion, and any high-suspicion nodule of 1 cm or more needs fine-needle aspiration. The most likely cancer is papillary carcinoma, which shows enlarged, overlapping nuclei with clear 'Orphan Annie eye' chromatin, nuclear grooves and psammoma bodies, and spreads through lymphatics to the neck nodes."
+          },
+          {
+            "text": "Repeat the ultrasound in 12 months",
+            "why": "Watching is for small or low-suspicion nodules. A 2.2-cm high-suspicion nodule needs tissue now."
+          },
+          {
+            "text": "Levothyroxine to shrink the nodule",
+            "why": "Suppressing TSH with thyroid hormone does not reliably shrink nodules, risks atrial fibrillation and bone loss, and would delay a cancer diagnosis."
+          },
+          {
+            "text": "Total thyroidectomy without a biopsy",
+            "why": "The cytology result (Bethesda category) decides whether surgery is needed and how much thyroid to remove. Most nodules are benign, so surgery is not done without first sampling a nodule that can be sampled."
+          }
+        ],
+        "keyPoint": "Thyroid nodule: check TSH and do an ultrasound. Low TSH: uptake scan; hot nodules are rarely malignant and are treated as hyperthyroidism. Normal or high TSH with a suspicious ultrasound (1 cm or more if high suspicion): fine-needle aspiration."
+      },
+      {
+        "id": "p3-postpartum-thyroiditis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "postpartum-thyroiditis",
+        "lead": "Last one: a lookalike for Graves disease.",
+        "ask": "A 31-year-old woman has palpitations, anxiety and poor sleep 3 months after delivering her first child. She is formula-feeding. Her thyroid is slightly enlarged and not tender; her eyes are normal. Pulse is 108/min. TSH is under 0.01 mIU/L and free T4 is 2.4 ng/dL. Anti-TPO antibodies are positive and TSI is negative. Radioactive iodine uptake at 24 hours is 2%. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Methimazole",
+            "why": "Thionamides stop new hormone synthesis. In thyroiditis the gland is not making new hormone; it is leaking stored hormone from damaged follicles, so methimazole does not help and adds drug risks."
+          },
+          {
+            "text": "Propylthiouracil",
+            "why": "Same problem as methimazole: there is no overproduction to block. PTU also carries a risk of liver injury."
+          },
+          {
+            "text": "Radioactive iodine ablation",
+            "why": "With an uptake of 2%, the gland would not take up the radioiodine, and the thyrotoxic phase ends on its own within weeks to a few months."
+          },
+          {
+            "text": "Prednisone",
+            "why": "Glucocorticoids are sometimes used for severe painful (subacute) thyroiditis. Painless postpartum thyroiditis does not need them."
+          },
+          {
+            "text": "Propranolol",
+            "correct": true,
+            "why": "Low uptake with thyrotoxicosis means hormone is leaking from the gland, not being overproduced. Within a year of delivery, with positive TPO antibodies, a painless gland and no eye disease, this is postpartum thyroiditis, an autoimmune (lymphocytic) thyroiditis. Treatment is symptomatic with a beta-blocker. TSH is rechecked every 4-8 weeks because a hypothyroid phase often follows; some women stay hypothyroid long term, and it tends to recur after later pregnancies."
+          }
+        ],
+        "keyPoint": "Thyrotoxicosis with low radioiodine uptake = thyroiditis (postpartum, painless or subacute) or outside hormone, not Graves. Treat symptoms with a beta-blocker; thionamides do not help. Watch for a following hypothyroid phase."
+      }
+    ]
+  }
+}

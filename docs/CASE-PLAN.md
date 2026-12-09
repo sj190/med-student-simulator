@@ -36,7 +36,7 @@ Hair styles: short, long, bun, buzz.
 | im-cap-01 | community-acquired-pneumonia, empyema, aspiration-pneumonia | CAP whose effusion becomes an empyema; chest tube | Mr. Emmanuel Adeyemi, 63 M, #5c3a21, short #141414 | planned |
 | im-ida-01 | iron-deficiency-anemia, thalassemia, anemia-of-chronic-disease | Symptomatic anemia that leads to an occult right colon cancer | Mrs. Gloria Mendez, 72 F, #c68642, short #9a9a9a | planned |
 | im-sle-01 | systemic-lupus-erythematosus, nephrotic-syndrome, antiphospholipid-syndrome | SLE flare with lupus nephritis | Ms. Mei Chen, 31 F, #f1c27d, long #141414 | planned |
-| im-thyroid-storm-01 | graves-disease, hyperthyroidism, thyroid-nodule | Thyroid storm in Graves disease | Ms. Fatima Haddad, 38 F, #c68642, long #141414 | planned |
+| im-thyroid-storm-01 | graves-disease, hyperthyroidism, thyroid-nodule | Thyroid storm in Graves disease | Ms. Fatima Haddad, 38 F, #c68642, long #141414 | reviewed |
 
 ## Surgery (surgery)
 
