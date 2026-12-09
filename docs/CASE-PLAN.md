@@ -38,7 +38,7 @@ Hair styles: short, long, bun, buzz.
 | im-sle-01 | systemic-lupus-erythematosus, nephrotic-syndrome, antiphospholipid-syndrome | SLE flare with lupus nephritis | Ms. Mei Chen, 31 F, #f1c27d, long #141414 | reviewed |
 | im-thyroid-storm-01 | graves-disease, hyperthyroidism, thyroid-nodule | Thyroid storm in Graves disease | Ms. Fatima Haddad, 38 F, #c68642, long #141414 | reviewed |
 | im-ras-01 | renal-artery-stenosis, fibromuscular-dysplasia, primary-hyperaldosteronism | Resistant hypertension; creatinine jumps after starting an ACE inhibitor; renal artery imaging | Mr. Leroy Pendleton, 67 M, #8d5524, short #9a9a9a | reviewed |
-| im-dvt-01 | deep-vein-thrombosis, heparin-induced-thrombocytopenia | Swollen leg on the ward; compression ultrasound; platelets fall on heparin day 6 | Mrs. Joan Pettigrew, 70 F, #ffdbac, short #e8e8e8 | planned |
+| im-dvt-01 | deep-vein-thrombosis, heparin-induced-thrombocytopenia | Swollen leg on the ward; compression ultrasound; platelets fall on heparin day 6 | Mrs. Joan Pettigrew, 70 F, #ffdbac, short #e8e8e8 | reviewed |
 | im-pancreatic-ca-01 | pancreatic-cancer, cholangiocarcinoma | Painless jaundice, weight loss and new diabetes; CT; CA 19-9 | Mr. Ignacio Becerra, 71 M, #e0ac69, short #9a9a9a | planned |
 | im-pericarditis-01 | acute-pericarditis, acute-myocarditis, pericardial-effusion | Pleuritic chest pain eased by leaning forward; ECG vs STEMI; NSAID + colchicine | Mr. Ravi Menon, 33 M, #a8723f, short #141414 | planned |
 | im-ckd-01 | chronic-kidney-disease, renal-osteodystrophy, hyperkalemia | Advanced CKD: high potassium, anemia, bone disease; when to start dialysis | Mrs. Loretta Gaines, 64 F, #5c3a21, short #9a9a9a | planned |

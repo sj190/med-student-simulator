@@ -1,0 +1,684 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-dvt-01",
+  "status": "draft",
+  "title": "Hospital-acquired DVT complicated by heparin-induced thrombocytopenia",
+  "rotation": "im",
+  "guideline": "ASH guidelines for heparin-induced thrombocytopenia (2018) and for VTE treatment (2020); CHEST Antithrombotic Therapy for VTE Disease, 2nd update (2021)",
+  "topics": [
+    {
+      "topicId": "deep-vein-thrombosis",
+      "name": "Inpatient DVT: Wells score, compression ultrasound when DVT is likely, D-dimer only when unlikely",
+      "level": "step2"
+    },
+    {
+      "topicId": "deep-vein-thrombosis",
+      "name": "Choosing the anticoagulant (UFH when CrCl under 30, DOAC for most), 3 months for provoked DVT, IVC filter only if anticoagulation is contraindicated",
+      "level": "step2"
+    },
+    {
+      "topicId": "heparin-induced-thrombocytopenia",
+      "name": "HIT: 4Ts score, stop all heparin, non-heparin anticoagulant chosen by organ function, no platelets, no early warfarin, PF4 ELISA then serotonin release assay",
+      "level": "step2"
+    },
+    {
+      "topicId": "heparin-induced-thrombocytopenia",
+      "name": "HIT mechanism: IgG against PF4-heparin complexes activates platelets",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypersensitivity-reactions",
+      "name": "HIT as a type II (antibody-mediated) hypersensitivity reaction",
+      "level": "step1"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "DIC as a lookalike cause of thrombocytopenia in a sick inpatient",
+      "level": "step2"
+    },
+    {
+      "topicId": "thrombotic-thrombocytopenic-purpura",
+      "name": "TTP as a lookalike (ADAMTS13, schistocytes)",
+      "level": "step1"
+    },
+    {
+      "topicId": "immune-thrombocytopenia",
+      "name": "ITP mechanism (anti-GPIIb/IIIa) contrasted with HIT",
+      "level": "step1"
+    },
+    {
+      "topicId": "warfarin",
+      "name": "No warfarin in acute HIT (protein C fall, venous limb gangrene); overlap at least 5 days after platelet recovery",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Heparin vs LMWH: antithrombin, thrombin and factor Xa; monitoring and protamine reversal",
+      "level": "step1"
+    },
+    {
+      "topicId": "abdominal-aorta-branches",
+      "name": "May-Thurner syndrome: right common iliac artery compresses the left common iliac vein",
+      "level": "step1"
+    },
+    {
+      "topicId": "pancreatic-cancer",
+      "name": "Cancer-associated VTE: DOAC or LMWH while the cancer is active",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Joan Pettigrew",
+    "age": 70,
+    "sex": "F",
+    "weightKg": 62,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good morning. My left leg has ached since last night, and my sock is digging into it. I've hardly been out of this bed since I came in.",
+    "afterEncounter": "Thank you for explaining all of it. I'll make sure every doctor knows I can't have heparin."
+  },
+  "opening": {
+    "time": "Hospital day 4, morning rounds",
+    "at": "Day 4",
+    "text": [
+      "Mrs. Pettigrew is a 70-year-old retired seamstress who ran a fabric shop for 35 years and still makes quilts for her church. She was admitted 3 days ago with right lower lobe pneumonia and acute kidney injury after several days of eating and drinking very little. She is improving on ceftriaxone and azithromycin, but she has been weak and short of breath and has spent nearly all of her time in bed. Since admission she has received subcutaneous unfractionated heparin, 5000 units every 8 hours, to prevent clots.",
+      "This morning she says her left calf has ached since last night, and the elastic of her sock has left a deep groove above the ankle. She has no chest pain, and her breathing is no worse than yesterday. She has hypertension and osteoarthritis of the knees. She has never had a blood clot, has no history of cancer, and her last screening colonoscopy and mammogram were normal. Her lisinopril has been held since admission.",
+      "On admission her platelet count was 262,000/uL and her creatinine 2.6 mg/dL (0.9 mg/dL a year ago)."
+    ],
+    "exam": {
+      "general": "Alert and pleasant, sitting up in bed. Speaks in full sentences.",
+      "cardio": "Regular rhythm, no murmurs. Jugular venous pressure not raised.",
+      "pulm": "Crackles at the right base, fewer than on admission.",
+      "extremities": "Left calf 4 cm larger in circumference than the right, measured 10 cm below the tibial tuberosity. Pitting edema of the left ankle and calf; none on the right. Tender along the back of the calf and in the popliteal fossa. The leg is warm but not red, with no streaking, palpable cord or fluctuant area. Dorsalis pedis and posterior tibial pulses 2+ in both feet.",
+      "skin": "Small bruises on both forearms at old blood-draw and IV sites and a few on the shins where she bumped the bed rails."
+    },
+    "vitals": {
+      "temp": 37.2,
+      "hr": 88,
+      "bp": "132/76",
+      "rr": 18,
+      "spo2": 95,
+      "o2": "2 L nasal cannula",
+      "weight": 62
+    },
+    "labs": [
+      {
+        "title": "Complete blood count (day 4)",
+        "values": {
+          "wbc": 10.4,
+          "hgb": 11.8,
+          "plt": 236
+        }
+      },
+      {
+        "title": "Basic metabolic panel (day 4)",
+        "values": {
+          "na": 138,
+          "k": 4.6,
+          "cl": 105,
+          "hco3": 22,
+          "bun": 34,
+          "cr": 2.3,
+          "egfr": 22,
+          "glu": 112
+        }
+      }
+    ],
+    "findings": [
+      "leg-swelling-left",
+      "nasal-cannula",
+      "iv-line",
+      "ecchymoses"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "deep-vein-thrombosis",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Serum D-dimer level",
+          "why": "A D-dimer helps only to rule out DVT when the pretest probability is low (Wells score of 1 or less, 'DVT unlikely'). Her Wells score is 4, so a negative result could not exclude a clot and she would need imaging anyway. In a 70-year-old inpatient with pneumonia it would almost certainly be raised for other reasons."
+        },
+        {
+          "text": "Compression ultrasound of the left leg veins",
+          "correct": true,
+          "why": "Her Wells score is 4: bedridden for 3 days or more, calf 3 cm or more larger than the other side, pitting edema only in that leg, and tenderness along the deep veins. With 'DVT likely' (2 or more), go straight to imaging. Compression ultrasound with Doppler needs no contrast or radiation and is highly accurate for clots in the proximal veins: a vein that will not collapse under the probe contains thrombus. A whole-leg study also looks at the calf veins."
+        },
+        {
+          "text": "CT venography of the pelvis and legs",
+          "why": "It needs a large dose of iodinated contrast, which her injured kidneys (eGFR 22) should be spared, plus radiation. It is kept for suspected pelvic or vena cava clot when ultrasound cannot answer the question."
+        },
+        {
+          "text": "Contrast venography of the left leg",
+          "why": "The old reference standard, but it is invasive and needs contrast. It is rarely done now that ultrasound is as accurate for proximal clots."
+        },
+        {
+          "text": "Ankle-brachial index of both legs",
+          "why": "The ankle-brachial index looks for arterial disease. Her pulses are normal, and a swollen, tender calf with pitting edema points to the veins."
+        }
+      ],
+      "keyPoint": "Suspected DVT: estimate pretest probability with the Wells score. 'Likely' (2 or more): compression ultrasound directly. 'Unlikely': high-sensitivity D-dimer first, and a normal result rules out DVT.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 4",
+        "text": [
+          "The vascular lab performs the study at the bedside. She has no history of bleeding, falls or stomach ulcers."
+        ],
+        "tests": [
+          {
+            "id": "us-le",
+            "result": "Left leg: the distal femoral vein, popliteal vein and posterior tibial veins do not compress and are filled with echogenic thrombus, with no color flow. The common femoral vein compresses normally. Right leg: all deep veins compress fully; no thrombus."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 12.4,
+              "inr": 1.0,
+              "ptt": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-anticoagulant",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "deep-vein-thrombosis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Enoxaparin 1 mg/kg subcutaneously every 12 hours",
+          "why": "Low-molecular-weight heparin is a standard inpatient choice, but it is cleared by the kidneys. Her creatinine clearance is about 22 mL/min and still changing, so the usual twice-daily dose would build up and raise her bleeding risk. LMWH here would need a reduced once-daily dose and possibly anti-Xa levels; a heparin infusion is simpler."
+        },
+        {
+          "text": "Inferior vena cava filter placement",
+          "why": "A filter is only for an acute proximal DVT in someone who cannot be anticoagulated, such as active bleeding. It does not treat the clot and raises the later risk of DVT. She has no contraindication to anticoagulation."
+        },
+        {
+          "text": "Repeat compression ultrasound in 1 week",
+          "why": "Watching with repeat imaging is an option only for an isolated calf (distal) DVT with mild symptoms and a low risk of extension. Her clot reaches the popliteal and femoral veins, so it is proximal and needs treatment now to prevent pulmonary embolism.",
+          "harmful": true
+        },
+        {
+          "text": "Continuous intravenous unfractionated heparin",
+          "correct": true,
+          "why": "Most patients with DVT can take a direct oral anticoagulant such as apixaban or rivaroxaban, often at home. Inpatients often start with a parenteral drug, and unfractionated heparin is preferred when creatinine clearance is under 30 mL/min: it is cleared mainly by endothelial cells and macrophages rather than the kidneys, has a short half-life, is fully reversed by protamine, and is adjusted by aPTT or anti-Xa level. Her prophylactic injections stop when the infusion starts. Because the clot was provoked by the hospital stay and immobility, treatment lasts 3 months."
+        },
+        {
+          "text": "Warfarin alone, adjusted to an INR of 2-3",
+          "why": "Warfarin takes 5 days or more to work, and in the first days it lowers protein C before the clotting factors, which can make clotting worse. It must start together with a parenteral anticoagulant, overlapping at least 5 days and until the INR is 2 or more for 24 hours.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Proximal DVT needs anticoagulation now. DOAC for most patients; LMWH or unfractionated heparin for many inpatients, with unfractionated heparin when CrCl is under 30. Provoked DVT: 3 months. IVC filter only if anticoagulation is contraindicated.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "The subcutaneous heparin was stopped and a weight-based heparin infusion started, adjusted by aPTT. Her pneumonia has improved and she came off oxygen yesterday.",
+          "This morning, her sixth day of heparin counting the prophylactic injections, her left leg is more swollen and the swelling now reaches the thigh, even though her aPTT has been in the target range since day 4. Her platelet count was 171,000/uL yesterday. She has no bleeding from her gums, urine or stool. Her only new medicines since admission are ceftriaxone, azithromycin and heparin."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 94,
+          "bp": "136/80",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count (day 6)",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 11.4,
+              "plt": 94
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.9,
+              "inr": 1.1,
+              "ptt": 74,
+              "fibrinogen": 380
+            }
+          },
+          {
+            "title": "Peripheral blood smear",
+            "values": {
+              "smear": "Platelets reduced, with no platelet clumps. No schistocytes. Red and white cells look normal."
+            }
+          },
+          {
+            "title": "Basic metabolic panel (day 6)",
+            "values": {
+              "na": 139,
+              "k": 4.4,
+              "cl": 106,
+              "hco3": 23,
+              "bun": 26,
+              "cr": 1.9,
+              "egfr": 28,
+              "glu": 104
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-le",
+            "result": "Left leg: thrombus now extends up into the common femoral vein, which no longer compresses. The femoral, popliteal and posterior tibial veins remain occluded. Right leg: normal."
+          }
+        ],
+        "exam": {
+          "pulm": "A few crackles at the right base.",
+          "extremities": "Left leg swollen from the foot to the mid-thigh, with pitting edema to the knee. The foot is warm and pink, with normal pulses and sensation."
+        },
+        "findings": [
+          "leg-swelling-left",
+          "heparin-drip",
+          "ecchymoses"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-platelet-fall",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "heparin-induced-thrombocytopenia",
+      "ask": "Which of the following is the most likely cause of her falling platelet count?",
+      "options": [
+        {
+          "text": "Disseminated intravascular coagulation from pneumonia",
+          "why": "DIC consumes clotting factors: the PT would rise, fibrinogen would fall and the smear would show schistocytes. Her PT and fibrinogen are normal and her pneumonia is getting better."
+        },
+        {
+          "text": "Ceftriaxone-induced immune thrombocytopenia",
+          "why": "Antibodies that depend on a new drug can lower platelets 5-10 days after it starts, so timing alone does not separate it from HIT. But this usually drives the count very low (often under 20,000/uL) and causes bleeding, not new clots. A moderate fall with a growing clot points to heparin."
+        },
+        {
+          "text": "Heparin-induced thrombocytopenia",
+          "correct": true,
+          "why": "Her 4Ts score is 6 of 8, a high probability. Thrombocytopenia: a fall of more than 50% (262,000 to 94,000, about 64%) with a nadir of 20,000 or more (2 points). Timing: the fall began on day 5 of heparin; the prophylactic injections count as exposure (2). Thrombosis: her clot has extended despite therapeutic heparin; progression of a known clot scores 1, while a new proven clot or skin necrosis would score 2 (1). Other causes: possible but less likely (1). HIT typically causes a moderate fall and clots, not bleeding."
+        },
+        {
+          "text": "Pseudothrombocytopenia from platelet clumping",
+          "why": "EDTA in the collection tube can make platelets clump so the analyzer undercounts them. Her smear shows no clumps, and a lab artifact would not explain a growing clot."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "why": "TTP causes a hemolytic anemia with schistocytes on the smear, often with very low platelets and kidney or neurologic problems. Her smear has no schistocytes and her hemoglobin is stable."
+        }
+      ],
+      "keyPoint": "Suspect HIT when platelets fall more than 50% 5-10 days after heparin starts (within a day if heparin was given in the past 100 days), especially with a new or growing clot. Score it with the 4Ts: thrombocytopenia, timing, thrombosis, other causes.",
+      "reveal": {
+        "text": [
+          "The resident agrees that her 4Ts score of 6 means a high probability of HIT. Blood is sent for a PF4-heparin antibody test, but with a score this high nobody waits for the result: the heparin infusion is stopped now, her line flushes are changed from heparin to saline, and heparin-induced thrombocytopenia is added to her allergy list. She is not bleeding, so no platelets are given.",
+          "Her liver tests are normal. The resident asks you what to do about anticoagulation now."
+        ]
+      }
+    },
+    {
+      "id": "q4-anticoagulant-in-hit",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "heparin-induced-thrombocytopenia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start enoxaparin at a dose adjusted for her kidneys",
+          "why": "Enoxaparin is a heparin too. Its shorter chains still bind platelet factor 4, and most patients' HIT antibodies recognize the complex it forms, so it keeps the platelet activation going. Adjusting the dose for the kidneys does not change that.",
+          "harmful": true
+        },
+        {
+          "text": "Start subcutaneous fondaparinux once a day",
+          "why": "This synthetic pentasaccharide is too short to form the antigen with platelet factor 4, so it is used to treat HIT in patients with normal kidneys. It is cleared almost entirely by the kidneys, though, and is contraindicated when creatinine clearance is under 30 mL/min. Hers is about 27 mL/min, so it would accumulate and raise her bleeding risk.",
+          "harmful": true
+        },
+        {
+          "text": "Start warfarin with an INR goal of 2-3",
+          "why": "In acute HIT, warfarin lowers protein C within a day or two while thrombin generation is still very high. That imbalance can cause venous limb gangrene, especially in a leg that already has a large clot. Warfarin waits until platelets recover, usually to 150,000/uL or more, and then overlaps a non-heparin anticoagulant for at least 5 days.",
+          "harmful": true
+        },
+        {
+          "text": "Give no anticoagulant and follow platelet counts",
+          "why": "The clotting risk of HIT stays high for weeks after heparin stops, and she already has a proximal DVT that is growing. Without an anticoagulant, new venous or arterial clots are common.",
+          "harmful": true
+        },
+        {
+          "text": "Start a continuous intravenous argatroban infusion",
+          "correct": true,
+          "why": "Argatroban is a direct thrombin inhibitor: it needs no antithrombin and does not interact with HIT antibodies. It is cleared by the liver, so it can be used at full effect with poor kidney function, and its short half-life makes it easy to stop if she bleeds. It is adjusted by aPTT. It also raises the INR, which matters later if she is switched to warfarin."
+        }
+      ],
+      "keyPoint": "Suspected HIT: stop ALL heparin (infusion, flushes, LMWH) and start a non-heparin anticoagulant right away. Choose by organ function: argatroban (liver-cleared) when the kidneys are poor; fondaparinux or a DOAC when the kidneys are adequate and the patient is stable. No warfarin and no platelet transfusion in the acute phase.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 7",
+        "text": [
+          "An argatroban infusion was started without a bolus and adjusted to an aPTT 1.5-3 times her baseline. No heparin has been given since. The PF4-heparin antibody result is back."
+        ],
+        "labs": [
+          {
+            "title": "HIT testing",
+            "values": {
+              "pf4-ab": "Positive (optical density 2.15)"
+            }
+          },
+          {
+            "title": "Complete blood count (day 7)",
+            "values": {
+              "wbc": 7.6,
+              "hgb": 11.3,
+              "plt": 108
+            }
+          }
+        ],
+        "findings": [
+          "leg-swelling-left",
+          "iv-bag",
+          "ecchymoses"
+        ]
+      }
+    },
+    {
+      "id": "q5-confirm",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "heparin-induced-thrombocytopenia",
+      "ask": "Which of the following tests would most reliably confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Serotonin release assay",
+          "correct": true,
+          "why": "The PF4-heparin immunoassay is very sensitive, so a negative result nearly rules out HIT, but it also detects antibodies that do not activate platelets. A functional assay such as the serotonin release assay shows that her serum activates donor platelets with low-dose heparin and stops doing so at high heparin doses. It is the reference standard. With an optical density over 2.0 and a 4Ts score of 6, HIT is already very likely, so treatment does not wait for it."
+        },
+        {
+          "text": "Platelet-associated IgG level",
+          "why": "It is raised in many kinds of thrombocytopenia, including ITP and sepsis. It is not specific and is not used to diagnose HIT."
+        },
+        {
+          "text": "Bone marrow biopsy",
+          "why": "A marrow exam looks for poor platelet production, such as leukemia or aplasia. Her platelets are being activated and consumed in the blood."
+        },
+        {
+          "text": "Repeat PF4-heparin immunoassay in 1 week",
+          "why": "Repeating the same test does not make it more specific, and antibody levels fall once heparin has been stopped."
+        },
+        {
+          "text": "Anti-factor Xa heparin level",
+          "why": "This measures how much heparin is in the blood, to guide dosing. It says nothing about antibodies."
+        }
+      ],
+      "keyPoint": "HIT testing: PF4-heparin immunoassay first (sensitive; a higher optical density makes HIT more likely), then a functional assay such as the serotonin release assay to confirm. Don't test when the 4Ts score is low.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 9",
+        "text": [
+          "The serotonin release assay is positive. Her platelet count has risen every day since heparin was stopped. The left thigh is softer, and she walked to the window with physical therapy."
+        ],
+        "labs": [
+          {
+            "title": "HIT testing",
+            "values": {
+              "sra": "Positive: 82% serotonin release at low heparin concentration, blocked at high heparin concentration"
+            }
+          },
+          {
+            "title": "Complete blood count (day 9)",
+            "values": {
+              "wbc": 7.2,
+              "hgb": 11.5,
+              "plt": 162
+            }
+          }
+        ],
+        "exam": {
+          "extremities": "Left leg less swollen; the thigh is soft. Calf still 2 cm larger than the right, with pitting at the ankle. Pulses normal."
+        },
+        "findings": [
+          "leg-swelling-left",
+          "iv-bag",
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "heparin-induced-thrombocytopenia",
+      "ask": "Which of the following best describes the mechanism of her disorder?",
+      "options": [
+        {
+          "text": "Direct, nonimmune clumping of platelets by heparin",
+          "why": "This describes the mild, harmless platelet dip sometimes called type I HIT. It appears in the first 2 days, rarely goes below 100,000/uL, causes no clots, and heparin can continue."
+        },
+        {
+          "text": "IgG autoantibodies against platelet glycoprotein IIb/IIIa",
+          "why": "This is immune thrombocytopenia: antibody-coated platelets are removed by splenic macrophages. It causes bleeding, not clotting, and does not depend on heparin."
+        },
+        {
+          "text": "Deficiency of ADAMTS13 with ultra-large von Willebrand factor",
+          "why": "This is TTP: uncleaved von Willebrand factor multimers build platelet microthrombi, with hemolysis and schistocytes."
+        },
+        {
+          "text": "IgG against PF4-heparin complexes that activates platelets",
+          "correct": true,
+          "why": "Heparin binds platelet factor 4, released from platelet granules, and changes its shape, exposing new antigens. IgG forms against the complex; the immune complexes bind platelet Fc-gamma IIa receptors and activate the platelets, which release more PF4 and procoagulant particles and drive thrombin generation. Activated platelets are consumed, so the count falls while clots form. An antibody against an antigen bound to cells makes it a type II hypersensitivity reaction, and the antibodies take 5-10 days to appear after first exposure."
+        },
+        {
+          "text": "IgE-mediated release of histamine from mast cells",
+          "why": "Type I hypersensitivity causes hives, wheezing or anaphylaxis within minutes. It does not consume platelets or cause clots."
+        }
+      ],
+      "keyPoint": "HIT is a type II hypersensitivity: IgG binds PF4-heparin complexes and activates platelets through Fc receptors, so the platelet count falls while clots form.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 12",
+        "text": [
+          "Her kidney function has returned close to baseline and her platelet count is normal. The argatroban infusion continues. She is walking the hallway with a cane and asks when she can go home to her husband and her quilting group."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "128/74"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count (day 12)",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 11.7,
+              "plt": 214
+            }
+          },
+          {
+            "title": "Basic metabolic panel (day 12)",
+            "values": {
+              "na": 140,
+              "k": 4.3,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 1.1,
+              "egfr": 54,
+              "glu": 98
+            }
+          }
+        ],
+        "exam": {
+          "pulm": "Clear on both sides.",
+          "extremities": "Left calf 1.5 cm larger than the right, with mild pitting at the ankle. Thigh soft. Pulses normal."
+        },
+        "findings": [
+          "leg-swelling-left",
+          "iv-bag",
+          "cane"
+        ]
+      }
+    },
+    {
+      "id": "q7-discharge-plan",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "heparin-induced-thrombocytopenia",
+      "ask": "Which of the following is the most appropriate anticoagulation plan for her discharge?",
+      "options": [
+        {
+          "text": "Start warfarin and stop argatroban when the INR first reaches 2",
+          "why": "Argatroban itself raises the INR, so an INR of 2 on both drugs can hide a warfarin effect that is still too low. When warfarin is used after HIT, it overlaps the non-heparin anticoagulant for at least 5 days, and argatroban stops only once the INR is shown to be in range without it."
+        },
+        {
+          "text": "Switch to apixaban and continue it for 3 months",
+          "correct": true,
+          "why": "Once the platelet count has recovered, a DOAC is a convenient non-heparin choice after HIT and treats the DVT too: no injections, no INR checks, no heparin. Her kidney function now allows it, and apixaban starts when argatroban stops. HIT with thrombosis, and a DVT provoked by the hospital stay, each need at least 3 months of anticoagulation."
+        },
+        {
+          "text": "Switch to enoxaparin injections for 3 months",
+          "why": "Enoxaparin is a heparin and cross-reacts with HIT antibodies. Heparin products are avoided, especially in the first months after HIT.",
+          "harmful": true
+        },
+        {
+          "text": "Stop anticoagulation now that the platelet count is normal",
+          "why": "A normal platelet count means HIT is settling, but her DVT still needs treatment and the clotting risk of HIT lasts for weeks after heparin stops.",
+          "harmful": true
+        },
+        {
+          "text": "Place an inferior vena cava filter and stop anticoagulation",
+          "why": "She can take anticoagulants, so a filter is not indicated. It would not treat her DVT, and in HIT a filter can become a site for new clot. Stopping anticoagulation this early would leave both the DVT and the HIT untreated.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "After HIT with a clot, once platelets recover: an oral non-heparin anticoagulant (a DOAC, or warfarin overlapped at least 5 days) for at least 3 months. Heparin stays on the allergy list.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 13",
+        "text": [
+          "Argatroban was stopped and apixaban started. She goes home with a 3-month plan and a follow-up visit in the anticoagulation clinic. Her discharge summary and allergy list name heparin-induced thrombocytopenia, so future teams will avoid all heparin, including LMWH and line flushes.",
+          "She was told to return for new leg swelling, chest pain, shortness of breath or any bleeding, and to stand and walk every hour when she sits at her quilting frame."
+        ],
+        "findings": [
+          "leg-swelling-left",
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Pettigrew to Dr. Hale: a 70-year-old retired seamstress admitted with pneumonia and kidney injury who developed a proximal left-leg DVT despite heparin prophylaxis, was treated with a heparin infusion, then developed HIT with clot extension on her sixth day of heparin, confirmed by antibody and serotonin release testing, and went home on apixaban.",
+    "questions": [
+      {
+        "id": "p1-heparin-vs-lmwh",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antithrombotic-drugs",
+        "lead": "Let's go back to the heparin she was on.",
+        "ask": "Unfractionated heparin inhibits both thrombin and factor Xa, while enoxaparin acts mostly on factor Xa. Which of the following best explains this difference?",
+        "options": [
+          {
+            "text": "Enoxaparin binds factor Xa directly, without antithrombin",
+            "why": "Low-molecular-weight heparin still works through antithrombin. Drugs that bind factor Xa directly, without antithrombin, are apixaban, rivaroxaban and edoxaban."
+          },
+          {
+            "text": "Enoxaparin chains are too short to bridge antithrombin to thrombin",
+            "correct": true,
+            "why": "Heparin chains that carry a specific pentasaccharide (about a third of unfractionated heparin chains) bind antithrombin and speed up its action. Inhibiting factor Xa needs only that change in antithrombin's shape. Inhibiting thrombin needs a chain long enough (at least 18 sugar units) to hold antithrombin and thrombin together. Most unfractionated heparin chains are that long; most enoxaparin chains are not. That is why the aPTT tracks unfractionated heparin while LMWH is measured by anti-Xa level, and why protamine fully reverses unfractionated heparin but only partly reverses LMWH."
+          },
+          {
+            "text": "Enoxaparin blocks synthesis of vitamin K-dependent factors",
+            "why": "That is warfarin, which inhibits vitamin K epoxide reductase and lowers factors II, VII, IX and X and proteins C and S over several days."
+          },
+          {
+            "text": "Enoxaparin binds directly to the active site of thrombin",
+            "why": "That describes the direct thrombin inhibitors: argatroban, bivalirudin and dabigatran. They need no antithrombin."
+          },
+          {
+            "text": "Enoxaparin speeds the breakdown of fibrin by plasmin",
+            "why": "That describes thrombolytics such as alteplase. Heparins stop new clot from forming and let the body's own fibrinolysis shrink the existing clot."
+          }
+        ],
+        "keyPoint": "Heparins work by activating antithrombin. Unfractionated heparin (long chains) inhibits thrombin and Xa: aPTT, full protamine reversal. LMWH (short chains) mainly Xa: anti-Xa level, renal clearance, partial protamine reversal."
+      },
+      {
+        "id": "p2-may-thurner",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "abdominal-aorta-branches",
+        "lead": "Her clot was in the left leg. Leg clots are slightly more common on the left, and here is one anatomical reason.",
+        "ask": "A 26-year-old woman who takes a combined oral contraceptive has had 2 days of swelling of her whole left leg up to the groin. Duplex ultrasound shows thrombus in the left common femoral and external iliac veins, and CT venography shows the left common iliac vein narrowed where an artery crosses in front of it. Which of the following arteries is compressing the vein?",
+        "options": [
+          {
+            "text": "Left internal iliac artery",
+            "why": "It runs down into the pelvis from the bifurcation of the left common iliac artery. It does not cross in front of the common iliac vein."
+          },
+          {
+            "text": "Superior mesenteric artery",
+            "why": "The SMA can pinch the left renal vein against the aorta (nutcracker syndrome) or the third part of the duodenum. It does not reach the iliac veins."
+          },
+          {
+            "text": "Right common iliac artery",
+            "correct": true,
+            "why": "The aorta divides at about L4, just left of midline, while the inferior vena cava forms to the right at L5. So the left common iliac vein must pass behind the right common iliac artery, which presses it against the lower lumbar spine (May-Thurner syndrome). The repeated compression scars the vein and favors left iliofemoral DVT, especially when another risk such as estrogen is added. Large clots may need catheter-directed thrombolysis and a venous stent in addition to anticoagulation."
+          },
+          {
+            "text": "Inferior epigastric artery",
+            "why": "It branches off the external iliac artery near the inguinal ligament and is the landmark between direct and indirect inguinal hernias. It does not cross the common iliac vein."
+          },
+          {
+            "text": "Left common iliac artery",
+            "why": "It runs alongside the left common iliac vein, lateral to it, rather than crossing in front of it."
+          }
+        ],
+        "keyPoint": "May-Thurner syndrome: the right common iliac artery compresses the left common iliac vein against the spine, causing left iliofemoral DVT, often in young women."
+      },
+      {
+        "id": "p3-cancer-vte",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "pancreatic-cancer",
+        "lead": "Last one: clots in a patient with cancer.",
+        "ask": "A 64-year-old man with metastatic pancreatic adenocarcinoma who is receiving chemotherapy has a swollen right leg. Duplex ultrasound shows a right femoral vein DVT. His platelet count is 210,000/uL, creatinine 0.9 mg/dL, and he has no bleeding. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Low-dose aspirin indefinitely",
+            "why": "Aspirin does not treat an established DVT. He needs full anticoagulation."
+          },
+          {
+            "text": "Warfarin with an INR goal of 2-3 for 3 months",
+            "why": "Warfarin prevents fewer recurrences in cancer, its effect swings with chemotherapy, poor eating and drug interactions, and 3 months is too short while the cancer is active."
+          },
+          {
+            "text": "Inferior vena cava filter without anticoagulation",
+            "why": "A filter is only for patients who cannot be anticoagulated. He has no bleeding and a normal platelet count."
+          },
+          {
+            "text": "Apixaban for as long as the cancer is active",
+            "correct": true,
+            "why": "Cancer-associated VTE is treated with a DOAC (apixaban, rivaroxaban or edoxaban) or LMWH for at least 6 months, and for as long as the cancer is active or under treatment. Apixaban is a good oral choice here. LMWH is preferred if he cannot take pills, has interacting drugs, or has a tumor in the gut lumen at high risk of bleeding with some DOACs."
+          },
+          {
+            "text": "Enoxaparin for 3 months, then stop",
+            "why": "LMWH is an accepted drug for cancer clots, but stopping at 3 months while the cancer is active leaves a high risk of recurrence. Treatment continues for at least 6 months and as long as the cancer is active."
+          }
+        ],
+        "keyPoint": "Cancer-associated VTE: a DOAC or LMWH for at least 6 months and as long as the cancer is active. Unexplained or migrating clots in an older adult can be the first sign of cancer, classically pancreatic (Trousseau syndrome)."
+      }
+    ]
+  }
+}
