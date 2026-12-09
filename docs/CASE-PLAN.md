@@ -58,7 +58,7 @@ Hair styles: short, long, bun, buzz.
 | surg-limb-ischemia-01 | acute-limb-ischemia, compartment-syndrome, peripheral-artery-disease | Embolic limb ischemia; heparin; reperfusion compartment syndrome | Mr. Raymond Holt, 70 M, #f1c27d, short #9a9a9a | reviewed |
 | surg-nec-fasc-01 | necrotizing-fasciitis, diabetic-foot-infection | Pain out of proportion; crepitus; urgent debridement | Mr. Curtis Bowman, 55 M, #8d5524, buzz #141414 | reviewed |
 | surg-burns-01 | thermal-burns, carbon-monoxide-poisoning | House fire: airway, burn size, fluids, CO | Ms. Teresa Quintero, 42 F, #c68642, long #141414 | reviewed |
-| surg-clabsi-01 | central-line-associated-bloodstream-infection | Post-op fever on day 5 with a central line; post-op fever by day | Mr. Gerald Fitzgerald, 62 M, #ffdbac, short #6b4a2f | planned |
+| surg-clabsi-01 | central-line-associated-bloodstream-infection | Post-op fever on day 5 with a central line; post-op fever by day | Mr. Gerald Fitzgerald, 62 M, #ffdbac, short #6b4a2f | reviewed |
 | surg-septic-arthritis-01 | septic-arthritis, osteomyelitis | Hot swollen knee; arthrocentesis; washout | Mr. Omar Siddiqui, 45 M, #a8723f, short #141414 | planned |
 | surg-bph-01 | benign-prostatic-hyperplasia, obstructive-uropathy, postoperative-urinary-retention | Acute urinary retention after a cold medicine; catheter; post-obstructive diuresis | Mr. Leonard Fisher, 76 M, #ffdbac, short #e8e8e8 | reviewed |
 | surg-torsion-01 | testicular-torsion, testicular-germ-cell-tumor | Teen with sudden scrotal pain; straight to the OR | Jamal Wright, 15 M, #5c3a21, buzz #141414 | reviewed |
