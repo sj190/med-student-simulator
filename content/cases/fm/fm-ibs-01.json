@@ -1,0 +1,478 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-ibs-01",
+  "status": "draft",
+  "title": "Irritable bowel syndrome with mixed bowel habits in an emergency dispatcher",
+  "rotation": "fm",
+  "guideline": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome (2021); ACG Clinical Guideline: Diagnosis and Management of Celiac Disease (2023)",
+  "topics": [
+    {
+      "topicId": "irritable-bowel-syndrome",
+      "name": "IBS: Rome IV criteria, subtypes by stool form, and a positive diagnosis without extensive testing",
+      "level": "step2"
+    },
+    {
+      "topicId": "irritable-bowel-syndrome",
+      "name": "IBS: alarm features and limited testing (CBC, celiac serology, fecal calprotectin or CRP; no routine colonoscopy under 45)",
+      "level": "step2"
+    },
+    {
+      "topicId": "irritable-bowel-syndrome",
+      "name": "IBS treatment: education, psyllium, low-FODMAP diet, peppermint oil, tricyclic antidepressants, gut-directed psychotherapy; subtype drugs (rifaximin, alosetron, linaclotide, lubiprostone); avoid opioids",
+      "level": "step2"
+    },
+    {
+      "topicId": "celiac-disease",
+      "name": "Celiac serology: tTG-IgA with total IgA; IgG-based tests (DGP-IgG, tTG-IgG) when IgA deficient; test while eating gluten",
+      "level": "step2"
+    },
+    {
+      "topicId": "celiac-disease",
+      "name": "Celiac pathogenesis: tTG-deamidated gliadin on HLA-DQ2/DQ8 activates CD4 T cells; villous atrophy of the proximal small bowel",
+      "level": "step1"
+    },
+    {
+      "topicId": "crohn-disease",
+      "name": "Crohn disease as an IBS lookalike (alarm features)",
+      "level": "step2"
+    },
+    {
+      "topicId": "endometriosis",
+      "name": "Endometriosis as an IBS lookalike (cyclic pain, dyschezia)",
+      "level": "step2"
+    },
+    {
+      "topicId": "selective-iga-deficiency",
+      "name": "Selective IgA deficiency: false-negative IgA serology, anaphylaxis risk with blood products",
+      "level": "step1"
+    },
+    {
+      "topicId": "dermatitis-herpetiformis",
+      "name": "Dermatitis herpetiformis: granular IgA in the dermal papillae, link to celiac disease, dapsone",
+      "level": "step1"
+    },
+    {
+      "topicId": "lactose-intolerance",
+      "name": "Lactose intolerance: hydrogen breath test, osmotic diarrhea",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Megan Caldwell",
+    "age": 26,
+    "sex": "F",
+    "weightKg": 62,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#b5651d"
+      }
+    },
+    "greeting": "Hi. I've had stomach cramps on and off for most of this year, and I'm worried something serious is going on.",
+    "afterEncounter": "Thank you for actually explaining it. I feel like I know what to do now."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 26-year-old woman who works 12-hour shifts as a county 911 dispatcher comes to the family medicine clinic for crampy lower abdominal pain that began about 10 months ago. The pain comes on 2 or 3 days a week, mostly in the left lower abdomen, and eases after she has a bowel movement. On some days she passes small hard lumps after straining and may go 2 days without a bowel movement; on others she has loose, mushy stools with urgency 3 or 4 times a day. Over the past month she kept a stool diary on her phone: about a third of her stools were hard lumps and about a third were loose and mushy. She feels bloated by evening and sometimes sees mucus, but she has never seen blood.",
+      "She had to leave her console twice last month to use the bathroom and now takes loperamide before long shifts. Her weight has been stable at 62 kg. She has no fever, the symptoms never wake her from sleep, and she has not traveled or taken antibiotics in the past year. She takes no NSAIDs. Her periods are regular and the pain does not follow her cycle. There is no family history of colorectal cancer, inflammatory bowel disease or celiac disease.",
+      "A coworker in his late thirties was recently diagnosed with colon cancer, and she asks whether she should have a colonoscopy."
+    ],
+    "exam": {
+      "general": "Well-appearing, anxious but comfortable.",
+      "heent": "Normal conjunctivae. No mouth ulcers.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not distended. Mild tenderness in the left lower quadrant without guarding or rebound. Normal bowel sounds. No masses and no enlarged liver or spleen.",
+      "rectal": "Normal external exam with no fissures or fistulas. Normal tone. Brown stool, negative for blood.",
+      "skin": "No rashes."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 74,
+      "bp": "112/70",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 62
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "irritable-bowel-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Crohn disease",
+          "why": "Crohn disease can cause cramping and diarrhea at her age, but it usually brings warning signs: weight loss, fever, nocturnal diarrhea, blood in the stool, mouth ulcers or perianal fistulas. She has none of these, and her constipation days do not fit an inflamed bowel."
+        },
+        {
+          "text": "Endometriosis",
+          "why": "Endometriosis on the bowel can cause pain with defecation, but the pain follows the menstrual cycle and usually comes with painful periods and pain during sex. Her pain has no link to her cycle."
+        },
+        {
+          "text": "Irritable bowel syndrome",
+          "correct": true,
+          "why": "She meets the Rome IV criteria: abdominal pain at least 1 day a week over the last 3 months, linked to defecation and to changes in how often and what her stools look like, starting more than 6 months ago. Her diary shows more than a quarter of stools hard and more than a quarter loose, which makes it the mixed type (IBS-M). She has no alarm features, so this is a positive diagnosis, not a diagnosis reached only after ruling everything else out."
+        },
+        {
+          "text": "Microscopic colitis",
+          "why": "Microscopic colitis causes chronic watery diarrhea, often at night, mostly in women over 50 and often linked to NSAIDs, proton pump inhibitors or SSRIs. It does not cause hard stools or pain that clears after a bowel movement."
+        },
+        {
+          "text": "Colorectal cancer",
+          "why": "Early-onset colorectal cancer is rising and should not be dismissed, but it usually announces itself with rectal bleeding, iron deficiency, weight loss or a steady change in bowel habit. Ten months of alternating stools with normal weight and a blood-negative rectal exam do not point to it."
+        }
+      ],
+      "keyPoint": "Rome IV IBS: recurrent abdominal pain at least 1 day a week for the last 3 months, with 2 or more of: related to defecation, change in stool frequency, change in stool form; onset at least 6 months ago. Subtype by stool form on abnormal days: IBS-C, IBS-D or IBS-M.",
+      "reveal": {
+        "text": [
+          "You tell her that her symptoms fit irritable bowel syndrome and that a few tests will make sure nothing else is going on. She still asks whether a colonoscopy would be safer."
+        ]
+      }
+    },
+    {
+      "id": "q2-initial-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "irritable-bowel-syndrome",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Colonoscopy with random colon biopsies",
+          "why": "Colonoscopy is for alarm features (rectal bleeding, weight loss, iron deficiency anemia, nocturnal symptoms, a family history of colorectal cancer or IBD) or new symptoms at age 45 or older. In a 26-year-old without them, it almost never finds a cause and adds procedural risk. Her fear can be addressed by explaining why her risk is low."
+        },
+        {
+          "text": "Blood count, celiac serology and fecal calprotectin",
+          "correct": true,
+          "why": "Testing in suspected IBS is limited and targeted. A blood count looks for anemia. Because she has loose stools, check for celiac disease with tissue transglutaminase IgA plus a total IgA level, and screen for inflammatory bowel disease with fecal calprotectin (or lactoferrin) and CRP. Normal results support the diagnosis without invasive tests."
+        },
+        {
+          "text": "CT of the abdomen and pelvis with contrast",
+          "why": "Her exam is benign and she has no alarm features. A CT scan adds radiation and often finds incidental results that lead to more tests, without helping to diagnose a disorder of gut-brain interaction."
+        },
+        {
+          "text": "Stool culture and stool ova and parasites",
+          "why": "Routine bacterial stool cultures are not useful in IBS: she has had symptoms for 10 months without travel, antibiotics or fever. Ova and parasite microscopy is kept for travel or a clear exposure. A Giardia antigen or PCR test is a reasonable add-on when stools are loose, but these tests do not screen for celiac disease, inflammation or anemia, which matter more here."
+        },
+        {
+          "text": "Serum IgG panel for food sensitivities",
+          "why": "IgG antibodies to foods show exposure, not intolerance, and guidelines advise against these panels. They lead to needless food restriction. Food triggers in IBS are found with a supervised elimination diet instead."
+        }
+      ],
+      "keyPoint": "Suspected IBS under 45 without alarm features: CBC, celiac serology (tTG-IgA with total IgA) and fecal calprotectin or CRP when stools are loose. No routine colonoscopy, imaging, stool cultures or food-sensitivity panels.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "Her blood count, CRP and fecal calprotectin are normal."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 13.1,
+              "hct": 39,
+              "mcv": 88,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Inflammation",
+            "values": {
+              "crp": 0.2,
+              "fecal-calprotectin": 22
+            }
+          },
+          {
+            "title": "Celiac serology",
+            "values": {
+              "ttg": "Negative",
+              "immunoglobulins": "IgA under 7 mg/dL (undetectable); IgG and IgM normal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-iga-deficiency",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "celiac-disease",
+      "ask": "Which of the following is the most appropriate next step to evaluate her for celiac disease?",
+      "options": [
+        {
+          "text": "Accept the negative result and treat her for IBS",
+          "why": "With no IgA in her blood, she cannot make tTG-IgA even if she has celiac disease, so a negative result tells you nothing. People with IgA deficiency also have a higher risk of celiac disease, which makes it more important to test properly."
+        },
+        {
+          "text": "Test for endomysial IgA antibodies",
+          "why": "Endomysial antibodies are also measured in the IgA class. In someone with no IgA, this test will be falsely negative for the same reason as the tTG-IgA."
+        },
+        {
+          "text": "Try a gluten-free diet and review symptoms",
+          "why": "A better response off gluten does not prove celiac disease: wheat is rich in fructans, which worsen IBS symptoms too. Stopping gluten also lets the bowel heal and antibodies fall, so later serology and biopsy can become falsely negative."
+        },
+        {
+          "text": "Order HLA-DQ2 and HLA-DQ8 genotyping",
+          "why": "Almost everyone with celiac disease carries HLA-DQ2 or DQ8, so a negative result nearly rules it out. But about 30-40% of the general population carries one of them, so a positive result confirms nothing. Genotyping is mainly used for people who are already gluten-free or whose results conflict; it does not replace IgG-based serology here."
+        },
+        {
+          "text": "Test for deamidated gliadin peptide IgG",
+          "correct": true,
+          "why": "When total IgA is low, switch to IgG-based serology: deamidated gliadin peptide IgG (or tTG-IgG). If it is positive, the next step is upper endoscopy with several biopsies from the duodenum while she is still eating gluten. If it is negative while she eats gluten normally, celiac disease is very unlikely."
+        }
+      ],
+      "keyPoint": "Always pair tTG-IgA with a total IgA level. In IgA deficiency, IgA-based tests (tTG-IgA, endomysial IgA) are falsely negative; use IgG-based tests (deamidated gliadin peptide IgG or tTG-IgG).",
+      "reveal": {
+        "text": [
+          "You call her to explain that she has selective IgA deficiency, a common condition that often causes no symptoms, and that it means the first celiac test cannot be trusted. A deamidated gliadin peptide IgG test is sent.",
+          "She mentions that her sister went gluten-free last year and felt less bloated, and she was planning to stop eating bread and pasta starting this week. You ask her to keep eating gluten as usual until the result is back."
+        ]
+      }
+    },
+    {
+      "id": "q4-celiac-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "celiac-disease",
+      "ask": "She asks why she has to keep eating gluten for the test. Which of the following best describes the disease process that celiac antibody tests and biopsies depend on?",
+      "options": [
+        {
+          "text": "Gliadin modified by tissue transglutaminase is presented on HLA-DQ2 or DQ8 to CD4 T cells",
+          "correct": true,
+          "why": "Gliadin resists digestion. In the gut wall, tissue transglutaminase deamidates it (glutamine to glutamate), and the modified peptides bind tightly to HLA-DQ2 or DQ8. CD4 T cells respond, help B cells make antibodies against gliadin and tTG, and drive the damage: villous atrophy, crypt hyperplasia and intraepithelial lymphocytes, worst in the distal duodenum and proximal jejunum (where iron, folate and calcium are absorbed). The whole response needs gluten to keep going: off gluten, antibodies fall over weeks to months and the villi heal, so testing can become falsely negative."
+        },
+        {
+          "text": "Gliadin binds IgE on intestinal mast cells and triggers rapid degranulation",
+          "why": "That describes wheat allergy, an IgE-mediated reaction that causes hives, wheezing or vomiting within minutes to hours of eating wheat. Celiac disease is a T cell-driven process, not IgE."
+        },
+        {
+          "text": "Gliadin is directly toxic to enterocytes and destroys villi without immune involvement",
+          "why": "Gluten is not a direct toxin; most people eat it without harm. Celiac disease needs a genetic background (HLA-DQ2 or DQ8) and an adaptive immune response."
+        },
+        {
+          "text": "Autoantibodies against parietal cells and intrinsic factor destroy the gastric body",
+          "why": "That is autoimmune gastritis causing pernicious anemia and B12 deficiency. It affects the stomach, not the small bowel, and has nothing to do with gluten."
+        },
+        {
+          "text": "A missing brush-border enzyme leaves sugars in the bowel that draw in water",
+          "why": "That is the mechanism of lactose intolerance and other disaccharidase deficiencies: an osmotic diarrhea with normal villi. Celiac disease damages the villi themselves."
+        }
+      ],
+      "keyPoint": "Celiac disease: tTG deamidates gliadin, which binds HLA-DQ2/DQ8 and activates CD4 T cells; result is villous atrophy, crypt hyperplasia and intraepithelial lymphocytes in the proximal small bowel. Serology and biopsy are reliable only while the patient eats gluten.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "She kept eating gluten as usual, and the deamidated gliadin peptide IgG is negative. Celiac disease is very unlikely, and no biopsy is needed. Her diagnosis is irritable bowel syndrome with mixed bowel habits.",
+          "She returns to talk about treatment. Her symptoms are unchanged, and she is relieved the tests were normal but wants to get back to working full shifts without worrying about the bathroom."
+        ],
+        "labs": [
+          {
+            "title": "Celiac serology (IgG-based)",
+            "values": {
+              "dgp-igg": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "irritable-bowel-syndrome",
+      "ask": "Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "text": "Start oral rifaximin for 2 weeks",
+          "why": "Rifaximin, a poorly absorbed antibiotic, helps bloating and loose stools in IBS with diarrhea (IBS-D). She has mixed stools and has not yet tried diet and fiber, which come first."
+        },
+        {
+          "text": "Start daily oral linaclotide",
+          "why": "Linaclotide is a guanylate cyclase-C agonist: it raises cGMP in the gut lining, which increases chloride and fluid secretion and speeds transit. It is for IBS with constipation (IBS-C), and its main side effect, diarrhea, would make her loose days worse."
+        },
+        {
+          "text": "Begin a strict lifelong gluten-free diet",
+          "why": "Celiac disease has been ruled out, so lifelong gluten avoidance is not needed. A gluten-free diet is costly and restrictive. If wheat bothers her, a low-FODMAP approach will show it during reintroduction."
+        },
+        {
+          "text": "Education, soluble fiber and a low-FODMAP diet trial",
+          "correct": true,
+          "why": "First-line care starts with explaining IBS as a disorder of gut-brain interaction: the gut is oversensitive and its motility is altered, the symptoms are real, and nothing dangerous is being missed. Add soluble fiber (psyllium); insoluble fiber such as bran tends to worsen bloating. A dietitian-guided low-FODMAP diet removes fermentable carbohydrates for about 4-6 weeks and then reintroduces them one group at a time to find her own triggers. Peppermint oil, regular exercise and sleep can help. AGA guidance conditionally supports an antispasmodic such as dicyclomine for cramping, though the evidence is weak and the ACG does not recommend antispasmodics."
+        },
+        {
+          "text": "Prescribe oxycodone to use on painful days",
+          "harmful": true,
+          "why": "Opioids slow the gut and worsen constipation, carry a risk of dependence, and with continued use can make abdominal pain worse (narcotic bowel syndrome). They have no role in IBS."
+        }
+      ],
+      "keyPoint": "Start IBS care with education and reassurance, soluble fiber (psyllium) and a time-limited low-FODMAP diet with reintroduction. Drugs are chosen by subtype and by the main symptom. Never opioids.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Week 16",
+        "text": [
+          "She followed the low-FODMAP diet with a dietitian for 5 weeks and then reintroduced foods one group at a time. Onions, garlic, apples and the sugar-free gum she chewed through her night shifts (sorbitol) were her main triggers. She takes psyllium every day.",
+          "Her bloating is much better and most stools are now soft and formed. Peppermint oil capsules helped a little. But the cramping still comes about 2 days a week, and on those days she has trouble concentrating on calls. She has had no bleeding, her weight is unchanged at 62 kg, and her symptoms still never wake her at night."
+        ],
+        "exam": {
+          "general": "Well-appearing. Frustrated about the ongoing pain.",
+          "abdomen": "Soft, not distended. Mild left lower quadrant tenderness without guarding. No masses."
+        }
+      }
+    },
+    {
+      "id": "q6-persistent-pain",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "irritable-bowel-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Colonoscopy with random colon biopsies",
+          "why": "Ongoing pain alone is not an alarm feature. She has no bleeding, weight loss, anemia or nocturnal symptoms, and her calprotectin was normal, so colonoscopy would not change her care."
+        },
+        {
+          "text": "Low-dose amitriptyline at bedtime",
+          "correct": true,
+          "why": "When pain persists despite diet and fiber, a tricyclic antidepressant used as a gut-brain neuromodulator is the best-supported next step. At low doses (starting at 10 mg at night, raised slowly if needed) it dampens visceral pain signaling; its anticholinergic effect slows transit, which helps urgency but can bring back hard stools on her constipated days, so start low and keep the psyllium going. Taking it at bedtime limits drowsiness, and dry mouth and constipation are the side effects to watch. Benefit takes a few weeks. Gut-directed cognitive behavioral therapy or hypnotherapy is a good addition."
+        },
+        {
+          "text": "Loperamide before every shift",
+          "why": "Loperamide, a gut-acting opioid agonist that does not reach the brain, slows transit and helps urgency and loose stools. Her stools are now mostly formed, and loperamide does not ease abdominal pain; regular use would bring back her hard stools."
+        },
+        {
+          "text": "Alosetron once daily",
+          "why": "Alosetron, a 5-HT3 receptor antagonist, is restricted to women with severe IBS with diarrhea who have not responded to other treatment, because it can cause ischemic colitis and severe constipation. She does not meet those conditions."
+        },
+        {
+          "text": "Lubiprostone twice daily",
+          "why": "Lubiprostone activates type 2 chloride channels (ClC-2) in the gut lining, drawing fluid into the bowel. It treats IBS with constipation in women and would loosen her stools without targeting her pain."
+        }
+      ],
+      "keyPoint": "IBS pain not controlled by diet, fiber and peppermint oil: low-dose tricyclic antidepressant (e.g. amitriptyline 10-25 mg at night) and/or gut-directed psychotherapy. IBS-D drugs: rifaximin, alosetron, eluxadoline (avoid after cholecystectomy, pancreatitis or heavy alcohol use). IBS-C drugs: linaclotide, plecanatide, lubiprostone, tenapanor; polyethylene glycol helps constipation but not pain.",
+      "reveal": {
+        "time": "2 months later",
+        "at": "Week 24",
+        "text": [
+          "She started amitriptyline 10 mg at bedtime and increased it to 25 mg after 3 weeks. She felt groggy on waking during the first week, which then wore off; her mouth is a little dry. Cramping now comes about once every 2 weeks and is milder. She has started a gut-directed cognitive behavioral therapy program and is back to full 12-hour shifts.",
+          "The plan is to continue amitriptyline for 6-12 months and then consider tapering. She knows to come back sooner for blood in the stool, weight loss, symptoms that wake her at night, or any new pattern of symptoms."
+        ],
+        "exam": {
+          "general": "Well-appearing and relaxed.",
+          "abdomen": "Soft, not tender, not distended."
+        },
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Caldwell to Dr. Hale: her IBS with mixed bowel habits diagnosed by Rome IV criteria, the limited testing, the selective IgA deficiency that made the first celiac test uninterpretable, the negative IgG-based serology, and her response to a low-FODMAP diet, psyllium and low-dose amitriptyline.",
+    "questions": [
+      {
+        "id": "p1-dermatitis-herpetiformis",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "dermatitis-herpetiformis",
+        "lead": "Celiac disease does not always show up in the gut. Here is a skin case.",
+        "ask": "A 31-year-old man has had intensely itchy clusters of small blisters and excoriated papules on both elbows, knees and buttocks for 4 months. His bowel habits are normal. A biopsy of the skin next to a lesion is sent for direct immunofluorescence. Which of the following findings is most likely?",
+        "options": [
+          {
+            "text": "Linear IgG and C3 along the basement membrane",
+            "why": "This is the pattern of bullous pemphigoid: large tense blisters, usually in older adults, from antibodies to hemidesmosome proteins."
+          },
+          {
+            "text": "IgG deposits between epidermal cells in a net pattern",
+            "why": "This is pemphigus vulgaris: antibodies to desmoglein cause fragile blisters that break easily, often with mouth erosions."
+          },
+          {
+            "text": "Linear IgA along the basement membrane",
+            "why": "This is linear IgA bullous dermatosis, often triggered by drugs such as vancomycin, with blisters arranged like a string of pearls. The IgA lies in a line, not in granules at the papillae."
+          },
+          {
+            "text": "Granular IgA deposits in the dermal papillae",
+            "correct": true,
+            "why": "Itchy grouped vesicles on the extensor surfaces and buttocks are dermatitis herpetiformis, the skin form of celiac disease. IgA against epidermal transglutaminase collects as granules at the tips of the dermal papillae, and routine histology shows neutrophil microabscesses there. Most patients have celiac changes on duodenal biopsy even without gut symptoms. Treatment is a strict gluten-free diet, with dapsone for quick relief of itching (check G6PD first)."
+          },
+          {
+            "text": "Granular IgG and C3 along the dermal-epidermal junction",
+            "why": "This is the lupus band seen in cutaneous lupus and systemic lupus erythematosus, with immunoglobulin and complement along the junction. Lupus causes photosensitive rashes, not itchy grouped blisters on the elbows and knees."
+          }
+        ],
+        "keyPoint": "Dermatitis herpetiformis: itchy grouped vesicles on elbows, knees and buttocks; granular IgA in the dermal papillae; nearly always linked to celiac disease. Treat with a gluten-free diet plus dapsone."
+      },
+      {
+        "id": "p2-iga-deficiency-transfusion",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "selective-iga-deficiency",
+        "lead": "Her IgA deficiency matters beyond the celiac test.",
+        "ask": "Years later, Ms. Caldwell needs a red blood cell transfusion after a postpartum hemorrhage. Which of the following complications is she at particular risk of because of her selective IgA deficiency?",
+        "options": [
+          {
+            "text": "Anaphylaxis from antibodies against IgA in the donor blood",
+            "correct": true,
+            "why": "Some people with selective IgA deficiency make IgG (and sometimes IgE) antibodies against IgA. Plasma in donor blood contains IgA, which can trigger anaphylaxis within minutes of starting a transfusion. Her chart should flag the deficiency so the blood bank can give washed red cells or products from IgA-deficient donors."
+          },
+          {
+            "text": "Acute hemolysis from an ABO-incompatible unit",
+            "why": "This comes from a clerical error matching the wrong blood to the patient. It can happen to anyone and has no link to IgA deficiency."
+          },
+          {
+            "text": "Graft-versus-host disease from donor lymphocytes",
+            "why": "Transfusion-associated graft-versus-host disease affects patients with severe cellular immune deficiency, such as SCID, who cannot reject donor T cells. Her T cells are normal; irradiated blood is not needed for IgA deficiency."
+          },
+          {
+            "text": "Delayed hemolysis from antibodies to minor red cell antigens",
+            "why": "Delayed hemolytic reactions come from earlier sensitization through pregnancy or transfusion, against antigens such as Kidd. They are not caused by IgA deficiency."
+          },
+          {
+            "text": "Febrile reaction from cytokines in stored donor blood",
+            "why": "Febrile non-hemolytic reactions come from cytokines released by donor white cells during storage and are reduced by leukoreduction. They are mild and unrelated to IgA deficiency."
+          }
+        ],
+        "keyPoint": "Selective IgA deficiency is common and often silent, but it can cause recurrent sinus, lung and gut infections (including Giardia), falsely negative IgA-based tests, and anaphylaxis to blood products because of anti-IgA antibodies."
+      },
+      {
+        "id": "p3-lactose-intolerance",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "lactose-intolerance",
+        "lead": "Last one: a common lookalike.",
+        "ask": "A 23-year-old man has bloating, gas and loose stools that start 1 to 2 hours after he eats ice cream or drinks milk. He has no symptoms on days without dairy, no weight loss and no blood in the stool. Which of the following test results would best confirm the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Villous atrophy on duodenal biopsy",
+            "why": "This is the finding of celiac disease, whose symptoms follow gluten rather than dairy. Lactose intolerance leaves the villi normal."
+          },
+          {
+            "text": "Fecal calprotectin of 340 mcg/g",
+            "why": "A high calprotectin means neutrophils in the bowel wall, as in inflammatory bowel disease or infection. Lactose intolerance does not inflame the bowel."
+          },
+          {
+            "text": "Rise in breath hydrogen after an oral lactose load",
+            "correct": true,
+            "why": "Without enough lactase at the brush border, lactose reaches the colon, where bacteria ferment it into hydrogen, gas and short-chain fatty acids. A rise in breath hydrogen of 20 ppm or more after a lactose drink confirms it. The undigested sugar also causes an osmotic diarrhea with a high stool osmotic gap (over 125 mOsm/kg) and acidic stool. Avoiding lactose or taking lactase tablets controls it."
+          },
+          {
+            "text": "Cysts on stool ova and parasite exam",
+            "why": "Giardia can damage the brush border and cause a temporary lactose intolerance, but his symptoms are tied to dairy, not to a recent exposure, and nothing suggests infection."
+          },
+          {
+            "text": "Fecal elastase below 100 mcg/g",
+            "why": "Low fecal elastase points to exocrine pancreatic insufficiency, which causes greasy, foul-smelling stools after fatty meals, often with weight loss. His symptoms follow dairy only."
+          }
+        ],
+        "keyPoint": "Lactose intolerance: bloating and loose stools after dairy, confirmed by a rise in breath hydrogen after a lactose load; osmotic diarrhea with a high stool osmotic gap. Lactose is one of the FODMAPs."
+      }
+    ]
+  }
+}

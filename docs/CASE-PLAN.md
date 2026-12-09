@@ -250,7 +250,7 @@ Hair styles: short, long, bun, buzz.
 | fm-zoster-01 | postherpetic-neuralgia, varicella | Shingles rash; antivirals; vaccine; nerve pain after | Mrs. Dorothy Fields, 73 F, #ffdbac, short #e8e8e8 | reviewed |
 | fm-osa-01 | obstructive-sleep-apnea, obesity-hypoventilation-syndrome | Loud snoring, daytime sleepiness, resistant blood pressure; sleep study; CPAP | Mr. Roberto Salazar, 52 M, #c68642, short #555555 | planned |
 | fm-latent-tb-01 | latent-tuberculosis, isoniazid-toxicity | Positive TB test at a work screening; exclude active disease; treatment choice | Ms. Lan Pham, 37 F, #f1c27d, bun #141414 | planned |
-| fm-ibs-01 | irritable-bowel-syndrome, celiac-disease | Cramping eased by a bowel movement, changing stool habits; red flags; celiac serology | Ms. Megan Caldwell, 26 F, #ffdbac, long #b5651d | planned |
+| fm-ibs-01 | irritable-bowel-syndrome, celiac-disease | Cramping eased by a bowel movement, changing stool habits; red flags; celiac serology | Ms. Megan Caldwell, 26 F, #ffdbac, long #b5651d | reviewed |
 | fm-pmr-01 | polymyalgia-rheumatica, giant-cell-arteritis | Morning shoulder and hip stiffness; ESR; low-dose prednisone; warning signs of GCA | Mrs. Constance Beaumont, 74 F, #ffdbac, bun #e8e8e8 | reviewed |
 | fm-contact-derm-01 | allergic-contact-dermatitis, atopic-dermatitis | Itchy streaks of blisters after yard work; nickel rash; patch testing | Mr. Wade Buchanan, 40 M, #ffdbac, short #a8461e | planned |
 | fm-hep-a-01 | hepatitis-a, hepatitis-b | Jaundice after travel; reading hepatitis serologies; vaccinating close contacts | Mr. Farid Nasser, 30 M, #c68642, short #141414 | planned |
