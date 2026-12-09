@@ -1,0 +1,615 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-lyme-01",
+  "status": "draft",
+  "title": "Early disseminated Lyme disease with heart block after a summer camping trip",
+  "rotation": "peds",
+  "guideline": "IDSA/AAN/ACR clinical practice guidelines for the prevention, diagnosis and treatment of Lyme disease (2020), with the AAP Red Book (2024-2027) on doxycycline use in children",
+  "topics": [
+    {
+      "topicId": "lyme-disease",
+      "name": "Erythema migrans: a clinical diagnosis in an endemic area; multiple rings mean early disseminated disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "lyme-disease",
+      "name": "Lyme carditis: ECG when there are cardiac symptoms; admit for PR 300 ms or more or second/third-degree block; IV ceftriaxone, then oral to finish 14-21 days; no permanent pacemaker",
+      "level": "step2"
+    },
+    {
+      "topicId": "second-degree-av-block",
+      "name": "Mobitz I AV block from Lyme carditis is usually reversible with antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "lyme-disease",
+      "name": "Borrelia burgdorferi: spirochete, Ixodes scapularis vector, white-footed mouse reservoir, deer host",
+      "level": "step1"
+    },
+    {
+      "topicId": "jarisch-herxheimer-reaction",
+      "name": "Jarisch-Herxheimer reaction after the first antibiotic dose for a spirochete: continue treatment, supportive care",
+      "level": "step2"
+    },
+    {
+      "topicId": "lyme-disease",
+      "name": "Treat erythema migrans without serology; doxycycline at any age for courses up to 21 days; amoxicillin or cefuroxime as alternatives; single-dose doxycycline prophylaxis rule",
+      "level": "step2"
+    },
+    {
+      "topicId": "lyme-disease",
+      "name": "Late Lyme arthritis: large swollen knee with modest pain, positive two-tier serology, 28 days of oral doxycycline",
+      "level": "step2"
+    },
+    {
+      "topicId": "rickettsial-infection",
+      "name": "Rocky Mountain spotted fever: wrist and ankle rash spreading centrally; start doxycycline at once at any age",
+      "level": "step2"
+    },
+    {
+      "topicId": "ehrlichiosis",
+      "name": "Ehrlichiosis vs anaplasmosis: no rash, leukopenia, thrombocytopenia, high transaminases, morulae in monocytes or neutrophils",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Owen Whitlock",
+    "age": 9,
+    "sex": "M",
+    "weightKg": 30,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#a8461e"
+      }
+    },
+    "greeting": "There's a huge red circle on my leg. And at camp today everything went gray and I had to sit down.",
+    "afterEncounter": "My heart doesn't do the skipping thing anymore. Dad says we're doing tick checks every night now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 9-year-old boy is brought to the pediatric emergency department by his father in late July after two spells of lightheadedness today. During a relay race at day camp his vision went gray and he had to sit on the grass; it happened again while waiting for pickup. He did not lose consciousness and has had no chest pain.",
+      "Three and a half weeks ago he went on a 4-day camping trip with his father's hiking club in a wooded state forest in southern New England, near where the family lives. They hiked through brush and tall grass. Nobody saw a tick on him.",
+      "Twelve days ago his mother noticed a coin-sized red spot on the inside of his right leg, just below the knee, at bath time. She thought it was ringworm and applied an over-the-counter antifungal cream twice a day, but the spot kept growing. Three days ago new red rings appeared on his upper back and left forearm, and he became tired, with headaches, achy knees and a temperature of 38.2 C at home.",
+      "He has no medical problems, takes no medicines, has no allergies, and his vaccines are up to date."
+    ],
+    "exam": {
+      "general": "Tired but alert, answers questions clearly. Slightly pale.",
+      "skin": "On the front and inner side of the right leg just below the knee, a 14 x 11 cm oval red patch with a brighter outer edge, a paler zone inside it and a small dusky red center. It is flat, warm, not tender, with no scale or blisters. Three smaller red rings, 3-5 cm across and evenly colored, on the upper back and left forearm. No petechiae; palms and soles clear.",
+      "heent": "Moist mucous membranes. No conjunctival redness. Lips normal.",
+      "cardio": "Slow rhythm with occasional pauses. No murmur, rub or gallop. Capillary refill 2 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, nontender. No liver or spleen enlargement.",
+      "neuro": "Cranial nerves normal, face symmetric. No neck stiffness. Normal strength and gait.",
+      "msk": "Full range of motion in all joints. No joint swelling.",
+      "lymph": "A few small, mildly tender nodes in the right groin."
+    },
+    "vitals": {
+      "temp": 37.9,
+      "hr": 52,
+      "bp": "102/62",
+      "rr": 20,
+      "spo2": 99,
+      "weight": 30
+    },
+    "findings": [
+      "pallor",
+      "erythema-migrans"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Tinea corporis",
+          "why": "Ringworm is an itchy ring with a raised, scaly edge that grows slowly over weeks. It does not seed new rings at distant sites within days, cause fever or slow the heart, and his rash kept growing on antifungal cream."
+        },
+        {
+          "text": "Erythema multiforme",
+          "why": "Erythema multiforme gives many small target lesions (under 3 cm) with a dusky or blistered center, often on the hands and feet after a herpes simplex outbreak. It does not start as one patch that spreads to 14 cm."
+        },
+        {
+          "text": "Annular urticaria",
+          "why": "Ring-shaped hives are itchy and each lesion fades within a day while new ones appear. His main patch has stayed in one place and enlarged steadily for 12 days."
+        },
+        {
+          "text": "Early disseminated Lyme disease",
+          "correct": true,
+          "why": "An expanding red patch with central clearing after time in wooded areas of an endemic region is erythema migrans. Several new rings at sites away from the bite mean the spirochete has spread through the blood, and a slow heart rate with near-fainting points to heart involvement. That is early disseminated Lyme disease."
+        },
+        {
+          "text": "Early localized Lyme disease",
+          "why": "The first patch below his knee was early localized disease. New rings on his back and forearm, plus a slow rhythm with pauses, show the infection has already spread beyond the bite site."
+        }
+      ],
+      "keyPoint": "Erythema migrans is an expanding red patch, often with central clearing, appearing 3-30 days after an Ixodes bite. One lesion = early localized Lyme disease; several lesions, facial palsy, heart block or meningitis weeks later = early disseminated disease.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "ED 0:15",
+        "text": [
+          "Owen is placed on a cardiac monitor. A nurse places an IV and draws blood for a CBC, chemistry panel, inflammatory markers and Lyme serology. The monitor shows a heart rate between 48 and 58."
+        ],
+        "findings": [
+          "pallor",
+          "erythema-migrans",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-ecg",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Wait for the two-tier Lyme serology results",
+          "why": "Serology has been sent and will support the diagnosis of disseminated disease, but results take days and say nothing about how dangerous his heart rhythm is. A lone erythema migrans patch needs no serology at all."
+        },
+        {
+          "text": "12-lead electrocardiogram",
+          "correct": true,
+          "why": "He has a slow heart rate, pauses on exam and near-fainting. A 12-lead ECG shows the type and degree of AV block, which decides whether he can go home or must be admitted. Lyme carditis most often affects the AV node."
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "Lyme carditis is mainly a conduction problem; pump function is usually normal or only mildly reduced. An echo can be done later if there are signs of heart failure, but it will not define the block."
+        },
+        {
+          "text": "Lumbar puncture for CSF analysis",
+          "why": "He has headache but no neck stiffness, confusion or cranial nerve palsy, so there is no sign of Lyme meningitis. CSF would not explain or measure his slow heart rate."
+        },
+        {
+          "text": "Skin biopsy of the largest ring for PCR",
+          "why": "Erythema migrans is diagnosed by its appearance and the exposure history. A biopsy adds discomfort and delay without changing treatment."
+        }
+      ],
+      "keyPoint": "Get an ECG in Lyme disease when there are cardiac symptoms (fainting, near-fainting, palpitations, chest pain, shortness of breath) or a slow or irregular pulse. Serology is not needed for erythema migrans and is not the urgent step here.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "ED 0:45",
+        "text": [
+          "Lyme serology has been sent to the reference laboratory; results are expected in 2-3 days."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, atrial rate 80. PR interval 340 ms on the first conducted beat of each cycle, lengthening further until a P wave is not followed by a QRS, in 3:2 and 4:3 cycles (second-degree AV block, Mobitz type I). Ventricular rate about 55. Narrow QRS. Normal QTc. No ST-segment changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "CBC",
+            "values": {
+              "wbc": 8.1,
+              "hgb": 12.6,
+              "hct": 37.5,
+              "mcv": 82,
+              "plt": 265
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 24,
+              "bun": 11,
+              "cr": 0.5,
+              "glu": 96,
+              "ca": 9.4,
+              "ast": 32,
+              "alt": 24
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 28,
+              "crp": 1.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-carditis-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral doxycycline at home with a clinic visit in 1 week",
+          "harmful": true,
+          "why": "Oral doxycycline at home is fine for Lyme carditis with only mild first-degree block and no symptoms. Owen has near-fainting, a PR interval of 340 ms and dropped beats; his block can progress to complete heart block within hours, so he needs monitoring in hospital."
+        },
+        {
+          "text": "No antibiotics until the two-tier serology returns",
+          "why": "The rash, exposure and ECG already make the diagnosis. Waiting 2-3 days for serology delays treatment of an infection that is inflaming his conduction system."
+        },
+        {
+          "text": "Permanent dual-chamber pacemaker placement",
+          "harmful": true,
+          "why": "Lyme heart block almost always resolves within days to weeks of antibiotics. A permanent pacemaker is not recommended; if a high-grade block causes symptoms despite treatment, a temporary pacing wire bridges the gap."
+        },
+        {
+          "text": "IV methylprednisolone to reduce cardiac inflammation",
+          "why": "Steroids do not treat the infection and have no proven benefit in Lyme carditis. The block improves when the spirochetes are killed."
+        },
+        {
+          "text": "Admission with cardiac monitoring and IV ceftriaxone",
+          "correct": true,
+          "why": "Symptoms, a PR interval of 300 ms or more, or second- or third-degree block mean admission with continuous ECG monitoring. In Lyme carditis even a Mobitz I block or a long PR interval can turn into complete heart block within hours. Start IV ceftriaxone (about 50-75 mg/kg once daily, maximum 2 g) and switch to an oral drug once the block improves."
+        }
+      ],
+      "keyPoint": "Lyme carditis with symptoms, PR 300 ms or more, or second/third-degree block: admit on telemetry and start IV ceftriaxone. Use temporary pacing if needed; avoid permanent pacemakers because the block is reversible.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 5",
+        "text": [
+          "Owen is admitted to the pediatric ward on telemetry and receives his first dose of IV ceftriaxone, 2 g (about 67 mg/kg). Telemetry still shows Mobitz I periods.",
+          "About 3 hours after the dose he develops shaking chills, a worse headache and muscle aches. The rings on his leg, back and forearm look brighter red. He has no itching, hives, lip or tongue swelling, wheezing or stridor. He is alert and talking, and his hands and feet are warm."
+        ],
+        "vitals": {
+          "temp": 39.1,
+          "hr": 96,
+          "bp": "96/58",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Shivering and flushed, but alert and talking.",
+          "skin": "All rings brighter red than on arrival; no new lesions, no hives, no petechiae.",
+          "pulm": "Clear to auscultation; no wheeze or stridor.",
+          "cardio": "Rhythm faster with occasional pauses. Capillary refill 2 seconds."
+        },
+        "findings": [
+          "flushing",
+          "erythema-migrans",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-jarisch-herxheimer",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "jarisch-herxheimer-reaction",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue ceftriaxone and give acetaminophen and fluids",
+          "correct": true,
+          "why": "Fever, chills, aches and a flare of the rash within hours of the first dose for a spirochete infection is a Jarisch-Herxheimer reaction. Dying spirochetes release lipoproteins that trigger a burst of cytokines (TNF, IL-6, IL-8). It settles within 24 hours with supportive care, and the antibiotic is continued."
+        },
+        {
+          "text": "Stop ceftriaxone and switch to oral azithromycin",
+          "harmful": true,
+          "why": "This is not an allergy: there are no hives, swelling or wheeze. Stopping ceftriaxone for a weaker oral macrolide would undertreat a carditis with dropped beats."
+        },
+        {
+          "text": "Give intramuscular epinephrine for anaphylaxis",
+          "why": "Anaphylaxis needs skin or mucosal signs with breathing trouble, low blood pressure or gut symptoms. He has none of these, and a fever with rigors points elsewhere."
+        },
+        {
+          "text": "Add vancomycin for presumed hospital bacteremia",
+          "why": "A line infection within hours of placing an IV is very unlikely. The timing right after the first dose of an antibiotic that kills spirochetes is the key clue."
+        },
+        {
+          "text": "Switch to IV penicillin G for ceftriaxone failure",
+          "why": "Treatment failure cannot be judged after one dose. The reaction is a sign that the drug is killing the organism, not that it is failing."
+        }
+      ],
+      "keyPoint": "Fever, chills, aches and a flare of the rash within 24 hours of the first antibiotic dose for a spirochete (syphilis, Lyme disease, leptospirosis) = Jarisch-Herxheimer reaction. Continue the antibiotic and treat the symptoms.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 2",
+        "text": [
+          "The fever settled within 10 hours with acetaminophen. Owen ate breakfast and is asking for his video game. Telemetry shows fewer Mobitz I periods, mostly during sleep.",
+          "His father asks how Owen could have caught this when nobody ever saw a tick on him."
+        ],
+        "vitals": {
+          "temp": 37.0,
+          "hr": 68,
+          "bp": "104/64",
+          "rr": 20
+        },
+        "exam": {
+          "general": "Comfortable, alert, playful.",
+          "skin": "Rings less red than yesterday; no new lesions.",
+          "cardio": "Regular rhythm with rare pauses. No murmur or rub."
+        },
+        "findings": [
+          "erythema-migrans",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-organism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following best describes the organism causing his illness and how it is transmitted?",
+      "options": [
+        {
+          "text": "Spirochete shed in rodent urine and acquired from fresh water",
+          "why": "This is Leptospira. It is also a spirochete, but it enters through skin or mucosa exposed to contaminated water and causes fever, conjunctival suffusion, and liver and kidney injury (Weil disease)."
+        },
+        {
+          "text": "Protozoan that infects red cells and is spread by Ixodes ticks",
+          "why": "This is Babesia microti, carried by the same tick. It causes fever with hemolytic anemia, with ring forms or four-part tetrads inside red cells, and does not cause erythema migrans or heart block."
+        },
+        {
+          "text": "Spirochete spread by Ixodes ticks and maintained in white-footed mice",
+          "correct": true,
+          "why": "Borrelia burgdorferi is a spirochete carried by Ixodes scapularis (the blacklegged or deer tick) in the Northeast and upper Midwest. Larvae pick it up from white-footed mice; deer feed adult ticks. Most cases come from tiny nymphs in late spring and summer, which is why bites often go unnoticed."
+        },
+        {
+          "text": "Gram-negative coccobacillus spread from rabbits by ticks and flies",
+          "why": "This is Francisella tularensis (tularemia). It causes an ulcer at the bite with tender regional nodes, or pneumonia, not expanding rings and heart block."
+        },
+        {
+          "text": "Gram-negative bacillus transmitted by the scratch of a kitten",
+          "why": "This is Bartonella henselae (cat scratch disease): a papule at the scratch and tender nodes draining that area. It is not tick-borne."
+        }
+      ],
+      "keyPoint": "Lyme disease: Borrelia burgdorferi, a spirochete; vector Ixodes scapularis (deer tick), mostly nymphs; reservoir white-footed mouse; deer host adult ticks. The same tick can carry Babesia and Anaplasma, so co-infection is possible.",
+      "reveal": {
+        "time": "Day 3",
+        "at": "Day 3",
+        "text": [
+          "Telemetry has shown no dropped beats for 30 hours. Owen walks the ward hallway without dizziness. The rings are fading. His symptoms began about 3 weeks ago, so a positive IgM blot can be counted; an IgM-only result is trusted only in the first 30 days of illness, after which a positive IgG blot is needed."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 84
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 84. PR interval 240 ms (first-degree AV block, shorter than on admission). Every P wave is followed by a QRS. Narrow QRS. No ST-segment changes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Lyme serology",
+            "values": {
+              "lyme": "First-tier enzyme immunoassay positive. IgM immunoblot positive (3 of 3 bands). IgG immunoblot negative (2 of 10 bands)."
+            }
+          }
+        ],
+        "exam": {
+          "skin": "All rings faint pink; no new lesions.",
+          "cardio": "Regular rhythm, no pauses. No murmur or rub."
+        },
+        "findings": [
+          "erythema-migrans",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-step-down",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop antibiotics now that the AV block has improved",
+          "why": "The block is improving but not gone, and he has had only 3 days of treatment. Carditis needs 14-21 days in total to clear the infection and prevent later arthritis or nervous system disease."
+        },
+        {
+          "text": "Place a PICC to finish 4 weeks of IV ceftriaxone at home",
+          "why": "Prolonged IV therapy adds no benefit for Lyme carditis and brings line infections, clots and ceftriaxone gallbladder sludge. Oral therapy finishes the course once the block improves."
+        },
+        {
+          "text": "Keep IV ceftriaxone in hospital until the PR interval is normal",
+          "why": "A first-degree block can take weeks to fully normalize. Once the PR interval is under 300 ms and he is well, the rest of the course can be given orally at home."
+        },
+        {
+          "text": "Switch to oral doxycycline to complete 14-21 days in total",
+          "correct": true,
+          "why": "The PR interval is now under 300 ms, there are no dropped beats and he has no symptoms, so he can step down to oral doxycycline (about 2.2 mg/kg twice daily; it binds the 30S ribosomal subunit and blocks aminoacyl-tRNA binding) and go home, counting the IV days toward 14-21 days in total. Amoxicillin or cefuroxime are oral alternatives."
+        },
+        {
+          "text": "Implant a permanent pacemaker before discharge",
+          "harmful": true,
+          "why": "His conduction is recovering on antibiotics, as Lyme heart block nearly always does. A permanent device would expose a child to lifelong lead and battery problems for a temporary condition."
+        }
+      ],
+      "keyPoint": "Lyme carditis: switch from IV ceftriaxone to an oral drug (doxycycline, amoxicillin or cefuroxime) once the PR interval is under 300 ms and the patient is improving; total course 14-21 days.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "Owen went home on day 3 taking doxycycline twice a day with a full glass of water, staying upright after each dose and using sunscreen. At his follow-up clinic visit he feels well and has had no dizziness.",
+          "His father brings Owen's 6-year-old sister, Maisie, who plays with him in the wooded lot behind their house. For 4 days she has had a slowly enlarging round red patch at her waistband. On exam it is an 8-cm oval red patch on her right flank with a paler center, flat and not tender. She is mildly tired, with a temperature of 37.4 C, a heart rate of 96 with a regular rhythm, a normal neurologic exam and no other skin lesions. No one saw a tick on her."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 82,
+          "bp": "104/64"
+        },
+        "exam": {
+          "general": "Well, playful.",
+          "skin": "Rings almost gone.",
+          "cardio": "Regular rhythm, no pauses. No murmur."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-sibling-em",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lyme-disease",
+      "ask": "Which of the following is the most appropriate management for his sister?",
+      "options": [
+        {
+          "text": "Two-tier Lyme serology now, treating only if it is positive",
+          "why": "Antibodies take weeks to appear, so serology is often negative while erythema migrans is present. A typical rash in an endemic area is enough to diagnose and treat; testing only delays care."
+        },
+        {
+          "text": "Oral doxycycline for 10 days, started without testing",
+          "correct": true,
+          "why": "A single erythema migrans patch after exposure in an endemic area is early localized Lyme disease, a clinical diagnosis. Doxycycline (4.4 mg/kg/day in two doses, maximum 100 mg per dose) for 10 days is first line at any age, because courses up to 21 days do not stain teeth. Amoxicillin or cefuroxime for 14 days are alternatives."
+        },
+        {
+          "text": "One dose of doxycycline 4.4 mg/kg by mouth today",
+          "why": "A single dose is prophylaxis after a high-risk bite in someone with no symptoms. It is not treatment. Once a rash has appeared, the infection is established and needs a full course."
+        },
+        {
+          "text": "Topical antifungal cream with a recheck in 2 weeks",
+          "why": "This is the same mistake made with Owen's first patch. An expanding ring with central clearing, no scale and a family member with Lyme disease is erythema migrans, not ringworm."
+        },
+        {
+          "text": "Admission for IV ceftriaxone given her brother's carditis",
+          "why": "She has one lesion, a normal heart rate and rhythm and a normal neurologic exam: early localized disease, treated orally at home. An ECG is needed only if she has cardiac symptoms or an abnormal pulse."
+        }
+      ],
+      "keyPoint": "Erythema migrans in an endemic area: treat without serology. Doxycycline for 10 days at any age (amoxicillin or cefuroxime for 14 days as alternatives). Single-dose doxycycline prophylaxis (4.4 mg/kg, maximum 200 mg) is only for a person without symptoms, within 72 hours of removing an Ixodes tick attached 36 hours or more, in a highly endemic area.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 4",
+        "text": [
+          "Owen finished 21 days of antibiotics in total and is back at day camp. He has had no further dizziness. Maisie finished her 10-day course and her rash is gone.",
+          "The family now uses permethrin-treated clothing and an insect repellent on hikes, does a full-body tick check and shower after time outdoors, and knows that having Lyme disease once does not protect against catching it again."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 80. PR interval 150 ms. Normal QRS and QT intervals. No ST-segment or T-wave changes."
+          }
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80
+        },
+        "exam": {
+          "skin": "No rash.",
+          "cardio": "Regular rate and rhythm. No murmur."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "Good presentation. Ticks carry more than one illness, and several of them are treated with the same drug, so let's compare a few.",
+    "questions": [
+      {
+        "id": "p1-rmsf",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "rickettsial-infection",
+        "lead": "Same season, a different tick and a different rash.",
+        "ask": "A 6-year-old girl from rural North Carolina has had fever to 39.8 C, severe headache and muscle aches for 4 days in June, a week after a family member pulled a tick off her neck. Two days ago small pink spots appeared on her wrists and ankles; they have spread to her trunk, palms and soles, and some are now petechial. Sodium is 129 mEq/L, platelets 84,000/uL and AST 118 U/L. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Send rickettsial serology and treat if it is positive",
+            "why": "Antibodies are usually absent in the first week, so early serology is often negative. Waiting for a result delays treatment in an illness where every day of delay raises the risk of death."
+          },
+          {
+            "text": "Start amoxicillin because she is younger than 8",
+            "why": "Amoxicillin has no activity against Rickettsia, which lives inside cells. Her age is not a reason to avoid doxycycline for a short course."
+          },
+          {
+            "text": "Start doxycycline now, before any test results",
+            "correct": true,
+            "why": "Fever, headache and a rash that starts on the wrists and ankles and spreads toward the trunk, palms and soles, with low sodium, low platelets and raised liver enzymes, is Rocky Mountain spotted fever. Doxycycline is the drug of choice at every age and is started on suspicion, before any test returns."
+          },
+          {
+            "text": "Start IV ceftriaxone alone and reassess in 48 hours",
+            "why": "Ceftriaxone does not treat Rickettsia. If meningococcemia cannot be excluded, ceftriaxone is added to doxycycline, never given in place of it."
+          },
+          {
+            "text": "Biopsy a petechial spot and treat if stains are positive",
+            "why": "Skin biopsy with immunostaining can confirm the diagnosis, but treatment must not wait for it."
+          }
+        ],
+        "keyPoint": "Rocky Mountain spotted fever (Rickettsia rickettsii, Dermacentor ticks, Southeast and south-central US): fever, headache, rash from wrists and ankles spreading centrally including palms and soles; low sodium and platelets. Start doxycycline at once at any age."
+      },
+      {
+        "id": "p2-ehrlichiosis",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "ehrlichiosis",
+        "lead": "Now a tick-borne fever with no rash at all.",
+        "ask": "A 10-year-old boy from southern Missouri has had fever, headache and muscle aches for 3 days. His mother pulled several ticks off his legs after a family turkey hunt 10 days ago. He has no rash on full skin exam. WBC is 2,600/uL, platelets 71,000/uL and ALT 142 U/L. A blood smear shows mulberry-shaped clusters inside the cytoplasm of monocytes. Which of the following organisms is the most likely cause?",
+        "options": [
+          {
+            "text": "Anaplasma phagocytophilum",
+            "why": "Anaplasma gives the same picture of fever, low white cells, low platelets and raised liver enzymes, but its clusters sit in neutrophils, and it is spread by Ixodes ticks in the Northeast and upper Midwest."
+          },
+          {
+            "text": "Babesia microti",
+            "why": "Babesia infects red cells, showing ring forms or four-part tetrads, and causes hemolytic anemia. It does not form clusters inside white cells."
+          },
+          {
+            "text": "Rickettsia rickettsii",
+            "why": "Rocky Mountain spotted fever damages blood vessel walls and usually causes a rash spreading from the wrists and ankles. It does not form clusters in white cells on a smear."
+          },
+          {
+            "text": "Borrelia burgdorferi",
+            "why": "Lyme disease causes erythema migrans and does not typically lower white cells and platelets. When those appear in a Lyme patient, suspect co-infection with Anaplasma or Babesia."
+          },
+          {
+            "text": "Ehrlichia chaffeensis",
+            "correct": true,
+            "why": "Human monocytic ehrlichiosis is spread by the lone star tick (Amblyomma americanum) in the south-central and southeastern US. Fever without rash, leukopenia, thrombocytopenia and raised transaminases with clusters (morulae) in monocytes fit. Treat with doxycycline at any age."
+          }
+        ],
+        "keyPoint": "Ehrlichia (monocytes, lone star tick, south-central and Southeast) and Anaplasma (neutrophils, Ixodes tick, Northeast and upper Midwest) are obligate intracellular bacteria: fever, usually no rash, leukopenia, thrombocytopenia, raised transaminases, morulae on smear. Doxycycline at any age."
+      },
+      {
+        "id": "p3-lyme-arthritis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "lyme-disease",
+        "lead": "Owen was treated early. Here is what late, untreated Lyme disease can look like.",
+        "ask": "A 12-year-old girl from Wisconsin has had a swollen right knee for 3 weeks. It aches mildly, and she walks with a slight limp. She is afebrile and recalls no rash or tick bite. The knee has a large, warm effusion without redness and with only mild tenderness. Two-tier Lyme serology is positive with a positive IgG immunoblot (7 of 10 bands). Joint fluid has 26,000 white cells/uL, mostly neutrophils, with no crystals and a negative Gram stain and culture. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral doxycycline for 28 days",
+            "correct": true,
+            "why": "A large, fairly painless knee effusion months after an unnoticed infection, with positive IgG serology and a sterile inflammatory fluid, is late Lyme arthritis. First-line treatment is 28 days of an oral drug (doxycycline, or amoxicillin or cefuroxime). If swelling persists after the first course, a second oral course or 2-4 weeks of IV ceftriaxone is used."
+          },
+          {
+            "text": "IV ceftriaxone for 28 days as first treatment",
+            "why": "Lyme arthritis without nervous system disease responds to oral therapy. IV ceftriaxone is kept for arthritis that does not improve after an oral course."
+          },
+          {
+            "text": "Intra-articular corticosteroid injection today",
+            "why": "Steroid injection before antibiotics can prolong the arthritis. Antibiotics come first; joint-directed therapy is for the rare arthritis that persists after treatment."
+          },
+          {
+            "text": "Arthroscopic washout of the knee joint",
+            "why": "Washout is for septic arthritis, which is acutely painful with fever and refusal to bear weight, often with a positive Gram stain and a synovial WBC usually above 50,000/uL. Her fluid is sterile and she can walk."
+          },
+          {
+            "text": "Naproxen alone with a recheck in 6 weeks",
+            "why": "An NSAID may ease symptoms but leaves the infection untreated. The arthritis can keep recurring, and untreated disease can also reach the nervous system."
+          }
+        ],
+        "keyPoint": "Late Lyme arthritis: one large joint, usually the knee, very swollen but only mildly painful, with positive IgG two-tier serology. Treat with 28 days of oral doxycycline (or amoxicillin or cefuroxime); IV ceftriaxone if it persists after oral therapy."
+      }
+    ]
+  }
+}

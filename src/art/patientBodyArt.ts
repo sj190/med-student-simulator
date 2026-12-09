@@ -397,6 +397,7 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     if (f.has('thin-wasted') && !edema) rect(x, 72, 1, 10, t.skinShade); // thin shins: shadow on both edges
   }
   if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
+  if (f.has('erythema-migrans')) paintBullseye(p, t, legs[0].x, 73, 5, 6); // a ring just below the patient's right knee
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
   if (f.has('ischemic-leg-right')) {
     // the patient's right shin pale and waxy with blue-purple mottling toward the foot
@@ -983,6 +984,7 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('urticaria')) {
     for (const [x, y] of [[27, 47], [28, 53], [61, 46], [62, 54]]) paintWelt(p, t, x, y);
   }
+  if (f.has('erythema-migrans')) paintBullseye(p, t, 61, 50, 4, 6); // a ring on the patient's left forearm, below where an IV sits
   if (f.has('ecchymoses')) {
     const bruise = blend(t.skin, '#5b3f86', 0.55);
     rect(28, 48, 3, 3, bruise);
@@ -992,6 +994,18 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     rect(62, 54, 3, 2, bruise);
     px(63, 54, blend(t.skin, '#3f2a66', 0.7));
   }
+}
+
+/** erythema migrans: an oval red ring with a paler inner band and a dusky centre, w x h pixels at (x, y). */
+function paintBullseye({ rect, px }: Painter, t: Tones, x: number, y: number, w: number, h: number): void {
+  const red = blend(t.skin, '#c8423e', 0.6);
+  rect(x + 1, y, w - 2, 1, red);
+  rect(x + 1, y + h - 1, w - 2, 1, red);
+  rect(x, y + 1, 1, h - 2, red);
+  rect(x + w - 1, y + 1, 1, h - 2, red);
+  rect(x + 1, y + 1, w - 2, h - 2, blend(t.skin, '#f3d9d4', 0.35)); // paler inner band
+  px(x + Math.floor(w / 2) - 1 + (w % 2), y + Math.floor(h / 2), blend(t.skin, '#8a3a4a', 0.6)); // dusky centre
+  if (h > 5) px(x + Math.floor(w / 2) - 1 + (w % 2), y + Math.floor(h / 2) - 1, blend(t.skin, '#a8465a', 0.5));
 }
 
 /** One hive: a raised red welt with a pale centre. */

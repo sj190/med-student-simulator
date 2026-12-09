@@ -72,7 +72,7 @@ Hair styles: short, long, bun, buzz.
 | surg-septic-arthritis-01 | septic-arthritis, osteomyelitis | Hot swollen knee; arthrocentesis; washout | Mr. Omar Siddiqui, 45 M, #a8723f, short #141414 | reviewed |
 | surg-bph-01 | benign-prostatic-hyperplasia, obstructive-uropathy, postoperative-urinary-retention | Acute urinary retention after a cold medicine; catheter; post-obstructive diuresis | Mr. Leonard Fisher, 76 M, #ffdbac, short #e8e8e8 | reviewed |
 | surg-torsion-01 | testicular-torsion, testicular-germ-cell-tumor | Teen with sudden scrotal pain; straight to the OR | Jamal Wright, 15 M, #5c3a21, buzz #141414 | reviewed |
-| surg-bladder-ca-01 | bladder-cancer, renal-cell-carcinoma | Painless gross hematuria in a smoker; CT urogram; cystoscopy | Mr. Vernon Tate, 69 M, #ffdbac, short #9a9a9a | planned |
+| surg-bladder-ca-01 | bladder-cancer, renal-cell-carcinoma | Painless gross hematuria in a smoker; CT urogram; cystoscopy | Mr. Vernon Tate, 69 M, #ffdbac, short #9a9a9a | blocked |
 | surg-anal-fissure-01 | anal-fissure, hemorrhoids | Tearing pain with bright red blood; posterior midline fissure; conservative care first | Ms. Renata Oliveira, 28 F, #e0ac69, long #2b1a10 | planned |
 | surg-transplant-01 | kidney-transplant-rejection, calcineurin-inhibitors | Rising creatinine months after a kidney transplant; rejection vs drug toxicity; biopsy | Mr. Lamar Coleman, 47 M, #5c3a21, buzz #141414 | planned |
 | surg-spinal-stenosis-01 | lumbar-spinal-stenosis, aortoiliac-occlusive-disease | Leg pain on walking that eases on bending forward; neurogenic vs vascular claudication | Mr. Roland Becker, 73 M, #ffdbac, short #e8e8e8 | planned |
@@ -213,7 +213,7 @@ Hair styles: short, long, bun, buzz.
 | peds-fb-aspiration-01 | foreign-body-aspiration | Toddler with sudden cough and one-sided wheeze; bronchoscopy | Henry Lam, 2 M, #f1c27d, short #141414 | reviewed |
 | peds-nat-01 | child-physical-abuse, child-abuse-reporting | Infant fracture with a story that doesn't fit; skeletal survey; reporting | Jayden Miller, 7 months (age 0), M, #ffdbac, short #6b4a2f | reviewed |
 | peds-biliary-atresia-01 | biliary-atresia, physiologic-neonatal-jaundice | Jaundice past 2 weeks with pale stools; direct bilirubin | Aaliyah Davis, 5 weeks (age 0), F, #5c3a21, short #141414 | reviewed |
-| peds-lyme-01 | lyme-disease, rickettsial-infection | Expanding rash after a summer camping trip; treat without testing; later stages | Owen Whitlock, 9 M, #ffdbac, short #a8461e | planned |
+| peds-lyme-01 | lyme-disease, rickettsial-infection | Expanding rash after a summer camping trip; treat without testing; later stages | Owen Whitlock, 9 M, #ffdbac, short #a8461e | reviewed |
 | peds-cgd-01 | chronic-granulomatous-disease, leukocyte-adhesion-deficiency | Repeated staph abscesses and a fungal pneumonia; neutrophil oxidative burst test | Yosef Mizrahi, 4 M, #e0ac69, short #2b1a10 | planned |
 | peds-vsd-01 | ventricular-septal-defect, atrial-septal-defect, patent-ductus-arteriosus | Loud murmur, fast breathing and poor feeding; heart failure care; closure | Amara Diallo, 2 months (age 0), F, #5c3a21, short #141414 | planned |
 | peds-spherocytosis-01 | hereditary-spherocytosis, g6pd-deficiency, parvovirus-b19-infection | Jaundice and a big spleen with a family history; aplastic crisis after a virus | Arjun Mehta, 6 M, #a8723f, short #141414 | planned |
