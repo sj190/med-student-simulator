@@ -1,0 +1,514 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-spinal-stenosis-01",
+  "status": "draft",
+  "title": "Lumbar spinal stenosis referred as vascular claudication",
+  "rotation": "surgery",
+  "guideline": "NASS evidence-based guideline for degenerative lumbar spinal stenosis (2011); ACC/AHA multisociety guideline for lower extremity peripheral artery disease (2024)",
+  "topics": [
+    {
+      "topicId": "lumbar-spinal-stenosis",
+      "name": "Neurogenic vs vascular claudication: posture-dependent relief, uphill easier than downhill, cart-leaning",
+      "level": "step2"
+    },
+    {
+      "topicId": "lumbar-spinal-stenosis",
+      "name": "Why flexion relieves stenosis: ligamentum flavum buckling, facet and disc narrowing of the canal in extension",
+      "level": "step1"
+    },
+    {
+      "topicId": "lumbar-spinal-stenosis",
+      "name": "Management: flexion-based physical therapy and simple analgesics first; MRI when considering procedures; epidural steroids for short-term relief; decompressive laminectomy for persistent disabling symptoms",
+      "level": "step2"
+    },
+    {
+      "topicId": "peripheral-artery-disease",
+      "name": "Ankle-brachial index interpretation and exercise ABI when the resting ABI is normal",
+      "level": "step2"
+    },
+    {
+      "topicId": "aortoiliac-occlusive-disease",
+      "name": "Leriche syndrome: buttock and thigh claudication, weak femoral pulses, erectile dysfunction",
+      "level": "step2"
+    },
+    {
+      "topicId": "spinal-epidural-abscess",
+      "name": "Fever, back pain and new neurologic deficit after a spinal procedure: emergency MRI",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoarthritis",
+      "name": "Hip osteoarthritis as a lookalike of neurogenic claudication",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Roland Becker",
+    "age": 73,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good afternoon. My doctor says it's probably my arteries. All I know is my legs give out unless I have a cart to lean on.",
+    "afterEncounter": "I'd like to be back sorting at the pantry before the holiday drives start."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 73-year-old retired printing-press operator is referred to the vascular surgery clinic by his primary care physician for possible claudication. For about a year, walking or standing for more than 5-10 minutes brings on aching, heaviness and pins-and-needles in both buttocks and the backs of both thighs. He volunteers three mornings a week at a community food pantry, and the symptoms now start partway through each shift at the standing sorting table.",
+      "Stopping and standing still does not help. He has to sit down on a crate or lean forward on the handle of a loaded cart, and the symptoms then fade over about 5-10 minutes. He can push a cart around the warehouse for much longer than he can walk without one, the ramp up to the loading dock is easier than the walk back down, and he rides an exercise bike for 20 minutes without trouble. His evening walks with his wife have shrunk from a mile to a few blocks. He has mild stiffness in his lower back. He has no pain at rest, no numbness between his legs, no change in bladder or bowel control, no fever and no weight loss.",
+      "He has hypertension and high cholesterol and takes lisinopril, amlodipine and atorvastatin, with ibuprofen now and then. He smoked a pack a day for 35 years and quit 12 years ago. He does not have diabetes."
+    ],
+    "exam": {
+      "general": "Comfortable sitting. Stands slightly stooped and uses a cane.",
+      "cardio": "Regular rhythm, no murmur. No abdominal or femoral bruits.",
+      "abdomen": "Soft, not tender. No pulsatile mass.",
+      "extremities": "Femoral and popliteal pulses 2+ on both sides. Dorsalis pedis and posterior tibial pulses 1+ (present but diminished) on both sides. Feet warm with normal hair and skin, capillary refill under 2 seconds, no ulcers.",
+      "msk": "Lumbar extension mildly limited; flexion full. No spinal tenderness. Both hips move fully without pain, including internal rotation.",
+      "neuro": "Strength 5/5 in both legs. Knee reflexes 2+, ankle reflexes 1+ on both sides. Light touch and pinprick intact. Straight-leg raise negative on both sides. Gait slightly wide-based. Romberg negative."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "138/78",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Primary care labs (last month)",
+        "values": {
+          "cr": 1,
+          "glu": 98,
+          "a1c": 5.5,
+          "ldl": 68
+        }
+      }
+    ],
+    "findings": [
+      "cane"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-neurogenic-feature",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "lumbar-spinal-stenosis",
+      "ask": "Which of the following features of his history most strongly suggests a neurogenic rather than a vascular cause of his leg symptoms?",
+      "options": [
+        {
+          "text": "The symptoms affect both buttocks and both thighs",
+          "why": "Buttock and thigh symptoms on both sides fit neurogenic claudication, but they are also the typical pattern of aortoiliac occlusive disease. Location alone does not separate the two."
+        },
+        {
+          "text": "He smoked a pack a day for 35 years",
+          "why": "Heavy smoking is the strongest risk factor for peripheral artery disease, so it points toward a vascular cause, not away from it."
+        },
+        {
+          "text": "Standing still does not help; sitting or leaning forward does",
+          "correct": true,
+          "why": "Vascular claudication comes from muscle working beyond its blood supply, so simply stopping (even standing still) relieves it within a few minutes. Neurogenic claudication comes from nerve roots squeezed in a narrow lumbar canal; standing upright keeps the canal narrow, so relief needs a change of posture: sitting or bending forward. The same idea explains his other clues: leaning on a cart, walking uphill more easily than downhill, and cycling (all done bent forward)."
+        },
+        {
+          "text": "The symptoms begin after several minutes of walking",
+          "why": "Both kinds of claudication start with walking. Neurogenic claudication can also start with standing alone, while vascular claudication needs muscle work."
+        },
+        {
+          "text": "He has mild stiffness in his lower back",
+          "why": "Back stiffness is very common at 73 with or without spinal stenosis, and many patients with stenosis have little back pain. It is a weak clue either way."
+        }
+      ],
+      "keyPoint": "Neurogenic claudication is relieved by sitting or flexing forward (cart-leaning, uphill easier than downhill, cycling tolerated) and can start with standing alone. Vascular claudication is relieved by simply stopping, even while standing.",
+      "reveal": {
+        "text": [
+          "The attending agrees that the story sounds neurogenic, but points out that his foot pulses are diminished and that he has a long smoking history: spinal stenosis and peripheral artery disease are both common at his age and often coexist, and his primary care physician asked specifically about his arteries."
+        ]
+      }
+    },
+    {
+      "id": "q2-first-vascular-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "peripheral-artery-disease",
+      "ask": "Which of the following is the most appropriate initial test for peripheral artery disease in this patient?",
+      "options": [
+        {
+          "text": "CT angiography of the aorta and leg arteries",
+          "why": "CT angiography maps the arteries when revascularization is being planned. It uses iodinated contrast and radiation, and it is not the first test to establish whether PAD is present."
+        },
+        {
+          "text": "Catheter angiography with runoff views",
+          "why": "An invasive test with risks at the puncture site and from contrast. It is done when an intervention is planned, usually in the same sitting, not to screen for PAD."
+        },
+        {
+          "text": "Lower-extremity venous duplex ultrasound",
+          "why": "This looks for deep vein thrombosis. Clots in the veins cause swelling and aching, not walking-induced symptoms that resolve with rest."
+        },
+        {
+          "text": "Arterial duplex ultrasound of both legs",
+          "why": "Duplex shows where an artery is narrowed and how severely. It is used after the ABI confirms PAD, to plan treatment, rather than as the first test."
+        },
+        {
+          "text": "Resting ankle-brachial index",
+          "correct": true,
+          "why": "The ABI is the first test for anyone with exertional leg symptoms and risk factors for PAD. The higher of the two ankle pressures (dorsalis pedis or posterior tibial) on each side is divided by the higher arm pressure. 1.00-1.40 is normal, 0.91-0.99 borderline, 0.90 or less diagnoses PAD, and over 1.40 means the arteries are too stiff to compress (common with diabetes or kidney disease) and the result is not reliable."
+        }
+      ],
+      "keyPoint": "Suspected PAD: start with a resting ABI. 0.90 or less = PAD; 0.91-0.99 borderline; 1.00-1.40 normal; over 1.40 = noncompressible vessels (use toe pressures).",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Visit 1",
+        "text": [
+          "The vascular lab measures his resting ABI. While he waits, he mentions that his legs feel fine as long as he sits."
+        ],
+        "tests": [
+          {
+            "id": "abi",
+            "name": "Resting ankle-brachial index",
+            "result": "Resting, supine. Brachial pressure 142 mm Hg on both sides. Right ankle 148 mm Hg (ABI 1.04); left ankle 142 mm Hg (ABI 1.00). Normal waveforms at both ankles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-exercise-abi",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "peripheral-artery-disease",
+      "ask": "His resting ABI is normal, but his symptoms occur with exertion, his foot pulses are diminished, and his primary care physician has asked that peripheral artery disease be excluded before he is sent to a spine clinic. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT angiography of the aorta and leg arteries",
+          "why": "Anatomic imaging comes after PAD is confirmed and a procedure is being considered. Nothing so far shows that he has PAD."
+        },
+        {
+          "text": "Treadmill exercise ankle-brachial index",
+          "correct": true,
+          "why": "A narrowing that lets enough blood through at rest can still limit flow when the leg muscles work. In a patient with exertional leg symptoms and a normal or borderline resting ABI, an exercise ABI unmasks it: a fall in ABI of more than 20%, or in ankle pressure of more than 30 mm Hg, after walking means PAD. If the ankle pressures hold, PAD is not the cause of his symptoms."
+        },
+        {
+          "text": "Toe-brachial index with toe pressures",
+          "why": "Toe pressures are used when the ankle arteries cannot be compressed (ABI over 1.40), usually in diabetes or kidney disease. His ankle pressures measured normally."
+        },
+        {
+          "text": "No further vascular testing is needed",
+          "why": "A normal resting ABI does not fully exclude PAD in someone whose symptoms appear with exertion, especially with diminished foot pulses and a long smoking history. One more simple test answers the question his doctor asked."
+        },
+        {
+          "text": "Repeat the resting ABI in 12 months",
+          "why": "Repeating the same resting test later will not show a narrowing that matters only during exercise, and it leaves his current symptoms unexplained."
+        }
+      ],
+      "keyPoint": "Exertional leg symptoms with a normal or borderline resting ABI: do an exercise (treadmill) ABI. A post-exercise fall of more than 20% in ABI or more than 30 mm Hg in ankle pressure means PAD.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Visit 1",
+        "text": [
+          "He walks on a treadmill at 2 mph and a 12% incline. He completes the full 5 minutes, saying the incline is easier than walking on level ground, and feels only mild tingling in his buttocks near the end. His ankle pressures do not fall.",
+          "Back in the exam room, the attending asks him to stand with his back arched for 30 seconds. The same heaviness and tingling come on in both thighs and fade when he bends forward. Significant PAD has been excluded as the cause of his symptoms."
+        ],
+        "tests": [
+          {
+            "id": "abi",
+            "name": "Treadmill exercise ABI",
+            "result": "Treadmill exercise ABI, 2 mph at 12% grade for 5 minutes (completed). One minute after exercise: brachial 166 mm Hg; right ankle 168 mm Hg (ABI 1.01), left ankle 163 mm Hg (ABI 0.98). No significant fall from resting values (1.04 and 1.00). Normal study."
+          }
+        ],
+        "exam": {
+          "msk": "Lumbar extension mildly limited. Standing in extension for 30 seconds reproduces heaviness and tingling in both thighs, relieved by bending forward. No spinal tenderness. Hips move fully without pain."
+        }
+      }
+    },
+    {
+      "id": "q4-flexion-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "lumbar-spinal-stenosis",
+      "ask": "Which of the following best explains why bending forward relieves his symptoms?",
+      "options": [
+        {
+          "text": "Flexion lowers the pressure inside the lumbar discs",
+          "why": "It does the opposite: flexion and sitting raise pressure inside the disc. That is why a herniated disc often hurts more when sitting and bending, unlike stenosis."
+        },
+        {
+          "text": "Flexion increases blood flow through the iliac arteries",
+          "why": "Posture does not meaningfully change iliac artery flow, and his exercise ABI shows his leg arteries are not the problem."
+        },
+        {
+          "text": "Flexion lifts the conus medullaris away from the narrowing",
+          "why": "In adults the spinal cord ends at about L1-L2. Lumbar stenosis is usually lower, where the canal holds only the cauda equina nerve roots, so the cord is not involved."
+        },
+        {
+          "text": "Flexion stretches the ligamentum flavum and widens the canal",
+          "correct": true,
+          "why": "Degenerative stenosis comes from a bulging disc in front and enlarged facet joints and a thickened ligamentum flavum behind, often with a forward slip of one vertebra. Extension makes the disc bulge further back and the ligamentum flavum fold inward, shrinking the central canal and the foramina and squeezing the cauda equina roots and their blood supply. Flexion pulls the ligamentum flavum taut and opens both the canal and the foramina."
+        },
+        {
+          "text": "Flexion relaxes the piriformis muscle over the sciatic nerve",
+          "why": "Piriformis syndrome is a one-sided buttock pain made worse by hip flexion, adduction and internal rotation. It does not produce symptoms in both legs that depend on spinal posture."
+        }
+      ],
+      "keyPoint": "Lumbar stenosis = disc bulge in front + facet hypertrophy and a thickened ligamentum flavum behind (often with degenerative spondylolisthesis), most often at L4-L5. Extension narrows the canal; flexion widens it.",
+      "reveal": {
+        "text": [
+          "The attending tells Mr. Becker that his symptoms most likely come from lumbar spinal stenosis: narrowing of the lower spinal canal that presses on the nerve roots when he stands upright. He has no weakness, no numbness in the saddle area and no bladder or bowel changes, so nothing needs to be done urgently. The attending asks you to suggest a first plan."
+        ]
+      }
+    },
+    {
+      "id": "q5-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lumbar-spinal-stenosis",
+      "ask": "Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "text": "Flexion-based physical therapy and acetaminophen",
+          "correct": true,
+          "why": "Without red flags or progressive weakness, stenosis is treated conservatively first: physical therapy that builds core strength and uses flexion-based exercise and stationary cycling, plus acetaminophen. A short NSAID course is an option but needs care at 73 on lisinopril (kidney function, blood pressure, stomach bleeding). Many patients stay stable or improve, and few worsen quickly."
+        },
+        {
+          "text": "Decompressive laminectomy scheduled within the next month",
+          "why": "Surgery is for symptoms that remain disabling despite conservative care, or for progressive weakness or cauda equina signs. He has had no treatment yet."
+        },
+        {
+          "text": "Two weeks of bed rest with a rigid lumbar brace",
+          "why": "Bed rest leads to deconditioning, stiffness and blood clots in older patients and does not help stenosis. Staying active is part of treatment."
+        },
+        {
+          "text": "Daily long-acting oxycodone with a bowel regimen",
+          "harmful": true,
+          "why": "Long-term opioids have no proven benefit for neurogenic claudication and in a 73-year-old raise the risk of falls, confusion, constipation and dependence."
+        },
+        {
+          "text": "Cilostazol 100 mg twice daily and a walking program",
+          "why": "Cilostazol improves walking distance in vascular claudication. His exercise ABI is normal, so it would only add side effects (headache, palpitations, diarrhea)."
+        }
+      ],
+      "keyPoint": "Lumbar spinal stenosis without red flags: start with physical therapy (flexion-based exercise, core strengthening, cycling) and acetaminophen or a short NSAID course. Avoid bed rest and long-term opioids.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "He completed 10 weeks of physical therapy and does his exercises at home. He felt a little better at first, but he now has to sit down after one block and can stand at the sorting table for only about 10 minutes. He has cut back to one morning a week at the pantry. His strength and his bladder and bowel control are unchanged. He asks whether an injection or an operation could help, and is referred to the spine surgery clinic."
+        ],
+        "vitals": {
+          "bp": "136/76",
+          "hr": 70
+        }
+      }
+    },
+    {
+      "id": "q6-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lumbar-spinal-stenosis",
+      "ask": "Which of the following is the most appropriate imaging study before an injection or surgery is planned?",
+      "options": [
+        {
+          "text": "CT myelography of the lumbar spine",
+          "why": "CT myelography shows the canal well but needs a lumbar puncture and intrathecal contrast. It is used when MRI cannot be done (some pacemakers or other implants, or artifact from metal hardware). He has no implants."
+        },
+        {
+          "text": "Electromyography and nerve conduction studies",
+          "why": "These help when it is unclear whether symptoms come from nerve roots or from peripheral nerves. They do not show the canal and cannot guide an injection or an operation."
+        },
+        {
+          "text": "Technetium-99m bone scan",
+          "why": "A bone scan looks for fractures, infection or tumor spread to bone. He has no fever, weight loss or cancer history, and a bone scan does not show the nerve roots."
+        },
+        {
+          "text": "MRI of the lumbar spine without contrast",
+          "correct": true,
+          "why": "MRI is the best noninvasive test to confirm the narrowing, show its level and cause, and plan an injection or decompression. It is ordered when symptoms persist despite conservative care and a procedure is being considered, or sooner with red flags. Contrast is not needed unless infection, tumor or prior surgery is a concern."
+        },
+        {
+          "text": "CT angiography of the aorta and leg arteries",
+          "why": "His exercise ABI has already excluded significant arterial disease as the cause, so imaging the arteries adds contrast and radiation with no benefit."
+        }
+      ],
+      "keyPoint": "MRI is the test of choice for lumbar spinal stenosis once a procedure is considered (or with red flags). CT myelography is the alternative when MRI cannot be done.",
+      "reveal": {
+        "time": "2 months later",
+        "at": "Month 5",
+        "text": [
+          "The MRI and standing X-rays were reviewed with the spine surgeon. Mr. Becker chose to try an epidural steroid injection at L4-L5 first. His legs felt better for about 3 weeks, then the symptoms returned as before.",
+          "Five months after his first visit, he can walk less than one block or stand for about 5 minutes before he has to sit. He has stopped volunteering at the pantry and no longer walks with his wife. Strength, reflexes and sensation are unchanged, and he has no numbness in the saddle area or bladder or bowel changes. He asks what else can be done."
+        ],
+        "tests": [
+          {
+            "id": "mri-spine",
+            "result": "MRI lumbar spine without contrast: severe central canal stenosis at L4-L5 from a thickened ligamentum flavum, enlarged facet joints and a broad disc bulge, with crowding of the cauda equina nerve roots and narrowing of both lateral recesses. Grade 1 degenerative spondylolisthesis of L4 on L5 (5 mm). Moderate central stenosis at L3-L4. The conus medullaris ends normally at L1. No tumor, infection or fracture."
+          },
+          {
+            "id": "xr-spine",
+            "result": "Standing lumbar flexion and extension views: grade 1 forward slip of L4 on L5 (5 mm) that does not change between flexion and extension, so there is no abnormal motion. Disc space narrowing and facet arthritis at L3-L4 and L4-L5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-surgery",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lumbar-spinal-stenosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Epidural steroid injections repeated every month",
+          "why": "Epidural steroids can give short-term relief, as his did for 3 weeks, but they do not change the course of stenosis. Monthly injections add steroid exposure (bone loss, high glucose) and procedure risks such as infection, without lasting benefit. In trials of neurogenic claudication, steroid added little even in the short term compared with an injection of local anesthetic alone."
+        },
+        {
+          "text": "Decompressive laminectomy at L4-L5",
+          "correct": true,
+          "why": "He has disabling neurogenic claudication that has persisted despite physical therapy, analgesics and an injection, with severe stenosis on MRI at the level that matches his symptoms. Decompression (removing the lamina, the thickened ligamentum flavum and part of the enlarged facets) gives better pain and walking outcomes than continued nonoperative care in patients like him. A fusion is added when the slipped level moves on flexion-extension films or the decompression would destabilize it; for a stable grade 1 slip like his, recent trials found decompression alone works about as well, though practice still varies."
+        },
+        {
+          "text": "Gabapentin increased to the maximum daily dose",
+          "why": "There is little evidence that gabapentin improves walking in neurogenic claudication. At high doses in a 73-year-old it causes dizziness, sleepiness and falls."
+        },
+        {
+          "text": "Observation, with surgery only if bladder control changes",
+          "why": "Cauda equina signs or progressive weakness make surgery urgent, but they are not required for surgery. Disabling symptoms that persist despite good conservative care are reason enough."
+        },
+        {
+          "text": "Aortobifemoral bypass grafting",
+          "harmful": true,
+          "why": "Aortobifemoral bypass treats aortoiliac occlusive disease. His resting and exercise ABIs are normal, so a major vascular operation would carry its risks with no chance of helping."
+        }
+      ],
+      "keyPoint": "Lumbar spinal stenosis with disabling symptoms despite conservative care: decompressive laminectomy. Urgent decompression for cauda equina syndrome or progressive weakness. Add fusion for an unstable (mobile) spondylolisthesis.",
+      "reveal": {
+        "time": "6 weeks after surgery",
+        "at": "Week 6 post-op",
+        "text": [
+          "He underwent an L4-L5 laminectomy with removal of the thickened ligamentum flavum and partial removal of the facets. Because his slip did not move on flexion-extension films, no fusion was added. The morning after surgery he walked the length of the hallway with the physical therapist using his cane, his urinary catheter was removed and he passed urine normally, and he went home on day 2.",
+          "At his 6-week visit the incision has healed. He walks 20 minutes at a time without leg symptoms, no longer uses the cane, and has gone back to two mornings a week at the food pantry."
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "132/76"
+        },
+        "exam": {
+          "general": "Comfortable. Stands upright without a cane.",
+          "msk": "Healed midline incision over the lower lumbar spine. Standing in extension no longer brings on leg symptoms.",
+          "neuro": "Strength 5/5 in both legs. Ankle reflexes 1+ on both sides. Sensation intact. Normal gait."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Becker to Dr. Okoye: referred for claudication, the work-up that excluded arterial disease, the diagnosis of lumbar spinal stenosis and his treatment.",
+    "questions": [
+      {
+        "id": "p1-leriche",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "aortoiliac-occlusive-disease",
+        "lead": "His primary care physician was right to think of the arteries. Here is the vascular version of buttock and thigh claudication.",
+        "ask": "A 58-year-old man who has smoked a pack a day since his teens has 8 months of cramping in both buttocks and thighs after walking about one block. It stops within 2-3 minutes when he stands still. Over the same months he has been unable to keep an erection. Both femoral pulses are faint, and the popliteal and foot pulses cannot be felt. ABI is 0.58 on the right and 0.62 on the left. Narrowing of which of the following arterial segments best explains his findings?",
+        "options": [
+          {
+            "text": "The distal abdominal aorta and both common iliac arteries",
+            "correct": true,
+            "why": "This is aortoiliac occlusive disease (Leriche syndrome): claudication of the buttocks and thighs, faint or absent femoral pulses and erectile dysfunction. A block at the aortic bifurcation and common iliacs cuts flow both to the internal iliacs (buttock muscles and, through the internal pudendal arteries, the penis) and to the external iliacs (femoral pulses and the leg). Treatment is risk-factor control and exercise, then endovascular stenting or aortobifemoral bypass when symptoms limit his life."
+          },
+          {
+            "text": "Both superficial femoral arteries",
+            "why": "The superficial femoral artery is the most common site of PAD, but it causes calf claudication. The common femoral pulse above it stays normal, and blood flow to the buttocks and penis is spared."
+          },
+          {
+            "text": "Both internal iliac arteries alone",
+            "why": "Narrowing here can cause buttock claudication and erectile dysfunction, but the external iliac and femoral arteries would be unaffected, so the femoral pulses and ABIs would be normal."
+          },
+          {
+            "text": "Both common femoral arteries",
+            "why": "Common femoral disease can weaken the groin pulse and cause thigh and calf claudication, but it lies below the origin of the internal iliac arteries. The buttock muscles and the penis keep their blood supply, so it explains neither his buttock pain nor his erectile dysfunction."
+          },
+          {
+            "text": "Both external iliac arteries alone",
+            "why": "This would weaken the femoral pulses and cause thigh and calf claudication, but the internal iliacs would still supply the buttocks and penis."
+          }
+        ],
+        "keyPoint": "Leriche syndrome (aortoiliac occlusion): buttock and thigh claudication, weak or absent femoral pulses, erectile dysfunction. Superficial femoral disease spares the femoral pulse and causes calf claudication."
+      },
+      {
+        "id": "p2-epidural-abscess",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "spinal-epidural-abscess",
+        "lead": "He had an epidural injection. Let's talk about a rare problem after one.",
+        "ask": "A 66-year-old woman with type 2 diabetes had a lumbar epidural steroid injection for spinal stenosis 12 days ago. For 5 days she has had worsening pain in her lower back, and since this morning both legs feel weak and she has not been able to pass urine. Temperature is 38.6 C. The skin over the injection site is tender. Hip flexion is 4/5 on both sides, and a bladder scan shows 520 mL. White cell count is 15,200/uL and ESR is 88 mm/h. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Lumbar puncture for cell count and culture",
+            "harmful": true,
+            "why": "A needle passed through an infected epidural space can carry infection into the spinal fluid, and the spinal fluid often does not identify the organism. It also does not show whether the spinal canal is compressed."
+          },
+          {
+            "text": "Plain X-rays of the lumbar spine",
+            "why": "X-rays are often normal early in spinal infection and cannot show an abscess or nerve compression. They would delay the test she needs."
+          },
+          {
+            "text": "Oral cephalexin and a recheck in 2 days",
+            "harmful": true,
+            "why": "Fever, back pain and new weakness with urinary retention point to compression of the cauda equina. Waiting risks permanent paralysis and loss of bladder control."
+          },
+          {
+            "text": "Emergency MRI of the spine with gadolinium",
+            "correct": true,
+            "why": "Fever, back pain and a new neurologic deficit suggest a spinal epidural abscess, a known though rare complication of spinal injections (diabetes, injection drug use and dialysis are other risk factors). MRI with contrast shows the abscess and the compression. Imaging the whole spine finds abscesses at other levels. Draw blood cultures, then treat with urgent surgical drainage and IV antibiotics that cover Staphylococcus aureus, including MRSA."
+          },
+          {
+            "text": "Technetium-99m bone scan",
+            "why": "A bone scan can suggest vertebral infection but takes hours, does not show the epidural space or the nerve roots, and is not the test in an emergency."
+          }
+        ],
+        "keyPoint": "Fever + back pain + new neurologic deficit (especially after a spinal procedure, or with diabetes, injection drug use or dialysis) = spinal epidural abscess until proved otherwise: emergency MRI with gadolinium, blood cultures, surgical drainage and IV antibiotics covering S. aureus."
+      },
+      {
+        "id": "p3-hip-oa",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "osteoarthritis",
+        "lead": "Last one: another common reason older patients stop walking.",
+        "ask": "A 70-year-old retired teacher has a year of aching in her right groin and the front of her right thigh when she walks. It is worst with the first steps after sitting, and putting on her right sock has become hard. Leaning on a shopping cart does not help. Which of the following examination findings would most strongly support hip osteoarthritis rather than lumbar spinal stenosis?",
+        "options": [
+          {
+            "text": "Reduced ankle reflexes on both sides",
+            "why": "Ankle reflexes are often reduced at this age and in spinal stenosis. They do not point to the hip."
+          },
+          {
+            "text": "Symptoms brought on by standing with the back arched",
+            "why": "Pain with spinal extension supports lumbar spinal stenosis or facet arthritis, not a hip problem."
+          },
+          {
+            "text": "Groin pain with passive internal rotation of the hip",
+            "correct": true,
+            "why": "The hip joint is felt in the groin, and osteoarthritis first limits internal rotation. Pain and loss of motion when the examiner rotates the flexed hip inward localize the problem to the joint. Standing hip X-rays (joint space narrowing, osteophytes, sclerosis) confirm it. Spinal stenosis does not limit hip motion."
+          },
+          {
+            "text": "A negative straight-leg raise",
+            "why": "The straight-leg raise tests for a herniated disc irritating a nerve root. It is usually negative in both spinal stenosis and hip osteoarthritis."
+          },
+          {
+            "text": "Normal pulses in both feet",
+            "why": "Normal pulses argue against peripheral artery disease but do not distinguish a hip problem from a spinal one."
+          }
+        ],
+        "keyPoint": "Hip osteoarthritis: groin or anterior thigh pain with weight-bearing and painful, limited internal rotation; posture of the spine does not matter. Neurogenic claudication: posture-dependent, normal hip motion."
+      }
+    ]
+  }
+}
