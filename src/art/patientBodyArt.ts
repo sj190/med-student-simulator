@@ -379,6 +379,20 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   }
   if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
+  if (f.has('ischemic-leg-right')) {
+    // the patient's right shin pale and waxy with blue-purple mottling toward the foot
+    const { x, w } = legs[0];
+    const pale = blend(t.skin, '#e8e4e0', 0.55);
+    rect(x, 72, w - 2, 12, pale);
+    rect(x + w - 2, 72, 2, 12, blend(t.skinShade, '#d8d4d0', 0.5));
+    for (const [mx, my] of [[1, 76], [4, 78], [2, 80], [5, 81], [1, 83], [4, 83]]) rect(x + mx, my, 2, 1, blend(pale, '#7d6aa8', 0.45));
+  }
+  if (f.has('leg-dressing-right')) {
+    // gauze wrapped around the patient's right shin (fasciotomy or wound dressing)
+    const { x, w } = legs[0];
+    rect(x - 1, 73, w + 2, 9, WHITE);
+    for (let y = 75; y < 82; y += 2) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
+  }
   if (f.has('petechiae')) {
     for (const [x, y] of [[37, 74], [40, 77], [38, 80], [41, 73], [50, 75], [53, 78], [51, 81], [54, 73], [52, 76]]) {
       px(x, y, '#b3262b');
@@ -1184,6 +1198,25 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   }
   if (f.has('facial-droop-left')) paintFacialDroop(p, t, 'left', breathingHard);
   if (f.has('facial-droop-right')) paintFacialDroop(p, t, 'right', breathingHard);
+  // facial-palsy-left/-right: the whole side of the face is weak (Bell palsy pattern): lower brow,
+  // eye that stays wide open with the lower lid sagging, flat cheek and sagging mouth corner
+  for (const [id, x, side] of [['facial-palsy-left', 48, 'left'], ['facial-palsy-right', 41, 'right']] as [string, number, 'left' | 'right'][]) {
+    if (!f.has(id)) continue;
+    rect(x, 16, 3, 1, t.skin);
+    rect(x, 17, 3, 1, brow);
+    rect(x, 18, 3, 3, t.eyeWhite);
+    rect(x + 1, 18, 1, 2, OUT);
+    rect(x, 21, 3, 1, t.skinShade);
+    paintFacialDroop(p, t, side, breathingHard);
+  }
+  // red-eye-left/-right: redness of one eye only (the whites on either side of the iris)
+  for (const [id, x, palsy] of [['red-eye-left', 48, 'facial-palsy-left'], ['red-eye-right', 41, 'facial-palsy-right']] as [string, number, string][]) {
+    if (!f.has(id)) continue;
+    const red = blend(t.eyeWhite, '#e0605a', 0.5);
+    const h = f.has(palsy) ? 3 : 2;
+    rect(x, 18, 1, h, red);
+    rect(x + 2, 18, 1, h, red);
+  }
   if (f.has('facial-hair')) {
     // dark hair on the upper lip and chin
     const h = blend(blend(brow, '#1d1510', 0.4), t.skin, 0.35);
