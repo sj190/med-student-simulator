@@ -135,7 +135,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-bell-01 | bell-palsy | Whole-face weakness vs stroke; steroids; eye care | Mr. Takeshi Mori, 52 M, #f1c27d, short #141414 | reviewed |
 | neuro-als-01 | amyotrophic-lateral-sclerosis, cervical-spondylotic-myelopathy | Upper + lower motor neuron signs; riluzole | Mr. Dennis Kowal, 61 M, #ffdbac, short #6b4a2f | reviewed |
 | neuro-hse-01 | herpes-simplex-encephalitis | Fever, confusion, temporal lobe; acyclovir | Mrs. Folake Adebayo, 50 F, #5c3a21, bun #141414 | planned |
-| neuro-ich-01 | intracerebral-hemorrhage, hypertensive-emergency | Hypertensive deep bleed; BP targets | Mr. Bao Tran, 63 M, #f1c27d, short #141414 | planned |
+| neuro-ich-01 | intracerebral-hemorrhage, hypertensive-emergency | Hypertensive deep bleed; BP targets | Mr. Bao Tran, 63 M, #f1c27d, short #141414 | reviewed |
 | neuro-huntington-01 | huntington-disease | Chorea and mood change; repeats, anticipation, testing | Mr. Simon Ashford, 42 M, #ffdbac, short #6b4a2f | planned |
 
 ## Pediatrics (peds)

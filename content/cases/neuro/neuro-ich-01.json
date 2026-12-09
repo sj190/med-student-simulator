@@ -1,0 +1,621 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-ich-01",
+  "status": "draft",
+  "title": "Right putaminal hemorrhage after stopping blood pressure pills: blood pressure control, ventricular extension and a drain",
+  "rotation": "neuro",
+  "guideline": "AHA/ASA Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage (2022)",
+  "topics": [
+    {
+      "topicId": "intracerebral-hemorrhage",
+      "name": "Hypertensive intracerebral hemorrhage: CT first, diagnosis, ICU care, hydrocephalus and drain, prognosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "intracerebral-hemorrhage",
+      "name": "Charcot-Bouchard microaneurysms of the lenticulostriate arteries; deep sites of hypertensive bleeds",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypertensive-emergency",
+      "name": "Blood pressure lowering in acute ICH: titratable IV agent, systolic target about 140, avoid below 130",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-ischemic-stroke",
+      "name": "Code stroke: no thrombolysis before a CT excludes bleeding; permissive hypertension applies to ischemic stroke only",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-hypertension",
+      "name": "Secondary prevention after ICH: long-term blood pressure goal below 130/80",
+      "level": "step2"
+    },
+    {
+      "topicId": "increased-intracranial-pressure",
+      "name": "Cushing reflex: hypertension with reflex bradycardia from raised intracranial pressure",
+      "level": "step1"
+    },
+    {
+      "topicId": "amyloidosis",
+      "name": "Cerebral amyloid angiopathy: lobar hemorrhage in older adults, microbleeds",
+      "level": "step1"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Anticoagulant reversal in ICH: idarucizumab for dabigatran; andexanet or PCC for factor Xa inhibitors; PCC plus vitamin K for warfarin",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Bao Tran",
+    "age": 63,
+    "sex": "M",
+    "weightKg": 80,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My head... it came on all at once. And my left hand won't do what I tell it.",
+    "afterEncounter": "Thank you, doctor. My wife has already put the pill box next to the cash register."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 63-year-old man is brought to the emergency department by ambulance 50 minutes after a sudden, severe headache. He runs a bakery with his wife and was unloading sacks of flour from a delivery van when the headache started. He vomited twice. A few minutes later his left hand dropped a tray, and over the next 20 minutes his left leg gave way and his speech became slurred. His wife called 911. There was no fall or head injury.",
+      "He was diagnosed with hypertension 7 years ago and prescribed amlodipine and losartan. He stopped both about 5 months ago when the bottles ran out, because he felt well. He takes no aspirin, anticoagulants or other medicines. He quit smoking 20 years ago, drinks alcohol rarely and does not use other drugs. The stroke team has been called."
+    ],
+    "exam": {
+      "general": "Drowsy, opens his eyes to voice. Oriented to person, place and year. Glasgow Coma Scale 14 (eyes 3, verbal 5, motor 6).",
+      "heent": "Pupils 3 mm, equal and reactive. Both eyes rest turned to the right and he cannot bring them past the midline to the left. Fundi: narrowed arterioles with arteriovenous nicking; sharp optic discs, no hemorrhages.",
+      "cardio": "Regular rhythm. Forceful apical impulse displaced slightly to the left. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "neuro": "Slurred speech. Weakness of the lower left face. Left arm 1/5, left leg 3/5; right side 5/5. Reduced pinprick sensation on the whole left side. He ignores touch on the left when both sides are touched together. Left plantar response extensor."
+    },
+    "vitals": {
+      "temp": 37,
+      "hr": 66,
+      "bp": "214/122",
+      "rr": 18,
+      "spo2": 96,
+      "weight": 80
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 158
+        }
+      }
+    ],
+    "findings": [
+      "drowsy",
+      "facial-droop-left",
+      "arm-weakness-left",
+      "emesis-basin",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-step",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "intracerebral-hemorrhage",
+      "ask": "His last known well time was 55 minutes ago. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give IV tenecteplase now, as he is within the treatment window",
+          "harmful": true,
+          "why": "No thrombolytic is ever given before brain imaging. Headache, vomiting, drowsiness and a very high blood pressure make bleeding a real possibility, and a thrombolytic given into a brain hemorrhage can be fatal."
+        },
+        {
+          "text": "Noncontrast CT of the head",
+          "correct": true,
+          "why": "History and exam cannot reliably tell a hemorrhage from an ischemic stroke, although sudden headache, vomiting, a drop in alertness and a deficit that worsens over minutes all point toward bleeding. A noncontrast CT shows acute blood as bright (hyperdense) within minutes and decides everything that follows: thrombolysis, blood pressure target and need for surgery. A CT angiogram is often done in the same session."
+        },
+        {
+          "text": "MRI of the brain with susceptibility-weighted imaging",
+          "why": "MRI with susceptibility-weighted (or gradient-echo) sequences detects acute blood as well as CT does, but it takes longer, is less available at all hours, and is hard to do in a drowsy man who is vomiting. CT is the standard first study."
+        },
+        {
+          "text": "Lumbar puncture",
+          "why": "A lumbar puncture has no role in sorting out a focal deficit. If a mass of blood is present, lowering the pressure below it could promote brain herniation."
+        },
+        {
+          "text": "Carotid duplex ultrasound",
+          "why": "Carotid imaging belongs to the work-up of an ischemic stroke or TIA once bleeding has been excluded. It does not answer the urgent question."
+        }
+      ],
+      "keyPoint": "Every suspected stroke gets a noncontrast head CT before any treatment decision: no thrombolysis until bleeding is excluded.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The CT was done within 15 minutes of arrival, followed by a CT angiogram. The first results are back."
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Acute hyperdense hematoma centered in the right putamen, about 4.0 x 3.5 x 3.0 cm (estimated volume about 21 mL). Thin rim of low density around it (edema). Mild compression of the right lateral ventricle; midline shift 3 mm. No blood in the ventricles or subarachnoid space. Cerebellum and brainstem normal. No fracture."
+          },
+          {
+            "id": "cta-head-neck",
+            "result": "No aneurysm, arteriovenous malformation or other vascular lesion. No contrast leaking into the hematoma. Mild atherosclerosis of both carotid bulbs without significant narrowing."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 64. Tall QRS voltages with ST depression and T-wave inversion in V5-V6, consistent with left ventricular hypertrophy with repolarization changes. No acute ST elevation."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.9,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 22,
+              "cr": 1.3,
+              "glu": 156,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 10.2,
+              "hgb": 14.6,
+              "hct": 44,
+              "plt": 232
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 30
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "trop": 0.02,
+              "uds": "Negative for all drugs tested"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "intracerebral-hemorrhage",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Ischemic stroke with hemorrhagic transformation",
+          "why": "Bleeding into an infarct usually appears hours to days after the stroke, often after reperfusion therapy, and looks like patchy blood within a low-density infarcted territory. He had a solid, round hematoma within an hour of onset."
+        },
+        {
+          "text": "Hypertensive encephalopathy",
+          "why": "Severe hypertension can cause brain swelling with headache, confusion, seizures and visual loss, usually in the back of the brain (posterior reversible encephalopathy). It does not produce a focal hematoma."
+        },
+        {
+          "text": "Hypertensive intracerebral hemorrhage",
+          "correct": true,
+          "why": "An acute hyperdense hematoma in the putamen, a classic deep site, in a man with long-standing untreated hypertension and signs of chronic end-organ damage (left ventricular hypertrophy, arteriovenous nicking). The deficits match a right putaminal bleed: left face, arm and leg weakness and numbness, left neglect, and eyes turned toward the side of the lesion. His blood pressure over 180/120 with acute brain injury also meets the definition of a hypertensive emergency."
+        },
+        {
+          "text": "Bleeding into a brain tumor",
+          "why": "Tumor bleeds are suggested by known cancer, weeks of symptoms beforehand, or swelling far out of proportion to the size of the clot. None of these is present."
+        },
+        {
+          "text": "Ruptured arteriovenous malformation",
+          "why": "Bleeding from a vascular malformation is more typical in people under about 50 and is often lobar. His CT angiogram showed no vascular lesion."
+        }
+      ],
+      "keyPoint": "Deep hemorrhage (putamen, thalamus, pons, cerebellum) in a person with chronic hypertension = hypertensive intracerebral hemorrhage. Putaminal bleed: contralateral hemiparesis and sensory loss, eyes deviated toward the lesion.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "He is not taking any anticoagulant or antiplatelet drug, and his platelet count and coagulation tests are normal, so no reversal agent is needed. The neurology team will admit him to the neurologic intensive care unit. His blood pressure remains very high on repeat measurement."
+        ],
+        "vitals": {
+          "hr": 62,
+          "bp": "208/116"
+        }
+      }
+    },
+    {
+      "id": "q3-blood-pressure",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypertensive-emergency",
+      "ask": "Which of the following is the most appropriate management of his blood pressure?",
+      "options": [
+        {
+          "text": "IV nicardipine infusion titrated to a systolic pressure near 140 mm Hg",
+          "correct": true,
+          "why": "In ICH with a systolic pressure of 150-220, guidelines favor starting a titratable IV drug within 2 hours and reaching a systolic target of about 140 (range 130-150) within an hour, aiming for smooth, steady control. This may limit hematoma growth. Nicardipine (start 5 mg/h, increase by 2.5 mg/h every 5-15 minutes, up to 15 mg/h) and clevidipine are easy to titrate; IV labetalol boluses or infusion are an alternative. Dropping below 130 is potentially harmful."
+        },
+        {
+          "text": "IV labetalol to below 185/110 mm Hg, then IV tenecteplase",
+          "harmful": true,
+          "why": "This is the pathway for an ischemic stroke being considered for thrombolysis. Thrombolysis is absolutely contraindicated in intracerebral hemorrhage."
+        },
+        {
+          "text": "No treatment unless the pressure rises above 220/120 mm Hg",
+          "why": "Permissive hypertension up to 220/120 applies to ischemic stroke when no reperfusion therapy is given, to protect blood flow to the threatened tissue. In a hemorrhage, persistent very high pressure favors hematoma growth."
+        },
+        {
+          "text": "Restart his oral amlodipine and losartan",
+          "why": "Oral drugs act slowly and cannot be titrated minute to minute. He is also drowsy and vomiting and has not passed a swallow screen, so oral medicines carry a risk of aspiration. Long-term oral therapy comes later."
+        },
+        {
+          "text": "IV nitroprusside to a systolic pressure below 110 mm Hg",
+          "harmful": true,
+          "why": "A systolic pressure below 130 in acute ICH is potentially harmful, and a pressure this low can starve tissue around the clot and elsewhere in the brain of blood flow. Nitroprusside also dilates cerebral vessels and can raise intracranial pressure, so it is avoided."
+        }
+      ],
+      "keyPoint": "Acute ICH with systolic pressure 150-220: titratable IV agent (nicardipine, clevidipine or labetalol) started within 2 hours, target about 140 (130-150), avoid below 130.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "Nicardipine was started at 5 mg/h and increased to 10 mg/h. His systolic pressure reached the 140s within 40 minutes. He has arrived in the neurologic ICU. He failed a bedside swallow screen and is kept nil by mouth. The head of the bed is raised to 30 degrees, and glucose and temperature are checked regularly to avoid hyperglycemia, hypoglycemia and fever.",
+          "His ICH score on arrival is 0: Glasgow Coma Scale 13-15, volume under 30 mL, no blood in the ventricles, supratentorial, age under 80."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "142/84"
+        },
+        "findings": [
+          "drowsy",
+          "facial-droop-left",
+          "arm-weakness-left",
+          "emesis-basin",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-icu-orders",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "intracerebral-hemorrhage",
+      "ask": "Which of the following orders is most appropriate to add on his first day in the neurologic ICU?",
+      "options": [
+        {
+          "text": "IV dexamethasone to reduce swelling around the hematoma",
+          "harmful": true,
+          "why": "Corticosteroids do not improve outcome after intracerebral hemorrhage and cause hyperglycemia and infections. The edema here is not the type that responds to steroids (as tumor-related edema does)."
+        },
+        {
+          "text": "Levetiracetam to prevent seizures",
+          "why": "Preventive antiseizure drugs have not improved outcomes after ICH and are not recommended. Seizures are treated if they occur (or if EEG shows seizures in a patient with a depressed level of consciousness)."
+        },
+        {
+          "text": "Platelet transfusion to limit hematoma growth",
+          "why": "His platelet count and coagulation tests are normal and he takes no antiplatelet drug. Even in people taking antiplatelet drugs who do not need surgery, platelet transfusion has not helped and may cause harm."
+        },
+        {
+          "text": "Intermittent pneumatic compression devices on both legs",
+          "correct": true,
+          "why": "Immobile patients with ICH are at high risk for deep venous thrombosis. Intermittent pneumatic compression started on the day of admission lowers that risk without adding bleeding. Graduated compression stockings alone do not work. Low-dose heparin or enoxaparin can be added 24-48 hours after onset once a repeat CT shows the hematoma is stable."
+        },
+        {
+          "text": "Enoxaparin 1 mg/kg twice daily",
+          "harmful": true,
+          "why": "This is a full therapeutic dose, used to treat a clot that is already present. Started now, in a fresh hemorrhage, it would promote hematoma growth."
+        }
+      ],
+      "keyPoint": "ICH in the ICU: pneumatic compression devices from day 1 (prophylactic-dose heparin after 24-48 hours if stable), head of bed 30 degrees, avoid fever and abnormal glucose. No steroids, no preventive antiseizure drugs.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 6",
+        "text": [
+          "Compression devices are on both legs. He is sleepy but answers questions. His wife sits beside him and asks how high blood pressure could cause bleeding deep inside the brain."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "146/86"
+        },
+        "findings": [
+          "drowsy",
+          "facial-droop-left",
+          "arm-weakness-left",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-microaneurysm",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "intracerebral-hemorrhage",
+      "ask": "Rupture of which of the following is the most likely source of his hemorrhage?",
+      "options": [
+        {
+          "text": "Saccular aneurysm of the circle of Willis",
+          "why": "A berry aneurysm at the base of the brain bleeds mainly into the subarachnoid space, giving a thunderclap headache and blood in the basal cisterns. His blood is inside the brain tissue, and the CT angiogram showed no aneurysm."
+        },
+        {
+          "text": "Charcot-Bouchard microaneurysm of a lenticulostriate artery",
+          "correct": true,
+          "why": "The lenticulostriate arteries are small penetrating branches of the middle cerebral artery that supply the basal ganglia and internal capsule. Years of high pressure damage their walls (lipohyalinosis and fibrinoid change), forming tiny outpouchings, the Charcot-Bouchard microaneurysms, that can rupture. The same small-vessel damage, when it occludes rather than ruptures, causes lacunar infarcts."
+        },
+        {
+          "text": "Bridging vein between the cortex and a dural sinus",
+          "why": "Tearing of bridging veins, usually after trauma in older adults or people on anticoagulants, causes a subdural hematoma, a crescent-shaped collection outside the brain."
+        },
+        {
+          "text": "Middle meningeal artery",
+          "why": "This artery runs under the temporal bone and tears with skull fractures, causing an epidural hematoma, a lens-shaped collection outside the dura."
+        },
+        {
+          "text": "Atherosclerotic plaque in the main trunk of the middle cerebral artery",
+          "why": "Plaque in a large artery causes ischemic stroke by narrowing or by throwing off emboli. It does not cause a bleed into the brain tissue."
+        }
+      ],
+      "keyPoint": "Chronic hypertension damages small penetrating arteries (lenticulostriate, thalamoperforator, pontine, cerebellar): Charcot-Bouchard microaneurysms rupture into the putamen, thalamus, pons or cerebellum.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 12",
+        "text": [
+          "The nurse calls you to the bedside. Mr. Tran has vomited again and is now hard to wake. He opens his eyes only to a firm sternal rub, makes incomprehensible sounds, and localizes pain with his right hand (Glasgow Coma Scale 9). Pupils are equal, 3 mm and reactive. He coughs to suction and has a gag reflex, and his oxygen saturation is 95% on nasal cannula. His blood pressure has climbed despite the nicardipine at its maximum rate while his pulse has slowed.",
+          "An urgent repeat CT is done."
+        ],
+        "vitals": {
+          "hr": 56,
+          "bp": "186/98",
+          "rr": 16,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "Compared with the scan 12 hours ago, the right putaminal hematoma is about the same size (about 23 mL). New blood has broken into the right lateral ventricle and fills part of both lateral ventricles, the third ventricle and the fourth ventricle. The lateral and third ventricles are larger than before, with rounded temporal horns, consistent with acute obstructive hydrocephalus. Midline shift 4 mm."
+          }
+        ],
+        "exam": {
+          "general": "Responds only to firm stimulation. Glasgow Coma Scale 9 (eyes 2, verbal 2, motor 5).",
+          "neuro": "Moans without words. Localizes pain with the right hand; no movement of the left arm, withdraws the left leg. Left plantar response extensor."
+        },
+        "findings": [
+          "drowsy",
+          "facial-droop-left",
+          "arm-weakness-left",
+          "iv-bag",
+          "nasal-cannula",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q6-hydrocephalus",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "intracerebral-hemorrhage",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Lumbar puncture to drain cerebrospinal fluid",
+          "harmful": true,
+          "why": "Blood in the third and fourth ventricles is blocking the outflow of fluid from the brain. Removing fluid from below the block creates a pressure difference that can pull the brain downward and cause herniation."
+        },
+        {
+          "text": "Craniotomy to remove the putaminal hematoma",
+          "why": "The hematoma has not grown; his decline comes from hydrocephalus. In large trials, open surgery for deep supratentorial hemorrhage did not improve outcomes. Early surgical evacuation is the rule for a different situation: cerebellar hemorrhage over about 3 cm (15 mL or more) or with brainstem compression or hydrocephalus."
+        },
+        {
+          "text": "Hyperventilation to a PaCO2 of 25 mm Hg until the morning",
+          "harmful": true,
+          "why": "Brief hyperventilation can lower intracranial pressure for a few minutes as a bridge to a definitive procedure. Kept up for hours it constricts cerebral vessels enough to cause ischemia, and its effect fades anyway."
+        },
+        {
+          "text": "Continue current care and repeat the CT in 6 hours",
+          "harmful": true,
+          "why": "His level of consciousness has fallen sharply because of hydrocephalus that will not fix itself in time. Waiting risks herniation and death."
+        },
+        {
+          "text": "Placement of an external ventricular drain",
+          "correct": true,
+          "why": "Intraventricular extension with hydrocephalus and a falling level of consciousness is an indication for an external ventricular drain. A catheter placed into a lateral ventricle drains blood-stained fluid, lowers intracranial pressure and allows it to be measured. It lowers mortality in this setting. His airway must be watched closely: if he cannot protect it (Glasgow Coma Scale 8 or less, pooling secretions, poor gag), he is intubated first."
+        }
+      ],
+      "keyPoint": "ICH with intraventricular blood, hydrocephalus and declining consciousness: external ventricular drain. Cerebellar hemorrhage over 3 cm or with brainstem compression: surgical evacuation.",
+      "reveal": {
+        "time": "Over the next week",
+        "at": "Day 8",
+        "text": [
+          "Neurosurgery placed a right frontal external ventricular drain at the bedside. The opening pressure was 30 cm H2O, and blood-stained fluid drained. Within hours his pulse rose to the 70s, his blood pressure came back to target, and by the next morning he was opening his eyes to voice and following commands with his right hand. A repeat CT at 24 hours showed a stable hematoma and smaller ventricles, so subcutaneous enoxaparin 40 mg daily was added to the compression devices.",
+          "On day 2 his wife and son met with the team. His ICH score at its worst had been 2 (Glasgow Coma Scale 5-12 and blood in the ventricles), which in the original study matched a 30-day mortality of about a quarter. The neurointensivist explained that the score describes groups, not him, and that early do-not-resuscitate orders based on such scores make poor outcomes more likely. The family chose full care and agreed to meet again as his recovery became clearer.",
+          "The drain was clamped on day 5 without a rise in pressure and removed on day 6. He is now awake and oriented, eating a soft diet, and working with physical therapy. His left arm is 3/5 and his left leg 4/5. He is taking oral amlodipine, and his blood pressure is still above goal. The team is planning transfer to inpatient rehabilitation."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 76,
+          "bp": "148/88",
+          "rr": 15,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Awake, oriented, talking in full sentences. Glasgow Coma Scale 15.",
+          "heent": "Eyes move fully in all directions. Sutured drain site on the right frontal scalp under a small dressing, clean and dry.",
+          "neuro": "Mild dysarthria. Mild weakness of the lower left face. Left arm 3/5, left leg 4/5. Notices touch on the left side now. Left plantar response extensor."
+        },
+        "findings": [
+          "facial-droop-left",
+          "arm-weakness-left",
+          "head-bandage",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-secondary-prevention",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "Which of the following is the most appropriate long-term plan to lower his risk of another hemorrhage?",
+      "options": [
+        {
+          "text": "Oral antihypertensives with a goal below 150/90 mm Hg",
+          "why": "This goal is too loose. Recurrent ICH is closely tied to blood pressure, and the lower target below 130/80 reduces recurrence further."
+        },
+        {
+          "text": "Daily low-dose aspirin to prevent ischemic stroke",
+          "why": "He has no indication for an antiplatelet drug, such as coronary disease or a prior ischemic stroke. For primary prevention after a brain hemorrhage, aspirin adds bleeding risk without a clear benefit."
+        },
+        {
+          "text": "Oral antihypertensives with a goal below 130/80 mm Hg",
+          "correct": true,
+          "why": "Uncontrolled hypertension is the strongest modifiable risk factor for recurrent intracerebral hemorrhage, and a long-term goal below 130/80 is recommended after ICH. Most people need two or three drugs (for example a calcium channel blocker, an ACE inhibitor or ARB, and a thiazide-like diuretic). Home blood pressure monitoring and help with adherence matter as much as the choice of drug: his bleed followed 5 months without treatment."
+        },
+        {
+          "text": "Lifelong restriction from lifting heavy loads at the bakery",
+          "why": "Straining can briefly raise blood pressure, but his hemorrhage came from years of untreated hypertension damaging small arteries, not from the lifting itself. A permanent lifting ban does not address that cause; once his pressure is controlled and rehabilitation allows, he can return to normal activity."
+        },
+        {
+          "text": "MRI of the brain every 6 months to look for new bleeds",
+          "why": "Scheduled imaging does not prevent recurrence. Prevention depends on blood pressure control; new symptoms are what call for imaging."
+        }
+      ],
+      "keyPoint": "After hypertensive ICH, the most important secondary prevention is long-term blood pressure control to below 130/80, with attention to adherence.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 9",
+        "text": [
+          "Losartan and chlorthalidone were added to the amlodipine, with a home blood pressure cuff and a weekly pill organizer. A pharmacist reviewed with Mr. Tran and his wife why the medicines must be continued even when he feels well, and set up 90-day refills. He was transferred to inpatient rehabilitation with a follow-up visit in stroke clinic in 4 weeks."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "132/80"
+        },
+        "findings": [
+          "facial-droop-left",
+          "arm-weakness-left",
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Tran's case to the attending: his presentation, the CT findings, how his blood pressure was managed, his decline from hydrocephalus and the drain, and the discharge plan.",
+    "questions": [
+      {
+        "id": "p1-cushing-reflex",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "increased-intracranial-pressure",
+        "lead": "Go back to the night he declined. His vital signs told the story before the CT did.",
+        "ask": "When his ventricles enlarged, his blood pressure rose despite maximal nicardipine and his pulse fell from 74 to 56/min. Which of the following best explains the slower heart rate?",
+        "options": [
+          {
+            "text": "Blockade of calcium channels in the sinoatrial node by nicardipine",
+            "why": "Nicardipine is a dihydropyridine that acts mainly on vascular smooth muscle. By lowering pressure it tends to cause a reflex tachycardia, not a slow pulse. Heart-slowing calcium channel blockers are verapamil and diltiazem."
+          },
+          {
+            "text": "Ischemia of the sinoatrial node from coronary artery disease",
+            "why": "His ECG showed sinus rhythm without acute ischemic changes and his troponin was normal. The timing tracks his rising intracranial pressure, not a cardiac event."
+          },
+          {
+            "text": "Hyperkalemia from the release of potassium by injured brain cells",
+            "why": "His potassium was normal, and a brain hemorrhage does not release enough potassium to change the serum level."
+          },
+          {
+            "text": "Baroreceptor-driven vagal response to a sympathetic rise in arterial pressure",
+            "correct": true,
+            "why": "This is the Cushing reflex. As intracranial pressure rises, cerebral perfusion pressure (mean arterial pressure minus intracranial pressure) falls and the brainstem becomes ischemic. The brainstem responds with a strong sympathetic discharge that raises arterial pressure to keep blood flowing to the brain. Carotid and aortic baroreceptors sense the high pressure and increase vagal output, slowing the heart. Hypertension, bradycardia and irregular breathing together are a late sign of dangerous intracranial pressure."
+          },
+          {
+            "text": "Hypothermia from injury to the hypothalamus",
+            "why": "His temperature stayed normal, and the putamen is not the hypothalamus. Hypothermia slows the heart, but it would not explain the rising blood pressure."
+          }
+        ],
+        "keyPoint": "Cushing reflex: rising intracranial pressure -> brainstem ischemia -> sympathetic surge (hypertension) -> baroreceptor-mediated bradycardia, often with irregular breathing. It is a late warning of herniation."
+      },
+      {
+        "id": "p2-amyloid-angiopathy",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "amyloidosis",
+        "lead": "Not every brain hemorrhage is from hypertension. Here is another patient.",
+        "ask": "An 82-year-old woman with 2 years of gradually worsening memory has a sudden headache and loss of vision on her right side. Her blood pressure is 146/84 mm Hg, and she takes no anticoagulants. CT shows a 3-cm hematoma in the left occipital lobe extending to the brain surface. MRI with susceptibility-weighted imaging shows many small old bleeds scattered through the cortex of both hemispheres, sparing the basal ganglia, thalamus and brainstem. Which of the following is the most likely cause of her hemorrhage?",
+        "options": [
+          {
+            "text": "Cerebral amyloid angiopathy",
+            "correct": true,
+            "why": "Beta-amyloid builds up in the walls of small and medium arteries of the cortex and meninges, making them brittle. The result is lobar (near the surface) hemorrhages in older adults, often with many cortical microbleeds or superficial siderosis on MRI and with cognitive decline. On pathology the vessel walls stain with Congo red and show apple-green birefringence under polarized light. Recurrence is common, so antithrombotic drugs are used with great caution."
+          },
+          {
+            "text": "Hypertensive small-vessel disease",
+            "why": "Hypertensive bleeds and microbleeds are deep: basal ganglia, thalamus, pons and cerebellum. Her hemorrhage and microbleeds are lobar and cortical, and her blood pressure is only mildly raised."
+          },
+          {
+            "text": "Ruptured arteriovenous malformation",
+            "why": "Vascular malformations usually bleed in younger people and would not explain many scattered old microbleeds with gradual memory loss."
+          },
+          {
+            "text": "Hemorrhagic brain metastasis",
+            "why": "Metastases that bleed (melanoma, renal cell, thyroid, choriocarcinoma, lung) are usually seen with known cancer and surrounding swelling. Many tiny cortical microbleeds without masses point to a disease of the vessels."
+          },
+          {
+            "text": "Cerebral venous sinus thrombosis",
+            "why": "Venous thrombosis can cause lobar bleeding, but usually in younger people with clotting risks, headache over days and seizures. It does not cause years of cognitive decline with scattered microbleeds."
+          }
+        ],
+        "keyPoint": "Lobar hemorrhage in an older adult with cognitive decline and cortical microbleeds = cerebral amyloid angiopathy (beta-amyloid in cortical vessel walls, Congo red positive). Deep hemorrhage = hypertension."
+      },
+      {
+        "id": "p3-dabigatran-reversal",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "antithrombotic-drugs",
+        "lead": "Last one. Change one detail in his history.",
+        "ask": "Suppose Mr. Tran had been taking dabigatran for atrial fibrillation, with his last dose 3 hours before the headache began. In addition to stopping the drug, which of the following is the most appropriate treatment to reverse its effect?",
+        "options": [
+          {
+            "text": "Protamine sulfate",
+            "why": "Protamine is a positively charged protein that binds heparin and only partly reverses low-molecular-weight heparin. It has no effect on dabigatran."
+          },
+          {
+            "text": "IV vitamin K",
+            "why": "Vitamin K restores the vitamin K-dependent factors (II, VII, IX, X) depleted by warfarin. Dabigatran does not act through vitamin K, so it does nothing here. For warfarin, IV vitamin K is given with four-factor prothrombin complex concentrate."
+          },
+          {
+            "text": "Fresh frozen plasma",
+            "why": "Plasma adds clotting factors, but the drug in the blood would inhibit the new thrombin as well. It also needs large volumes and time to thaw. It is not a reversal agent for direct oral anticoagulants."
+          },
+          {
+            "text": "Andexanet alfa",
+            "why": "Andexanet is a modified, inactive form of factor Xa that acts as a decoy for factor Xa inhibitors such as apixaban and rivaroxaban. Dabigatran inhibits thrombin, not factor Xa."
+          },
+          {
+            "text": "Idarucizumab",
+            "correct": true,
+            "why": "Dabigatran is an oral direct thrombin (factor IIa) inhibitor. Idarucizumab is a humanized monoclonal antibody fragment that binds dabigatran far more tightly than thrombin does, reversing its effect within minutes. If it is not available, prothrombin complex concentrate can be used, and dabigatran can also be removed by hemodialysis."
+          }
+        ],
+        "keyPoint": "Reversal in ICH: dabigatran -> idarucizumab; factor Xa inhibitors -> andexanet alfa or four-factor PCC; warfarin -> four-factor PCC plus IV vitamin K; heparin -> protamine."
+      }
+    ]
+  }
+}
