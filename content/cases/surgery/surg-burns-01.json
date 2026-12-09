@@ -1,0 +1,702 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-burns-01",
+  "status": "draft",
+  "title": "House fire: inhalation injury, carbon monoxide, cyanide and a 27% burn",
+  "rotation": "surgery",
+  "guideline": "ATLS 10th edition and American Burn Association Advanced Burn Life Support (ABLS) guidance; UHMS indications for hyperbaric oxygen; CDC/ACIP tetanus wound management",
+  "topics": [
+    {
+      "topicId": "smoke-inhalation-injury",
+      "name": "Signs of inhalation injury; early intubation before airway swelling",
+      "level": "step2"
+    },
+    {
+      "topicId": "carbon-monoxide-poisoning",
+      "name": "Falsely normal pulse oximetry; co-oximetry; 100% oxygen and hyperbaric oxygen",
+      "level": "step2"
+    },
+    {
+      "topicId": "carbon-monoxide-poisoning",
+      "name": "CO lowers oxygen content and shifts the dissociation curve left",
+      "level": "step1"
+    },
+    {
+      "topicId": "oxygen-hemoglobin-dissociation-curve",
+      "name": "Left shift with CO; Bohr effect with acidosis",
+      "level": "step1"
+    },
+    {
+      "topicId": "cyanide-poisoning",
+      "name": "Cyanide in enclosed-space fires: complex IV inhibition, lactic acidosis, empiric hydroxocobalamin",
+      "level": "step2"
+    },
+    {
+      "topicId": "methemoglobinemia",
+      "name": "Nitrites create methemoglobin: avoid with carbon monoxide poisoning",
+      "level": "step1"
+    },
+    {
+      "topicId": "thermal-burns",
+      "name": "Burn depth, rule of nines, Parkland formula, urine output target, escharotomy, burn center criteria",
+      "level": "step2"
+    },
+    {
+      "topicId": "compartment-syndrome",
+      "name": "Escharotomy first; fasciotomy only if pressure stays high",
+      "level": "step2"
+    },
+    {
+      "topicId": "upper-gastrointestinal-bleeding",
+      "name": "Curling ulcer after major burns vs Cushing ulcer after brain injury",
+      "level": "step2"
+    },
+    {
+      "topicId": "thermal-burns",
+      "name": "Pseudomonas aeruginosa burn wound infection",
+      "level": "step1"
+    },
+    {
+      "topicId": "tetanus-prophylaxis",
+      "name": "Tetanus prophylaxis for tetanus-prone wounds",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Teresa Quintero",
+    "age": 42,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "(hoarse) Is Lucia out? My daughter... is she safe? My throat feels like it's getting smaller.",
+    "afterEncounter": "(hoarse) Thank you. Please tell Lucia I'm all right."
+  },
+  "opening": {
+    "time": "On arrival, 1 hour after the fire",
+    "at": "Arrival",
+    "text": [
+      "Ms. Quintero, 42, is brought to the emergency department of the regional burn center at 2:00 a.m., about 1 hour after a fire in her apartment. She runs a small sewing and alterations business from home, and the living room is full of fabric. A space heater set fire to the curtains while she slept. She woke to the smoke alarm and went down the smoke-filled hallway to wake her 15-year-old daughter, and her bathrobe caught fire on the way out. A neighbor smothered the flames with a blanket. Firefighters found her sitting outside, coughing and confused. Paramedics placed her on 15 L of oxygen by nonrebreather mask and started an IV.",
+      "She says her throat feels tight and her voice has grown weaker during the ambulance ride. She has a headache and nausea. She has no medical problems, takes no medicines and does not smoke. Her daughter, who has a mild cough, is being seen in the next bay."
+    ],
+    "exam": {
+      "general": "Anxious and coughing. Hoarse, weak voice. Asks twice where her daughter is.",
+      "heent": "Soot around the nose and mouth and on the tongue. Singed eyebrows and nasal hairs. Back of the throat red and swollen, with soot on it. Face red and dry, with no blisters.",
+      "pulm": "Inspiratory stridor heard over the neck. Scattered wheezes. Coughs up gray-black sputum.",
+      "cardio": "Tachycardic, regular rhythm. Radial pulses strong on both sides.",
+      "skin": "Burns on both arms and the front of the chest. The full burn assessment will follow the primary survey.",
+      "neuro": "Oriented to person and place but not to the date. Slow to answer. Moves all four limbs."
+    },
+    "vitals": {
+      "temp": 36.4,
+      "hr": 118,
+      "bp": "112/70",
+      "rr": 26,
+      "spo2": 99,
+      "o2": "15 L nonrebreather mask",
+      "weight": 68
+    },
+    "findings": [
+      "facial-soot",
+      "burns-arms",
+      "tachypnea",
+      "face-mask",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-airway",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "smoke-inhalation-injury",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Arterial blood gas, then a decision on the airway",
+          "why": "Blood gas results will not change the airway decision, and waiting for them gives the swelling time to progress. Her stridor, worsening hoarseness and soot in the throat are already enough to act on."
+        },
+        {
+          "text": "Noninvasive positive-pressure ventilation by mask",
+          "why": "Mask ventilation does not hold open a swelling larynx, and a tight mask over a burned face is poorly tolerated. If the swelling closes the airway while she is on a mask, intubation becomes far harder or impossible.",
+          "harmful": true
+        },
+        {
+          "text": "Endotracheal intubation now, before the airway swells",
+          "correct": true,
+          "why": "Stridor, a voice that keeps getting weaker, soot in the mouth and throat, singed nasal hairs and carbon-stained sputum after time in a smoke-filled room mean heat and smoke have injured her upper airway. Airway swelling builds over the first 24 hours and is made worse by the large fluid volumes she will need, so an airway that is narrowing now can close within hours. Intubate early, while it is still possible: the most experienced operator, a large tube (8.0 or larger, which also allows bronchoscopy), and a surgical airway kit ready."
+        },
+        {
+          "text": "Intravenous hydroxocobalamin before any airway procedure",
+          "why": "Cyanide may be part of her illness, and an antidote may soon be needed, but the airway comes first in the primary survey. An antidote can be given through the IV during or right after intubation."
+        },
+        {
+          "text": "Lactated Ringer's bolus by the Parkland formula first",
+          "why": "Circulation comes after the airway. Burn fluids are also given at a calculated rate rather than as a bolus, and they will add to the airway swelling over the next hours, which is one more reason to secure the airway first."
+        }
+      ],
+      "keyPoint": "An enclosed-space fire plus signs of inhalation injury (stridor, hoarseness, soot in the mouth or throat, carbon-stained sputum, singed nasal hairs, facial burns): intubate early, before swelling closes the airway.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The most experienced airway operator performs rapid sequence intubation with an 8.0 endotracheal tube. The vocal cords are red and swollen, with soot below them. The tube is secured and left uncut, because her face will swell. She is ventilated with 100% oxygen. A second large-bore IV is placed in the left lower leg, away from the burns, and lactated Ringer's is started."
+        ],
+        "vitals": {
+          "hr": 112,
+          "bp": "108/68",
+          "rr": 16,
+          "spo2": 99,
+          "o2": "Ventilator, FiO2 100%"
+        },
+        "exam": {
+          "general": "Intubated and sedated.",
+          "pulm": "Equal breath sounds on both sides. Scattered wheezes."
+        },
+        "findings": [
+          "facial-soot",
+          "burns-arms",
+          "endotracheal-tube",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-co-oximetry",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Her pulse oximeter reads 99%. Which of the following is the most accurate way to measure how much of her hemoglobin is carrying oxygen?",
+      "options": [
+        {
+          "text": "Co-oximetry on an arterial or venous blood sample",
+          "correct": true,
+          "why": "A co-oximeter passes several wavelengths of light through the blood sample and measures each form of hemoglobin separately: oxyhemoglobin, carboxyhemoglobin and methemoglobin. A venous sample is enough for carboxyhemoglobin. Anyone pulled from an enclosed-space fire with headache, nausea or confusion needs it, and 100% oxygen continues while the result is pending."
+        },
+        {
+          "text": "Pulse oximetry repeated with a new finger probe",
+          "why": "A standard pulse oximeter uses two wavelengths and counts carboxyhemoglobin as if it were oxyhemoglobin, so it reads falsely normal in carbon monoxide poisoning. A new probe gives the same misleading number."
+        },
+        {
+          "text": "Arterial blood gas with a calculated oxygen saturation",
+          "why": "Carbon monoxide does not lower the oxygen dissolved in plasma, so the PaO2 is normal, and on 100% oxygen very high. A saturation calculated from the PaO2 will look normal; it has to be measured directly."
+        },
+        {
+          "text": "Portable chest x-ray after the intubation",
+          "why": "Needed to confirm the tube position, but the chest x-ray is often normal in the first hours after smoke inhalation, and it says nothing about hemoglobin."
+        },
+        {
+          "text": "Whole-blood cyanide level sent to the laboratory",
+          "why": "This takes hours to come back and does not measure hemoglobin at all. When cyanide poisoning is suspected, treatment is decided on clinical grounds without waiting for a level."
+        }
+      ],
+      "keyPoint": "In carbon monoxide poisoning the pulse oximeter reads falsely normal and the PaO2 is normal: measure carboxyhemoglobin by co-oximetry. Treat with 100% oxygen; hyperbaric oxygen is considered for loss of consciousness or neurologic deficits, carboxyhemoglobin over 25%, cardiac ischemia, severe acidosis, or pregnancy with carboxyhemoglobin over 15%.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first results are back. The tube is in good position. Her urine pregnancy test is negative."
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas with co-oximetry (FiO2 100%)",
+            "values": {
+              "abg-ph": 7.29,
+              "abg-pco2": 30,
+              "abg-po2": 412,
+              "abg-hco3": 14,
+              "abg-sao2": 76,
+              "co-hb": 22,
+              "met-hb": 0.9
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.3,
+              "cl": 105,
+              "hco3": 14,
+              "bun": 15,
+              "cr": 1,
+              "glu": 156,
+              "ca": 9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 8.6,
+              "trop": 0.02,
+              "ck": 240
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 14.2,
+              "hgb": 15.6,
+              "hct": 47,
+              "mcv": 89,
+              "plt": 288
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 120. Normal axis and intervals. No ST-segment changes."
+          },
+          {
+            "id": "cxr",
+            "result": "Endotracheal tube tip 4 cm above the carina. Lungs clear. No pneumothorax."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-co-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Her PaO2 is 412 mm Hg, but only 76% of her hemoglobin is carrying oxygen. Which of the following best explains why her tissues are short of oxygen?",
+      "options": [
+        {
+          "text": "Oxidation of heme iron from the ferrous to the ferric state",
+          "why": "That describes methemoglobin, which cannot carry oxygen. Her methemoglobin is 0.9%, which is normal."
+        },
+        {
+          "text": "Thickening of the alveolar membrane that slows oxygen diffusion",
+          "why": "A diffusion problem would lower the PaO2. Hers is 412 mm Hg, so oxygen is crossing into the blood without difficulty."
+        },
+        {
+          "text": "Less oxygen dissolved in plasma at the same inspired oxygen",
+          "why": "Dissolved oxygen depends only on the PaO2, and hers is very high. Carbon monoxide does not reduce it."
+        },
+        {
+          "text": "Fewer free heme sites, with oxygen held more tightly on the rest",
+          "correct": true,
+          "why": "Carbon monoxide binds heme about 200-250 times more strongly than oxygen, so every site it occupies is lost for oxygen: oxygen content falls while the PaO2 stays normal or high. It also locks hemoglobin in its high-affinity (relaxed) form, so the oxygen still bound is released less readily in the tissues. The dissociation curve shifts left and loses its S shape. Carbon monoxide also binds cytochrome c oxidase in mitochondria and myoglobin in heart muscle, which adds to the cellular hypoxia."
+        },
+        {
+          "text": "Right shift of the dissociation curve caused by her acidosis",
+          "why": "Acidosis does shift the curve to the right (the Bohr effect), but that helps hemoglobin release oxygen to tissues rather than hindering it. The left shift from carbon monoxide outweighs it."
+        }
+      ],
+      "keyPoint": "Carbon monoxide lowers oxygen content (heme sites taken) and shifts the dissociation curve left (less unloading), with a normal PaO2. Its half-life is about 4-6 hours on room air, about 1 hour on 100% oxygen and about 20 minutes with hyperbaric oxygen. Survivors can develop delayed neuropsychiatric problems weeks later (memory loss, personality change, parkinsonism), linked to globus pallidus damage.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "Her blood pressure has started to fall. The team has run in 1.5 L of lactated Ringer's through the two large-bore IVs without improvement, and her sedation dose has not changed. She did not fall or jump, and there is no sign of bleeding. The nurse remarks that the blood drawn from her IV looks unusually bright red. A repeat lactate is higher."
+        ],
+        "vitals": {
+          "hr": 126,
+          "bp": "86/52"
+        },
+        "labs": [
+          {
+            "title": "Repeat lactate",
+            "values": {
+              "lactate": 9.4
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "No free fluid in the abdomen and no pericardial effusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-cyanide",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cyanide-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous sodium nitrite and sodium thiosulfate",
+          "why": "Nitrites work by turning part of the hemoglobin into methemoglobin, which pulls cyanide away from the mitochondria. But methemoglobin carries no oxygen, and with 22% of her hemoglobin already bound to carbon monoxide, this can drop her oxygen delivery to a dangerous level. In fire victims hydroxocobalamin is preferred.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous hydroxocobalamin",
+          "correct": true,
+          "why": "Burning nitrogen-containing materials (wool, silk, nylon, polyurethane foam and some plastics) release hydrogen cyanide along with carbon monoxide. Hypotension and a lactate that keeps rising (about 8 mmol/L or more) despite fluids and 100% oxygen point strongly to cyanide, and treatment is given on clinical grounds without waiting for a level. Cyanide binds the ferric iron of cytochrome c oxidase (complex IV) and stops the electron transport chain, so cells cannot use oxygen, switch to anaerobic metabolism and make lactate; venous blood stays bright red because tissues extract little oxygen. Hydroxocobalamin (5 g IV over 15 minutes in adults) binds cyanide to form cyanocobalamin (vitamin B12), which is excreted in the urine. It creates no methemoglobin, so it is safe alongside carbon monoxide poisoning."
+        },
+        {
+          "text": "Transfer to a hyperbaric oxygen chamber",
+          "why": "Hyperbaric oxygen speeds the removal of carbon monoxide but does nothing for cyanide, and moving a hypotensive, newly intubated burn patient into a chamber now would interrupt her resuscitation."
+        },
+        {
+          "text": "Intravenous methylene blue",
+          "why": "Methylene blue treats methemoglobinemia, and her methemoglobin is normal. It has no role in cyanide or carbon monoxide poisoning."
+        },
+        {
+          "text": "Intravenous norepinephrine infusion alone",
+          "why": "A vasopressor may be needed briefly to support her blood pressure, but it does not treat the cause: her cells cannot use the oxygen delivered to them. The lactate will keep rising until the cyanide is bound."
+        }
+      ],
+      "keyPoint": "Fire victim with hypotension, altered mental status or a high lactate (about 8 mmol/L or more) despite oxygen and fluids: give hydroxocobalamin empirically. Avoid nitrites, which add methemoglobin on top of carboxyhemoglobin.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Hydroxocobalamin 5 g was given over 15 minutes. Within half an hour her blood pressure rose. Her skin and urine have turned dark red, an expected and harmless effect of the drug. A urinary catheter is in place.",
+          "Her confusion and severe acidosis meet criteria for hyperbaric oxygen, but a hypotensive patient with a major burn in active resuscitation cannot be moved safely into a chamber. She stays on 100% oxygen through the ventilator, and hyperbaric oxygen will be reconsidered once she is stable. Her daughter has been treated for mild smoke exposure and is doing well.",
+          "The burn team now completes the secondary survey. Her weight on the bed scale is 68 kg."
+        ],
+        "vitals": {
+          "hr": 110,
+          "bp": "106/64"
+        },
+        "labs": [
+          {
+            "title": "Co-oximetry (drawn just before the antidote)",
+            "values": {
+              "co-hb": 15,
+              "met-hb": 0.8
+            }
+          },
+          {
+            "title": "Lactate (1 hour after the antidote)",
+            "values": {
+              "lactate": 4.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bronchoscopy",
+            "result": "Soot deposits on red, swollen mucosa of the trachea and both main bronchi, consistent with inhalation injury. No ulceration."
+          }
+        ],
+        "exam": {
+          "skin": "Face and front of the neck: red, dry, blanches, no blisters. Front of the chest from the collarbones to the lower edge of the ribs: blisters over a moist pink base that blanches. Left arm from shoulder to fingertips: blisters over a moist pink base that blanches. Right upper arm: blistered and moist. Right forearm and hand, all the way around: white-tan, dry and leathery, does not blanch. Back, abdomen and legs: no burns.",
+          "extremities": "Radial and ulnar Doppler signals strong on both sides. Both hands warm.",
+          "gu": "Urinary catheter draining dark red urine."
+        },
+        "findings": [
+          "facial-soot",
+          "burns-arms",
+          "endotracheal-tube",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-tbsa",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "thermal-burns",
+      "ask": "Using the rule of nines, which of the following is the best estimate of the burned total body surface area (TBSA) to use for her fluid resuscitation?",
+      "options": [
+        {
+          "text": "18%",
+          "why": "This counts only the two arms and leaves out the blistered front of the chest."
+        },
+        {
+          "text": "22.5%",
+          "why": "This leaves out the full-thickness right forearm and hand. Full-thickness burns count, along with partial-thickness burns."
+        },
+        {
+          "text": "27%",
+          "correct": true,
+          "why": "Count only partial-thickness (second-degree) and full-thickness (third-degree) burns. Right arm: 9%. Left arm: 9%. Upper half of the front of the trunk: 9% (the whole front of the trunk is 18%). Total 27%. Her red, dry, blanching face and neck without blisters is a superficial (first-degree) burn and is left out. Depth at a glance: superficial is red, dry, blanching and painful; partial thickness has blisters and a moist, blanching, painful base; full thickness is white, tan or charred, dry and leathery, does not blanch, and is painless because the nerve endings are destroyed."
+        },
+        {
+          "text": "31.5%",
+          "why": "This adds the face (the front of the head, 4.5%). Superficial burns without blisters are not counted for fluid resuscitation."
+        },
+        {
+          "text": "36%",
+          "why": "This counts the whole front of the trunk (18%). Her chest burn stops at the lower edge of the ribs, which is about half of it."
+        }
+      ],
+      "keyPoint": "Rule of nines (adult): head 9%, each arm 9%, front of trunk 18%, back of trunk 18%, each leg 18%, perineum 1%. Count only partial- and full-thickness burns; the patient's palm is about 1%.",
+      "reveal": {
+        "text": [
+          "The team agrees on 27% TBSA. She meets several criteria for burn center care: partial-thickness burns over 10% TBSA, a full-thickness burn of the hand, and inhalation injury. She is already at the regional burn center and is admitted to its intensive care unit. It is now 4:00 a.m., 3 hours after the fire, and she has received 2 L of lactated Ringer's so far."
+        ]
+      }
+    },
+    {
+      "id": "q6-parkland",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "thermal-burns",
+      "ask": "She weighs 68 kg. Using the Parkland formula, which of the following is the correct fluid plan for the first 24 hours after the burn?",
+      "options": [
+        {
+          "text": "7344 mL of lactated Ringer's, half in the 8 hours after arrival",
+          "why": "The clock starts at the time of the burn, not at arrival. She was burned an hour before she arrived, so the first half has to go in over the 7 hours left in that window, counting the fluid already given."
+        },
+        {
+          "text": "7344 mL of lactated Ringer's, spread evenly over 24 hours",
+          "why": "Capillary leak and fluid loss are greatest in the first hours, so the Parkland formula front-loads the fluid: half in the first 8 hours and half over the next 16."
+        },
+        {
+          "text": "8568 mL of lactated Ringer's, half in the 8 hours after the burn",
+          "why": "This uses 31.5%, which counts her superficial facial burn. Superficial burns are left out. Overestimating the burn leads to too much fluid, which worsens airway, chest wall and limb swelling and can cause abdominal compartment syndrome."
+        },
+        {
+          "text": "7344 mL of 5% albumin, half in the 8 hours after the burn",
+          "why": "In the first hours the capillaries leak protein, so colloid leaks out with the water and adds little. Isotonic crystalloid, usually lactated Ringer's, is the standard. Some burn centers add albumin later, after about 12-24 hours, when fluid needs run high."
+        },
+        {
+          "text": "7344 mL of lactated Ringer's, half in the 8 hours after the burn",
+          "correct": true,
+          "why": "Parkland: 4 mL x weight (kg) x %TBSA of partial- and full-thickness burns = 4 x 68 x 27 = 7344 mL of lactated Ringer's in the first 24 hours. Half (3672 mL) goes in during the first 8 hours from the time of the burn, and half over the next 16 hours. The formula only sets a starting rate: adjust it every hour to urine output, aiming for 0.5 mL/kg per hour in adults (about 34 mL per hour for her). Current ATLS and American Burn Association teaching starts adults at 2 mL/kg/%TBSA and titrates up from there to avoid over-resuscitation; 4 mL/kg/%TBSA is the classic upper estimate."
+        }
+      ],
+      "keyPoint": "Parkland: 4 mL x kg x %TBSA (second- and third-degree burns only) of lactated Ringer's over 24 hours, half in the first 8 hours from the time of the burn. Titrate to urine output of 0.5 mL/kg per hour in adults.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 7",
+        "text": [
+          "Counting the 2 L already given, the remaining 1.7 L of the first half ran in over the 5 hours to 9:00 a.m., about 330 mL per hour, with the nurses adjusting the rate each hour to keep urine output between 35 and 50 mL per hour. Her face and eyelids have swollen, as expected during resuscitation, and the soot has been washed off. The chest burns are dressed. After 7 hours of 100% oxygen the carbon monoxide has cleared, and the oxygen has been turned down.",
+          "At 9:00 a.m. the nurse calls you to the bedside. The right hand has become cool and pale, and the Doppler signals at the right wrist, strong 3 hours ago, are now faint. The right forearm eschar feels tight and hard, and the hand beyond it is swollen. The left arm is warm with strong signals."
+        ],
+        "vitals": {
+          "temp": 37.3,
+          "hr": 104,
+          "bp": "114/70",
+          "spo2": 98,
+          "o2": "Ventilator, FiO2 40%"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.6,
+              "cl": 107,
+              "hco3": 21,
+              "bun": 17,
+              "cr": 0.8,
+              "glu": 132,
+              "ca": 8.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1.9
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 15.1,
+              "hgb": 16.4,
+              "hct": 49,
+              "plt": 236
+            }
+          }
+        ],
+        "exam": {
+          "heent": "Face and eyelids swollen. Soot washed off.",
+          "pulm": "Equal breath sounds. Airway pressures on the ventilator unchanged.",
+          "extremities": "Right hand cool and pale, capillary refill 5 seconds. Right radial and ulnar Doppler signals faint. Right forearm eschar tight and hard all the way around; right hand swollen. Left arm warm, Doppler signals strong.",
+          "gu": "Urine dark red from the hydroxocobalamin, 35-50 mL each hour."
+        },
+        "findings": [
+          "burns-arms",
+          "periorbital-edema",
+          "chest-dressing",
+          "endotracheal-tube",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q7-escharotomy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "thermal-burns",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase the lactated Ringer's rate by one third",
+          "why": "Her urine output, heart rate and lactate show the resuscitation is on target. The problem is local: stiff eschar around the forearm acting like a tourniquet as the tissue beneath it swells. More fluid would make that swelling worse."
+        },
+        {
+          "text": "Bedside escharotomy of the right forearm and hand",
+          "correct": true,
+          "why": "Full-thickness eschar is stiff and cannot stretch. When it wraps all the way around a limb, the swelling beneath it during resuscitation raises tissue pressure until blood flow stops. A cool, pale hand with fading Doppler signals beyond a tight circumferential eschar needs release now: incisions through the eschar along the inner and outer sides of the forearm, extended onto the hand when it is involved. The eschar has no sensation, so it is done at the bedside under her sedation. A circumferential full-thickness chest burn can restrict breathing the same way (rising airway pressures) and is released the same way."
+        },
+        {
+          "text": "Elevate the arm and recheck the pulses in 4 hours",
+          "why": "Elevation is part of routine burn care, but signals are already fading. Waiting hours lets the muscles and nerves of the forearm and hand die.",
+          "harmful": true
+        },
+        {
+          "text": "CT angiography of the right upper extremity",
+          "why": "The cause is clear from the exam: the eschar is compressing the limb, not an arterial injury. Imaging only delays treatment and adds a contrast load."
+        },
+        {
+          "text": "Fasciotomy of the forearm compartments",
+          "why": "The constriction here is the eschar, not the fascia. Escharotomy comes first; fasciotomy is added only if compartment pressures stay high after the eschar is released, which is more common with high-voltage electrical or crush injuries."
+        }
+      ],
+      "keyPoint": "Circumferential full-thickness burn with fading distal pulses (limb) or rising airway pressures (chest): escharotomy. Fasciotomy only if pressure stays high after the eschar is released.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 3",
+        "text": [
+          "The escharotomy released the forearm. Within minutes the right hand warmed and strong Doppler signals returned. Tube feeding through a nasogastric tube was started on the first day to meet the high energy needs of a major burn.",
+          "By day 3 the airway swelling had gone down, an air leak was heard around the deflated tube cuff, and she was extubated. Her voice is hoarse, but she is breathing comfortably. Lucia, who went home the night of the fire, visits every afternoon. Excision and skin grafting of the right forearm and hand are planned for tomorrow, and the partial-thickness burns are dressed daily."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 98,
+          "bp": "122/74",
+          "rr": 18,
+          "spo2": 96,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Awake and talking in a hoarse voice.",
+          "pulm": "No stridor. Clear breath sounds on both sides.",
+          "extremities": "Right hand warm, capillary refill 2 seconds, strong Doppler signals. Escharotomy wounds dressed.",
+          "neuro": "Alert, oriented, follows commands."
+        },
+        "findings": [
+          "burns-arms",
+          "forearm-bandage-right",
+          "chest-dressing",
+          "nasal-cannula",
+          "ng-tube",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Quintero to Dr. Okoye: a house fire with inhalation injury and early intubation, carbon monoxide poisoning found on co-oximetry, cyanide treated with hydroxocobalamin, a 27% burn resuscitated by the Parkland formula, and an escharotomy for a circumferential forearm burn.",
+    "questions": [
+      {
+        "id": "p1-curling-ulcer",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "upper-gastrointestinal-bleeding",
+        "lead": "Good. Let's think about her next few weeks.",
+        "ask": "Suppose that on day 6 her nasogastric tube drains coffee-ground material and her hemoglobin falls from 12.4 to 9.8 g/dL. She takes no NSAIDs and has no history of ulcers or liver disease. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Cushing ulcer",
+            "why": "Cushing ulcers follow brain injury or raised intracranial pressure, when vagal stimulation increases acid secretion. She has no head injury."
+          },
+          {
+            "text": "Mallory-Weiss tear",
+            "why": "A tear at the gastroesophageal junction follows forceful retching or vomiting. She has been on tube feeds without vomiting."
+          },
+          {
+            "text": "Esophageal varices",
+            "why": "Varices need portal hypertension, usually from cirrhosis. She has no liver disease."
+          },
+          {
+            "text": "Curling ulcer",
+            "correct": true,
+            "why": "A Curling ulcer is a stress ulcer of the stomach or duodenum after a major burn. Low blood volume and shunting of blood away from the gut reduce mucosal blood flow, so the mucosa loses its protective barrier and ulcerates. Early enteral feeding and acid suppression (a proton pump inhibitor or H2 blocker) help prevent it in major burns. Bleeding is evaluated and treated with upper endoscopy."
+          },
+          {
+            "text": "Dieulafoy lesion",
+            "why": "A large submucosal artery that erodes through normal mucosa. It is a rare cause of bleeding and has no link to burns."
+          }
+        ],
+        "keyPoint": "Curling ulcer = stress ulcer after a major burn (reduced mucosal blood flow). Cushing ulcer = after brain injury (vagal acid hypersecretion). Prevent with early enteral feeding and acid suppression."
+      },
+      {
+        "id": "p2-pseudomonas",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "thermal-burns",
+        "lead": "Now some microbiology.",
+        "ask": "Suppose that on day 10 she develops a temperature of 39.2 C and a heart rate of 124/min. Part of the left-arm burn turns dark green-black, the dressings show a green-tinged discharge with a sweet, grape-like smell, and a wound biopsy shows gram-negative rods invading the tissue below the eschar. Which of the following organisms is most likely?",
+        "options": [
+          {
+            "text": "Pseudomonas aeruginosa",
+            "correct": true,
+            "why": "Pseudomonas thrives in moist burn wounds and spreads easily on hospital equipment. It is an oxidase-positive, non-lactose-fermenting gram-negative rod that makes blue-green pigments (pyocyanin, pyoverdine) and a sweet, grape-like odor. Invasive burn wound infection is treated with debridement and an antipseudomonal antibiotic (piperacillin-tazobactam, cefepime or a carbapenem) chosen by local resistance. Topical agents such as silver sulfadiazine and mafenide acetate help prevent it; mafenide penetrates eschar well but can cause a metabolic acidosis by inhibiting carbonic anhydrase."
+          },
+          {
+            "text": "Staphylococcus aureus",
+            "why": "A common cause of burn wound infection, especially early, but it is a gram-positive coccus in clusters and does not make a green pigment."
+          },
+          {
+            "text": "Streptococcus pyogenes",
+            "why": "Causes a rapidly spreading cellulitis around burns in the first days. It is a gram-positive coccus in chains with no green discharge."
+          },
+          {
+            "text": "Escherichia coli",
+            "why": "A gram-negative rod, but a lactose fermenter without pigment or a grape-like odor, and not the classic burn wound pathogen."
+          },
+          {
+            "text": "Candida albicans",
+            "why": "Fungal burn infections appear later, often after broad antibiotics. Candida is a yeast with pseudohyphae, not a rod."
+          }
+        ],
+        "keyPoint": "Burn wound with green-black discoloration, green discharge and a sweet, grape-like smell: Pseudomonas aeruginosa (gram-negative, oxidase-positive, pigment-producing). Treat with debridement and an antipseudomonal antibiotic."
+      },
+      {
+        "id": "p3-tetanus",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "tetanus-prophylaxis",
+        "lead": "Last, something easy to forget in the trauma bay.",
+        "ask": "Her records show a complete childhood tetanus vaccine series and one adult booster 12 years ago. Which of the following is the most appropriate tetanus prophylaxis for her burns?",
+        "options": [
+          {
+            "text": "No tetanus prophylaxis is needed",
+            "why": "Burns are tetanus-prone wounds. With 3 or more prior doses, a booster is needed when the last dose was more than 5 years ago, and hers was 12 years ago."
+          },
+          {
+            "text": "Tetanus immune globulin only",
+            "why": "Immune globulin gives short-term passive protection without boosting her own immunity. It is for patients with fewer than 3 prior doses or an unknown history, and then it is given with the vaccine."
+          },
+          {
+            "text": "Tdap vaccine plus tetanus immune globulin",
+            "why": "She has had at least 3 doses, so her immune system will respond quickly to a booster. Immune globulin is added only when there have been fewer than 3 doses or the history is unknown."
+          },
+          {
+            "text": "A full three-dose primary vaccine series",
+            "why": "A primary series is for people who were never vaccinated or whose series is incomplete or unknown. She completed hers as a child."
+          },
+          {
+            "text": "Tdap vaccine only",
+            "correct": true,
+            "why": "For a tetanus-prone wound (burns, punctures, dirty or crush wounds) in someone with 3 or more documented doses, give a tetanus toxoid booster (Tdap or Td) if the last dose was more than 5 years ago; for a clean minor wound the cutoff is 10 years. Tdap is preferred if she has not had it as an adult. Tetanus toxin (tetanospasmin) blocks the release of GABA and glycine from inhibitory spinal interneurons, which causes muscle spasms and lockjaw."
+          }
+        ],
+        "keyPoint": "Burns are tetanus-prone. 3 or more prior doses: booster (Tdap or Td) if more than 5 years since the last dose (more than 10 years for clean minor wounds). Fewer than 3 or unknown: vaccine plus tetanus immune globulin."
+      }
+    ]
+  }
+}
