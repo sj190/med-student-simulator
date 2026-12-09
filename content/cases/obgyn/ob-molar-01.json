@@ -1,0 +1,731 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-molar-01",
+  "status": "draft",
+  "title": "Complete hydatidiform mole, then postmolar gestational trophoblastic neoplasia",
+  "rotation": "obgyn",
+  "guideline": "NCCN Guidelines: Gestational Trophoblastic Neoplasia (2025); FIGO Cancer Report 2021: Gestational trophoblastic disease; ACOG Practice Bulletin No. 189, Nausea and Vomiting of Pregnancy (2018)",
+  "topics": [
+    {
+      "topicId": "hydatidiform-mole",
+      "name": "Complete mole: bleeding, uterus large for dates, severe vomiting, early hypertension, hCG-driven hyperthyroidism, very high hCG, 'snowstorm' ultrasound",
+      "level": "step2"
+    },
+    {
+      "topicId": "hydatidiform-mole",
+      "name": "Suction curettage, Rh(D) immune globulin, serial hCG to undetectable and reliable contraception",
+      "level": "step2"
+    },
+    {
+      "topicId": "hydatidiform-mole",
+      "name": "Complete vs partial mole genetics (46,XX all paternal vs 69 chromosomes); p57 staining and imprinting",
+      "level": "step1"
+    },
+    {
+      "topicId": "gestational-trophoblastic-neoplasia",
+      "name": "Postmolar GTN: hCG plateau criteria, staging work-up, FIGO risk score, single-agent methotrexate for low risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperemesis-gravidarum",
+      "name": "Severe vomiting of pregnancy: rule out a mole or multiple pregnancy; fluids, thiamine, antiemetics; no antithyroid drugs for transient gestational thyrotoxicosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperthyroidism-in-pregnancy",
+      "name": "hCG shares an alpha subunit with TSH and has a similar beta subunit, so it stimulates the TSH receptor at high levels",
+      "level": "step1"
+    },
+    {
+      "topicId": "ovarian-torsion",
+      "name": "Theca lutein cysts: observe; they regress as hCG falls; torsion is the main risk",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Abena Mensah",
+    "age": 22,
+    "sex": "F",
+    "weightKg": 58,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "I can't keep anything down, not even water. And this morning the bleeding got heavier, with clots.",
+    "afterEncounter": "Thank you for explaining all of it. Every blood test date is in my phone now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 22-year-old woman, pregnant for the first time, comes to the emergency department with vaginal bleeding. Her last menstrual period was 11 weeks ago. For 10 days she has had dark brown spotting, and this morning the bleeding became heavier, with small clots. She has no pain.",
+      "She has vomited many times a day for 3 weeks and now cannot keep down water. Her mother told her that morning sickness passes, so she waited. She has lost 5 kg (from 63 kg). For a week she has felt her heart racing, feels hot when others are cold, and her hands shake so much that she could not hold the instruments in her dental hygiene lab class. She also works weekends in her family's catering business. Her first prenatal visit is booked for next week. She and her fiancé planned this pregnancy.",
+      "She has no medical problems, takes only a prenatal vitamin when she can keep it down, and does not smoke, drink or use drugs."
+    ],
+    "exam": {
+      "general": "Thin, tired young woman holding an emesis basin.",
+      "heent": "Dry mucous membranes. No proptosis or lid lag. Thyroid not enlarged, no bruit.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, non-tender. The uterine fundus is palpable midway between the pubic symphysis and the umbilicus, the size expected at about 16 weeks.",
+      "pelvic": "Dark red blood and small clots in the vagina. Cervical os closed, no tissue at the os. Uterus enlarged, soft and non-tender. Fullness in both adnexa, not tender.",
+      "obstetric": "No fetal heart tones heard with a handheld Doppler.",
+      "skin": "Warm and moist.",
+      "neuro": "Fine tremor of the outstretched hands. Reflexes brisk and symmetric. No focal deficits."
+    },
+    "vitals": {
+      "temp": 37.3,
+      "hr": 116,
+      "bp": "150/96",
+      "rr": 18,
+      "spo2": 99,
+      "weight": 58
+    },
+    "labs": [
+      {
+        "title": "Bedside urine",
+        "values": {
+          "hcg-urine": "Positive",
+          "ua-sg": 1.03,
+          "ua-ketones": "Large (3+)",
+          "ua-protein": "2+",
+          "ua-blood": "Moderate",
+          "ua-glucose": "Negative"
+        }
+      }
+    ],
+    "findings": [
+      "dry-mucosa",
+      "tremor",
+      "diaphoresis",
+      "emesis-basin",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hydatidiform-mole",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Serum TSH, free T4 and total T3",
+          "why": "Her tremor, heat intolerance and fast heart rate make thyroid tests reasonable, and they will be sent. They cannot explain bleeding or a uterus far larger than her dates. In early pregnancy, thyroid overactivity of this kind most often comes from very high hCG, so the first task is to find out what is making the hCG."
+        },
+        {
+          "text": "CT of the abdomen and pelvis with contrast",
+          "why": "CT exposes the pregnancy to radiation and shows the contents of the uterus poorly. Ultrasound is the imaging test of choice in pregnancy."
+        },
+        {
+          "text": "Transvaginal ultrasound and quantitative hCG",
+          "correct": true,
+          "why": "Bleeding, a uterus large for dates, severe vomiting, high blood pressure before 20 weeks and thyroid overactivity all point to too much trophoblast. Ultrasound shows what is in the uterus (a normal pregnancy, twins, a failed pregnancy or a mole), and a quantitative hCG shows how much hCG the tissue is making. Any patient with severe vomiting in pregnancy needs this pair to look for a mole or a multiple pregnancy."
+        },
+        {
+          "text": "Upper endoscopy with gastric biopsies",
+          "why": "Endoscopy is for alarm features such as vomiting blood, trouble swallowing or a suspected ulcer. Her vomiting began with the pregnancy, and the pregnancy itself has not been examined yet."
+        },
+        {
+          "text": "Repeat serum hCG in 48 hours without imaging",
+          "why": "Two hCG values 48 hours apart help when ultrasound cannot find the pregnancy. Here ultrasound comes first; waiting 2 days without imaging delays the diagnosis while she keeps bleeding and vomiting."
+        }
+      ],
+      "keyPoint": "Bleeding in the first trimester with a uterus large for dates, severe vomiting, early hypertension or hyperthyroid features: get a pelvic ultrasound and a quantitative hCG to look for a molar pregnancy.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The transvaginal ultrasound and the first blood tests are back."
+        ],
+        "labs": [
+          {
+            "title": "hCG",
+            "values": {
+              "hcg-serum": 318000
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 3.0,
+              "cl": 91,
+              "hco3": 31,
+              "bun": 21,
+              "cr": 0.8,
+              "glu": 74,
+              "ca": 9.0,
+              "mg": 1.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 0.01,
+              "ft4": 3.4,
+              "t3": 268
+            }
+          },
+          {
+            "title": "Liver tests",
+            "values": {
+              "ast": 46,
+              "alt": 61,
+              "tbili": 0.8
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.2,
+              "hgb": 10.1,
+              "hct": 30.5,
+              "mcv": 84,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Urine protein",
+            "values": {
+              "upcr": 0.6
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) negative",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-tv",
+            "result": "Uterus enlarged to about 16-week size. The cavity is filled with a heterogeneous echogenic mass containing countless small cystic spaces. No gestational sac, embryo, fetal parts or amniotic fluid. Both ovaries are enlarged by multiple thin-walled septated cysts (right 7.4 cm, left 6.8 cm). No free fluid."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 114. Normal axis and intervals. No ST-segment changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hydatidiform-mole",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Hyperemesis gravidarum",
+          "why": "This explains the vomiting, ketones, weight loss and low potassium with a contraction alkalosis, and it can cause mild hCG-driven thyroid excess. It does not cause bleeding, a large uterus, hypertension, or a uterus filled with cystic tissue and no pregnancy sac. Here the vomiting is a sign of the underlying problem, not the diagnosis."
+        },
+        {
+          "text": "Partial hydatidiform mole",
+          "why": "A partial mole usually has an embryo or fetal parts, a uterus that is normal or small for dates, cystic change in only part of a thickened placenta and a more modest hCG. Her uterus holds no fetal tissue at all."
+        },
+        {
+          "text": "Missed abortion",
+          "why": "A missed abortion is an embryo or sac that has stopped growing. The uterus is usually small for dates and hCG is usually low or falling, not in the hundreds of thousands, and the scan would show a sac rather than a cystic mass."
+        },
+        {
+          "text": "Choriocarcinoma",
+          "why": "Choriocarcinoma is a malignant trophoblastic tumor without villi. It usually appears weeks to months after a pregnancy (often after a mole) with bleeding or metastases such as lung nodules. The villous, cystic 'snowstorm' mass of a first pregnancy fits a mole."
+        },
+        {
+          "text": "Complete hydatidiform mole",
+          "correct": true,
+          "why": "She has the classic picture: first-trimester bleeding, a uterus larger than her dates, an hCG over 100,000, no fetal tissue and a 'snowstorm' mass on ultrasound. The very high hCG explains the rest: severe vomiting, thyroid overactivity (hCG stimulates the TSH receptor), large theca lutein cysts in both ovaries, and hypertension with proteinuria before 20 weeks. Preeclampsia before 20 weeks should always raise the question of a mole. Her anemia comes from bleeding."
+        }
+      ],
+      "keyPoint": "Complete mole: bleeding, uterus large for dates, hCG often over 100,000, no fetus, 'snowstorm' ultrasound, theca lutein cysts, and sometimes hyperemesis, hyperthyroidism or preeclampsia before 20 weeks.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 3",
+        "text": [
+          "She receives intravenous normal saline with potassium chloride, thiamine and ondansetron. Propranolol eases her tremor and racing heart. Two units of blood are cross-matched. A baseline chest X-ray is taken before evacuation.",
+          "Her blood pressure stays in the 140s over 90s without severe-range values. She and her fiancé say they very much want children in the future."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "144/90"
+        },
+        "labs": [
+          {
+            "title": "Repeat potassium",
+            "values": {
+              "k": 3.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No nodules, consolidation or effusion. Normal heart size."
+          }
+        ],
+        "findings": [
+          "dry-mucosa",
+          "tremor",
+          "emesis-basin",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-evacuation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hydatidiform-mole",
+      "ask": "Which of the following is the most appropriate treatment of her pregnancy?",
+      "options": [
+        {
+          "text": "Suction curettage",
+          "correct": true,
+          "why": "Suction evacuation is the treatment of choice for a mole in anyone who wants to keep her fertility, whatever the size of the uterus. It is done in an operating room with blood available, often under ultrasound guidance; oxytocin is started once the cervix is dilated and evacuation is under way, to limit bleeding. She is first stabilized with fluids, electrolytes and a beta-blocker for the hyperthyroid symptoms."
+        },
+        {
+          "text": "Induction with misoprostol",
+          "why": "Medical emptying of a molar uterus causes more bleeding, often leaves tissue behind and may push trophoblast into the bloodstream. It raises the chance of needing chemotherapy later. Uterotonic drugs are avoided before the evacuation begins."
+        },
+        {
+          "text": "Hysterectomy with the mole in place",
+          "harmful": true,
+          "why": "Hysterectomy is an option for a patient who has finished childbearing; it lowers the risk of local invasion but does not remove the need for hCG follow-up. She is 22, nulliparous and wants children, so removing her uterus would be wrong."
+        },
+        {
+          "text": "Intramuscular methotrexate",
+          "why": "Methotrexate treats gestational trophoblastic neoplasia after evacuation, or an ectopic pregnancy. It does not empty a uterus full of molar tissue, and preventive chemotherapy is not routine after a mole."
+        },
+        {
+          "text": "Propylthiouracil, then evacuation",
+          "why": "Her thyroid overactivity is driven by hCG and settles within days to weeks once the mole is removed. A beta-blocker controls her symptoms now. A thionamide may be added for severe hyperthyroidism or impending thyroid storm, but evacuation is not delayed to make her euthyroid; waiting leaves her bleeding, vomiting and hypertensive."
+        }
+      ],
+      "keyPoint": "Molar pregnancy: stabilize (fluids, electrolytes, beta-blocker for hyperthyroid symptoms, blood ready, baseline chest X-ray), then suction curettage. Hysterectomy only if childbearing is complete; no medical induction.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 1",
+        "text": [
+          "Suction curettage under ultrasound guidance was done the same evening, with an oxytocin infusion once evacuation had begun. Blood loss was about 400 mL and no transfusion was needed. Because she is Rh(D) negative and the type of mole was not yet confirmed (partial moles can contain fetal red cells), she received Rh(D) immune globulin.",
+          "This morning she has eaten breakfast without vomiting for the first time in weeks. Her bleeding is light. Her tremor is fading on propranolol.",
+          "The next day the pathology report arrives."
+        ],
+        "vitals": {
+          "hr": 82,
+          "bp": "128/80",
+          "temp": 36.9
+        },
+        "labs": [
+          {
+            "title": "Day 1",
+            "values": {
+              "hgb": 9.2,
+              "hct": 27.8,
+              "plt": 221
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Uterine contents (suction curettage)",
+            "result": "Diffusely enlarged, edematous (hydropic) chorionic villi with central fluid-filled spaces, surrounded on all sides by proliferating, mildly atypical trophoblast. No embryonic or fetal tissue and no fetal red blood cells. p57 immunostain negative in villous stromal cells and cytotrophoblast. Diagnosis: complete hydatidiform mole."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-genetics",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hydatidiform-mole",
+      "ask": "The pathologist notes that the negative p57 stain fits how this tissue formed. Which of the following best describes the origin of this tissue?",
+      "options": [
+        {
+          "text": "An egg fertilized by two sperm, giving 69 chromosomes",
+          "why": "This is a partial mole (69,XXY, 69,XXX or 69,XYY). It contains a maternal set of chromosomes, so p57 is expressed, and there is usually an embryo or fetal parts."
+        },
+        {
+          "text": "An oocyte that developed without fertilization",
+          "why": "This describes a mature cystic teratoma of the ovary: 46,XX with all chromosomes from the mother. It makes skin, hair and teeth, not hydropic villi."
+        },
+        {
+          "text": "Maternal nondisjunction giving one extra chromosome",
+          "why": "Trisomy from maternal meiotic error is the most common cause of first-trimester miscarriage. It gives an abnormal embryo, not a mass of swollen villi with no fetus."
+        },
+        {
+          "text": "An egg without maternal DNA fertilized by one sperm that duplicated",
+          "correct": true,
+          "why": "A complete mole is usually 46,XX, with both sets of chromosomes from the father: one sperm enters an egg that has lost its own nucleus and then copies itself (less often two sperm enter, giving 46,XY). p57 comes from a gene that is paternally imprinted, so only the mother's copy is active. With no maternal genome, p57 is absent, which separates a complete mole from a partial one. With no maternal genome, no embryo forms either."
+        },
+        {
+          "text": "A normal egg fertilized by one sperm, keeping an extra maternal set",
+          "why": "Triploidy with two maternal sets (digynic) gives a small, non-molar placenta and a growth-restricted fetus. Molar change needs an excess of paternal chromosomes."
+        }
+      ],
+      "keyPoint": "Complete mole: empty egg + sperm, 46,XX (all paternal), no fetus, p57 negative, highest hCG, GTN in about 15-20%. Partial mole: egg + two sperm, 69 chromosomes, fetal parts, p57 positive, GTN in under 5%.",
+      "reveal": {
+        "time": "Day 2",
+        "at": "Day 2",
+        "text": [
+          "She is ready to go home. Before she leaves she asks what happens next, and says she and her fiancé would like to try for another pregnancy as soon as possible."
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "q5-follow-up",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hydatidiform-mole",
+      "ask": "Which of the following is the most appropriate follow-up plan?",
+      "options": [
+        {
+          "text": "Urine pregnancy test in 4 weeks, then stop if negative",
+          "why": "A single urine test is not sensitive enough and gives no trend. Trophoblastic neoplasia is caught by watching quantitative serum hCG values over time."
+        },
+        {
+          "text": "Serum hCG every 1-2 weeks, then monthly, on contraception",
+          "correct": true,
+          "why": "After a complete mole, serum hCG is checked every 1-2 weeks until it is undetectable, then monthly for 3 months. A plateau or rise means gestational trophoblastic neoplasia. A new pregnancy would raise hCG and hide this, so reliable contraception is used throughout; hormonal methods are safe and do not raise the risk of neoplasia."
+        },
+        {
+          "text": "Pelvic ultrasound every month for 6 months",
+          "why": "Ultrasound misses small amounts of persistent trophoblast and is not how follow-up is done. hCG is the tumor marker, and it is far more sensitive."
+        },
+        {
+          "text": "Copper IUD placed today, with hCG checked at 6 months",
+          "why": "An IUD is not placed until hCG is normal, because invasive molar tissue raises the risk of uterine perforation and the device confuses the cause of any bleeding. One hCG at 6 months would also miss the window for early treatment."
+        },
+        {
+          "text": "Preventive actinomycin D, then try to conceive at once",
+          "why": "Preventive chemotherapy is not routine after a mole: it exposes everyone to toxicity to help the few who develop neoplasia, and follow-up hCG catches those few. Conceiving now would make a rising hCG impossible to interpret."
+        }
+      ],
+      "keyPoint": "After a complete mole: serum hCG every 1-2 weeks until undetectable, then monthly for 3 months, with reliable contraception (hormonal methods are fine; no IUD until hCG is normal).",
+      "reveal": {
+        "time": "6 weeks after evacuation",
+        "at": "Week 6",
+        "text": [
+          "She started a combined oral contraceptive the day after evacuation and has not missed a pill. Her bleeding stopped in the second week. She is back at classes, eating normally and has regained 3 kg. She has no cough, headache or bleeding.",
+          "Her blood pressure is now normal. On pelvic exam the uterus is normal in size and the adnexa are less full."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "118/74",
+          "temp": 36.7,
+          "weight": 61
+        },
+        "labs": [
+          {
+            "title": "Week 1",
+            "values": {
+              "hcg-serum": 41500
+            }
+          },
+          {
+            "title": "Week 2",
+            "values": {
+              "hcg-serum": 8200,
+              "tsh": 1.2,
+              "ft4": 1.3
+            }
+          },
+          {
+            "title": "Week 3",
+            "values": {
+              "hcg-serum": 2150
+            }
+          },
+          {
+            "title": "Week 4",
+            "values": {
+              "hcg-serum": 1980
+            }
+          },
+          {
+            "title": "Week 5",
+            "values": {
+              "hcg-serum": 2060
+            }
+          },
+          {
+            "title": "Week 6",
+            "values": {
+              "hcg-serum": 2110
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-plateau",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "gestational-trophoblastic-neoplasia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue weekly hCG for 3 more weeks",
+          "why": "Four values over 3 weeks that stay within 10% of each other (2,150, 1,980, 2,060, 2,110) already define a plateau. She meets the criteria for gestational trophoblastic neoplasia now, and more waiting only delays treatment."
+        },
+        {
+          "text": "Repeat suction curettage",
+          "why": "A second evacuation helps only selected patients with disease confined to the uterus, and it carries a risk of perforation if tumor has invaded the myometrium. Whatever treatment is chosen, the disease must be staged first."
+        },
+        {
+          "text": "Endometrial biopsy to confirm the diagnosis",
+          "why": "Postmolar neoplasia is diagnosed from the hCG pattern; tissue is not needed. Biopsy of a very vascular trophoblastic lesion can cause heavy bleeding."
+        },
+        {
+          "text": "Pelvic Doppler ultrasound and chest X-ray",
+          "correct": true,
+          "why": "Her hCG has plateaued, which means postmolar gestational trophoblastic neoplasia. Before treatment, the disease is staged. Pelvic Doppler ultrasound rules out a new pregnancy and shows tumor in the uterus; a chest X-ray looks for lung spread, the most common site. If the lungs are involved, brain MRI and abdominal CT look for higher-risk sites. The results feed the FIGO stage and risk score, which choose the chemotherapy."
+        },
+        {
+          "text": "Begin multiagent chemotherapy today",
+          "why": "The regimen depends on the stage and risk score, so staging comes first. Most patients after a mole are low risk and are cured with a single drug, which spares them the toxicity of combination treatment."
+        }
+      ],
+      "keyPoint": "Postmolar GTN = hCG plateau (4 values within 10% over 3 weeks), a rise of 10% or more (3 values over 2 weeks), or a histologic diagnosis of choriocarcinoma. Next: pelvic Doppler ultrasound and chest X-ray; tissue is not needed.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 7",
+        "text": [
+          "Because the chest X-ray shows lung lesions, brain MRI and CT of the abdomen and pelvis are also done. Blood count, liver and kidney tests are normal.",
+          "The team assigns FIGO stage III (lung metastases) with a prognostic score of 2: 1 point for an hCG between 1,000 and 10,000 and 1 point for 1-4 metastases; age under 40, a preceding mole, less than 4 months since the pregnancy, a largest tumor under 3 cm, the lung as the site and no prior chemotherapy add nothing."
+        ],
+        "labs": [
+          {
+            "title": "Before treatment",
+            "values": {
+              "hcg-serum": 2240,
+              "wbc": 6.8,
+              "hgb": 12.1,
+              "plt": 248,
+              "ast": 22,
+              "alt": 19,
+              "cr": 0.7
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-pelvic",
+            "name": "Pelvic Doppler ultrasound",
+            "result": "Normal-size uterus. No intrauterine pregnancy. A 2.1 cm hypervascular lesion in the posterior myometrium. Both ovaries 4 cm with small regressing cysts. No free fluid."
+          },
+          {
+            "id": "cxr",
+            "result": "Two round nodules in the right lung, 1.4 cm and 0.9 cm. No effusion."
+          },
+          {
+            "id": "mri-brain",
+            "result": "Normal brain MRI. No metastases."
+          },
+          {
+            "id": "ct-abd-contrast",
+            "result": "Normal liver, spleen and kidneys. No metastases. Uterus normal in size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-chemo",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "gestational-trophoblastic-neoplasia",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Multiagent chemotherapy with EMA-CO",
+          "why": "Combination chemotherapy (etoposide, methotrexate, actinomycin D, cyclophosphamide, vincristine) is for high-risk disease, a score of 7 or more, or stage IV. It is more toxic and not needed at a score of 2."
+        },
+        {
+          "text": "Single-agent methotrexate",
+          "correct": true,
+          "why": "Low-risk neoplasia (score 0-6) is treated with a single drug, even with lung metastases (stage III). Methotrexate is the usual first choice, with actinomycin D as the alternative; cure rates approach 100%, and fertility is preserved. Treatment continues until hCG is normal, then for 2-3 more consolidation cycles."
+        },
+        {
+          "text": "Hysterectomy",
+          "why": "Removing the uterus would not treat her lung metastases and would end her fertility. Chemotherapy cures nearly all low-risk disease; hysterectomy is reserved for selected cases, such as resistant uterine disease or uncontrolled bleeding."
+        },
+        {
+          "text": "Surgical removal of the lung nodules",
+          "why": "Lung metastases from trophoblastic neoplasia respond to chemotherapy. Lung surgery is used only rarely, for an isolated nodule that persists after drug resistance."
+        },
+        {
+          "text": "Radiation therapy to the chest",
+          "why": "Radiation is not used for lung spread of trophoblastic neoplasia, which is highly sensitive to chemotherapy."
+        }
+      ],
+      "keyPoint": "GTN with a FIGO score of 0-6 (low risk, even with lung metastases): single-agent methotrexate or actinomycin D. Score 7 or more or stage IV: multiagent chemotherapy (EMA-CO).",
+      "reveal": {
+        "time": "15 months later",
+        "at": "Month 15",
+        "text": [
+          "She received methotrexate by injection on days 1, 3, 5 and 7, with folinic acid on days 2, 4, 6 and 8, repeated every 14 days. Apart from a few mouth sores she tolerated it well. Her hCG was undetectable after the fourth cycle, and she had 3 more cycles to consolidate the response. The lung nodules faded on a later chest X-ray.",
+          "Her hCG then stayed undetectable on monthly checks for 12 months while she continued her contraceptive pill. She has finished her dental hygiene program and has now stopped contraception to try for a pregnancy.",
+          "She has been told that her chance of another molar pregnancy is about 1%, so any future pregnancy should have an early ultrasound, and an hCG should be checked about 6 weeks after it ends."
+        ],
+        "vitals": {
+          "weight": 63
+        },
+        "labs": [
+          {
+            "title": "After cycle 1",
+            "values": {
+              "hcg-serum": 720
+            }
+          },
+          {
+            "title": "After cycle 2",
+            "values": {
+              "hcg-serum": 96
+            }
+          },
+          {
+            "title": "After cycle 3",
+            "values": {
+              "hcg-serum": 11
+            }
+          },
+          {
+            "title": "After cycle 4",
+            "values": {
+              "hcg-serum": 1
+            }
+          },
+          {
+            "title": "Month 12 of follow-up",
+            "values": {
+              "hcg-serum": 1
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Mensah to Dr. Hale: a first pregnancy with bleeding, a uterus large for dates, severe vomiting and thyroid overactivity; a complete mole evacuated by suction; and an hCG plateau that led to low-risk trophoblastic neoplasia treated with methotrexate.",
+    "questions": [
+      {
+        "id": "p1-hyperemesis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hyperemesis-gravidarum",
+        "lead": "Her vomiting was the first sign. Most patients who vomit like that have a normal pregnancy, though.",
+        "ask": "A 27-year-old woman at 9 weeks' gestation has vomited many times a day for 2 weeks and has lost 5% of her weight. Her heart rate is 108/min, her mucous membranes are dry and her urine has large ketones. Ultrasound shows a single live intrauterine pregnancy that matches her dates. TSH is 0.1 mIU/L and free T4 is just above normal. She has no goiter, eye changes or tremor, and had no thyroid problems before pregnancy. Along with intravenous fluids, which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Propylthiouracil until the free T4 is normal",
+            "why": "Antithyroid drugs are not used for transient gestational thyrotoxicosis. It comes from hCG, peaks with hCG near the end of the first trimester and fades on its own; the drug would add a risk of liver injury and fetal hypothyroidism for no benefit."
+          },
+          {
+            "text": "Radioactive iodine uptake scan of the thyroid",
+            "harmful": true,
+            "why": "Radioactive iodine is contraindicated in pregnancy: the fetal thyroid begins taking up iodine at about 10-12 weeks and can be destroyed."
+          },
+          {
+            "text": "Methimazole and propranolol until euthyroid",
+            "why": "Methimazole is avoided in the first trimester because it can cause birth defects, and neither drug is needed for hCG-driven thyroid excess without true thyroid disease."
+          },
+          {
+            "text": "Thiamine, antiemetics and repeat thyroid tests later",
+            "correct": true,
+            "why": "This is hyperemesis gravidarum with transient gestational thyrotoxicosis. Treatment is supportive: fluids, electrolytes, thiamine before any dextrose to prevent Wernicke encephalopathy, and stepwise antiemetics (pyridoxine with doxylamine, then drugs such as metoclopramide, promethazine or ondansetron). Thyroid tests usually normalize by about 20 weeks as hCG falls; persistent abnormality or signs of Graves disease would prompt further testing."
+          },
+          {
+            "text": "Thyroid ultrasound before any other treatment",
+            "why": "Her gland is not enlarged and her thyroid change is expected with high hCG. Imaging the thyroid does nothing for her dehydration, which is the urgent problem."
+          }
+        ],
+        "keyPoint": "Hyperemesis gravidarum: confirm a normal (single) pregnancy by ultrasound, then fluids, thiamine and antiemetics. A low TSH with mildly high free T4 is hCG-driven and needs no antithyroid drug."
+      },
+      {
+        "id": "p2-hcg-thyroid",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hyperthyroidism-in-pregnancy",
+        "lead": "Now the physiology behind her tremor and heart rate.",
+        "ask": "Which of the following best explains Ms. Mensah's hyperthyroidism before evacuation?",
+        "options": [
+          {
+            "text": "hCG resembling TSH and activating the TSH receptor",
+            "correct": true,
+            "why": "hCG, TSH, LH and FSH share an identical alpha subunit, and the beta subunit of hCG is similar enough to that of TSH that very high hCG levels stimulate the TSH receptor. Free T4 rises and pituitary TSH is suppressed by feedback. It resolves as hCG falls after the mole is removed, as hers did."
+          },
+          {
+            "text": "Antibodies that stimulate the TSH receptor",
+            "why": "That is Graves disease, which usually brings a goiter, sometimes eye disease, and does not resolve within days of emptying the uterus."
+          },
+          {
+            "text": "Estrogen raising thyroxine-binding globulin",
+            "why": "Higher binding globulin in pregnancy raises total T4 and T3, but free T4 and TSH stay normal and there are no symptoms. Her free T4 was high and TSH suppressed."
+          },
+          {
+            "text": "Release of stored hormone from an inflamed gland",
+            "why": "Thyroiditis (painless, postpartum or subacute) leaks stored hormone and causes brief thyrotoxicosis, but it is not linked to hCG and would not end with evacuation."
+          },
+          {
+            "text": "TSH secretion by a pituitary adenoma",
+            "why": "A TSH-secreting adenoma causes hyperthyroidism with a high or inappropriately normal TSH. Hers was fully suppressed."
+          }
+        ],
+        "keyPoint": "hCG shares its alpha subunit with TSH, LH and FSH and has a beta subunit similar to TSH's, so at high levels it stimulates the TSH receptor: low TSH, high free T4 in molar pregnancy, hyperemesis and twins."
+      },
+      {
+        "id": "p3-theca-lutein",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "ovarian-torsion",
+        "lead": "One more thing from her first ultrasound.",
+        "ask": "Her first scan showed both ovaries enlarged by multiple septated cysts of about 7 cm, and she had no pelvic pain. Which of the following is the most appropriate management of these cysts?",
+        "options": [
+          {
+            "text": "Laparoscopic removal of both cysts",
+            "why": "Surgery is not needed for cysts that will regress on their own. It risks bleeding and damage to normal ovarian tissue in a young woman who wants children."
+          },
+          {
+            "text": "Aspiration under ultrasound guidance",
+            "why": "Aspiration is not needed and the cysts tend to refill while hCG is still high. It is used only rarely, for a very large painful cyst."
+          },
+          {
+            "text": "Observation, as they shrink once hCG falls",
+            "correct": true,
+            "why": "These are theca lutein cysts, caused by very high hCG overstimulating the ovaries. They regress over about 2-4 months after evacuation as hCG falls. Large adnexal masses can twist, so she is told to return at once for sudden severe pelvic pain; surgery is reserved for torsion or rupture with bleeding, and even then the ovary is kept."
+          },
+          {
+            "text": "Combined oral contraceptive pills to shrink them",
+            "why": "Hormonal pills do not make functional ovarian cysts resolve faster. Her pill is for contraception during hCG follow-up, not for the cysts."
+          },
+          {
+            "text": "Removal of both ovaries",
+            "harmful": true,
+            "why": "These cysts are benign and temporary. Removing both ovaries would cause permanent infertility and early menopause."
+          }
+        ],
+        "keyPoint": "Theca lutein cysts from high hCG (mole, multiple pregnancy) regress after hCG falls: observe. Operate only for torsion or rupture, and preserve the ovary."
+      }
+    ]
+  }
+}
