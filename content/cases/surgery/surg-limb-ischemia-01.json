@@ -1,0 +1,738 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-limb-ischemia-01",
+  "status": "draft",
+  "title": "Acute limb ischemia from a blocked femoral stent, then reperfusion compartment syndrome",
+  "rotation": "surgery",
+  "guideline": "2024 ACC/AHA multisociety guideline for the management of lower extremity peripheral artery disease (with the 2020 ESVS acute limb ischaemia guideline)",
+  "topics": [
+    {
+      "topicId": "acute-limb-ischemia",
+      "name": "Acute limb ischemia: thrombosis in situ of a stent in a smoker with PAD vs cardiac embolus; the 6 Ps; immediate IV heparin",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-limb-ischemia",
+      "name": "Rutherford categories decide urgency: catheter lysis for a viable or marginally threatened limb, immediate operation for an immediately threatened limb, amputation for an irreversible one",
+      "level": "step2"
+    },
+    {
+      "topicId": "compartment-syndrome",
+      "name": "Compartment syndrome after revascularization: pain on passive stretch, pulses present, emergency fasciotomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "reperfusion-injury",
+      "name": "Ischemia-reperfusion injury: free radicals (xanthine oxidase, neutrophils), calcium overload, leaky capillaries",
+      "level": "step1"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Myoglobinuria: dipstick blood positive without red cells; pigment kidney injury, high potassium and phosphate, low calcium",
+      "level": "step1"
+    },
+    {
+      "topicId": "peripheral-artery-disease",
+      "name": "ABI interpretation (0.90 or less PAD, above 1.40 non-compressible) and the toe-brachial index; secondary prevention",
+      "level": "step2"
+    },
+    {
+      "topicId": "cilostazol",
+      "name": "Cilostazol for claudication: PDE3 inhibitor, contraindicated in heart failure",
+      "level": "step2"
+    },
+    {
+      "topicId": "cholesterol-embolization-syndrome",
+      "name": "Cholesterol crystal embolization after an arterial catheter procedure",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-venous-insufficiency",
+      "name": "Venous vs arterial leg ulcers",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Raymond Holt",
+    "age": 70,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My right foot went cold around five this morning. It aches all the way up the calf, and I can hardly feel my toes.",
+    "afterEncounter": "The foot feels like mine again. I'm keeping up with every one of those pills this time."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 70-year-old retired sheet-metal worker comes to the emergency department because of pain and numbness in his right foot. He woke at 5 a.m. with a deep ache in the right calf and foot that has grown steadily worse over the 4 hours since. The foot now feels cold, and his toes feel as if they have fallen asleep.",
+      "Three years ago he began to get cramping in the right calf after walking about a block, relieved by standing still for a few minutes. Seven months ago a stent was placed in his right superficial femoral artery, and he was again able to walk his dog around the park. He was prescribed aspirin, clopidogrel and atorvastatin. When the clopidogrel and atorvastatin ran out 6 weeks ago, he did not refill them because his leg felt fine. Over the past 3 weeks the calf cramping has come back, first after a block and lately after half a block.",
+      "He has smoked a pack of cigarettes a day for 50 years. He has hypertension and type 2 diabetes, treated with lisinopril and metformin. He has never been told he has an irregular heartbeat."
+    ],
+    "exam": {
+      "general": "In obvious pain, sweating, holding his right leg.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "extremities": "Right foot and lower calf cool and pale compared with the left, with slow capillary refill in the toes. Right femoral pulse normal; right popliteal, dorsalis pedis and posterior tibial pulses absent. Handheld Doppler: no arterial signal at the right ankle, venous signal present. Calf soft. Left foot warm with faint pedal pulses. Shiny, hairless skin and thick toenails on both lower legs.",
+      "neuro": "Light touch reduced over the right toes only. Full strength at both ankles and in all toes."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 94,
+      "bp": "158/90",
+      "rr": 18,
+      "spo2": 96,
+      "weight": 82
+    },
+    "findings": [
+      "iv-line",
+      "ischemic-leg-right",
+      "diaphoresis"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-limb-ischemia",
+      "ask": "Which of the following is the most likely cause of his symptoms?",
+      "options": [
+        {
+          "text": "Embolus from the heart to the popliteal artery",
+          "why": "An embolus usually lodges at a branch point of a previously healthy artery and causes sudden, severe pain within minutes, typically with a source such as atrial fibrillation or a recent myocardial infarction, and normal pulses in the other leg. His rhythm is regular, he has never had an irregular heartbeat, and both legs show long-standing arterial disease."
+        },
+        {
+          "text": "Thrombosis of the right femoral artery stent",
+          "correct": true,
+          "why": "Thrombosis in situ forms on a diseased artery or inside a stent or bypass graft. His clues: years of claudication, a stent, claudication that came back over recent weeks (a new narrowing at the stent), stopping clopidogrel, heavy smoking, and signs of PAD in the other leg. Because collaterals have grown around an artery that narrowed slowly, the onset is often less abrupt than with an embolus. The 6 Ps of acute limb ischemia: pain, pallor, pulselessness, poikilothermia (a cold limb), paresthesia and paralysis."
+        },
+        {
+          "text": "Deep vein thrombosis with phlegmasia",
+          "why": "A massive venous clot makes the leg swollen, tense and blue (phlegmasia cerulea dolens), and arterial inflow fails only late. His leg is pale and not swollen, and the venous Doppler signal is present."
+        },
+        {
+          "text": "Acute compartment syndrome of the calf",
+          "why": "This gives a swollen, tense calf with pain on passive stretch, usually after a fracture, a crush injury or reperfusion of an ischemic limb, and distal pulses are usually still present. His calf is soft and his arterial signals are gone."
+        },
+        {
+          "text": "Lumbar spinal stenosis with root compression",
+          "why": "Nerve root compression causes leg pain and numbness, but the foot stays warm, with normal color, capillary refill and pulses."
+        }
+      ],
+      "keyPoint": "Acute limb ischemia in someone with claudication, a stent or bypass and symptoms that recently worsened suggests thrombosis in situ. Sudden onset in atrial fibrillation with normal pulses in the other leg suggests an embolus. Both present with the 6 Ps.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Arrival",
+        "text": [
+          "His first results are back, and vascular surgery has been paged."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.4,
+              "cl": 102,
+              "hco3": 24,
+              "bun": 17,
+              "cr": 1,
+              "glu": 168,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 15.1,
+              "hct": 45,
+              "plt": 246
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.3,
+              "inr": 1,
+              "ptt": 31
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 290,
+              "lactate": 1.6,
+              "a1c": 7.6
+            }
+          },
+          {
+            "title": "Lipid panel",
+            "values": {
+              "chol": 228,
+              "ldl": 148,
+              "hdl": 36,
+              "tg": 220
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 92. Left ventricular hypertrophy by voltage. No atrial fibrillation. No acute ST-segment changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-heparin",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-limb-ischemia",
+      "ask": "Which of the following is the most appropriate immediate treatment?",
+      "options": [
+        {
+          "text": "Subcutaneous enoxaparin at a treatment dose",
+          "why": "Low-molecular-weight heparin also stops the clot from growing, but it acts for about 12 hours, cannot be adjusted hour by hour, and protamine reverses it only partly. He will probably need a procedure or an operation within hours, so a short-acting drug that can be switched off is preferred."
+        },
+        {
+          "text": "Intravenous alteplase through a peripheral vein",
+          "harmful": true,
+          "why": "Thrombolytic given into a vein has no role in limb ischemia: little of it reaches a clot that has no flow through it, and he would carry the full bleeding risk of a systemic dose. When lysis is used for a leg, the drug is delivered through a catheter placed inside the clot."
+        },
+        {
+          "text": "Loading doses of aspirin and clopidogrel alone",
+          "why": "He should go back on antiplatelet therapy, but antiplatelet drugs do little to stop a fibrin-rich clot from extending into the collaterals and the arteries below it. Anticoagulation is the immediate step."
+        },
+        {
+          "text": "Arterial duplex and ABI before anticoagulation",
+          "why": "Bedside findings already make the diagnosis, and noninvasive tests only delay treatment; the ABI is a test for chronic PAD. Heparin goes in first, and imaging follows only if it does not hold up revascularization. (While he waits, keep the leg flat or slightly lowered, never raised or heated.)"
+        },
+        {
+          "text": "Unfractionated heparin bolus and infusion",
+          "correct": true,
+          "why": "Heparin is started as soon as acute limb ischemia is suspected, unless there is a contraindication. It stops the clot from spreading into the collaterals and the vessels below, which keeps the limb alive while revascularization is planned. Unfractionated heparin is given as a weight-based IV bolus and infusion monitored by aPTT or anti-Xa level; it wears off within a few hours of stopping and protamine fully reverses it if he needs an operation."
+        }
+      ],
+      "keyPoint": "Acute limb ischemia: give IV unfractionated heparin (bolus plus infusion) right away, without waiting for noninvasive tests, then decide on revascularization. Never give systemic thrombolysis.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "A heparin bolus of 80 units/kg (about 6,500 units) was given, followed by an infusion adjusted to the aPTT, and he received aspirin. The vascular surgery resident graded the leg as marginally threatened (Rutherford IIa): numbness limited to the toes, no weakness, venous Doppler signal present. Because there was time, a CT angiogram was done, and catheter-directed thrombolysis was planned in the angiography suite.",
+          "Ninety minutes later, while he waits for the angiography suite, his pain becomes much worse. He can no longer feel the top of his foot, the lower shin feels numb, and he cannot lift his toes fully. The right calf hurts when squeezed."
+        ],
+        "exam": {
+          "extremities": "Right foot cold and pale with patchy mottling that blanches with pressure. No arterial Doppler signal at the right ankle; venous signal still present. Calf tender but soft.",
+          "neuro": "Light touch absent over the right toes and top of the foot and reduced over the lower shin. Right toe extension 3/5, ankle dorsiflexion 4/5."
+        },
+        "vitals": {
+          "hr": 104,
+          "bp": "166/92"
+        },
+        "tests": [
+          {
+            "id": "cta-runoff",
+            "result": "Scattered calcified plaque in the abdominal aorta and iliac arteries without significant narrowing. Right superficial femoral artery stent occluded along its full length, with no contrast inside it. The right popliteal artery fills faintly below the knee through collaterals, and the tibial arteries fill weakly. Left superficial femoral artery narrowed by about 60% in its middle third. Heavy calcification of the tibial arteries on both sides. No aneurysm."
+          }
+        ],
+        "findings": [
+          "iv-line",
+          "heparin-drip",
+          "ischemic-leg-right",
+          "diaphoresis"
+        ]
+      }
+    },
+    {
+      "id": "q3-threatened-limb",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-limb-ischemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue with catheter-directed thrombolysis as planned",
+          "why": "Lysis through a catheter often needs 12-24 hours or more to dissolve the clot. That suits a viable or marginally threatened limb, as his was 2 hours ago. With new weakness and numbness spreading beyond the toes, the muscle will not survive that wait."
+        },
+        {
+          "text": "Increase the heparin dose and reexamine in 4 hours",
+          "harmful": true,
+          "why": "Heparin only keeps the clot from growing; it does not reopen the artery. Waiting while sensory and motor loss progress risks losing the leg."
+        },
+        {
+          "text": "Immediate revascularization in the operating room",
+          "correct": true,
+          "why": "Numbness beyond the toes, rest pain and new weakness with a venous Doppler signal still present make this an immediately threatened limb (Rutherford IIb). Flow has to be restored within hours: surgical thrombectomy with an angiogram on the table to find and fix the lesion that caused the clot (angioplasty and stent, or a bypass). Some centers use rapid endovascular mechanical thrombectomy instead; what matters is opening the artery now, not over the next day."
+        },
+        {
+          "text": "Primary above-knee amputation of the right leg",
+          "harmful": true,
+          "why": "Amputation is for an irreversible limb (Rutherford III): profound numbness, paralysis, rigid muscles, mottling that does not blanch, and no venous Doppler signal. His mottling blanches, he can still move his foot, and venous flow is present, so the leg can still be saved."
+        },
+        {
+          "text": "Measurement of calf compartment pressures",
+          "why": "His pain comes from the blocked artery: arterial signals are absent and the calf is soft. Compartment syndrome is a risk after flow is restored, not the problem now."
+        }
+      ],
+      "keyPoint": "Grade the ischemic limb at the bedside. Viable (I): no numbness or weakness, arterial signal heard. Marginally threatened (IIa): numb toes only, no weakness; there is time for imaging and catheter lysis. Immediately threatened (IIb): numbness beyond the toes, rest pain, mild to moderate weakness; revascularize at once. Irreversible (III): profound numbness, paralysis, no venous signal; amputate.",
+      "reveal": {
+        "time": "7 hours later",
+        "at": "Hour 9",
+        "text": [
+          "He was taken straight to the hybrid operating room. Through a groin incision the surgeon passed a balloon thrombectomy catheter through the stent and the popliteal artery and pulled out long, fresh clot. An angiogram on the table showed a tight narrowing just below the stent from tissue overgrowth; it was opened with a balloon and covered with a second stent. Flow returned to all three tibial arteries and the dorsalis pedis pulse became palpable. The leg had been without good flow for about 8 hours. Because the calf was soft at the end of the operation, the surgeon chose hourly checks of the leg rather than a fasciotomy at the same sitting. Heparin was restarted after surgery.",
+          "Five hours after the operation, the nurse calls you. The pain in his right shin and calf has kept climbing despite two doses of IV hydromorphone, and he cried out when she bent his toes downward to check them."
+        ],
+        "exam": {
+          "general": "Restless, in severe pain.",
+          "extremities": "Right foot warm and pink with a palpable dorsalis pedis pulse and strong Doppler signals. Front and outer side of the right shin swollen, tense and very tender; calf firm. Severe pain when the toes are passively flexed.",
+          "neuro": "Numbness in the web space between the right first and second toes. Weak toe extension on the right."
+        },
+        "vitals": {
+          "temp": 37.3,
+          "hr": 116,
+          "bp": "172/96"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (after surgery)",
+            "values": {
+              "na": 137,
+              "k": 5.3,
+              "cl": 104,
+              "hco3": 21,
+              "bun": 19,
+              "cr": 1.2,
+              "glu": 186,
+              "ca": 8.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.8,
+              "hgb": 12.9,
+              "hct": 39,
+              "plt": 212
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "ck": 7400,
+              "ptt": 72
+            }
+          }
+        ],
+        "findings": [
+          "iv-bag",
+          "heparin-drip",
+          "foley-catheter",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-compartment",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "compartment-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Emergency fasciotomy of all four calf compartments",
+          "correct": true,
+          "why": "After about 8 hours of ischemia, restored flow made the muscle swell inside the closed fascial compartments. Pain out of proportion, pain on passive stretch of the toes (which stretches the anterior compartment), a tense shin and numbness in the first web space (deep peroneal nerve) are classic. Muscle and nerve die within hours, so all four compartments are opened through two incisions without delay. Many surgeons open them at the first operation when ischemia has lasted more than about 6 hours."
+        },
+        {
+          "text": "CT angiography to look for stent re-occlusion",
+          "why": "A palpable pedal pulse and a warm, pink foot show the artery is open. Pulses usually stay present in compartment syndrome until very late, so a pulse does not rule it out."
+        },
+        {
+          "text": "Compartment pressure measurement before deciding",
+          "why": "Pressures help when the exam cannot be trusted (a sedated or unconscious patient) or the findings are unclear. His signs are classic. Waiting for numbers delays a decompression that has to happen within hours. When pressures are measured, a difference of 30 mm Hg or less between diastolic and compartment pressure supports fasciotomy."
+        },
+        {
+          "text": "Elevation of the leg above the heart and more opioid",
+          "harmful": true,
+          "why": "Raising the leg lowers the arterial pressure reaching the compartment and worsens perfusion; keep it at heart level. More opioid can hide the main warning sign while muscle and nerve die."
+        },
+        {
+          "text": "Venous duplex ultrasound to look for a clot",
+          "why": "A deep vein clot can make the calf swell, but it does not cause severe pain on passive toe movement, a hard anterior compartment and numbness in the first web space. He is also on full-dose heparin."
+        }
+      ],
+      "keyPoint": "After revascularizing a limb that was ischemic for hours, watch for compartment syndrome: pain out of proportion, pain on passive stretch, a tense compartment, numbness. Pulses may stay present. Treat with emergency fasciotomy; measure pressures only when the exam is unreliable or unclear. After more than about 6 hours of ischemia or a IIb limb, consider fasciotomy at the time of revascularization (ESVS 2020).",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 11",
+        "text": [
+          "In the operating room, needle pressures before the incisions were 54 mm Hg in the anterior compartment, 44 in the lateral, 36 in the deep posterior and 30 in the superficial posterior, with a diastolic blood pressure of 72 mm Hg. Two long incisions, one on the outer and one on the inner side of the leg, opened all four compartments. The muscle bulged out. The anterior compartment muscle was dusky at first but turned pink and contracted when touched with cautery, so none had to be removed. The wounds were left open under negative-pressure dressings.",
+          "His pain is much better afterward. At the bedside, the attending points out that most of the muscle swelling developed after blood flow returned, not while the artery was blocked, and adds that after this long an ischemia many surgeons open the compartments during the first operation."
+        ],
+        "exam": {
+          "general": "Comfortable at rest.",
+          "extremities": "Open fasciotomy wounds on both sides of the right lower leg under suction dressings. Right foot warm with a palpable dorsalis pedis pulse.",
+          "neuro": "Numbness in the right first web space unchanged; toe extension slightly stronger."
+        },
+        "vitals": {
+          "hr": 98,
+          "bp": "146/84"
+        },
+        "findings": [
+          "iv-bag",
+          "heparin-drip",
+          "foley-catheter",
+          "leg-dressing-right"
+        ]
+      }
+    },
+    {
+      "id": "q5-reperfusion",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "reperfusion-injury",
+      "ask": "Which of the following best explains the additional muscle injury that occurred after blood flow to his leg was restored?",
+      "options": [
+        {
+          "text": "Depletion of ATP during the hours without flow",
+          "why": "ATP loss is the injury of ischemia itself: the sodium-potassium pump fails and cells swell. It begins before reperfusion and does not explain a burst of new damage once oxygen returns."
+        },
+        {
+          "text": "Lactic acid from anaerobic glycolysis",
+          "why": "Lactate builds up during ischemia and is washed into the circulation when flow returns, which can lower the blood pH. It is not what damages cell membranes after oxygen comes back."
+        },
+        {
+          "text": "Microthrombi from heparin-induced thrombocytopenia",
+          "why": "HIT usually appears 5-10 days after heparin is started (earlier only with heparin exposure in the past 100 days) and causes a falling platelet count. He has been on heparin for hours, and his platelet count is normal."
+        },
+        {
+          "text": "Free radicals formed when oxygen returns to the tissue",
+          "correct": true,
+          "why": "During ischemia, ATP is broken down to hypoxanthine and xanthine dehydrogenase is converted to xanthine oxidase. When oxygen arrives, xanthine oxidase and newly recruited neutrophils generate superoxide and other reactive oxygen species that damage membranes. Calcium floods into injured cells, and the damaged capillaries leak fluid into the muscle. In a closed compartment this swelling causes compartment syndrome, and the injured cells release potassium, acid and myoglobin into the blood."
+        },
+        {
+          "text": "Fat globules released from the bone marrow",
+          "why": "Fat embolism follows long-bone fractures or orthopedic surgery and causes breathing difficulty, confusion and petechiae. He has no fracture."
+        }
+      ],
+      "keyPoint": "Reperfusion injury: returning oxygen produces free radicals (xanthine oxidase, neutrophils), with calcium overload and leaky capillaries. In a limb it causes compartment syndrome and releases potassium, acid and myoglobin.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "IV fluids were increased after the fasciotomy, but overnight his urine turned dark reddish-brown and the output fell to about 30 mL per hour. His plasma is not pink. The morning results are back."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 96,
+          "bp": "138/80"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 5.9,
+              "cl": 103,
+              "hco3": 19,
+              "bun": 27,
+              "cr": 1.8,
+              "glu": 174,
+              "ca": 7.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 5.6,
+              "ck": 38600,
+              "tbili": 0.7,
+              "haptoglobin": 140
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.1,
+              "hgb": 12.2,
+              "hct": 37,
+              "plt": 196
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark reddish-brown, clear",
+              "ua-sg": 1.022,
+              "ua-ph": 5.5,
+              "ua-protein": "1+",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Large (3+)",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Pigmented granular (muddy brown) casts"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 96. Left ventricular hypertrophy by voltage. T waves of normal height. QRS not widened."
+          }
+        ],
+        "findings": [
+          "iv-bag",
+          "heparin-drip",
+          "foley-catheter",
+          "leg-dressing-right"
+        ]
+      }
+    },
+    {
+      "id": "q6-dark-urine",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "rhabdomyolysis",
+      "ask": "Which of the following best explains his urinalysis findings?",
+      "options": [
+        {
+          "text": "Hemoglobin from red cells destroyed during surgery",
+          "why": "Hemolysis also makes the blood pad positive without red cells, but it lowers haptoglobin, raises indirect bilirubin and turns the plasma pink. His haptoglobin, bilirubin and plasma color are normal, and his CK is 38,600."
+        },
+        {
+          "text": "Myoglobin released from injured leg muscle",
+          "correct": true,
+          "why": "The blood pad of the dipstick detects heme, whether it comes from hemoglobin or myoglobin. Large blood with almost no red cells on microscopy means a heme pigment, and a CK of 38,600 points to muscle. Myoglobin is small (about 17 kDa) and barely bound in plasma, so it is filtered freely. In concentrated, acidic urine it forms casts that block tubules, and its heme iron injures tubular cells through free radicals and constricts renal vessels: his rising creatinine. Rhabdomyolysis also explains the high potassium and phosphate and the low calcium (calcium is deposited in damaged muscle)."
+        },
+        {
+          "text": "Red cells from trauma by the urinary catheter",
+          "why": "Bleeding from catheter trauma shows intact red cells on microscopy. His urine has 0-2 red cells per high-power field."
+        },
+        {
+          "text": "Bilirubin from breakdown of a wound hematoma",
+          "why": "Bilirubin darkens urine, but it reacts on the bilirubin pad, not the blood pad, and his serum bilirubin is normal."
+        },
+        {
+          "text": "Tubular injury from the CT contrast dye",
+          "why": "Contrast-associated kidney injury raises creatinine 24-72 hours after contrast, usually with a bland urine. It does not make the blood pad positive or raise the CK."
+        }
+      ],
+      "keyPoint": "Dipstick positive for blood with few or no red cells on microscopy means heme pigment. A very high CK with normal haptoglobin means myoglobin from rhabdomyolysis, which injures the tubules (pigment casts, heme toxicity, vasoconstriction).",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "Isotonic fluids were increased to keep his urine output around 200-300 mL per hour. His potassium peaked at 6.1 mEq/L that afternoon without ECG changes and came down with insulin plus dextrose and a potassium binder. CK peaked at 44,000 U/L on day 2 and then fell by about half each day. Creatinine peaked at 2.2 mg/dL on day 3 and was 1.1 by discharge. Metformin was held until his kidney function recovered.",
+          "The fasciotomy wounds were closed on day 6, the outer one with a skin graft. He went home on day 9 taking aspirin, clopidogrel, atorvastatin 80 mg, lisinopril and metformin, with varenicline and counseling to stop smoking.",
+          "At his vascular clinic visit 6 weeks later, the wounds have healed and he has not smoked since admission. The right leg feels normal, but he now gets a cramp in the left calf after about 2 blocks that goes away within minutes when he stands still. The left femoral pulse is normal and the left pedal pulses are faint. The vascular lab measured his ankle-brachial index this morning."
+        ],
+        "exam": {
+          "general": "Well, walking without help.",
+          "extremities": "Healed fasciotomy scars and skin graft on the right lower leg. Right dorsalis pedis pulse palpable. Left femoral pulse normal; left pedal pulses faint. Feet warm, no ulcers.",
+          "neuro": "Small patch of reduced sensation in the right first web space. Full strength."
+        },
+        "vitals": {
+          "temp": 36.7,
+          "hr": 74,
+          "bp": "134/80",
+          "rr": 14,
+          "spo2": 97
+        },
+        "labs": [
+          {
+            "title": "Lipid panel",
+            "values": {
+              "chol": 132,
+              "ldl": 66,
+              "hdl": 38,
+              "tg": 140
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 4.6,
+              "cr": 1
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "abi",
+            "result": "Brachial pressure 142 mm Hg (higher of the two arms). Right: ankle pressure 136 mm Hg, ABI 0.96. Left: ankle pressure 212 mm Hg, ABI 1.49; the cuff could not fully compress the left ankle arteries."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-high-abi",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "peripheral-artery-disease",
+      "ask": "Which of the following is the most appropriate next step in evaluating his left leg?",
+      "options": [
+        {
+          "text": "Reassurance that the left leg arteries are normal",
+          "why": "An ABI above 1.40 is not normal. It means the ankle arteries are stiffened by calcium in their wall (common with diabetes and kidney disease), so the cuff cannot squeeze them shut and the reading is falsely high. It neither confirms nor excludes PAD, and his symptoms and faint pulses suggest it."
+        },
+        {
+          "text": "Treadmill exercise ankle-brachial index",
+          "why": "Exercise testing is used when the resting ABI is normal or borderline (0.91-1.40) but the story suggests claudication; a drop in ankle pressure after walking confirms PAD. With arteries that will not compress, the ankle pressure is unreliable at rest and after exercise."
+        },
+        {
+          "text": "MRI of the lumbar spine",
+          "why": "Neurogenic claudication from spinal stenosis comes on with standing as well as walking and eases with sitting or bending forward, with normal pulses. His cramp comes on after a set distance, eases when he simply stands still, and his left pedal pulses are faint."
+        },
+        {
+          "text": "CT angiography of the leg arteries",
+          "why": "Anatomic imaging is for planning revascularization when symptoms still limit daily life despite exercise and medicines, or when the limb is threatened. The narrowing seen on his earlier CT does not by itself show how much it limits flow; the first step is a measurement that calcified arteries do not distort."
+        },
+        {
+          "text": "Toe pressures with a toe-brachial index",
+          "correct": true,
+          "why": "The small arteries of the toes rarely calcify, so toe pressures stay accurate when the ankle arteries cannot be compressed. A toe-brachial index of 0.70 or less confirms PAD."
+        }
+      ],
+      "keyPoint": "ABI: 0.90 or less = PAD; 0.91-0.99 borderline; 1.00-1.40 normal; above 1.40 = non-compressible (calcified) arteries, so measure a toe-brachial index (0.70 or less = PAD).",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 6",
+        "text": [
+          "The toe-brachial index confirms peripheral artery disease in the left leg.",
+          "The plan: a supervised walking program 3 times a week for 12 weeks; atorvastatin 80 mg continued (LDL down from 148 to 66 mg/dL); antiplatelet therapy continued as directed by the vascular team; no cigarettes; blood pressure and glucose kept at goal; and daily checks of both feet for sores. Revascularization of the left leg will be considered only if his walking is still limited after this."
+        ],
+        "tests": [
+          {
+            "id": "tbi",
+            "result": "Right great-toe pressure 102 mm Hg, toe-brachial index 0.72. Left great-toe pressure 64 mm Hg, toe-brachial index 0.45 (0.70 or less is abnormal)."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Holt to Dr. Okoye: a 70-year-old smoker who stopped clopidogrel 7 months after a femoral stent, thrombosis of the stent, heparin, a limb that became immediately threatened, the operation, compartment syndrome and fasciotomy, rhabdomyolysis, and his follow-up.",
+    "questions": [
+      {
+        "id": "p1-cilostazol",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "cilostazol",
+        "lead": "Suppose the walking program only helps a little.",
+        "ask": "After 3 months of supervised exercise he still has to stop after 3 blocks and asks for something more. The plan is to add cilostazol. Which of the following conditions must be excluded before it is started?",
+        "options": [
+          {
+            "text": "Type 2 diabetes mellitus",
+            "why": "Diabetes is common in people with PAD and does not affect whether cilostazol can be used."
+          },
+          {
+            "text": "Treated hypertension",
+            "why": "Hypertension is a reason to control cardiovascular risk more tightly, not a reason to avoid cilostazol."
+          },
+          {
+            "text": "Heart failure",
+            "correct": true,
+            "why": "Cilostazol inhibits phosphodiesterase 3, raising cAMP in platelets (less aggregation) and in arterial smooth muscle (vasodilation). Long-term oral PDE3 inhibitors such as oral milrinone increased deaths in advanced heart failure, so cilostazol carries a boxed warning against use in heart failure of any severity. It lengthens walking distance after about 12 weeks; headache, palpitations and diarrhea are common, and the dose is lowered with strong CYP3A4 or CYP2C19 inhibitors."
+          },
+          {
+            "text": "A previous femoral artery stent",
+            "why": "Cilostazol is often used after leg artery stents, and some trials suggest it lowers the rate of renarrowing. A stent is not a reason to avoid it."
+          },
+          {
+            "text": "Stage 2 chronic kidney disease",
+            "why": "Cilostazol is cleared mainly by the liver (CYP3A4). Mild kidney disease does not limit its use."
+          }
+        ],
+        "keyPoint": "Cilostazol (PDE3 inhibitor: antiplatelet and vasodilator) improves claudication distance after about 12 weeks; it is contraindicated in heart failure of any severity. Pentoxifylline is not recommended for claudication."
+      },
+      {
+        "id": "p2-cholesterol-emboli",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cholesterol-embolization-syndrome",
+        "lead": "Now a complication of catheter work in the aorta.",
+        "ask": "A 68-year-old man with peripheral artery disease had coronary angiography through the right femoral artery 3 weeks ago. He now has painful purple patches on several toes of both feet and a lacy, net-like purple rash on both thighs. Both feet are warm and the pedal pulses are easy to feel. Creatinine is 2.3 mg/dL (1.1 before the procedure), eosinophils are 9% and complement C3 is low. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Cholesterol crystal embolization",
+            "correct": true,
+            "why": "Wires and catheters in an atherosclerotic aorta can break off cholesterol crystals that shower into small arteries of the skin, kidneys and gut. Typical findings appear days to weeks later: blue or purple toes with pulses present, livedo reticularis, kidney injury that worsens in steps, eosinophilia and low complement. Biopsy shows needle-shaped clefts in small arteries. Treatment is supportive: statin, aspirin, blood pressure control, and avoiding further catheter procedures when possible."
+          },
+          {
+            "text": "Contrast-associated kidney injury",
+            "why": "Creatinine rises 24-72 hours after contrast and usually recovers within a week. It does not cause purple toes, livedo, eosinophilia or low complement."
+          },
+          {
+            "text": "Thrombosis at the femoral access site",
+            "why": "A clot at the puncture site gives one cold, pale, pulseless leg. His feet are warm, both are affected, and his pedal pulses are easy to feel."
+          },
+          {
+            "text": "Drug-induced acute interstitial nephritis",
+            "why": "This can cause kidney injury with eosinophilia and a rash, but the rash is a diffuse red eruption, not purple toes and livedo, and complement is normal."
+          },
+          {
+            "text": "Polyarteritis nodosa",
+            "why": "This vasculitis can cause livedo and kidney involvement, but it develops over months with fever, weight loss, neuropathy and abdominal pain. A sudden onset weeks after an arterial procedure points to emboli."
+          }
+        ],
+        "keyPoint": "Blue toes with palpable pulses, livedo reticularis and kidney injury days to weeks after an arterial catheter procedure, with eosinophilia and low complement: cholesterol embolization. Treatment is supportive."
+      },
+      {
+        "id": "p3-venous-ulcer",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "chronic-venous-insufficiency",
+        "lead": "Last one: the other leg ulcer you will see in clinic.",
+        "ask": "A 63-year-old woman who stands through long shifts in a hospital laundry has had an ulcer on her left leg for 2 months. It is shallow, with irregular edges and a moist red base, just above the inner ankle. The skin of the lower leg is brown, thickened and itchy, and both ankles swell by evening. Pedal pulses are easy to feel. Which of the following is the most likely cause of the ulcer?",
+        "options": [
+          {
+            "text": "Arterial insufficiency",
+            "why": "Arterial ulcers form on the toes, heel or outer ankle and over pressure points. They look punched out with a pale, dry base, are very painful (worse with the leg raised), and come with absent pulses and shiny, hairless skin."
+          },
+          {
+            "text": "Diabetic neuropathy",
+            "why": "Neuropathic ulcers form on weight-bearing parts of the sole, such as under the metatarsal heads, are painless and are often ringed by callus, in a foot that has lost protective sensation."
+          },
+          {
+            "text": "Pyoderma gangrenosum",
+            "why": "This ulcer enlarges quickly, is very painful and has a purple, undermined edge, often with inflammatory bowel disease or rheumatoid arthritis. It does not come with stasis skin changes."
+          },
+          {
+            "text": "Chronic venous insufficiency",
+            "correct": true,
+            "why": "Failed valves in the deep or perforating veins keep pressure high in the lower-leg veins. Red cells leak out and leave hemosiderin (brown staining), the skin thickens and scars (lipodermatosclerosis), and ulcers form in the gaiter area, classically above the inner ankle. Treatment is compression, leg elevation and wound care. Check the ABI first, because strong compression can harm a leg with poor arterial flow."
+          },
+          {
+            "text": "Squamous cell carcinoma",
+            "why": "A long-standing ulcer that heaps up, bleeds easily or stops healing can turn malignant and needs a biopsy. A 2-month shallow ulcer with typical stasis changes is venous."
+          }
+        ],
+        "keyPoint": "Venous ulcer: above the inner ankle, shallow and irregular, with edema and brown stasis skin, pulses present; treat with compression after checking the ABI. Arterial ulcer: toes, heel or outer ankle, punched out, painful, pulses absent."
+      }
+    ]
+  }
+}
