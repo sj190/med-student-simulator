@@ -288,6 +288,13 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   if (f.has('foley-catheter')) paintUrineBag(p);
   if (f.has('chest-tube')) paintChestDrain(p);
   if (f.has('nephrostomy-tube')) paintNephrostomyBag(p);
+  if (f.has('cane')) {
+    // a wooden walking cane leaning against the wall at the foot of the bed, crook handle at the top
+    line([[88, 92], [86, 76], [85, 62]], '#7a5230');
+    line([[89, 92], [87, 76], [86, 63]], '#5a3a20'); // shaded side
+    line([[85, 62], [84, 60], [82, 60], [81, 62]], '#7a5230');
+    px(88, 92, '#2b3440'); // rubber tip
+  }
 }
 
 /** fetal-monitor: a small monitor on a wheeled stand beside the bed, with a paper strip; the belt wires run to it. */

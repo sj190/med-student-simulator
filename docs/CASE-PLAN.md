@@ -104,7 +104,7 @@ Hair styles: short, long, bun, buzz.
 | psych-ocd-01 | obsessive-compulsive-disorder, obsessive-compulsive-personality-disorder | Contamination fears; cracked hands; ERP + SSRI | Mr. Benjamin Hartley, 24 M, #ffdbac, short #d8b45a | reviewed |
 | psych-adhd-01 | attention-deficit-hyperactivity-disorder, oppositional-defiant-disorder | School-age child; two settings; stimulants | Noah Patel, 9 M, #a8723f, short #141414 | reviewed |
 | psych-bulimia-01 | bulimia-nervosa | Purging with hypokalemia and alkalosis | Ms. Hannah Kessler, 20 F, #ffdbac, long #6b4a2f | reviewed |
-| psych-conversion-01 | conversion-disorder, somatic-symptom-disorder, factitious-disorder | Sudden leg weakness with inconsistent exam | Ms. Yesenia Flores, 32 F, #c68642, long #141414 | planned |
+| psych-conversion-01 | conversion-disorder, somatic-symptom-disorder, factitious-disorder | Sudden leg weakness with inconsistent exam | Ms. Yesenia Flores, 32 F, #c68642, long #141414 | reviewed |
 | psych-oud-01 | opioid-use-disorder, opioid-withdrawal, opioid-overdose | Withdrawal on the ward; buprenorphine; naloxone | Mr. Kyle Brandt, 31 M, #ffdbac, buzz #6b4a2f | reviewed |
 | psych-ptsd-01 | post-traumatic-stress-disorder, acute-stress-disorder | Symptoms months after an assault; trauma-focused therapy | Mr. Jerome Banks, 36 M, #8d5524, buzz #141414 | reviewed |
 | psych-adjustment-01 | adjustment-disorder, normal-grief, persistent-depressive-disorder | Low mood after a divorce | Mrs. Ana Sousa, 45 F, #e0ac69, long #6b4a2f | planned |

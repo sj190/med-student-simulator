@@ -1,0 +1,507 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-conversion-01",
+  "status": "draft",
+  "title": "Functional left leg weakness after a family emergency",
+  "rotation": "psych",
+  "guideline": "DSM-5-TR (American Psychiatric Association, 2022); consensus recommendations on physiotherapy for functional motor disorder (2015)",
+  "topics": [
+    {
+      "topicId": "conversion-disorder",
+      "name": "Functional neurological symptom disorder: positive bedside signs (Hoover sign, give-way weakness, non-anatomic sensory loss), DSM-5-TR criteria and a focused work-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "conversion-disorder",
+      "name": "Explaining a functional diagnosis without blame; symptoms improve with distraction; physical therapy plus CBT",
+      "level": "step2"
+    },
+    {
+      "topicId": "spinal-cord-lesion-localization",
+      "name": "Upper motor neuron signs and the Brown-Sequard pattern vs functional signs",
+      "level": "step1"
+    },
+    {
+      "topicId": "multiple-sclerosis",
+      "name": "MS as the main structural lookalike in a young woman with a first deficit: MRI of the brain and spine",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-stress-disorder",
+      "name": "Acute stress disorder vs a functional deficit after a traumatic event",
+      "level": "step2"
+    },
+    {
+      "topicId": "malingering",
+      "name": "Malingering (deliberate, for an external reward) vs functional disorder (not deliberate)",
+      "level": "step2"
+    },
+    {
+      "topicId": "illness-anxiety-disorder",
+      "name": "Illness anxiety disorder: fear of having a serious disease with few or no symptoms",
+      "level": "step2"
+    },
+    {
+      "topicId": "somatic-symptom-disorder",
+      "name": "Somatic symptom disorder: excessive thoughts and behavior about real symptoms; regular visits with one primary care physician",
+      "level": "step2"
+    },
+    {
+      "topicId": "factitious-disorder",
+      "name": "Factitious disorder imposed on self: secret insulin injection with high insulin and low C-peptide; internal motive",
+      "level": "step1"
+    },
+    {
+      "topicId": "insulinoma",
+      "name": "Insulinoma vs injected insulin: C-peptide separates endogenous from exogenous insulin",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Yesenia Flores",
+    "age": 32,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My left leg just stopped working yesterday morning. Did I have a stroke? I need to get back to my dad.",
+    "afterEncounter": "I walked to the window and back without the cane this morning. My dad keeps asking when I'm coming to see him."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "ED",
+    "text": [
+      "A 32-year-old woman is brought to the emergency department by her sister because she has not been able to walk on her left leg since yesterday morning. Two nights ago she found her 64-year-old father unresponsive on his kitchen floor and gave chest compressions until paramedics arrived. He was resuscitated and is now on a ventilator in the cardiac intensive care unit at another hospital. She stayed in the waiting room there until early morning, then went to her sister's home for a few hours of sleep. When she stood up from her sister's couch later that morning, her left leg buckled and she sat back down without falling. Since then the leg has felt heavy and numb, and she has needed someone on each side of her to move around. She waited a day to come in because she did not want to leave her father.",
+      "She has no back or neck pain, headache, change in vision, trouble speaking or swallowing, or arm symptoms, and her bladder and bowel control are normal. She has never had numbness, weakness or loss of vision before. She has had no recent illness, injury or travel. She runs a clothing alterations shop with her sister. She has a copper intrauterine device and takes no medications. She does not smoke, rarely drinks alcohol and does not use drugs. She has no psychiatric history."
+    ],
+    "exam": {
+      "general": "Lying on a stretcher, tearful when she talks about her father. Asks several times whether she has had a stroke.",
+      "cardio": "Regular rhythm. No murmurs.",
+      "msk": "No tenderness over the spine. The left hip, knee and ankle move fully and without pain when moved by the examiner. No leg swelling.",
+      "neuro": "Alert and oriented, speech normal. Cranial nerves normal. Full strength in both arms and the right leg. On formal testing of the left leg, each muscle group gives a brief burst of full strength and then suddenly collapses (give-way weakness). Tone normal in both legs. Reflexes 2+ and equal at the knees and ankles; plantar responses flexor on both sides. She reports reduced light touch and pinprick over the whole left leg, ending in a sharp line at the groin. Saddle sensation normal.",
+      "mental": "Anxious; describes her mood as 'scared.' Thought process logical. No hallucinations or delusions. Denies thoughts of harming herself."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 94,
+      "bp": "128/80",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 102
+        }
+      }
+    ],
+    "findings": [
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-positive-sign",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "You examine the left leg further. Which of the following findings would most strongly suggest a functional rather than a structural cause of her weakness?",
+      "options": [
+        {
+          "text": "Up-going great toe when the sole of the left foot is stroked",
+          "why": "An extensor plantar response (Babinski sign) means damage to the corticospinal tract in the brain or spinal cord. It is a sign of structural disease and would make a functional cause less likely."
+        },
+        {
+          "text": "Involuntary downward push of the left heel when she raises the right leg",
+          "correct": true,
+          "why": "This is a positive Hoover sign. When anyone lifts one leg against resistance, the other hip extends automatically to steady the pelvis. With your hand under her left heel, you feel strong pressure when she lifts her right leg, even though she cannot press the left heel down when asked. Automatic hip extension works while voluntary hip extension does not, which shows the motor pathway is intact. It is one of the most reliable bedside signs of functional weakness, although pain and the neglect of a parietal stroke can cause false results, so it is read alongside the rest of the exam."
+        },
+        {
+          "text": "Brisk left knee jerk with sustained clonus at the left ankle",
+          "why": "Hyperreflexia and sustained clonus are upper motor neuron signs. They point to a lesion of the brain or spinal cord, not to a functional disorder."
+        },
+        {
+          "text": "Loss of pain and temperature sensation in the right leg",
+          "why": "Weakness of one leg with loss of pain and temperature in the opposite leg is the Brown-Sequard pattern of a hemisected spinal cord, because the spinothalamic tract crosses within 1-2 segments of entry. That is an anatomic pattern of structural disease. Her loss of all sensations on the weak side, ending at the groin, does not follow any tract."
+        },
+        {
+          "text": "Calm, unconcerned attitude toward the weakness of her leg",
+          "why": "This 'belle indifference' was once thought typical of conversion disorder, but it is unreliable: it is seen in neurologic disease and is absent in many people with functional symptoms. She is clearly distressed, and it would not help either way."
+        }
+      ],
+      "keyPoint": "Functional weakness is diagnosed from positive signs: a Hoover sign (hip extension returns when the other hip flexes against resistance) and give-way weakness, with normal tone, reflexes and plantar responses. 'Belle indifference' does not help.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "ED",
+        "text": [
+          "You feel firm pressure under her left heel each time she lifts her right leg against your hand, yet she cannot push the heel down when you ask her to. When she tries to walk between two nurses, she drags the left leg behind her with the foot turned outward and the toes brushing the floor, rather than swinging it out to the side."
+        ],
+        "exam": {
+          "neuro": "Hoover sign positive on the left. Give-way weakness of every left leg muscle group. Tone, reflexes and plantar responses normal. Reduced sensation over the whole left leg, ending at the groin. Drags the left leg when walking, foot turned outward."
+        }
+      }
+    },
+    {
+      "id": "q2-focused-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "The resident agrees that the examination points toward a functional disorder but notes that this is her first neurologic symptom. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Electromyography and nerve conduction studies of the left leg",
+          "why": "These study peripheral nerves, nerve roots and muscle. Her normal reflexes and tone do not suggest a peripheral problem, and signs of denervation take 2-3 weeks to appear, so the study would be uninformative this early."
+        },
+        {
+          "text": "Lumbar puncture with cerebrospinal fluid analysis",
+          "why": "Cerebrospinal fluid findings such as oligoclonal bands support multiple sclerosis once imaging shows lesions. A lumbar puncture is invasive and is not the first test for a new leg deficit."
+        },
+        {
+          "text": "Noncontrast CT of the head",
+          "why": "CT is used to rule out bleeding when a stroke may be treated with thrombolysis. Her weakness began more than 24 hours ago, and CT misses small infarcts and demyelination and cannot show the spinal cord."
+        },
+        {
+          "text": "MRI of the brain and spine",
+          "correct": true,
+          "why": "Weakness of one leg can come from the brain (the leg area of the motor cortex, supplied by the anterior cerebral artery) or the spinal cord (demyelination, inflammation or compression). Multiple sclerosis is common in women her age, and functional and structural disorders can occur together. Upper motor neuron signs can also take days to appear after an acute lesion. The positive signs make the diagnosis; a focused MRI of the brain and cervical and thoracic spine is a reasonable, limited check that nothing structural is also present."
+        },
+        {
+          "text": "Discharge home with reassurance that her leg is healthy",
+          "why": "She cannot walk safely, this is a first neurologic deficit, and she has not been given a diagnosis or a treatment plan. Telling her that her leg is healthy also suggests her symptom is not real."
+        }
+      ],
+      "keyPoint": "Functional neurological disorder is a positive diagnosis, but a first deficit still deserves a focused work-up (here MRI of the brain and spine) because structural disease can coexist. Stop testing once it is excluded.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 3",
+        "text": [
+          "A urine pregnancy test was negative before contrast was given. The MRI and blood tests are back."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.7,
+              "glu": 98,
+              "ca": 9.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.2,
+              "hgb": 13.1,
+              "hct": 39,
+              "mcv": 88,
+              "plt": 245
+            }
+          },
+          {
+            "title": "Other tests",
+            "values": {
+              "ck": 92,
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "MRI brain with and without contrast: normal. No white matter lesions, stroke, mass or abnormal enhancement."
+          },
+          {
+            "id": "mri-spine",
+            "result": "MRI cervical and thoracic spine with and without contrast: spinal cord normal in size and signal, with no lesion or abnormal enhancement. No disc herniation or cord compression."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Functional neurological symptom disorder",
+          "correct": true,
+          "why": "Also called conversion disorder. DSM-5-TR criteria are met: a symptom of altered voluntary motor or sensory function; examination findings that are incompatible with recognized neurologic disease (Hoover sign, give-way weakness, sensory loss ending at the groin); no better explanation by another disorder; and distress or impairment, or a need for medical evaluation. A stressor such as her father's cardiac arrest is common and can be recorded as a specifier, but it is not required. DSM-5-TR does not require proving that the symptom is not feigned, since that cannot be judged reliably; still, the symptom is not produced on purpose, and evidence of feigning points instead to factitious disorder or malingering."
+        },
+        {
+          "text": "Relapsing-remitting multiple sclerosis",
+          "why": "Multiple sclerosis needs lesions in the brain or spinal cord separated in space and time. Her MRI of the brain and spine is normal, and an acute relapse causing this much weakness would usually show lesions on imaging."
+        },
+        {
+          "text": "Acute stress disorder",
+          "why": "Acute stress disorder follows a traumatic event, lasts from 3 days to 1 month, and causes intrusive memories, avoidance, poor sleep, hypervigilance and dissociation, not a focal motor deficit. She did witness her father's arrest, so it is worth watching for at follow-up."
+        },
+        {
+          "text": "Somatic symptom disorder",
+          "why": "Somatic symptom disorder is defined by distressing symptoms with excessive thoughts, feelings or behaviors about them, usually lasting more than 6 months. When the symptom is a motor or sensory deficit that does not fit neurologic disease, functional neurological symptom disorder is the more specific diagnosis."
+        },
+        {
+          "text": "Malingering",
+          "why": "Malingering is the deliberate faking of symptoms for an external reward such as money, time off work, drugs or avoiding legal trouble. She has nothing to gain and wants to be with her father. A positive Hoover sign shows the pathway is intact, not that she is lying."
+        }
+      ],
+      "keyPoint": "Functional neurological symptom disorder: a motor or sensory symptom with exam findings incompatible with neurologic disease, causing distress or impairment. DSM-5-TR does not require proving it is not feigned, and a recent stressor is common but not required.",
+      "reveal": {
+        "text": [
+          "The neurology team agrees, and she is admitted to the neurology ward because she cannot walk safely at home. You go to explain the results. Before you can begin, she asks: \"The scans are normal? Then why can't I move my leg? Do you think I'm making this up?\""
+        ]
+      }
+    },
+    {
+      "id": "q4-explaining",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "Which of the following is the most appropriate response?",
+      "options": [
+        {
+          "text": "Tell her the scans are normal, so the leg will recover on its own",
+          "why": "Leading with normal results leaves her hearing that nothing is wrong, which does not match what she feels. It gives her no name for the problem and no plan, and recovery is more likely with treatment than with waiting."
+        },
+        {
+          "text": "Tell her the weakness comes from stress and is all in her mind",
+          "why": "This makes her feel disbelieved and implies the weakness is under her control. Stress can contribute, but it is not the whole explanation, and patients who feel dismissed are less likely to accept the diagnosis or engage in treatment."
+        },
+        {
+          "text": "Name the condition, show her the Hoover sign, and explain it can improve",
+          "correct": true,
+          "why": "Give the diagnosis a name (functional neurological disorder) and say that it is common, real and not imagined or faked. Explain that the problem is in how the brain sends signals to the leg, not damage to the nerves themselves; a computer with a software problem rather than broken hardware is a common comparison. Showing her that her leg pushed down strongly during the Hoover test gives evidence that the pathway works and a reason to expect recovery. Patients who understand and accept the diagnosis do better."
+        },
+        {
+          "text": "Order EEG and nerve conduction studies so that nothing is missed",
+          "why": "Once the diagnosis is made on positive signs and structural disease has been excluded, more tests reinforce the belief that something is being missed and delay treatment. Neither test fits her symptom: an EEG looks for seizures, and nerve studies look for peripheral nerve disease."
+        },
+        {
+          "text": "Hold off on naming a diagnosis until psychiatry has seen her",
+          "why": "The diagnosis is made from the neurologic examination and should be explained now by the team that made it. Leaving her without an answer increases her fear and suggests the problem is not neurologic. A psychiatrist or psychologist can join her care later."
+        }
+      ],
+      "keyPoint": "Explain a functional disorder openly: name it, say it is real, common and not imagined, show her the positive signs, and describe it as a problem of nervous system function that can improve.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Yesterday she asked you to show her the leg test again and said it helped to know her leg 'still works somewhere.' Her IV was removed overnight.",
+          "On rounds, the night nurse reports that at 3 AM she saw Ms. Flores, half asleep, take several steps from the bed to the bathroom without dragging her leg. When Ms. Flores noticed the nurse, she reached for the wall and the leg buckled again. The resident asks whether this means she is faking."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "122/76"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-distraction",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "Which of the following is the most accurate interpretation of the nurse's observation?",
+      "options": [
+        {
+          "text": "It shows she is consciously faking the weakness for a reward",
+          "why": "Faking for a reward is malingering, which needs both deliberate deception and an external incentive. She has nothing to gain, and movement that varies with attention is expected in a functional disorder."
+        },
+        {
+          "text": "It suggests myasthenia gravis, so acetylcholine receptor antibodies are needed",
+          "why": "Myasthenia causes weakness that worsens with repeated use and improves with rest, often with drooping eyelids or double vision. It does not explain a positive Hoover sign or strength that returns with distraction."
+        },
+        {
+          "text": "It shows she wants the sick role, which points to factitious disorder",
+          "why": "Factitious disorder means deliberately faking or causing illness, with hidden deception, to be seen as ill. Nothing here suggests deception: she wants to get better and leave to see her father."
+        },
+        {
+          "text": "It means the weakness has resolved, so she can go home without follow-up",
+          "why": "The weakness returns whenever she attends to the leg, so she still cannot walk reliably. She needs treatment, not discharge without a plan."
+        },
+        {
+          "text": "It is typical of a functional disorder, which improves with distraction",
+          "correct": true,
+          "why": "In functional disorders, movements that run automatically (walking while half asleep, or the hip extension of the Hoover sign) work better than movements she concentrates on; focusing on the leg makes it worse. This is the same principle as the Hoover sign, supports the diagnosis and does not show intent. Shared with her kindly, it is encouraging evidence that the leg can recover, not an accusation."
+        }
+      ],
+      "keyPoint": "Functional symptoms improve with distraction and worsen with attention. This is part of the disorder and does not mean the patient is faking; feigning (malingering, factitious disorder) requires deliberate deception.",
+      "reveal": {
+        "text": [
+          "The team explains this to the nurse. On rounds, the attending asks you to propose a treatment plan."
+        ]
+      }
+    },
+    {
+      "id": "q6-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "conversion-disorder",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "High-dose intravenous methylprednisolone for 3 days",
+          "harmful": true,
+          "why": "This treats a multiple sclerosis relapse, and her MRI shows no demyelination. Steroids can cause high glucose, insomnia and mood changes, and treating a disease she does not have reinforces the belief that her nerves are damaged."
+        },
+        {
+          "text": "Physical therapy for functional symptoms plus cognitive behavioral therapy",
+          "correct": true,
+          "why": "Physical therapy designed for functional disorders retrains movement by using automatic movement and distraction and builds up walking step by step, avoiding aids where possible or weaning them quickly. Cognitive behavioral therapy helps with fear of symptoms, avoidance and the stress around her father's illness. Starting early matters: a sudden onset, a short duration, a clear trigger and acceptance of the diagnosis all predict a good outcome."
+        },
+        {
+          "text": "Bed rest with a wheelchair until her strength returns on its own",
+          "why": "Immobility causes deconditioning and raises the risk of blood clots, and it lets the abnormal movement pattern become a habit. Functional weakness improves with active, graded practice, not rest."
+        },
+        {
+          "text": "Scheduled lorazepam three times daily for her anxiety",
+          "why": "Regular benzodiazepines cause sedation, falls and dependence, and they can blunt the learning that therapy depends on. They do not treat functional weakness."
+        },
+        {
+          "text": "Sertraline alone, without physical or psychological therapy",
+          "why": "An SSRI is used when depression or an anxiety disorder coexists, which she does not have at present. It is not the core treatment for functional weakness and would not replace rehabilitation."
+        }
+      ],
+      "keyPoint": "Treat functional motor symptoms early with physical therapy designed for functional disorders plus psychotherapy such as CBT. Avoid immobilization, benzodiazepines and treatment for diseases the patient does not have.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "She has had physical therapy twice a day and now walks the length of the ward with a cane and a near-normal step. Her father came off the ventilator yesterday and is talking. She uses the cane for now; her therapist plans to wean it over the next few weeks. She is discharged with outpatient physical therapy, a referral to a psychologist for cognitive behavioral therapy, and a neurology follow-up visit in 6 weeks. The team gives her a written summary of the diagnosis to share with her family and her own doctor.",
+          "Her outpatient team will also screen her for depression and for acute stress symptoms after her father's arrest, since both are common alongside functional disorders and would need their own treatment."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "118/74"
+        },
+        "exam": {
+          "neuro": "Left leg strength 4+/5 with occasional give-way. Walks with a cane with a slight drag of the left foot. Tone, reflexes and plantar responses normal.",
+          "mental": "Calm and hopeful. Mood 'better.' Sleeping 6-7 hours a night."
+        },
+        "findings": [
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Flores to Dr. Hale: sudden left leg weakness the morning after she gave CPR to her father, the Hoover sign and give-way weakness, the normal MRI of the brain and spine, how the diagnosis was explained, and her recovery with physical therapy and CBT.",
+    "questions": [
+      {
+        "id": "p1-illness-anxiety",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "illness-anxiety-disorder",
+        "lead": "Good. Now some patients who can look like her at first.",
+        "ask": "A 41-year-old bus mechanic has been convinced for 14 months that he has amyotrophic lateral sclerosis, ever since a neighbor was diagnosed with it. He has no weakness, cramps or trouble swallowing. Every evening he tests his grip with a hand-held strength meter and reads patient forums for hours. A neurologic examination and nerve studies last year were normal; he felt relieved for a few days before the fear returned. He agrees he might be wrong but cannot stop worrying. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Somatic symptom disorder",
+            "why": "Somatic symptom disorder centers on real, distressing physical symptoms. He has no symptoms; his distress is about the idea of having a disease."
+          },
+          {
+            "text": "Delusional disorder, somatic type",
+            "why": "A delusion is a fixed false belief that does not shift with evidence. He accepts that he might be wrong, so his belief is not delusional."
+          },
+          {
+            "text": "Illness anxiety disorder",
+            "correct": true,
+            "why": "Illness anxiety disorder is a preoccupation with having or getting a serious illness for at least 6 months, with no or only mild physical symptoms and a high level of health anxiety. People either check repeatedly and seek care, as he does, or avoid doctors. Reassurance helps only briefly. Treatment is CBT with regular scheduled visits to one physician; an SSRI can help."
+          },
+          {
+            "text": "Functional neurological symptom disorder",
+            "why": "This needs a motor or sensory symptom that does not fit neurologic disease. He has no neurologic symptom, only fear of one."
+          },
+          {
+            "text": "Generalized anxiety disorder",
+            "why": "Generalized anxiety disorder is worry about many everyday matters, such as work, money and family, for at least 6 months. His worry is fixed on one illness."
+          }
+        ],
+        "keyPoint": "Illness anxiety disorder = fear of having a serious disease with few or no symptoms, for 6 months or more. Somatic symptom disorder = real, distressing symptoms with excessive thoughts and behavior about them."
+      },
+      {
+        "id": "p2-somatic-symptom",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "somatic-symptom-disorder",
+        "lead": "Next, a patient you will meet in clinic.",
+        "ask": "A 47-year-old hotel night auditor has had 3 years of back, abdominal and joint pain that moves from place to place, with fatigue. She thinks about her symptoms most of the day, has missed many shifts and has seen 6 specialists. Two abdominal CT scans, an upper endoscopy, a colonoscopy and rheumatologic blood tests were normal. She believes a serious illness is being missed. Her examination today is normal. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Refer her to another specialist for a second opinion",
+            "why": "Each new specialist adds tests and fragments her care, and it reinforces the idea that a hidden disease is waiting to be found."
+          },
+          {
+            "text": "Repeat the CT scan of the abdomen and pelvis",
+            "why": "Nothing has changed to justify a third scan. Repeat imaging adds radiation and tends to find harmless incidental findings that lead to more procedures."
+          },
+          {
+            "text": "Start oxycodone for her chronic pain",
+            "harmful": true,
+            "why": "Opioids do not help the pain of somatic symptom disorder and carry a real risk of dependence and overdose. Adding more pain treatments is not the answer."
+          },
+          {
+            "text": "Schedule regular visits with one primary care physician",
+            "correct": true,
+            "why": "Somatic symptom disorder means real, distressing symptoms with excessive thoughts, worry or behavior about them for more than 6 months. Care works best with one physician who sees her at brief, regularly scheduled visits rather than only when a new symptom appears, examines her each time, acknowledges that the symptoms are real, tests only for new objective findings and focuses on function and coping. CBT helps, and coexisting depression or anxiety is treated."
+          },
+          {
+            "text": "Tell her the symptoms are imagined and end follow-up",
+            "why": "Her symptoms are real to her. Dismissing her breaks the relationship that treatment depends on, and she would likely seek more tests elsewhere."
+          }
+        ],
+        "keyPoint": "Somatic symptom disorder: one primary care physician, regular scheduled visits, acknowledge the symptoms, test only for new objective findings, and add CBT. Avoid repeated testing, extra specialists and opioids."
+      },
+      {
+        "id": "p3-factitious",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "factitious-disorder",
+        "lead": "Last one, about a patient whose findings are measurable.",
+        "ask": "A 29-year-old pharmacy technician has had three episodes of sweating, shakiness and confusion at work in 2 months. She does not have diabetes and takes no medications. During the latest episode, her glucose was 36 mg/dL, serum insulin 52 uIU/mL (high for that glucose), C-peptide 0.2 ng/mL (low) and a sulfonylurea screen was negative. She has no pending legal claim or disability application. She asks to stay in the hospital for more testing. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Factitious disorder",
+            "correct": true,
+            "why": "High insulin with low C-peptide means injected insulin. C-peptide is cut from proinsulin in the beta cell and released in equal amounts with the body's own insulin; injected insulin contains none and suppresses the patient's own release. She is deliberately causing the illness with hidden deception, and with no external reward the motive is internal: to be seen and cared for as ill. Health care workers are overrepresented. Management is a non-punitive, supportive discussion, one coordinating physician, avoiding unneeded procedures, and psychiatric care."
+          },
+          {
+            "text": "Insulinoma",
+            "why": "An insulinoma makes the body's own insulin, so C-peptide and proinsulin rise along with insulin. Her C-peptide is low."
+          },
+          {
+            "text": "Malingering",
+            "why": "Malingering is also deliberate, but it is done for an external reward such as money, time off, drugs or avoiding legal trouble. She has nothing of that kind to gain."
+          },
+          {
+            "text": "Sulfonylurea ingestion",
+            "why": "Sulfonylureas make the beta cells release insulin, so C-peptide would be high, and her screen is negative."
+          },
+          {
+            "text": "Functional neurological symptom disorder",
+            "why": "Functional symptoms are not produced on purpose and are limited to motor or sensory changes. They cannot lower blood glucose or raise serum insulin."
+          }
+        ],
+        "keyPoint": "Low glucose with high insulin and low C-peptide = injected insulin. Deliberate deception for an internal motive (to be seen as ill) = factitious disorder; for an external reward = malingering; not deliberate = functional or somatic symptom disorders."
+      }
+    ]
+  }
+}
