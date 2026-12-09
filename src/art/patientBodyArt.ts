@@ -415,6 +415,23 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     rect(l.x + l.w - 1, 70, 2, 6, castShade);
     rect(r.x + r.w + 1, 74, l.x - r.x - r.w - 2, 2, '#c9b98e'); // wooden bar between the legs
   }
+  if (f.has('necrotizing-leg-left')) {
+    // the patient's left shin dusky purple-gray with a few dark fluid-filled blisters (late necrotizing infection)
+    const { x, w } = legs[1];
+    const dusky = blend(t.skin, '#6e5a78', 0.5);
+    rect(x, 74, w, 9, dusky);
+    rect(x + w - 2, 74, 2, 9, shade(dusky, -0.2));
+    for (const [bx, by] of [[1, 76], [4, 79], [2, 81]]) {
+      rect(x + bx, by, 2, 2, '#5a3a4a');
+      px(x + bx, by, '#8a6a7a'); // shine on the blister
+    }
+  }
+  if (f.has('leg-dressing-left')) {
+    // bulky gauze dressing wrapped around the patient's left lower leg (after surgery)
+    const { x, w } = legs[1];
+    rect(x - 1, 72, w + 2, 11, WHITE);
+    for (let y = 74; y < 83; y += 2) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
+  }
   if (f.has('leg-dressing-right')) {
     // gauze wrapped around the patient's right shin (fasciotomy or wound dressing)
     const { x, w } = legs[0];
@@ -1429,6 +1446,22 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 3, 61, blend(t.fingertips, '#c07a9a', 0.35));
       p.px(x + 5, 62, t.skinShade);
       p.px(x, 62, t.skinShade);
+    }
+    if (f.has('limb-chorea')) {
+      // brief irregular movements: fingers flicked out from one hand, the other turned at the wrist, faint motion marks
+      const motion = 'rgba(60,72,84,0.5)';
+      if (x === 60) {
+        p.px(x + 6, 57, t.skin); // finger flicked outward
+        p.px(x + 7, 56, t.fingertips);
+        p.px(x + 2, 57, t.skin); // splayed finger
+        p.line([[x + 8, 59], [x + 9, 57]], motion);
+        p.line([[x + 8, 62], [x + 10, 61]], motion);
+      } else {
+        p.rect(x - 1, 59, 1, 2, t.skin); // hand turned outward at the wrist
+        p.px(x - 1, 61, t.fingertips);
+        p.line([[x - 3, 57], [x - 4, 59]], motion);
+        p.line([[x - 3, 61], [x - 4, 63]], motion);
+      }
     }
     if (x === 26 && f.has('knuckle-calluses')) {
       // patient's right hand: thick pale calluses and small dark scars over the knuckles

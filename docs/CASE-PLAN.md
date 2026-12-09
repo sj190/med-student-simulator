@@ -56,7 +56,7 @@ Hair styles: short, long, bun, buzz.
 | surg-volvulus-01 | sigmoid-volvulus | Elderly nursing-home patient; endoscopic detorsion | Mr. Edwin Pryor, 83 M, #e0ac69, short #e8e8e8 | reviewed |
 | surg-mesenteric-01 | acute-mesenteric-ischemia, atrial-fibrillation | Pain out of proportion in AF; lactate; CT angiography | Mrs. Irene Vasquez, 77 F, #e0ac69, bun #9a9a9a | reviewed |
 | surg-limb-ischemia-01 | acute-limb-ischemia, compartment-syndrome, peripheral-artery-disease | Embolic limb ischemia; heparin; reperfusion compartment syndrome | Mr. Raymond Holt, 70 M, #f1c27d, short #9a9a9a | reviewed |
-| surg-nec-fasc-01 | necrotizing-fasciitis, diabetic-foot-infection | Pain out of proportion; crepitus; urgent debridement | Mr. Curtis Bowman, 55 M, #8d5524, buzz #141414 | planned |
+| surg-nec-fasc-01 | necrotizing-fasciitis, diabetic-foot-infection | Pain out of proportion; crepitus; urgent debridement | Mr. Curtis Bowman, 55 M, #8d5524, buzz #141414 | reviewed |
 | surg-burns-01 | thermal-burns, carbon-monoxide-poisoning | House fire: airway, burn size, fluids, CO | Ms. Teresa Quintero, 42 F, #c68642, long #141414 | reviewed |
 | surg-clabsi-01 | central-line-associated-bloodstream-infection | Post-op fever on day 5 with a central line; post-op fever by day | Mr. Gerald Fitzgerald, 62 M, #ffdbac, short #6b4a2f | planned |
 | surg-septic-arthritis-01 | septic-arthritis, osteomyelitis | Hot swollen knee; arthrocentesis; washout | Mr. Omar Siddiqui, 45 M, #a8723f, short #141414 | planned |

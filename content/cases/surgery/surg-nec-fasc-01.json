@@ -1,0 +1,736 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-nec-fasc-01",
+  "status": "draft",
+  "title": "Necrotizing fasciitis of the leg after a boot blister in a man with diabetes",
+  "rotation": "surgery",
+  "guideline": "IDSA practice guidelines for skin and soft tissue infections (2014); Surviving Sepsis Campaign guidelines (2021); IWGDF/IDSA guideline on diabetes-related foot infections (2023); ADA Standards of Care in Diabetes, diabetes care in the hospital (2025)",
+  "topics": [
+    {
+      "topicId": "necrotizing-fasciitis",
+      "name": "Early signs: pain out of proportion, swelling and tenderness beyond the redness, sepsis; late signs: bullae, dusky skin, crepitus, numb skin",
+      "level": "step2"
+    },
+    {
+      "topicId": "necrotizing-fasciitis",
+      "name": "Clinical diagnosis confirmed by surgical exploration; LRINEC, x-ray and MRI must not delay surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "necrotizing-fasciitis",
+      "name": "Empiric vancomycin + piperacillin-tazobactam + clindamycin; type I polymicrobial vs type II group A strep; Vibrio vulnificus",
+      "level": "step2"
+    },
+    {
+      "topicId": "necrotizing-fasciitis",
+      "name": "Repeat debridement within 24 hours and whenever the infection spreads; limb-sparing debridement before amputation",
+      "level": "step2"
+    },
+    {
+      "topicId": "necrotizing-fasciitis",
+      "name": "Clindamycin: 50S protein synthesis inhibitor that stops toxin production; streptococcal superantigens; inoculum (Eagle) effect",
+      "level": "step1"
+    },
+    {
+      "topicId": "septic-shock",
+      "name": "Septic shock: 30 mL/kg fluids, norepinephrine for MAP 65, hydrocortisone only for refractory shock; source control without delay",
+      "level": "step2"
+    },
+    {
+      "topicId": "type-2-diabetes-mellitus",
+      "name": "Inpatient hyperglycemia: target 140-180 mg/dL, basal plus mealtime insulin, no sliding scale alone",
+      "level": "step2"
+    },
+    {
+      "topicId": "cellulitis",
+      "name": "Nonpurulent cellulitis vs necrotizing infection; oral cephalexin for mild cellulitis",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-foot-infection",
+      "name": "Diabetic foot osteomyelitis: probe-to-bone, ESR, x-ray, MRI, bone biopsy; offloading; ABI falsely high from calcified arteries",
+      "level": "step2"
+    },
+    {
+      "topicId": "testicular-blood-supply",
+      "name": "Fournier gangrene: spread along Colles, dartos and Scarpa fascia; testes spared by their aortic blood supply",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Curtis Bowman",
+    "age": 55,
+    "sex": "M",
+    "weightKg": 102,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "I can't even let the sheet touch this leg. It started with a blister from my new work boots.",
+    "afterEncounter": "Thank you for moving so fast. From now on I'm checking my feet every night."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 55-year-old man is brought to the emergency department by his wife because of severe pain in his left lower leg. He is a letter carrier who walks a 9-mile route. Five days ago he started wearing new work boots, and 4 days ago he found a blister on the top of his left foot, which he opened with a needle and covered with a bandage. Yesterday afternoon his left shin began to ache. Overnight the pain became so severe that he could not sleep or put weight on the leg, and by this morning the leg was swollen up to the knee. He has had shaking chills since last night.",
+      "He has had type 2 diabetes for 11 years and takes metformin and glipizide, but he often misses doses and stopped checking his glucose last year. He also takes lisinopril for hypertension. He drinks alcohol rarely and has no liver disease. He has not been in the ocean or handled raw seafood."
+    ],
+    "exam": {
+      "general": "Sweating and in severe distress. He holds his left leg completely still and rates the pain 10 out of 10.",
+      "cardio": "Tachycardic, regular rhythm. Capillary refill 3 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "skin": "Top of the left foot: a 2 cm raw base where the blister was, with a small amount of thin gray-brown drainage. Redness spreads from the foot to the middle of the shin. No blisters on the surrounding skin. No crepitus.",
+      "extremities": "The whole left lower leg is swollen to the knee, tense and shiny, and the firm swelling extends well past the redness. He is extremely tender even 10 cm above the red edge. Left foot pulses cannot be felt through the swelling but are present on Doppler. Right leg normal with palpable pulses.",
+      "neuro": "Alert and oriented. Reduced monofilament sensation over the forefoot of both feet."
+    },
+    "vitals": {
+      "temp": 38.6,
+      "hr": 118,
+      "bp": "102/62",
+      "rr": 22,
+      "spo2": 97,
+      "weight": 102
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 334
+        }
+      }
+    ],
+    "findings": [
+      "cellulitis-leg-left",
+      "leg-swelling-left",
+      "diaphoresis",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "necrotizing-fasciitis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Nonpurulent cellulitis of the left leg",
+          "why": "In cellulitis the tenderness matches the redness and stops at its edge, and patients are rarely this sick this fast. Severe pain far beyond the red skin, firm swelling past the red edge and a borderline blood pressure point to infection deep in the fascia. Early necrotizing fasciitis often looks like cellulitis on the surface; that is the trap."
+        },
+        {
+          "text": "Deep vein thrombosis of the left leg",
+          "why": "A clot can make the calf swollen, warm and a little red, but it does not cause shaking chills, a fever of 38.6 C, sepsis and severe pain spreading from a skin wound within a day."
+        },
+        {
+          "text": "Necrotizing fasciitis of the left leg",
+          "correct": true,
+          "why": "A break in the skin in a man with poorly controlled diabetes, then within a day pain out of proportion to the skin findings, tense swelling and tenderness beyond the redness, and signs of sepsis (fever, heart rate 118, borderline blood pressure). The infection spreads along the fascia under skin that still looks only mildly abnormal, so the skin understates the damage. His neuropathy makes the severe pain even more telling. Blisters, gray or purple skin, crepitus and numb skin are later signs; waiting for them costs tissue and lives."
+        },
+        {
+          "text": "Acute compartment syndrome of the left leg",
+          "why": "Compartment syndrome also causes pain out of proportion and a tense leg, but it follows a fracture, a crush injury or restored blood flow after ischemia. It does not explain fever, spreading redness from a skin wound and sepsis. Severe soft-tissue infection can raise compartment pressures, but the primary problem here is the infection."
+        },
+        {
+          "text": "Osteomyelitis of the bones of the left foot",
+          "why": "Diabetic foot osteomyelitis usually develops over weeks under a chronic ulcer, often over a pressure point. A 4-day-old blister on the top of the foot has not reached bone, and bone infection does not cause pain and swelling racing up the shin within hours."
+        }
+      ],
+      "keyPoint": "Suspect necrotizing fasciitis when a skin infection comes with pain out of proportion to the skin findings, tense swelling or tenderness beyond the redness, rapid spread or sepsis. Bullae, dusky skin, crepitus and numb skin are late signs.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "A point-of-care lactate is 3.4 mmol/L. Blood cultures were drawn, and a 30 mL/kg bolus of balanced crystalloid (about 3 L) was started. The rest of the first results are back."
+        ],
+        "vitals": {
+          "hr": 116,
+          "bp": "100/60"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 17.6,
+              "hgb": 14.2,
+              "hct": 42,
+              "mcv": 86,
+              "plt": 188,
+              "neut": 84,
+              "bands": 11,
+              "lymph": 4,
+              "mono": 1,
+              "eos": 0
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 4.6,
+              "cl": 98,
+              "hco3": 19,
+              "bun": 32,
+              "cr": 1.5,
+              "glu": 318,
+              "ca": 8.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 3.4,
+              "crp": 13.2,
+              "ck": 420,
+              "a1c": 10.6
+            }
+          }
+        ],
+        "findings": [
+          "cellulitis-leg-left",
+          "leg-swelling-left",
+          "diaphoresis",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-empiric-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "necrotizing-fasciitis",
+      "ask": "Which of the following is the most appropriate empiric antibiotic regimen to give now?",
+      "options": [
+        {
+          "text": "Intravenous cefazolin alone",
+          "why": "Cefazolin suits uncomplicated cellulitis from streptococci or methicillin-sensitive Staphylococcus aureus. It misses MRSA, many gram-negative rods and the anaerobes common in necrotizing infection in diabetes, and it does nothing to stop toxin production."
+        },
+        {
+          "text": "IV vancomycin, piperacillin-tazobactam and clindamycin",
+          "correct": true,
+          "why": "Necrotizing infection in diabetes is usually type I: polymicrobial, mixing streptococci, S. aureus, gram-negative rods such as E. coli and anaerobes such as Bacteroides. Type II is a single organism, usually group A Streptococcus (sometimes S. aureus), and can strike young, healthy people. The type is unknown at the start, so cover all of it: vancomycin (or linezolid) for MRSA, piperacillin-tazobactam (or a carbapenem) for gram-negative rods and anaerobes, and clindamycin to stop toxin production. Antibiotics start at once but never replace surgery."
+        },
+        {
+          "text": "IV doxycycline and ceftriaxone",
+          "why": "This pair treats Vibrio vulnificus, which causes a rapidly spreading wound infection with blood-filled blisters after a cut exposed to warm seawater or after eating raw oysters, mainly in people with liver disease or iron overload. He has had no such exposure, and the pair does not reliably cover MRSA or anaerobes."
+        },
+        {
+          "text": "IV vancomycin alone",
+          "why": "Vancomycin covers MRSA and streptococci but has no activity against the gram-negative rods and anaerobes that are almost always present in a necrotizing infection in diabetes."
+        },
+        {
+          "text": "IV cefazolin, gentamicin and clindamycin",
+          "why": "This trio covers streptococci, gram-negative rods and adds toxin suppression, but it misses MRSA, clindamycin is no longer reliable against Bacteroides, and gentamicin is a poor choice with his kidney injury."
+        }
+      ],
+      "keyPoint": "Empiric antibiotics for necrotizing fasciitis: vancomycin (or linezolid) plus piperacillin-tazobactam (or a carbapenem) plus clindamycin. Type I is polymicrobial (diabetes, surgery, perineum); type II is usually group A Streptococcus.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first doses of all three antibiotics are running 50 minutes after his arrival. He also receives Tdap: he had his childhood tetanus series but cannot remember his last booster.",
+          "The pen line drawn at the edge of the redness on arrival is now 3 cm below the red edge. Using the first results, the emergency medicine resident calculates a LRINEC score of 4, which the score calls low risk. She thinks this makes cellulitis more likely and suggests an MRI of the leg before calling surgery. The next MRI slot is in about 3 hours."
+        ]
+      }
+    },
+    {
+      "id": "q3-confirm-diagnosis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "necrotizing-fasciitis",
+      "ask": "Which of the following is the most accurate way to confirm or rule out the diagnosis?",
+      "options": [
+        {
+          "text": "MRI of the left leg",
+          "harmful": true,
+          "why": "MRI can show fluid and thickening along the deep fascia, but it does not reliably separate necrotizing infection from severe cellulitis or simple edema, and here it would delay surgery by at least 3 hours while the infection spreads. Imaging must never delay the operation when the clinical picture fits."
+        },
+        {
+          "text": "CT of the left leg to look for gas in the tissues",
+          "why": "Gas along the fascia strongly supports the diagnosis, and a quick CT is reasonable only if it will not delay surgery. Many necrotizing infections, especially streptococcal ones, make no gas, so a CT without gas does not rule the diagnosis out."
+        },
+        {
+          "text": "Repeat LRINEC score in 6 hours",
+          "harmful": true,
+          "why": "The LRINEC score adds points for CRP, white count, hemoglobin, sodium, creatinine and glucose. A low score misses a large share of true cases, so it cannot rule necrotizing fasciitis out, and 6 hours of waiting can cost him his leg or his life. His clinical findings outweigh the score."
+        },
+        {
+          "text": "Plain x-ray of the left leg",
+          "why": "An x-ray shows gas in the soft tissue in only a minority of cases, and usually late. A normal x-ray does not exclude the diagnosis."
+        },
+        {
+          "text": "Surgical exploration of the fascia in the operating room",
+          "correct": true,
+          "why": "Necrotizing fasciitis is a clinical diagnosis confirmed by looking at the fascia directly. The surgeon finds gray, dead fascia that separates easily from the tissue around it, thin cloudy fluid and little bleeding, and sends tissue for Gram stain, culture and pathology. Exploration diagnoses and treats at the same time, so it is both the most accurate test and the first step of definitive treatment."
+        }
+      ],
+      "keyPoint": "Necrotizing fasciitis is diagnosed clinically and confirmed at surgery. A low LRINEC score, a normal x-ray or the absence of gas never rule it out, and imaging must not delay the operation.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "The surgical team examines him within 15 minutes, agrees, and books the operating room as an emergency; it will be ready within the hour. He stops eating and drinking and signs consent.",
+          "While he waits, you examine the leg again. A purple-gray patch about 5 cm across has appeared on the front of the shin, with two tense blisters filled with dark fluid. Pressing beside it produces a fine crackling under the skin. He says the gray patch feels numb, although the skin around it is still very painful.",
+          "The third liter of fluid has finished. A urinary catheter is placed; he made 30 mL of urine in the last hour."
+        ],
+        "vitals": {
+          "temp": 38.9,
+          "hr": 126,
+          "bp": "84/48",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Pale, sweating and slower to answer.",
+          "skin": "Purple-gray patch about 5 cm across on the front of the left shin with two tense blood-filled blisters. Crepitus around it. The gray area is numb to light touch and pinprick.",
+          "extremities": "Tense swelling of the whole left lower leg, now reaching just above the knee."
+        },
+        "labs": [
+          {
+            "title": "Repeat lactate",
+            "values": {
+              "lactate": 4.6
+            }
+          }
+        ],
+        "findings": [
+          "necrotizing-leg-left",
+          "leg-swelling-left",
+          "diaphoresis",
+          "pallor",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q4-shock-and-surgery",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "septic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start norepinephrine and proceed to the operating room now",
+          "correct": true,
+          "why": "He is in septic shock: his mean arterial pressure is about 60 mm Hg after 30 mL/kg of fluid, and his lactate has risen to 4.6. Norepinephrine is the first-choice vasopressor, titrated to a mean arterial pressure of at least 65; it can run through a good peripheral IV until a central line is placed. The dead, infected tissue keeps driving the shock, so the operation is part of the resuscitation. Each hour of delay in debridement raises the risk of death."
+        },
+        {
+          "text": "Postpone surgery until his blood pressure normalizes in the ICU",
+          "harmful": true,
+          "why": "He will not stabilize while the dead tissue is still in place. Timely debridement is the most important modifiable factor in survival in necrotizing fasciitis; resuscitation continues in the operating room."
+        },
+        {
+          "text": "Give 4 more liters of crystalloid before any vasopressor",
+          "why": "He has already had 30 mL/kg. Further fluid should be guided by signs of fluid responsiveness, not given as large fixed volumes, and it does not replace a vasopressor in persistent hypotension. Too much fluid causes pulmonary and tissue edema."
+        },
+        {
+          "text": "Start dopamine as the first vasopressor, then operate",
+          "why": "Dopamine causes more arrhythmias than norepinephrine and is no longer a first choice in septic shock. Norepinephrine comes first; vasopressin is added if more support is needed."
+        },
+        {
+          "text": "Start IV hydrocortisone in place of a vasopressor",
+          "harmful": true,
+          "why": "Hydrocortisone is added only when shock persists despite vasopressors (for example, norepinephrine at 0.25 mcg/kg/min or more for at least 4 hours). It never replaces a vasopressor."
+        }
+      ],
+      "keyPoint": "Septic shock = vasopressors needed to keep a mean arterial pressure of 65 or more plus lactate over 2 despite adequate fluids. Start norepinephrine and do not delay source control: in necrotizing fasciitis the operation is part of the resuscitation.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 5",
+        "text": [
+          "Norepinephrine was started through a large peripheral IV, and he reached the operating room 30 minutes later. Through an incision over the gray patch, thin, gray, foul-smelling fluid ('dishwater' fluid) drained out. The fat and fascia were gray and dull, and a finger slid easily along the plane between them. The fascia did not bleed when cut. The muscle underneath was pink, bled and contracted when stimulated, so it was alive. All dead skin, fat and fascia were removed from the top of the foot to 10 cm below the knee, until healthy, bleeding tissue was reached at every edge. The wound was left open and packed, and a central line was placed.",
+          "He is now in the surgical ICU, awake and breathing on his own, on norepinephrine 0.06 mcg/kg/min. His glucose is managed with an insulin infusion."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 104,
+          "bp": "108/62",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Drowsy from anesthesia but answers questions.",
+          "skin": "Left leg wound covered by a bulky dressing.",
+          "extremities": "Open wound from the top of the left foot to below the knee, packed with gauze. Toes warm, foot pulses present on Doppler."
+        },
+        "labs": [
+          {
+            "title": "Operative tissue",
+            "values": {
+              "wound-cx": "Gram stain: many neutrophils, gram-positive cocci in chains and gram-negative rods. Culture pending."
+            }
+          },
+          {
+            "title": "Post-operative lactate",
+            "values": {
+              "lactate": 2.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Left leg fascia and subcutaneous tissue: extensive necrosis of the fascia with dense neutrophil infiltrates and clotted small blood vessels. Mixed bacteria in the tissue. Underlying skeletal muscle viable."
+          }
+        ],
+        "findings": [
+          "leg-dressing-left",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-clindamycin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "necrotizing-fasciitis",
+      "ask": "That evening the ICU pharmacist asks why clindamycin is part of his regimen when vancomycin and piperacillin-tazobactam already cover his likely organisms. Which of the following best explains the reason for adding clindamycin?",
+      "options": [
+        {
+          "text": "It binds penicillin-binding proteins that beta-lactams cannot reach",
+          "why": "Binding penicillin-binding proteins to block cell wall cross-linking is how beta-lactams such as piperacillin work. Clindamycin does not act on the cell wall."
+        },
+        {
+          "text": "It neutralizes bacterial toxins already circulating in the blood",
+          "why": "Clindamycin does not bind toxin that has already been made. Intravenous immune globulin contains antibodies that can neutralize streptococcal superantigens and is sometimes given in streptococcal toxic shock, though its benefit is uncertain."
+        },
+        {
+          "text": "It binds the 30S subunit and causes misreading of messenger RNA",
+          "why": "This describes aminoglycosides such as gentamicin. Tetracyclines also bind the 30S subunit but block tRNA attachment. Clindamycin acts on the 50S subunit."
+        },
+        {
+          "text": "It blocks the 50S subunit and stops bacterial toxin production",
+          "correct": true,
+          "why": "Clindamycin binds the 23S rRNA of the 50S ribosomal subunit and blocks peptide transfer, so bacteria stop making proteins, including toxins: streptococcal pyrogenic exotoxins, M protein and the alpha toxin (a lecithinase) of Clostridium perfringens. The pyrogenic exotoxins are superantigens: they link MHC class II on antigen-presenting cells to the T-cell receptor outside the antigen groove, switching on huge numbers of T cells and releasing a cytokine storm. Clindamycin works however slowly the bacteria divide, while beta-lactams lose activity in dense, slow-growing infections where bacteria make fewer penicillin-binding proteins (the inoculum or Eagle effect)."
+        },
+        {
+          "text": "It inhibits DNA gyrase and prevents bacterial DNA replication",
+          "why": "This is the mechanism of fluoroquinolones such as ciprofloxacin, which have no special role in toxin suppression."
+        }
+      ],
+      "keyPoint": "Clindamycin, a 50S protein synthesis inhibitor, is added in necrotizing infections to stop toxin production (streptococcal superantigens, clostridial alpha toxin), which beta-lactams cannot do. It is combined with other drugs because some streptococci resist it.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Hour 20",
+        "text": [
+          "Overnight his fever returned and the norepinephrine was increased from 0.06 to 0.12 mcg/kg/min. At the morning dressing change, the skin above the upper edge of the wound, just below the knee, has turned dusky over a 4 cm band with a new blister, and firm, tender swelling now reaches the lower thigh."
+        ],
+        "vitals": {
+          "temp": 38.7,
+          "hr": 118,
+          "bp": "94/54",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Awake, sweating, uncomfortable.",
+          "extremities": "Dusky band 4 cm wide with a new blister above the upper wound edge below the left knee. Firm, tender swelling of the lower left thigh. The wound base is pink at the foot and shin."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 21.4,
+              "hgb": 11.6,
+              "hct": 34,
+              "plt": 142
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.4,
+              "cl": 104,
+              "hco3": 20,
+              "bun": 30,
+              "cr": 1.8,
+              "glu": 214,
+              "ca": 8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Lactate",
+            "values": {
+              "lactate": 3.1
+            }
+          }
+        ],
+        "findings": [
+          "leg-dressing-left",
+          "diaphoresis",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-second-look",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "necrotizing-fasciitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add meropenem and linezolid and reassess in 24 hours",
+          "harmful": true,
+          "why": "Antibiotics cannot reach dead tissue that has no blood supply. Spreading necrosis means source control is incomplete, and changing antibiotics while the infection advances only loses time."
+        },
+        {
+          "text": "Return to the operating room for repeat debridement now",
+          "correct": true,
+          "why": "Necrotizing fasciitis almost always needs more than one operation. Patients go back to the operating room for a planned second look, usually within 24 hours,, and sooner if the infection spreads or the patient worsens, as he has: new dusky skin, a rising vasopressor dose, a rising lactate and kidney injury. Debridement is repeated, usually every 24-48 hours, until no more dead tissue is found."
+        },
+        {
+          "text": "Obtain an MRI of the left thigh to map the spread",
+          "why": "The surgeon finds the true extent by exploring the tissue. Sending an unstable patient on vasopressors to the MRI scanner delays the treatment he needs."
+        },
+        {
+          "text": "Perform an above-knee amputation of the left leg",
+          "harmful": true,
+          "why": "His muscle was alive at the first operation, so the limb can probably be saved by removing the dead fascia and skin. Amputation is reserved for a limb that cannot be saved or infection that debridement cannot control."
+        },
+        {
+          "text": "Start hyperbaric oxygen therapy before further surgery",
+          "why": "Hyperbaric oxygen is at most an adjunct, mainly for clostridial gas gangrene, with weak evidence. It must never delay debridement, and moving an unstable patient into a chamber is risky."
+        }
+      ],
+      "keyPoint": "Necrotizing fasciitis needs repeat debridement: a planned second look within 24 hours, and an immediate return to the operating room if the infection spreads or the patient worsens. Antibiotics cannot replace source control.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "At the second operation more dead fascia was removed from below the knee to the lower thigh; the muscle was again alive. A third look 24 hours later found only healthy, bleeding tissue, and a negative-pressure (vacuum) dressing was placed over the open wound.",
+          "Norepinephrine was stopped on day 2, and he has had no fever for 24 hours. Tissue cultures grew Streptococcus agalactiae (group B), Escherichia coli and Bacteroides fragilis: a type I, polymicrobial infection. No MRSA grew, and blood cultures had no growth. Vancomycin and clindamycin were stopped and piperacillin-tazobactam continued.",
+          "His insulin infusion was stopped yesterday afternoon when he moved to the surgical floor and started eating. Since then he has received only correction-dose (sliding-scale) insulin, and his fingerstick glucose readings have been 246, 288 and 312 mg/dL."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 92,
+          "bp": "128/76",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Comfortable at rest, eating lunch.",
+          "extremities": "Vacuum dressing over the left leg wound from the foot to the lower thigh. Swelling much reduced. Toes warm."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.8,
+              "hgb": 10.4,
+              "hct": 31,
+              "plt": 196
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 24,
+              "bun": 18,
+              "cr": 1.1,
+              "glu": 288,
+              "ca": 8.4
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "wound-cx": "Operative tissue: Streptococcus agalactiae (group B), Escherichia coli, Bacteroides fragilis. No Staphylococcus aureus.",
+              "bcx": "No growth at 48 hours"
+            }
+          },
+          {
+            "title": "Lactate",
+            "values": {
+              "lactate": 1.1
+            }
+          }
+        ],
+        "findings": [
+          "leg-dressing-left",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-inpatient-glucose",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "type-2-diabetes-mellitus",
+      "ask": "Which of the following is the most appropriate plan for his blood glucose while he remains in the hospital?",
+      "options": [
+        {
+          "text": "Continue correction-dose (sliding-scale) insulin alone",
+          "why": "Correction insulin alone treats high glucose only after it has happened and gives no basal or mealtime coverage, which leads to wide swings. Guidelines discourage it as the only regimen for patients with persistent hyperglycemia."
+        },
+        {
+          "text": "Restart his home metformin and glipizide",
+          "why": "Oral agents are usually held in the hospital. His kidney function has only just recovered and he may need more anesthesia, which makes metformin a poor choice for now, and glipizide causes hypoglycemia when meals are skipped. With an A1c of 10.6% they would not reach target anyway."
+        },
+        {
+          "text": "Scheduled basal and mealtime insulin, target 140-180 mg/dL",
+          "correct": true,
+          "why": "A hospitalized patient who is eating should get basal insulin plus mealtime insulin, with correction doses added for highs. The target for most inpatients is 140-180 mg/dL. Good control helps neutrophil function and wound healing, while avoiding hypoglycemia. When an insulin infusion is stopped, basal insulin should be given 2-4 hours beforehand so there is no gap without insulin, the step that was missed here."
+        },
+        {
+          "text": "IV insulin infusion with a target of 80-110 mg/dL",
+          "why": "Tight targets cause more severe hypoglycemia and, in critically ill patients, raised mortality. He is out of the ICU and eating, so subcutaneous insulin is appropriate."
+        },
+        {
+          "text": "Hold glucose treatment until the infection resolves",
+          "why": "Glucose persistently over 180-200 mg/dL impairs neutrophil killing and wound healing and raises the risk of further infection. It should be treated now."
+        }
+      ],
+      "keyPoint": "Hospital hyperglycemia: target 140-180 mg/dL. Critically ill patients get an insulin infusion; patients eating on the ward get basal plus mealtime insulin with correction doses. Avoid sliding scale alone and usually hold oral agents.",
+      "reveal": {
+        "time": "11 days later",
+        "at": "Day 14",
+        "text": [
+          "On basal and mealtime insulin his glucose has stayed between 130 and 180 mg/dL. Piperacillin-tazobactam was stopped once no further debridement was needed and he had been without fever for more than 48 hours. On day 9 the plastic surgery team covered the wound with a split-thickness skin graft from his right thigh, and the graft has taken well.",
+          "Before discharge his creatinine is 0.9 mg/dL. He goes home on basal insulin and metformin, and a diabetes educator teaches him to check his glucose and inspect both feet every day. His ankle-brachial index was 1.42 on both sides, a falsely high value from stiff, calcified arteries that do not compress, so toe pressures were measured instead and were normal. He is referred to podiatry for properly fitted footwear.",
+          "Physical therapy has him walking with a cane. He plans to return to his mail route once the graft has healed."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "126/78",
+          "rr": 14
+        },
+        "tests": [
+          {
+            "id": "abi",
+            "result": "ABI 1.42 right and 1.44 left. Ankle arteries could not be compressed: the result is not reliable."
+          },
+          {
+            "id": "tbi",
+            "result": "Toe-brachial index 0.78 right and 0.76 left (above 0.70): no significant arterial disease."
+          }
+        ],
+        "findings": [
+          "leg-dressing-left",
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Bowman to Dr. Okoye: a 55-year-old letter carrier with poorly controlled diabetes, a blister from new boots, pain out of proportion and swelling beyond the redness, a low LRINEC score that did not change the plan, septic shock, three operations for a polymicrobial necrotizing fasciitis, and a skin graft.",
+    "questions": [
+      {
+        "id": "p1-cellulitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "cellulitis",
+        "lead": "Good. Most red, painful legs are not this. Here is the common one.",
+        "ask": "A 46-year-old school custodian has had itchy, peeling skin between his toes for months. For 2 days his right shin has been red, warm and tender over an 8 x 6 cm area with a clear border. The tenderness stops at the edge of the redness, there is no swelling beyond it, and there are no blisters, crepitus, pus or fluctuant areas. Temperature is 37.4 C, heart rate 82/min and blood pressure 128/78 mm Hg. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Urgent surgical exploration of the leg",
+            "why": "Nothing suggests a necrotizing infection: no pain beyond the redness, no swelling past its edge, no skin changes and no signs of sepsis."
+          },
+          {
+            "text": "Admission for IV vancomycin and piperacillin-tazobactam",
+            "why": "Broad IV therapy is for severe infection: sepsis, suspected necrotizing infection or a badly weakened immune system. Mild cellulitis without systemic signs is treated at home."
+          },
+          {
+            "text": "Incision and drainage of the red area",
+            "why": "Drainage is for an abscess, with a fluctuant collection of pus. Cutting into cellulitis without a collection does not help."
+          },
+          {
+            "text": "Oral cephalexin for 5 days, with leg elevation",
+            "correct": true,
+            "why": "Nonpurulent cellulitis is usually caused by beta-hemolytic streptococci, sometimes methicillin-sensitive S. aureus, often entering through cracked skin from athlete's foot. Mild cases without systemic signs get an oral beta-lactam such as cephalexin for 5 days (longer if not improving), with elevation and treatment of the toe-web infection. MRSA coverage is added for purulence, penetrating trauma, injection drug use or known MRSA."
+          },
+          {
+            "text": "Oral trimethoprim-sulfamethoxazole alone for 7 days",
+            "why": "It covers MRSA well but does not reliably cover streptococci, the main cause of nonpurulent cellulitis. It is chosen for purulent infections such as a drained abscess."
+          }
+        ],
+        "keyPoint": "Cellulitis: tenderness matches the redness, with no pain out of proportion. Mild nonpurulent cellulitis gets an oral anti-streptococcal beta-lactam such as cephalexin for 5 days. Pain beyond the redness, rapid spread, bullae, crepitus or sepsis mean necrotizing infection until proven otherwise."
+      },
+      {
+        "id": "p2-diabetic-foot-osteomyelitis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "diabetic-foot-infection",
+        "lead": "Now let's look ahead to his feet.",
+        "ask": "Suppose that a year later Mr. Bowman has a painless ulcer, 1.5 cm across, under the head of the first metatarsal of his right foot, present for 6 weeks. A thick callus surrounds it, there is no surrounding redness and he has no fever. A sterile metal probe passed into the ulcer touches hard, gritty bone. ESR is 82 mm/h. An x-ray shows no bone changes, and an MRI shows marrow edema in the first metatarsal head. Which of the following is the most accurate test to confirm osteomyelitis and identify the organism?",
+        "options": [
+          {
+            "text": "Swab culture of the ulcer base",
+            "why": "A surface swab grows the bacteria colonizing the ulcer, which often differ from those in the bone. It should not guide treatment of osteomyelitis."
+          },
+          {
+            "text": "Repeat x-ray of the foot in 2 weeks",
+            "why": "Bone changes on x-ray lag 2-3 weeks behind the infection, so a repeat film can show them, but it cannot prove infection or identify the organism."
+          },
+          {
+            "text": "Three-phase bone scan of the foot",
+            "why": "A bone scan is sensitive but not specific: it lights up with Charcot changes, fractures and recent surgery, and it cannot identify the organism. The MRI has already been done."
+          },
+          {
+            "text": "Blood cultures",
+            "why": "Osteomyelitis spreading from a foot ulcer rarely seeds the blood, so blood cultures are usually negative."
+          },
+          {
+            "text": "Bone biopsy for culture and histology",
+            "correct": true,
+            "why": "A bone sample, taken through intact skin or at surgery and ideally before antibiotics, confirms osteomyelitis on histology and gives the organism and its sensitivities for weeks of treatment. A probe that touches bone and an ESR over 70 make osteomyelitis likely, x-ray is the first image and MRI is the best imaging. Treatment also includes offloading the ulcer (for example, a total contact cast), debridement, surgical resection when needed and a check of blood flow."
+          }
+        ],
+        "keyPoint": "Diabetic foot ulcer: a positive probe-to-bone test and ESR over 70 suggest osteomyelitis. X-ray first, MRI is the best imaging, and bone biopsy with culture is the most accurate test. Offload the ulcer and check perfusion; calcified arteries can make the ABI falsely high, so use toe pressures."
+      },
+      {
+        "id": "p3-fournier-testes",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "testicular-blood-supply",
+        "lead": "Last one: the same infection in another place.",
+        "ask": "A 63-year-old man with diabetes and obesity has 2 days of perineal pain that began near a small boil beside his anus. The scrotum is now swollen, tense and dark, crepitus spreads onto the lower abdominal wall, his temperature is 39.0 C and his blood pressure is 90/56 mm Hg. At emergency debridement for Fournier gangrene, the scrotal skin and the fascia beneath it are dead, but both testes are pink and healthy. Which of the following best explains why the testes are spared?",
+        "options": [
+          {
+            "text": "Their blood comes from the testicular arteries off the aorta",
+            "correct": true,
+            "why": "The testes are supplied by the testicular (gonadal) arteries, which arise from the abdominal aorta just below the renal arteries and reach them through the spermatic cord. The scrotal skin and its fascia are supplied by the external and internal pudendal arteries, the vessels that clot in Fournier gangrene. So the testes usually survive, and removing them is rarely needed."
+          },
+          {
+            "text": "The tunica albuginea is impermeable to bacteria",
+            "why": "The tunica albuginea is a tough capsule, but it is not a barrier to infection; the testis can be infected, as in orchitis. The separate blood supply is what spares it."
+          },
+          {
+            "text": "Colles fascia stops the infection before the scrotum",
+            "why": "Colles fascia (the superficial perineal fascia) is continuous with the dartos of the scrotum and Scarpa fascia of the abdominal wall, so it carries the infection onto the scrotum and abdomen. Its attachment to the fascia lata is what keeps the spread out of the thighs."
+          },
+          {
+            "text": "The pampiniform plexus cools them and slows bacteria",
+            "why": "The pampiniform plexus cools arterial blood to help sperm production. It does not protect the testes from infection."
+          },
+          {
+            "text": "Testicular lymph drains to the para-aortic nodes",
+            "why": "This is true, while scrotal skin drains to the superficial inguinal nodes. It explains where testicular and scrotal cancers spread, not why the testes survive a necrotizing infection."
+          }
+        ],
+        "keyPoint": "Fournier gangrene is necrotizing fasciitis of the perineum and genitals (diabetes, obesity, perianal or urinary source); treat with emergency debridement and broad antibiotics. It spreads along Colles, dartos and Scarpa fascia, and the testes are usually spared because their arteries come from the aorta."
+      }
+    ]
+  }
+}
