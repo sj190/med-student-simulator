@@ -1,0 +1,658 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-bph-01",
+  "status": "draft",
+  "title": "Acute urinary retention from BPH after over-the-counter cold tablets",
+  "rotation": "surgery",
+  "guideline": "AUA guideline: Management of lower urinary tract symptoms attributed to benign prostatic hyperplasia (2021, amended 2023)",
+  "topics": [
+    {
+      "topicId": "benign-prostatic-hyperplasia",
+      "name": "Acute urinary retention: urethral catheter first, coude tip if it will not pass the prostate, suprapubic catheter if urethral fails",
+      "level": "step2"
+    },
+    {
+      "topicId": "benign-prostatic-hyperplasia",
+      "name": "Drug triggers of retention in BPH: decongestants (alpha-1 agonists) and anticholinergic antihistamines",
+      "level": "step2"
+    },
+    {
+      "topicId": "alpha1-adrenergic-agonists",
+      "name": "Pseudoephedrine stimulates alpha-1 receptors in the bladder neck and prostate",
+      "level": "step1"
+    },
+    {
+      "topicId": "obstructive-uropathy",
+      "name": "Postrenal acute kidney injury: renal ultrasound shows bilateral hydronephrosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "obstructive-uropathy",
+      "name": "Post-obstructive diuresis: monitor output and electrolytes, replace part of the losses",
+      "level": "step2"
+    },
+    {
+      "topicId": "benign-prostatic-hyperplasia",
+      "name": "Alpha-1 blocker before a trial without catheter; indications for surgery (TURP) and its complications",
+      "level": "step2"
+    },
+    {
+      "topicId": "benign-prostatic-hyperplasia",
+      "name": "Finasteride blocks 5-alpha-reductase (testosterone to DHT), shrinks the transition zone over months and halves PSA",
+      "level": "step1"
+    },
+    {
+      "topicId": "benign-prostatic-hyperplasia",
+      "name": "Tamsulosin and intraoperative floppy iris syndrome before cataract surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "prostate-cancer-screening",
+      "name": "PSA screening is not recommended routinely at 70 or older",
+      "level": "step2"
+    },
+    {
+      "topicId": "postoperative-urinary-retention",
+      "name": "Postoperative urinary retention after hernia repair: straight catheter first, indwelling catheter for 24-48 hours after repeated failure",
+      "level": "step2"
+    },
+    {
+      "topicId": "prostate-cancer",
+      "name": "Hard prostate nodule on rectal exam: MRI and biopsy whatever the PSA; cancer arises in the peripheral zone",
+      "level": "step2"
+    },
+    {
+      "topicId": "urinary-tract-infection",
+      "name": "Acute bacterial prostatitis: tender boggy prostate, no vigorous massage, weeks of a prostate-penetrating antibiotic",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Leonard Fisher",
+    "age": 76,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "I haven't passed a drop since three this morning. It feels like my belly is about to split.",
+    "afterEncounter": "That catheter was the best relief I've had all week. The cold tablets are going in the trash."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 76-year-old retired high school woodshop teacher comes to the emergency department because he has not been able to urinate for 10 hours. Three days ago he caught a head cold from his grandson. For 2 days he has been taking over-the-counter cold and allergy tablets every 6 hours; each tablet contains pseudoephedrine and chlorpheniramine. Since he started them he has passed only small dribbles every hour or so, never feeling empty, with a growing fullness low in his belly. Since 3 a.m. he has not passed any urine despite a strong urge. The pain low in his belly has grown steadily worse.",
+      "For about 5 years he has had a slow, weak stream, has had to wait before it starts, dribbles at the end, gets up 3 times a night and often feels his bladder is not empty. He thought this was part of getting older and never mentioned it to a doctor. He has no fever, burning, blood in the urine, back pain, leg weakness, numbness or change in his bowels. He takes amlodipine for hypertension and is scheduled for cataract surgery on his right eye next month. His creatinine was 1.0 mg/dL at a checkup last year.",
+      "A nurse has already scanned his bladder at the bedside."
+    ],
+    "exam": {
+      "general": "Restless and sweating, shifting in the bed and unable to find a comfortable position.",
+      "heent": "Nasal congestion with clear discharge. Mucous membranes slightly dry.",
+      "cardio": "Tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Firm, tender, rounded mass in the lower midline that is dull to percussion and reaches about 2 cm below the umbilicus. Pressing on it makes his urge worse. No flank tenderness.",
+      "gu": "Normal penis and urethral opening. No discharge. Testes normal.",
+      "rectal": "Normal anal tone. No stool impaction. Prostate enlarged on both sides, smooth, rubbery, symmetric and not tender. No nodules.",
+      "neuro": "Normal strength, reflexes and sensation in both legs. Perineal sensation intact."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 104,
+      "bp": "172/96",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 84
+    },
+    "tests": [
+      {
+        "id": "bladder-scan",
+        "name": "Bedside bladder scan",
+        "result": "Estimated bladder volume 1,100 mL. He has not been able to void."
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-decompress",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "benign-prostatic-hyperplasia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral tamsulosin and a voiding attempt in 2 hours",
+          "why": "An alpha-1 blocker helps the bladder empty over days, not hours, and is used to prepare for removing a catheter. He is in severe pain with more than a liter of urine held under pressure, and every hour of overdistension stretches the bladder muscle further. The bladder must be drained now."
+        },
+        {
+          "text": "Noncontrast CT scan of the abdomen and pelvis",
+          "why": "The diagnosis is already clear from the history, the painful midline mass and a bladder volume of 1,100 mL. Imaging delays relief and changes nothing about what he needs first."
+        },
+        {
+          "text": "Urethral catheterization to drain the bladder",
+          "correct": true,
+          "why": "Acute urinary retention is treated by draining the bladder at once. Start with a standard urethral catheter (14-16 French) and plenty of lidocaine gel. If it stops at the prostate, a coude catheter, whose bent tip rides up over the raised bladder neck, often passes. If urethral catheterization fails, urology places a suprapubic catheter. The bladder can be emptied completely in one go; clamping to drain it slowly has not been shown to prevent bleeding or low blood pressure."
+        },
+        {
+          "text": "Intravenous furosemide to restore urine flow",
+          "why": "The kidneys are making urine; it cannot get out. A diuretic only fills the obstructed bladder faster, worsening the pain and the back-pressure on the kidneys.",
+          "harmful": true
+        },
+        {
+          "text": "Suprapubic catheter placed under ultrasound guidance",
+          "why": "A suprapubic catheter is the fallback when a urethral catheter cannot be passed or must be avoided (urethral injury, acute prostatitis). It is a more invasive procedure through the abdominal wall, so the urethral route is tried first."
+        }
+      ],
+      "keyPoint": "Acute urinary retention: drain the bladder with a urethral catheter now. If a standard catheter will not pass the prostate, try a coude tip; if urethral catheterization fails, place a suprapubic catheter.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The nurse's standard 16 French catheter stopped at the prostate and would not go further. A urology resident then passed a 16 French coude catheter with generous lidocaine gel on the first try. It drained 1,150 mL of clear yellow urine, and his pain eased within minutes. A urine sample was sent for culture.",
+          "His first blood and urine results are back."
+        ],
+        "vitals": {
+          "hr": 88,
+          "bp": "150/86"
+        },
+        "exam": {
+          "general": "Comfortable and relieved, no longer sweating.",
+          "abdomen": "Soft, mildly tender above the pubis. The midline mass is gone."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 5.3,
+              "cl": 106,
+              "hco3": 20,
+              "bun": 40,
+              "cr": 2.2,
+              "glu": 112,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.4,
+              "hgb": 14.1,
+              "hct": 42,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Yellow, clear",
+              "ua-sg": 1.01,
+              "ua-ph": 6,
+              "ua-protein": "Trace",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Small",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "5-10 /hpf",
+              "ua-casts": "None seen"
+            }
+          }
+        ],
+        "findings": [
+          "foley-catheter",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q2-renal-us",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "obstructive-uropathy",
+      "ask": "His creatinine has risen from 1.0 mg/dL last year to 2.2 mg/dL. Which of the following is the most appropriate next step in evaluating his kidney injury?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with intravenous contrast",
+          "why": "CT is not needed to look for obstruction here, and contrast adds risk to kidneys that are already injured. Ultrasound answers the question without contrast or radiation."
+        },
+        {
+          "text": "Fractional excretion of sodium from a urine sample",
+          "why": "This helps separate a prerenal cause from tubular necrosis. It does not show obstruction, and its values are hard to interpret in a kidney that has just been obstructed."
+        },
+        {
+          "text": "Serum prostate-specific antigen level",
+          "why": "PSA does not evaluate the kidneys. It is also falsely raised by acute retention and catheterization, so a value taken now would be misleading."
+        },
+        {
+          "text": "Radionuclide renal scan with a diuretic",
+          "why": "A diuretic renal scan measures how much each kidney contributes and how well it drains. It is used later when obstruction is uncertain, not as the first test in acute kidney injury."
+        },
+        {
+          "text": "Ultrasound of the kidneys and bladder",
+          "correct": true,
+          "why": "Renal ultrasound is the first imaging test for acute kidney injury when obstruction is possible. It shows hydronephrosis, kidney size and cortical thickness (a clue to chronic damage), and the bladder and prostate, with no contrast or radiation. His long history of outlet symptoms and a liter of retained urine make a postrenal cause likely."
+        }
+      ],
+      "keyPoint": "Acute kidney injury with possible obstruction: renal and bladder ultrasound first. Hydronephrosis in both kidneys points to an obstruction at or below the bladder outlet.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "The ultrasound is done at the bedside with the catheter draining."
+        ],
+        "tests": [
+          {
+            "id": "us-renal",
+            "result": "Both kidneys normal in size (right 11.4 cm, left 11.8 cm) with normal cortical thickness. Moderate hydronephrosis on both sides with dilated upper ureters. No stones or masses. Bladder decompressed around the catheter balloon, with a thickened, trabeculated wall. Prostate enlarged, about 70 mL, with a middle lobe bulging into the bladder base."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-trigger",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "benign-prostatic-hyperplasia",
+      "ask": "His wife asks why this happened today, after years of a slow stream. Which of the following most likely precipitated his acute urinary retention?",
+      "options": [
+        {
+          "text": "Amlodipine taken for his blood pressure",
+          "why": "Calcium channel blockers can slightly weaken bladder contraction, but he has taken amlodipine for years without trouble. Nothing about it changed this week."
+        },
+        {
+          "text": "The decongestant and antihistamine in the cold tablets",
+          "correct": true,
+          "why": "Pseudoephedrine stimulates alpha-1 receptors in the smooth muscle of the bladder neck and prostate, which tightens the outlet. Chlorpheniramine, like other first-generation antihistamines, also blocks muscarinic receptors, which weakens the detrusor muscle that pushes urine out. In a man whose outlet is already narrowed by an enlarged prostate, a tighter outlet plus a weaker bladder can tip him into complete retention. These products should be avoided in men with BPH symptoms."
+        },
+        {
+          "text": "Constipation pressing on the bladder outlet",
+          "why": "A loaded rectum can cause retention in older adults, but his bowel habits are normal and the rectal exam found no impacted stool."
+        },
+        {
+          "text": "Prostate cancer growing into the urethra",
+          "why": "His prostate is smooth, symmetric and rubbery with no nodules. Prostate cancer usually starts in the outer (peripheral) zone, away from the urethra, so it rarely causes outlet symptoms early."
+        },
+        {
+          "text": "A urethral stricture from earlier scarring",
+          "why": "A stricture blocks the catheter in the penile or bulbar urethra. His catheter stopped at the prostate, and he has had no urethral injury, infection or instrumentation."
+        }
+      ],
+      "keyPoint": "Common triggers of acute retention in BPH: decongestants (alpha-1 agonists tighten the outlet), anticholinergic drugs such as first-generation antihistamines (weaken the detrusor), opioids, alcohol, cold, constipation and immobility.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 6",
+        "text": [
+          "The cold tablets have been stopped. Since the catheter went in he has made a great deal of new urine: 2.6 L over the past 5 hours, not counting the 1,150 mL drained at first, including 520 mL in the last hour alone. He is thirsty but alert and otherwise feels well. Repeat labs are back."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "134/78"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 142,
+              "k": 4,
+              "cl": 109,
+              "hco3": 21,
+              "bun": 35,
+              "cr": 1.8,
+              "glu": 104,
+              "ca": 9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.8,
+              "phos": 2.8
+            }
+          },
+          {
+            "title": "Urine osmolality",
+            "values": {
+              "u-osm": 320
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-post-obstructive-diuresis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "obstructive-uropathy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Clamp the catheter for 1 hour out of every 2",
+          "why": "The large urine volume comes from the kidneys, not from the bladder emptying. Clamping only re-obstructs the outlet; it does not slow the diuresis and has no proven benefit."
+        },
+        {
+          "text": "Give intravenous furosemide to speed urea clearance",
+          "why": "He is already losing large volumes of water and salt. A loop diuretic would deepen the losses and could leave him volume depleted with low potassium and magnesium.",
+          "harmful": true
+        },
+        {
+          "text": "Replace each hour's urine output fully with 0.9% saline",
+          "why": "Replacing every milliliter keeps him volume expanded, so the kidneys keep excreting it and the diuresis drags on. Urine in this phase usually carries less sodium than 0.9% saline, so full replacement with it adds more sodium than he is losing."
+        },
+        {
+          "text": "Admit and replace about half of each hour's output",
+          "correct": true,
+          "why": "This is post-obstructive diuresis: more than 200 mL/h for 2 hours in a row (or more than 3 L a day) after an obstruction is relieved. Most of it is appropriate excretion of the water, salt and urea retained during the obstruction, and it stops once the excess is gone. In some patients the recovering tubules cannot yet concentrate urine or hold on to sodium, and the losses become dangerous. Admit him, check vitals (including orthostatic changes) and hourly urine output, and check sodium, potassium, magnesium and phosphate every 6-12 hours. Let him drink to thirst, and if output stays high or he cannot keep up, replace about half of the hourly output with 0.45% saline."
+        },
+        {
+          "text": "Discharge home with the catheter and urology follow-up",
+          "why": "He is losing about half a liter an hour with a creatinine of 1.8. At home nobody can measure his output or his electrolytes, and he could become dangerously dry within hours.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Post-obstructive diuresis (over 200 mL/h for 2 hours, or over 3 L/day): admit, measure output hourly and electrolytes every 6-12 hours, let the patient drink to thirst and replace about half the losses with hypotonic fluid. Do not match output milliliter for milliliter.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "He was admitted to the surgical floor. He drank to thirst, and overnight 0.45% saline replaced about half of each hour's output. The diuresis slowed after about 18 hours, and his output has been 80-120 mL per hour since yesterday. The IV has been removed. The urine culture grew nothing.",
+          "He feels well, his cold has nearly cleared, and he would like the catheter out."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "138/80"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 3.8,
+              "cl": 105,
+              "hco3": 24,
+              "bun": 17,
+              "cr": 1.1,
+              "glu": 98,
+              "ca": 9.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.9
+            }
+          },
+          {
+            "title": "Urine culture",
+            "values": {
+              "ucx": "No growth"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-renal",
+            "name": "Repeat renal ultrasound",
+            "result": "Hydronephrosis has resolved on both sides. Both kidneys normal in size. Catheter balloon in a decompressed bladder."
+          }
+        ],
+        "findings": [
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-trial-without-catheter",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "benign-prostatic-hyperplasia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start tamsulosin and try removing the catheter in 2-3 days",
+          "correct": true,
+          "why": "An alpha-1 blocker relaxes the smooth muscle of the prostate and bladder neck and makes it more likely he will void once the catheter comes out. Start it at least 2-3 days before the trial without a catheter. A first episode of retention set off by a drug has a good chance of success. He should avoid decongestants and sedating antihistamines from now on."
+        },
+        {
+          "text": "Schedule transurethral resection of the prostate before discharge",
+          "why": "Surgery is advised for retention that fails a trial without a catheter or keeps coming back, recurrent infections, bladder stones, recurrent bleeding from the prostate, or kidney damage from obstruction that persists after drainage. His creatinine is back to his baseline and his hydronephrosis has cleared, and this first episode was clearly triggered by a drug, so medical therapy and a voiding trial come first."
+        },
+        {
+          "text": "Start finasteride and remove the catheter tomorrow",
+          "why": "Finasteride shrinks the prostate slowly, over 6-12 months. It does nothing to help him void in the next few days, so the trial would likely fail."
+        },
+        {
+          "text": "Start oxybutynin for bladder spasms and keep the catheter",
+          "why": "Oxybutynin blocks muscarinic receptors and weakens the detrusor, the same effect that helped cause his retention. It would make a successful voiding trial less likely.",
+          "harmful": true
+        },
+        {
+          "text": "Leave an indwelling catheter long term and change it monthly",
+          "why": "A long-term catheter brings infections, stones and urethral injury. It is reserved for men who fail voiding trials and cannot have or do not want surgery."
+        }
+      ],
+      "keyPoint": "After acute retention from BPH: start an alpha-1 blocker and try removing the catheter 2-3 days later. Surgery (such as TURP) is for failed trials, recurrent retention, recurrent infection, bladder stones, recurrent bleeding or kidney damage from obstruction that persists after drainage.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 6",
+        "text": [
+          "He started tamsulosin 0.4 mg nightly and went home on day 3 with the catheter on a leg bag. In the urology clinic this morning the catheter was removed. Two hours later he voided 380 mL with a fair stream.",
+          "The urologist notes that his prostate is large, about 70 mL, and that his symptoms were moderate to severe for years before the retention. She adds a second drug to lower his chance of another episode and of needing surgery."
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Post-void residual 90 mL (normal under 100 mL)."
+          }
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "q6-finasteride",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "benign-prostatic-hyperplasia",
+      "ask": "The urologist adds finasteride to his tamsulosin. Which of the following best describes how finasteride reduces the size of his prostate?",
+      "options": [
+        {
+          "text": "It blocks androgen receptors on prostate cells",
+          "why": "That is how flutamide and bicalutamide act. They are used in prostate cancer, not in BPH, and cause breast enlargement and other androgen-deprivation effects."
+        },
+        {
+          "text": "It suppresses pituitary LH release when given continuously",
+          "why": "That describes a GnRH agonist such as leuprolide, used to lower testosterone in advanced prostate cancer."
+        },
+        {
+          "text": "It inhibits conversion of testosterone to dihydrotestosterone",
+          "correct": true,
+          "why": "Finasteride inhibits type 2 5-alpha-reductase, the form found in the prostate, which turns testosterone into the more potent dihydrotestosterone (DHT). DHT drives growth of the transition zone around the urethra, where BPH arises. Lowering DHT shrinks the gland by about a quarter over 6-12 months and lowers the risk of retention and surgery. Testosterone levels stay normal, so side effects are mild: lower libido, erectile and ejaculatory problems, and occasional breast tenderness. It also halves the PSA, so a value measured on treatment is doubled when it is interpreted."
+        },
+        {
+          "text": "It relaxes smooth muscle in the prostate and bladder neck",
+          "why": "That is tamsulosin, an alpha-1A blocker. It improves flow within days but does not shrink the gland."
+        },
+        {
+          "text": "It inhibits phosphodiesterase-5 in the prostate and bladder",
+          "why": "That is tadalafil, which is also approved for BPH symptoms. It relaxes smooth muscle and does not reduce prostate size."
+        }
+      ],
+      "keyPoint": "Finasteride and dutasteride block 5-alpha-reductase (testosterone to DHT): the prostate shrinks over 6-12 months, PSA falls by about half, and they work best for large glands, often combined with an alpha-1 blocker.",
+      "reveal": {
+        "text": [
+          "Before he leaves the clinic, he mentions that his cataract surgery on the right eye is in 5 weeks and asks whether his new medicines matter for it."
+        ]
+      }
+    },
+    {
+      "id": "q7-floppy-iris",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "benign-prostatic-hyperplasia",
+      "ask": "Which of the following is the most appropriate advice about his upcoming cataract surgery?",
+      "options": [
+        {
+          "text": "Stop tamsulosin 2 weeks before the operation",
+          "why": "The effect of tamsulosin on the iris can last months or years after stopping, so a short break does not reliably prevent the problem. Stopping it now also risks another episode of retention."
+        },
+        {
+          "text": "Switch tamsulosin to doxazosin until after the operation",
+          "why": "Nonselective alpha-1 blockers also cause the problem, though less often. Doxazosin also causes more dizziness and low blood pressure on standing in older men."
+        },
+        {
+          "text": "Postpone the cataract surgery until tamsulosin is no longer needed",
+          "why": "He will likely need tamsulosin long term. Cataract surgery is safe in men taking it when the surgeon knows in advance and plans for it."
+        },
+        {
+          "text": "Tell the eye surgeon before the operation that he takes tamsulosin",
+          "correct": true,
+          "why": "Tamsulosin blocks alpha-1A receptors in the iris dilator muscle. During cataract surgery the pupil may dilate poorly and constrict, and the slack iris billows and can slip into the incisions (intraoperative floppy iris syndrome). Warned in advance, the surgeon can prepare with drugs placed in the eye to keep the pupil open, iris hooks or a pupil-expanding ring. When an alpha-1 blocker is started electively in a man with cataract surgery already planned, starting it after the operation is preferred; he needed it now for retention."
+        },
+        {
+          "text": "Stop finasteride for 1 month before the operation",
+          "why": "Finasteride is rarely, if ever, linked to floppy iris syndrome; the problem comes from alpha-1 blockade. Stopping it would only delay shrinking his prostate."
+        }
+      ],
+      "keyPoint": "Alpha-1 blockers, tamsulosin most of all, cause intraoperative floppy iris syndrome. Tell the eye surgeon before cataract surgery; stopping the drug shortly before does not reliably prevent it.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "At his follow-up visit he voids with a steady stream, gets up once or twice a night and has had no further retention. His post-void residual is 60 mL and his creatinine is 1.0 mg/dL. His cataract surgery went well; the eye surgeon used a pupil-expanding ring.",
+          "He asked about a PSA test. The urologist explained that the USPSTF (2018) recommends against routine PSA screening at 70 or older, that his symptoms come from benign enlargement and that his prostate exam showed no nodule. He chose not to be screened. She added that if a PSA is ever checked while he takes finasteride, the value must be doubled to be interpreted.",
+          "He was told that if retention returns, or he develops repeated infections, bladder stones, blood in the urine or kidney damage from obstruction that persists after drainage, surgery such as a transurethral resection of the prostate (TURP) would be offered. Its main risks are bleeding, retrograde ejaculation, urethral stricture and, rarely, low sodium from absorbed irrigation fluid (TUR syndrome). He keeps a list of cold medicines to avoid and uses saline nasal spray instead."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "132/78"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Fisher to Dr. Okoye: years of untreated outlet symptoms, acute retention after decongestant and antihistamine cold tablets, a coude catheter, postrenal kidney injury with bilateral hydronephrosis, post-obstructive diuresis, a successful voiding trial on tamsulosin, finasteride for a large gland, and planning for his cataract surgery.",
+    "questions": [
+      {
+        "id": "p1-postop-retention",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "postoperative-urinary-retention",
+        "lead": "Retention also shows up on our own surgical patients.",
+        "ask": "A 58-year-old man had an open right inguinal hernia repair under spinal anesthesia yesterday and has needed morphine for pain. He could not void after surgery, and a straight catheter drained 820 mL. Six hours later he again could not void, and a second straight catheter drained 740 mL. Now, 6 hours after that, he still cannot pass urine despite standing, walking and privacy, and a bladder scan shows 700 mL. The catheters passed easily each time. He had no urinary symptoms before surgery. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "A third straight catheterization and another 6-hour wait",
+            "why": "Repeated failed voiding trials predict more failures. Each straight catheterization adds a little risk of injury and infection, and repeated overfilling keeps stretching the bladder muscle. After a second failure, a catheter is left in place."
+          },
+          {
+            "text": "Indwelling catheter for 1-2 days, then a voiding trial",
+            "correct": true,
+            "why": "Retention after surgery usually responds to one straight catheterization. When it keeps recurring, leaving a catheter in for about 24-48 hours lets the bladder rest and recover while the effects of spinal anesthesia and opioids wear off; then it is removed for a voiding trial (some surgeons add an alpha-1 blocker meanwhile). Cutting back opioids helps too. Risk factors include age over 50, hernia and anorectal surgery, spinal anesthesia, opioids, anticholinergic drugs and large volumes of IV fluid."
+          },
+          {
+            "text": "Suprapubic catheter placed under ultrasound guidance",
+            "why": "A suprapubic catheter is for retention when the urethral route fails or must be avoided. His catheters passed easily, and his retention is expected to be temporary."
+          },
+          {
+            "text": "Oral bethanechol and another voiding attempt",
+            "why": "Bethanechol stimulates muscarinic receptors in the bladder, but it works poorly for acute retention and causes sweating, cramps and a slow heart rate. A 700 mL bladder still needs draining."
+          },
+          {
+            "text": "Cystoscopy to look for a urethral stricture",
+            "why": "A stricture would have blocked the catheters, which passed easily. His retention comes from anesthesia, opioids and surgery, not from a narrowed urethra."
+          }
+        ],
+        "keyPoint": "Postoperative urinary retention: start with a straight (in-and-out) catheterization. If voiding still fails after one or two straight catheterizations, leave an indwelling catheter for about 24-48 hours, then repeat the voiding trial."
+      },
+      {
+        "id": "p2-prostate-nodule",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "prostate-cancer",
+        "lead": "Mr. Fisher's prostate was smooth and symmetric. Now a different exam.",
+        "ask": "A 66-year-old man who has decided after discussion with his physician to have prostate cancer screening has mild nocturia. On rectal examination there is a hard, irregular, nontender nodule in the right lobe of the prostate. His PSA is 3.2 ng/mL. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Reassurance, because the PSA is in the normal range",
+            "why": "A normal PSA does not rule out cancer; some aggressive tumors make little PSA. A suspicious rectal exam needs evaluation on its own."
+          },
+          {
+            "text": "Repeat PSA and rectal examination in 1 year",
+            "why": "Waiting a year with a hard, irregular nodule could let a curable cancer progress."
+          },
+          {
+            "text": "Start tamsulosin for presumed benign enlargement",
+            "why": "BPH makes the gland smooth, rubbery and evenly enlarged. A hard, irregular nodule is not explained by BPH, and treating his nocturia does not address it."
+          },
+          {
+            "text": "Bone scan and CT scan for staging",
+            "why": "Staging comes after a tissue diagnosis, and only for tumors at higher risk of spread."
+          },
+          {
+            "text": "Prostate MRI followed by referral for biopsy",
+            "correct": true,
+            "why": "A hard or irregular nodule on rectal exam is suspicious for cancer whatever the PSA. Prostate cancer usually arises in the peripheral zone at the back of the gland, which the examining finger can feel; BPH arises in the transition zone around the urethra. Current practice is a multiparametric MRI to guide a targeted plus systematic biopsy, which gives the diagnosis and the Gleason grade."
+          }
+        ],
+        "keyPoint": "A hard, irregular prostate nodule needs MRI and biopsy even with a normal PSA. Cancer arises in the peripheral zone (felt on rectal exam); BPH arises in the transition zone (causes outlet symptoms)."
+      },
+      {
+        "id": "p3-acute-prostatitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "urinary-tract-infection",
+        "lead": "Last one: a man with a weak stream and a fever.",
+        "ask": "A 61-year-old man has had 2 days of chills, burning on urination, frequency, a weak stream and aching pain between the scrotum and anus. Temperature is 38.4 C, pulse 88/min, respirations 16/min and blood pressure 128/76 mm Hg. He looks uncomfortable but is alert, eating and drinking, and does not appear septic. A gentle rectal exam finds a warm, swollen, exquisitely tender, boggy prostate. Urinalysis shows many white cells and positive nitrite. A bladder scan shows 70 mL. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Urine culture, then weeks of an oral fluoroquinolone",
+            "correct": true,
+            "why": "This is acute bacterial prostatitis, usually from gram-negative bacteria such as E. coli. Send urine (and blood if he looks septic) for culture, then start an antibiotic that reaches the prostate well, such as ciprofloxacin or trimethoprim-sulfamethoxazole, for about 2-4 weeks, adjusted to the culture result. Admit for intravenous antibiotics if he is septic, cannot take pills or is retaining urine; if he cannot void, the bladder is drained with a suprapubic catheter or a small urethral catheter. Some patients need 4-6 weeks of treatment."
+          },
+          {
+            "text": "Vigorous prostatic massage to collect secretions for culture",
+            "why": "Massaging an acutely infected prostate is painful and can push bacteria into the blood. Collecting prostatic secretions after massage is part of the workup for chronic prostatitis, not the acute illness.",
+            "harmful": true
+          },
+          {
+            "text": "Single dose of ceftriaxone and 7 days of doxycycline",
+            "why": "This treats gonorrhea and chlamydia, which mainly cause urethritis and epididymitis in younger sexually active men. At 61 the usual cause is an enteric gram-negative organism, and 7 days is too short for the prostate."
+          },
+          {
+            "text": "Three days of oral nitrofurantoin",
+            "why": "Nitrofurantoin reaches useful levels only in the bladder urine, not in prostate tissue, and a 3-day course is only suited to simple bladder infections."
+          },
+          {
+            "text": "Transrectal biopsy of the prostate",
+            "why": "A biopsy through infected tissue risks sepsis and has no role in diagnosing infection, which is clinical.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Fever, perineal pain and a tender, boggy prostate = acute bacterial prostatitis. Culture the urine, treat for weeks with a prostate-penetrating antibiotic (fluoroquinolone or trimethoprim-sulfamethoxazole), and avoid vigorous prostatic massage."
+      }
+    ]
+  }
+}
