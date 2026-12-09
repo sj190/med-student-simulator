@@ -828,6 +828,29 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   if (f.has('face-mask')) paintFaceMask(face, p);
   if (f.has('nippv-mask')) paintNippvMask(face, p);
+  if (f.has('psg-sensors')) {
+    // sleep-study sensors: small electrodes on the forehead, beside the eyes and on the chin, wires gathered over the head
+    const pad = '#e8e2d0';
+    const wire = '#5a6470';
+    for (const [x, y] of [[43, 12], [48, 12], [39, 18], [52, 18], [45, 27]] as [number, number][]) {
+      face.rect(x, y, 2, 1, pad);
+      face.px(x, y + 1, wire);
+    }
+    face.line([[44, 11], [44, 7]], wire);
+    face.line([[49, 11], [49, 7]], wire);
+    face.line([[39, 17], [37, 12]], wire);
+    face.line([[53, 17], [55, 12]], wire);
+  }
+  if (f.has('cpap-mask')) paintCpapMask(face, p);
+  if (f.has('nasal-packing')) {
+    // gauze packing showing at the patient's right nostril, with a small gauze pad taped under the nose
+    face.px(44, 22, WHITE);
+    face.px(45, 22, GAUZE_SHADE);
+    face.rect(43, 23, 5, 1, WHITE);
+    face.px(43, 23, TAPE);
+    face.px(47, 23, TAPE);
+    face.px(45, 23, blend(WHITE, '#b8443a', 0.35)); // a little old blood on the pad
+  }
   if (f.has('endotracheal-tube')) paintBreathingTube(face, p);
   if (f.has('nasal-cannula')) {
     const c = O2_TUBE;
@@ -1232,6 +1255,25 @@ function paintNippvMask(face: Painter, body: Painter): void {
   body.line([[46, 29], [45, 34], [41, 42], [35, 52]], '#8e9ca6');
 }
 
+/** cpap-mask: a small nasal CPAP mask over the nose with head straps and a slim hose to the machine. */
+function paintCpapMask(face: Painter, body: Painter): void {
+  const rows: [number, number, number][] = [[19, 45, 46], [20, 44, 47], [21, 44, 47], [22, 43, 48], [23, 43, 48]];
+  for (const [y, x0, x1] of rows) {
+    face.rect(x0, y, x1 - x0 + 1, 1, 'rgba(214, 240, 246, 0.5)');
+    face.px(x0, y, '#6b7c89'); // soft cushion edge
+    face.px(x1, y, '#6b7c89');
+  }
+  face.rect(44, 23, 4, 1, '#6b7c89');
+  face.line([[43, 21], [38, 20]], '#3d4a56'); // straps toward the temples, below the eyes
+  face.line([[48, 21], [53, 20]], '#3d4a56');
+  face.line([[43, 23], [39, 24]], '#3d4a56'); // lower straps under the ears
+  face.line([[48, 23], [52, 24]], '#3d4a56');
+  face.px(45, 24, '#9aa7b1'); // swivel connector
+  face.px(46, 24, '#9aa7b1');
+  // slim hose down over the chest to the bedside machine
+  body.line([[45, 25], [44, 30], [41, 38], [36, 48]], '#b8c4cc');
+}
+
 /** endotracheal-tube: tube taped at the mouth (on the face), ventilator tubing over the shoulder (on the body). */
 function paintBreathingTube(face: Painter, body: Painter): void {
   face.rect(40, 24, 12, 2, TAPE); // tape over the upper lip and cheeks
@@ -1335,6 +1377,19 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x + 1, 18, 2, 2, OUT);
       px(x + 1, 18, '#3a4250');
     }
+  }
+  if (f.has('tearful') && !f.has('drowsy') && !f.has('endotracheal-tube')) {
+    // red-rimmed lower lids, a tear welling at each eye and one running down the patient's right cheek
+    const rim = blend(t.skin, '#d0453a', 0.35);
+    const tear = '#cfe8f5';
+    rect(41, 20, 3, 1, rim);
+    rect(48, 20, 3, 1, rim);
+    px(43, 19, '#ffffff');
+    px(48, 19, '#ffffff');
+    px(42, 21, tear);
+    px(42, 22, tear);
+    px(41, 23, tear);
+    px(49, 21, tear);
   }
   if (f.has('periorbital-edema')) {
     // puffy upper lids and bags under both eyes
