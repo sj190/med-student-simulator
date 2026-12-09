@@ -1,0 +1,673 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-ras-01",
+  "status": "draft",
+  "title": "Resistant hypertension from bilateral atherosclerotic renal artery stenosis",
+  "rotation": "im",
+  "guideline": "2025 AHA/ACC multisociety guideline for high blood pressure in adults; 2025 Endocrine Society guideline on primary aldosteronism; CORAL and ASTRAL trials for renal artery stenting",
+  "topics": [
+    {
+      "topicId": "essential-hypertension",
+      "name": "Resistant hypertension: definition, excluding pseudoresistance, screening every patient for primary aldosteronism",
+      "level": "step2"
+    },
+    {
+      "topicId": "ace-inhibitor-adverse-effects",
+      "name": "Creatinine rise over 30% after an ACE inhibitor: stop the drug and look for renal artery stenosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "renal-artery-stenosis",
+      "name": "Atherosclerotic renal artery stenosis: clinical clues, duplex ultrasound first, medical therapy for most",
+      "level": "step2"
+    },
+    {
+      "topicId": "renal-artery-stenosis",
+      "name": "Indications for renal artery stenting: flash pulmonary edema (even one unexplained episode) or recurrent heart failure, hypertension uncontrolled on a full regimen, rapidly falling kidney function",
+      "level": "step2"
+    },
+    {
+      "topicId": "glomerular-hemodynamics",
+      "name": "Angiotensin II constricts the efferent arteriole to hold up GFR when renal perfusion is low",
+      "level": "step1"
+    },
+    {
+      "topicId": "renin-angiotensin-aldosterone-system",
+      "name": "Juxtaglomerular renin release; unilateral stenosis: high renin and a small kidney behind the stenosis, suppressed renin in the other kidney",
+      "level": "step1"
+    },
+    {
+      "topicId": "fibromuscular-dysplasia",
+      "name": "Fibromuscular dysplasia: balloon angioplasty without a stent; image other arterial beds",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperaldosteronism",
+      "name": "Primary aldosteronism: after biochemical confirmation, adrenal CT and adrenal vein sampling before surgery",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Leroy Pendleton",
+    "age": 67,
+    "sex": "M",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Three pills every morning, and the cuff still reads high. I brought my log so you can see for yourself.",
+    "afterEncounter": "I've got the log going again. Same chair, same time, twice a day."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 67-year-old man is seen in the internal medicine clinic because his blood pressure has stayed high for a year despite three medicines. For more than 10 years it was controlled on amlodipine alone. About 18 months ago his home readings began to climb. Chlorthalidone was added a year ago, and his metoprolol dose was raised 6 months ago, without much change.",
+      "He retired 2 years ago after 40 years as a welder at a rail yard and now restores old tractors in his garage. He has type 2 diabetes, high cholesterol and coronary artery disease with a stent placed 4 years ago. His left calf cramps after he walks about two blocks and eases when he stops. He smokes half a pack a day (about 40 pack-years). He drinks one or two beers a week.",
+      "Medicines: amlodipine 10 mg, chlorthalidone 25 mg, metoprolol succinate 100 mg, metformin 1000 mg twice daily, atorvastatin 20 mg and aspirin 81 mg, all daily. He uses a weekly pill box that his daughter fills, and the pharmacy confirms every refill has been on time. He takes no pain relievers, decongestants or supplements, and has followed a low-salt diet since his stent. His wife says he does not snore.",
+      "He brought his home cuff, which reads within 4 mm Hg of the clinic device, and a 2-week log of morning and evening readings averaging 162/92 mm Hg. Results from last week are below."
+    ],
+    "exam": {
+      "general": "Well-appearing man, sitting comfortably. Clinic pressure is the average of three seated readings after 5 minutes of rest, with a correctly sized cuff.",
+      "heent": "Fundi show narrowed arterioles with arteriovenous nicking. No hemorrhages or papilledema.",
+      "cardio": "Regular rhythm. An S4 is heard at the apex. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft and nontender. No masses. Liver and spleen not enlarged.",
+      "extremities": "No edema. Left dorsalis pedis and posterior tibial pulses weak; right foot pulses normal."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 62,
+      "bp": "172/96",
+      "rr": 14,
+      "spo2": 97,
+      "o2": "room air",
+      "weight": 86
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel (last week)",
+        "values": {
+          "na": 141,
+          "k": 3.7,
+          "cl": 101,
+          "hco3": 28,
+          "bun": 18,
+          "cr": 1.2,
+          "egfr": 66,
+          "glu": 136,
+          "ca": 9.4
+        }
+      },
+      {
+        "title": "Other results (last week)",
+        "values": {
+          "a1c": 7,
+          "uacr": 12,
+          "chol": 192,
+          "ldl": 112,
+          "hdl": 38,
+          "tg": 210
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus rhythm, rate 60. Left ventricular hypertrophy by voltage. No acute ST changes; unchanged from last year."
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-resistant-htn-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "essential-hypertension",
+      "ask": "His blood pressure is confirmed outside the clinic and he takes his medicines as prescribed. Which of the following tests is recommended for every patient with resistant hypertension?",
+      "options": [
+        {
+          "text": "Renal artery duplex ultrasound",
+          "why": "He does have clues to renal artery stenosis (worsening in his 60s, atherosclerosis in his heart and legs), and renal artery imaging may well come later. But duplex is a targeted test, ordered when clinical clues point to it; it is not the screen advised for every patient with resistant hypertension. The aldosterone and renin screen is."
+        },
+        {
+          "text": "Overnight polysomnography",
+          "why": "Obstructive sleep apnea is common in resistant hypertension, but a sleep study is ordered when symptoms or exam suggest it (snoring, witnessed pauses, daytime sleepiness, a thick neck). His wife says he does not snore."
+        },
+        {
+          "text": "Plasma aldosterone and renin activity",
+          "correct": true,
+          "why": "Primary aldosteronism is the most common curable cause of resistant hypertension, and most patients with it have a normal potassium. Guidelines advise screening everyone with resistant hypertension with a morning aldosterone and renin, whatever the potassium. A high aldosterone with a suppressed renin (high ratio) is a positive screen. Most medicines can be continued; interpret the result knowing that beta-blockers lower renin and diuretics raise it."
+        },
+        {
+          "text": "Plasma free metanephrines",
+          "why": "Pheochromocytoma is rare. Test for it when there are spells of headache, sweating and palpitations, very labile pressures, or an adrenal mass. He has none of these."
+        },
+        {
+          "text": "24-hour urine free cortisol",
+          "why": "Cushing syndrome is tested for when there are suggestive features: wide purple striae, easy bruising, proximal muscle weakness, central weight gain. He has none, so routine testing would bring more false positives than true ones."
+        }
+      ],
+      "keyPoint": "Resistant hypertension = above goal on 3 drugs of different classes at full doses, including a diuretic (or needing 4 or more). First exclude pseudoresistance (technique, adherence, white-coat effect, NSAIDs, salt), then screen every patient for primary aldosteronism with aldosterone and renin, even when potassium is normal.",
+      "reveal": {
+        "time": "12 days later",
+        "at": "Day 12",
+        "text": [
+          "His aldosterone and renin are below. The ratio is about 3 (aldosterone in ng/dL divided by renin in ng/mL/h), far under the usual screening cut-off of 20-30, so primary aldosteronism is unlikely. His renin is high despite metoprolol, which normally lowers it, although chlorthalidone and amlodipine both raise renin, so a high value alone is not very specific.",
+          "Because he has diabetes and coronary disease and his regimen had no ACE inhibitor or ARB, the attending started lisinopril 10 mg daily at the first visit, after the blood was drawn, with labs to be repeated in 1-2 weeks.",
+          "He returns today for those labs. He feels well. He has had no vomiting, diarrhea, fever or lightheadedness on standing, is passing urine normally and has taken no new medicines. His home average is 156/88 mm Hg. Lying flat for the exam, he has a soft bruit in the upper abdomen, just left of the midline, that lasts through systole into diastole. It was not noted at the first visit."
+        ],
+        "vitals": {
+          "hr": 60,
+          "bp": "158/90"
+        },
+        "exam": {
+          "abdomen": "Soft and nontender. Soft systolic-diastolic bruit in the epigastrium, just left of the midline."
+        },
+        "labs": [
+          {
+            "title": "Aldosterone and renin (drawn at the first visit)",
+            "values": {
+              "aldo": 22,
+              "renin": 7.4
+            }
+          },
+          {
+            "title": "Basic metabolic panel (today)",
+            "values": {
+              "na": 139,
+              "k": 5.3,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 31,
+              "cr": 1.9,
+              "egfr": 38,
+              "glu": 128,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Urinalysis (today)",
+            "values": {
+              "ua-sg": 1.012,
+              "ua-protein": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "None seen"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-creatinine-jump",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ace-inhibitor-adverse-effects",
+      "ask": "His creatinine has risen from 1.2 to 1.9 mg/dL since lisinopril was started. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop lisinopril and repeat the labs in 1 week",
+          "correct": true,
+          "why": "A small creatinine rise (up to about 30%) is expected after an ACE inhibitor or ARB. His has risen by almost 60% with a potassium of 5.3, so the drug should be stopped, the labs repeated, and a cause looked for. He has no vomiting, diarrhea, NSAIDs or low blood pressure to explain it, and his urine is bland."
+        },
+        {
+          "text": "Continue lisinopril and repeat the labs in 3 months",
+          "why": "This is the right plan for a rise of up to about 30% with a normal potassium. With a rise of almost 60% and a potassium of 5.3, continuing the drug risks worsening kidney injury and hyperkalemia.",
+          "harmful": true
+        },
+        {
+          "text": "Switch lisinopril to losartan at a low dose",
+          "why": "ARBs block angiotensin II at its receptor, so they relax the efferent arteriole just as ACE inhibitors do. The creatinine would stay up. Switching helps with an ACE inhibitor cough, not with this."
+        },
+        {
+          "text": "Stop chlorthalidone and continue lisinopril",
+          "why": "A diuretic can add to a creatinine rise when a patient is dry, but he is hypertensive, not orthostatic, and has taken chlorthalidone for a year with a stable creatinine. The new factor is lisinopril."
+        },
+        {
+          "text": "Add spironolactone for the uncontrolled pressure",
+          "harmful": true,
+          "why": "Spironolactone is the usual fourth drug in resistant hypertension, but not now. His potassium is 5.3 and his kidney function has just fallen; adding an aldosterone blocker on top of an ACE inhibitor could push his potassium to a dangerous level."
+        }
+      ],
+      "keyPoint": "After starting an ACE inhibitor or ARB, a creatinine rise over 30% (or rising potassium) means stop the drug and look for a cause, including volume loss, NSAIDs and renovascular disease.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 19",
+        "text": [
+          "Lisinopril was stopped. A week later his creatinine is nearly back to baseline, so the drop in filtration was hemodynamic rather than injury to the kidney. Off lisinopril, his home average is back to 166/94 mm Hg."
+        ],
+        "vitals": {
+          "hr": 62,
+          "bp": "168/94"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.5,
+              "cl": 102,
+              "hco3": 27,
+              "bun": 20,
+              "cr": 1.3,
+              "egfr": 60,
+              "glu": 131,
+              "ca": 9.4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "renal-artery-stenosis",
+      "ask": "Which of the following is the most likely cause of his resistant hypertension?",
+      "options": [
+        {
+          "text": "Obstructive sleep apnea",
+          "why": "A common contributor to resistant hypertension, but he has no snoring or daytime sleepiness, and it would not explain the abdominal bruit, the high renin or the creatinine jump on lisinopril."
+        },
+        {
+          "text": "Primary aldosteronism",
+          "why": "Here the adrenal gland makes aldosterone on its own, so renin is suppressed and the aldosterone-to-renin ratio is high. His renin is high and the ratio is about 3: his aldosterone is being driven by renin (secondary hyperaldosteronism)."
+        },
+        {
+          "text": "Diabetic kidney disease",
+          "why": "Diabetic kidney disease raises blood pressure slowly and almost always shows albumin in the urine first. His urine albumin is normal, and it would not cause a bruit or a reversible 60% creatinine rise on an ACE inhibitor."
+        },
+        {
+          "text": "Atherosclerotic renal artery stenosis",
+          "correct": true,
+          "why": "Several clues point here: hypertension that worsened in his 60s in a smoker with coronary and leg artery disease, resistance to three drugs, a systolic-diastolic abdominal bruit, a high renin (on metoprolol, though his diuretic and amlodipine also raise renin), and a creatinine rise of almost 60% after an ACE inhibitor that reversed when it was stopped. A rise that large on an ACE inhibitor is itself a classic clue: it suggests both renal arteries (or the artery to a single working kidney) are narrowed."
+        },
+        {
+          "text": "Fibromuscular dysplasia",
+          "why": "Fibromuscular dysplasia also narrows the renal arteries and causes a bruit, but it typically affects women under 50 without atherosclerosis. In a 67-year-old smoker with vascular disease elsewhere, atherosclerosis is far more likely."
+        }
+      ],
+      "keyPoint": "Clues to atherosclerotic renal artery stenosis: hypertension that starts or worsens after 55, resistant hypertension, abdominal bruit, flash pulmonary edema, creatinine rise over 30% on an ACE inhibitor or ARB, atherosclerosis elsewhere, low potassium with metabolic alkalosis (secondary hyperaldosteronism) and a small kidney on the narrowed side.",
+      "reveal": {
+        "text": [
+          "The attending agrees and plans imaging of the renal arteries, but first asks you to explain why lisinopril lowered his filtration rate."
+        ]
+      }
+    },
+    {
+      "id": "q4-efferent-arteriole",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "glomerular-hemodynamics",
+      "ask": "Which of the following best explains why his glomerular filtration rate fell after lisinopril was started?",
+      "options": [
+        {
+          "text": "Loss of prostaglandin-mediated afferent dilation",
+          "why": "Prostaglandins keep the afferent arteriole open when perfusion is low; NSAIDs block them and lower filtration that way. ACE inhibitors do not block prostaglandins, and he takes no NSAIDs."
+        },
+        {
+          "text": "Loss of angiotensin II-mediated efferent constriction",
+          "correct": true,
+          "why": "Beyond a narrowed renal artery, pressure in the afferent arteriole is low. The juxtaglomerular cells in the afferent arteriole wall sense this and release renin, and the angiotensin II that follows constricts the efferent arteriole more than the afferent. That raises pressure inside the glomerular capillaries and keeps filtration up. An ACE inhibitor removes angiotensin II, the efferent arteriole relaxes, glomerular pressure falls and filtration drops. When both arteries are narrowed, neither kidney can make up for it, so creatinine rises sharply."
+        },
+        {
+          "text": "Bradykinin buildup that injures the tubules",
+          "why": "ACE also breaks down bradykinin, so ACE inhibitors raise bradykinin, which causes cough and angioedema. Bradykinin dilates vessels; it does not damage the tubules. His urine is bland, and ARBs, which do not affect bradykinin, lower filtration the same way."
+        },
+        {
+          "text": "Lower aldosterone causing salt and volume loss",
+          "why": "Less aldosterone does mean slightly more sodium loss and a higher potassium, but he is not volume depleted (blood pressure is high, no orthostasis). The fall in filtration is a direct effect on glomerular pressure."
+        },
+        {
+          "text": "Blocked creatinine secretion in the proximal tubule",
+          "why": "Trimethoprim and cimetidine raise creatinine this way without changing the true filtration rate, and the BUN does not rise. His BUN rose with the creatinine, and lisinopril does not block creatinine secretion."
+        }
+      ],
+      "keyPoint": "Low afferent pressure makes juxtaglomerular cells release renin; angiotensin II constricts the efferent arteriole to hold up glomerular pressure. ACE inhibitors and ARBs remove that support, so filtration falls when the renal arteries are narrowed.",
+      "reveal": {
+        "text": [
+          "The attending nods and asks which imaging study you would order first."
+        ]
+      }
+    },
+    {
+      "id": "q5-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "renal-artery-stenosis",
+      "ask": "Which of the following is the most appropriate initial imaging study?",
+      "options": [
+        {
+          "text": "Catheter renal angiography",
+          "why": "The reference standard, but it is invasive, uses contrast and carries risks such as arterial injury and cholesterol embolism. It is done when revascularization is planned in the same session, not as a first test."
+        },
+        {
+          "text": "Captopril-enhanced renal scintigraphy",
+          "why": "This older functional scan is no longer recommended: it is less accurate than direct imaging, especially with reduced kidney function or narrowing on both sides, and it does not show the anatomy."
+        },
+        {
+          "text": "Renal ultrasound without Doppler",
+          "why": "Plain ultrasound shows kidney size and rules out obstruction, and unequal kidneys are a clue, but it cannot measure flow in the renal arteries or grade a stenosis."
+        },
+        {
+          "text": "Renal vein renin sampling",
+          "why": "An invasive catheter test once used to predict who would benefit from surgery. It does not show the arteries and is rarely used now."
+        },
+        {
+          "text": "Renal artery duplex ultrasound",
+          "correct": true,
+          "why": "Duplex ultrasound is noninvasive, needs no contrast or radiation, and measures flow speed in both renal arteries, which grades the narrowing. It also measures kidney size and resistive index: a kidney behind a tight stenosis shrinks, and a difference of more than 1.5 cm (his are 9.0 and 10.6 cm) supports the diagnosis. It does depend on the operator and the patient's build. CT angiography (iodinated contrast) or MR angiography are alternatives when duplex is not diagnostic or anatomy is needed for planning."
+        }
+      ],
+      "keyPoint": "Suspected renal artery stenosis: start with renal artery duplex ultrasound. CT or MR angiography if duplex is not diagnostic; catheter angiography only when intervention is planned.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 26",
+        "text": [
+          "The duplex study is done. His creatinine is stable."
+        ],
+        "tests": [
+          {
+            "id": "renal-artery-duplex",
+            "result": "Right renal artery: peak systolic velocity 360 cm/s at the origin with turbulent flow beyond it; renal-to-aortic ratio 4.5, consistent with 60-99% stenosis. Left renal artery: peak systolic velocity 290 cm/s at the origin; ratio 3.6, consistent with 60-99% stenosis. Right kidney 9.0 cm, left kidney 10.6 cm, both without hydronephrosis. Resistive index 0.66 on the right and 0.70 on the left. Atherosclerotic plaque along the abdominal aorta; no aneurysm."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.4,
+              "cl": 102,
+              "hco3": 27,
+              "bun": 19,
+              "cr": 1.3,
+              "egfr": 60,
+              "glu": 124,
+              "ca": 9.4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-medical-therapy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "renal-artery-stenosis",
+      "ask": "He has narrowing of both renal arteries at their origins. His creatinine is stable at 1.3 mg/dL, he has never had pulmonary edema, and a fourth drug such as spironolactone has not yet been tried. Which of the following is the most appropriate management?",
+      "options": [
+        {
+          "text": "Stent both renal arteries during catheter angiography",
+          "why": "In large trials (CORAL, ASTRAL), adding stents to good medical therapy in atherosclerotic renal artery stenosis did not lower blood pressure meaningfully, protect kidney function, or reduce heart attacks, strokes or deaths, and it carried procedure risks. Stenting is kept for specific situations he does not have."
+        },
+        {
+          "text": "Refer for surgical aortorenal bypass grafting",
+          "why": "Open surgery has higher risks than stenting and is now reserved for rare cases, such as complex anatomy or a stenosis that needs repair during aortic surgery. It is not first-line for him."
+        },
+        {
+          "text": "Statin, smoking cessation and blood pressure drugs",
+          "correct": true,
+          "why": "Atherosclerotic renal artery stenosis is one sign of widespread atherosclerosis, and his greatest risks are heart attack and stroke. Treat it like coronary disease: control blood pressure (here, adding spironolactone with potassium checks), a high-intensity statin, continued aspirin, diabetes control and stopping smoking. ACE inhibitors and ARBs often can be used with close monitoring, but they are held in his case after the large creatinine rise. Revascularization is for flash pulmonary edema, hypertension that stays uncontrolled on a full regimen (one that includes a mineralocorticoid receptor antagonist such as spironolactone, which he has not yet had), or kidney function falling fast."
+        },
+        {
+          "text": "Balloon angioplasty of both arteries without stents",
+          "why": "This is the treatment for fibromuscular dysplasia, where the narrowing lies in the middle of the artery. Atherosclerotic plaque at the origin is usually an extension of aortic plaque; it recoils after balloon dilation alone, so when these lesions are treated a stent is used."
+        },
+        {
+          "text": "Restart lisinopril at a higher dose to protect the kidneys",
+          "harmful": true,
+          "why": "His creatinine rose almost 60% on a low dose because both kidneys depend on angiotensin II to keep filtering. A higher dose would cause acute kidney injury and hyperkalemia."
+        }
+      ],
+      "keyPoint": "Atherosclerotic renal artery stenosis is treated medically for most patients (blood pressure control, high-intensity statin, antiplatelet therapy, no smoking). Stenting did not improve outcomes in CORAL and ASTRAL.",
+      "reveal": {
+        "time": "8 months later",
+        "at": "Month 8",
+        "text": [
+          "At 3 months he had quit smoking with varenicline and counseling, his atorvastatin had been raised to 80 mg (LDL 64 mg/dL), and spironolactone 25 mg had been added, with potassium 4.7 and creatinine 1.3. His home average was 134/80 mm Hg.",
+          "Over the past month his home readings crept back to the 160s over 90s even though he took every dose. Tonight he woke at 2 a.m. unable to breathe and was brought to the emergency department sitting bolt upright, sweating, with crackles to the top of both lungs. Noninvasive ventilation, intravenous nitroglycerin and intravenous furosemide were started. The vitals and results below are from his arrival."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 112,
+          "bp": "214/118",
+          "rr": 32,
+          "spo2": 91,
+          "o2": "BiPAP, 50% oxygen",
+          "weight": 87
+        },
+        "exam": {
+          "general": "Sitting upright, sweating, speaking in short phrases.",
+          "cardio": "Tachycardic, regular. S4 present. No new murmur. Jugular venous pressure about 10 cm.",
+          "pulm": "Crackles from the bases to the apices on both sides.",
+          "extremities": "Trace ankle edema."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (arrival)",
+            "values": {
+              "na": 138,
+              "k": 4.9,
+              "cl": 103,
+              "hco3": 21,
+              "bun": 34,
+              "cr": 1.8,
+              "egfr": 40,
+              "glu": 182,
+              "ca": 9.1
+            }
+          },
+          {
+            "title": "Cardiac markers (arrival)",
+            "values": {
+              "bnp": 860,
+              "trop": 0.03
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Bilateral perihilar haziness with Kerley B lines and small pleural effusions on both sides. Heart size at the upper limit of normal."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 110. Left ventricular hypertrophy by voltage. No new ST elevation or depression compared with prior tracings."
+          }
+        ],
+        "findings": [
+          "nippv-mask",
+          "tachypnea",
+          "diaphoresis",
+          "jvd",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-flash-edema",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "renal-artery-stenosis",
+      "ask": "By morning he is breathing comfortably on 2 L of oxygen, and his pressure is 146/84 mm Hg. A repeat troponin is unchanged. An echocardiogram shows an ejection fraction of 60%, left ventricular hypertrophy, no wall motion abnormality and no significant valve disease. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add hydralazine and continue medical therapy alone",
+          "why": "More drugs may lower the pressure, but he is already on four. Sudden pulmonary edema with a normal ejection fraction in someone with narrowing of both renal arteries is one of the clear reasons to revascularize, because further episodes can be fatal."
+        },
+        {
+          "text": "Restart lisinopril to treat his heart failure",
+          "harmful": true,
+          "why": "His ejection fraction is normal, so this is not the reduced-ejection-fraction heart failure in which ACE inhibitors save lives. With both renal arteries narrowed and a creatinine already rising, lisinopril would worsen kidney function and potassium."
+        },
+        {
+          "text": "Coronary angiography to look for ischemia",
+          "why": "Ischemia can cause sudden pulmonary edema, but his troponin stayed flat, the ECG has no new changes, and there is no wall motion abnormality. The surge of pressure with narrowed renal arteries explains the event."
+        },
+        {
+          "text": "Renal artery angioplasty with stenting",
+          "correct": true,
+          "why": "Sudden (flash) pulmonary edema with severe hypertension and a normal ejection fraction is a classic presentation of narrowing of both renal arteries, sometimes called Pickering syndrome: with both arteries narrowed, the kidneys hold on to salt and water, angiotensin II drives the pressure up, and a stiff, thickened left ventricle turns the surge into sudden pulmonary edema. Flash pulmonary edema (even one unexplained episode), recurrent heart failure without another cause, hypertension that stays uncontrolled on a full regimen, and rapidly falling kidney function are the accepted reasons to stent. Angiography confirms the narrowing and stents are placed in the same procedure."
+        },
+        {
+          "text": "Start maintenance hemodialysis",
+          "why": "His creatinine is 1.8 mg/dL with an eGFR of 40, and the fluid responded to diuretics. Dialysis is for kidney failure with refractory fluid overload, hyperkalemia, acidosis or uremia."
+        }
+      ],
+      "keyPoint": "Stent an atherosclerotic renal artery stenosis only for specific indications: flash pulmonary edema (even one unexplained episode) or recurrent heart failure, hypertension uncontrolled on a full regimen including spironolactone, or rapidly falling kidney function with significant narrowing.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Month 10",
+        "text": [
+          "Angiography on day 3 showed 85% narrowing at the origin of the right renal artery and 75% at the left, and a stent was placed in each. The procedure went without complications, and he was discharged 2 days later.",
+          "At follow-up he has had no further breathlessness and still does not smoke. His home average is 128/76 mm Hg on amlodipine, chlorthalidone, metoprolol and spironolactone. He takes aspirin and atorvastatin 80 mg, with clopidogrel for a short time as advised by the interventional team. A duplex study is planned to check the stents."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 64,
+          "bp": "128/76",
+          "rr": 14,
+          "spo2": 97,
+          "o2": "room air",
+          "weight": 85
+        },
+        "exam": {
+          "general": "Well-appearing, comfortable.",
+          "cardio": "Regular rhythm. S4 present. No murmurs.",
+          "pulm": "Clear to auscultation on both sides.",
+          "extremities": "No edema."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.3,
+              "cl": 101,
+              "hco3": 27,
+              "bun": 22,
+              "cr": 1.4,
+              "egfr": 55,
+              "glu": 118,
+              "ca": 9.4
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Pendleton to Dr. Hale: a 67-year-old retired welder with resistant hypertension, a negative aldosteronism screen, a large creatinine rise on lisinopril, bilateral renal artery stenosis on duplex, medical therapy, and stents after an episode of flash pulmonary edema.",
+    "questions": [
+      {
+        "id": "p1-fmd-treatment",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "fibromuscular-dysplasia",
+        "lead": "Good. Now a renal artery problem in a very different patient.",
+        "ask": "A 36-year-old woman was found to have hypertension 6 months ago. Her pressure remains about 154/98 mm Hg on amlodipine 10 mg, and she hopes to become pregnant next year. CT angiography shows alternating narrowing and widening of the middle and far parts of the right renal artery. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Balloon angioplasty with a stent in the right renal artery",
+            "why": "Stents are not used routinely in fibromuscular dysplasia. They are kept for a tear in the artery wall caused by the balloon, or for narrowing that comes back after angioplasty."
+          },
+          {
+            "text": "Balloon angioplasty of the right renal artery without a stent",
+            "correct": true,
+            "why": "This string-of-beads pattern in the middle and far renal artery of a young woman is fibromuscular dysplasia, a noninflammatory, nonatherosclerotic disease of the artery wall. Unlike atherosclerotic disease, it responds well to balloon angioplasty alone, which often cures or greatly improves the hypertension, especially when it is recent. That matters here because ACE inhibitors and ARBs must be avoided in pregnancy. Everyone with fibromuscular dysplasia should also have the arteries from head to pelvis imaged once, looking for aneurysms and dissections, particularly in the carotid and vertebral arteries."
+          },
+          {
+            "text": "Start lisinopril and recheck her pressure in 3 months",
+            "why": "ACE inhibitors cause fetal kidney damage in the second and third trimesters and should be avoided in a woman planning pregnancy. Drugs alone also miss the chance to cure a lesion that responds well to angioplasty."
+          },
+          {
+            "text": "Surgical bypass of the right renal artery",
+            "why": "Surgery is kept for fibromuscular dysplasia with complex branch disease, aneurysms, or failure of angioplasty. A simple lesion like hers is treated through a catheter."
+          },
+          {
+            "text": "High-dose glucocorticoids for arteritis",
+            "why": "Steroids treat inflammatory arteritis such as Takayasu arteritis, which narrows the aorta and the origins of its branches with high inflammatory markers and weak arm pulses. A beaded middle segment fits fibromuscular dysplasia, which is not inflammatory."
+          }
+        ],
+        "keyPoint": "Fibromuscular dysplasia (young or middle-aged woman, string of beads in the middle and far renal artery): balloon angioplasty without a stent, and one-time head-to-pelvis vascular imaging."
+      },
+      {
+        "id": "p2-adrenal-vein-sampling",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "primary-hyperaldosteronism",
+        "lead": "His aldosterone screen was negative. Let's take a patient whose screen was positive.",
+        "ask": "A 51-year-old man has hypertension on three drugs and a potassium of 3.2 mEq/L. His aldosterone is 28 ng/dL with a suppressed renin, and an oral salt-loading test confirms primary aldosteronism. CT shows a 1.4-cm nodule in the left adrenal gland and a normal right gland. He would choose surgery if it could cure him. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Laparoscopic removal of the left adrenal gland",
+            "why": "Removing the left gland on the basis of CT alone risks taking out a harmless nodule while the true source, or both glands, keep making aldosterone. The side must be proven first."
+          },
+          {
+            "text": "Spironolactone with no further evaluation",
+            "why": "This is the treatment for bilateral adrenal hyperplasia or for patients who do not want or cannot have surgery. He wants surgery, so it must first be shown whether one gland is responsible."
+          },
+          {
+            "text": "Fine-needle biopsy of the adrenal nodule",
+            "why": "A biopsy cannot tell whether a nodule makes aldosterone and can cause bleeding, or a dangerous crisis if the mass is a pheochromocytoma. Adrenal biopsy has almost no role here."
+          },
+          {
+            "text": "Repeat aldosterone and renin off all medicines",
+            "why": "The diagnosis is already confirmed. Repeating the screen adds nothing and stopping his drugs would leave his pressure uncontrolled."
+          },
+          {
+            "text": "Adrenal vein sampling",
+            "correct": true,
+            "why": "Nonfunctioning adrenal nodules are common after about 35-40 years of age, and CT alone often points to the wrong side or misses bilateral disease. Sampling blood from both adrenal veins (with cortisol to confirm catheter position) shows whether aldosterone comes from one gland. If it lateralizes, removing that gland usually cures the low potassium and improves or cures the hypertension. If both glands contribute, treatment is spironolactone or eplerenone."
+          }
+        ],
+        "keyPoint": "Primary aldosteronism: screen with aldosterone and renin, confirm (for example with salt loading), then adrenal CT, then adrenal vein sampling in surgical candidates. One gland: adrenalectomy. Both glands: spironolactone or eplerenone."
+      },
+      {
+        "id": "p3-unilateral-stenosis",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "renin-angiotensin-aldosterone-system",
+        "lead": "Last one, from physiology.",
+        "ask": "Suppose that only his right renal artery had been narrowed and the left renal artery was normal. If this had been present for several years, which of the following would most likely be found for the renin each kidney secretes (measured by renal vein sampling) and the size of each kidney?",
+        "options": [
+          {
+            "text": "Right kidney: high renin, small. Left kidney: low renin, normal size",
+            "correct": true,
+            "why": "Low pressure beyond the stenosis makes the juxtaglomerular cells of the right kidney release renin; over years that kidney shrinks from chronic underperfusion (ischemic nephropathy), which is why unequal kidney sizes are a clue. The left kidney sees the high systemic pressure and high angiotensin II, so its renin is suppressed by feedback; it stays normal in size. Renal vein renin lateralizes to the stenotic side (ratio >1.5); the other kidney may develop hypertensive nephrosclerosis."
+          },
+          {
+            "text": "Right kidney: high renin, small. Left kidney: high renin, small",
+            "why": "Both kidneys behave this way only when both arteries are narrowed. A normally perfused kidney exposed to high blood pressure and high angiotensin II turns its own renin down."
+          },
+          {
+            "text": "Right kidney: low renin, small. Left kidney: high renin, normal size",
+            "why": "This reverses the physiology. The juxtaglomerular cells release renin when the pressure they sense falls, which happens beyond the stenosis, not in the normally perfused kidney."
+          },
+          {
+            "text": "Right kidney: high renin, enlarged. Left kidney: low renin, normal size",
+            "why": "Chronic underperfusion makes a kidney shrink, not grow. Compensatory enlargement, if any, happens in the healthy kidney."
+          },
+          {
+            "text": "Right kidney: normal renin, normal size. Left kidney: normal renin, normal size",
+            "why": "A hemodynamically significant stenosis lowers the pressure reaching the juxtaglomerular apparatus, so renin rises on that side; that rise is what causes the hypertension. In long-standing disease the plasma renin may drift back toward normal, but the narrowed side still secretes more renin than the other."
+          }
+        ],
+        "keyPoint": "Unilateral renal artery stenosis: the narrowed kidney releases renin and shrinks over time, while the other kidney's renin is suppressed by the high pressure and angiotensin II. Renal vein renin lateralizes to the stenotic side (ratio >1.5); the other kidney may develop hypertensive nephrosclerosis."
+      }
+    ]
+  }
+}
