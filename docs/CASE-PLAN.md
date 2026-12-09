@@ -30,7 +30,7 @@ Hair styles: short, long, bun, buzz.
 | im-as-01 | aortic-stenosis, hypertrophic-cardiomyopathy, bicuspid-aortic-valve | Exertional syncope from severe AS; valve replacement | Mr. Frank Delgado, 82 M, #e0ac69, short #e8e8e8 | reviewed |
 | im-varices-01 | esophageal-varices, cirrhosis, upper-gastrointestinal-bleeding, spontaneous-bacterial-peritonitis | Variceal bleed in alcohol cirrhosis; octreotide, antibiotics, banding | Mr. Dale Hutchins, 52 M, #f1c27d, short #6b4a2f | reviewed |
 | im-pyelo-01 | pyelonephritis, septic-shock, nephrolithiasis | Obstructing infected stone: urosepsis needs drainage | Mrs. Lucia Ferreira, 61 F, #e0ac69, long #2b1a10 | reviewed |
-| im-aki-01 | acute-tubular-necrosis, prerenal-acute-kidney-injury, contrast-induced-nephropathy, acute-interstitial-nephritis | Hospital AKI: prerenal vs ATN (FeNa, casts) | Mr. Hiroshi Tanaka, 69 M, #f1c27d, short #9a9a9a | planned |
+| im-aki-01 | acute-tubular-necrosis, prerenal-acute-kidney-injury, contrast-induced-nephropathy, acute-interstitial-nephritis | Hospital AKI: prerenal vs ATN (FeNa, casts) | Mr. Hiroshi Tanaka, 69 M, #f1c27d, short #9a9a9a | reviewed |
 | im-myeloma-01 | multiple-myeloma, hypercalcemia-of-malignancy, primary-hyperparathyroidism | Back pain, high calcium, kidney injury, anemia | Mr. Clarence Booker, 67 M, #5c3a21, buzz #9a9a9a | planned |
 | im-endocarditis-01 | infective-endocarditis, rheumatic-heart-disease | Right-sided endocarditis in a person who injects drugs; septic emboli | Ms. Brianna Sutter, 29 F, #ffdbac, long #d8b45a | planned |
 | im-cap-01 | community-acquired-pneumonia, empyema, aspiration-pneumonia | CAP whose effusion becomes an empyema; chest tube | Mr. Emmanuel Adeyemi, 63 M, #5c3a21, short #141414 | planned |

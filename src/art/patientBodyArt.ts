@@ -564,6 +564,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     px(42, 33, shade(t.skinShade, -0.15));
   }
   paintNeckFindings(p, t, f);
+  if (f.has('dialysis-catheter')) {
+    // temporary dialysis line in the right side of the neck: clear dressing, then two limbs with red and blue caps on the upper chest
+    rect(42, 31, 3, 3, '#eef4f6');
+    px(43, 32, '#9aa7b1');
+    p.line([[43, 34], [42, 37], [41, 39]], '#f2f2f2');
+    p.line([[44, 34], [44, 37], [44, 39]], '#f2f2f2');
+    rect(40, 39, 2, 2, '#c0392b');
+    rect(43, 39, 2, 2, '#2f6fb3');
+  }
 
   // head
   head.rect(41, 11, 10, 1, t.skin);

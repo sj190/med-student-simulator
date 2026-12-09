@@ -1,0 +1,669 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-aki-01",
+  "status": "draft",
+  "title": "Hospital-acquired acute tubular necrosis after hypotension, contrast and nephrotoxic drugs",
+  "rotation": "im",
+  "guideline": "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012) and ACR-NKF consensus on intravenous iodinated contrast in kidney disease (2020)",
+  "topics": [
+    {
+      "topicId": "acute-tubular-necrosis",
+      "name": "ATN: diagnosis (muddy brown granular casts, high FeNa/FeUrea, isosthenuric urine) and supportive management",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-tubular-necrosis",
+      "name": "Indications for urgent dialysis in AKI (refractory hyperkalemia, acidosis, volume overload, uremic complications, toxins)",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-tubular-necrosis",
+      "name": "Recovery (polyuric) phase of ATN: volume, potassium and magnesium losses",
+      "level": "step2"
+    },
+    {
+      "topicId": "prerenal-acute-kidney-injury",
+      "name": "Prerenal vs intrinsic AKI: FeNa, FeUrea after diuretics, BUN:creatinine ratio, urine sediment",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Hyperkalemia ECG changes; calcium stabilizes the cardiac membrane without lowering potassium",
+      "level": "step1"
+    },
+    {
+      "topicId": "nsaid-induced-kidney-injury",
+      "name": "Nephrotoxins in hospital AKI: NSAIDs, ACE inhibitors, vancomycin with piperacillin-tazobactam, contrast",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-interstitial-nephritis",
+      "name": "Drug-induced AIN: fever, rash, eosinophilia, white cell casts; stop the drug",
+      "level": "step2"
+    },
+    {
+      "topicId": "contrast-induced-nephropathy",
+      "name": "Preventing contrast-associated AKI: isotonic IV fluids for high-risk patients; hold metformin",
+      "level": "step2"
+    },
+    {
+      "topicId": "renal-blood-flow",
+      "name": "Why the outer medulla (proximal straight tubule, thick ascending limb) is most vulnerable to ischemia",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Hiroshi Tanaka",
+    "age": 69,
+    "sex": "M",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Good morning. The nurses keep measuring my urine and writing things down. My leg feels better, so what is wrong now?",
+    "afterEncounter": "Thank you for explaining it. I will tell my daughter to bring my pill list so you can check it."
+  },
+  "opening": {
+    "time": "Hospital day 3, morning",
+    "at": "Day 3",
+    "text": [
+      "A 69-year-old man was admitted 2 days ago with cellulitis of the left shin. He repairs and sells used bicycles from his garage, and a week ago he cut his shin on a chainring. On admission he had a temperature of 38.9 C, spreading redness and a small abscess, which was drained at the bedside. A CT scan of the leg with intravenous contrast showed no deep abscess or gas. He was started on intravenous vancomycin and piperacillin-tazobactam, and ketorolac every 6 hours for pain.",
+      "He has type 2 diabetes, hypertension and heart failure with preserved ejection fraction. At home he takes metformin, lisinopril and furosemide 20 mg daily. Metformin was replaced with correction-scale insulin on admission, but his lisinopril and furosemide were continued.",
+      "On his first night in hospital his blood pressure fell to 82/46 mm Hg and stayed below 90 systolic for about 6 hours; it came back up after 2 liters of lactated Ringer's solution. Yesterday his urine output dropped, and the night team gave 40 mg of intravenous furosemide 10 hours ago with little response. He has made 260 mL of urine in the last 12 hours, and he weighs 78 kg (admission weight 76 kg). His vancomycin trough this morning is 27 mcg/mL, well above the range his AUC-guided dosing was meant to give. A bladder scan after he voided shows almost no urine left behind."
+    ],
+    "exam": {
+      "general": "Alert, sitting up in bed, comfortable at rest.",
+      "heent": "Mucous membranes moist.",
+      "cardio": "Regular rhythm, no murmur or rub. Jugular venous pressure about 8 cm.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Bladder not palpable.",
+      "skin": "No rash.",
+      "extremities": "Left shin: redness fading well inside the borders marked on admission; the drained wound is packed and has a little serous drainage. Trace edema at both ankles.",
+      "neuro": "Alert and oriented. No asterixis."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 84,
+      "bp": "134/78",
+      "rr": 16,
+      "spo2": 96,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel, on admission (day 1)",
+        "values": {
+          "na": 138,
+          "k": 4.4,
+          "cl": 102,
+          "hco3": 24,
+          "bun": 18,
+          "cr": 1,
+          "glu": 212,
+          "ca": 9.2
+        }
+      },
+      {
+        "title": "Basic metabolic panel, today (day 3)",
+        "values": {
+          "na": 136,
+          "k": 5.4,
+          "cl": 105,
+          "hco3": 19,
+          "bun": 42,
+          "cr": 2.6,
+          "glu": 164,
+          "ca": 8.7
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "CBC with differential, today",
+        "values": {
+          "wbc": 11.8,
+          "hgb": 12.9,
+          "hct": 39,
+          "plt": 248,
+          "eos": 2
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "bladder-scan",
+        "result": "Post-void residual 40 mL."
+      }
+    ],
+    "findings": [
+      "cellulitis-leg-left",
+      "iv-line",
+      "iv-bag"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-feurea",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "prerenal-acute-kidney-injury",
+      "ask": "A urinalysis with microscopy has been sent. Which of the following additional urine studies best distinguishes a prerenal cause from tubular injury in this patient?",
+      "options": [
+        {
+          "text": "Fractional excretion of sodium",
+          "why": "FeNa under 1% suggests a prerenal state and over 2% suggests tubular injury, but only when no diuretic has been given. Furosemide blocks sodium reabsorption in the loop of Henle, so after last night's dose his FeNa can be high even if his kidneys are simply underperfused."
+        },
+        {
+          "text": "Fractional excretion of urea",
+          "correct": true,
+          "why": "Urea is reabsorbed mainly in the proximal tubule and medullary collecting duct, steps that loop diuretics barely touch. A prerenal kidney holds on to urea (FeUrea under about 35%); injured tubules cannot (FeUrea over about 50%). It is the preferred index when a diuretic has been given in the past day or so. It needs urine urea nitrogen and creatinine with matching serum values."
+        },
+        {
+          "text": "Urine eosinophils",
+          "why": "Once used to look for acute interstitial nephritis, but eosinophils in the urine are neither sensitive nor specific for it and are no longer recommended. They do not separate prerenal from tubular injury."
+        },
+        {
+          "text": "Urine protein-to-creatinine ratio",
+          "why": "Measures how much protein the kidney leaks, which matters for glomerular disease. Both prerenal injury and tubular injury cause little or no protein, so it does not tell them apart."
+        },
+        {
+          "text": "Urine osmolality",
+          "why": "A concentrated urine (osmolality over 500) fits a prerenal state, but loop diuretics wash out the medullary concentration gradient, so after furosemide his urine can be dilute even if his kidneys are only underperfused. It is too unreliable here."
+        }
+      ],
+      "keyPoint": "Prerenal vs tubular injury: FeNa under 1% vs over 2%. After a diuretic, use fractional excretion of urea instead (under 35% prerenal, over 50% tubular injury).",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 3",
+        "text": [
+          "The urine results are back. Using the morning serum values (sodium 136, creatinine 2.6, BUN 42), the fractional excretion of sodium is about 3.2% (hard to interpret after furosemide) and the fractional excretion of urea is about 54%. His BUN-to-creatinine ratio is 16."
+        ],
+        "labs": [
+          {
+            "title": "Urinalysis with microscopy",
+            "values": {
+              "ua-color": "Yellow, slightly cloudy",
+              "ua-sg": 1.012,
+              "ua-ph": 5.5,
+              "ua-protein": "Trace",
+              "ua-glucose": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "2-4 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Many muddy brown granular casts; renal tubular epithelial cells"
+            }
+          },
+          {
+            "title": "Urine chemistry",
+            "values": {
+              "u-na": 64,
+              "u-cr": 38,
+              "u-un": 330,
+              "u-osm": 320
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-tubular-necrosis",
+      "ask": "Which of the following is the most likely cause of this patient's acute kidney injury?",
+      "options": [
+        {
+          "text": "Prerenal azotemia from volume depletion",
+          "why": "A prerenal kidney is structurally intact: it holds on to sodium and urea (FeUrea under 35%), makes concentrated urine and shows a bland sediment, often with a BUN-to-creatinine ratio over 20. His FeUrea is 54%, his urine osmolality is 320, his sediment is full of granular casts, and his creatinine kept rising after his blood pressure recovered."
+        },
+        {
+          "text": "Acute interstitial nephritis from piperacillin",
+          "why": "Beta-lactams can cause an allergic interstitial nephritis, but it usually brings fever, rash, eosinophilia, and white cells and white cell casts in the urine. His fever is settling, he has no rash, his eosinophils are 2%, and his urine has few white cells and granular rather than white cell casts."
+        },
+        {
+          "text": "Bladder outlet obstruction",
+          "why": "A 69-year-old man can have an enlarged prostate, but his post-void residual is 40 mL and his bladder is not palpable. Obstruction does not cause muddy brown casts."
+        },
+        {
+          "text": "Acute tubular necrosis",
+          "correct": true,
+          "why": "Muddy brown granular casts and tubular epithelial cells in the urine, a high FeUrea, urine that can no longer be concentrated (osmolality 320) and a BUN-to-creatinine ratio under 20 all point to injured tubules. He had several hits within 48 hours: 6 hours of hypotension (ischemia), iodinated contrast, vancomycin with a high trough combined with piperacillin-tazobactam, an NSAID (ketorolac) and an ACE inhibitor that blunt the kidney's own control of filtration pressure, and a diuretic."
+        },
+        {
+          "text": "Rapidly progressive glomerulonephritis",
+          "why": "Glomerular inflammation shows blood and red cell casts in the urine, often with protein and high blood pressure. His dipstick is negative for blood and there are no red cell casts."
+        }
+      ],
+      "keyPoint": "Muddy brown granular casts with a high FeNa or FeUrea and isosthenuric urine mean acute tubular necrosis. In hospital it usually follows several hits together: hypotension, contrast and nephrotoxic drugs.",
+      "reveal": {
+        "text": [
+          "The resident agrees. The culture from his leg abscess has grown methicillin-susceptible Staphylococcus aureus. She asks what you would do next."
+        ]
+      }
+    },
+    {
+      "id": "q3-stop-nephrotoxins",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-tubular-necrosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop ketorolac and lisinopril and change antibiotics to cefazolin",
+          "correct": true,
+          "why": "There is no drug that repairs tubules; care is supportive and the first job is to stop further injury. Stop ketorolac, hold lisinopril and furosemide (metformin is already held; the furosemide did not raise his urine output and he is only mildly overloaded), and with a methicillin-susceptible organism replace vancomycin and piperacillin-tazobactam with cefazolin dosed for his kidney function. Have pharmacy review every dose, avoid more contrast, keep his blood pressure up, and follow daily weights, intake and output, and electrolytes."
+        },
+        {
+          "text": "Start a continuous furosemide infusion to raise urine output",
+          "why": "Turning oliguric tubular injury into a higher urine output does not speed recovery or improve survival, and further diuretic can drop his blood pressure and add injury. Diuretics in AKI are only for treating volume overload."
+        },
+        {
+          "text": "Give a 30 mL/kg bolus of 0.9% saline to flush the kidneys",
+          "why": "His blood pressure is normal, his weight is up 2 kg and he has heart failure. Fluid helps a prerenal kidney, but it does not reverse established tubular injury and here would mainly cause pulmonary edema.",
+          "harmful": true
+        },
+        {
+          "text": "Start a low-dose dopamine infusion to improve renal blood flow",
+          "why": "So-called renal-dose dopamine raises urine output briefly but does not prevent or treat AKI, and it causes arrhythmias. It is not recommended."
+        },
+        {
+          "text": "Start intermittent hemodialysis today to support his kidneys",
+          "why": "Dialysis in AKI is started for complications, not for a creatinine number. His potassium is 5.4, bicarbonate 19, and he has no pulmonary edema or uremic symptoms, so there is no indication yet."
+        }
+      ],
+      "keyPoint": "Management of ATN is supportive: stop nephrotoxins (NSAIDs, ACE inhibitors or ARBs, vancomycin, aminoglycosides, contrast), dose every drug for kidney function, avoid hypotension, and watch weight, potassium and acid-base status.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 5",
+        "text": [
+          "The changes were made: ketorolac replaced by acetaminophen, lisinopril and furosemide held, and cefazolin dosed for his kidney function in place of vancomycin and piperacillin-tazobactam. His leg keeps improving. Despite this, he has made only 150-250 mL of urine a day.",
+          "At 5 a.m. he wakes up short of breath and cannot lie flat. His weight is 81 kg, 5 kg above his admission weight. The nurse calls you with the morning labs and an ECG."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 88,
+          "bp": "158/90",
+          "rr": 24,
+          "spo2": 95,
+          "o2": "2 L nasal cannula",
+          "weight": 81
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 133,
+              "k": 6.9,
+              "cl": 100,
+              "hco3": 13,
+              "bun": 88,
+              "cr": 5.4,
+              "glu": 152,
+              "ca": 8.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 7.1,
+              "mg": 2.3
+            }
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.27,
+              "vbg-pco2": 29,
+              "vbg-hco3": 13
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 86. Tall, narrow, peaked T waves in V2-V5. PR interval 220 ms. QRS 128 ms (92 ms on admission). No ST elevation."
+          }
+        ],
+        "exam": {
+          "general": "Anxious, sitting bolt upright, speaking in full sentences.",
+          "cardio": "Regular rhythm. Jugular venous pressure 13 cm. No rub.",
+          "pulm": "Crackles over the lower half of both lungs.",
+          "extremities": "2+ pitting edema to the mid-shins. Left shin only faintly pink; wound healing."
+        },
+        "findings": [
+          "jvd",
+          "leg-edema",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-calcium-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hyperkalemia",
+      "ask": "He is placed on a cardiac monitor and given 1 g of calcium gluconate intravenously over 3 minutes. Within minutes his QRS complex narrows, although a repeat potassium is unchanged. Which of the following best explains this effect?",
+      "options": [
+        {
+          "text": "Shift of potassium from the plasma into cells",
+          "why": "That is how insulin (with dextrose) and inhaled beta-2 agonists such as albuterol work, by switching on the Na+/K+-ATPase. Calcium does not move potassium; his level is unchanged."
+        },
+        {
+          "text": "Increased potassium secretion in the collecting duct",
+          "why": "Loop and thiazide diuretics and aldosterone raise potassium secretion by delivering more sodium and flow to the collecting duct. Calcium has no such effect, and his oliguric tubules could not respond quickly anyway."
+        },
+        {
+          "text": "Binding of potassium in the plasma",
+          "why": "Calcium does not bind potassium. Potassium binders such as patiromer and sodium zirconium cyclosilicate work in the gut, exchanging potassium for other cations over hours."
+        },
+        {
+          "text": "Return of the resting membrane potential to a more negative value",
+          "why": "The resting potential is set mainly by the potassium gradient across the membrane. As long as serum potassium is high, the resting potential stays less negative; calcium does not change it."
+        },
+        {
+          "text": "Less negative threshold potential of cardiac cells",
+          "correct": true,
+          "why": "High extracellular potassium makes the resting membrane potential less negative. This partly inactivates fast sodium channels, so conduction slows (wide QRS, long PR) and the heart can slide toward a sine-wave rhythm and arrest. Extracellular calcium raises the threshold potential (makes it less negative), restoring the gap between resting and threshold potential so cells conduct normally again. It acts in minutes and lasts 30-60 minutes, so potassium-lowering steps must follow."
+        }
+      ],
+      "keyPoint": "Calcium protects the heart in hyperkalemia by raising the threshold potential (membrane stabilization). It works in minutes, lasts under an hour and does not lower the potassium; insulin with dextrose and albuterol shift potassium into cells.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 5",
+        "text": [
+          "He also received 5 units of regular insulin intravenously with 25 g of dextrose, nebulized albuterol, and 160 mg of intravenous furosemide for his breathing. The furosemide produced only 60 mL of urine over 2 hours. He is more short of breath, and the chest X-ray has been read."
+        ],
+        "vitals": {
+          "hr": 94,
+          "bp": "156/92",
+          "rr": 26,
+          "spo2": 92,
+          "o2": "4 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Repeat chemistry",
+            "values": {
+              "k": 6.3,
+              "hco3": 13,
+              "poc-glu": 146
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Hazy opacities spreading out from both hila, thickened interlobular septa (Kerley B lines), small effusions on both sides. Heart mildly enlarged. Findings fit pulmonary edema."
+          },
+          {
+            "id": "ecg",
+            "name": "Repeat ECG",
+            "result": "Sinus rhythm, rate 92. T waves still peaked. PR 200 ms, QRS 104 ms."
+          }
+        ],
+        "findings": [
+          "jvd",
+          "leg-edema",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-urgent-dialysis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-tubular-necrosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral sodium zirconium cyclosilicate, with a repeat potassium tomorrow",
+          "why": "Gut potassium binders start working only after an hour or more and lower potassium slowly. They do nothing for his pulmonary edema or acidosis, and waiting until tomorrow with ECG changes is unsafe."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate infusion in 1 liter of dextrose",
+          "why": "Bicarbonate lowers potassium little unless acidosis is severe, and a liter of fluid carrying a large sodium load would worsen the pulmonary edema in a man who cannot make urine.",
+          "harmful": true
+        },
+        {
+          "text": "Repeat insulin and dextrose every 4 hours until urine output returns",
+          "why": "Insulin only moves potassium into cells for a few hours; it removes none from the body. With almost no urine, the potassium will keep coming back, and it does not treat his fluid overload or acidosis."
+        },
+        {
+          "text": "Urgent hemodialysis through a temporary dialysis catheter",
+          "correct": true,
+          "why": "He has three indications for urgent dialysis at once: hyperkalemia with ECG changes that persists despite medical treatment, a metabolic acidosis (bicarbonate 13) that cannot be treated with bicarbonate because of his volume overload, and pulmonary edema that did not respond to a high dose of furosemide. Hemodialysis removes potassium, acid and fluid within hours. A non-tunneled catheter is placed, usually in the right internal jugular vein. The other classic indications are uremic pericarditis or encephalopathy, uremic bleeding and dialyzable toxins."
+        },
+        {
+          "text": "Percutaneous kidney biopsy to guide further treatment",
+          "why": "The cause is already clear from the history and the sediment. A biopsy is kept for AKI whose cause is unclear (for example suspected glomerulonephritis or interstitial nephritis that is not improving), and it would not treat what is threatening him now."
+        }
+      ],
+      "keyPoint": "Urgent dialysis in AKI when medical treatment fails for: Acidosis, Electrolytes (hyperkalemia), Intoxication with a dialyzable drug, Overload of volume, or Uremia (pericarditis, encephalopathy, bleeding). Binders and insulin only buy time.",
+      "reveal": {
+        "time": "9 days later",
+        "at": "Day 14",
+        "text": [
+          "A temporary dialysis catheter was placed in his right internal jugular vein, and a 3-hour hemodialysis session removed 2.5 liters of fluid. His potassium was 4.3 afterward, and by the next morning he was breathing comfortably on room air. He needed three more sessions over the following week.",
+          "Four days ago his urine output began to climb: 1.2 liters, then 2.4, then 3.6, and 4.1 liters yesterday. No dialysis has been needed since day 10, and his creatinine has fallen on each of the last 3 days. Today he feels lightheaded when he stands, and his blood pressure falls to 92/56 on standing."
+        ],
+        "vitals": {
+          "hr": 98,
+          "bp": "108/64",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air",
+          "weight": 73
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 143,
+              "k": 3.1,
+              "cl": 107,
+              "hco3": 24,
+              "bun": 40,
+              "cr": 2.8,
+              "glu": 138,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.4,
+              "phos": 2.6
+            }
+          }
+        ],
+        "exam": {
+          "general": "Tired but comfortable.",
+          "heent": "Mucous membranes dry.",
+          "cardio": "Regular rhythm. Jugular venous pressure flat when lying back at 30 degrees.",
+          "pulm": "Clear to auscultation on both sides.",
+          "extremities": "No edema. Left shin healed with a small scab."
+        },
+        "findings": [
+          "dry-mucosa",
+          "iv-line",
+          "dialysis-catheter"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-polyuric-phase",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-tubular-necrosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Restart his home lisinopril and furosemide to protect his heart",
+          "why": "He is already volume depleted and orthostatic from a large urine output. A diuretic would deepen the deficit, and an ACE inhibitor would lower his blood pressure and kidney perfusion just as his tubules are recovering. Both can wait until his volume and creatinine are stable.",
+          "harmful": true
+        },
+        {
+          "text": "Match fluid intake to urine output and replace potassium and magnesium",
+          "correct": true,
+          "why": "He is in the recovery (polyuric) phase of tubular necrosis. Filtration is returning, the urea that built up is pulling water out with it, and the regenerating tubules cannot yet concentrate urine or hold on to potassium and magnesium. Replace losses with oral or intravenous fluids guided by daily weights and intake and output, give potassium and magnesium, and check electrolytes daily until the urine output settles. Once he is no longer volume depleted, give slightly less than the urine output so the replacement does not keep the diuresis going."
+        },
+        {
+          "text": "Restrict fluids to 1 liter a day to bring the urine output down",
+          "why": "The urine output is driven by retained solute and immature tubules, not by what he drinks. Restricting fluid would not stop it and would make him more volume depleted, risking a new ischemic injury.",
+          "harmful": true
+        },
+        {
+          "text": "Resume hemodialysis three times a week until urine output normalizes",
+          "why": "His kidneys are recovering: his creatinine is falling on its own and he has no potassium, acid or fluid problem that dialysis would fix. Dialysis would remove more fluid from someone who is already dry."
+        },
+        {
+          "text": "Start desmopressin to reduce water loss in the urine",
+          "why": "Desmopressin treats central diabetes insipidus, where the body lacks ADH. His high output is a solute diuresis from tubules that are still healing, and desmopressin would not help and could cause hyponatremia as the tubules recover."
+        }
+      ],
+      "keyPoint": "The recovery phase of ATN brings a large urine output with losses of water, potassium and magnesium. Replace them and monitor closely; volume depletion now can cause a second injury.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 18",
+        "text": [
+          "With fluids matched to his output and potassium and magnesium replaced, his urine output settled to about 2 liters a day. His creatinine is 1.3 mg/dL, still above his old baseline of 0.9 to 1.0, and his potassium is 4.2 and magnesium 1.9. The dialysis catheter has been removed, and he is walking the halls.",
+          "He goes home today. His lisinopril, furosemide and metformin stay on hold until a repeat metabolic panel in 1 week and a visit with nephrology in 2 weeks. He has been told to avoid NSAIDs such as ibuprofen and naproxen, to weigh himself every morning, and to tell any doctor ordering contrast or new medicines that he had kidney injury, which raises his risk of chronic kidney disease."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "128/76",
+          "rr": 14,
+          "weight": 75
+        },
+        "exam": {
+          "heent": "Mucous membranes moist."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Tanaka to Dr. Hale: a 69-year-old bicycle repairer with diabetes and heart failure admitted for cellulitis, whose kidneys failed after hypotension, contrast and nephrotoxic drugs, who needed dialysis for hyperkalemia, acidosis and pulmonary edema, and who is now recovering.",
+    "questions": [
+      {
+        "id": "p1-ain",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-interstitial-nephritis",
+        "lead": "Good. His antibiotics could have hurt his kidneys in a different way.",
+        "ask": "Suppose that his kidneys had been fine at first, but on day 8 of piperacillin-tazobactam he had developed a temperature of 38.3 C and a red, spotted rash over his trunk. His creatinine rises from 1.0 to 2.3 mg/dL. Eosinophils are 9% of his white cells. The urine shows 20-30 white cells per high-power field, white cell casts, a few red cells and no bacteria, and the urine culture has no growth. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Acute tubular necrosis",
+            "why": "Tubular necrosis follows ischemia or a direct toxin and shows muddy brown granular casts. It does not cause fever, rash, eosinophilia or white cell casts."
+          },
+          {
+            "text": "Cholesterol embolization syndrome",
+            "why": "This also causes kidney injury with eosinophilia, but it follows an arterial catheter procedure or vascular surgery, with livedo reticularis, blue toes and often low complement. He had no arterial procedure."
+          },
+          {
+            "text": "Acute pyelonephritis",
+            "why": "Pyelonephritis can show white cells and white cell casts, but it brings flank pain and bacteria in the urine with a positive culture. Here the pyuria is sterile and there is a rash."
+          },
+          {
+            "text": "Acute interstitial nephritis",
+            "correct": true,
+            "why": "An allergic reaction in the kidney's interstitium, usually to a drug: beta-lactams, proton pump inhibitors, NSAIDs, sulfonamides and rifampin are common causes. It appears days to weeks after starting the drug, with fever, rash and eosinophilia in some patients (all three together in only a minority), and sterile pyuria with white cell casts. Stop the drug and change to an antibiotic from an unrelated class. Glucocorticoids are often added if kidney function does not start to improve within a few days. A biopsy, if needed, shows lymphocytes and eosinophils in the interstitium."
+          },
+          {
+            "text": "Postinfectious glomerulonephritis",
+            "why": "A skin infection with streptococci can be followed 2-6 weeks later by glomerulonephritis, with red cell casts, hypertension, edema and low complement. His picture is driven by white cells, not red cell casts, and began on a new drug."
+          }
+        ],
+        "keyPoint": "AKI with fever, rash, eosinophilia and sterile pyuria with white cell casts after starting a drug (beta-lactam, PPI, NSAID) is acute interstitial nephritis. Stop the drug first; consider steroids if no improvement."
+      },
+      {
+        "id": "p2-contrast-prevention",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "contrast-induced-nephropathy",
+        "lead": "He also had contrast on admission. Let's talk about preventing that kind of injury.",
+        "ask": "A 72-year-old woman with type 2 diabetes treated with insulin and chronic kidney disease (stable eGFR 26 mL/min/1.73 m2) needs a CT scan of the abdomen and pelvis with intravenous contrast to stage a newly found colon cancer. She has no heart failure. Which of the following most reduces her risk of contrast-associated kidney injury?",
+        "options": [
+          {
+            "text": "Oral N-acetylcysteine the day before and the day of the scan",
+            "why": "Large trials found that N-acetylcysteine does not reduce contrast-associated kidney injury, dialysis or death. It is no longer recommended for this."
+          },
+          {
+            "text": "Intravenous isotonic fluid before and after the scan",
+            "correct": true,
+            "why": "Isotonic crystalloid (0.9% saline or a balanced solution) given for a few hours before and after the scan is the measure recommended for high-risk patients, meaning an eGFR under 30 or AKI, as long as they are not on dialysis and can handle the fluid. Also use the lowest dose of a low- or iso-osmolar contrast agent and stop NSAIDs and other nephrotoxins around the scan."
+          },
+          {
+            "text": "Intravenous furosemide right after the scan",
+            "why": "Diuretics were thought to wash contrast through the kidney, but they cause volume depletion and have been linked to more kidney injury, not less."
+          },
+          {
+            "text": "Prednisone and diphenhydramine before the scan",
+            "why": "This premedication is for patients with a prior allergic-like reaction to contrast. It prevents allergic reactions, not kidney injury."
+          },
+          {
+            "text": "A scheduled hemodialysis session right after the scan",
+            "why": "Removing contrast by dialysis after the scan does not prevent kidney injury in people who are not already on dialysis, and it adds the risks of a catheter and the procedure."
+          }
+        ],
+        "keyPoint": "To prevent contrast-associated AKI in high-risk patients (eGFR under 30 or AKI), give isotonic IV fluid before and after and use the lowest contrast dose. N-acetylcysteine, diuretics, steroids and prophylactic dialysis do not help. Metformin is held at the time of contrast and for 48 hours afterward in patients with AKI or eGFR under 30 (lactic acidosis risk if the kidneys fail), and restarted only after kidney function is rechecked and stable."
+      },
+      {
+        "id": "p3-medulla-ischemia",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "renal-blood-flow",
+        "lead": "Last one, from physiology.",
+        "ask": "Ischemic tubular necrosis is most severe in the straight part of the proximal tubule and the medullary thick ascending limb, both in the outer medulla. Which of the following best explains why these segments are most vulnerable?",
+        "options": [
+          {
+            "text": "They receive filtrate first and are exposed to the highest drug concentrations",
+            "why": "The proximal tubule does take up some toxins (aminoglycosides, for example), but that explains toxic injury, not ischemia. The thick ascending limb is not the first segment to see filtrate."
+          },
+          {
+            "text": "Prostaglandins constrict the vasa recta when blood pressure falls",
+            "why": "The reverse: when perfusion falls, prostaglandins dilate the afferent arterioles and help keep medullary blood flow up. That is why NSAIDs, which block prostaglandin synthesis, make ischemic injury worse."
+          },
+          {
+            "text": "They have few mitochondria and depend on glycolysis",
+            "why": "The opposite: both segments are packed with mitochondria to fuel active transport. Their reliance on oxidative metabolism is part of what makes them vulnerable."
+          },
+          {
+            "text": "Constriction of the efferent arteriole stops their blood supply",
+            "why": "Efferent constriction (from angiotensin II) helps keep filtration up when perfusion falls, and the medulla's blood supply comes from the vasa recta after the efferent arterioles. It does not single out these segments."
+          },
+          {
+            "text": "They sit where oxygen supply is low but active transport is high",
+            "correct": true,
+            "why": "Most renal blood flow goes to the cortex; the medulla gets little, and the countercurrent arrangement of the vasa recta lets oxygen pass from descending to ascending vessels, so oxygen tension in the outer medulla is low even in health. The straight proximal tubule and the thick ascending limb (Na+/K+/2Cl- cotransport driven by the Na+/K+-ATPase) use large amounts of ATP, so a drop in blood pressure tips them into injury first."
+          }
+        ],
+        "keyPoint": "The outer medulla is normally low in oxygen, and the straight proximal tubule and thick ascending limb have high energy demands, so they are injured first in ischemic ATN."
+      }
+    ]
+  }
+}
