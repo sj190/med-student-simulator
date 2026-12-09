@@ -1,0 +1,667 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-septic-arthritis-01",
+  "status": "draft",
+  "title": "Septic arthritis of the knee after a steroid injection, complicated by tibial osteomyelitis",
+  "rotation": "surgery",
+  "guideline": "No IDSA guideline for native-joint septic arthritis or long-bone osteomyelitis; follows standard US practice (IDSA MRSA guideline 2011 for empiric coverage), ACR gout guideline 2020, CDC STI Treatment Guidelines 2021",
+  "topics": [
+    {
+      "topicId": "septic-arthritis",
+      "name": "Septic arthritis: arthrocentesis before antibiotics; synovial white count over 50,000 with neutrophils; crystals do not exclude infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-arthritis",
+      "name": "Septic arthritis treatment: blood cultures, empiric vancomycin (plus a third-generation cephalosporin when gram-negative risk is present), urgent joint drainage, narrowing to cefazolin for MSSA",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-arthritis",
+      "name": "How infection destroys cartilage: neutrophil and synovial proteases, cytokines and bacterial toxins",
+      "level": "step1"
+    },
+    {
+      "topicId": "osteomyelitis",
+      "name": "Contiguous osteomyelitis after septic arthritis: MRI as the most sensitive imaging, debridement with bone culture, about 6 weeks of antibiotics, CRP trend",
+      "level": "step2"
+    },
+    {
+      "topicId": "gout",
+      "name": "Urate crystals and infection can coexist in the same joint",
+      "level": "step2"
+    },
+    {
+      "topicId": "gonococcal-arthritis",
+      "name": "Disseminated gonococcal infection: migratory joint pain, tenosynovitis, pustules; NAAT of mucosal sites; ceftriaxone",
+      "level": "step2"
+    },
+    {
+      "topicId": "sickle-cell-disease",
+      "name": "Salmonella osteomyelitis in sickle cell disease",
+      "level": "step1"
+    },
+    {
+      "topicId": "calcium-pyrophosphate-deposition-disease",
+      "name": "Pseudogout after surgery: positively birefringent rhomboid crystals and chondrocalcinosis; X-ray patterns of other arthritides",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Omar Siddiqui",
+    "age": 45,
+    "sex": "M",
+    "weightKg": 96,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Please don't touch the knee yet. Even the sheet on it hurts. I can't put any weight on it at all.",
+    "afterEncounter": "I just want to get back on my feet. My crew can't cover for me forever."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 45-year-old man comes to the emergency department with 2 days of increasing pain and swelling of the right knee. It started as an ache the evening before last and by this morning he could not bend the knee or stand on it. Last night he had shaking chills and his temperature at home was 38.9 C. He works as a commercial plumber and spends much of the day kneeling.",
+      "Ten days ago a sports medicine physician injected triamcinolone into the same knee for pain from a degenerative tear of the medial meniscus. He has had type 2 diabetes for 6 years, treated with metformin, and his last hemoglobin A1c was 8.6%. He has had two attacks of gout in the left big toe in the past 3 years, each treated with a few days of naproxen; he takes no urate-lowering drug. He has been married for 20 years with no other partners and has no urethral discharge, rash or eye symptoms. He drinks 2-3 beers on weekends and has never injected drugs."
+    ],
+    "exam": {
+      "general": "Uncomfortable, lying still with the right knee propped on a pillow. Flushed and sweaty.",
+      "cardio": "Tachycardic, regular. No murmur.",
+      "pulm": "Clear on both sides.",
+      "msk": "Right knee: large, tense effusion with warmth and redness over the whole joint. Held at about 20 degrees of flexion; any passive movement causes severe pain. A healed needle mark on the lateral side. The swelling fills the whole joint rather than sitting only in front of the kneecap. Left big toe and all other joints normal.",
+      "skin": "No wound, abrasion, pustules, rash or tophi.",
+      "extremities": "Calf soft and not tender. Pedal pulses normal."
+    },
+    "vitals": {
+      "temp": 38.9,
+      "hr": 108,
+      "bp": "134/82",
+      "rr": 18,
+      "spo2": 98,
+      "weight": 96
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 238
+        }
+      }
+    ],
+    "findings": [
+      "knee-swelling-right",
+      "diaphoresis",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "septic-arthritis",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "MRI of the right knee",
+          "why": "MRI is very sensitive for bone and soft-tissue infection, but it cannot tell an infected effusion from a crystal or inflammatory one. It would delay the one test that answers the question: the joint fluid itself."
+        },
+        {
+          "text": "Serum uric acid level",
+          "why": "Uric acid is often normal during a gout flare, and a high level does not rule out infection. It does not decide whether this joint is infected."
+        },
+        {
+          "text": "Arthrocentesis with cell count, Gram stain, culture and crystal analysis",
+          "correct": true,
+          "why": "A hot, swollen joint with fever is septic arthritis until joint fluid shows otherwise. Aspiration gives the white cell count and differential, a Gram stain, a culture to identify the organism and its susceptibilities, and a search for crystals. It should be done before antibiotics, because antibiotics lower the culture yield, and it should be done quickly so treatment is not delayed. He has two risk factors for infection: diabetes and a recent injection into this knee."
+        },
+        {
+          "text": "Plain X-rays of the right knee",
+          "why": "X-rays are a reasonable baseline (fracture, chondrocalcinosis, gas, foreign body), but early septic arthritis shows only an effusion. Bone changes take 1-2 weeks to appear, so a normal film does not exclude infection."
+        },
+        {
+          "text": "Intravenous vancomycin now, then aspiration of the knee tomorrow",
+          "why": "Antibiotics given before the tap can leave the culture sterile, so the organism and its susceptibilities may never be known. He is not in shock, so a short wait for aspiration is safe. Aspirate first, then start antibiotics right away."
+        }
+      ],
+      "keyPoint": "Acute hot, swollen joint with fever: aspirate the joint (cell count, Gram stain, culture, crystals) before antibiotics, without delaying treatment.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The emergency physician aspirates 70 mL of cloudy, yellow, thin fluid from the right knee through a fresh site away from the old needle mark. Neutrophils make up 93% of the fluid white cells. A bedside blood glucose is checked again, and the first blood results come back."
+        ],
+        "labs": [
+          {
+            "title": "Synovial fluid (right knee)",
+            "values": {
+              "syn-wbc": 96000,
+              "syn-crystals": "Few needle-shaped, negatively birefringent crystals (monosodium urate), some inside neutrophils",
+              "syn-gram": "Gram stain: many neutrophils, no organisms seen. Culture pending."
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 15.6,
+              "neut": 86,
+              "bands": 6,
+              "hgb": 14.2,
+              "plt": 372
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 4.4,
+              "cl": 99,
+              "hco3": 24,
+              "bun": 19,
+              "cr": 1,
+              "glu": 241,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 74,
+              "crp": 18.6,
+              "lactate": 1.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "arthrocentesis",
+            "result": "Right knee, lateral approach through intact skin: 70 mL of cloudy, yellow, thin fluid. Sent for cell count and differential, Gram stain, culture and crystal analysis."
+          },
+          {
+            "id": "xr-extremity",
+            "name": "X-ray of the right knee",
+            "result": "Large joint effusion. Mild narrowing of the medial joint space. No fracture, erosion, cartilage calcification, gas or periosteal reaction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-crystals-and-infection",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "septic-arthritis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral colchicine and discharge, since urate crystals explain the effusion",
+          "harmful": true,
+          "why": "Urate crystals and infection can be present in the same joint, and an inflamed joint with gout is more prone to infection. A fluid count of 96,000 with 93% neutrophils, fever, chills and a recent injection make infection likely. Sending him home on colchicine would leave a septic joint untreated."
+        },
+        {
+          "text": "Injection of triamcinolone into the right knee",
+          "harmful": true,
+          "why": "A steroid injection may be the way the bacteria got into this knee in the first place. Injecting a joint that may be infected suppresses local defenses and worsens the infection."
+        },
+        {
+          "text": "Hold antibiotics until the synovial culture result is known",
+          "harmful": true,
+          "why": "Cultures take 1-2 days, and cartilage damage begins within that time. With fluid this purulent and a febrile patient, antibiotics should start as soon as the fluid and blood cultures are taken."
+        },
+        {
+          "text": "Blood cultures, then intravenous vancomycin plus ceftriaxone",
+          "correct": true,
+          "why": "Fever with a synovial white count over 50,000, mostly neutrophils, is treated as septic arthritis even when crystals are seen and the Gram stain is negative (the Gram stain misses organisms in about half of cases). Blood cultures are drawn first; they are positive in a sizable minority. Vancomycin covers Staphylococcus aureus, including MRSA, and streptococci, and alone is standard for an immunocompetent adult with a negative Gram stain. Ceftriaxone is added here because he is relatively immunocompromised (poorly controlled diabetes and a recent steroid injection into the joint), which raises the risk of gram-negative infection. Gonococcus is unlikely in a man with one partner for 20 years. The regimen is narrowed once the culture is back."
+        },
+        {
+          "text": "Oral cephalexin with a clinic visit in 2 days",
+          "why": "Oral cephalexin does not cover MRSA, and outpatient treatment is not appropriate for a febrile patient with a likely septic joint. He needs intravenous antibiotics, drainage and admission."
+        }
+      ],
+      "keyPoint": "Crystals in joint fluid do not exclude infection. Fever with a synovial white count over 50,000 (mostly neutrophils) is septic arthritis until proven otherwise: blood cultures, then IV vancomycin. Add a third-generation cephalosporin for gram-negative rods on the stain, immunocompromise, injection drug use, older age or gonococcal risk.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Two sets of blood cultures were drawn, and vancomycin and ceftriaxone are running. He took acetaminophen and his fever has eased slightly. The orthopedic resident has seen him and is on the phone with the operating room."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 100,
+          "bp": "130/80"
+        },
+        "findings": [
+          "knee-swelling-right",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-drainage",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "septic-arthritis",
+      "ask": "In addition to intravenous antibiotics, which of the following is the most appropriate next step in management of the knee?",
+      "options": [
+        {
+          "text": "Intravenous antibiotics alone, without draining the joint",
+          "why": "Antibiotics alone do not clear a closed space full of pus. The infected fluid keeps destroying cartilage and the bacteria persist. A septic joint needs both antibiotics and drainage."
+        },
+        {
+          "text": "Urgent arthroscopic irrigation and debridement of the knee",
+          "correct": true,
+          "why": "Source control is the second half of treatment. Washing out the joint removes bacteria, pus, fibrin and the enzymes that digest cartilage, and lowers the pressure inside the joint. For a large knee effusion, arthroscopic washout is the usual choice; repeated needle aspiration until the fluid stops reaccumulating is an alternative in selected patients. Open surgery is reserved for joints that are hard to drain, such as the hip, or when arthroscopic drainage fails."
+        },
+        {
+          "text": "Long-leg cast to keep the knee still for 3 weeks",
+          "why": "A short period of splinting for comfort is fine, but a cast hides the joint from examination and prolonged immobilization leads to stiffness. Early movement is encouraged once the infection is controlled."
+        },
+        {
+          "text": "Injection of gentamicin directly into the joint",
+          "why": "Antibiotics injected into the joint add nothing to intravenous therapy, which already reaches high levels in synovial fluid, and they can cause a chemical synovitis. They do not remove the pus."
+        },
+        {
+          "text": "Oral NSAIDs, rest and re-examination in 48 hours",
+          "why": "NSAIDs ease pain and can mask fever, but they do nothing about the pus in the joint. Waiting 2 days lets the infection keep destroying cartilage."
+        }
+      ],
+      "keyPoint": "Septic arthritis needs two things: IV antibiotics and urgent drainage of the joint (arthroscopic or open washout, or repeated needle aspiration in selected cases).",
+      "reveal": {
+        "time": "That evening",
+        "at": "Hour 9",
+        "text": [
+          "Mr. Siddiqui had an arthroscopic irrigation and debridement of the right knee with 9 liters of saline. The orthopedic resident shows you the photos from the scope: thick fibrin strands, inflamed red synovium, and patches where the normally glossy cartilage already looks dull and frayed after only 2 days of infection.",
+          "He is back on the ward with a compression dressing on the knee and is allowed to bend it gently as pain allows."
+        ],
+        "vitals": {
+          "temp": 38,
+          "hr": 94,
+          "bp": "128/78"
+        },
+        "exam": {
+          "msk": "Right knee under a compression dressing. Moves it a few degrees with mild pain."
+        },
+        "findings": [
+          "knee-dressing-right",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-cartilage-damage",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "septic-arthritis",
+      "ask": "Which of the following most directly causes the rapid destruction of articular cartilage in septic arthritis?",
+      "options": [
+        {
+          "text": "Immune complexes deposited along the synovial lining",
+          "why": "Immune complexes in synovium drive the arthritis of lupus and serum sickness. They are not what destroys cartilage within days in a bacterial joint infection."
+        },
+        {
+          "text": "Collapse of subchondral bone from loss of its blood supply",
+          "why": "This is osteonecrosis. Pressure from pus can cut off the blood supply to the femoral head in a septic hip, but in the knee the cartilage damage seen after 2 days comes from enzymes acting on the cartilage itself."
+        },
+        {
+          "text": "Mechanical wear from abnormal loading of the joint",
+          "why": "This describes osteoarthritis, which wears cartilage away over years, not days."
+        },
+        {
+          "text": "Urate crystals deposited on the cartilage surface",
+          "why": "Urate deposits erode cartilage and bone slowly over years of poorly controlled gout. They do not explain damage that began 2 days ago."
+        },
+        {
+          "text": "Enzymes released by neutrophils, synovial cells and the bacteria",
+          "correct": true,
+          "why": "Neutrophils flooding the joint release elastase and other proteases. Interleukin-1 and tumor necrosis factor from the inflamed synovium make synovial cells and chondrocytes release matrix metalloproteinases that break down collagen and proteoglycan. Bacteria such as Staphylococcus aureus add toxins and enzymes of their own. Cartilage cannot regrow, which is why drainage is urgent."
+        }
+      ],
+      "keyPoint": "In septic arthritis, cartilage is digested within days by neutrophil proteases, cytokine-driven matrix metalloproteinases and bacterial toxins. This is why a septic joint is drained urgently.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "His fever has broken overnight and the knee pain is much better. The microbiology laboratory calls with the culture results."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 84,
+          "bp": "126/78"
+        },
+        "labs": [
+          {
+            "title": "Cultures",
+            "values": {
+              "syn-gram": "Synovial fluid culture: Staphylococcus aureus. Susceptible to oxacillin (MSSA), cefazolin, clindamycin and vancomycin. Resistant to penicillin.",
+              "bcx": "No growth at 24 hours (both sets)"
+            }
+          },
+          {
+            "title": "Day 2 labs",
+            "values": {
+              "wbc": 11.8,
+              "crp": 15.2,
+              "glu": 186
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-narrow-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "septic-arthritis",
+      "ask": "He has no drug allergies. Which of the following is the most appropriate change to his antibiotics?",
+      "options": [
+        {
+          "text": "Stop vancomycin and ceftriaxone and start intravenous cefazolin",
+          "correct": true,
+          "why": "Once the organism is known, treatment is narrowed. For methicillin-susceptible Staphylococcus aureus, a beta-lactam such as cefazolin (or nafcillin or oxacillin) kills the organism faster and works better than vancomycin, with less kidney toxicity. Ceftriaxone is no longer needed because no gram-negative organism grew."
+        },
+        {
+          "text": "Continue vancomycin and ceftriaxone for the full course",
+          "why": "Broad coverage was right while the organism was unknown. Continuing it now adds side effects and resistance pressure, and vancomycin is less effective than a beta-lactam against MSSA."
+        },
+        {
+          "text": "Switch to intravenous penicillin G",
+          "why": "His isolate is resistant to penicillin, as most Staphylococcus aureus are, because it makes penicillinase."
+        },
+        {
+          "text": "Add rifampin to vancomycin and ceftriaxone",
+          "why": "Rifampin is added mainly for infections on retained hardware, such as a prosthetic joint kept in place, where bacteria live in biofilm. It is not routine for a native joint and should never be used alone because resistance develops quickly."
+        },
+        {
+          "text": "Stop antibiotics, since the joint has been washed out",
+          "harmful": true,
+          "why": "Washout reduces the bacterial load but does not sterilize the joint or the surrounding tissue. Native-joint septic arthritis is usually treated with antibiotics for about 3-4 weeks in total; a 2019 trial found 2 weeks after surgical drainage as effective as 4, but never zero."
+        }
+      ],
+      "keyPoint": "MSSA: narrow vancomycin to cefazolin or an antistaphylococcal penicillin (nafcillin, oxacillin). Native-joint septic arthritis is usually treated for about 3-4 weeks in total.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "Cefazolin 2 g every 8 hours replaced vancomycin and ceftriaxone on Day 2. He did well on Day 3, with a CRP of 9.1 mg/dL, and began walking with crutches. Since yesterday the knee has swollen again, his fever has returned, and he describes a deep, constant ache just below the joint on the inner side, worse at night.",
+          "The orthopedic resident aspirates the knee again at the bedside: 35 mL of cloudy fluid with 38,000 white cells/uL, a negative Gram stain, and no growth so far. Repeat blood cultures have no growth."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 98,
+          "bp": "130/80"
+        },
+        "exam": {
+          "msk": "Right knee: moderate effusion, warm. Arthroscopy portals healing. Marked tenderness when pressing on the bone of the medial tibial plateau, just below the joint line. Range of motion 10-60 degrees."
+        },
+        "labs": [
+          {
+            "title": "Day 5 labs",
+            "values": {
+              "wbc": 13.4,
+              "esr": 88,
+              "crp": 13.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-extremity",
+            "name": "X-ray of the right knee",
+            "result": "Moderate joint effusion. No bone erosion, lucency or periosteal reaction. Unchanged from Day 1."
+          }
+        ],
+        "findings": [
+          "knee-swelling-right",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-imaging",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "osteomyelitis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Repeat plain X-rays of the knee in 2 weeks",
+          "why": "X-ray changes of bone infection (lucency, periosteal reaction) take 10-14 days or more to appear, and a large part of the bone must be lost before they show. Waiting delays treatment of a problem that needs an answer now."
+        },
+        {
+          "text": "Three-phase technetium bone scan",
+          "why": "A bone scan is sensitive but not specific: the recent surgery, the inflamed joint and degenerative changes all take up tracer. It also shows no anatomic detail for planning surgery. It is used when MRI cannot be done."
+        },
+        {
+          "text": "CT of the knee with contrast",
+          "why": "CT shows cortical destruction, sequestra and gas well, but it is less sensitive than MRI for early marrow infection and soft-tissue spread."
+        },
+        {
+          "text": "MRI of the right knee with and without contrast",
+          "correct": true,
+          "why": "Recurrent effusion, new fever, a rising CRP and focal bony tenderness below the joint despite the right antibiotic suggest that infection has spread into the adjacent bone or formed an abscess. MRI is the most sensitive and specific imaging for osteomyelitis: it shows marrow edema within days, and contrast outlines abscesses in bone or soft tissue that need drainage."
+        },
+        {
+          "text": "Ultrasound of the knee",
+          "why": "Ultrasound shows fluid in and around the joint, which is already known. It cannot see inside bone."
+        }
+      ],
+      "keyPoint": "Suspected osteomyelitis with a normal X-ray: MRI is the most sensitive imaging. X-ray changes take 10-14 days to appear.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 6",
+        "text": [
+          "The MRI shows that the infection has spread from the joint into the tibia. On Day 6 the orthopedic surgeons perform an open arthrotomy: they wash out the knee again and scrape out the infected bone of the medial tibial plateau through a small window in the bone. The bone specimens grow the same MSSA, and the pathology confirms acute osteomyelitis.",
+          "The bone was probably seeded early, possibly at the injection 10 days ago, and the infection was still too recent to show on X-ray.",
+          "His fever settles within 48 hours of surgery."
+        ],
+        "tests": [
+          {
+            "id": "mri-extremity",
+            "name": "MRI of the right knee with and without contrast",
+            "result": "Moderate joint effusion with thickened, enhancing synovium. Bone marrow edema and enhancement in the medial tibial plateau beneath the cartilage, with a 1.4 cm rim-enhancing fluid collection in the bone (intraosseous abscess) connected to the joint through a small gap in the subchondral bone plate. No abscess in the soft tissues outside the joint."
+          },
+          {
+            "id": "pathology",
+            "name": "Bone specimens, medial tibial plateau",
+            "result": "Culture: Staphylococcus aureus, oxacillin-susceptible, same susceptibilities as the joint isolate. Histology: acute osteomyelitis, with neutrophils in the marrow spaces and fragments of dead bone."
+          }
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 82,
+          "bp": "124/76"
+        },
+        "labs": [
+          {
+            "title": "Day 8 labs",
+            "values": {
+              "wbc": 9.6,
+              "crp": 6.4
+            }
+          }
+        ],
+        "exam": {
+          "msk": "Right knee under a dressing over the incision. Small effusion. Bony tenderness much less."
+        },
+        "findings": [
+          "knee-dressing-right",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-duration",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "osteomyelitis",
+      "ask": "Which of the following is the most appropriate plan for his antibiotic treatment?",
+      "options": [
+        {
+          "text": "Cefazolin for 2 more weeks, then stop",
+          "why": "Two weeks may be enough for some native-joint infections after a full washout, but it is too short for osteomyelitis. Dead and infected bone heals slowly and is poorly reached by antibiotics."
+        },
+        {
+          "text": "Cefazolin for about 6 weeks from the debridement",
+          "correct": true,
+          "why": "Acute osteomyelitis is treated for about 6 weeks, counted from the last debridement, with an antibiotic chosen from the bone culture. Here that is cefazolin through a peripherally inserted central catheter; switching to a well-absorbed oral agent part way through is an accepted alternative when infectious disease specialists agree. The CRP is followed every week or two and should fall steadily; a rise again suggests failure."
+        },
+        {
+          "text": "Lifelong oral antibiotics to suppress the infection",
+          "why": "Lifelong suppression is reserved for infections that cannot be cured, such as an infected implant that cannot be removed. His infected bone was removed and his organism is fully susceptible, so cure is expected."
+        },
+        {
+          "text": "Intravenous vancomycin for 12 weeks",
+          "why": "Vancomycin is less effective than a beta-lactam against MSSA, and 12 weeks is longer than needed for acute osteomyelitis after debridement."
+        },
+        {
+          "text": "Stop antibiotics, since the infected bone has been removed",
+          "harmful": true,
+          "why": "Surgery removes the abscess and dead bone, but infected bone around it remains. Without a full antibiotic course, chronic osteomyelitis is likely."
+        }
+      ],
+      "keyPoint": "Acute osteomyelitis: debride dead or infected bone, take bone for culture, then treat for about 6 weeks with an antibiotic matched to the organism, following the CRP (and ESR) to judge response.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "He was discharged on Day 10 with a peripherally inserted central catheter and cefazolin given at home. His CRP fell each week, and at 6 weeks the course was stopped. The catheter was removed.",
+          "At the orthopedic clinic he walks with a cane and is in physical therapy to regain full bending of the knee. His primary care physician has started a second diabetes drug and plans to begin allopurinol for his recurrent gout once the knee has settled. He hopes to return to light duties at work next month."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "124/76"
+        },
+        "labs": [
+          {
+            "title": "Week 6 labs",
+            "values": {
+              "wbc": 7.4,
+              "esr": 24,
+              "crp": 0.6
+            }
+          }
+        ],
+        "exam": {
+          "msk": "Right knee: incision healed. No warmth or effusion. Range of motion 0-110 degrees."
+        },
+        "findings": [
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Siddiqui to Dr. Okoye: a plumber with diabetes and gout who developed a septic right knee 10 days after a steroid injection, the joint fluid with both urate crystals and 96,000 white cells, the arthroscopic washout, the MSSA culture, and the spread into the tibial plateau that needed a second operation and 6 weeks of cefazolin.",
+    "questions": [
+      {
+        "id": "p1-dgi",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "gonococcal-arthritis",
+        "lead": "Good. A hot knee in a young adult has one more cause you must not miss.",
+        "ask": "A 28-year-old man has had 3 days of fever and a hot, swollen right knee, after a few days of aching in both wrists. He has sex with men, has had three partners in the past 2 months and does not always use condoms. He has had a mild sore throat for a week but no urethral discharge or rectal pain. There is one small pustule on a red base over the left ankle. The knee is aspirated: 58,000 white cells/uL with 90% neutrophils, no crystals, and a negative Gram stain. Which of the following is most likely to identify the organism?",
+        "options": [
+          {
+            "text": "Culture of the synovial fluid",
+            "why": "Synovial fluid culture should be sent, but even when the joint is purulent it grows gonococcus in only about half of cases, because the organism is fastidious and dies quickly outside the body."
+          },
+          {
+            "text": "Blood cultures",
+            "why": "Blood cultures are drawn as well, but they grow gonococcus in only a minority of patients, mostly early in the illness."
+          },
+          {
+            "text": "Nucleic acid amplification testing of urine, rectal and throat swabs",
+            "correct": true,
+            "why": "A purulent knee after migratory wrist aches, a pustule, and condomless sex with several partners point to disseminated gonococcal infection. The organism is found most often at the mucosal site where infection began, usually without symptoms there; in men who have sex with men the throat and rectum are common sites that urine testing alone misses. NAAT of all exposed sites has the highest yield. Treatment is ceftriaxone 1 g intravenously daily, plus doxycycline if chlamydia has not been excluded, with testing for HIV and syphilis."
+          },
+          {
+            "text": "Culture of the skin pustule",
+            "why": "The skin lesions are thought to come from immune complexes and scattered organisms, and they rarely grow gonococcus in culture."
+          },
+          {
+            "text": "HLA-B27 testing",
+            "why": "HLA-B27 is linked to reactive arthritis, which can follow a sexually transmitted infection. It is a risk marker, not a diagnostic test, and it cannot identify an organism in an infected joint."
+          }
+        ],
+        "keyPoint": "Disseminated gonococcal infection: a purulent arthritis, or migratory joint pain with tenosynovitis and a few pustules, in a sexually active young adult. NAAT of every exposed site (urine or cervix, rectum, throat) has the highest yield; treat with IV ceftriaxone."
+      },
+      {
+        "id": "p2-sickle-osteomyelitis",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "sickle-cell-disease",
+        "lead": "Bone infection in another setting.",
+        "ask": "A 9-year-old boy with sickle cell disease (HbSS) has had 6 days of fever and pain in the left shin, which, unlike his usual pain crises, is focal, swollen, warm and not improving. MRI shows marrow edema with a small abscess in the tibial shaft. A bone aspirate grows a gram-negative rod that does not ferment lactose and produces hydrogen sulfide. Which of the following organisms is most likely?",
+        "options": [
+          {
+            "text": "Salmonella species",
+            "correct": true,
+            "why": "Salmonella is a classic cause of osteomyelitis in sickle cell disease and is a non-lactose-fermenting gram-negative rod that makes hydrogen sulfide. Children with sickle cell disease have a nonfunctioning spleen and poor opsonization, small infarcts in the gut wall can let bowel bacteria into the blood, and infarcted bone is a good place for them to settle. Staphylococcus aureus is the other common cause, so empiric treatment covers both."
+          },
+          {
+            "text": "Escherichia coli",
+            "why": "E. coli is a gram-negative rod but it ferments lactose and does not produce hydrogen sulfide on standard media. It is an uncommon cause of osteomyelitis in children."
+          },
+          {
+            "text": "Pseudomonas aeruginosa",
+            "why": "Pseudomonas does not ferment lactose, but it is oxidase-positive and does not make hydrogen sulfide. It is the classic cause of osteomyelitis after a nail puncture through a sneaker."
+          },
+          {
+            "text": "Klebsiella pneumoniae",
+            "why": "Klebsiella is a mucoid, lactose-fermenting gram-negative rod that causes pneumonia and urinary infections. It is not a typical cause of osteomyelitis in sickle cell disease."
+          },
+          {
+            "text": "Haemophilus influenzae",
+            "why": "H. influenzae is a small gram-negative coccobacillus that needs special media (factors X and V) and does not grow as described. Since vaccination it rarely causes bone or joint infection."
+          }
+        ],
+        "keyPoint": "Osteomyelitis in sickle cell disease: Salmonella (non-lactose-fermenting, hydrogen sulfide-producing gram-negative rod) and Staphylococcus aureus are the main causes. Infarcted bone, gut microinfarcts and an absent spleen explain the risk."
+      },
+      {
+        "id": "p3-pseudogout",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "calcium-pyrophosphate-deposition-disease",
+        "lead": "Last one. Crystals again, but a different kind.",
+        "ask": "A 76-year-old man develops a hot, swollen left knee 2 days after an open inguinal hernia repair. Temperature is 37.8 C. Aspiration yields 24,000 white cells/uL, a negative Gram stain, and rhomboid crystals that are weakly positively birefringent under polarized light. Which of the following findings is most likely on an X-ray of his knees?",
+        "options": [
+          {
+            "text": "Punched-out erosions with overhanging edges",
+            "why": "These are the erosions of long-standing gout, caused by tophi next to the joint. Gout crystals are needle-shaped and negatively birefringent."
+          },
+          {
+            "text": "Pencil-in-cup deformity of the joint",
+            "why": "This is a feature of psoriatic arthritis in the small joints of the hands and feet. It is not linked to crystals."
+          },
+          {
+            "text": "Bone thinning around the joint with marginal erosions",
+            "why": "This pattern is typical of rheumatoid arthritis, which is usually symmetric and involves the small joints of the hands. Joint fluid shows no crystals."
+          },
+          {
+            "text": "Joint-space narrowing with osteophytes only",
+            "why": "These are the changes of osteoarthritis. They are common at his age and can occur with crystal disease, but they are not the finding linked to calcium pyrophosphate crystals."
+          },
+          {
+            "text": "Fine lines of calcification within the cartilage",
+            "correct": true,
+            "why": "Rhomboid, weakly positively birefringent crystals are calcium pyrophosphate. Acute attacks (pseudogout) often affect the knee or wrist of older adults and are commonly triggered by surgery or acute illness. The X-ray often shows chondrocalcinosis: thin calcified lines in the knee cartilage and menisci or in the wrist cartilage. The culture is still followed, because crystals do not rule out infection."
+          }
+        ],
+        "keyPoint": "Pseudogout: weakly positively birefringent rhomboid calcium pyrophosphate crystals, often in the knee after surgery or illness, with chondrocalcinosis on X-ray. Gout: negatively birefringent needles and punched-out erosions."
+      }
+    ]
+  }
+}
