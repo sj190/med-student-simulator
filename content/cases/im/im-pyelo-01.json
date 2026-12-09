@@ -1,0 +1,714 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-pyelo-01",
+  "status": "draft",
+  "title": "Septic shock from an infected kidney blocked by a stone",
+  "rotation": "im",
+  "guideline": "Surviving Sepsis Campaign international guidelines (2021); AUA/Endourological Society guideline on surgical management of stones (2016); IDSA guideline on complicated urinary tract infections (2025)",
+  "topics": [
+    {
+      "topicId": "septic-shock",
+      "name": "Sepsis bundle: lactate, cultures before antibiotics, antibiotics within 1 hour, 30 mL/kg crystalloid",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-shock",
+      "name": "Hypotension despite fluids: norepinephrine first, target MAP 65 or more; peripheral start is acceptable",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "Noncontrast CT to look for an obstructing stone in a septic patient with flank pain",
+      "level": "step2"
+    },
+    {
+      "topicId": "pyelonephritis",
+      "name": "Obstructive pyelonephritis vs emphysematous pyelonephritis, perinephric abscess and xanthogranulomatous pyelonephritis",
+      "level": "step2"
+    },
+    {
+      "topicId": "obstructive-uropathy",
+      "name": "Infected, obstructed kidney: urgent drainage (ureteral stent or percutaneous nephrostomy); delay stone treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "Struvite stones: urease-producing bacteria (Proteus) split urea, alkalinize urine; staghorn calculi",
+      "level": "step1"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "Staghorn calculus: percutaneous nephrolithotomy with complete stone clearance after the infection is treated",
+      "level": "step2"
+    },
+    {
+      "topicId": "autonomic-drugs",
+      "name": "Receptor profiles of norepinephrine, phenylephrine, dopamine, isoproterenol and vasopressin",
+      "level": "step1"
+    },
+    {
+      "topicId": "ureter-anatomy",
+      "name": "Ureter anatomy: three narrowings (ureteropelvic junction, pelvic brim, ureterovesical junction); ureter under the uterine artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "renal-papillary-necrosis",
+      "name": "Renal papillary necrosis: diabetes, NSAIDs, infection, obstruction, sickle cell disease",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Lucia Ferreira",
+    "age": 61,
+    "sex": "F",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "My son says I wasn't making sense at the shop. I'm so cold, and my left side hurts.",
+    "afterEncounter": "The stones are out and the tube is gone. I'm back at my shop, and I'll bring a urine sample to every check-up."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 61-year-old woman is brought to the emergency department by her son, who found her confused this morning at the clothing alterations shop she runs. Four days ago she had cramping pain in her left side that came in waves and spread toward her groin; she took ibuprofen and kept working. Two days ago she began to have fevers with shaking chills, and since yesterday she has vomited several times and her urine has been cloudy and foul-smelling.",
+      "She has had type 2 diabetes for 12 years, treated with metformin and glipizide, and high blood pressure treated with lisinopril. She passed a kidney stone 6 years ago. She has been treated for three bladder infections in the past year, the last one 5 months ago. She has no known drug allergies and no history of resistant bacteria on her urine cultures."
+    ],
+    "exam": {
+      "general": "Flushed and sweaty, shivering under a blanket. Answers slowly; knows her name and where she is but not the date.",
+      "heent": "Dry mucous membranes.",
+      "cardio": "Tachycardic, regular rhythm. Hands and feet warm, with bounding pulses. Capillary refill 2 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft. Mild tenderness in the left upper quadrant, no guarding or rebound.",
+      "gu": "Marked tenderness to percussion over the left costovertebral angle.",
+      "neuro": "Moves all limbs. No focal deficits. No neck stiffness."
+    },
+    "vitals": {
+      "temp": 39.4,
+      "hr": 122,
+      "bp": "84/48",
+      "rr": 24,
+      "spo2": 95,
+      "weight": 74
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 288
+        }
+      }
+    ],
+    "findings": [
+      "flushing",
+      "diaphoresis",
+      "dry-mucosa",
+      "tachypnea",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-sepsis-bundle",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "septic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Noncontrast CT of the abdomen and pelvis before any antibiotics",
+          "why": "Imaging will be needed to look for a blocked ureter, but it must not come before treatment. She is hypotensive, confused and breathing fast: every hour without antibiotics raises the risk of death in septic shock. Treat first, then image once she is being resuscitated.",
+          "harmful": true
+        },
+        {
+          "text": "Norepinephrine infusion, with antibiotics once cultures have grown",
+          "why": "Cultures take 1-2 days to grow. Waiting for them before giving antibiotics is dangerous in septic shock. Cultures are drawn first only if that does not delay antibiotics. Norepinephrine may well be needed, but fluids and antibiotics start first.",
+          "harmful": true
+        },
+        {
+          "text": "Cultures, then IV broad-spectrum antibiotics and 30 mL/kg crystalloid",
+          "correct": true,
+          "why": "Fever, flank pain, confusion, fast breathing and low blood pressure point to sepsis from a kidney infection, and the low pressure makes septic shock likely. The first-hour bundle: measure lactate, draw two sets of blood cultures and a urine culture, give IV broad-spectrum antibiotics within 1 hour, and start 30 mL/kg of crystalloid (about 2.2 L for her 74 kg) for hypotension or lactate of 4 or more, preferably a balanced fluid such as lactated Ringer's. If the pressure stays low, a vasopressor follows."
+        },
+        {
+          "text": "Intravenous insulin infusion and 0.45% saline for her hyperglycemia",
+          "why": "Her glucose of 288 is raised by the stress of infection; it is not a hyperglycemic crisis and is not the cause of her shock. A hypotonic fluid is a poor choice for resuscitation. In critically ill patients, insulin is started when glucose stays above 180, after the shock is being treated."
+        },
+        {
+          "text": "Oral ciprofloxacin and observation in the emergency department",
+          "why": "Oral treatment is only for well-appearing patients with pyelonephritis who can keep fluids down. She is vomiting and in shock, and needs IV fluids and IV antibiotics in hospital."
+        }
+      ],
+      "keyPoint": "Suspected septic shock: lactate, blood and urine cultures (without delaying treatment), IV broad-spectrum antibiotics within 1 hour, and 30 mL/kg of crystalloid for hypotension or lactate of 4 or more.",
+      "reveal": {
+        "time": "90 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "Two sets of blood cultures and a urine culture were sent, and IV cefepime was given 35 minutes after she arrived. Her past urine cultures never grew resistant bacteria, and she has had no antibiotics in the past 3 months. She received 2.2 L of lactated Ringer's and acetaminophen. Her metformin, glipizide and lisinopril are on hold. A urinary catheter was placed and drained 40 mL of cloudy urine in the first hour.",
+          "Her oxygen saturation fell to 92% on room air after the fluids, and she is now on 2 L of oxygen by nasal cannula."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 114,
+          "bp": "80/46",
+          "rr": 24,
+          "spo2": 96,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "pulm": "Fine crackles at both lung bases, new since arrival.",
+          "general": "Still drowsy and slow to answer. Shivering has stopped."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 4.8,
+              "cl": 99,
+              "hco3": 17,
+              "bun": 42,
+              "cr": 2.3,
+              "glu": 292,
+              "ca": 8.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 4.6,
+              "procal": 22.5,
+              "a1c": 8.4
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 21.4,
+              "bands": 16,
+              "hgb": 12.1,
+              "hct": 36,
+              "plt": 118
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Yellow, cloudy",
+              "ua-sg": 1.018,
+              "ua-ph": 8,
+              "ua-protein": "1+",
+              "ua-glucose": "2+",
+              "ua-ketones": "Negative",
+              "ua-blood": "Moderate",
+              "ua-le": "Large",
+              "ua-nitrite": "Positive",
+              "ua-wbc": "More than 50 /hpf, with clumps",
+              "ua-rbc": "10-20 /hpf",
+              "ua-casts": "White cell casts; coffin-lid shaped crystals"
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "Pending",
+              "ucx": "Pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 114. Normal axis and intervals. No ST-segment or T-wave changes."
+          },
+          {
+            "id": "cxr",
+            "result": "No consolidation or pneumothorax. Mild increase in interstitial markings at both bases. Normal heart size."
+          }
+        ],
+        "findings": [
+          "flushing",
+          "diaphoresis",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-bag",
+          "foley-catheter",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-vasopressor",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "septic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start norepinephrine, titrated to a mean arterial pressure of 65 or more",
+          "correct": true,
+          "why": "Her mean arterial pressure is about 57 despite 30 mL/kg of fluid, and her lactate is 4.6: this is septic shock. Norepinephrine is the first-choice vasopressor. It tightens blood vessels and supports the heart, aiming for a mean arterial pressure of at least 65. It can start through a good peripheral IV while a central line is placed. Vasopressin is added if norepinephrine needs keep rising."
+        },
+        {
+          "text": "Start dopamine, titrated to a mean arterial pressure of 65 or more",
+          "why": "Dopamine raises blood pressure but causes more arrhythmias than norepinephrine and has not been shown to work better. It is no longer a first-choice vasopressor in septic shock, and low doses do not protect the kidneys."
+        },
+        {
+          "text": "Give another 3 L of 0.9% saline as rapid boluses",
+          "why": "She has had her initial 30 mL/kg, and new crackles with falling oxygen saturation show the fluid is now going into her lungs. Further fluid is given in small amounts only if measures such as a passive leg raise show it will raise her cardiac output. Three more liters would worsen her breathing without fixing her vessel tone.",
+          "harmful": true
+        },
+        {
+          "text": "Give intravenous hydrocortisone instead of a vasopressor",
+          "why": "Hydrocortisone is added for shock that persists despite moderate to high vasopressor doses (norepinephrine of about 0.25 micrograms/kg per minute or more for at least 4 hours). It works slowly and does not replace a vasopressor."
+        },
+        {
+          "text": "Wait to start any vasopressor until a central line is placed",
+          "why": "Every minute at a mean arterial pressure below 65 means less blood reaching her kidneys, brain and gut. Norepinephrine can run safely for a short time through a well-placed peripheral IV in a large vein, with the site checked often, while central access is obtained.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Hypotension despite initial fluids in sepsis: start norepinephrine (peripherally if needed) for a mean arterial pressure of 65 or more. Add vasopressin if needs rise, and hydrocortisone for persistent high-dose needs.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 4",
+        "text": [
+          "Norepinephrine was started through a large forearm IV, and a central line and an arterial line were then placed. She has been moved to the intensive care unit. On 0.12 micrograms/kg per minute of norepinephrine, her mean arterial pressure is 67. Her urine output is only 15-20 mL per hour.",
+          "Reviewing her history, the resident notes the colicky pain that came before the fever, the earlier kidney stone and the infections over the past year."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 106,
+          "bp": "94/54",
+          "rr": 22,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Repeat chemistry",
+            "values": {
+              "na": 136,
+              "k": 4.9,
+              "cl": 104,
+              "hco3": 18,
+              "bun": 44,
+              "cr": 2.5,
+              "glu": 214,
+              "lactate": 3.9
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": [
+          "flushing",
+          "diaphoresis",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q3-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "nephrolithiasis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Abdominal x-ray of the kidneys, ureters and bladder",
+          "why": "Plain films miss many stones (small ones, those overlying bone, and radiolucent uric acid stones) and cannot show whether the kidney is blocked. They are used to follow known radiopaque stones, not to find the cause of urosepsis."
+        },
+        {
+          "text": "Intravenous pyelography",
+          "why": "This old test needs a load of IV contrast in a patient with acute kidney injury, takes a long series of films and shows less than CT. It has been replaced by CT."
+        },
+        {
+          "text": "Imaging only if she is not better after 72 hours of antibiotics",
+          "why": "Waiting up to 72 hours is reasonable in a stable patient with pyelonephritis who is slowly improving. In septic shock, or with a history suggesting a stone, imaging is done right away, because a blocked kidney will not clear with antibiotics alone.",
+          "harmful": true
+        },
+        {
+          "text": "Noncontrast CT of the abdomen and pelvis",
+          "correct": true,
+          "why": "Pyelonephritis with septic shock, colicky pain before the fever, a past stone and falling urine output all raise concern for a blocked, infected kidney. Noncontrast CT finds nearly all stones, shows hydronephrosis and gas, and avoids contrast while her creatinine is rising (a contrast CT shows abscesses and poorly perfused kidney tissue better, and is used when the stone question is settled and kidney function allows). A bedside renal ultrasound is an alternative when the patient cannot safely travel to the scanner, or to avoid radiation in pregnancy."
+        },
+        {
+          "text": "Cystoscopy to inspect the bladder and ureteral openings",
+          "why": "Cystoscopy looks inside the bladder, for example to evaluate blood in the urine once infection and stones are ruled out. It does not show the kidney or the ureter above the bladder."
+        }
+      ],
+      "keyPoint": "Pyelonephritis with sepsis, possible stone or no improvement in 48-72 hours: image right away to find obstruction or abscess. Noncontrast CT is the test of choice for stones.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 5",
+        "text": [
+          "The CT was done with the intensive care nurse at her side. Her norepinephrine dose did not change during the trip."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-noncon",
+            "result": "The left kidney is enlarged, with stranding of the surrounding fat. Its renal pelvis, calyces and upper ureter are moderately dilated down to a 7 mm stone in the proximal left ureter, 3 cm below the ureteropelvic junction. A branched 2.6 cm stone fills part of the left renal pelvis and extends into the middle and lower calyces. The kidney tissue is of normal thickness. No gas in or around the kidney. No fluid collection around the kidney. The right kidney is normal, with no stones. Bladder decompressed around a catheter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "pyelonephritis",
+      "ask": "Which of the following best explains her septic shock?",
+      "options": [
+        {
+          "text": "Emphysematous pyelonephritis",
+          "why": "A gas-forming infection of the kidney tissue, seen mostly in people with poorly controlled diabetes, often with obstruction. It is defined by gas in or around the kidney on CT, and her CT shows none."
+        },
+        {
+          "text": "Obstructive pyelonephritis behind a ureteral stone",
+          "correct": true,
+          "why": "A stone blocking the ureter has trapped infected urine under pressure in the kidney (infected hydronephrosis). Bacteria spread from the pressurized collecting system into the blood, and antibiotics cannot reach or clear the pus behind the blockage. The branched stone in the kidney is a second problem to deal with later."
+        },
+        {
+          "text": "Perinephric abscess",
+          "why": "A pus collection around the kidney, usually suspected when fever goes on despite several days of antibiotics. The CT shows no fluid collection."
+        },
+        {
+          "text": "Xanthogranulomatous pyelonephritis",
+          "why": "A chronic, destructive infection, also linked to staghorn stones and Proteus, that develops over weeks to months with weight loss and fatigue. The kidney tissue is replaced by lipid-laden macrophages and stops working. Her illness began days ago and her kidney tissue is preserved."
+        },
+        {
+          "text": "Acute pyelonephritis with an incidental stone",
+          "why": "The ureteral stone is not a bystander: the kidney above it is dilated, and the blockage is why she is so sick. Calling it incidental would leave the source of her shock untreated."
+        }
+      ],
+      "keyPoint": "Fever, flank pain and hydronephrosis behind a ureteral stone = infected, obstructed kidney. Gas in the kidney = emphysematous pyelonephritis; a collection = abscess.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 6",
+        "text": [
+          "While the team reviews the CT, her blood pressure falls again. Her norepinephrine has been raised to 0.18 micrograms/kg per minute, and she made 10 mL of urine in the past hour."
+        ],
+        "vitals": {
+          "temp": 39.2,
+          "hr": 116,
+          "bp": "88/50"
+        }
+      }
+    },
+    {
+      "id": "q5-decompression",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "obstructive-uropathy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Tamsulosin and IV fluids so the ureteral stone can pass",
+          "why": "Medical expulsive therapy is for small stones in patients without infection whose pain is controlled. It takes days to weeks, and a 7 mm stone often does not pass. An infected, blocked kidney in septic shock cannot wait: this withholds source control.",
+          "harmful": true
+        },
+        {
+          "text": "Ureteroscopy today to break up and remove the ureteral stone",
+          "why": "Working on the stone in an infected system pushes bacteria into the blood and can worsen shock. In infection, the stone is left alone at first: drain now, remove the stone after the infection is treated.",
+          "harmful": true
+        },
+        {
+          "text": "Shock wave lithotripsy of the ureteral and kidney stones",
+          "why": "Shock wave lithotripsy is contraindicated during an active urinary infection: breaking an infected stone releases bacteria and toxins. It also does nothing to drain the kidney right now.",
+          "harmful": true
+        },
+        {
+          "text": "Continue IV antibiotics alone and repeat the CT in 48 hours",
+          "why": "Antibiotics cannot sterilize pus trapped under pressure behind a blockage. Waiting while she is on a rising vasopressor dose risks death and loss of the kidney.",
+          "harmful": true
+        },
+        {
+          "text": "Urgent drainage with a ureteral stent or a percutaneous nephrostomy",
+          "correct": true,
+          "why": "An obstructed, infected kidney is a urologic emergency: source control means draining it now, along with antibiotics. A stent passed up the ureter from the bladder and a nephrostomy tube placed through the skin of the back into the kidney work equally well; the choice depends on local expertise, the patient's stability and the stone. Treatment of the stone itself is delayed until the infection has cleared."
+        }
+      ],
+      "keyPoint": "Obstructing stone plus infection: urgent decompression with a ureteral stent or percutaneous nephrostomy, plus antibiotics. Definitive stone treatment waits until the infection is treated.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Interventional radiology placed a left percutaneous nephrostomy under local anesthesia 2 hours later. It was chosen over a stent because the large stone in her kidney will later be removed through the same tract. Thick, cloudy urine under pressure drained at once and was sent for culture. Her norepinephrine was weaned off 20 hours after the drainage, the central and arterial lines have been removed, and she is back on room air.",
+          "She is alert, eating, and asks how long the tube must stay in. Her culture results are back."
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 90,
+          "bp": "124/72",
+          "rr": 18,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Alert and oriented, comfortable in bed.",
+          "pulm": "Clear to auscultation on both sides.",
+          "gu": "Nephrostomy tube in the left flank, dressing clean and dry, draining clear yellow urine. Mild left flank tenderness.",
+          "neuro": "Oriented to person, place and time."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.2,
+              "cl": 106,
+              "hco3": 22,
+              "bun": 30,
+              "cr": 1.6,
+              "glu": 168,
+              "ca": 8.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1.2
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "bands": 4,
+              "hgb": 10.8,
+              "hct": 32,
+              "plt": 132
+            }
+          },
+          {
+            "title": "Cultures",
+            "values": {
+              "bcx": "Proteus mirabilis in 2 of 2 sets",
+              "ucx": "More than 100,000 CFU/mL Proteus mirabilis (bladder and nephrostomy samples). Susceptible to ampicillin, ceftriaxone, cefepime, trimethoprim-sulfamethoxazole and ciprofloxacin; resistant to nitrofurantoin."
+            }
+          }
+        ],
+        "findings": [
+          "iv-line",
+          "foley-catheter",
+          "nephrostomy-tube"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-urease",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "nephrolithiasis",
+      "ask": "Her urine pH was 8.0 on arrival. Which of the following best explains how this organism contributes to her kidney stones?",
+      "options": [
+        {
+          "text": "It produces oxalate, which binds calcium in the urine",
+          "why": "High urine oxalate comes from diet, fat malabsorption (for example after bowel resection or in Crohn disease), ethylene glycol or inherited hyperoxaluria, not from Proteus. Calcium oxalate stones also form in urine of normal or low pH."
+        },
+        {
+          "text": "It acidifies the urine, so that uric acid crystallizes",
+          "why": "Uric acid stones form in persistently acidic urine (pH under 5.5), as in gout, diabetes and obesity. Her urine is strongly alkaline, the opposite."
+        },
+        {
+          "text": "It releases hydrogen sulfide, which precipitates with calcium",
+          "why": "Proteus does make hydrogen sulfide, which helps identify it in the laboratory, but this has no role in stone formation."
+        },
+        {
+          "text": "It splits urea into ammonia, which alkalinizes the urine",
+          "correct": true,
+          "why": "Proteus makes urease, which breaks urea into ammonia and carbon dioxide. Ammonia raises the urine pH (often above 7.5) and supplies ammonium, so magnesium ammonium phosphate (struvite) and calcium phosphate precipitate. These stones grow fast, can fill the renal pelvis and calyces as a staghorn, and shelter bacteria inside them, which is why her infections kept coming back. Coffin-lid crystals in the urine are struvite."
+        },
+        {
+          "text": "It damages the proximal tubule, so calcium is lost in the urine",
+          "why": "Infection does not cause a calcium leak. High urine calcium usually comes from idiopathic hypercalciuria, hyperparathyroidism or loop diuretics and leads to calcium oxalate or calcium phosphate stones."
+        }
+      ],
+      "keyPoint": "Urease-producing bacteria (Proteus, also Klebsiella and Ureaplasma) split urea into ammonia, making alkaline urine in which struvite (magnesium ammonium phosphate) precipitates, often as a staghorn calculus.",
+      "reveal": {
+        "time": "1 day later",
+        "at": "Day 4",
+        "text": [
+          "Her antibiotic was narrowed to IV ceftriaxone based on the susceptibilities. She has had no fever for 48 hours, the bladder catheter has been removed, and she is passing urine normally. Her creatinine is 1.2 mg/dL. She asks whether the large stone in her kidney has to come out, or whether it can stay now that the infection is under control."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 82,
+          "bp": "132/78",
+          "rr": 16
+        },
+        "findings": [
+          "iv-line",
+          "nephrostomy-tube"
+        ]
+      }
+    },
+    {
+      "id": "q7-staghorn-plan",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "nephrolithiasis",
+      "ask": "Which of the following is the most appropriate plan for the stones in her left kidney and ureter?",
+      "options": [
+        {
+          "text": "Leave the kidney stone in place and repeat a CT in 6 months",
+          "why": "Untreated struvite staghorn stones keep growing, cause repeated infections and sepsis, and can destroy the kidney. Watching is only for patients too sick for any procedure."
+        },
+        {
+          "text": "Long-term low-dose antibiotics instead of removing the stone",
+          "why": "Bacteria live inside the layers of a struvite stone where antibiotics cannot reach them. Suppressive antibiotics may reduce infections but cannot cure them while the stone remains."
+        },
+        {
+          "text": "Percutaneous nephrolithotomy once the infection has been treated",
+          "correct": true,
+          "why": "For a staghorn stone, percutaneous nephrolithotomy (removing the stone through a tract in the back) is the first-line treatment, and the goal is complete clearance: fragments left behind carry bacteria and regrow. Her existing nephrostomy tract can be used, and the ureteral stone can be pushed back or removed at the same procedure. It is done after a course of culture-directed antibiotics, with antibiotics given again around the operation."
+        },
+        {
+          "text": "Shock wave lithotripsy alone, repeated until the stone breaks up",
+          "why": "Shock wave lithotripsy clears large, branched stones poorly and leaves many infected fragments. It is not recommended as the only treatment for staghorn stones."
+        },
+        {
+          "text": "Potassium citrate to dissolve the stone over several months",
+          "why": "Alkalinizing the urine with potassium citrate dissolves uric acid stones. Struvite forms in alkaline urine, so raising the pH would not dissolve it and could make it worse."
+        }
+      ],
+      "keyPoint": "Struvite staghorn stone: treat the infection, then remove the whole stone, usually by percutaneous nephrolithotomy. Leftover fragments carry bacteria and regrow.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 4",
+        "text": [
+          "She went home on day 5 with the nephrostomy in place, on high-dose oral amoxicillin to finish her course: the Proteus was susceptible, and amoxicillin avoids the low blood sugar that trimethoprim-sulfamethoxazole or ciprofloxacin can cause with glipizide. Her metformin and lisinopril were restarted once her creatinine returned to 0.9 mg/dL, and her primary care doctor is adjusting her diabetes treatment for an A1c of 8.4%.",
+          "Three weeks later the urologist removed both stones by percutaneous nephrolithotomy through the nephrostomy tract. A CT the next day showed no remaining fragments, and the nephrostomy was removed. Stone analysis showed magnesium ammonium phosphate (struvite) mixed with calcium phosphate. She will have urine cultures checked at follow-up and is back at her shop."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "128/76",
+          "rr": 14,
+          "spo2": 98
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Ferreira's case to the attending: her presentation in septic shock, the blocked and infected left kidney, the drainage and the plan for her stones.",
+    "questions": [
+      {
+        "id": "p1-norepinephrine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "autonomic-drugs",
+        "lead": "Let's start with the drug that kept her pressure up.",
+        "ask": "Which of the following best describes the receptor effects of norepinephrine at the doses used in septic shock?",
+        "options": [
+          {
+            "text": "Mostly beta-1 and beta-2 stimulation, lowering vascular resistance",
+            "why": "This is isoproterenol: it speeds the heart and dilates vessels, so it can lower blood pressure. It has no role in septic shock."
+          },
+          {
+            "text": "Strong alpha-1, moderate beta-1 and little beta-2 stimulation",
+            "correct": true,
+            "why": "Norepinephrine acts mainly on alpha-1 receptors (Gq: IP3 and calcium in vascular smooth muscle), constricting the vessels that sepsis has dilated. Its beta-1 effect supports contraction, and it has little beta-2 effect, so it does not dilate vessels. Because pressure rises, a reflex slowing of the heart can offset its direct beta-1 effect on heart rate."
+          },
+          {
+            "text": "Pure alpha-1 stimulation with a reflex fall in heart rate",
+            "why": "This is phenylephrine. It raises vascular resistance without supporting the heart, and is rarely used in septic shock, kept for special situations."
+          },
+          {
+            "text": "Dopamine-1 stimulation that dilates the renal arteries",
+            "why": "This describes low-dose dopamine (and fenoldopam). Low-dose dopamine does not protect the kidneys in shock and is no longer used for that purpose."
+          },
+          {
+            "text": "V1 receptor stimulation on vascular smooth muscle",
+            "why": "This is vasopressin, which constricts vessels through V1 receptors (Gq) and not through adrenergic receptors. It is the usual second vasopressor, added to norepinephrine when doses climb."
+          }
+        ],
+        "keyPoint": "Norepinephrine: alpha-1 more than beta-1, little beta-2; first-line in septic shock. Phenylephrine is pure alpha-1, isoproterenol is beta-1 and beta-2, vasopressin acts on V1 receptors."
+      },
+      {
+        "id": "p2-ureter-narrowing",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "ureter-anatomy",
+        "lead": "Let's go over where stones get stuck.",
+        "ask": "Which of the following is the narrowest part of the ureter and the most common site for a stone to lodge?",
+        "options": [
+          {
+            "text": "Where the ureter crosses the iliac vessels at the pelvic brim",
+            "why": "This is one of the three natural narrowings, and stones do stop here, but it is wider than the point where the ureter enters the bladder."
+          },
+          {
+            "text": "Where the gonadal vessels cross in front of the ureter",
+            "why": "The gonadal vessels cross the ureter in the abdomen but do not narrow it. This crossing matters to surgeons, not as a place where stones stick."
+          },
+          {
+            "text": "Where the ureter runs along the psoas muscle in the abdomen",
+            "why": "The middle of the abdominal ureter is its widest part. Stones that reach it usually keep moving until the next narrowing."
+          },
+          {
+            "text": "Where the ureter passes obliquely through the bladder wall",
+            "correct": true,
+            "why": "The ureterovesical junction, where the ureter tunnels through the bladder wall, is the narrowest point and the most common place for stones to lodge. The other two narrowings are the ureteropelvic junction (where Mrs. Ferreira's stone stopped, just below it) and the crossing of the iliac vessels at the pelvic brim. A stone at the ureterovesical junction often causes pain spreading to the groin or labia plus urgency and frequency, from irritation of the bladder."
+          },
+          {
+            "text": "Where the ureter passes under the uterine artery",
+            "why": "The ureter runs beneath the uterine artery beside the cervix ('water under the bridge'). This is where it is at risk of being tied or cut during hysterectomy, not a narrowing where stones lodge."
+          }
+        ],
+        "keyPoint": "The ureter narrows at three points: the ureteropelvic junction, the crossing of the iliac vessels at the pelvic brim, and the ureterovesical junction, which is the narrowest and the most common place for stones to lodge."
+      },
+      {
+        "id": "p3-papillary-necrosis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "renal-papillary-necrosis",
+        "lead": "She had several risk factors for one more kidney problem. Here is a patient who developed it.",
+        "ask": "A 66-year-old woman with long-standing type 2 diabetes and knee arthritis has taken naproxen daily for a year. She now has 2 days of left flank pain, a temperature of 38.4 C and red urine, and she has passed a few small pieces of grey tissue in her urine. A CT urogram shows irregular cavities at the tips of several left renal papillae and a ring of contrast around a filling defect in one calyx. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Renal papillary necrosis",
+            "correct": true,
+            "why": "The tips of the renal papillae have the poorest blood supply in the kidney. Diabetes, regular NSAID use (which blocks the prostaglandins that keep the medulla perfused), pyelonephritis, obstruction and sickle cell disease can make them die and slough. Sloughed papillae cause blood in the urine and colic, and can block the ureter. Treatment: stop the NSAID, treat any infection and relieve any obstruction."
+          },
+          {
+            "text": "Renal cell carcinoma",
+            "why": "It can cause flank pain and blood in the urine, but shows as a solid enhancing mass in the kidney, not cavities at the papillary tips, and does not shed tissue in the urine."
+          },
+          {
+            "text": "Acute interstitial nephritis",
+            "why": "A drug reaction (NSAIDs, penicillins, proton pump inhibitors) with rising creatinine, white cells and white cell casts in the urine, sometimes rash and eosinophilia. It does not cause cavities in the papillae or tissue in the urine."
+          },
+          {
+            "text": "Uric acid nephrolithiasis",
+            "why": "Uric acid stones cause colic and blood in the urine but are seen on CT as dense stones, not as cavities with a ring of contrast. Patients pass gravel, not tissue."
+          },
+          {
+            "text": "IgA nephropathy",
+            "why": "It causes painless visible blood in the urine a day or two after an upper respiratory infection, with red cell casts. It does not cause flank colic, fever or papillary cavities."
+          }
+        ],
+        "keyPoint": "Flank pain, blood in the urine and passed tissue in a patient with diabetes, NSAID use, pyelonephritis, obstruction or sickle cell disease: renal papillary necrosis (ring sign on CT urogram)."
+      }
+    ]
+  }
+}

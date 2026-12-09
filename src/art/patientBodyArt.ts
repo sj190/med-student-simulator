@@ -287,6 +287,7 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   if (f.has('fetal-monitor')) paintFetalMonitorCart(p);
   if (f.has('foley-catheter')) paintUrineBag(p);
   if (f.has('chest-tube')) paintChestDrain(p);
+  if (f.has('nephrostomy-tube')) paintNephrostomyBag(p);
 }
 
 /** fetal-monitor: a small monitor on a wheeled stand beside the bed, with a paper strip; the belt wires run to it. */
@@ -316,6 +317,17 @@ function paintUrineBag({ rect, px }: Painter): void {
   rect(64, 76, 8, 1, '#efd87a');
   rect(65, 79, 3, 2, WHITE); // label
   px(67, 84, '#9aa7b1'); // drain spout
+}
+
+/** nephrostomy-tube: tubing from the patient's left flank down to a small urine bag hanging on the bed frame (right of the Foley bag). */
+function paintNephrostomyBag({ rect, px, line }: Painter): void {
+  line([[66, 64], [70, 67], [75, 70]], TUBE_SHADE); // emerges from behind the left arm
+  rect(76, 69, 1, 3, '#2b3440'); // hook on the frame
+  rect(73, 72, 8, 10, TUBE_SHADE);
+  rect(74, 73, 6, 8, '#eef4f6');
+  rect(74, 76, 6, 5, '#e8d36a'); // clear yellow urine
+  rect(74, 76, 6, 1, '#f2e08a');
+  px(77, 82, '#9aa7b1'); // drain spout
 }
 
 /** chest-tube: a drainage box standing on the floor beside the bed (tubing up to the chest). */
@@ -496,6 +508,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('chest-dressing')) paintChestDressing(p, t);
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
   if (f.has('percutaneous-drain')) paintPercutaneousDrain(p, t);
+  if (f.has('nephrostomy-tube')) { rect(56, 57, 3, 3, WHITE); rect(56, 59, 3, 1, GAUZE_SHADE); px(58, 58, '#c9b98e'); } // dressing low on the left flank, just inside the arm; the tube runs behind the arm
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
   // arms: gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower)
