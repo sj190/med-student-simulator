@@ -647,6 +647,25 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     px(42, 33, shade(t.skinShade, -0.15));
   }
   paintNeckFindings(p, t, f);
+  if (f.has('central-line-site-red')) {
+    // redness of the skin around a central line's insertion site
+    const red = blend(t.skin, '#d0453a', 0.45);
+    rect(41, 30, 5, 5, red);
+    px(41, 30, t.skin);
+    px(45, 34, t.skin);
+  }
+  if (f.has('central-line-right')) {
+    // central venous catheter in the right side of the neck: clear dressing, a single line, then three thin limbs with caps on the upper chest
+    rect(42, 31, 3, 3, '#eef4f6');
+    px(43, 32, '#9aa7b1');
+    p.line([[43, 34], [43, 36]], '#f2f2f2');
+    p.line([[43, 37], [41, 39]], '#f2f2f2');
+    p.line([[43, 37], [43, 39]], '#f2f2f2');
+    p.line([[43, 37], [45, 39]], '#f2f2f2');
+    px(41, 40, '#e8e8e8');
+    px(43, 40, '#2f6fb3');
+    px(45, 40, '#8a5a3a');
+  }
   if (f.has('dialysis-catheter')) {
     // temporary dialysis line in the right side of the neck: clear dressing, then two limbs with red and blue caps on the upper chest
     rect(42, 31, 3, 3, '#eef4f6');
@@ -1384,6 +1403,16 @@ function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     dots(p, [[43, 15], [49, 15], [46, 14], [40, 22], [42, 23], [50, 23], [51, 21], [44, 27], [47, 27], [39, 24]], blend(t.skin, '#c0453f', 0.6));
     dots(p, [[40, 21], [50, 22]], blend(t.skin, '#f4e6c8', 0.5)); // whiteheads
   }
+  if (f.has('acne-severe')) {
+    // severe nodular acne: larger deep-red nodules on the cheeks and jaw with small pitted scars
+    const nodule = blend(t.skin, '#a8332e', 0.65);
+    for (const [x, y] of [[39, 22], [51, 22], [40, 25], [50, 25], [42, 27]]) {
+      p.rect(x, y, 2, 2, nodule);
+      p.px(x, y, blend(nodule, '#ffffff', 0.25)); // shine on the raised nodule
+    }
+    dots(p, [[41, 21], [49, 21], [44, 15], [48, 14]], blend(t.skin, '#c0453f', 0.6));
+    dots(p, [[42, 20], [51, 20], [40, 23]], shade(t.skin, -0.25)); // small pitted scars
+  }
   if (f.has('rash-maculopapular')) {
     dots(p, [[44, 14], [40, 15], [50, 15], [51, 15], [39, 22], [42, 22], [50, 21], [52, 24], [40, 26], [41, 26], [49, 27]], blend(t.skin, '#c84a4a', 0.55));
   }
@@ -1462,6 +1491,14 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
         p.line([[x - 3, 57], [x - 4, 59]], motion);
         p.line([[x - 3, 61], [x - 4, 63]], motion);
       }
+    }
+    if (f.has('wrist-restraints')) {
+      // soft padded wrist cuff with a strap running out to the bed frame
+      p.rect(x - 1, 56, 8, 2, '#dfe7ee');
+      p.rect(x - 1, 57, 8, 1, '#b7c4cf');
+      p.px(x + 2, 56, '#8fa1b0'); // buckle
+      if (x === 26) p.line([[x - 2, 57], [x - 6, 59]], '#c9a77c');
+      else p.line([[x + 7, 57], [x + 11, 59]], '#c9a77c');
     }
     if (x === 26 && f.has('knuckle-calluses')) {
       // patient's right hand: thick pale calluses and small dark scars over the knuckles

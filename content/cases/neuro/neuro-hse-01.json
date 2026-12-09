@@ -1,0 +1,686 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-hse-01",
+  "status": "draft",
+  "title": "Herpes simplex encephalitis with an early negative PCR and acyclovir kidney injury",
+  "rotation": "neuro",
+  "guideline": "IDSA clinical practice guideline for the management of encephalitis (2008) and International Encephalitis Consortium consensus statement (2013)",
+  "topics": [
+    {
+      "topicId": "herpes-simplex-encephalitis",
+      "name": "HSV encephalitis: fever plus temporal lobe signs, empiric IV acyclovir before imaging and lumbar puncture, CSF pattern, MRI and EEG findings",
+      "level": "step2"
+    },
+    {
+      "topicId": "herpes-simplex-encephalitis",
+      "name": "CSF HSV PCR as the most accurate test; an early negative PCR is repeated in 3-7 days while acyclovir continues",
+      "level": "step2"
+    },
+    {
+      "topicId": "herpes-simplex-encephalitis",
+      "name": "HSV-1 latency in the trigeminal ganglion and spread to the temporal and orbitofrontal lobes",
+      "level": "step1"
+    },
+    {
+      "topicId": "acyclovir",
+      "name": "Acyclovir crystal nephropathy: hydration, slow infusion and dose adjustment for kidney function",
+      "level": "step2"
+    },
+    {
+      "topicId": "focal-seizure",
+      "name": "Focal impaired-awareness seizures from a temporal lesion; levetiracetam for recurrent seizures",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacterial-meningitis",
+      "name": "CSF patterns: bacterial vs viral meningitis vs encephalitis vs tuberculous meningitis vs subarachnoid hemorrhage",
+      "level": "step2"
+    },
+    {
+      "topicId": "mature-cystic-teratoma",
+      "name": "Anti-NMDA receptor encephalitis with ovarian teratoma; autoimmune encephalitis after HSV encephalitis",
+      "level": "step2"
+    },
+    {
+      "topicId": "viral-encephalitis",
+      "name": "West Nile virus encephalitis: flaccid weakness, thalamic involvement, CSF IgM",
+      "level": "step2"
+    },
+    {
+      "topicId": "limbic-system",
+      "name": "Hippocampus and anterograde amnesia; amygdala and Kluver-Bucy syndrome",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Folake Adebayo",
+    "age": 50,
+    "sex": "F",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Something is burning... can you smell it? I want to say... the word is gone. My head hurts.",
+    "afterEncounter": "Thank you for coming back. The words come more slowly than before, but they are coming."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 50-year-old woman is brought to the emergency department by her husband and daughter. She owns a fabric and tailoring shop. Four days ago she developed fever, headache and tiredness, which the family took for the flu. Yesterday she began acting out of character: she put salt in her tea, called her daughter by her sister's name, and could not name fabrics she has sold for twenty years. Twice she asked why the shop smelled of burning rubber when no one else smelled anything.",
+      "This morning, while talking with a customer, she stopped mid-sentence, stared, smacked her lips and fumbled with the buttons of her blouse with her left hand for about a minute. She did not answer her husband during the spell and was confused and sleepy for about 20 minutes afterward. She has never had a seizure before.",
+      "She has hypertension treated with amlodipine. She has no recent travel, no known insect or animal bites, no sick contacts and no history of immune suppression. She does not drink alcohol or use drugs."
+    ],
+    "exam": {
+      "general": "Drowsy but rouses to voice. Restless and picks at the sheets. Height 172 cm.",
+      "heent": "No oral or lip lesions. Neck supple, with mild discomfort at the end of flexion.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "skin": "No rash, no vesicles, no petechiae.",
+      "mental": "Oriented to self only. Inattentive. Speech is fluent but full of pauses while she searches for words, with some wrong words substituted. Follows one-step commands inconsistently.",
+      "neuro": "Pupils equal and reactive. No papilledema. Face symmetric. Moves all four limbs equally with normal strength. Reflexes symmetric; toes point down on both sides."
+    },
+    "vitals": {
+      "temp": 39.0,
+      "hr": 106,
+      "bp": "136/82",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 74
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 118
+        }
+      },
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 137,
+          "k": 3.9,
+          "cl": 103,
+          "hco3": 24,
+          "bun": 14,
+          "cr": 0.8,
+          "glu": 120,
+          "ca": 9.2
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 10.8,
+          "hgb": 13.1,
+          "hct": 39,
+          "plt": 236
+        }
+      }
+    ],
+    "findings": [
+      "drowsy",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-empiric-acyclovir",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "herpes-simplex-encephalitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Lumbar puncture first, then an antiviral only if the CSF is abnormal",
+          "why": "She had a seizure and has a depressed level of consciousness, so a CT scan should come before the lumbar puncture. More importantly, every hour without acyclovir matters in suspected HSV encephalitis. The CSF is still informative after the drug has started, so it should not hold up treatment.",
+          "harmful": true
+        },
+        {
+          "text": "MRI of the brain first, then an antiviral only if a lesion is seen",
+          "why": "MRI is the best imaging test for HSV encephalitis, but it can take hours to arrange and can be normal early in the illness. Waiting for it delays a drug that lowers mortality, and a normal early scan does not rule out the disease."
+        },
+        {
+          "text": "Intravenous methylprednisolone for a presumed autoimmune encephalitis",
+          "why": "Autoimmune encephalitis is a consideration, but it is far less likely than an infection in a febrile patient with a 4-day prodrome. Giving high-dose glucocorticoids alone to someone with an untreated viral brain infection could help the virus spread.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous acyclovir now, before the CT scan and lumbar puncture",
+          "correct": true,
+          "why": "Fever, headache, then personality change, word-finding trouble, smell hallucinations (an uncinate aura) and a focal seizure with lip smacking point to the temporal lobe. That pattern is HSV encephalitis until proven otherwise. Untreated, most patients die, and delays beyond a day or two worsen survival and memory and language outcomes. Start acyclovir 10 mg/kg IV every 8 hours as soon as the diagnosis is suspected, and do the CT and lumbar puncture as soon as possible afterward. Until the CSF results exclude bacterial meningitis, blood cultures and empiric antibiotics are given as well."
+        },
+        {
+          "text": "Oral valacyclovir now, with brain imaging and a lumbar puncture tomorrow",
+          "why": "Oral valacyclovir treats skin and mucosal herpes, not a brain infection. Suspected encephalitis needs intravenous acyclovir to reach reliable levels in the brain, and the workup should not wait until the next day."
+        }
+      ],
+      "keyPoint": "Suspected HSV encephalitis (fever plus confusion, aphasia, behavior change or focal seizure): start IV acyclovir 10 mg/kg every 8 hours at once. Do not wait for the CT, lumbar puncture, MRI or PCR.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "Acyclovir 740 mg IV (10 mg/kg) was infused over 1 hour with a liter of IV fluid. Blood cultures were drawn and empiric antibiotics for bacterial meningitis were started until the CSF results are known.",
+          "A CT scan showed no bleeding or mass, so a lumbar puncture was done. The fluid is clear and colorless. The red cell count is about the same in the first and last tubes, so this was not a traumatic tap. Extra CSF has been kept in the laboratory."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 100
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No bleeding, mass or midline shift. Possible subtle low density in the left medial temporal lobe. Basal cisterns open."
+          },
+          {
+            "id": "lp",
+            "result": "Opening pressure 21 cm H2O. Clear, colorless fluid. Red cells 450/uL in tube 1 and 410/uL in tube 4. Differential: 88% lymphocytes, 12% monocytes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "CSF analysis",
+            "values": {
+              "csf-wbc": 160,
+              "csf-rbc": 420,
+              "csf-prot": 92,
+              "csf-glu": 68,
+              "csf-gram": "No organisms seen; culture pending"
+            }
+          },
+          {
+            "title": "Blood cultures",
+            "values": {
+              "bcx": "Pending"
+            }
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "herpes-simplex-encephalitis",
+      "ask": "Her serum glucose at the time of the lumbar puncture was 120 mg/dL. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Bacterial meningitis",
+          "why": "Bacterial meningitis gives a neutrophil-predominant CSF, often with hundreds to thousands of cells, a low glucose (CSF-to-serum ratio under 0.4) and frequently a positive Gram stain. Her CSF is lymphocytic with a normal glucose ratio of about 0.57 and no organisms."
+        },
+        {
+          "text": "Herpes simplex encephalitis",
+          "correct": true,
+          "why": "The brain itself is affected (confusion, aphasia, a focal seizure), not just the meninges. Her CSF shows a lymphocytic pleocytosis, a raised protein, a normal glucose and red cells that do not clear between tubes. The red cells come from the hemorrhagic necrosis that HSV causes in the temporal lobes. Smell hallucinations and lip-smacking seizures place the problem in the medial temporal lobe."
+        },
+        {
+          "text": "Viral (aseptic) meningitis",
+          "why": "Viral meningitis also gives a lymphocytic CSF with normal glucose, but brain function stays normal: patients have headache, fever and neck stiffness without confusion, aphasia or seizures."
+        },
+        {
+          "text": "Tuberculous meningitis",
+          "why": "Tuberculous meningitis builds over weeks, involves the base of the brain (cranial nerve palsies, hydrocephalus) and has a very low CSF glucose with a markedly high protein. Her illness is 4 days old and her CSF glucose is normal."
+        },
+        {
+          "text": "Aneurysmal subarachnoid hemorrhage",
+          "why": "Subarachnoid hemorrhage starts with a sudden, severe headache and gives thousands of red cells with xanthochromia. It does not explain 4 days of fever before the neurologic signs or a lymphocytic pleocytosis."
+        }
+      ],
+      "keyPoint": "Fever plus temporal lobe signs (behavior change, aphasia, smell hallucinations, focal seizures) with a lymphocytic CSF, normal glucose and red cells that persist across tubes suggests HSV encephalitis.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Acyclovir is continued every 8 hours, and the antibiotics will continue until the bacterial cultures are negative. Her husband asks how the team will know for certain."
+        ]
+      }
+    },
+    {
+      "id": "q3-most-accurate-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "herpes-simplex-encephalitis",
+      "ask": "Which of the following is the most accurate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "MRI of the brain with and without contrast",
+          "why": "MRI is the most sensitive imaging test and typically shows temporal lobe and insular signal change, but it shows where the brain is inflamed, not which organism caused it."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "The EEG often shows lateralized periodic discharges over the affected temporal lobe. This supports the diagnosis and detects seizures, but it is not specific for HSV."
+        },
+        {
+          "text": "Serum HSV-1 IgG antibody",
+          "why": "Most adults have antibodies to HSV-1 from childhood infection, so a positive serum IgG shows past infection and says nothing about the brain now."
+        },
+        {
+          "text": "Biopsy of the left temporal lobe",
+          "why": "Brain biopsy was once the reference standard, but it is invasive and has been replaced by CSF PCR. It is now kept for patients who keep worsening on acyclovir with no diagnosis."
+        },
+        {
+          "text": "HSV PCR on the cerebrospinal fluid",
+          "correct": true,
+          "why": "PCR for HSV DNA in the CSF has a sensitivity and specificity above 95% and has replaced brain biopsy. It usually stays positive for at least a week after acyclovir starts, so starting the drug first does not spoil the test. It can be falsely negative early in the illness, in the first few days of brain symptoms, when there is little virus in the CSF."
+        }
+      ],
+      "keyPoint": "CSF HSV PCR is the most accurate test for HSV encephalitis. MRI (temporal lobe and insular T2/FLAIR signal) and EEG (lateralized periodic discharges) support the diagnosis but do not confirm it.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "The CSF HSV PCR was sent with the first lumbar puncture, along with an HIV test. She is a little more awake but still oriented only to herself. Her MRI and EEG were done this morning, and the PCR result came back this afternoon."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 96,
+          "bp": "132/80"
+        },
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "High T2/FLAIR signal with swelling in the left medial temporal lobe, hippocampus and insula, with restricted diffusion and a few small areas of bleeding. Subtle similar signal in the right medial temporal lobe. No abscess or mass. The basal ganglia are spared."
+          },
+          {
+            "id": "eeg",
+            "result": "Lateralized periodic discharges over the left temporal region, about every 1 to 2 seconds, on a slowed background. No ongoing seizure during the recording."
+          }
+        ],
+        "labs": [
+          {
+            "title": "CSF HSV PCR (lumbar puncture on day 1)",
+            "values": {
+              "csf-hsv": "Not detected"
+            }
+          },
+          {
+            "title": "Other results",
+            "values": {
+              "hiv": "Nonreactive",
+              "bcx": "No growth at 24 hours",
+              "csf-gram": "No organisms seen; no growth at 24 hours"
+            }
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-negative-pcr",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "herpes-simplex-encephalitis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue acyclovir and repeat the lumbar puncture with HSV PCR in 3-7 days",
+          "correct": true,
+          "why": "Her first CSF was taken barely a day after her brain symptoms began, when the PCR can be falsely negative. Her MRI and EEG strongly suggest HSV encephalitis, so a negative early PCR does not rule it out. Keep the acyclovir going and repeat the CSF PCR in 3-7 days. Acyclovir can be stopped only if a repeat PCR is negative and another diagnosis is confirmed, or the picture no longer fits."
+        },
+        {
+          "text": "Stop acyclovir, because the negative PCR rules out HSV",
+          "why": "An early negative PCR in a patient with a high pretest probability does not exclude HSV encephalitis. Stopping acyclovir now could let a treatable, often fatal infection progress.",
+          "harmful": true
+        },
+        {
+          "text": "Switch acyclovir to foscarnet for a presumed resistant virus",
+          "why": "A negative PCR says nothing about drug resistance. Acyclovir resistance (from thymidine kinase mutations) is almost limited to immunocompromised patients with long prior antiviral exposure. Foscarnet is more toxic to the kidneys and lowers calcium and magnesium."
+        },
+        {
+          "text": "Arrange a biopsy of the left temporal lobe today",
+          "why": "Biopsy is invasive and is kept for patients who worsen despite acyclovir with no diagnosis after repeat testing. She is stable and a repeat PCR is the next, simpler step."
+        },
+        {
+          "text": "Stop acyclovir and start IV immunoglobulin for autoimmune encephalitis",
+          "why": "Autoimmune encephalitis can follow a viral-like prodrome, but it does not cause hemorrhagic necrosis of the temporal lobe, and her MRI pattern is typical of HSV. Antibody testing can be sent if the infection is excluded, but acyclovir should not be stopped on the basis of one early PCR.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "A negative CSF HSV PCR early in the illness (the first few days) does not rule out HSV encephalitis when suspicion is high. Continue acyclovir and repeat the PCR in 3-7 days.",
+      "reveal": {
+        "time": "That night",
+        "at": "Day 2",
+        "text": [
+          "Acyclovir is continued. Around midnight the nurse finds her staring and smacking her lips, with her right arm held stiffly. She does not respond for about 90 seconds, then the spell stops on its own. She is drowsy and confused afterward but is breathing well. The night resident calls you."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 104,
+          "bp": "146/88"
+        },
+        "findings": [
+          "drowsy",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-seizure-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "focal-seizure",
+      "ask": "This is her second focal impaired-awareness seizure, and her EEG shows periodic discharges over the left temporal lobe. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "No antiseizure drug, because seizures stop as the infection is treated",
+          "why": "Seizures are common in HSV encephalitis because the virus damages the cortex. Any seizure from an acute brain lesion warrants an antiseizure drug, and she has now had a second. Untreated seizures can progress to status epilepticus and add to brain injury."
+        },
+        {
+          "text": "Scheduled intravenous lorazepam every 6 hours",
+          "why": "Benzodiazepines are used to stop a seizure that is still going on, not as maintenance treatment. Scheduled doses would sedate her, depress her breathing and make her mental status impossible to follow."
+        },
+        {
+          "text": "Intravenous levetiracetam load, then twice-daily maintenance doses",
+          "correct": true,
+          "why": "Levetiracetam can be given IV, works quickly, needs no level monitoring and has almost no drug interactions or liver toxicity, which makes it a common first choice for seizures from an acute brain lesion. Many teams would have started it after her first seizure; a second one leaves no doubt. It is cleared by the kidneys, so its dose must be lowered if her kidney function falls."
+        },
+        {
+          "text": "Oral carbamazepine, started low and increased over several weeks",
+          "why": "Carbamazepine treats focal seizures in the long term, but it must be increased slowly, has no IV form, induces liver enzymes and can lower sodium. It does not give fast protection to a confused patient who is seizing now."
+        },
+        {
+          "text": "Intubation and a continuous midazolam infusion",
+          "why": "Continuous anesthetic infusions are for refractory status epilepticus. Her seizure stopped on its own after 90 seconds and she is protecting her airway."
+        }
+      ],
+      "keyPoint": "Seizures are common in HSV encephalitis; once they occur, start a maintenance antiseizure drug. Levetiracetam (IV, few interactions, renally cleared) is a common choice.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "Levetiracetam was started and she has had no more seizures. She is more alert and now knows she is in a hospital. Her IV fluids were stopped on day 3 when she started drinking, but she has taken only about 900 mL in the last 24 hours and her urine output has fallen. Blood and CSF bacterial cultures showed no growth at 48 hours, so the antibiotics were stopped.",
+          "A repeat lumbar puncture was done this morning. Her morning chemistry shows a change."
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 84,
+          "bp": "126/78"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 26,
+              "cr": 1.9,
+              "glu": 104,
+              "ca": 9.0
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.020,
+              "ua-protein": "Trace",
+              "ua-blood": "Trace",
+              "ua-rbc": "3-5 /hpf",
+              "ua-wbc": "2-4 /hpf",
+              "ua-casts": "Many needle-shaped crystals that shine under polarized light; no casts"
+            }
+          },
+          {
+            "title": "Repeat CSF (day 5)",
+            "values": {
+              "csf-wbc": 88,
+              "csf-rbc": 260,
+              "csf-prot": 84,
+              "csf-glu": 60,
+              "csf-hsv": "HSV-1 detected"
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-crystal-nephropathy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acyclovir",
+      "ask": "Her creatinine was 0.8 mg/dL on arrival and 1.0 mg/dL on day 3. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop the IV acyclovir and finish treatment with oral valacyclovir",
+          "why": "Oral valacyclovir does not reliably reach the levels needed to treat a brain infection in the first weeks, and it is turned into acyclovir, so it can form the same crystals. HSV encephalitis is treated with IV acyclovir for the full course."
+        },
+        {
+          "text": "Switch acyclovir to intravenous foscarnet",
+          "why": "Foscarnet is reserved for acyclovir-resistant virus. It is more toxic to the kidneys than acyclovir and causes low calcium, magnesium and potassium, so it would not protect her kidneys."
+        },
+        {
+          "text": "Give intravenous furosemide to increase urine flow",
+          "why": "She is already low on fluid. A loop diuretic would shrink her volume further and concentrate acyclovir in the tubules, which promotes crystal formation."
+        },
+        {
+          "text": "Continue acyclovir with IV fluids and a dose adjusted for kidney function",
+          "correct": true,
+          "why": "Acyclovir is filtered and secreted into the urine, where it is poorly soluble. When the urine is concentrated or the dose is infused quickly, needle-shaped crystals form and block the tubules, usually within the first days of treatment. Restart IV fluids to keep the urine flowing, give each dose over at least 1 hour, and adjust the dose to her estimated creatinine clearance (about 41 mL/min now, so every 12 hours instead of every 8). Lower the levetiracetam dose too. The injury usually reverses."
+        },
+        {
+          "text": "Hold acyclovir until the creatinine returns to baseline",
+          "why": "Her PCR now confirms HSV-1 encephalitis. Interrupting treatment of a brain infection for several days risks further brain damage. The kidney injury is managed with fluids and dose adjustment, not by stopping the drug.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Acyclovir crystal nephropathy: prevent with hydration and slow (1-hour) infusion; if creatinine rises, give fluids and adjust the dose to kidney function, but keep treating the encephalitis.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 8",
+        "text": [
+          "IV fluids were restarted and the acyclovir and levetiracetam doses were adjusted. Her urine output recovered within a day. As her creatinine improved (estimated clearance now about 65 mL/min), acyclovir went back to every 8 hours. She is now oriented, has had no fever for 2 days and talks with her daughter, though she still stops to search for some words.",
+          "While sitting at her bedside, her husband asks the team how she could have caught this. No one at home or in the shop has been sick."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 76,
+          "bp": "122/76"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.0,
+              "cl": 105,
+              "hco3": 24,
+              "bun": 16,
+              "cr": 1.2,
+              "glu": 98,
+              "ca": 9.1
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake, calm and cooperative.",
+          "mental": "Oriented to person, place and date. Attention improved. Fluent speech with occasional word-finding pauses. Recalls 1 of 3 words after 5 minutes."
+        },
+        "findings": [
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-latency-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "herpes-simplex-encephalitis",
+      "ask": "In most adults with this infection, where was the virus most likely located before it reached the brain?",
+      "options": [
+        {
+          "text": "Sensory neurons of the sacral dorsal root ganglia",
+          "why": "This is where HSV-2 usually stays latent after genital infection. In adults, HSV-2 tends to cause recurrent lymphocytic meningitis rather than temporal lobe encephalitis, and her CSF PCR detected HSV-1."
+        },
+        {
+          "text": "Sensory neurons of the trigeminal ganglion",
+          "correct": true,
+          "why": "HSV-1 is usually caught in childhood through oral contact. It enters sensory nerve endings around the mouth and travels back to the trigeminal ganglion, where it stays latent as a circular piece of DNA in the nucleus, making almost no viral proteins. In adult HSV encephalitis, about two-thirds of cases come from reactivation, with spread along trigeminal fibers to the meninges of the middle cranial fossa; primary infection can reach the brain through the olfactory nerve. Either route explains the temporal and orbitofrontal damage. She most likely carried the virus for decades, so no recent contact gave it to her. Encephalitis does not spread from person to person; her family needs no testing or treatment."
+        },
+        {
+          "text": "Memory B lymphocytes in the blood",
+          "why": "Epstein-Barr virus stays latent in memory B cells. HSV stays latent in sensory neurons."
+        },
+        {
+          "text": "Monocytes and their bone marrow precursors",
+          "why": "Cytomegalovirus stays latent in monocytes and myeloid precursors, which is why it can pass through blood transfusions and organ transplants."
+        },
+        {
+          "text": "Epithelial cells of the lips and mouth",
+          "why": "The virus replicates in mucosal epithelium during a cold sore or the first infection, but these cells die or are shed. Latency requires a long-lived cell: a sensory neuron."
+        }
+      ],
+      "keyPoint": "HSV-1 is latent in the trigeminal ganglion and HSV-2 in the sacral ganglia. Adult HSV encephalitis is almost always HSV-1, from reactivation or a primary infection, and favors the temporal and orbitofrontal lobes.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Day 22",
+        "text": [
+          "She completed 21 days of IV acyclovir (guidelines advise 14-21 days; 21 is commonly used). Her creatinine returned to 0.9 mg/dL. She has had no seizures on levetiracetam. She is transferred to an inpatient rehabilitation unit. Her speech has improved, but she still has trouble remembering new information, and she will have formal memory and language testing there.",
+          "Before discharge, the neurologist explains to her and her family that about one in four patients develops an autoimmune encephalitis, most often with NMDA receptor antibodies, within about 3 months of HSV encephalitis. She asks them to call at once for new changes in behavior, abnormal movements, sleep problems or seizures."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "120/74"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 13,
+              "cr": 0.9,
+              "glu": 96,
+              "ca": 9.3
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Adebayo's case to the neurology attending: her prodrome, the temporal lobe signs, the early negative PCR, the seizures and the kidney injury on acyclovir.",
+    "questions": [
+      {
+        "id": "p1-anti-nmda-teratoma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "mature-cystic-teratoma",
+        "lead": "Good. Here is a patient who looks like her at first.",
+        "ask": "A 24-year-old graduate student has had 2 weeks of anxiety, insomnia and paranoid thoughts. She is brought in after a generalized seizure. She is now mostly mute, with repetitive chewing movements and writhing of her fingers. Her heart rate swings between 55 and 140/min and her blood pressure is labile. Temperature is 37.9 C. CSF has 24 lymphocytes/uL with a normal glucose, and two CSF HSV PCRs are negative. MRI of the brain is normal. Which of the following is most likely to be found on further evaluation?",
+        "options": [
+          {
+            "text": "A small cell carcinoma of the lung",
+            "why": "Small cell lung cancer causes paraneoplastic limbic encephalitis through anti-Hu antibodies, usually in older smokers with memory loss and sensory neuropathy, not in a young nonsmoker with this movement disorder."
+          },
+          {
+            "text": "A thymoma in the anterior mediastinum",
+            "why": "Thymoma is linked to myasthenia gravis, which causes fatigable weakness of the eyes and limbs with a normal mental status."
+          },
+          {
+            "text": "A teratoma of the ovary",
+            "correct": true,
+            "why": "Psychiatric symptoms, then seizures, mutism, orofacial and limb dyskinesias and autonomic instability in a young woman fit anti-NMDA receptor encephalitis. Antibodies against the GluN1 subunit of the receptor are found in the CSF. About half of young women with it have an ovarian teratoma containing neural tissue that triggers the immune response. Treatment is removal of the tumor plus immunotherapy (glucocorticoids, IV immunoglobulin or plasma exchange, then rituximab if needed). The same antibodies can appear a few weeks after HSV encephalitis, so new psychiatric symptoms or dyskinesias after recovery call for CSF NMDA receptor antibody testing."
+          },
+          {
+            "text": "Abnormal prion protein in the CSF",
+            "why": "Creutzfeldt-Jakob disease causes a rapidly progressive dementia with myoclonus, mostly in people over 50, without fever or a CSF pleocytosis."
+          },
+          {
+            "text": "A low serum ceruloplasmin level",
+            "why": "Wilson disease can cause psychiatric symptoms and abnormal movements in young adults, but it develops over months to years, often with liver disease, and it does not cause fever, seizures and a CSF pleocytosis over 2 weeks."
+          }
+        ],
+        "keyPoint": "Young woman with psychiatric symptoms, then seizures, orofacial dyskinesias and autonomic instability: anti-NMDA receptor encephalitis. Look for an ovarian teratoma and treat with tumor removal plus immunotherapy. It can also follow HSV encephalitis."
+      },
+      {
+        "id": "p2-west-nile",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "viral-encephalitis",
+        "lead": "Another viral encephalitis, with a different pattern.",
+        "ask": "A 67-year-old retired groundskeeper in the Midwest has 5 days of fever and headache in late August. Today he is confused, has a coarse tremor and cannot lift his left arm, which is limp with absent reflexes and normal sensation. CSF shows 120 white cells/uL (mostly lymphocytes), protein 95 mg/dL and normal glucose. CSF HSV PCR is negative. MRI shows T2 signal in both thalami. Which of the following is the most accurate test to confirm the diagnosis?",
+        "options": [
+          {
+            "text": "Repeat CSF HSV PCR in 3 days",
+            "why": "Repeating the PCR makes sense when the picture fits HSV. His thalamic involvement, tremor and flaccid weakness point to another virus, and HSV spares the deep gray matter."
+          },
+          {
+            "text": "Serum West Nile virus PCR",
+            "why": "West Nile viremia is brief and usually over by the time neurologic symptoms appear, so blood PCR is often negative in immunocompetent patients."
+          },
+          {
+            "text": "EMG and nerve conduction studies",
+            "why": "These would show loss of anterior horn cells in the weak arm and explain the weakness, but they do not identify the virus."
+          },
+          {
+            "text": "CSF enterovirus PCR",
+            "why": "Enteroviruses cause summer meningitis, mostly in children, and rarely flaccid paralysis. His age, mosquito exposure, thalamic lesions and tremor point instead to West Nile virus."
+          },
+          {
+            "text": "CSF West Nile virus IgM antibody",
+            "correct": true,
+            "why": "West Nile virus is a mosquito-borne flavivirus that peaks in late summer. Older adults are at highest risk of encephalitis, which often brings tremor or parkinsonism, thalamic or basal ganglia lesions and an asymmetric flaccid paralysis from anterior horn cell infection, like polio. IgM antibody does not cross the blood-brain barrier, so IgM in the CSF shows infection of the nervous system. Treatment is supportive; no antiviral works."
+          }
+        ],
+        "keyPoint": "West Nile encephalitis: late summer, older adult, tremor, thalamic or basal ganglia lesions and asymmetric flaccid paralysis. Confirm with CSF West Nile IgM; treatment is supportive."
+      },
+      {
+        "id": "p3-hippocampus",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "limbic-system",
+        "lead": "Last one, about her recovery.",
+        "ask": "In rehabilitation, Mrs. Adebayo can describe her wedding and how she started her shop, but cannot remember her therapist's name an hour after meeting her or what she ate for breakfast. Damage to which of the following structures best explains this deficit?",
+        "options": [
+          {
+            "text": "Hippocampus",
+            "correct": true,
+            "why": "The hippocampus, in the medial temporal lobe, is needed to form new long-term memories. HSV damages it on one or both sides, causing anterograde amnesia: old memories stay but new ones are not stored. Left-sided damage affects verbal memory most, and severe amnesia usually means both sides are involved, as her MRI suggested."
+          },
+          {
+            "text": "Amygdala",
+            "why": "Damage to both amygdalae causes Kluver-Bucy syndrome: placidity, putting objects in the mouth and disinhibited sexual behavior. It can also follow HSV encephalitis, but it is not a memory-storage disorder."
+          },
+          {
+            "text": "Mammillary bodies",
+            "why": "The mammillary bodies are damaged by thiamine deficiency in Wernicke-Korsakoff syndrome, which also causes anterograde amnesia, often with confabulation. Her damage came from HSV in the temporal lobe."
+          },
+          {
+            "text": "Wernicke area",
+            "why": "Damage to the posterior superior temporal gyrus causes a fluent aphasia with poor comprehension. It affects language, not the storage of new memories."
+          },
+          {
+            "text": "Caudate nucleus",
+            "why": "The caudate is part of the basal ganglia and is lost early in Huntington disease, causing chorea and executive problems. It is not involved in HSV encephalitis."
+          }
+        ],
+        "keyPoint": "Hippocampal (medial temporal) damage causes anterograde amnesia; bilateral amygdala damage causes Kluver-Bucy syndrome. Both can follow HSV encephalitis."
+      }
+    ]
+  }
+}
