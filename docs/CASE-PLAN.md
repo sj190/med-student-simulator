@@ -77,7 +77,7 @@ Hair styles: short, long, bun, buzz.
 | surg-transplant-01 | kidney-transplant-rejection, calcineurin-inhibitors | Rising creatinine months after a kidney transplant; rejection vs drug toxicity; biopsy | Mr. Lamar Coleman, 47 M, #5c3a21, buzz #141414 | planned |
 | surg-spinal-stenosis-01 | lumbar-spinal-stenosis, aortoiliac-occlusive-disease | Leg pain on walking that eases on bending forward; neurogenic vs vascular claudication | Mr. Roland Becker, 73 M, #ffdbac, short #e8e8e8 | planned |
 | surg-urethral-injury-01 | urethral-injury, bladder-rupture | Pelvic fracture with blood at the meatus; no catheter before a retrograde urethrogram | Mr. Austin Mercado, 27 M, #c68642, buzz #141414 | planned |
-| surg-zenker-01 | zenker-diverticulum, achalasia | Dysphagia, regurgitating old food, bad breath; barium swallow before endoscopy | Mr. Bernard Lacroix, 78 M, #ffdbac, short #e8e8e8 | planned |
+| surg-zenker-01 | zenker-diverticulum, achalasia | Dysphagia, regurgitating old food, bad breath; barium swallow before endoscopy | Mr. Bernard Lacroix, 78 M, #ffdbac, short #e8e8e8 | reviewed |
 | surg-pituitary-01 | pituitary-adenoma, craniopharyngioma, hypopituitarism | Headaches and bitemporal field loss; hormone screen; transsphenoidal surgery | Ms. Ayesha Qureshi, 44 F, #a8723f, long #141414 | planned |
 | surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | planned |
 | surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | reviewed |

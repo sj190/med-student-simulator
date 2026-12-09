@@ -1,0 +1,575 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-zenker-01",
+  "status": "draft",
+  "title": "Food that comes back hours later: a pouch above the upper esophageal sphincter",
+  "rotation": "surgery",
+  "guideline": "ACG clinical guideline: diagnosis and management of achalasia (2020); for Zenker diverticulum there is no single US guideline, so the case follows standard surgical and endoscopic practice",
+  "topics": [
+    {
+      "topicId": "zenker-diverticulum",
+      "name": "Oropharyngeal vs esophageal dysphagia; classic Zenker picture (older man, delayed regurgitation of undigested food, halitosis, gurgling neck)",
+      "level": "step2"
+    },
+    {
+      "topicId": "zenker-diverticulum",
+      "name": "Barium swallow first; blind endoscopy or manometry can enter and perforate the pouch",
+      "level": "step2"
+    },
+    {
+      "topicId": "zenker-diverticulum",
+      "name": "False pulsion diverticulum through Killian triangle (thyropharyngeus / cricopharyngeus); true vs false, traction vs pulsion, Meckel as a true diverticulum",
+      "level": "step1"
+    },
+    {
+      "topicId": "zenker-diverticulum",
+      "name": "Treatment: cricopharyngeal myotomy with diverticulectomy, diverticulopexy or endoscopic septotomy; observation only if small and asymptomatic",
+      "level": "step2"
+    },
+    {
+      "topicId": "iatrogenic-esophageal-perforation",
+      "name": "Suspected leak after esophageal surgery: nothing by mouth, antibiotics, water-soluble contrast study; contained cervical leak managed by opening and draining the neck",
+      "level": "step2"
+    },
+    {
+      "topicId": "esophageal-cancer",
+      "name": "Progressive dysphagia to solids then liquids with weight loss as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "peptic-esophageal-stricture",
+      "name": "Solids-only esophageal dysphagia after long-standing reflux",
+      "level": "step2"
+    },
+    {
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "name": "Neuromuscular oropharyngeal dysphagia as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "achalasia",
+      "name": "Loss of inhibitory (nitric oxide, VIP) neurons in the myenteric plexus",
+      "level": "step1"
+    },
+    {
+      "topicId": "achalasia",
+      "name": "Bird's beak, manometry, and endoscopy to exclude pseudoachalasia from cancer",
+      "level": "step2"
+    },
+    {
+      "topicId": "chagas-disease",
+      "name": "Chagas disease: Trypanosoma cruzi from triatomine bugs; megaesophagus, megacolon and dilated cardiomyopathy",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Bernard Lacroix",
+    "age": 78,
+    "sex": "M",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good morning. My wife sent me. I can't finish a meal anymore without some of it coming back up, sometimes hours later.",
+    "afterEncounter": "Thank you. I would like to sit through a whole Sunday lunch with my family again."
+  },
+  "opening": {
+    "time": "Surgery clinic",
+    "at": "Clinic",
+    "text": [
+      "A 78-year-old retired upholsterer is referred to the surgery clinic by his primary care physician for 9 months of worsening trouble swallowing. He says food stops 'right here', pointing to the front of his neck just above the collarbones, the moment he swallows. He often needs to swallow two or three times to clear a mouthful and sometimes coughs in the middle of a meal. Bread, meat and tablets are the hardest; water usually goes down, though it occasionally makes him cough.",
+      "Several hours after dinner he sometimes brings up pieces of food that look exactly as they did on the plate, and twice he has woken at night coughing with the taste of his supper in his mouth. Last month he found a whole blood pressure tablet on his pillow. His wife says his breath has become unpleasant even though he brushes after every meal, and that she can hear a gurgling sound from his neck when he drinks. He has stopped joining the family's Sunday lunches and has lost 6 kg over 6 months.",
+      "He has no heartburn, chest pain, hoarseness, fever, or food or liquid coming out of his nose. He has noticed no change in his speech, no weakness and no double vision. He has hypertension treated with amlodipine and mild arthritis of the neck. He smoked a pack a day for 30 years and stopped 25 years ago, and he drinks a glass of wine on weekends."
+    ],
+    "exam": {
+      "general": "Thin elderly man, alert and conversant. Unpleasant odor on the breath.",
+      "heent": "Good dentition. Palate rises evenly, tongue midline without wasting or twitching, voice clear. After he drinks a cup of water, a soft fullness appears low on the left side of the neck in front of the sternocleidomastoid; pressing on it produces a gurgling sound. No lymphadenopathy. Thyroid normal. Neck extension is limited.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender, no masses.",
+      "neuro": "Cranial nerves intact. Strength 5/5 throughout with no fasciculations. Reflexes normal. No fatigable weakness."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 76,
+      "bp": "142/80",
+      "rr": 14,
+      "spo2": 96,
+      "weight": 64
+    },
+    "findings": [
+      "thin-wasted"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "zenker-diverticulum",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Achalasia",
+          "why": "Achalasia is an esophageal motility disorder: dysphagia to both solids and liquids from the start, with food felt sticking in the chest. A dilated esophagus can also return undigested food and cause bad breath, but his trouble starts in the throat at the moment of swallowing, with coughing and a gurgling swelling in the neck. That places the problem in the pharynx."
+        },
+        {
+          "text": "Bulbar-onset amyotrophic lateral sclerosis",
+          "why": "Neuromuscular disease causes oropharyngeal dysphagia too, but with slurred speech, liquid coming out of the nose, and a weak, wasted or twitching tongue. His speech and cranial nerves are normal, and weak muscles do not store food that comes back hours later."
+        },
+        {
+          "text": "Squamous cell carcinoma of the esophagus",
+          "why": "A smoking history and weight loss should make you think of it. Cancer causes mechanical esophageal dysphagia that progresses from solids to liquids over months, with food felt sticking behind the breastbone. It does not explain a gurgling neck pouch or food returning unchanged hours after a meal."
+        },
+        {
+          "text": "Zenker diverticulum",
+          "correct": true,
+          "why": "Trouble getting the swallow started, coughing during meals and food stopping high in the neck mean oropharyngeal (transfer) dysphagia. Food that returns undigested hours later, bad breath, a gurgling sound and a soft neck swelling after drinking (Boyce sign) mean a pouch that fills during meals and empties later. In an older man this is a Zenker diverticulum. The pouch also explains the night-time coughing: its contents can spill into the airway when he lies down."
+        },
+        {
+          "text": "Peptic stricture of the distal esophagus",
+          "why": "A peptic stricture follows years of acid reflux and causes slowly progressive dysphagia to solids only, felt low in the chest. He has no heartburn, and his symptoms begin in the neck the moment he swallows."
+        }
+      ],
+      "keyPoint": "Oropharyngeal dysphagia: trouble starting the swallow, coughing or choking, nasal regurgitation. Esophageal dysphagia: food sticks in the chest; solids only and progressive = mechanical (ring, stricture, cancer); solids and liquids from the start = motility (achalasia). Old food returning hours later with bad breath and a gurgling neck = Zenker diverticulum.",
+      "reveal": {
+        "text": [
+          "The attending agrees that a pharyngeal pouch is the leading diagnosis and asks how you would confirm it. A gastroenterology fellow passing by offers to fit him into the endoscopy list this afternoon."
+        ]
+      }
+    },
+    {
+      "id": "q2-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "zenker-diverticulum",
+      "ask": "Which of the following is the most appropriate initial diagnostic study?",
+      "options": [
+        {
+          "text": "Upper endoscopy with biopsy",
+          "why": "An endoscope passed blindly from the pharynx tends to follow the path of least resistance straight into the pouch, whose thin wall has no muscle layer and can tear. Endoscopy is done once a contrast study has mapped the anatomy, for example to look at a pouch lining that appears irregular or as part of endoscopic treatment.",
+          "harmful": true
+        },
+        {
+          "text": "Barium swallow (esophagram)",
+          "correct": true,
+          "why": "A barium swallow safely shows the size, position and neck of the pouch, how long it holds food and contrast, and whether contrast spills toward the airway. It also shows the rest of the esophagus, so it can exclude achalasia or a stricture below. It is the first test for suspected Zenker diverticulum."
+        },
+        {
+          "text": "High-resolution esophageal manometry",
+          "why": "Manometry measures sphincter pressures and peristalsis and is the key test for motility disorders such as achalasia. It does not show a pouch, and the catheter can coil inside one."
+        },
+        {
+          "text": "CT scan of the neck with intravenous contrast",
+          "why": "CT may show a gas-filled pouch, but it is not the standard first test for this history. It gives less information about the pouch opening and swallowing function than a contrast swallow and adds IV contrast and a larger radiation dose."
+        },
+        {
+          "text": "Flexible nasolaryngoscopy",
+          "why": "Nasolaryngoscopy views the larynx and the upper pharynx and is the first step for hoarseness or a suspected laryngeal tumor. It might show saliva pooling in the lower pharynx, but it cannot see into the pouch or the esophagus below it."
+        }
+      ],
+      "keyPoint": "Suspected Zenker diverticulum: barium swallow first. Blind passage of an endoscope, or a manometry catheter, can enter the pouch and perforate it.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 1",
+        "text": [
+          "The barium swallow and blood tests are done the next morning."
+        ],
+        "tests": [
+          {
+            "id": "barium-swallow",
+            "result": "On the lateral views, a 4 cm smooth-walled pouch fills from the back wall of the lower pharynx at the level of C5-C6, just above a prominent cricopharyngeal bar, and extends down behind the esophagus toward the left. Barium is still held in the pouch on images taken 5 minutes later and spills back into the pharynx, with a trace entering the laryngeal vestibule that he coughs out. No filling defect in the pouch. The esophagus below is normal in width with normal peristalsis, and barium passes freely through the gastroesophageal junction. No narrowing, ring or beak-like tapering."
+          },
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation or effusion. Normal heart size. Mild degenerative changes of the spine."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 13.6,
+              "hct": 41,
+              "mcv": 88,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 0.9,
+              "glu": 91,
+              "ca": 9
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "alb": 3.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-pouch-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "zenker-diverticulum",
+      "ask": "Which of the following best describes how this pouch formed?",
+      "options": [
+        {
+          "text": "Inflamed nearby lymph nodes scarred and pulled out the full thickness of the wall",
+          "why": "That describes a traction diverticulum, a true diverticulum (all wall layers) in the middle of the esophagus, classically after tuberculosis or histoplasmosis involving the lymph nodes around the main bronchi. It is usually small and silent and does not arise in the neck."
+        },
+        {
+          "text": "Pressure above a lower esophageal sphincter that fails to relax pushed out the mucosa",
+          "why": "That describes an epiphrenic diverticulum, a pulsion (false) diverticulum just above the diaphragm, often linked to achalasia or another motility disorder. His pouch is in the neck and his lower esophagus is normal."
+        },
+        {
+          "text": "A segment of embryonic foregut was duplicated and kept every layer of the wall",
+          "why": "A foregut duplication cyst is congenital, usually found in childhood, and lined by all wall layers; most do not connect with the lumen. His pouch fills with every swallow and appeared late in life."
+        },
+        {
+          "text": "A remnant of the second pharyngeal cleft persisted as a tract in the side of the neck",
+          "why": "A second branchial cleft remnant is congenital. It usually shows up in a child or young adult as a smooth swelling along the front edge of the sternocleidomastoid, and any internal opening is in the tonsil area, not the lower pharynx. It does not fill with food at every meal or appear for the first time at 78."
+        },
+        {
+          "text": "Mucosa and submucosa were pushed out through a gap between two parts of a pharyngeal muscle",
+          "correct": true,
+          "why": "The inferior pharyngeal constrictor has an oblique upper part (thyropharyngeus) and a horizontal lower part (cricopharyngeus, the upper esophageal sphincter). Between them at the back is a thin area, Killian triangle. When the cricopharyngeus does not open fully (the 'bar' on his swallow study), pressure in the pharynx rises with each swallow and pushes mucosa and submucosa out through this gap. Because the pouch lacks a muscle layer it is a false (pulsion) diverticulum, unlike a true diverticulum such as Meckel, which contains every layer."
+        }
+      ],
+      "keyPoint": "Zenker = false (mucosa and submucosa only) pulsion diverticulum through Killian triangle, between the thyropharyngeus and cricopharyngeus, driven by a cricopharyngeus that does not relax fully. Midesophageal traction diverticula are true; epiphrenic diverticula are pulsion; Meckel is a true diverticulum.",
+      "reveal": {
+        "text": [
+          "The attending reviews the films with Mr. Lacroix and his wife. He asks what can be done, and says he would rather not keep living on soup."
+        ]
+      }
+    },
+    {
+      "id": "q4-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "zenker-diverticulum",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Division of the cricopharyngeus muscle with treatment of the pouch",
+          "correct": true,
+          "why": "His pouch is causing weight loss and puts him at risk of aspiration, so it should be treated if he is fit for a procedure, whatever his age. The key step is cutting the cricopharyngeus (myotomy), which removes the high-pressure zone that created the pouch. The pouch itself is removed (diverticulectomy) or hitched upward so it drains (diverticulopexy) through a left neck incision, or the wall between pouch and esophagus is divided from inside with a rigid stapler or a flexible endoscope (septotomy), which cuts the muscle at the same time. Endoscopic repair means a quicker recovery; open repair has fewer recurrences in large pouches."
+        },
+        {
+          "text": "Excision of the pouch alone, leaving the cricopharyngeus intact",
+          "why": "Removing the pouch without cutting the sphincter leaves the high pressure that caused it. The staple line then sits just above a tight sphincter, which raises the risk of a leak, and the pouch tends to come back."
+        },
+        {
+          "text": "Observation with soft foods, small meals and sitting upright after eating",
+          "why": "Observation suits a small pouch that causes few or no symptoms. He has lost 6 kg, regurgitates at night and spilled barium toward his airway, so waiting risks malnutrition and aspiration pneumonia."
+        },
+        {
+          "text": "Pneumatic balloon dilation of the lower esophageal sphincter",
+          "why": "Balloon dilation of the lower sphincter treats achalasia. His lower esophagus and gastroesophageal junction are normal; the problem is at the upper sphincter."
+        },
+        {
+          "text": "Daily proton pump inhibitor with the head of the bed raised",
+          "why": "This treats reflux. Acid is not the cause of his pouch, and nothing here will empty it or relieve the tight upper sphincter."
+        }
+      ],
+      "keyPoint": "Symptomatic Zenker diverticulum: cricopharyngeal myotomy is the essential step, combined with diverticulectomy, diverticulopexy or endoscopic septotomy. Small, symptom-free pouches can be watched.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Post-op day 2",
+        "text": [
+          "Because his neck extension is limited by arthritis, which makes it hard to reach the pouch through a rigid endoscope, the surgeon recommends an open repair. Through an incision along the left side of the neck, the cricopharyngeus is divided and the cut is carried down onto the upper esophagus; the pouch is removed with a stapler. A water-soluble swallow study on the first day after surgery shows no leak, and he starts sips of clear liquids.",
+          "On the evening of the second day the nurse asks you to see him. Since the afternoon his neck has hurt when he swallows his saliva, and he feels hot. The left side of his neck below the incision is swollen, red and tender, and there is a crackling feeling under the skin next to the wound. He has no chest or back pain."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 108,
+          "bp": "136/78",
+          "rr": 20,
+          "spo2": 95,
+          "weight": 63
+        },
+        "exam": {
+          "general": "Uncomfortable, holding his head still.",
+          "heent": "Left neck incision intact but surrounded by swelling, redness and tenderness, with crepitus in the skin around it. No drainage from the wound. Voice clear.",
+          "cardio": "Tachycardic, regular rhythm. No crunching sound with the heartbeat.",
+          "pulm": "Clear to auscultation on both sides."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 15.6,
+              "neut": 86,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "crp": 9.8,
+              "lactate": 1.4
+            }
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "iv-line",
+          "neck-dressing-left"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-suspected-leak",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "iatrogenic-esophageal-perforation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Advance to a soft diet and recheck the wound in the morning",
+          "why": "Fever, a fast pulse, pain on swallowing and air in the neck tissues two days after a stapled repair mean a leak until proven otherwise. Feeding him pushes saliva and food into the wound.",
+          "harmful": true
+        },
+        {
+          "text": "Barium swallow to look for contrast escaping from the repair",
+          "why": "If there is a leak, barium that escapes into the neck or chest causes a severe inflammatory reaction and cannot be absorbed. A water-soluble agent is used first; thin barium is added only if that study is negative and suspicion remains."
+        },
+        {
+          "text": "Nothing by mouth, IV antibiotics, water-soluble contrast swallow",
+          "correct": true,
+          "why": "This is a suspected leak from the staple line. Stop everything by mouth so saliva and food are not pushed into the wound, start broad-spectrum IV antibiotics that cover mouth flora including anaerobes, and confirm the leak and its extent with a water-soluble contrast swallow (CT with oral contrast is the alternative, and shows whether infection has spread into the chest). He spilled contrast toward his airway on his first study, so use a low-osmolar, non-ionic water-soluble agent: hyperosmolar agents such as Gastrografin cause pulmonary edema if inhaled."
+        },
+        {
+          "text": "Flexible upper endoscopy to inspect the staple line directly",
+          "why": "Endoscopy is not the first test here. Insufflated air under pressure can widen a fresh leak and push saliva further into the tissues, and the scope cannot show whether contrast tracks into the chest."
+        },
+        {
+          "text": "Emergency thoracotomy to drain and debride the mediastinum",
+          "why": "He has no chest or back pain, no crunch with the heartbeat, and no shock or organ dysfunction. A leak in the neck is first defined by imaging and usually controlled by draining the neck; the chest is opened only if infection has spread there and cannot be drained otherwise."
+        }
+      ],
+      "keyPoint": "Fever, tachycardia, neck pain and crepitus after esophageal surgery or endoscopy = leak until proven otherwise: nothing by mouth, broad-spectrum IV antibiotics, and a water-soluble contrast study (or CT with oral contrast). Never barium first.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Post-op day 2",
+        "text": [
+          "He is kept nothing by mouth and started on intravenous piperacillin-tazobactam. Fluids run through his IV."
+        ],
+        "tests": [
+          {
+            "id": "barium-swallow",
+            "name": "Water-soluble contrast swallow",
+            "result": "A small amount of contrast leaks from the lower end of the staple line into a 2 cm pocket in the left neck beside the esophagus. The leak is contained; no contrast tracks down into the chest. Contrast then passes normally down the esophagus into the stomach."
+          },
+          {
+            "id": "ct-chest",
+            "name": "CT neck and chest with oral and IV contrast",
+            "result": "A 2.5 x 2 cm collection of fluid and gas in the left neck beside the upper esophagus, with gas in the nearby soft tissues. The upper mediastinum is clear, with no fluid, gas or abscess. No pleural effusion. Lungs clear."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "iv-line",
+          "iv-bag",
+          "neck-dressing-left"
+        ]
+      }
+    },
+    {
+      "id": "q6-cervical-leak",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "iatrogenic-esophageal-perforation",
+      "ask": "Which of the following is the most appropriate management of this leak?",
+      "options": [
+        {
+          "text": "Continue the antibiotics and start a pureed diet by mouth",
+          "why": "Food and saliva swallowed now pass straight through the leak into the infected pocket. He needs the leak protected and the collection drained.",
+          "harmful": true
+        },
+        {
+          "text": "Open and drain the neck wound, keep him fasting, feed by tube",
+          "correct": true,
+          "why": "A small, contained leak in the neck almost always heals once the infected pocket drains to the outside. A tiny leak with no collection may settle with fasting and antibiotics alone, but he has a collection, and a collection needs drainage. Open the lower part of the incision and pack it, continue IV antibiotics, keep him nothing by mouth, and feed him through a nasogastric tube placed past the leak under imaging guidance. Repeat the contrast study before he eats again."
+        },
+        {
+          "text": "Place a covered self-expanding stent across the upper esophagus",
+          "why": "Stents sitting just below the upper sphincter cause pain, a constant lump sensation, migration and aspiration. They are reserved for selected leaks lower in the esophagus. His leak is small, contained and easy to reach through the neck."
+        },
+        {
+          "text": "Return to the operating room for esophagectomy with gastric pull-up",
+          "why": "Removing the esophagus is a major operation for a problem that usually heals with local drainage. It would expose a frail 78-year-old to far more risk than the leak itself.",
+          "harmful": true
+        },
+        {
+          "text": "Leave the incision closed and treat with antibiotics alone",
+          "why": "Antibiotics cannot sterilize an undrained collection that saliva keeps feeding. Pus in the neck can track down the fascial planes behind the esophagus into the mediastinum, turning a manageable leak into mediastinitis."
+        }
+      ],
+      "keyPoint": "Contained leak in the neck after esophageal surgery: open and drain the wound, IV antibiotics, nothing by mouth and tube feeding; most heal within 1-2 weeks. Mediastinal spread needs more aggressive drainage.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Post-op day 12",
+        "text": [
+          "The lower part of the incision was opened at the bedside, releasing cloudy fluid mixed with saliva, and was packed. A nasogastric feeding tube was placed into the stomach under fluoroscopy. His fever settled within 48 hours and the wound drained less each day. On post-op day 9 a repeat water-soluble swallow showed no leak, the tube was removed, and he moved from liquids to soft food without coughing or regurgitating.",
+          "Pathology of the removed pouch showed squamous mucosa and submucosa with chronic inflammation, no muscle layer, and no dysplasia or cancer. He goes home today with the wound healing from the inside out and a clinic visit in 2 weeks. His wife notes that his breath is fresh again."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "138/80",
+          "rr": 14,
+          "spo2": 97,
+          "weight": 62
+        },
+        "exam": {
+          "general": "Comfortable, eating soft food.",
+          "heent": "Lower part of the left neck incision open and packed, with clean pink tissue and no surrounding redness. No crepitus.",
+          "cardio": "Regular rate and rhythm."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.9,
+              "hgb": 12.5,
+              "hct": 37,
+              "plt": 290
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Diverticulum, excised: squamous mucosa and submucosa with chronic inflammation. No muscularis propria in the wall. No dysplasia or malignancy."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "neck-dressing-left"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Lacroix to Dr. Hale: his swallowing history, the barium swallow, the repair, the leak and how it was managed.",
+    "questions": [
+      {
+        "id": "p1-achalasia-mechanism",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "achalasia",
+        "lead": "His problem was an upper sphincter that would not open fully. The lower sphincter can fail in a similar way.",
+        "ask": "A 45-year-old woman has had 2 years of difficulty swallowing both solids and liquids, with regurgitation of undigested food. A barium swallow shows a dilated esophagus that narrows smoothly to a point at the gastroesophageal junction. Which of the following best explains her disorder?",
+        "options": [
+          {
+            "text": "Absence of ganglion cells due to failed neural crest migration",
+            "why": "This is Hirschsprung disease of the colon, a congenital failure of neural crest cells to reach the distal bowel. Achalasia is acquired, and its ganglion cells are lost later in life."
+          },
+          {
+            "text": "Fibrosis and atrophy of smooth muscle in the lower esophagus",
+            "why": "This is the esophagus in systemic sclerosis. The lower sphincter becomes weak and open, causing severe reflux, rather than tight."
+          },
+          {
+            "text": "Loss of inhibitory neurons in the myenteric plexus",
+            "correct": true,
+            "why": "In achalasia, inflammation destroys neurons of the myenteric (Auerbach) plexus, especially the inhibitory ones that release nitric oxide and VIP. Without them the lower sphincter cannot relax with swallowing and the esophageal body loses peristalsis, so food collects and the esophagus slowly widens, tapering to a 'bird's beak' at the junction. Manometry confirms it: incomplete relaxation of the lower sphincter and absent peristalsis."
+          },
+          {
+            "text": "Antibodies against acetylcholine receptors at the motor end plate",
+            "why": "This is myasthenia gravis. It weakens skeletal muscle, including the muscles of the pharynx, and causes fatigable dysphagia, but it does not affect the smooth muscle of the lower esophagus."
+          },
+          {
+            "text": "Uncoordinated simultaneous contractions with normal sphincter relaxation",
+            "why": "This is distal esophageal spasm, which causes chest pain and intermittent dysphagia. Barium may show a 'corkscrew' pattern, and the lower sphincter relaxes normally."
+          }
+        ],
+        "keyPoint": "Achalasia: loss of inhibitory (nitric oxide, VIP) neurons of the myenteric plexus, so the lower sphincter fails to relax and peristalsis is absent. Bird's beak on barium; manometry confirms."
+      },
+      {
+        "id": "p2-pseudoachalasia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "achalasia",
+        "lead": "Now an older patient with the same picture on barium.",
+        "ask": "A 74-year-old man has had 4 months of worsening difficulty swallowing solids and liquids and has lost 11 kg. A barium swallow shows a dilated esophagus that tapers smoothly to a narrow gastroesophageal junction. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Upper endoscopy with close inspection of the cardia",
+            "correct": true,
+            "why": "Every patient with suspected achalasia needs an endoscopy before treatment, and in an older man with short symptoms and rapid weight loss the main concern is pseudoachalasia: a cancer at the gastroesophageal junction or cardia that narrows it from outside or infiltrates the nerves and mimics achalasia. Biopsy anything suspicious and add CT or endoscopic ultrasound if doubt remains. Manometry then confirms true achalasia."
+          },
+          {
+            "text": "Pneumatic balloon dilation of the lower sphincter",
+            "why": "Dilation is a first-line treatment for confirmed achalasia, but treating before excluding cancer could delay the diagnosis of a tumor and risks perforating it."
+          },
+          {
+            "text": "Laparoscopic Heller myotomy with partial fundoplication",
+            "why": "Myotomy with a partial wrap to limit reflux is a definitive treatment for achalasia, but it is planned only after endoscopy and manometry confirm the diagnosis and exclude cancer."
+          },
+          {
+            "text": "Botulinum toxin injection into the lower sphincter",
+            "why": "Botulinum toxin is a short-term option for patients who cannot undergo dilation or surgery. It does not address the concern that a tumor is causing this picture."
+          },
+          {
+            "text": "Nifedipine taken before meals for symptom relief",
+            "why": "Calcium channel blockers lower sphincter pressure slightly and briefly and are rarely effective. Starting them would delay the diagnosis that matters most here."
+          }
+        ],
+        "keyPoint": "Achalasia picture in an older patient with short symptoms and rapid weight loss: endoscopy first to exclude pseudoachalasia from cancer at the gastroesophageal junction. Manometry confirms true achalasia."
+      },
+      {
+        "id": "p3-chagas",
+        "kind": "diagnosis",
+        "level": "step1",
+        "topicId": "chagas-disease",
+        "lead": "Last one. Achalasia is not always primary.",
+        "ask": "A 52-year-old man who grew up in a mud-walled farmhouse in rural Bolivia has had 3 years of difficulty swallowing solids and liquids and, over the past year, increasing breathlessness and leg swelling. He has chronic constipation, and an abdominal radiograph shows a markedly dilated sigmoid colon. He rarely drinks alcohol. ECG shows right bundle branch block with left anterior fascicular block. Echocardiography shows a dilated left ventricle with an apical aneurysm and an ejection fraction of 30%. A barium swallow shows a dilated esophagus tapering to a narrow gastroesophageal junction. Which of the following is the most likely cause of his condition?",
+        "options": [
+          {
+            "text": "Amyloid deposits infiltrating the heart and the gut wall",
+            "why": "Amyloidosis can slow gut motility and stiffen the heart, but cardiac amyloid gives thick, stiff ventricular walls with low voltage on the ECG, not a dilated ventricle with an apical aneurysm. Nothing in his history suggests amyloidosis, while his childhood home points to an infection."
+          },
+          {
+            "text": "Chronic infection with a protozoan spread by triatomine bugs",
+            "correct": true,
+            "why": "This is chronic Chagas disease. Trypanosoma cruzi is passed when infected feces of triatomine (kissing) bugs, which live in the cracks of mud and thatch houses in rural Latin America, are rubbed into a bite or the eye. Decades later it destroys neurons of the myenteric plexus (megaesophagus that looks like achalasia, megacolon with constipation) and damages the heart: dilated cardiomyopathy, apical aneurysm, conduction blocks such as right bundle branch block, arrhythmias and emboli. Serology (two different IgG tests) confirms it; benznidazole or nifurtimox is offered mainly to younger patients without advanced heart disease."
+          },
+          {
+            "text": "Collagen deposition in smooth muscle from systemic sclerosis",
+            "why": "Systemic sclerosis weakens the lower esophageal sphincter, giving a wide-open junction and severe reflux rather than a tight, beak-like narrowing. It comes with skin thickening and Raynaud phenomenon, which he does not have."
+          },
+          {
+            "text": "Primary loss of myenteric neurons with an alcohol-related cardiomyopathy",
+            "why": "Primary achalasia explains the esophagus, but he rarely drinks, so an alcohol-related cardiomyopathy is unlikely, and neither disease explains his markedly dilated colon. Megaesophagus, megacolon and a heart with an apical aneurysm and right bundle branch block point to one cause affecting all three organs."
+          },
+          {
+            "text": "An adenocarcinoma at the cardia with metastases to the heart",
+            "why": "Cancer at the junction can mimic achalasia (pseudoachalasia), usually with short symptoms and rapid weight loss. His problem has developed over 3 years, and cardiac metastases do not cause a dilated ventricle with an apical aneurysm and bundle branch block."
+          }
+        ],
+        "keyPoint": "Achalasia-like megaesophagus plus megacolon and dilated cardiomyopathy (apical aneurysm, right bundle branch block with or without left anterior fascicular block) in someone from rural Latin America = chronic Chagas disease (Trypanosoma cruzi, spread by triatomine bugs), which destroys myenteric neurons. Benznidazole or nifurtimox is offered mainly to younger patients without advanced cardiomyopathy."
+      }
+    ]
+  }
+}
