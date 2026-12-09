@@ -1,0 +1,653 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-transplant-01",
+  "status": "draft",
+  "title": "Rising creatinine 7 months after a kidney transplant",
+  "rotation": "surgery",
+  "guideline": "KDIGO Clinical Practice Guideline for the Care of Kidney Transplant Recipients (2009), with the Banff classification of kidney allograft pathology (2019 update) and AST Infectious Diseases Community of Practice guidelines on BK polyomavirus and CMV in solid organ transplant recipients (2019)",
+  "topics": [
+    {
+      "topicId": "kidney-transplant-rejection",
+      "name": "Rising creatinine after a kidney transplant: rule out volume, obstruction, vascular problems, drug levels and infection, then biopsy",
+      "level": "step2"
+    },
+    {
+      "topicId": "kidney-transplant-rejection",
+      "name": "Rejection types and biopsy findings: T-cell-mediated (tubulitis), antibody-mediated (C4d, DSA), chronic (fibrosis, arteriosclerosis)",
+      "level": "step1"
+    },
+    {
+      "topicId": "kidney-transplant-rejection",
+      "name": "Treatment of acute rejection: pulse steroids for T-cell-mediated, antithymocyte globulin if severe; plasmapheresis and IVIG for antibody-mediated",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytochrome-p450-drug-interactions",
+      "name": "St John's wort induces CYP3A4 and P-glycoprotein (pregnane X receptor) and lowers tacrolimus levels; azoles, macrolides and diltiazem raise them",
+      "level": "step1"
+    },
+    {
+      "topicId": "calcineurin-inhibitors",
+      "name": "Tacrolimus binds FKBP12, cyclosporine binds cyclophilin; both block calcineurin, NFAT and IL-2 transcription",
+      "level": "step1"
+    },
+    {
+      "topicId": "calcineurin-inhibitors",
+      "name": "Calcineurin inhibitor toxicity: nephrotoxicity, hypertension, hyperkalemia, hypomagnesemia, tremor, diabetes, PRES; trough monitoring",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Hyperkalemia and normal-gap acidosis from calcineurin inhibitors (and trimethoprim)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypersensitivity-reactions",
+      "name": "Hyperacute rejection: preformed antibodies, type II hypersensitivity, graft thrombosis within minutes; prevented by crossmatch",
+      "level": "step1"
+    },
+    {
+      "topicId": "ganciclovir",
+      "name": "CMV disease after transplant: ganciclovir needs the viral UL97 kinase, causes neutropenia; foscarnet for UL97-resistant virus",
+      "level": "step1"
+    },
+    {
+      "topicId": "cutaneous-squamous-cell-carcinoma",
+      "name": "Cutaneous squamous cell carcinoma is the most common cancer after organ transplant; PTLD and EBV",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Lamar Coleman",
+    "age": 47,
+    "sex": "M",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Morning. The nurse said my kidney number came back high. I feel fine, so I was hoping it was a lab mistake.",
+    "afterEncounter": "Thank you for catching it early. From now on I call the clinic before I take anything new, even if it comes from my sister."
+  },
+  "opening": {
+    "time": "Transplant clinic",
+    "at": "Day 0",
+    "text": [
+      "A 47-year-old man is seen in the kidney transplant clinic because his routine monthly blood tests show a creatinine of 2.1 mg/dL. His creatinine has been steady at 1.2-1.3 mg/dL since the second month after his transplant. He maintains the county's school buses as a diesel mechanic and is married with two teenage daughters.",
+      "He received a deceased-donor kidney 7 months ago for end-stage kidney disease from long-standing hypertension, after 3 years of hemodialysis through a fistula in his right forearm (he is left-handed). He received antithymocyte globulin at the time of the transplant. He takes tacrolimus 4 mg twice daily, mycophenolate mofetil 1000 mg twice daily, prednisone 5 mg daily, trimethoprim-sulfamethoxazole one single-strength tablet daily, amlodipine 10 mg daily and omeprazole 20 mg daily. He was CMV-seropositive before the transplant and finished 3 months of valganciclovir prophylaxis at month 3.",
+      "He has felt a little more tired over the past 2 weeks and his socks leave marks on his ankles. He makes the same amount of urine as usual. He has had no fever, pain over the kidney, burning with urination, vomiting or diarrhea. He drinks 2-3 liters of water a day and takes no ibuprofen or naproxen."
+    ],
+    "exam": {
+      "general": "Well-appearing man, slightly tired. Speaking comfortably.",
+      "heent": "Moist mucous membranes. Gums normal.",
+      "cardio": "Regular rhythm, no murmur or rub.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Healed curved incision in the right lower quadrant. The transplanted kidney is palpable beneath it, firm and not tender, with no bruit.",
+      "extremities": "1+ pitting edema at both ankles. Right forearm fistula, no longer used for dialysis, with a palpable thrill.",
+      "skin": "No rashes or skin lesions.",
+      "neuro": "Alert and oriented. No tremor."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 78,
+      "bp": "148/92",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 86
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel (clinic)",
+        "values": {
+          "na": 138,
+          "k": 5,
+          "cl": 104,
+          "hco3": 21,
+          "bun": 34,
+          "cr": 2.1,
+          "glu": 102,
+          "ca": 9.4,
+          "mg": 1.8
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 5.6,
+          "hgb": 12.8,
+          "plt": 210
+        }
+      }
+    ],
+    "findings": [
+      "av-fistula-right",
+      "leg-edema"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "kidney-transplant-rejection",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Graft biopsy and donor-specific antibody testing today",
+          "why": "Biopsy is the most accurate test for rejection, but it is invasive and comes after the quick, noninvasive causes are checked. An obstructed ureter, a narrowed graft artery, a very low or very high drug level, or a viral infection can each explain a rising creatinine and are each treated differently. Antibody testing is reasonable but does not exclude those causes either."
+        },
+        {
+          "text": "Contrast CT of the abdomen and a urine culture",
+          "why": "Contrast adds a kidney insult to a graft that is already struggling, and CT is not the best way to look at graft blood flow. Ultrasound with Doppler shows obstruction, fluid collections and the graft artery and vein without contrast. A urine culture alone misses drug levels and viral causes."
+        },
+        {
+          "text": "Drug level, urinalysis, viral PCR and graft Doppler ultrasound",
+          "correct": true,
+          "why": "A creatinine rise of more than about 20-25% after a transplant is worked up in a set order. Volume loss and nephrotoxic drugs are checked by history. A Doppler ultrasound looks for obstruction (ureteral stricture, lymphocele compressing the ureter), fluid collections and problems with the graft artery or vein. The tacrolimus trough shows whether the level is too low (rejection risk) or too high (toxicity). The urinalysis looks for infection, blood and protein, and plasma BK virus PCR (with CMV PCR when indicated) screens for viral injury to the graft. If none of these explains the rise, a biopsy follows."
+        },
+        {
+          "text": "Creatinine and urinalysis again at next month's visit",
+          "harmful": true,
+          "why": "A rise from 1.3 to 2.1 is a 60% increase. Rejection that is left untreated for a month can scar the graft permanently, so a sustained rise needs a work-up now."
+        },
+        {
+          "text": "Graft artery angiography and a nuclear renal scan",
+          "why": "Transplant renal artery stenosis is a real cause of new hypertension and rising creatinine, but it is first looked for with Doppler ultrasound. Catheter angiography uses contrast and is reserved for confirming and treating a stenosis already seen on ultrasound. A nuclear scan shows graft function but cannot tell rejection, drug toxicity and infection apart."
+        }
+      ],
+      "keyPoint": "Rising creatinine after a kidney transplant: check volume status and drugs, Doppler ultrasound of the graft, calcineurin inhibitor trough, urinalysis and BK (and CMV) PCR; biopsy if these do not explain it.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 0",
+        "text": [
+          "The ultrasound and the first results are back. Urine cytology shows no decoy cells.",
+          "The transplant pharmacist reviews his medications with him. He fills a weekly pill organizer every Sunday, takes tacrolimus at 7 am and 7 pm, and the pharmacy confirms every refill was on time. No new prescriptions have been started. When she asks about anything bought without a prescription, he says that about 6 weeks ago his sister gave him capsules of St John's wort because he had been feeling low and sleeping badly since the winter. He takes one 3 times a day. He did not think an herbal product counted as a medicine."
+        ],
+        "labs": [
+          {
+            "title": "Drug level",
+            "values": {
+              "tacrolimus": 3.1
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.014,
+              "ua-ph": 6,
+              "ua-protein": "1+",
+              "ua-glucose": "Negative",
+              "ua-blood": "Negative",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "ua-wbc": "3-5 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "None seen"
+            }
+          },
+          {
+            "title": "Urine protein",
+            "values": {
+              "upcr": 0.3
+            }
+          },
+          {
+            "title": "Viral PCR (plasma)",
+            "values": {
+              "bk-pcr": "Not detected",
+              "cmv-pcr": "Not detected"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-renal-transplant",
+            "result": "Transplanted kidney in the right iliac fossa, 11.9 cm, slightly swollen compared with the study at 3 months, with normal cortical thickness. No hydronephrosis. No fluid collection around the graft. Graft artery open with a peak systolic velocity of 165 cm/s at the anastomosis, no stenosis. Graft vein open. Resistive indices 0.76-0.78, up from 0.68 at 3 months (a nonspecific change)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-low-level-cause",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "cytochrome-p450-drug-interactions",
+      "ask": "His transplant team's target tacrolimus trough at this stage is 6-8 ng/mL. His adherence is confirmed and his prescriptions have not changed. Which of the following best explains how the supplement lowered his tacrolimus level?",
+      "options": [
+        {
+          "text": "It inhibits CYP3A4, so less tacrolimus is converted to its active form",
+          "why": "Tacrolimus is active as taken; CYP3A4 inactivates it. Inhibiting CYP3A4 (azoles, clarithromycin, diltiazem, verapamil, grapefruit) raises tacrolimus levels and causes toxicity, the opposite of what happened."
+        },
+        {
+          "text": "It binds tacrolimus in the gut and prevents its absorption",
+          "why": "Binding in the gut is how resins and some antacids interfere with other drugs, and it depends on taking them at the same time. St John's wort works by changing how much drug-handling protein the gut and liver make."
+        },
+        {
+          "text": "It increases the excretion of unchanged tacrolimus by the kidneys",
+          "why": "Tacrolimus is cleared almost entirely by liver metabolism and bile; under 1% is excreted unchanged in the urine. A change in kidney excretion could not lower the level this much."
+        },
+        {
+          "text": "It induces CYP3A4 and P-glycoprotein through the pregnane X receptor",
+          "correct": true,
+          "why": "Hyperforin in St John's wort activates the pregnane X receptor, a nuclear receptor that switches on the genes for CYP3A4 and the efflux pump P-glycoprotein in the gut wall and liver. Tacrolimus is pumped back into the gut and broken down faster, so the level falls, often by half or more, over 1-2 weeks; the effect also fades over 1-2 weeks after the herb is stopped. Rifampin, carbamazepine, phenytoin and phenobarbital induce the same enzymes. His other medicines do not lower tacrolimus: amlodipine has little effect, omeprazole can raise it slightly, mycophenolate does not change it, and trimethoprim-sulfamethoxazole affects creatinine and potassium, not the level."
+        },
+        {
+          "text": "It competes with tacrolimus for binding to FKBP12",
+          "why": "Competition at the drug's target would weaken its effect without changing its blood level. A low trough means the drug is being absorbed less or cleared faster."
+        }
+      ],
+      "keyPoint": "Tacrolimus and cyclosporine are CYP3A4 and P-glycoprotein substrates. Inducers (St John's wort via the pregnane X receptor, rifampin, carbamazepine, phenytoin) lower levels and risk rejection; inhibitors (azoles, clarithromycin and erythromycin, diltiazem, verapamil, grapefruit) raise levels and risk toxicity. Always ask about supplements.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 3",
+        "text": [
+          "He stopped the St John's wort the same day. The transplant nephrologist raised tacrolimus to 6 mg twice daily and sent a donor-specific antibody test. A referral to the transplant psychologist was made for his low mood, to choose a treatment that is safe with his medicines.",
+          "He returns for repeat blood tests. He feels the same, and the ankle swelling has not changed."
+        ],
+        "vitals": {
+          "bp": "150/92"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 5.1,
+              "cl": 105,
+              "hco3": 20,
+              "bun": 38,
+              "cr": 2.4,
+              "glu": 98,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Drug level",
+            "values": {
+              "tacrolimus": 4.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-biopsy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "kidney-transplant-rejection",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Biopsy of the transplanted kidney",
+          "correct": true,
+          "why": "Obstruction, vascular problems, volume loss and BK and CMV infection have been excluded, and his creatinine is still rising after a long stretch of low tacrolimus exposure. Rejection is the leading concern, and only the biopsy shows whether it is T-cell-mediated, antibody-mediated or something else, which decides the treatment. KDIGO advises a biopsy before treating suspected acute rejection unless it would delay treatment substantially. An ultrasound-guided core biopsy of a graft in the iliac fossa is low risk."
+        },
+        {
+          "text": "Continue the higher tacrolimus dose and recheck in 2 weeks",
+          "why": "Restoring the level is part of the plan, but it does not reverse rejection that is already established. Two more weeks of active rejection can leave permanent scarring."
+        },
+        {
+          "text": "Give antithymocyte globulin without a biopsy",
+          "why": "Antithymocyte globulin depletes T cells for months and raises the risk of CMV infection and lymphoma. It is used for severe or steroid-resistant T-cell-mediated rejection, which needs a biopsy to diagnose and grade first."
+        },
+        {
+          "text": "Start plasmapheresis and intravenous immune globulin",
+          "why": "This treats antibody-mediated rejection, which is diagnosed by biopsy (capillary inflammation, often C4d staining) together with donor-specific antibodies. Neither has been shown here, and plasmapheresis has real risks."
+        },
+        {
+          "text": "Switch tacrolimus to cyclosporine",
+          "why": "Cyclosporine is a weaker calcineurin inhibitor that is also broken down by CYP3A4. Switching does not diagnose or treat a possible rejection."
+        }
+      ],
+      "keyPoint": "If a rising graft creatinine is not explained by volume, obstruction, vascular problems, drug levels or infection, biopsy the graft before treating rejection: the type of rejection decides the treatment.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "He is admitted for an ultrasound-guided core biopsy of the transplanted kidney under local anesthesia. There is no bleeding afterward. By the afternoon the pathologist calls with the report, and the donor-specific antibody test is back."
+        ],
+        "labs": [
+          {
+            "title": "Antibody test",
+            "values": {
+              "dsa": "None detected"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Core biopsy of the transplanted kidney: 2 cores with 18 glomeruli (1 fully scarred). Lymphocytes and some macrophages fill the interstitium in about 40% of the unscarred cortex, with interstitial edema. Moderate tubulitis: 5-10 lymphocytes have crossed the basement membrane into the worst-affected tubules. No inflammation of the artery lining (no intimal arteritis). Glomeruli normal, with no glomerulitis and no inflammation of the peritubular capillaries. C4d stain of the peritubular capillaries negative. SV40 stain for polyomavirus negative and no viral inclusions. Interstitial fibrosis and tubular atrophy under 10%. No arteriolar hyalinosis and no thrombotic microangiopathy."
+          }
+        ],
+        "findings": [
+          "av-fistula-right",
+          "leg-edema",
+          "rlq-dressing",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q4-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "kidney-transplant-rejection",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Active antibody-mediated rejection",
+          "why": "Antibody-mediated rejection damages the graft's small vessels: inflammation in the glomeruli and peritubular capillaries, C4d deposited on those capillaries, and donor-specific antibodies in the blood. He has no capillary inflammation, a negative C4d stain and no donor-specific antibodies."
+        },
+        {
+          "text": "BK polyomavirus nephropathy",
+          "why": "BK virus can also cause interstitial inflammation and tubulitis, which is why the biopsy is stained for it. The SV40 stain is negative, there are no viral inclusions, there are no decoy cells in the urine and the plasma PCR is negative. BK nephropathy is treated by lowering immunosuppression, the opposite of rejection."
+        },
+        {
+          "text": "Chronic allograft injury with interstitial fibrosis and tubular atrophy",
+          "why": "Chronic rejection develops over months to years, with fibrosis, tubular atrophy and thickened, narrowed arteries (transplant arteriopathy). His scarring is under 10%, and the change is acute and inflammatory."
+        },
+        {
+          "text": "Acute T-cell-mediated rejection",
+          "correct": true,
+          "why": "Interstitial lymphocytes in more than 25% of the cortex plus moderate tubulitis, without arteritis, is acute T-cell-mediated rejection, Banff grade IA. The recipient's T cells recognize donor HLA: CD8 cytotoxic T cells attack tubular cells that display donor class I MHC, with help from CD4 cells, a type IV (cell-mediated) hypersensitivity reaction. It is most common in the first year and is often triggered by low immunosuppression, as here."
+        },
+        {
+          "text": "Calcineurin inhibitor nephrotoxicity",
+          "why": "Tacrolimus toxicity comes with a high trough, not a low one. Acutely it narrows the afferent arterioles without inflammation; chronic toxicity shows arteriolar hyalinosis and striped interstitial fibrosis. His level was low and the biopsy shows active inflammation."
+        }
+      ],
+      "keyPoint": "Acute T-cell-mediated rejection = interstitial lymphocytes plus tubulitis (Banff grade I) or arteritis (grade II-III). Antibody-mediated = capillary inflammation, C4d and donor-specific antibodies. Chronic = months to years, driven largely by CD4 T cells reacting to donor class II MHC and by antibodies: fibrosis, tubular atrophy and transplant arteriopathy.",
+      "reveal": {
+        "text": [
+          "The transplant nephrologist agrees: Banff grade IA acute T-cell-mediated rejection, most likely brought on by weeks of low tacrolimus levels. She explains the diagnosis to Mr. Coleman, who asks whether the medicine that is supposed to protect the kidney failed."
+        ]
+      }
+    },
+    {
+      "id": "q5-tacrolimus-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "calcineurin-inhibitors",
+      "ask": "Tacrolimus protects the graft against this kind of rejection when its level is in range. Which of the following best describes its mechanism of action?",
+      "options": [
+        {
+          "text": "Binds cyclophilin, and the complex inhibits calcineurin",
+          "why": "This is cyclosporine. It ends at the same target, calcineurin, but its binding protein is cyclophilin. Cyclosporine's typical extra side effects are gingival hyperplasia, hirsutism and more hyperlipidemia and gout."
+        },
+        {
+          "text": "Binds FKBP12, and the complex inhibits calcineurin",
+          "correct": true,
+          "why": "Tacrolimus binds the immunophilin FKBP12 inside T cells. The complex blocks calcineurin, the phosphatase that removes phosphate from the transcription factor NFAT when the T-cell receptor is activated. NFAT stays in the cytoplasm, so the genes for IL-2 and other cytokines are not transcribed and T cells do not proliferate. That is why a low level lets T-cell-mediated rejection start."
+        },
+        {
+          "text": "Binds FKBP12, and the complex inhibits mTOR",
+          "why": "This is sirolimus (and everolimus). It binds the same protein as tacrolimus but blocks mTOR, so T cells cannot respond to IL-2 and progress through the cell cycle. Side effects: poor wound healing, mouth ulcers, hyperlipidemia, proteinuria and pneumonitis; it is not nephrotoxic the way calcineurin inhibitors are."
+        },
+        {
+          "text": "Inhibits inosine monophosphate dehydrogenase",
+          "why": "This is mycophenolate. Blocking this enzyme cuts guanine nucleotide synthesis, which lymphocytes depend on. Side effects: GI upset, leukopenia and birth defects."
+        },
+        {
+          "text": "Blocks the IL-2 receptor alpha chain (CD25)",
+          "why": "This is basiliximab, a monoclonal antibody used for induction at the time of transplant. Another biologic, belatacept, blocks CD80/86 costimulation; it avoids calcineurin inhibitor kidney toxicity but is not given to EBV-negative recipients because of the risk of lymphoproliferative disorder in the brain."
+        }
+      ],
+      "keyPoint": "Tacrolimus binds FKBP12 and cyclosporine binds cyclophilin; both inhibit calcineurin, so NFAT is not dephosphorylated and IL-2 is not transcribed. Sirolimus binds FKBP12 but inhibits mTOR.",
+      "reveal": {
+        "text": [
+          "The nephrologist explains that the drug works well when the level is in range and that the herbal capsules had lowered it. She asks you to write the treatment orders for today."
+        ]
+      }
+    },
+    {
+      "id": "q6-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "kidney-transplant-rejection",
+      "ask": "Which of the following is the most appropriate initial treatment?",
+      "options": [
+        {
+          "text": "Plasmapheresis with intravenous immune globulin",
+          "why": "This removes and neutralizes donor-specific antibodies and is used for antibody-mediated rejection. His C4d stain and antibody test are negative."
+        },
+        {
+          "text": "Antithymocyte globulin for 7-10 days",
+          "why": "Lymphocyte-depleting antibody is used for T-cell-mediated rejection with arteritis (Banff grade II or III) or when rejection does not respond to steroids. For grade IA rejection it adds infection and lymphoma risk without clear benefit as a first step."
+        },
+        {
+          "text": "Intravenous methylprednisolone pulses for 3 days",
+          "correct": true,
+          "why": "Corticosteroids are the first treatment for acute T-cell-mediated rejection (KDIGO). Typical dosing is methylprednisolone 250-500 mg IV daily for 3 days, then oral prednisone tapered back to the maintenance dose. Most grade I rejections respond. Fixing the cause matters just as much: the inducer is stopped and the tacrolimus dose raised to bring the trough back to target."
+        },
+        {
+          "text": "Removal of the transplanted kidney",
+          "harmful": true,
+          "why": "Graft removal is for hyperacute rejection or a failed graft that causes symptoms. His rejection is early, mild and treatable, and removing a working kidney would return him to dialysis."
+        },
+        {
+          "text": "Switch tacrolimus to sirolimus",
+          "why": "Sirolimus does not treat rejection that is already under way, and starting it right after a biopsy can slow healing. Converting from tacrolimus to sirolimus is linked to more rejection, not less."
+        }
+      ],
+      "keyPoint": "Acute T-cell-mediated rejection: pulse IV methylprednisolone first; antithymocyte globulin for arteritis (grade II-III) or steroid-resistant rejection. Antibody-mediated rejection: plasmapheresis, IVIG and steroids, often with other agents.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Day 18",
+        "text": [
+          "He received methylprednisolone 500 mg IV daily on days 4-6 and went home on day 7 with a creatinine of 1.7 mg/dL and prednisone tapering toward 5 mg (he takes 10 mg now). After the rejection his team raised his target trough to 8-10 ng/mL. His trough on day 7 was 9.6 ng/mL, so the dose stayed at 6 mg twice daily with a repeat level planned for day 11. He could not get away from work that day and the repeat level was not drawn.",
+          "At today's clinic visit he says that for 4 days his hands have been shaking so much that he dropped a socket wrench under a bus, and his fingers tingle. He has a mild headache but no confusion, vision changes or seizures."
+        ],
+        "vitals": {
+          "bp": "156/94",
+          "hr": 76,
+          "weight": 85
+        },
+        "exam": {
+          "general": "Anxious, holding his hands together.",
+          "extremities": "No ankle edema. Right forearm fistula with a thrill.",
+          "neuro": "Alert and oriented. Fine tremor of both hands, worse with arms outstretched and when reaching for an object. No asterixis. Normal strength, normal visual fields."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 5.8,
+              "cl": 108,
+              "hco3": 19,
+              "bun": 30,
+              "cr": 1.9,
+              "glu": 186,
+              "ca": 9.2,
+              "mg": 1.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Drug level",
+            "values": {
+              "tacrolimus": 13.5
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 74. Normal intervals. T waves normal, not peaked."
+          }
+        ],
+        "findings": [
+          "av-fistula-right",
+          "tremor"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-tacrolimus-toxicity",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "calcineurin-inhibitors",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat biopsy of the transplanted kidney",
+          "why": "His creatinine is still better than at diagnosis, and the small rise with a trough of 13.5 has an obvious explanation. A repeat biopsy is considered only if the creatinine keeps rising once the level is back in range."
+        },
+        {
+          "text": "Give a second course of methylprednisolone pulses",
+          "why": "Nothing suggests the rejection has returned. More steroids would worsen his glucose and blood pressure and add infection risk."
+        },
+        {
+          "text": "Stop tacrolimus until the tremor resolves",
+          "harmful": true,
+          "why": "He has just been treated for rejection caused by low tacrolimus. Stopping it would invite the rejection back. The answer is a lower dose, not none."
+        },
+        {
+          "text": "Start propranolol for the tremor",
+          "why": "This treats one symptom and ignores the cause, which also explains his creatinine, potassium, magnesium, glucose and blood pressure. Beta-blockers can also raise potassium further."
+        },
+        {
+          "text": "Lower the tacrolimus dose and recheck the trough",
+          "correct": true,
+          "why": "His trough is now 13.5. Stopping St John's wort removed the inducer, and over 1-2 weeks the extra CYP3A4 and P-glycoprotein were broken down, so the dose raised to overcome induction became too much; tapering prednisone also slightly raises tacrolimus levels. Every finding fits calcineurin inhibitor toxicity: tremor and tingling (neurotoxicity), a rise in creatinine from afferent arteriole vasoconstriction, hypertension, hyperkalemia with a normal-gap acidosis (reduced potassium and acid secretion), magnesium wasting and high glucose (tacrolimus is toxic to beta cells; steroids add to it). Lower the dose, recheck the trough in a few days, replace magnesium and limit potassium in the diet. Trimethoprim also raises potassium by blocking sodium channels in the collecting duct; if the potassium stays high, his Pneumocystis prophylaxis can be switched to atovaquone (or dapsone after a G6PD check); it should not be stopped so soon after rejection treatment. Headache with confusion, vision loss or seizures would suggest posterior reversible encephalopathy syndrome and need urgent MRI."
+        }
+      ],
+      "keyPoint": "Calcineurin inhibitor toxicity: tremor, headache, nephrotoxicity (afferent vasoconstriction), hypertension, hyperkalemia, hypomagnesemia, new diabetes (tacrolimus) and PRES; cyclosporine also causes gingival hyperplasia and hirsutism. Treat by lowering the dose to the target trough. When an inducer is stopped, levels rise over 1-2 weeks.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Day 25",
+        "text": [
+          "Tacrolimus was lowered back to 4 mg twice daily. He started magnesium oxide and a low-potassium diet. One week later the tremor is gone and he is back at work. His tacrolimus trough is 8.8 ng/mL, potassium 4.8 mEq/L, magnesium 1.7 mg/dL, creatinine 1.5 mg/dL and fasting glucose 108 mg/dL. His blood pressure is 134/84.",
+          "The transplant psychologist and pharmacist have chosen an antidepressant for him with tacrolimus levels checked after it starts. He has written \"ask the transplant pharmacist first\" on the lid of his pill organizer, and his sister now knows not to bring him supplements. He will have creatinine and tacrolimus checks every 2 weeks for 2 months."
+        ],
+        "vitals": {
+          "bp": "134/84",
+          "hr": 72
+        },
+        "exam": {
+          "general": "Comfortable and relaxed.",
+          "neuro": "Alert and oriented. No tremor."
+        },
+        "findings": [
+          "av-fistula-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Coleman to Dr. Okoye: a school bus mechanic 7 months after a deceased-donor kidney transplant, a rising creatinine, a low tacrolimus level from St John's wort, biopsy-proven grade IA T-cell-mediated rejection treated with pulse steroids, and tacrolimus toxicity after the inducer wore off.",
+    "questions": [
+      {
+        "id": "p1-hyperacute",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hypersensitivity-reactions",
+        "lead": "Good. Rejection can also happen on the operating table.",
+        "ask": "Suppose that during his transplant, minutes after the clamps were released, the new kidney had turned mottled and dark blue and stopped making urine, and the graft vessels clotted. Which of the following best explains this?",
+        "options": [
+          {
+            "text": "Ischemia-reperfusion injury from a long cold storage time",
+            "why": "Long cold storage causes acute tubular necrosis and delayed graft function: low urine output for days after the operation, often needing dialysis. The graft does not turn blue with clotted vessels within minutes."
+          },
+          {
+            "text": "Recipient CD8 T cells recognizing donor class I MHC",
+            "why": "That is acute T-cell-mediated rejection, which needs days to weeks for T cells to be activated and expand. It is what Mr. Coleman had at 7 months."
+          },
+          {
+            "text": "Recipient IgE antibodies triggering mast cell release",
+            "why": "That is type I hypersensitivity, as in anaphylaxis. It does not cause clotting inside a graft."
+          },
+          {
+            "text": "Preformed recipient antibodies against donor antigens",
+            "correct": true,
+            "why": "Hyperacute rejection is a type II hypersensitivity reaction. Antibodies the recipient already has, against ABO blood group antigens or HLA (from earlier transplants, transfusions or pregnancy), bind the graft's endothelium as soon as blood flows in, fix complement and cause thrombosis. It is prevented by ABO matching and a negative crossmatch before surgery, and the graft must be removed."
+          },
+          {
+            "text": "Donor T cells in the graft attacking recipient tissues",
+            "why": "That is graft-versus-host disease, which mainly follows bone marrow or stem cell transplants (or non-irradiated blood) and hits skin, liver and gut. A kidney carries few donor lymphocytes, and the target would be the host, not the graft."
+          }
+        ],
+        "keyPoint": "Hyperacute rejection: minutes, preformed antibodies (ABO or HLA), type II hypersensitivity, complement and graft thrombosis; prevented by crossmatch. Acute: weeks to months, T cells (type IV) or donor-specific antibodies. Chronic: months to years, fibrosis and arteriosclerosis."
+      },
+      {
+        "id": "p2-cmv-ganciclovir",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "ganciclovir",
+        "lead": "He finished his valganciclovir at month 3. Here is why that drug matters.",
+        "ask": "A different kidney recipient, a 58-year-old woman who was CMV-seronegative and received a kidney from a CMV-seropositive donor, finished 6 months of valganciclovir prophylaxis 6 weeks ago. She now has fever, fatigue and diarrhea. Her white cell count is 2.8 x10^3/uL and plasma CMV PCR is 85,000 IU/mL. Intravenous ganciclovir is started and her mycophenolate is reduced. Which of the following best explains why ganciclovir acts mainly in CMV-infected cells?",
+        "options": [
+          {
+            "text": "It is first phosphorylated by the viral thymidine kinase",
+            "why": "That is how acyclovir and valacyclovir are activated in herpes simplex and varicella-zoster infections. CMV does not make a thymidine kinase, which is one reason acyclovir works poorly against it."
+          },
+          {
+            "text": "It is a pyrophosphate analog that blocks DNA polymerase without activation",
+            "why": "This is foscarnet. It needs no viral kinase, so it still works when CMV carries a UL97 mutation. Its toxicities are nephrotoxicity and low calcium, magnesium and potassium, which can cause seizures."
+          },
+          {
+            "text": "It is first phosphorylated by the viral UL97 protein kinase",
+            "correct": true,
+            "why": "Ganciclovir is a guanosine analog. In CMV-infected cells the viral UL97 kinase adds the first phosphate, then host kinases make the triphosphate, which blocks the viral DNA polymerase. Valganciclovir is its oral prodrug. The main toxicity is marrow suppression, especially neutropenia, which mycophenolate worsens. A mutation in UL97 is the usual cause of resistance; foscarnet or maribavir is then used. Late-onset CMV disease after prophylaxis ends is typical in seronegative recipients of seropositive organs and is treated with ganciclovir or full-dose valganciclovir plus less immunosuppression."
+          },
+          {
+            "text": "It is a nucleotide analog activated only by host cell kinases",
+            "why": "This is cidofovir. Because it already carries a phosphate group, it skips the viral kinase step and works against UL97-mutant virus. Its main toxicity is nephrotoxicity, so it is given with probenecid and fluids."
+          },
+          {
+            "text": "It blocks the viral terminase that packages DNA into new virions",
+            "why": "This is letermovir, now used for CMV prophylaxis in some transplant recipients because it does not suppress the marrow. It is not used to treat established CMV disease."
+          }
+        ],
+        "keyPoint": "Ganciclovir needs the CMV UL97 kinase for its first phosphorylation and causes neutropenia. UL97-resistant CMV: foscarnet (nephrotoxic, low calcium and magnesium) or maribavir; cidofovir skips the viral kinase but is nephrotoxic. Acyclovir needs the HSV/VZV thymidine kinase."
+      },
+      {
+        "id": "p3-skin-cancer",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cutaneous-squamous-cell-carcinoma",
+        "lead": "Last one: the long view.",
+        "ask": "Which of the following is the most common cancer in solid organ transplant recipients overall?",
+        "options": [
+          {
+            "text": "Cutaneous squamous cell carcinoma",
+            "correct": true,
+            "why": "Non-melanoma skin cancer is the most common cancer after an organ transplant, and squamous cell carcinoma risk rises many-fold (often quoted as 65-250 times). Lost immune surveillance of UV-damaged and HPV-infected skin, and some drugs such as azathioprine and voriconazole, drive it; the tumors are more aggressive and spread more often. Recipients need sun protection and a skin examination at least once a year, and a switch to an mTOR inhibitor is considered after several cancers. The risk is highest in fair-skinned recipients; in recipients with darker skin it is lower, and other cancers can matter more."
+          },
+          {
+            "text": "Basal cell carcinoma of the skin",
+            "why": "Basal cell carcinoma is the most common skin cancer in the general population and is also more common after a transplant, but much less so than squamous cell carcinoma. After a transplant the usual ratio flips, with squamous cell cancers outnumbering basal cell cancers."
+          },
+          {
+            "text": "Post-transplant lymphoproliferative disorder",
+            "why": "PTLD is an EBV-driven B-cell proliferation, most likely in the first year, in EBV-negative recipients of EBV-positive organs, and after T-cell-depleting drugs. It is serious but much less common than skin cancer. Treatment starts with reducing immunosuppression, often with rituximab."
+          },
+          {
+            "text": "Melanoma",
+            "why": "Melanoma risk rises about 2- to 3-fold after a transplant, far less than squamous cell carcinoma."
+          },
+          {
+            "text": "Renal cell carcinoma in the native kidneys",
+            "why": "Years of dialysis cause acquired cystic kidney disease, which raises renal cell carcinoma risk in the old kidneys of kidney recipients. It is a real risk, worth watching in patients like Mr. Coleman, but across all organ recipients it is much less common than skin cancer."
+          }
+        ],
+        "keyPoint": "The most common cancer after an organ transplant is cutaneous squamous cell carcinoma: yearly skin checks and sun protection. PTLD (EBV-driven B-cell) is rarer and is treated first by reducing immunosuppression. Cardiovascular disease is the leading cause of death with a working graft."
+      }
+    ]
+  }
+}
