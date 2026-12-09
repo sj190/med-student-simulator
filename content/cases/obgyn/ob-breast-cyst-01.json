@@ -1,0 +1,524 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-breast-cyst-01",
+  "status": "draft",
+  "title": "Painful breast cyst that refilled with a solid component",
+  "rotation": "obgyn",
+  "guideline": "ACR Appropriateness Criteria: Palpable Breast Masses (2022 revision) and ACR BI-RADS Atlas, 5th edition",
+  "topics": [
+    {
+      "topicId": "breast-mass-evaluation",
+      "name": "Palpable breast mass at 40 or older: diagnostic mammogram plus targeted ultrasound",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cyst",
+      "name": "Fibrocystic change and simple breast cyst: cyclic tenderness, ultrasound features, BI-RADS 2",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-mass-evaluation",
+      "name": "BI-RADS assessment categories 0-6 and what each one means for the next step",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-cyst",
+      "name": "Aspiration of a painful cyst: nonbloody fluid with full resolution is discarded; bloody fluid needs cytology and imaging, a residual mass needs imaging and biopsy, and a recurrence is imaged again",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-mass-evaluation",
+      "name": "Complex cystic and solid mass: core needle biopsy; triple assessment and concordance; atypical ductal hyperplasia on core biopsy needs excision",
+      "level": "step2"
+    },
+    {
+      "topicId": "breast-mass-evaluation",
+      "name": "Benign breast lesions and cancer risk: nonproliferative, proliferative without atypia, atypical hyperplasia",
+      "level": "step1"
+    },
+    {
+      "topicId": "breast-cancer",
+      "name": "Breast anatomy: terminal duct lobular unit as the site of cysts and most carcinomas; apocrine metaplasia",
+      "level": "step1"
+    },
+    {
+      "topicId": "paget-disease-of-the-breast",
+      "name": "Paget disease of the nipple: unilateral eczema-like nipple lesion needs a skin biopsy",
+      "level": "step2"
+    },
+    {
+      "topicId": "galactocele",
+      "name": "Galactocele as a lookalike of a breast cyst after lactation",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Mariam Tadesse",
+    "age": 42,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hello. I found a lump in my right breast last week, and it gets more sore every day. I keep thinking about it while I work.",
+    "afterEncounter": "Thank you for explaining each step. I will keep every follow-up appointment."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 42-year-old woman comes to the gynecology clinic because of a painful lump in her right breast. She noticed it 6 days ago when the strap of her work bag pressed on it. Over the past few days it has become more sore, and it now hurts when she leans over the cutting table in the tailoring and alterations shop she runs.",
+      "For several years both of her breasts have felt full, lumpy and tender for about a week before each period, easing once bleeding starts. This lump feels different to her: one firm spot that she can find every time. Her periods are regular every 28 days, and the next one is due in 4 days. She has had no nipple discharge, skin change, fever or injury to the breast.",
+      "She has two sons, aged 15 and 11, and breastfed each for about a year. She uses a copper intrauterine device and takes no hormones or other medications. Her first screening mammogram, a year ago, was normal and described her breasts as heterogeneously dense. No relatives have had breast or ovarian cancer; her father had colon cancer at 70. She does not smoke or drink alcohol.",
+      "Because she is over 40 and has a discrete palpable mass, she was sent the same afternoon for a diagnostic mammogram and a targeted ultrasound. A skin marker was placed over the lump, and the radiologist scanned it right after the mammogram. The reports are below."
+    ],
+    "exam": {
+      "general": "Well appearing, worried about the lump.",
+      "breast": "Examined sitting and lying down with a chaperone present. Breasts symmetric. No skin redness, dimpling, nipple retraction or nipple discharge on gentle pressure. Both upper outer quadrants are diffusely nodular and mildly tender. At 10 o'clock in the right breast, 5 cm from the nipple, there is a 2.5 cm round, smooth, mobile, tender mass with well-defined edges.",
+      "lymph": "No axillary, supraclavicular or infraclavicular lymphadenopathy.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "pulm": "Clear to auscultation on both sides."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 78,
+      "bp": "118/74",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 68
+    },
+    "findings": [],
+    "mood": "neutral",
+    "tests": [
+      {
+        "id": "mammogram",
+        "result": "Heterogeneously dense breasts. Under the skin marker at 10 o'clock in the right breast there is a new 2.4 cm oval, circumscribed mass of equal density to the surrounding tissue. No calcifications, architectural distortion or skin thickening. Left breast unchanged from last year."
+      },
+      {
+        "id": "us-breast",
+        "result": "Right breast, 10 o'clock, 5 cm from the nipple, at the palpable site: 2.4 x 2.0 x 1.8 cm oval, circumscribed, anechoic mass with a thin wall and posterior acoustic enhancement. No internal echoes, septations or solid component. No flow on color Doppler. Several smaller anechoic, circumscribed masses of the same appearance, 3-7 mm, in both breasts. Normal axillary lymph nodes."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "breast-cyst",
+      "ask": "Which of the following is the most likely diagnosis of the palpable mass?",
+      "options": [
+        {
+          "text": "Simple breast cyst",
+          "correct": true,
+          "why": "Anechoic (black, no internal echoes), circumscribed, thin-walled and brighter behind it (posterior acoustic enhancement, because fluid lets sound through easily): these define a simple cyst. Cysts are most common in women 35-50, often come in groups in both breasts as part of fibrocystic change, and can enlarge and hurt before menses, as hers did."
+        },
+        {
+          "text": "Fibroadenoma",
+          "why": "A fibroadenoma is solid: an oval, hypoechoic mass with internal echoes, usually painless, rubbery and very mobile, and most common in women in their teens to 20s. Her mass contains no internal echoes at all."
+        },
+        {
+          "text": "Phyllodes tumor",
+          "why": "A phyllodes tumor is a solid stromal tumor that grows quickly, often to large size, usually in women in their 40s. It looks solid on ultrasound, sometimes with clefts, not like a fluid-filled sac."
+        },
+        {
+          "text": "Fat necrosis",
+          "why": "Fat necrosis follows injury, surgery or radiation to the breast and can feel firm and irregular, with oil cysts or calcifications on imaging. She has had no trauma, and her mass is a pure fluid collection."
+        },
+        {
+          "text": "Invasive ductal carcinoma",
+          "why": "Carcinoma is typically a solid, hypoechoic mass with irregular or spiculated margins, taller than wide, often with posterior shadowing because dense tumor blocks sound. Her mass shows the opposite: smooth margins, no solid tissue and posterior enhancement."
+        }
+      ],
+      "keyPoint": "Simple cyst on ultrasound: anechoic, circumscribed, thin wall, posterior acoustic enhancement. Cancer tends to be solid, irregular and shadowing.",
+      "reveal": {
+        "text": [
+          "The radiologist agrees that the lump is a simple cyst and that the small lesions in both breasts are also simple cysts. She now has to assign a final BI-RADS category to the combined mammogram and ultrasound."
+        ]
+      }
+    },
+    {
+      "id": "q2-birads",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "breast-mass-evaluation",
+      "ask": "Which of the following BI-RADS assessment categories and recommendations best fits these imaging findings?",
+      "options": [
+        {
+          "text": "BI-RADS 0: incomplete, additional imaging needed",
+          "why": "Category 0 is used when the workup is not finished, most often after a screening mammogram that needs extra views or ultrasound. Her diagnostic mammogram and ultrasound together answer the question."
+        },
+        {
+          "text": "BI-RADS 1: negative, routine screening",
+          "why": "Category 1 means there is nothing to report at all. She has a mass; it is simply a benign one, which is a different category."
+        },
+        {
+          "text": "BI-RADS 3: probably benign, follow-up imaging in 6 months",
+          "why": "Category 3 (cancer risk 2% or less) is for findings that are very likely benign but not certain, such as a typical-looking fibroadenoma first seen on imaging or a complicated cyst with low-level echoes. They are followed with short-interval imaging at 6 months. A simple cyst needs no such follow-up."
+        },
+        {
+          "text": "BI-RADS 2: benign, routine screening",
+          "correct": true,
+          "why": "A simple cyst is a definitely benign finding, so the category is 2 and she returns to routine screening. No aspiration or biopsy is needed for diagnosis. Aspiration is offered only to relieve symptoms, such as a tense, painful cyst."
+        },
+        {
+          "text": "BI-RADS 4: suspicious, tissue biopsy",
+          "why": "Category 4 (cancer risk above 2% and below 95%) leads to biopsy and is used for findings such as a solid irregular mass, suspicious calcifications or a cyst with a solid component. Nothing here is suspicious."
+        }
+      ],
+      "keyPoint": "BI-RADS: 0 incomplete, 1 negative, 2 benign (routine screening), 3 probably benign (6-month follow-up imaging), 4 suspicious (biopsy), 5 highly suggestive of cancer (biopsy), 6 cancer already proven by biopsy.",
+      "reveal": {
+        "text": [
+          "The report is signed as BI-RADS 2. Ms. Tadesse is relieved that it is not cancer, but the lump is tense and very tender. She says she could not sleep on her right side last night, and she has had to stop working at her cutting table this week. She asks whether anything can be done for the pain from this lump."
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-aspiration",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "breast-cyst",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Ultrasound-guided core needle biopsy of the cyst",
+          "why": "Core biopsy samples solid tissue for diagnosis. A simple cyst is already known to be benign, and a cutting needle would only puncture it without making the diagnosis any surer."
+        },
+        {
+          "text": "Ultrasound-guided aspiration of the cyst",
+          "correct": true,
+          "why": "A simple cyst that is painful can be drained with a fine needle under ultrasound guidance. Emptying a tense cyst relieves the pain right away, and watching it collapse on the screen confirms that no solid tissue is left behind."
+        },
+        {
+          "text": "Surgical excision of the cyst",
+          "why": "An operation for a benign, simple cyst adds anesthesia, scarring and risk without benefit. A needle drains it in minutes in the imaging room."
+        },
+        {
+          "text": "Follow-up ultrasound in 6 months",
+          "why": "Short-interval follow-up is for BI-RADS 3 findings. Her cyst is BI-RADS 2 and needs no follow-up imaging, and waiting does nothing for her pain now."
+        },
+        {
+          "text": "Oral danazol until the cyst resolves",
+          "why": "Danazol is a last-line drug for severe cyclic breast pain that has not responded to other measures. It causes weight gain, acne, unwanted hair growth and voice changes, and it does not empty a tense cyst."
+        }
+      ],
+      "keyPoint": "Simple cysts need no treatment. A painful one can be aspirated under ultrasound guidance for relief.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Visit 1",
+        "text": [
+          "After local anesthetic, the radiologist drains the cyst under ultrasound guidance with a fine needle. Her pain eases right away, and the lump can no longer be felt."
+        ],
+        "tests": [
+          {
+            "id": "us-breast",
+            "name": "Ultrasound-guided cyst aspiration",
+            "result": "4.5 mL of cloudy, greenish-yellow fluid aspirated from the right breast cyst at 10 o'clock. No blood. On ultrasound after aspiration the cyst has collapsed completely with no residual mass or wall thickening."
+          }
+        ],
+        "exam": {
+          "breast": "No palpable mass at right 10 o'clock after aspiration; a small needle mark with no bleeding. Diffuse nodularity of both upper outer quadrants as before."
+        },
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-after-aspiration",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "breast-cyst",
+      "ask": "The radiologist asks what to do with the fluid and how she should be followed. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Send the fluid for cytology and repeat the ultrasound in 6 months",
+          "why": "Fluid from a cyst that is not bloody and collapses completely almost never contains cancer cells. Routine cytology adds cost, and the benign apocrine cells in cyst fluid can be misread as atypical; fluid goes for cytology only if it is bloody. A 6-month ultrasound is for BI-RADS 3 findings, not a benign cyst that drained fully."
+        },
+        {
+          "text": "Core needle biopsy of the cyst wall and a surgical referral",
+          "why": "Nothing is left to sample: the cyst collapsed completely with no residual mass. Biopsy is for a residual or solid component, not a cyst that drained fully, and a benign cyst needs no surgeon."
+        },
+        {
+          "text": "Diagnostic mammogram and ultrasound of the right breast in 6 months",
+          "why": "Short-interval imaging belongs to BI-RADS 3 findings. A simple cyst that drained completely is benign, so she only needs a clinical check that it has not come back, then routine screening."
+        },
+        {
+          "text": "Refer for surgical excision of the cyst cavity within 2 weeks",
+          "why": "Surgery is not the next step for a benign cyst that drained completely. Even a residual mass or bloody fluid would first call for imaging and an image-guided core biopsy; an operation follows only if those results require it."
+        },
+        {
+          "text": "Discard the fluid and re-examine the breast in 4-6 weeks",
+          "correct": true,
+          "why": "Nonbloody fluid (clear, yellow, green or dark brown) with complete disappearance of the cyst means the process is benign: the fluid is discarded. A breast exam in 4-6 weeks checks for recurrence. If the fluid had been bloody, it would go for cytology and she would need more imaging. A residual mass after aspiration needs imaging and biopsy. A cyst that comes back is imaged again."
+        }
+      ],
+      "keyPoint": "After aspirating a cyst with nonbloody fluid and no residual mass: discard the fluid and re-examine in 4-6 weeks. Bloody fluid: cytology plus imaging. Residual mass: imaging and biopsy. Recurrence: image again.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 4",
+        "text": [
+          "At her check 5 weeks after the aspiration, no lump could be felt and her breast exam was otherwise unchanged. She was told to return if the lump came back.",
+          "Now, 4 months after the aspiration, she comes back because she has felt the lump again in the same place over the past 2 weeks. It is less painful than before. A repeat ultrasound is done the same day."
+        ],
+        "exam": {
+          "breast": "Examined with a chaperone present. At right 10 o'clock, 5 cm from the nipple, a 2.0 cm smooth, mobile, mildly tender mass in the same spot as before. Diffuse nodularity of both upper outer quadrants. No skin change, nipple retraction or nipple discharge.",
+          "lymph": "No axillary or supraclavicular lymphadenopathy."
+        },
+        "tests": [
+          {
+            "id": "us-breast",
+            "result": "Right breast, 10 o'clock, at the site of the aspirated cyst: the cyst has refilled and measures 2.0 x 1.6 cm. It now contains an intracystic solid component, 6 mm, along its upper wall, with internal blood flow on color Doppler. The small cysts in both breasts are unchanged. Normal axillary lymph nodes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-complex-mass",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "breast-mass-evaluation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat ultrasound-guided aspiration and discard the fluid",
+          "why": "A cyst that refills but still looks simple on ultrasound can be drained again. This one is no longer simple: a solid, vascular component in its wall makes it a complex cystic and solid mass, and draining the fluid would leave the solid part undiagnosed."
+        },
+        {
+          "text": "Fine-needle aspiration of the nodule for cytology",
+          "why": "Cytology from a fine needle collects loose cells. It cannot show whether cells have invaded beyond the basement membrane, and it often cannot tell a benign papillary lesion from a malignant one. Core samples of tissue are preferred."
+        },
+        {
+          "text": "Ultrasound-guided core needle biopsy of the solid nodule",
+          "correct": true,
+          "why": "A complex cystic and solid mass is BI-RADS 4 (suspicious) and needs tissue. An ultrasound-guided core biopsy aimed at the solid, vascular part gives a histologic diagnosis, and a small clip marks the site in case surgery is needed. The recurrence alone would have prompted re-imaging; the solid nodule is what makes biopsy necessary."
+        },
+        {
+          "text": "Follow-up ultrasound in 6 months",
+          "why": "Short-interval follow-up is for BI-RADS 3 findings. A solid nodule with blood flow inside a cyst is suspicious, and waiting 6 months could delay the diagnosis of a cancer."
+        },
+        {
+          "text": "Contrast-enhanced MRI of both breasts",
+          "why": "MRI could show the nodule enhancing, but it cannot tell benign from malignant tissue with certainty and does not replace a biopsy. The nodule is easy to see and target with ultrasound."
+        }
+      ],
+      "keyPoint": "Complex cystic and solid breast mass = BI-RADS 4: image-guided core needle biopsy of the solid component. A cyst that recurs, leaves a residual mass or yields bloody fluid also needs further workup.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Month 4",
+        "text": [
+          "An ultrasound-guided core biopsy of the nodule is done with a 14-gauge needle (5 cores) and a clip is placed. The breast imaging team reviews her exam, imaging and pathology together and judges the result concordant: a papillary lesion explains a vascular nodule inside a cyst."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Core needle biopsy, right breast 10 o'clock",
+            "result": "Intraductal papilloma (fibrovascular cores lined by epithelial and myoepithelial cells) with a focus of atypical ductal hyperplasia. Surrounding breast tissue shows cysts lined by apocrine metaplasia and stromal fibrosis. No ductal carcinoma in situ or invasive carcinoma in the samples."
+          }
+        ],
+        "exam": {
+          "breast": "Small bruise at the right 10 o'clock biopsy site. Mass smaller after the biopsy."
+        }
+      }
+    },
+    {
+      "id": "q6-atypia",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "breast-mass-evaluation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Return to routine annual screening mammography",
+          "why": "Atypical ductal hyperplasia on a core biopsy is not a final answer. The needle samples only part of the lesion, and a meaningful share of these lesions turn out to contain DCIS or invasive cancer when the whole lesion is removed."
+        },
+        {
+          "text": "Follow-up ultrasound of the right breast in 6 months",
+          "why": "Imaging surveillance can be used for some benign, concordant results without atypia. Atypia on core biopsy carries too high a chance of missed cancer to watch it."
+        },
+        {
+          "text": "Bilateral risk-reducing mastectomy",
+          "why": "Atypical hyperplasia raises her future risk, but not nearly enough to justify removing both breasts. That option is considered for very high-risk situations such as a BRCA mutation.",
+          "harmful": true
+        },
+        {
+          "text": "Surgical excision of the biopsied lesion",
+          "correct": true,
+          "why": "Atypical ductal hyperplasia found on core biopsy is removed surgically, guided by the clip placed at biopsy, because excision finds DCIS or invasive carcinoma in roughly 10-30% of cases. When the atypia sits within a papilloma, as here, the upgrade rate is higher still, about 20-40%. Excision is also required whenever a benign core result does not fit the exam or imaging (discordant), because the needle may have missed the lesion."
+        },
+        {
+          "text": "Tamoxifen instead of surgery",
+          "why": "Tamoxifen lowers future breast cancer risk in women with atypia and is worth discussing after excision. It does not treat a cancer that may already be present in this lesion, so it cannot replace removing it."
+        }
+      ],
+      "keyPoint": "Triple assessment (exam, imaging, pathology) must agree. Atypical ductal hyperplasia on core biopsy, or a benign result that does not fit the imaging, needs surgical excision.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Month 5",
+        "text": [
+          "A breast surgeon removed the lesion through a small incision after the radiologist marked the biopsy clip. At her postoperative visit the final pathology is back, and she asks what it means for her future."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Excision specimen, right breast 10 o'clock",
+            "result": "Intraductal papilloma with a focus of atypical ductal hyperplasia, completely removed. Background fibrocystic change: simple cysts lined by apocrine metaplasia and stromal fibrosis. No ductal carcinoma in situ or invasive carcinoma. Margins clear."
+          }
+        ],
+        "exam": {
+          "breast": "Healing 3 cm incision at right 10 o'clock with no redness, swelling or hematoma. No palpable mass. Diffuse nodularity of both upper outer quadrants."
+        },
+        "vitals": {
+          "hr": 72,
+          "bp": "116/72"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-risk",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "breast-mass-evaluation",
+      "ask": "Which of the following findings in her excision specimen most increases her future risk of breast cancer?",
+      "options": [
+        {
+          "text": "Apocrine metaplasia",
+          "why": "Cyst-lining cells that take on the look of apocrine sweat gland cells (abundant pink granular cytoplasm) are a nonproliferative change. They do not raise breast cancer risk."
+        },
+        {
+          "text": "Simple cysts",
+          "why": "Cysts are the most common nonproliferative change of fibrocystic breasts. Having them, even many in both breasts, does not raise cancer risk in a meaningful way."
+        },
+        {
+          "text": "Atypical ductal hyperplasia",
+          "correct": true,
+          "why": "Atypical hyperplasia (ductal or lobular) is a proliferative lesion with cells that share some features of low-grade ductal carcinoma in situ. It raises the risk of breast cancer about 4-fold, and the risk applies to both breasts. That is why she will be offered risk-reducing medication and closer follow-up."
+        },
+        {
+          "text": "Intraductal papilloma",
+          "why": "A papilloma without atypia is a proliferative lesion without atypia, like usual ductal hyperplasia and sclerosing adenosis. These raise the risk only modestly, about 1.5-2 times. Her risk is set by the atypia within the papilloma."
+        },
+        {
+          "text": "Stromal fibrosis",
+          "why": "Fibrosis of the stroma between lobules is part of nonproliferative fibrocystic change and does not raise cancer risk."
+        }
+      ],
+      "keyPoint": "Benign breast findings and cancer risk: nonproliferative (cysts, apocrine metaplasia, fibrosis, mild hyperplasia) no meaningful increase; proliferative without atypia (usual ductal hyperplasia, papilloma, sclerosing adenosis) about 1.5-2 times; atypical ductal or lobular hyperplasia about 4 times.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Month 5",
+        "text": [
+          "The surgeon explains that the atypical ductal hyperplasia makes breast cancer about 4 times more likely than for an average woman, in either breast; for women with atypia that is roughly 1 in 3 over the next 25 years. Her cysts and the other fibrocystic changes do not add to that risk.",
+          "She is referred to the high-risk breast clinic to estimate her risk and discuss risk-reducing medication. Because she is premenopausal, the option would be tamoxifen, which requires reliable nonhormonal contraception; her copper IUD fits that need. She will have a mammogram every year, and because of the atypia and her dense breasts, supplemental breast MRI may be considered. For the cyclic soreness of her fibrocystic breasts she is advised to wear a well-fitting supportive bra and take ibuprofen as needed. She is back at her cutting table."
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Tadesse to Dr. Hale: a tender lump in a 42-year-old with cyclic fibrocystic symptoms, a simple cyst on diagnostic mammogram and ultrasound (BI-RADS 2), aspiration of nonbloody fluid with complete resolution and a normal check at 5 weeks, a refilled cyst 4 months later with a solid vascular component, a core biopsy showing a papilloma with atypical ductal hyperplasia, and surgical excision with no cancer found.",
+    "questions": [
+      {
+        "id": "p1-tdlu",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "breast-cancer",
+        "lead": "Let's go back to the anatomy.",
+        "ask": "Her pathology described cysts lined by apocrine metaplasia, a typical feature of fibrocystic change. Breast cysts form by dilation of which of the following structures?",
+        "options": [
+          {
+            "text": "Large lactiferous ducts beneath the nipple",
+            "why": "The large ducts behind the areola are where solitary intraductal papillomas (bloody nipple discharge) and duct ectasia arise. Fibrocystic cysts form further out, in the lobules."
+          },
+          {
+            "text": "Acini of the terminal duct lobular unit",
+            "correct": true,
+            "why": "The terminal duct lobular unit (a terminal duct plus its cluster of acini) is the functional unit of the breast and the site of most breast disease: cysts form when its acini dilate, and most ductal and lobular carcinomas start here. Cyst linings often change to apocrine cells with abundant pink granular cytoplasm, which is benign."
+          },
+          {
+            "text": "Suspensory (Cooper) ligaments",
+            "why": "These fibrous bands run from the skin to the deep fascia and support the breast. A cancer that pulls on them causes skin dimpling; they do not form cysts."
+          },
+          {
+            "text": "Myoepithelial cell layer of the ducts",
+            "why": "Myoepithelial cells surround the luminal cells and contract to push out milk. Their presence helps pathologists call a lesion benign or in situ; they are not the space that fills with fluid."
+          },
+          {
+            "text": "Fat lobules of the interlobular stroma",
+            "why": "Injury to breast fat causes fat necrosis and oil cysts, and fat gives rise to lipomas. Fibrocystic cysts are epithelial spaces, not fat."
+          }
+        ],
+        "keyPoint": "The terminal duct lobular unit is the site of cysts, fibroadenomas and most breast carcinomas. A solitary central papilloma arises in a large subareolar duct (bloody nipple discharge); papillomas away from the nipple, like hers, arise in the TDLU, are often multiple and more often contain atypia. Apocrine metaplasia in cyst linings is benign."
+      },
+      {
+        "id": "p2-paget",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "paget-disease-of-the-breast",
+        "lead": "Here is a different breast problem that is easy to miss.",
+        "ask": "A 61-year-old woman has had an itchy, red, crusted patch on her left nipple for 3 months. It began on the nipple and has spread onto the areola. Four weeks of topical hydrocortisone did not help. The right nipple is normal and no breast mass is felt. A diagnostic mammogram shows no mass or calcifications. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "A stronger topical corticosteroid for 4 more weeks",
+            "why": "Nipple eczema is usually on both sides, often starts on the areola and responds to steroids. A one-sided lesion that started on the nipple and did not respond must be biopsied, not treated longer."
+          },
+          {
+            "text": "Topical antifungal cream twice daily",
+            "why": "Fungal infection favors moist skin folds such as under the breast and does not typically begin on the nipple. Trying another cream only delays the diagnosis."
+          },
+          {
+            "text": "Patch testing for contact allergens",
+            "why": "Contact dermatitis follows exposure to a new soap, detergent or cream and is often on both sides. Testing for it does not address the concern for cancer."
+          },
+          {
+            "text": "Repeat diagnostic mammogram in 6 months",
+            "why": "A normal mammogram does not rule out Paget disease; many patients have no mammographic finding, or only a small in situ cancer that does not show. Waiting delays treatment."
+          },
+          {
+            "text": "Full-thickness punch biopsy of the nipple skin",
+            "correct": true,
+            "why": "A one-sided, scaly, crusted nipple lesion that does not respond to steroids suggests Paget disease of the nipple: large adenocarcinoma cells with clear cytoplasm inside the epidermis, almost always from an underlying ductal carcinoma in situ or invasive cancer. A skin biopsy makes the diagnosis; breast MRI is then used to look for the underlying cancer."
+          }
+        ],
+        "keyPoint": "One-sided eczema-like lesion of the nipple that does not respond to steroids: biopsy the nipple skin for Paget disease, even if the mammogram is normal. It almost always signals an underlying breast cancer."
+      },
+      {
+        "id": "p3-galactocele",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "galactocele",
+        "lead": "Last one: a lump that can look like a cyst.",
+        "ask": "A 31-year-old woman stopped breastfeeding her 8-month-old son 6 weeks ago. Since then she has noticed a painless, round, mobile 3 cm lump under her left areola. She has no fever and the skin is normal. Ultrasound shows a circumscribed mass with a fat-fluid level and no blood flow. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Galactocele",
+            "correct": true,
+            "why": "A galactocele is a milk-filled cyst from a blocked duct during or shortly after lactation. It is usually painless, and the milk fat floating on the fluid creates a fat-fluid level on ultrasound. Needle aspiration draws out milky fluid and is both diagnostic and curative."
+          },
+          {
+            "text": "Lactational breast abscess",
+            "why": "An abscess usually follows mastitis and causes pain, redness, warmth and often fever, with a fluctuant mass. Her lump is painless with normal skin."
+          },
+          {
+            "text": "Fibroadenoma",
+            "why": "Fibroadenomas are common in women her age but are solid on ultrasound, with internal echoes and no fluid level. They do not appear just after weaning."
+          },
+          {
+            "text": "Lactating adenoma",
+            "why": "This benign solid tumor enlarges during pregnancy or lactation and looks solid on ultrasound. A fluid collection with a fat-fluid level points to trapped milk instead."
+          },
+          {
+            "text": "Fat necrosis",
+            "why": "Fat necrosis follows trauma, surgery or radiation and feels firm and sometimes irregular. She has no such history, and the timing with weaning points to a milk-filled cyst."
+          }
+        ],
+        "keyPoint": "Painless cystic lump during or soon after breastfeeding with a fat-fluid level on ultrasound: galactocele. Aspiration of milky fluid confirms and treats it."
+      }
+    ]
+  }
+}

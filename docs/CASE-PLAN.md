@@ -108,7 +108,7 @@ Hair styles: short, long, bun, buzz.
 | ob-vaginitis-01 | bacterial-vaginosis, trichomoniasis, vulvovaginal-candidiasis | Vaginal discharge in pregnancy | Ms. Kayla Reed, 23 F, #e0ac69, long #6b4a2f | reviewed |
 | ob-syphilis-01 | syphilis | Positive prenatal syphilis screen; penicillin allergy; congenital syphilis | Ms. Destiny Howard, 20 F, #8d5524, bun #141414 | reviewed |
 | ob-herpes-01 | genital-herpes, chancroid, neonatal-herpes-simplex | Painful vulvar ulcers at 30 weeks; PCR; suppression from 36 weeks; cesarean if lesions in labor | Ms. Alexis Serrano, 24 F, #c68642, long #2b1a10 | planned |
-| ob-breast-cyst-01 | breast-cyst, breast-mass-evaluation | Tender lump that changes with the cycle; ultrasound; aspiration and when to biopsy | Ms. Mariam Tadesse, 42 F, #8d5524, long #141414 | planned |
+| ob-breast-cyst-01 | breast-cyst, breast-mass-evaluation | Tender lump that changes with the cycle; ultrasound; aspiration and when to biopsy | Ms. Mariam Tadesse, 42 F, #8d5524, long #141414 | reviewed |
 | ob-prolapse-01 | pelvic-organ-prolapse, stress-urinary-incontinence | Vaginal bulge and leaking with coughing; pelvic floor exercises, pessary or surgery | Mrs. Guadalupe Ortega, 68 F, #c68642, short #9a9a9a | reviewed |
 | ob-perimenopause-01 | perimenopause, genitourinary-syndrome-of-menopause, primary-ovarian-insufficiency | Hot flashes and irregular periods at 49; hormone therapy benefits and risks | Mrs. Colleen Shaw, 49 F, #ffdbac, short #b5651d | planned |
 | ob-endometriosis-01 | endometriosis, primary-dysmenorrhea, adenomyosis | Cyclic pelvic pain and painful sex despite NSAIDs; hormonal therapy; laparoscopy | Ms. Priya Venkatesan, 29 F, #a8723f, long #141414 | planned |
