@@ -177,7 +177,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-hse-01 | herpes-simplex-encephalitis | Fever, confusion, temporal lobe; acyclovir | Mrs. Folake Adebayo, 50 F, #5c3a21, bun #141414 | reviewed |
 | neuro-ich-01 | intracerebral-hemorrhage, hypertensive-emergency | Hypertensive deep bleed; BP targets | Mr. Bao Tran, 63 M, #f1c27d, short #141414 | reviewed |
 | neuro-huntington-01 | huntington-disease | Chorea and mood change; repeats, anticipation, testing | Mr. Simon Ashford, 42 M, #ffdbac, short #6b4a2f | reviewed |
-| neuro-vertigo-01 | benign-paroxysmal-positional-vertigo, labyrinthitis, meniere-disease | Positional vertigo; Dix-Hallpike and Epley; HINTS for a stroke mimic (replaces blocked meningitis toward 20) | Mrs. Ingrid Sundberg, 66 F, #ffdbac, bun #d9d9d9 | planned |
+| neuro-vertigo-01 | benign-paroxysmal-positional-vertigo, labyrinthitis, meniere-disease | Positional vertigo; Dix-Hallpike and Epley; HINTS for a stroke mimic (replaces blocked meningitis toward 20) | Mrs. Ingrid Sundberg, 66 F, #ffdbac, bun #d9d9d9 | reviewed |
 | neuro-narcolepsy-01 | narcolepsy, sleep-paralysis | Falling asleep in class; knees buckle when laughing; sleep study; modafinil | Mr. Julian Moss, 20 M, #8d5524, short #141414 | planned |
 | neuro-meningioma-01 | meningioma, brain-metastases, glioblastoma | Months of headache and a first seizure; dural-based mass; surgery vs watching | Mrs. Nadia Karimi, 58 F, #e0ac69, bun #2b1a10 | planned |
 | neuro-focal-seizure-01 | focal-seizure, neurocysticercosis | New focal seizure in a recent immigrant; cystic brain lesions; albendazole and an antiseizure drug | Mr. Efrain Quispe, 26 M, #a8723f, short #141414 | planned |

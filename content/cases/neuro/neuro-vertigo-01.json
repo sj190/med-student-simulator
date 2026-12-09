@@ -1,0 +1,529 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-vertigo-01",
+  "status": "draft",
+  "title": "Benign paroxysmal positional vertigo of the right posterior canal",
+  "rotation": "neuro",
+  "guideline": "AAO-HNS Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update, 2017); USPSTF falls prevention in community-dwelling older adults (2024)",
+  "topics": [
+    {
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "name": "BPPV: brief positional vertigo, diagnosis with the Dix-Hallpike maneuver and which canal is involved",
+      "level": "step2"
+    },
+    {
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "name": "BPPV treatment: canalith repositioning (Epley), no routine imaging or vestibular suppressants, recurrence",
+      "level": "step2"
+    },
+    {
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "name": "Otoconia from the utricle moving in the posterior semicircular canal; cupula and hair cells",
+      "level": "step1"
+    },
+    {
+      "topicId": "falls-in-older-adults",
+      "name": "Fall risk after BPPV in older adults: vestibular and balance rehabilitation for lasting unsteadiness, avoiding sedating drugs",
+      "level": "step2"
+    },
+    {
+      "topicId": "labyrinthitis",
+      "name": "Vestibular neuritis and labyrinthitis: continuous vertigo for days, peripheral HINTS pattern",
+      "level": "step2"
+    },
+    {
+      "topicId": "vertebrobasilar-insufficiency",
+      "name": "Posterior circulation stroke presenting as continuous vertigo: central HINTS pattern and MRI with diffusion imaging",
+      "level": "step2"
+    },
+    {
+      "topicId": "meniere-disease",
+      "name": "Meniere disease: episodic vertigo with low-frequency hearing loss, tinnitus and ear fullness; salt restriction and diuretics",
+      "level": "step2"
+    },
+    {
+      "topicId": "vestibular-schwannoma",
+      "name": "Vestibular schwannoma: asymmetric sensorineural hearing loss, gadolinium MRI of the internal auditory canals, NF2",
+      "level": "step2"
+    },
+    {
+      "topicId": "orthostatic-hypotension",
+      "name": "Orthostatic dizziness on standing as a lookalike of positional vertigo",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Ingrid Sundberg",
+    "age": 66,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "bun",
+        "color": "#d9d9d9"
+      }
+    },
+    "greeting": "Every time I roll over in bed, the whole room whirls around me. My doctor was worried it could be a stroke.",
+    "afterEncounter": "The room stays still now. I sit on the edge of the bed for a moment before I stand up, like you told me."
+  },
+  "opening": {
+    "time": "Neurology clinic, same-day visit",
+    "at": "Day 1",
+    "text": [
+      "A 66-year-old retired mail carrier is sent to the neurology clinic by her primary care physician for 4 days of spinning episodes. The first one woke her at 5 in the morning when she rolled onto her right side: the bedroom spun for about 20 seconds and she vomited once. Since then it has happened several times a day, each time for well under a minute, when she lies down, turns over toward the right in bed, or tips her head back. Yesterday she could not use her binoculars at her bird-watching club because looking up at a nest set it off.",
+      "Between episodes she feels slightly queasy and moves carefully, but the room does not spin. She has had no change in hearing, ringing or fullness in either ear, headache, neck pain, double vision, slurred speech, numbness or weakness, and she has not hit her head. Two nights ago she took one of her husband's old meclizine tablets; it made her groggy and the spinning still came the next morning.",
+      "She has hypertension treated with amlodipine and takes atorvastatin. Her daughter drove her today. In clinic her blood pressure is 138/82 lying down and 136/80 after 3 minutes standing, with a pulse of 74 and then 78, and she feels no lightheadedness on standing."
+    ],
+    "exam": {
+      "general": "Alert, sitting very still on the exam table and holding her head upright.",
+      "heent": "Ear canals and eardrums normal. Hears a finger rub equally in both ears. Tuning fork on the forehead sounds the same in both ears, and air conduction is better than bone conduction on both sides.",
+      "cardio": "Regular rhythm, no murmurs. No carotid bruits.",
+      "neuro": "No nystagmus looking straight ahead or to either side. Eye movements full, no double vision. Face symmetric, speech clear. Strength and sensation normal in all limbs. Finger-to-nose and heel-to-shin normal. Romberg negative. Walks a straight line steadily, though slowly and cautiously."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 74,
+      "bp": "138/82",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 64
+    },
+    "findings": [
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Vestibular neuritis",
+          "why": "Vestibular neuritis causes vertigo that is present all the time for a day or more, with spontaneous nystagmus seen while the patient sits still. Her vertigo comes only with certain head movements, lasts seconds, and she has no nystagmus at rest. Labyrinthitis is the same picture plus hearing loss on the affected side, because the inflammation involves the cochlea as well."
+        },
+        {
+          "text": "Meniere disease",
+          "why": "Meniere attacks come on without any trigger, last 20 minutes to several hours, and bring hearing loss, ringing and fullness in one ear. Her episodes are seconds long, set off by position, and her hearing is normal."
+        },
+        {
+          "text": "Benign paroxysmal positional vertigo",
+          "correct": true,
+          "why": "Short spells of spinning (under a minute) set off by lying down, rolling over in bed or looking up, with nausea, normal hearing and a normal neurologic exam between spells, are the typical picture. It is the most common cause of vertigo and becomes more common with age."
+        },
+        {
+          "text": "Vertebrobasilar transient ischemic attack",
+          "why": "Posterior circulation TIAs last minutes to hours, often bring other brainstem symptoms (double vision, slurred speech, numbness, clumsiness) and are not reliably set off by the same head position every time. Her pattern is stereotyped, positional and brief, with a normal exam."
+        },
+        {
+          "text": "Orthostatic hypotension",
+          "why": "Orthostatic dizziness is lightheadedness on standing up, not spinning on lying down or rolling over in bed. Her blood pressure did not fall on standing."
+        }
+      ],
+      "keyPoint": "Spinning vertigo lasting under a minute, triggered by lying down, rolling over or looking up, with normal hearing and a normal neurologic exam, is benign paroxysmal positional vertigo until proven otherwise.",
+      "reveal": {
+        "text": [
+          "The attending agrees and asks you to confirm the diagnosis at the bedside before anything is prescribed. Mrs. Sundberg asks whether she will need a brain scan."
+        ]
+      }
+    },
+    {
+      "id": "q2-confirm-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "MRI of the brain",
+          "why": "Imaging is not recommended when the history and bedside test fit BPPV and the neurologic exam is normal: it does not show loose crystals and rarely finds anything that changes care. It is kept for atypical nystagmus, other neurologic signs, or failure of repeated treatment."
+        },
+        {
+          "text": "Pure-tone audiometry",
+          "why": "Audiometry is useful when there is hearing loss, as in Meniere disease or a vestibular schwannoma. Her hearing is normal, and audiometry cannot show the positional problem."
+        },
+        {
+          "text": "Head impulse test",
+          "why": "The head impulse test is part of the HINTS exam, which is only meaningful in a patient with continuous vertigo and nystagmus present at rest. In BPPV the head impulse test is normal, and a normal result in the wrong setting can be misread as pointing to a stroke."
+        },
+        {
+          "text": "Dix-Hallpike maneuver",
+          "correct": true,
+          "why": "The patient sits with the head turned 45 degrees to one side and is quickly laid back with the head hanging about 20 degrees below the table, then the other side is tested. In posterior canal BPPV this brings on vertigo and a typical nystagmus after a short delay. It is the diagnostic test for the most common type of BPPV."
+        },
+        {
+          "text": "Tilt-table testing",
+          "why": "Tilt-table testing studies fainting and blood pressure falls on being tilted upright. Her symptoms come on when lying down, and her standing blood pressure is normal."
+        }
+      ],
+      "keyPoint": "Suspected BPPV: do the Dix-Hallpike maneuver on both sides. No imaging or vestibular testing is needed when the findings are typical and the neurologic exam is normal.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Day 1",
+        "text": [
+          "You test the left side first: no vertigo and no nystagmus.",
+          "With her head turned to the right and lowered below the table, she says nothing for about 4 seconds, then grips your arm as the room spins. Her eyes beat upward and twist, with the top of each eye beating toward her right ear. The nystagmus builds, then fades away within about 20 seconds. When she sits up, a brief weaker nystagmus beats the other way. A second try on the right brings on a much milder spell.",
+          "She is pale and sweaty and asks for the basin, but does not vomit."
+        ],
+        "vitals": {
+          "hr": 88
+        },
+        "exam": {
+          "neuro": "Left Dix-Hallpike negative. Right Dix-Hallpike: after a 4-second delay, upbeating torsional nystagmus with the top of the eyes beating toward the right ear, lasting about 20 seconds, with vertigo; weaker on repeat testing. No nystagmus at rest. Rest of the neurologic exam unchanged."
+        },
+        "findings": [
+          "emesis-basin",
+          "pallor",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-which-canal",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Based on these findings, which of the following is the most likely location of the problem?",
+      "options": [
+        {
+          "text": "Right posterior semicircular canal",
+          "correct": true,
+          "why": "Upbeating, torsional nystagmus toward the lower ear, set off with the right ear down, starting after a few seconds, lasting under a minute and weakening on repeat testing, is the signature of right posterior canal BPPV. The posterior canal is the most commonly affected one (about 80-90% of cases), because it is the lowest part of the inner ear when upright or lying down."
+        },
+        {
+          "text": "Left posterior semicircular canal",
+          "why": "Left posterior canal BPPV is set off when the left ear is placed down. Her left-sided test was negative and the right-sided test was positive."
+        },
+        {
+          "text": "Right horizontal semicircular canal",
+          "why": "Horizontal canal BPPV is found with the supine roll test (turning the head side to side while lying flat) and produces mainly horizontal nystagmus. Her nystagmus was upbeating and torsional."
+        },
+        {
+          "text": "Right anterior semicircular canal",
+          "why": "Anterior canal BPPV is rare and gives downbeating nystagmus with a torsional part on positional testing. Hers beat upward."
+        },
+        {
+          "text": "Cerebellar nodulus",
+          "why": "Central positional nystagmus from the cerebellum is often purely downbeating, starts without delay, does not fade or weaken with repeat testing, and comes with other cerebellar signs. Her nystagmus had a delay, faded within seconds and tired out, and her exam is otherwise normal."
+        }
+      ],
+      "keyPoint": "Posterior canal BPPV: positive Dix-Hallpike with the affected ear down, upbeating torsional nystagmus toward that ear, short delay, lasting under a minute, fatigable. Pure downbeat, no delay or no fading suggests a central cause.",
+      "reveal": {
+        "text": [
+          "The attending confirms right posterior canal BPPV and explains to Mrs. Sundberg that the problem is in the balance organ of her right inner ear, not her brain. She asks what can be done today."
+        ],
+        "vitals": {
+          "hr": 78
+        },
+        "findings": [
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q4-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral meclizine three times daily for two weeks",
+          "why": "Vestibular suppressants such as meclizine do not move the loose crystals and do not shorten BPPV. They cause drowsiness and anticholinergic effects and raise the risk of falls in older adults, and they can slow the brain's adjustment to the problem. The guideline advises against using them routinely."
+        },
+        {
+          "text": "Oral prednisone taper over ten days",
+          "why": "Steroids are sometimes used early in vestibular neuritis (an inflamed vestibular nerve) or sudden hearing loss. They have no role in BPPV, which is a mechanical problem."
+        },
+        {
+          "text": "Low-sodium diet and hydrochlorothiazide",
+          "why": "Salt restriction and a diuretic are used to reduce attacks of Meniere disease, which is linked to excess endolymph. She has no hearing loss or ear fullness, and her vertigo is positional."
+        },
+        {
+          "text": "Referral for vestibular rehabilitation only",
+          "why": "Balance therapy helps people with lasting unsteadiness, and it can be added later, but it works more slowly. A repositioning maneuver can clear the crystals today and usually stops the vertigo at once."
+        },
+        {
+          "text": "Epley maneuver starting with the right ear down",
+          "correct": true,
+          "why": "Canalith repositioning moves the loose crystals out of the posterior canal into the vestibule, where they no longer cause vertigo. From the right-sided Dix-Hallpike position, the head is turned through the left side, the body rolled onto the left side with the nose toward the floor, and she then sits up, holding each position until the vertigo stops. One maneuver clears most patients; some need it repeated."
+        }
+      ],
+      "keyPoint": "Posterior canal BPPV is treated with canalith repositioning (Epley maneuver) on the affected side, not with meclizine, steroids or imaging.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Day 1",
+        "text": [
+          "The attending performs the Epley maneuver for the right ear. She has a short burst of vertigo during the first position, then none. Ten minutes later a repeat right-sided Dix-Hallpike brings on no vertigo and no nystagmus.",
+          "She is told she does not need to sleep upright or wear a collar after the maneuver, that some mild unsteadiness may last a few days, and that BPPV often comes back. She should sit on the edge of the bed for a moment before standing, and call if the spinning returns. She plans to stop the meclizine."
+        ],
+        "vitals": {
+          "hr": 72
+        },
+        "exam": {
+          "neuro": "Right and left Dix-Hallpike negative after the maneuver. No nystagmus. Walks steadily."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-otoconia",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Her vertigo was caused by loose calcium carbonate crystals moving inside the posterior semicircular canal when her head changed position. Which of the following structures did these crystals most likely come from?",
+      "options": [
+        {
+          "text": "Crista ampullaris of the posterior canal",
+          "why": "The crista and its gel-like cupula are the sensor that the moving crystals act on. Crystals dragging endolymph bend the cupula and fire its hair cells, but the cupula itself normally carries no crystals."
+        },
+        {
+          "text": "Macula of the utricle",
+          "correct": true,
+          "why": "The utricle's macula has hair cells covered by a gel membrane studded with calcium carbonate crystals (otoconia), which sense head tilt and straight-line acceleration. With age, head injury or inactivity, crystals break loose and drift into the posterior canal, the lowest point of the labyrinth. When the head moves in that canal's plane, they sink with gravity and drag the endolymph, bending the cupula after the head has stopped. The few seconds the crystals take to start moving explain the delay, and their scattering with repeated tests explains the fatigue. Low vitamin D levels have been linked to BPPV and to its recurrence."
+        },
+        {
+          "text": "Endolymphatic sac",
+          "why": "The endolymphatic sac absorbs endolymph. Poor drainage leads to endolymphatic hydrops, the change behind Meniere disease, not to loose crystals."
+        },
+        {
+          "text": "Stria vascularis of the cochlea",
+          "why": "The stria vascularis secretes endolymph and keeps its high potassium content, which hearing depends on. It does not make otoconia."
+        },
+        {
+          "text": "Organ of Corti",
+          "why": "The organ of Corti holds the hair cells for hearing on the basilar membrane. Damage to it causes sensorineural hearing loss, not positional vertigo."
+        }
+      ],
+      "keyPoint": "BPPV = otoconia (calcium carbonate crystals) shed from the utricular macula into a semicircular canal, most often the posterior one. Moving with gravity, they drag endolymph and deflect the cupula, causing brief vertigo with a delay and fatigue.",
+      "reveal": {
+        "time": "5 months later",
+        "at": "Month 5",
+        "text": [
+          "Mrs. Sundberg had no vertigo at her 1-month check and returned to her bird-watching club. She now comes back because the same brief spins started again 3 days ago when she rolls toward the right in bed. Two nights ago she stood up quickly to use the bathroom while still spinning and went down on her knees on the bedroom rug. She did not hit her head and has only sore knees.",
+          "Her hearing has not changed, and she has no headache, double vision, slurred speech, numbness or weakness. Her neurologic exam is normal apart from the positional test. She asks whether she now needs a brain scan, since it came back."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "134/80"
+        },
+        "exam": {
+          "heent": "Hears a finger rub equally in both ears.",
+          "neuro": "No nystagmus at rest or on side gaze. Left Dix-Hallpike negative. Right Dix-Hallpike: after a 3-second delay, upbeating torsional nystagmus toward the right ear for about 15 seconds with vertigo, weaker on repeat. Coordination, strength, sensation and speech normal.",
+          "extremities": "Small bruises over both kneecaps. Knees not swollen, full range of motion."
+        },
+        "findings": [
+          "emesis-basin",
+          "ecchymoses"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-recurrence",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "benign-paroxysmal-positional-vertigo",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "MRI of the brain with and without gadolinium",
+          "why": "Recurrence is part of the usual course of BPPV and does not make a central cause more likely. Her findings are the same typical right posterior canal pattern with a normal neurologic exam, so imaging would not change care. Image if the nystagmus is atypical, other neurologic signs appear, hearing changes, or properly done maneuvers keep failing."
+        },
+        {
+          "text": "Brandt-Daroff habituation exercises at home",
+          "why": "These repeated side-lying exercises can help some patients, but they work more slowly and less often than a repositioning maneuver. They are not the first choice when the canal and side are known."
+        },
+        {
+          "text": "Surgical occlusion of the posterior canal",
+          "why": "Plugging the canal is kept for rare patients whose BPPV keeps coming back or does not respond to many correctly performed maneuvers. She responded fully to a single maneuver last time."
+        },
+        {
+          "text": "Intratympanic gentamicin injection",
+          "why": "Gentamicin destroys vestibular hair cells and can cause hearing loss. It is used only for disabling Meniere disease that resists other treatment, never for BPPV.",
+          "harmful": true
+        },
+        {
+          "text": "Repeat the Epley maneuver for the right ear",
+          "correct": true,
+          "why": "BPPV often comes back (about 15% of patients a year, and up to about half over 10 years), most often in the same canal. A typical recurrence is treated the same way as the first episode: canalith repositioning on the affected side, here the right."
+        }
+      ],
+      "keyPoint": "Recurrent BPPV with the same typical findings and a normal neurologic exam: repeat canalith repositioning. Recurrence alone is not a reason to image.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Month 6",
+        "text": [
+          "The Epley maneuver was repeated for the right ear, and a follow-up right-sided Dix-Hallpike was negative. The spinning stopped that day and has not come back.",
+          "At her follow-up visit she says she still feels slightly off-balance when she walks, especially when she turns her head quickly or walks in dim light. Since the fall she has been afraid to walk to the mailbox and holds onto furniture at home. A Timed Up and Go test takes her 14 seconds (12 seconds or more suggests a higher risk of falling). Her vision was checked 4 months ago. She takes no sleep aids or meclizine."
+        ],
+        "vitals": {
+          "hr": 74
+        },
+        "exam": {
+          "neuro": "No nystagmus. Right and left Dix-Hallpike negative; supine roll test negative. Strength, sensation, coordination and speech normal. Cautious, slow gait; tandem walk normal; no ataxia.",
+          "extremities": "Fading bruises over both kneecaps."
+        },
+        "findings": [
+          "ecchymoses"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-residual-imbalance",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "falls-in-older-adults",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat the Epley maneuver for the right ear",
+          "why": "Repositioning only helps while crystals are still in the canal. Her Dix-Hallpike is now negative on both sides and the spinning has stopped, so there is nothing left to reposition; another maneuver will not improve her balance."
+        },
+        {
+          "text": "MRI of the brain with and without gadolinium",
+          "why": "A vague off-balance feeling for days to weeks after successful repositioning is common and expected, and her neurologic exam shows no new sign. Imaging would be needed for new neurologic findings, hearing change or atypical nystagmus, none of which she has."
+        },
+        {
+          "text": "Vestibular and balance rehabilitation",
+          "correct": true,
+          "why": "Lingering unsteadiness after BPPV has been cleared, together with a slow Timed Up and Go and fear of falling, calls for vestibular rehabilitation: guided exercises for gaze stability, habituation to head movement, balance and gait. The BPPV guideline supports it for residual dizziness, and exercise-based balance and strength training is the intervention best shown to prevent falls in older adults living at home (USPSTF 2024)."
+        },
+        {
+          "text": "Scheduled meclizine until the unsteadiness settles",
+          "harmful": true,
+          "why": "Meclizine is sedating and anticholinergic, does not treat BPPV or its after-effects, and slows the brain's adjustment to vestibular change. In an older adult who has just fallen it adds to the risk of another fall; first-generation antihistamines are on the list of drugs to avoid in older adults."
+        },
+        {
+          "text": "Videonystagmography and caloric testing",
+          "why": "The BPPV guideline advises against routine vestibular function testing when the diagnosis is clear from the history and Dix-Hallpike findings. Her BPPV is diagnosed and treated; these tests would not change care or improve her balance. They are kept for atypical findings, an uncertain diagnosis, or suspicion of a second vestibular disorder."
+        }
+      ],
+      "keyPoint": "Lasting unsteadiness or fear of falling after BPPV has been successfully repositioned (negative Dix-Hallpike): vestibular and balance rehabilitation, not more maneuvers, imaging or vestibular suppressants.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Month 7",
+        "text": [
+          "Mrs. Sundberg has finished 6 weeks of vestibular and balance rehabilitation with home exercises. She has had no vertigo and no falls, walks to the mailbox and the bird-watching trail on her own, and keeps a night light in the hallway. Her Timed Up and Go test now takes 10 seconds.",
+          "She knows the spinning may come back and that, if it does, a repositioning maneuver usually fixes it in one visit."
+        ],
+        "exam": {
+          "neuro": "No nystagmus. Dix-Hallpike negative on both sides. Gait steady with a normal stance.",
+          "extremities": "Bruises over the knees have resolved."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Sundberg to Dr. Liu: her brief positional vertigo, the right-sided Dix-Hallpike findings, the Epley maneuver, the recurrence and the fall prevention plan.",
+    "questions": [
+      {
+        "id": "p1-hints-central",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vertebrobasilar-insufficiency",
+        "lead": "Her vertigo came in short bursts. Now think about vertigo that does not stop.",
+        "ask": "A 69-year-old man with hypertension, type 2 diabetes and a 40 pack-year smoking history has had constant vertigo with nausea and vomiting for 13 hours. He cannot walk without help. His hearing is unchanged. His nystagmus beats to the right when he looks right and to the left when he looks left. When his head is quickly turned to either side, his eyes stay on target with no catch-up movement. Covering and uncovering each eye shows a small vertical misalignment. Noncontrast CT of the head is normal. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Epley maneuver for the side that feels worse",
+            "why": "Repositioning treats BPPV, which causes brief positional spells and no nystagmus at rest. Continuous vertigo with nystagmus at rest is an acute vestibular syndrome, and his signs point to the brainstem or cerebellum."
+          },
+          {
+            "text": "Prednisone and meclizine, then discharge home",
+            "harmful": true,
+            "why": "That plan suits vestibular neuritis, which shows an abnormal head impulse toward the affected ear, nystagmus beating in one direction only, and no vertical misalignment. His exam shows the opposite on all three counts, and sending home a posterior circulation stroke risks a missed cerebellar infarct with swelling and brainstem compression."
+          },
+          {
+            "text": "Dix-Hallpike maneuver to confirm the diagnosis",
+            "why": "The Dix-Hallpike maneuver tests for positional vertigo in a patient who is well between spells. It adds nothing in continuous vertigo and does not separate stroke from vestibular neuritis."
+          },
+          {
+            "text": "MRI of the brain with diffusion-weighted imaging",
+            "correct": true,
+            "why": "His HINTS exam is central: a normal head impulse, nystagmus that changes direction with gaze, and a skew deviation on cover testing. A posterior circulation stroke must be assumed. CT often misses early infarcts in the posterior fossa, so he needs admission, MRI with diffusion-weighted imaging and vessel imaging. Even a normal MRI in the first 1-2 days does not rule out a small stroke when the bedside signs are central."
+          },
+          {
+            "text": "Intravenous alteplase given right away",
+            "harmful": true,
+            "why": "He is 13 hours from symptom onset, well past the 4.5-hour window for intravenous thrombolysis, and no stroke has been confirmed yet. Reperfusion beyond that window depends on advanced imaging, such as finding a basilar artery occlusion for thrombectomy."
+          }
+        ],
+        "keyPoint": "Continuous vertigo with nystagmus at rest: do HINTS. Peripheral (vestibular neuritis) = abnormal head impulse, one-direction nystagmus, no skew. Any of normal head impulse, direction-changing nystagmus or skew (INFARCT) = posterior circulation stroke until proven otherwise; get MRI with diffusion imaging."
+      },
+      {
+        "id": "p2-meniere",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "meniere-disease",
+        "lead": "Now a different kind of episodic vertigo.",
+        "ask": "A 47-year-old woman has had four attacks in 3 months of spinning vertigo lasting 2-4 hours, each with roaring tinnitus, fullness and muffled hearing in the left ear that only partly recovers afterward. Audiometry shows a low-frequency sensorineural hearing loss in the left ear. MRI of the internal auditory canals is normal. Which of the following is the most appropriate initial treatment to reduce her attacks?",
+        "options": [
+          {
+            "text": "Low-salt diet and a thiazide diuretic",
+            "correct": true,
+            "why": "Meniere disease is linked to excess endolymph (endolymphatic hydrops). First-line long-term care is lifestyle change (limiting salt, caffeine and alcohol) with a diuretic such as hydrochlorothiazide, which aims to reduce the fluid load in the inner ear. A vestibular suppressant is used only during attacks."
+          },
+          {
+            "text": "Epley maneuver at each visit",
+            "why": "Repositioning treats loose crystals in BPPV. Her attacks are spontaneous, last hours and come with hearing loss, which repositioning cannot help."
+          },
+          {
+            "text": "Intratympanic gentamicin injection",
+            "why": "Gentamicin destroys vestibular hair cells and can worsen hearing. It is kept for disabling attacks that persist despite diet, diuretics and other treatment."
+          },
+          {
+            "text": "Scheduled daily meclizine indefinitely",
+            "why": "Meclizine can ease the nausea and spinning of an attack in progress, but taken every day it does not prevent attacks and causes drowsiness."
+          },
+          {
+            "text": "Surgical labyrinthectomy of the left ear",
+            "why": "Labyrinthectomy removes all balance and hearing function on that side. It is a last resort for refractory disease when the hearing in that ear is already poor."
+          }
+        ],
+        "keyPoint": "Meniere disease = spontaneous vertigo attacks lasting 20 minutes to 12 hours + low-frequency sensorineural hearing loss + tinnitus + ear fullness. Start with salt restriction and a diuretic; ablative treatment only when that fails."
+      },
+      {
+        "id": "p3-schwannoma",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "vestibular-schwannoma",
+        "lead": "Last one: hearing loss on one side.",
+        "ask": "A 55-year-old man has noticed slowly worsening hearing in his right ear over 18 months, with constant ringing on that side and mild unsteadiness in the dark. He has never had spinning attacks. A tuning fork placed on his forehead sounds louder in the left ear, and air conduction is better than bone conduction in both ears. Audiometry shows a right sensorineural hearing loss with poor word recognition. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Hearing aid fitting and recheck in a year",
+            "why": "A hearing aid may help later, but hearing loss that affects only one ear, with ringing on the same side, needs a search for a tumor first. Waiting a year could let a growing tumor press on the brainstem."
+          },
+          {
+            "text": "MRI of the internal auditory canals with gadolinium",
+            "correct": true,
+            "why": "One-sided sensorineural hearing loss with tinnitus on that side, worse speech understanding than expected, and mild imbalance suggest a vestibular schwannoma (a benign Schwann cell tumor of the vestibular part of cranial nerve VIII at the cerebellopontine angle). Gadolinium-enhanced MRI is the test of choice. Tumors in both ears point to NF2-related schwannomatosis (NF2 gene, chromosome 22, which encodes merlin)."
+          },
+          {
+            "text": "CT of the temporal bones without contrast",
+            "why": "CT shows bone well (useful for cholesteatoma or fractures) but can miss a small tumor inside the internal auditory canal. MRI with contrast is far more sensitive."
+          },
+          {
+            "text": "Oral prednisone for sudden hearing loss",
+            "why": "Steroids are used for sudden sensorineural hearing loss that develops over less than 3 days. His has worsened slowly over 18 months."
+          },
+          {
+            "text": "Irrigation of the right ear canal",
+            "why": "Irrigation removes wax that causes conductive hearing loss. His tuning fork tests show a sensorineural loss: sound lateralizes to the better ear and air conduction is better than bone conduction."
+          }
+        ],
+        "keyPoint": "Asymmetric sensorineural hearing loss or one-sided tinnitus: MRI of the internal auditory canals with gadolinium to look for a vestibular schwannoma. Bilateral schwannomas = NF2-related schwannomatosis."
+      }
+    ]
+  }
+}
