@@ -805,6 +805,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
       head.rect(55, 16, 1, 18, hairDark);
     }
   }
+  if (f.has('frontal-balding')) {
+    // receding hairline: bare skin over the front and top of the scalp, hair left at the sides
+    head.rect(41, 8, 10, 7, t.skin);
+    head.rect(40, 10, 1, 4, t.skin);
+    head.rect(51, 10, 1, 4, t.skin);
+    head.rect(43, 9, 4, 1, t.skinLight); // shine on the bare scalp
+    head.px(44, 10, t.skinLight);
+    head.rect(41, 8, 10, 1, blend(t.skin, OUT, 0.35)); // top edge of the head
+  }
   if (f.has('unkempt')) {
     // messy, uncombed hair: stray tufts sticking out
     const top = style === 'buzz' ? 9 : 7;
@@ -1047,6 +1056,16 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('rash-maculopapular')) {
     const red = blend(t.skin, '#c84a4a', 0.55);
     dots(p, [[28, 46], [29, 46], [30, 48], [29, 51], [28, 54], [28, 55], [30, 56], [62, 46], [64, 48], [63, 53], [62, 55], [63, 55], [61, 57]], red);
+  }
+  if (f.has('rash-linear-vesicles')) {
+    // streaks of red skin with small clear blisters where a plant brushed across both forearms
+    const red = blend(t.skin, '#c43d3d', 0.7);
+    const blister = '#fff6e0';
+    p.line([[27, 47], [30, 52]], red);
+    p.line([[28, 50], [30, 55]], red);
+    p.line([[64, 46], [61, 51]], red);
+    p.line([[63, 51], [61, 55]], red);
+    dots(p, [[28, 48], [29, 50], [29, 53], [30, 55], [63, 47], [62, 49], [62, 52], [61, 54]], blister);
   }
   if (f.has('urticaria')) {
     for (const [x, y] of [[27, 47], [28, 53], [61, 46], [62, 54]]) paintWelt(p, t, x, y);
@@ -1376,6 +1395,14 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x, 18, 3, 2, t.eyeWhite);
       rect(x + 1, 18, 2, 2, OUT);
       px(x + 1, 18, '#3a4250');
+    }
+  }
+  if (f.has('cataracts') && !f.has('drowsy') && !f.has('endotracheal-tube') && !f.has('mydriasis')) {
+    // cloudy grey-white pupils
+    const fullEye = !f.has('ptosis') && !f.has('flat-affect') && !unwell;
+    for (const x of [42, 49]) {
+      px(x, 19, '#c4ced6');
+      if (fullEye) px(x, 18, '#9aa6b0');
     }
   }
   if (f.has('tearful') && !f.has('drowsy') && !f.has('endotracheal-tube')) {

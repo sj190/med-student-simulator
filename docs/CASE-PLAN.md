@@ -252,7 +252,7 @@ Hair styles: short, long, bun, buzz.
 | fm-latent-tb-01 | latent-tuberculosis, isoniazid-toxicity | Positive TB test at a work screening; exclude active disease; treatment choice | Ms. Lan Pham, 37 F, #f1c27d, bun #141414 | reviewed |
 | fm-ibs-01 | irritable-bowel-syndrome, celiac-disease | Cramping eased by a bowel movement, changing stool habits; red flags; celiac serology | Ms. Megan Caldwell, 26 F, #ffdbac, long #b5651d | reviewed |
 | fm-pmr-01 | polymyalgia-rheumatica, giant-cell-arteritis | Morning shoulder and hip stiffness; ESR; low-dose prednisone; warning signs of GCA | Mrs. Constance Beaumont, 74 F, #ffdbac, bun #e8e8e8 | reviewed |
-| fm-contact-derm-01 | allergic-contact-dermatitis, atopic-dermatitis | Itchy streaks of blisters after yard work; nickel rash; patch testing | Mr. Wade Buchanan, 40 M, #ffdbac, short #a8461e | planned |
+| fm-contact-derm-01 | allergic-contact-dermatitis, atopic-dermatitis | Itchy streaks of blisters after yard work; nickel rash; patch testing | Mr. Wade Buchanan, 40 M, #ffdbac, short #a8461e | reviewed |
 | fm-hep-a-01 | hepatitis-a, hepatitis-b | Jaundice after travel; reading hepatitis serologies; vaccinating close contacts | Mr. Farid Nasser, 30 M, #c68642, short #141414 | reviewed |
 | fm-tinea-versicolor-01 | tinea-versicolor, pityriasis-rosea, tinea-corporis | Light patches after a humid summer; KOH prep; topical antifungal; rash lookalikes | Mr. Malcolm Toure, 24 M, #8d5524, buzz #141414 | planned |
 | fm-plantar-01 | plantar-fasciitis, achilles-tendinopathy | Heel pain worst on the first steps of the morning; stretching; when to image | Ms. Gina Marchetti, 45 F, #f1c27d, long #2b1a10 | planned |
