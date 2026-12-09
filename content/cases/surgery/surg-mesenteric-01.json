@@ -1,0 +1,664 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-mesenteric-01",
+  "status": "draft",
+  "title": "Acute mesenteric ischemia from a superior mesenteric artery embolus after stopping apixaban",
+  "rotation": "surgery",
+  "guideline": "WSES guidelines on acute mesenteric ischemia (2022), ACR Appropriateness Criteria for imaging of mesenteric ischemia, and ESVS guidelines on diseases of the mesenteric arteries and veins (2017); 2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline",
+  "topics": [
+    {
+      "topicId": "acute-mesenteric-ischemia",
+      "name": "Acute mesenteric ischemia: pain out of proportion to a soft exam, a normal early lactate, CT angiography, heparin and urgent revascularization",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-mesenteric-ischemia",
+      "name": "Peritonitis means laparotomy: embolectomy first, resect only dead bowel, planned second-look operation",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-mesenteric-ischemia",
+      "name": "Superior mesenteric artery territory (midgut), where emboli lodge, collaterals and watershed areas",
+      "level": "step1"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Atrial fibrillation as an embolic source; resuming a DOAC after an embolic event; brief, planned interruptions around procedures",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-mesenteric-ischemia",
+      "name": "Chronic mesenteric ischemia: postprandial pain, fear of eating and weight loss from fixed atherosclerotic narrowing",
+      "level": "step1"
+    },
+    {
+      "topicId": "nonocclusive-mesenteric-ischemia",
+      "name": "Nonocclusive mesenteric ischemia: low-flow vasospasm in critically ill patients, treated with better cardiac output and intra-arterial vasodilators",
+      "level": "step2"
+    },
+    {
+      "topicId": "combined-oral-contraceptives",
+      "name": "Mesenteric venous thrombosis: estrogen and clotting disorders, slow onset, portal-venous-phase CT, heparin alone without peritonitis",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Irene Vasquez",
+    "age": 77,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "bun",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Please, it's my belly, right in the middle. It came on all at once and nothing helps. I can't keep still.",
+    "afterEncounter": "My sister says I'm lucky you didn't send me home. I'm taking my blood thinner every day now, no excuses."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 77-year-old woman is brought to the emergency department by her younger sister 4 hours after severe pain began around her navel. The pain came on suddenly while she was hemming a pair of trousers at her kitchen table; she ran a tailoring shop for 40 years and still does alterations for neighbors. Since then she has vomited twice and had one loose, non-bloody bowel movement. She received 4 mg of intravenous morphine 1 hour ago with little relief and rates the pain 9 out of 10.",
+      "She has had atrial fibrillation for 3 years and hypertension. She takes apixaban 5 mg twice daily, metoprolol and lisinopril. Three weeks ago she had a molar pulled; she was told to skip apixaban for 2 days beforehand, her gums oozed afterward, and she decided it was safer not to restart it. She has never had abdominal surgery. She does not smoke or drink alcohol."
+    ],
+    "exam": {
+      "general": "Thin older woman rocking on the stretcher with her arms over her abdomen, sweating and asking for more pain medicine.",
+      "cardio": "Irregularly irregular rhythm, rate about 110. No murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Not distended. Soft, with only mild tenderness around the umbilicus. No guarding or rebound. Hyperactive bowel sounds. No pulsatile mass, hernias or scars.",
+      "rectal": "Brown stool on the glove, positive for occult blood.",
+      "extremities": "Warm, with normal pulses in both feet. No edema."
+    },
+    "vitals": {
+      "temp": 37.1,
+      "hr": 112,
+      "bp": "152/88",
+      "rr": 20,
+      "spo2": 96,
+      "weight": 64
+    },
+    "findings": [
+      "diaphoresis",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Perforated peptic ulcer",
+          "why": "A perforation causes sudden pain too, but free acid and air in the peritoneum make the abdomen rigid and very tender within minutes. Her abdomen is soft without guarding."
+        },
+        {
+          "text": "Acute mesenteric ischemia",
+          "correct": true,
+          "why": "Sudden, severe central pain that is far worse than the exam suggests (a soft abdomen with only mild tenderness), with early vomiting and rapid gut emptying (a loose stool), in a woman with atrial fibrillation who stopped her anticoagulant 3 weeks ago. This is the picture of an embolus to the superior mesenteric artery. The soft abdomen is not reassuring: tenderness and peritoneal signs appear only once the bowel wall starts to die."
+        },
+        {
+          "text": "Ischemic colitis",
+          "why": "Ischemic colitis is a low-flow injury of the colon, usually in a watershed segment. It causes milder, crampy pain on one side (often the left) with tenderness over that segment and bloody diarrhea within a day. It does not cause sudden pain this severe with a non-tender abdomen."
+        },
+        {
+          "text": "Acute pancreatitis",
+          "why": "Pancreatitis causes steady epigastric pain spreading to the back, usually with epigastric tenderness, and is triggered by gallstones or alcohol. Her pain began abruptly in the center of the abdomen, and she does not drink."
+        },
+        {
+          "text": "Small-bowel obstruction",
+          "why": "Obstruction causes crampy pain that comes in waves, abdominal distension and vomiting, and the usual cause is adhesions from earlier surgery. She has never had an operation, her abdomen is flat, and her pain began all at once."
+        }
+      ],
+      "keyPoint": "Sudden severe abdominal pain out of proportion to a soft, mildly tender abdomen in a patient with atrial fibrillation is acute mesenteric ischemia until proven otherwise.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "A second dose of morphine has barely touched her pain, but her abdomen is still soft. The first results are back."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 16.4,
+              "hgb": 14.2,
+              "hct": 43,
+              "plt": 262,
+              "neut": 86
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.4,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 26,
+              "cr": 1.2,
+              "glu": 148,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1.8,
+              "lipase": 42,
+              "trop": 0.02
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.6,
+              "inr": 1,
+              "ptt": 30
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Atrial fibrillation, ventricular rate 114. Normal axis. No ST-segment or T-wave changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-cta",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "Her lactate is normal and her creatinine is slightly raised. Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Repeat the lactate in 2 hours and reexamine her abdomen",
+          "why": "A normal lactate does not rule out mesenteric ischemia. Lactate often rises only once the bowel wall is dying, and the liver clears much of what the gut produces. Waiting for it to rise means waiting for necrosis.",
+          "harmful": true
+        },
+        {
+          "text": "CT of the abdomen without contrast to protect her kidneys",
+          "why": "Without contrast the mesenteric arteries and the enhancement of the bowel wall cannot be seen, so the scan cannot confirm or exclude an occlusion. Her eGFR is about 45; the small risk of contrast-related kidney injury is far outweighed by the risk of missing dead bowel."
+        },
+        {
+          "text": "Catheter mesenteric angiography",
+          "why": "Catheter angiography was once the standard and can treat the occlusion during the same procedure, but it is invasive, takes longer to set up, and shows nothing about the bowel wall or other causes of pain. It follows CT angiography when an endovascular treatment is planned."
+        },
+        {
+          "text": "Abdominal X-rays, supine and upright",
+          "why": "Plain films are usually normal early in mesenteric ischemia. The findings they can show (gas in the bowel wall or portal vein, free air) appear only after the bowel has died."
+        },
+        {
+          "text": "CT angiography of the abdomen and pelvis",
+          "correct": true,
+          "why": "CT angiography is fast, widely available and very accurate. In one scan it shows whether the mesenteric arteries and veins are open, where any clot sits, and how the bowel looks (wall enhancement, thickening, gas in the wall or portal vein, free air). It also looks for other causes of her pain. A modestly raised creatinine should not delay it."
+        }
+      ],
+      "keyPoint": "Suspected acute mesenteric ischemia: go straight to CT angiography. A normal lactate does not exclude it (lactate rises late), and a mildly raised creatinine should not delay the scan.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 2",
+        "text": [
+          "The radiologist calls the result to the emergency physician, who pages the acute care surgery and vascular surgery teams."
+        ],
+        "tests": [
+          {
+            "id": "cta-abd",
+            "name": "CT angiography of the abdomen and pelvis",
+            "result": "Rounded filling defect in the superior mesenteric artery about 6 cm beyond its origin, just past the middle colic branch, with very little contrast beyond it. The origin of the artery has little calcification. Celiac trunk and inferior mesenteric artery open. Distal jejunal and ileal loops are mildly dilated and fluid-filled, with thin walls that enhance poorly. Proximal jejunum and transverse colon enhance normally; cecum and ascending colon enhance less. No gas in the bowel wall or portal vein, no free air. Small old wedge-shaped scar in the left kidney. Enlarged left atrium on the lowest images of the chest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-sma-territory",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "While the surgeons review the scan, the resident asks you about the blocked artery. Which of the following segments of the gut does the superior mesenteric artery normally supply?",
+      "options": [
+        {
+          "text": "Distal esophagus to the upper half of the duodenum",
+          "why": "This is the foregut, supplied by the celiac trunk (left gastric, splenic and common hepatic arteries). The celiac and superior mesenteric territories meet in the duodenum, where the pancreaticoduodenal arcades join them."
+        },
+        {
+          "text": "Distal third of the transverse colon to the upper rectum",
+          "why": "This is the hindgut, supplied by the inferior mesenteric artery through its left colic, sigmoid and superior rectal branches. The lower rectum is supplied by branches of the internal iliac arteries."
+        },
+        {
+          "text": "Lower duodenum to the proximal two-thirds of the transverse colon",
+          "correct": true,
+          "why": "The superior mesenteric artery is the artery of the midgut: the duodenum below the major papilla, the jejunum, the ileum, the cecum and appendix, the ascending colon and most of the transverse colon. It arises at a sharp angle and runs nearly parallel to the aorta, so emboli enter it easily; they usually lodge a few centimeters along it, just past the middle colic branch. That spares the proximal jejunum and the transverse colon but cuts off the jejunal and ileal branches beyond it and the right colic and ileocolic arteries, which supply the cecum and ascending colon, as in her scan. A thrombosis on atherosclerotic plaque, by contrast, blocks the origin itself. Where territories meet, collateral flow is thin: the splenic flexure (between the superior and inferior mesenteric arteries) and the rectosigmoid junction are the watershed areas where ischemic colitis tends to occur."
+        },
+        {
+          "text": "Jejunum and ileum only, ending at the ileocecal valve",
+          "why": "Too narrow. Through its ileocolic, right colic and middle colic branches the artery also supplies the cecum, the ascending colon and most of the transverse colon."
+        },
+        {
+          "text": "Entire colon from the cecum to the upper rectum",
+          "why": "The colon has two arterial supplies. The superior mesenteric artery supplies it only as far as the distal third of the transverse colon; beyond that the inferior mesenteric artery takes over."
+        }
+      ],
+      "keyPoint": "Superior mesenteric artery = midgut (lower duodenum to the proximal two-thirds of the transverse colon). Emboli lodge just past the middle colic branch and spare the proximal jejunum; thromboses block the origin. Watershed areas: splenic flexure and rectosigmoid junction.",
+      "reveal": {
+        "text": [
+          "The surgical team agrees: an embolus from the left atrium has blocked her superior mesenteric artery. They ask you to help with the orders while the operating room is booked."
+        ]
+      }
+    },
+    {
+      "id": "q4-initial-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Restart oral apixaban and admit for serial abdominal examinations",
+          "why": "An embolus that has already blocked the artery will not dissolve on an oral anticoagulant, and waiting for peritoneal signs means waiting for the bowel to die. She needs the artery opened within hours.",
+          "harmful": true
+        },
+        {
+          "text": "Systemic intravenous alteplase infusion",
+          "why": "Clot-dissolving drugs given through a vein are not a treatment for mesenteric embolism. They work poorly on an established embolus and can cause serious bleeding into ischemic bowel and at the site of the operation she is about to need.",
+          "harmful": true
+        },
+        {
+          "text": "Nasogastric suction, bowel rest and repeat CT angiography in 12 hours",
+          "why": "Decompression is part of supportive care, but delaying revascularization by 12 hours lets ischemic bowel become dead bowel. Survival falls steeply the longer the artery stays blocked.",
+          "harmful": true
+        },
+        {
+          "text": "Heparin infusion, fluids, antibiotics and urgent revascularization",
+          "correct": true,
+          "why": "Start an unfractionated heparin bolus and infusion right away to stop the clot from growing (it can start as soon as the diagnosis is strongly suspected, without waiting for the CT); give isotonic fluids, because fluid shifts into ischemic bowel; give broad-spectrum antibiotics, because ischemic bowel lets gut bacteria into the blood; decompress the stomach and place a urinary catheter; and get her to revascularization as fast as possible. Avoid vasoconstrictors where you can, since they reduce gut blood flow further."
+        },
+        {
+          "text": "Catheter angiography with intra-arterial papaverine alone",
+          "why": "An infusion of a vasodilator into the artery is the main treatment for nonocclusive mesenteric ischemia, where the arteries are open but in spasm. Her artery is blocked by a clot, which has to be removed."
+        }
+      ],
+      "keyPoint": "Confirmed acute mesenteric ischemia: unfractionated heparin, fluids, broad-spectrum antibiotics, gastric decompression and urgent revascularization. Time is bowel.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "A heparin bolus of 5,000 units and an infusion were started, 1.5 liters of lactated Ringer's has run in, and piperacillin-tazobactam was given. A nasogastric tube drains bilious fluid and a urinary catheter is in place.",
+          "While the surgeons discuss whether to open the artery through a catheter or in the operating room, her pain changes. It is now constant across the lower abdomen and she winces when the stretcher is bumped. A small amount of maroon stool is passed. Repeat blood work is sent."
+        ],
+        "vitals": {
+          "temp": 38,
+          "hr": 124,
+          "bp": "108/64",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Lying very still now, pale and sweating.",
+          "abdomen": "Mildly distended. Guarding and rebound tenderness in both lower quadrants. Bowel sounds absent.",
+          "rectal": "Maroon stool."
+        },
+        "labs": [
+          {
+            "title": "Repeat chemistry",
+            "values": {
+              "na": 138,
+              "k": 4.8,
+              "cl": 103,
+              "hco3": 17,
+              "bun": 28,
+              "cr": 1.3,
+              "glu": 162,
+              "lactate": 4.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.29,
+              "vbg-pco2": 37,
+              "vbg-hco3": 17
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 19.6,
+              "hgb": 13.8,
+              "plt": 248
+            }
+          }
+        ],
+        "findings": [
+          "diaphoresis",
+          "pallor",
+          "distended-abdomen",
+          "iv-bag",
+          "heparin-drip",
+          "ng-tube",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-operation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "She now has peritoneal signs, fever and a rising lactate. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Laparotomy with superior mesenteric embolectomy, then resection of dead bowel",
+          "correct": true,
+          "why": "Peritonitis and a rising lactate mean some bowel may already be dead, so the abdomen must be opened and the bowel inspected. Blood flow is restored first: through a small opening in the artery at the root of the mesentery, a balloon catheter pulls out the embolus. Only then is the bowel judged, because much bowel that looks dusky recovers once flow returns. Bowel that is clearly dead is removed."
+        },
+        {
+          "text": "Catheter-directed thrombolysis of the artery without laparotomy",
+          "why": "Endovascular treatment (aspiration, thrombolysis, stenting) is an option when there are no peritoneal signs. With peritonitis, the bowel has to be seen and dead segments removed, and clot-dissolving drugs add bleeding risk into necrotic bowel."
+        },
+        {
+          "text": "Laparotomy with resection of all dusky bowel, leaving the artery blocked",
+          "why": "Resecting before restoring flow removes bowel that would have recovered and leaves the remaining bowel without its blood supply, so more of it dies. This path leads to extensive resections and short bowel syndrome."
+        },
+        {
+          "text": "Diagnostic laparoscopy, closing if the bowel surface looks pink",
+          "why": "Laparoscopy can show obvious gangrene, but it does not treat the blocked artery and is poor at judging viability; the lining dies before the outer surface changes color."
+        },
+        {
+          "text": "Prosthetic aortomesenteric bypass graft",
+          "why": "Bypass is used for a thrombosis at the narrowed origin of the artery, and a vein graft is preferred if the bowel is contaminated. Her clot is an embolus beyond a healthy origin, which a balloon catheter removes far more quickly."
+        }
+      ],
+      "keyPoint": "Acute mesenteric ischemia with peritonitis needs laparotomy: restore blood flow first (embolectomy for an embolus; bypass or stenting for a thrombosis at the origin), then resect only bowel that is clearly dead.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 5",
+        "text": [
+          "In the operating room there is thin, dark fluid in the abdomen. The proximal jejunum and the transverse colon are pink; from the mid-jejunum to the terminal ileum the bowel is purple, and the cecum and ascending colon are dusky. Through a transverse cut in the superior mesenteric artery below the transverse mesocolon, a balloon catheter pulls out a firm clot, and strong pulsing flow returns. Over 20 minutes of warming, most of the bowel turns pink again, including the cecum and ascending colon.",
+          "A 60-cm segment of mid-ileum stays black and is removed, and the two ends are stapled closed. Another 40 cm of distal jejunum remains dusky, with faint Doppler signals in its wall and slow bleeding at a pinprick. The terminal ileum and right colon have recovered and look healthy. The attending turns to you and asks what should happen next."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 116,
+          "bp": "104/62",
+          "o2": "Ventilator, FiO2 40%"
+        },
+        "findings": [
+          "pallor",
+          "endotracheal-tube",
+          "ng-tube",
+          "iv-bag",
+          "heparin-drip",
+          "foley-catheter",
+          "abdominal-dressing"
+        ]
+      }
+    },
+    {
+      "id": "q6-second-look",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-mesenteric-ischemia",
+      "ask": "Which of the following is the most appropriate plan for the dusky segment of jejunum?",
+      "options": [
+        {
+          "text": "Resect the dusky segment now and join the bowel ends",
+          "why": "Some of that bowel will probably recover now that blood flows again. Removing it risks leaving too little small bowel, and a new join made in a patient with fever, acidosis and recently ischemic bowel is prone to leak."
+        },
+        {
+          "text": "Close the abdomen and reoperate only if peritonitis develops",
+          "why": "In a sedated, ventilated patient on pain medicine, the exam is unreliable, and by the time peritonitis is obvious the bowel has perforated. Fever, white count and lactate are also too nonspecific to time the decision."
+        },
+        {
+          "text": "Temporary closure, then a planned second-look operation in 24-48 hours",
+          "correct": true,
+          "why": "Bowel of doubtful viability is left in place, the abdomen is closed temporarily, and she returns to the operating room within 24-48 hours whatever her exam shows. By then it is clear which parts have recovered and which have died, so the surgeon removes only what is dead and joins the bowel once she is resuscitated."
+        },
+        {
+          "text": "Close the abdomen and repeat CT angiography in 24 hours",
+          "why": "CT can show that the artery stays open, but it cannot reliably tell whether a segment of bowel will survive. Looking directly at the bowel is the standard."
+        },
+        {
+          "text": "Resect the dusky segment now and bring out an end jejunostomy",
+          "why": "A stoma avoids the risk of a leaking join, but this still removes bowel that may well recover now that blood flows again. A stoma this high in the small bowel also has a very high output, which causes dehydration, electrolyte loss and poor nutrition. Waiting 24-48 hours shows how much bowel truly has to go."
+        }
+      ],
+      "keyPoint": "After revascularization, bowel of doubtful viability is left in place, the abdomen is closed temporarily, and a planned second-look operation is done within 24-48 hours, regardless of the clinical picture.",
+      "reveal": {
+        "time": "Day 2 to day 8",
+        "at": "Day 8",
+        "text": [
+          "She went to the intensive care unit with a temporary abdominal closure and the heparin infusion running. At the second-look operation 36 hours later, 25 cm of the dusky jejunum had died and was removed; the rest was pink with brisk bleeding at the edges. The jejunum was joined to the ileum and the abdomen closed. About 4 meters of small bowel remain, along with her whole colon. She was taken off the ventilator the next morning.",
+          "Pathology showed full-thickness hemorrhagic infarction of both segments with healthy margins. By day 8 she is eating a soft diet, passing stool and walking the hallway with her sister. She remains in atrial fibrillation, with a rate of 70-80 on metoprolol, and the heparin infusion continues."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "128/76",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Day 2, after the second look",
+            "values": {
+              "lactate": 1.3,
+              "wbc": 13.2,
+              "hco3": 23
+            }
+          },
+          {
+            "title": "Day 8",
+            "values": {
+              "wbc": 8.9,
+              "hgb": 10.6,
+              "plt": 241,
+              "na": 138,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Small-bowel segments (60 cm of ileum, 25 cm of jejunum): full-thickness hemorrhagic infarction. Margins viable. No tumor."
+          },
+          {
+            "id": "tte",
+            "result": "Left atrium moderately enlarged. Left ventricular ejection fraction 55%. No mitral stenosis; mild mitral regurgitation. No thrombus seen (a transthoracic study cannot exclude a clot in the left atrial appendage)."
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, sitting in a chair.",
+          "abdomen": "Soft, appropriately tender around a clean midline incision. Bowel sounds present."
+        },
+        "findings": [
+          "iv-line",
+          "heparin-drip",
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-anticoagulation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "She is eating well with no bleeding, and her surgeons are happy for her to switch from heparin. Which of the following is the most appropriate long-term plan for preventing another embolism?",
+      "options": [
+        {
+          "text": "Aspirin 81 mg daily, because her gums bled while on apixaban",
+          "why": "Aspirin prevents few strokes or emboli in atrial fibrillation and causes nearly as much major bleeding as apixaban. Minor oozing after a tooth extraction is not a reason to give up effective anticoagulation."
+        },
+        {
+          "text": "No anticoagulation for 3 months while the bowel join heals",
+          "why": "She has just had an embolism, and her risk of another is high in the coming weeks. A fresh bowel join does not require months off anticoagulation; she has been on heparin since her first operation without bleeding.",
+          "harmful": true
+        },
+        {
+          "text": "Warfarin with a target INR of 2-3, because apixaban failed",
+          "why": "Apixaban did not fail: she had stopped taking it. Warfarin is preferred only with a mechanical heart valve or moderate to severe mitral stenosis, and she has neither. DOACs cause less intracranial bleeding and need no INR monitoring."
+        },
+        {
+          "text": "Left atrial appendage occlusion device instead of anticoagulation",
+          "why": "Closing the appendage is reserved for patients with a strong reason they cannot take long-term anticoagulation, such as recurrent serious bleeding. She can take it."
+        },
+        {
+          "text": "Lifelong apixaban 5 mg twice daily, with brief planned pauses only",
+          "correct": true,
+          "why": "Her CHA2DS2-VASc score was 4 before this event (age 75 or older counts 2, hypertension, female sex); the systemic embolism adds 2 more, so it is now 6. She needs lifelong anticoagulation, and a DOAC is preferred. The full 5 mg dose is right: the lower dose needs two of age 80 or older, weight 60 kg or less, and creatinine 1.5 or more, and she has none. Simple dental extractions can usually be done with apixaban continued or one dose skipped; when it is held, she should leave with a clear restart date."
+        }
+      ],
+      "keyPoint": "Atrial fibrillation with a systemic embolism: lifelong anticoagulation with a DOAC once surgical bleeding risk allows. Aspirin is not a substitute, and every interruption for a procedure should be brief with a set restart date.",
+      "reveal": {
+        "time": "Day 10",
+        "at": "Day 10",
+        "text": [
+          "She was switched from heparin to apixaban 5 mg twice daily and goes home with her sister on day 10. The pharmacist gives her a written card saying never to stop apixaban without asking the prescriber who manages it, and her dentist will be told the plan for any future extractions.",
+          "She will see the surgery clinic in 2 weeks and her cardiologist in 4 weeks. She is told to come back at once for sudden abdominal pain, and to report pain after meals, weight loss or ongoing diarrhea."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "126/74"
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Vasquez to Dr. Okoye: a 77-year-old tailor with atrial fibrillation who stopped apixaban after a tooth extraction, sudden pain out of proportion to a soft abdomen, a normal first lactate, a superior mesenteric embolus on CT angiography, embolectomy with bowel resection and a second-look operation, and her return to apixaban.",
+    "questions": [
+      {
+        "id": "p1-chronic-mesenteric",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "chronic-mesenteric-ischemia",
+        "lead": "Good. Not all mesenteric ischemia arrives this suddenly.",
+        "ask": "A 69-year-old man who has smoked for 50 years and has calf pain when he walks has had 8 months of dull midabdominal pain that begins about 20 minutes after eating and lasts 1-2 hours. He now eats one small meal a day because he dreads the pain, and he has lost 11 kg. His abdomen is soft and not tender, with a bruit in the epigastrium. Which of the following best explains why his pain follows meals?",
+        "options": [
+          {
+            "text": "A gallstone blocking the cystic duct as the gallbladder contracts",
+            "why": "Biliary colic causes right upper quadrant pain after fatty meals, lasting a few hours, with a normal-sounding abdomen between attacks. It does not explain an epigastric bruit or the steady weight loss from fear of eating in a man with widespread atherosclerosis."
+          },
+          {
+            "text": "Acid secretion eroding an ulcer in the duodenal bulb",
+            "why": "Duodenal ulcer pain is typically relieved for a while by eating and returns hours later, and patients often gain weight rather than avoid food."
+          },
+          {
+            "text": "Compression of the celiac trunk by the median arcuate ligament",
+            "why": "Median arcuate ligament syndrome can cause similar pain after meals, but it is a diagnosis of exclusion, usually in younger, thin women, with a bruit that changes with breathing. In a long-time smoker with leg claudication, atherosclerosis is by far the more likely cause."
+          },
+          {
+            "text": "Fixed arterial narrowing unable to meet the higher demand after meals",
+            "correct": true,
+            "why": "Blood flow to the gut normally rises sharply after a meal. When atherosclerosis narrows the mesenteric arteries (usually two or three of the celiac trunk, superior and inferior mesenteric arteries, because collaterals cover a single blockage), flow cannot rise, and the bowel becomes ischemic, like angina of the gut. The result is pain after meals, fear of eating and weight loss. CT angiography confirms it, and revascularization, usually with a stent, relieves symptoms and prevents a later acute thrombosis."
+          },
+          {
+            "text": "Spasm of the mesenteric arteries caused by low cardiac output",
+            "why": "Vasospasm with low cardiac output is nonocclusive mesenteric ischemia, an acute problem in critically ill patients on vasoconstrictors or after cardiac surgery, not months of pain after meals in an outpatient."
+          }
+        ],
+        "keyPoint": "Chronic mesenteric ischemia ('intestinal angina'): atherosclerotic narrowing of usually two or more mesenteric arteries, pain 15-60 minutes after meals, fear of eating and weight loss. Diagnose with CT angiography; treat with revascularization, often a stent."
+      },
+      {
+        "id": "p2-nomi",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "nonocclusive-mesenteric-ischemia",
+        "lead": "Now a patient whose arteries are open.",
+        "ask": "A 71-year-old man is in the intensive care unit 2 days after aortic valve replacement. His cardiac output is low, and he needs norepinephrine and vasopressin to hold his blood pressure. Since this morning his abdomen has become distended and his lactate has risen from 2.1 to 5.6 mmol/L. CT angiography shows open origins of the celiac trunk and superior mesenteric artery, with narrowed, irregular branches that alternate between spasm and widening. The bowel wall enhances, with no gas in the wall and no free air. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Support cardiac output and infuse papaverine into the artery",
+            "correct": true,
+            "why": "This is nonocclusive mesenteric ischemia: the arteries are open but clamped down by low cardiac output and vasoconstricting drugs. Treat the cause (support cardiac output, keep him filled, reduce vasoconstrictors where possible) and infuse a vasodilator such as papaverine through a catheter placed in the superior mesenteric artery. Laparotomy is added if peritoneal signs or signs of dead bowel appear."
+          },
+          {
+            "text": "Open superior mesenteric embolectomy with a balloon catheter",
+            "why": "There is no clot to remove. The CT shows open vessels in spasm, the typical picture of a low-flow state."
+          },
+          {
+            "text": "Raise the vasopressin dose to increase mesenteric blood pressure",
+            "why": "Vasopressin and other vasoconstrictors tighten the mesenteric arteries even more. Raising the dose would worsen the ischemia that the drugs are helping to cause.",
+            "harmful": true
+          },
+          {
+            "text": "Systemic intravenous alteplase infusion",
+            "why": "There is no clot to dissolve, and 2 days after heart surgery a clot-dissolving drug carries a high risk of major bleeding.",
+            "harmful": true
+          },
+          {
+            "text": "Aortomesenteric bypass graft",
+            "why": "A bypass carries blood around a blocked or narrowed origin. His origins are open; the problem is spasm of the smaller branches, which a bypass does not change."
+          }
+        ],
+        "keyPoint": "Nonocclusive mesenteric ischemia: open arteries in spasm from low cardiac output and vasoconstrictors (after cardiac surgery, in shock, on dialysis). Treat the low flow, limit vasoconstrictors and infuse a vasodilator such as papaverine into the superior mesenteric artery; operate if bowel has died."
+      },
+      {
+        "id": "p3-mesenteric-venous-thrombosis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "combined-oral-contraceptives",
+        "lead": "Last one: the same bowel, but the clot is on the venous side.",
+        "ask": "A 36-year-old woman who smokes and takes a combined estrogen-progestin pill has had 5 days of vague, slowly worsening pain around the umbilicus, with nausea and loose stools. Her abdomen is soft and mildly tender, without guarding or rebound. Lactate is 1.6 mmol/L. CT of the abdomen with contrast in the portal venous phase shows a clot filling the superior mesenteric vein up to where it joins the splenic vein, with thickened jejunal walls and swelling of the nearby mesentery. The bowel wall enhances, the arteries are open, and there is no gas in the bowel wall and no free air. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Laparotomy with resection of the thickened jejunum",
+            "harmful": true,
+            "why": "The jejunum is swollen but alive: it enhances, and she has no peritoneal signs. Surgery is reserved for peritonitis, perforation or bowel that has died, and even then anticoagulation continues."
+          },
+          {
+            "text": "Superior mesenteric artery embolectomy via laparotomy",
+            "why": "The arteries are open. The clot is in the vein draining the bowel, so there is nothing to remove from the artery."
+          },
+          {
+            "text": "Therapeutic heparin, stop the pill, test for clotting disorders",
+            "correct": true,
+            "why": "Mesenteric venous thrombosis comes on more slowly than arterial ischemia and is caused by clotting tendencies (estrogen, pregnancy, inherited or acquired thrombophilias, cancer), local inflammation (pancreatitis, diverticulitis) or recent abdominal surgery. Without peritonitis, anticoagulation alone is the treatment: it stops the clot from spreading and lets the vein reopen, and most patients keep their bowel. Stop the estrogen for good and look for an underlying cause, including a myeloproliferative neoplasm (JAK2 testing) and inherited thrombophilias. Oral anticoagulation continues for at least 3-6 months, longer if a lasting cause is found. A smoker over 35 should not have been on a combined pill at all; she needs a progestin-only or nonhormonal method."
+          },
+          {
+            "text": "Infusion of papaverine into the superior mesenteric artery",
+            "why": "An intra-arterial vasodilator treats nonocclusive mesenteric ischemia, in which open arteries are in spasm. It does nothing for a clot blocking venous outflow."
+          },
+          {
+            "text": "Daily aspirin, bowel rest and repeat CT in 1 week",
+            "why": "Antiplatelet drugs do not treat a venous clot. Without anticoagulation the thrombus can extend, back up blood in the bowel wall and cause infarction.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Mesenteric venous thrombosis: subacute pain in someone with a clotting tendency (estrogen, thrombophilia, cancer, pancreatitis, recent surgery). Diagnose with portal-venous-phase CT; treat with therapeutic anticoagulation, operate only for peritonitis or dead bowel, stop estrogen and look for the cause."
+      }
+    ]
+  }
+}
