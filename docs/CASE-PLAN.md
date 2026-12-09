@@ -159,7 +159,7 @@ Hair styles: short, long, bun, buzz.
 | peds-all-01 | acute-lymphoblastic-leukemia, tumor-lysis-syndrome | Pallor, bruising, bone pain; blasts; tumor lysis | Maya Lindholm, 5 F, #ffdbac, long #a0522d | planned |
 | peds-nephrotic-01 | nephrotic-syndrome, poststreptococcal-glomerulonephritis | Puffy eyes and edema; minimal change; steroids | Ethan Cruz, 4 M, #c68642, short #141414 | reviewed |
 | peds-cah-01 | congenital-adrenal-hyperplasia | Salt-wasting crisis in a 2-week-old boy | Gabriel Esposito, 2 weeks (age 0), M, #f1c27d, short #6b4a2f | reviewed |
-| peds-fb-aspiration-01 | foreign-body-aspiration | Toddler with sudden cough and one-sided wheeze; bronchoscopy | Henry Lam, 2 M, #f1c27d, short #141414 | planned |
+| peds-fb-aspiration-01 | foreign-body-aspiration | Toddler with sudden cough and one-sided wheeze; bronchoscopy | Henry Lam, 2 M, #f1c27d, short #141414 | reviewed |
 | peds-nat-01 | child-physical-abuse, child-abuse-reporting | Infant fracture with a story that doesn't fit; skeletal survey; reporting | Jayden Miller, 7 months (age 0), M, #ffdbac, short #6b4a2f | planned |
 | peds-biliary-atresia-01 | biliary-atresia, physiologic-neonatal-jaundice | Jaundice past 2 weeks with pale stools; direct bilirubin | Aaliyah Davis, 5 weeks (age 0), F, #5c3a21, short #141414 | planned |
 
