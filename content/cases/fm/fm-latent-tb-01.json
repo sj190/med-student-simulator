@@ -1,0 +1,545 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-latent-tb-01",
+  "status": "draft",
+  "title": "Positive tuberculin skin test at a pre-employment screening",
+  "rotation": "fm",
+  "guideline": "NTCA/CDC guidelines for the treatment of latent tuberculosis infection (2020); ATS/IDSA/CDC clinical practice guideline on the diagnosis of tuberculosis (2017)",
+  "topics": [
+    {
+      "topicId": "latent-tuberculosis",
+      "name": "Tuberculin skin test cutoffs (5, 10 and 15 mm); BCG does not change the reading; IGRA preferred after BCG",
+      "level": "step2"
+    },
+    {
+      "topicId": "latent-tuberculosis",
+      "name": "Positive TB test: exclude active disease with symptoms and chest X-ray; sputum only if symptoms or an abnormal film",
+      "level": "step2"
+    },
+    {
+      "topicId": "latent-tuberculosis",
+      "name": "Latent TB treatment: short rifamycin regimens (3HP, 4R, 3HR) preferred; rifamycins make hormonal contraception unreliable; latent TB is not contagious",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Primary vs reactivation TB; calcified Ghon (Ranke) complex as a sign of old infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Rifampin mechanism: inhibits DNA-dependent RNA polymerase (rpoB); never used alone for active disease",
+      "level": "step1"
+    },
+    {
+      "topicId": "drug-induced-liver-injury",
+      "name": "Hepatitis during latent TB treatment: stop if ALT over 3 times normal with symptoms or over 5 times without",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytochrome-p450-drug-interactions",
+      "name": "Rifamycins induce CYP3A4: combined hormonal contraception fails, so a non-hormonal method is needed",
+      "level": "step2"
+    },
+    {
+      "topicId": "sarcoidosis",
+      "name": "Sarcoidosis as a lookalike: bilateral non-calcified hilar nodes, often with a negative skin test (anergy)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypersensitivity-reactions",
+      "name": "Tuberculin reaction is type IV (delayed, T cell-mediated) hypersensitivity; causes of false-negative tests",
+      "level": "step1"
+    },
+    {
+      "topicId": "isoniazid-toxicity",
+      "name": "Isoniazid peripheral neuropathy from pyridoxine depletion; who needs vitamin B6",
+      "level": "step1"
+    },
+    {
+      "topicId": "antibiotic-resistance-mechanisms",
+      "name": "Isoniazid is a prodrug activated by KatG; katG and inhA mutations cause resistance",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Lan Pham",
+    "age": 37,
+    "sex": "F",
+    "weightKg": 58,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hello. The clinic that hired me says my skin test came back positive. I had the BCG vaccine as a baby, so I think that is the reason. I start work in two weeks.",
+    "afterEncounter": "Thank you for explaining it all. I feel better knowing I can't pass anything to the children at work."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 0",
+    "text": [
+      "A 37-year-old woman comes to the family medicine clinic after a pre-employment tuberculin skin test. She recently finished a medical assistant certificate and has accepted a job at a pediatric clinic. The employer's occupational health nurse placed the test on her left forearm and read it 2 days later as positive, then asked her to see her own physician before she starts work in 2 weeks.",
+      "She grew up in southern Vietnam and moved to the United States 3 years ago with her husband and two daughters, now 9 and 12. She received the BCG vaccine as a newborn. When she was about 15, an uncle who lived with the family was treated for tuberculosis for several months. A chest X-ray for her immigration medical exam was reported as showing no active tuberculosis. She has never had a tuberculin skin test before.",
+      "She feels well. She has no cough, fever, night sweats, weight loss or loss of appetite. She takes a combined estrogen-progestin pill for contraception and no other medicines. She does not drink alcohol, smoke or use other drugs."
+    ],
+    "exam": {
+      "general": "Well-appearing woman in no distress.",
+      "skin": "Left volar forearm: a firm, raised area of induration measuring 13 mm across, with fainter surrounding redness about 25 mm across. A small round flat scar over the left upper arm from her BCG vaccine.",
+      "heent": "Normal oropharynx.",
+      "lymph": "No cervical, supraclavicular or axillary lymphadenopathy.",
+      "pulm": "Clear to auscultation on both sides.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "abdomen": "Soft, not tender. No hepatosplenomegaly."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 72,
+      "bp": "116/74",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 58
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-tst-reading",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "latent-tuberculosis",
+      "ask": "She asks whether the result is simply from her childhood BCG vaccine. Which of the following is the most accurate interpretation of her skin test?",
+      "options": [
+        {
+          "text": "Negative, because 15 mm of induration is needed in her",
+          "why": "The 15-mm cutoff is for people with no risk factor for tuberculosis. She has two risk factors that lower her cutoff to 10 mm: she came from a high-burden country within the last 5 years, and she will work in health care."
+        },
+        {
+          "text": "Uninterpretable, because her BCG vaccine makes any reaction unreliable",
+          "why": "BCG can cause a reaction, but that effect fades over the years, and a vaccine given at birth rarely explains 10 mm or more of induration in an adult. US guidance is to read the test the same way whether or not the person had BCG."
+        },
+        {
+          "text": "Positive, because 10 mm or more of induration is positive in her",
+          "correct": true,
+          "why": "The reading is the diameter of induration (the firm swelling), measured across the forearm at 48-72 hours. Her cutoff is 10 mm: she immigrated from a high-burden country within the last 5 years and is starting a health-care job. 13 mm is positive, and a prior BCG vaccine does not change that. For people who had BCG, an interferon-gamma release assay (IGRA) is the preferred first test because BCG does not affect it and it needs only one visit, but a positive skin test in someone with her risk factors does not need a blood test to confirm it."
+        },
+        {
+          "text": "Positive, because the redness around the site is wider than 15 mm",
+          "why": "Redness is not measured. Only induration counts. Reading redness instead of induration is a common cause of false-positive results."
+        },
+        {
+          "text": "Positive, but caused by her BCG vaccine rather than by infection",
+          "why": "BCG given in infancy rarely causes a reaction this large decades later, and she has strong reasons to have been infected: years in a high-burden country and an uncle at home with tuberculosis. A positive test after BCG is treated as true infection."
+        }
+      ],
+      "keyPoint": "Skin test cutoffs (induration, not redness): 5 mm or more for HIV, immunosuppression, recent close contacts and fibrotic chest films; 10 mm or more for recent immigrants from high-burden countries, health-care workers, injection drug use, diabetes, kidney failure and children under 4; 15 mm or more for everyone else. BCG does not change the reading; IGRA is preferred in people who had BCG.",
+      "reveal": {
+        "text": [
+          "You explain that her test shows she has been infected with tuberculosis at some point, most likely years ago. She is surprised but calm. You review her symptoms again in detail, and she has none."
+        ]
+      }
+    },
+    {
+      "id": "q2-exclude-active",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "latent-tuberculosis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Sputum acid-fast smears, NAAT and culture on 3 samples",
+          "why": "Sputum testing is for people with symptoms of tuberculosis or a chest film that suggests it. She has no symptoms and has not had imaging yet."
+        },
+        {
+          "text": "Weekly isoniazid and rifapentine for 12 weeks, started today",
+          "why": "Latent TB treatment uses one or two drugs, which is not enough for active disease. Starting it before active TB is excluded risks undertreating active disease and selecting resistant bacteria.",
+          "harmful": true
+        },
+        {
+          "text": "A second tuberculin skin test placed in 1-3 weeks",
+          "why": "Two-step testing is used at baseline for people whose first test is negative, to catch a boosted reaction. Her first test is already positive; repeating it adds nothing."
+        },
+        {
+          "text": "CT scan of the chest with contrast",
+          "why": "CT is more sensitive but is not the screening test. It is used when the plain film is unclear or extrapulmonary or subtle disease is suspected."
+        },
+        {
+          "text": "Posteroanterior chest X-ray",
+          "correct": true,
+          "why": "Every positive TB test (skin test or IGRA) is followed by a symptom review and a chest X-ray to exclude active disease before latent infection is diagnosed or treated. If she had symptoms or the film showed infiltrates, cavities or upper-lobe scarring, sputum would be collected next."
+        }
+      ],
+      "keyPoint": "Positive skin test or IGRA: ask about symptoms and get a chest X-ray. Sputum smears, NAAT and culture only if there are symptoms or the film is abnormal. Never start latent TB treatment before active disease is excluded.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "The chest X-ray is back. Because everyone with tuberculosis infection should be tested for HIV, and because she was born in a country where hepatitis B is common, those tests were sent too, with a pregnancy test. Baseline liver tests were added because she is over 35, an age at which many clinicians check them before latent TB treatment."
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "A 6 mm densely calcified nodule in the periphery of the right lower lobe, with a calcified right hilar lymph node. The upper lobes are clear. No infiltrate, cavity, fibrotic scarring, pleural effusion or enlarged non-calcified nodes."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "tp": 7.2,
+              "alb": 4.3,
+              "ast": 21,
+              "alt": 18,
+              "alp": 74,
+              "tbili": 0.5,
+              "dbili": 0.1
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 13.1,
+              "hct": 39,
+              "mcv": 88,
+              "plt": 242
+            }
+          },
+          {
+            "title": "Infection screening",
+            "values": {
+              "hiv": "Nonreactive",
+              "hbsag": "Negative",
+              "anti-hbc": "Negative",
+              "anti-hbs": "Positive (vaccinated)",
+              "hcv-ab": "Negative"
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "latent-tuberculosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Primary pulmonary tuberculosis",
+          "why": "Active primary disease shows a non-calcified lower or middle lobe infiltrate with enlarged hilar nodes, usually with fever or cough. Her lesions are densely calcified, which takes years, and she has no symptoms."
+        },
+        {
+          "text": "Latent tuberculosis infection",
+          "correct": true,
+          "why": "Latent infection is a positive skin test or IGRA with no symptoms and no sign of active disease on the chest film. Her calcified nodule and hilar node are a healed primary infection (a Ghon complex that has calcified, called a Ranke complex). Calcification shows the body walled the bacteria off, not that they are gone: live bacilli can persist and reactivate later, so she still benefits from treatment. Purely calcified lesions do not need sputum testing; upper-lobe fibrotic scarring would."
+        },
+        {
+          "text": "Reactivation pulmonary tuberculosis",
+          "why": "Reactivation affects the apical and posterior upper lobes, often with cavities, and causes cough, night sweats and weight loss. Her upper lobes are clear and she feels well."
+        },
+        {
+          "text": "Healed histoplasmosis",
+          "why": "Healed histoplasmosis also leaves calcified lung nodules and hilar nodes that can look the same on a film, mostly in people from the Ohio and Mississippi River valleys. But a positive skin test plus years in a high-burden country and a household TB contact point to tuberculosis infection. Note that calcification does not mean the TB bacteria are dead: without treatment, latent infection carries about a 5-10% lifetime risk of active disease."
+        },
+        {
+          "text": "Sarcoidosis",
+          "why": "Sarcoidosis typically causes bilateral, non-calcified hilar lymph node enlargement, often with a negative skin test because cell-mediated immunity is depressed. She has a single calcified node and a strongly positive test."
+        }
+      ],
+      "keyPoint": "Latent TB = positive skin test or IGRA + no symptoms + chest X-ray without active disease. A calcified Ghon (Ranke) complex is a healed primary infection and does not exclude live bacilli; treat the latent infection.",
+      "reveal": {
+        "text": [
+          "Ms. Pham asks whether she could give tuberculosis to the children at her new job or to her daughters. You explain that latent infection is not contagious: she has no active disease in her lungs and cannot spread it. The occupational health nurse confirms she can start work on schedule. Unlike active tuberculosis, latent infection does not have to be reported to the health department in many states.",
+          "Her daughters were also born in Vietnam, so you suggest their pediatrician test them for their own sake, not because of her. She wants to treat the infection and asks which medicine is best."
+        ]
+      }
+    },
+    {
+      "id": "q4-regimen",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "latent-tuberculosis",
+      "ask": "Which of the following is the most appropriate treatment for her latent infection?",
+      "options": [
+        {
+          "text": "Daily isoniazid for 9 months",
+          "why": "Isoniazid alone for 6-9 months still works and is an alternative, but it is no longer preferred: fewer people finish it, and it causes more hepatitis than the short rifamycin-based regimens."
+        },
+        {
+          "text": "Daily rifampin with pyrazinamide for 2 months",
+          "why": "This short regimen was abandoned because it caused severe and sometimes fatal liver injury. It is not recommended for latent infection.",
+          "harmful": true
+        },
+        {
+          "text": "Four-drug therapy with isoniazid, rifampin, pyrazinamide and ethambutol",
+          "why": "This is the starting regimen for active tuberculosis. She has no active disease, and four drugs add toxicity with no benefit for latent infection."
+        },
+        {
+          "text": "Weekly isoniazid with rifapentine for 12 doses",
+          "correct": true,
+          "why": "Short rifamycin-based regimens are preferred for latent infection: 12 once-weekly doses of isoniazid plus rifapentine (3HP), 4 months of daily rifampin (4R), or 3 months of daily isoniazid plus rifampin (3HR). They work as well as isoniazid alone, cause less hepatitis, and far more people finish them. She is not pregnant, her HIV test is negative, and she takes no drug that rules out a rifamycin. Rifamycins induce liver enzymes (CYP3A4) and make her combined pill unreliable, so she needs a non-hormonal method while on treatment."
+        },
+        {
+          "text": "No treatment, with a chest X-ray every year",
+          "why": "Yearly films detect disease after it has developed; they do not prevent it. She is young, healthy and will work with children, and treatment is strongly recommended."
+        }
+      ],
+      "keyPoint": "Latent TB: preferred regimens are 3HP (weekly isoniazid + rifapentine, 12 doses), 4R (daily rifampin, 4 months) or 3HR (daily isoniazid + rifampin, 3 months); 6-9 months of isoniazid is the alternative. Rifamycins induce CYP3A4: switch hormonal contraception to a non-hormonal method.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 5",
+        "text": [
+          "She started 3HP: isoniazid 900 mg and rifapentine 900 mg once a week, taken at home with a weekly video check-in. She was told her urine, sweat and tears would turn orange-red for a day or so after each dose, that soft contact lenses can stain, and that her pill would not protect her while she took rifapentine; she used condoms until a copper IUD was placed the following week. She was warned that 3HP can cause a flu-like reaction (fever, aches, dizziness) a few hours after a dose, which needs a call before the next dose. She was also told to stop the pills and call if she developed nausea, vomiting, belly pain, dark urine or yellow eyes.",
+          "She started her job on schedule. She has now taken 5 doses. She calls because for 3 days she has felt tired, nauseated and has had little appetite and a dull ache under her right ribs. Her urine has been dark brown, not the orange she saw after the first doses. She comes in the same day."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 84
+        },
+        "exam": {
+          "general": "Tired but alert, no distress.",
+          "heent": "No scleral icterus.",
+          "abdomen": "Mild tenderness in the right upper quadrant. Liver edge palpable 1 cm below the costal margin. No ascites.",
+          "neuro": "Alert and oriented. No asterixis."
+        },
+        "labs": [
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "tp": 7,
+              "alb": 4.1,
+              "ast": 205,
+              "alt": 246,
+              "alp": 124,
+              "tbili": 1.6,
+              "dbili": 0.6
+            }
+          },
+          {
+            "title": "Viral hepatitis",
+            "values": {
+              "hav-igm": "Negative",
+              "hbsag": "Negative",
+              "hcv-ab": "Negative"
+            }
+          }
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-hepatitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "drug-induced-liver-injury",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop both isoniazid and rifapentine now",
+          "correct": true,
+          "why": "Her ALT of 246 is more than 3 times the upper limit of normal (56) and she has symptoms of hepatitis, which meets the threshold to stop treatment. Without symptoms the threshold is 5 times normal. Both drugs are stopped, because either can injure the liver, and liver tests are repeated until they return to normal. Her viral hepatitis tests are negative, so the drugs are the likely cause. Continuing a drug after symptomatic hepatitis appears can lead to liver failure."
+        },
+        {
+          "text": "Continue treatment and repeat liver tests in 2 weeks",
+          "why": "Watchful waiting is for mild, symptom-free rises. With symptoms and an ALT over 3 times normal, continuing risks severe liver injury.",
+          "harmful": true
+        },
+        {
+          "text": "Add N-acetylcysteine and continue both drugs",
+          "why": "N-acetylcysteine is the antidote for acetaminophen poisoning, where it restores glutathione. It does not protect against isoniazid or rifamycin hepatitis, and the drugs causing the injury would keep being given."
+        },
+        {
+          "text": "Stop rifapentine and continue isoniazid alone",
+          "why": "Isoniazid is the more common cause of liver injury in latent TB treatment, so continuing it alone is the wrong choice. Both drugs are stopped until the liver recovers.",
+          "harmful": true
+        },
+        {
+          "text": "Switch to four-drug therapy for active tuberculosis",
+          "why": "Nothing suggests active tuberculosis, and three of the four drugs (isoniazid, rifampin, pyrazinamide) are themselves toxic to the liver."
+        }
+      ],
+      "keyPoint": "During latent TB treatment, stop all drugs if ALT is more than 3 times normal with symptoms of hepatitis, or more than 5 times normal without symptoms. Teach every patient to stop and call if nausea, abdominal pain, dark urine or jaundice appear.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 8",
+        "text": [
+          "Both drugs were stopped. Her nausea and fatigue resolved within a week and her urine is normal in color. The health department TB clinic reviews her course. Because isoniazid is the more likely cause, they plan to restart treatment with rifampin alone, 600 mg daily for 4 months, with liver tests every month, because rifamycins can also injure the liver. She keeps her copper IUD, since rifampin also makes hormonal contraception unreliable."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 70
+        },
+        "exam": {
+          "general": "Well-appearing.",
+          "abdomen": "Soft, not tender. Liver edge not palpable."
+        },
+        "labs": [
+          {
+            "title": "Hepatic function panel",
+            "values": {
+              "tp": 7.1,
+              "alb": 4.2,
+              "ast": 31,
+              "alt": 44,
+              "alp": 86,
+              "tbili": 0.7,
+              "dbili": 0.2
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-rifampin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Rifampin will be used alone for her latent infection, but it is never used alone for active tuberculosis because resistance develops quickly. Which of the following is the mechanism of action of rifampin?",
+      "options": [
+        {
+          "text": "Inhibition of mycolic acid synthesis in the cell wall",
+          "why": "This is isoniazid, which blocks the synthesis of mycolic acids, the long waxy lipids of the mycobacterial cell wall."
+        },
+        {
+          "text": "Inhibition of arabinosyl transferase in the cell wall",
+          "why": "This is ethambutol, which blocks arabinogalactan synthesis. Its main toxicity is optic neuritis with red-green color loss."
+        },
+        {
+          "text": "Inhibition of bacterial DNA-dependent RNA polymerase",
+          "correct": true,
+          "why": "Rifampin binds the beta subunit of bacterial DNA-dependent RNA polymerase and blocks transcription (mRNA synthesis). A single mutation in the rpoB gene, which codes for that subunit, makes the bacteria resistant, so in the large bacterial load of active disease it is always combined with other drugs. In latent infection there are very few bacilli, so rifampin alone works. Rifapentine and rifabutin act the same way."
+        },
+        {
+          "text": "Inhibition of bacterial DNA gyrase",
+          "why": "This is the fluoroquinolones (levofloxacin, moxifloxacin), which are second-line TB drugs used for resistant disease."
+        },
+        {
+          "text": "Binding to the 30S ribosomal subunit",
+          "why": "This is the aminoglycosides, such as streptomycin and amikacin, which block protein synthesis. They are reserved for resistant tuberculosis."
+        }
+      ],
+      "keyPoint": "Rifampin inhibits DNA-dependent RNA polymerase (rpoB mutations cause resistance); it induces CYP enzymes and colors body fluids orange. Isoniazid blocks mycolic acid synthesis, ethambutol blocks arabinosyl transferase, and pyrazinamide works in acidic environments.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 6",
+        "text": [
+          "Ms. Pham completed 4 months of daily rifampin. Her urine turned orange as expected, and her monthly liver tests stayed normal. She has been working at the pediatric clinic since the end of her screening.",
+          "She will not need repeat skin tests or IGRAs; they usually stay positive for life. Instead, occupational health will ask her about symptoms once a year, and she knows to come in for a cough lasting more than a few weeks, night sweats or weight loss. Her daughters' IGRAs were both negative."
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Pham to Dr. Hale: the positive skin test at her work screening read correctly despite her BCG, the chest X-ray that excluded active disease, the 3HP course stopped for hepatitis, and the rifampin course she completed.",
+    "questions": [
+      {
+        "id": "p1-type-iv",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hypersensitivity-reactions",
+        "lead": "Start with the skin test itself.",
+        "ask": "The firm swelling at her test site appeared over 2 days. Which of the following is mainly responsible for it?",
+        "options": [
+          {
+            "text": "Preformed IgE on mast cells releasing histamine",
+            "why": "That is type I (immediate) hypersensitivity, which causes a wheal within minutes, not induration after 2 days."
+          },
+          {
+            "text": "IgG antibodies binding antigens fixed on cell surfaces",
+            "why": "That is type II hypersensitivity, as in autoimmune hemolytic anemia or Goodpasture syndrome. Antibodies are not needed for the tuberculin reaction."
+          },
+          {
+            "text": "Antigen-antibody complexes deposited in small vessels",
+            "why": "That is type III hypersensitivity. A local version (the Arthus reaction) peaks in 4-12 hours with bleeding and necrosis, not firm induration at 48-72 hours."
+          },
+          {
+            "text": "Memory Th1 cells releasing interferon-gamma",
+            "correct": true,
+            "why": "The tuberculin reaction is type IV (delayed-type) hypersensitivity. Memory CD4 Th1 cells from the earlier infection recognize the injected mycobacterial proteins, release interferon-gamma and other cytokines, and draw in macrophages and more T cells. That takes 48-72 hours and produces induration. Anything that weakens T-cell immunity can give a false negative: HIV, steroids or other immunosuppressants, sarcoidosis, severe illness or malnutrition, recent live-virus vaccines, and infection less than 8-10 weeks old."
+          },
+          {
+            "text": "Complement activated directly by the injected tuberculin",
+            "why": "Tuberculin does not activate complement on its own. The reaction needs prior sensitization of T cells, which is why only infected or vaccinated people react."
+          }
+        ],
+        "keyPoint": "Tuberculin skin test = type IV hypersensitivity (memory Th1 cells, interferon-gamma, macrophages), read at 48-72 hours. False negatives come from weak T-cell immunity (HIV, steroids, sarcoidosis, malnutrition) or very recent infection."
+      },
+      {
+        "id": "p2-inh-neuropathy",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "isoniazid-toxicity",
+        "lead": "Her course was cut short by isoniazid. Here is another side effect of it.",
+        "ask": "A 56-year-old man with type 2 diabetes who drinks 6 beers a day and takes methadone for opioid use disorder (a rifamycin would lower his methadone levels and cause withdrawal) began 9 months of daily isoniazid alone for latent tuberculosis. Ten weeks later he has burning pain and numbness in both feet. His liver tests are normal. Which of the following, given from the start, would most likely have prevented this?",
+        "options": [
+          {
+            "text": "Pyridoxine",
+            "correct": true,
+            "why": "Isoniazid binds pyridoxine (vitamin B6) and increases its loss in the urine. The resulting B6 deficiency damages peripheral nerves and causes a symmetric, mainly sensory neuropathy that starts in the feet. B6 deficiency can also cause a sideroblastic anemia, because heme synthesis needs it. (In overdose, isoniazid blocks the B6-dependent enzyme that makes GABA, which is why its seizures respond to pyridoxine.) Give pyridoxine with isoniazid to people at risk: diabetes, alcohol use, malnutrition, HIV, kidney failure, pregnancy and breastfeeding. Slow acetylators have higher isoniazid levels and more toxicity."
+          },
+          {
+            "text": "Thiamine",
+            "why": "Thiamine (vitamin B1) deficiency from alcohol causes dry beriberi and Wernicke encephalopathy. It is worth giving to someone who drinks heavily, but isoniazid does not deplete it."
+          },
+          {
+            "text": "Cyanocobalamin",
+            "why": "Vitamin B12 deficiency causes neuropathy with posterior column loss and a macrocytic anemia. Isoniazid does not cause it."
+          },
+          {
+            "text": "Folic acid",
+            "why": "Folate deficiency causes a macrocytic anemia without neuropathy. It comes from poor diet, alcohol and antifolate drugs, not isoniazid."
+          },
+          {
+            "text": "Riboflavin",
+            "why": "Riboflavin (vitamin B2) deficiency causes cracked lips, angular cheilitis and a sore tongue, not a drug-induced neuropathy."
+          }
+        ],
+        "keyPoint": "Isoniazid depletes pyridoxine (B6): peripheral neuropathy and sideroblastic anemia. Give B6 with isoniazid to people with diabetes, alcohol use, malnutrition, HIV, kidney failure, pregnancy or breastfeeding. Other isoniazid effects: hepatitis, drug-induced lupus, CYP inhibition, and seizures in overdose (treated with pyridoxine)."
+      },
+      {
+        "id": "p3-katg",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antibiotic-resistance-mechanisms",
+        "lead": "Last one, on resistance.",
+        "ask": "Isoniazid is a prodrug that must be activated by an enzyme inside the bacterium. A mutation in the gene for which of the following enzymes most often causes high-level isoniazid resistance?",
+        "options": [
+          {
+            "text": "The beta subunit of RNA polymerase",
+            "why": "Mutations in rpoB, which codes for this subunit, cause rifampin resistance."
+          },
+          {
+            "text": "Arabinosyl transferase",
+            "why": "Mutations in the embB gene for this enzyme cause ethambutol resistance."
+          },
+          {
+            "text": "Pyrazinamidase",
+            "why": "Pyrazinamide is also a prodrug; mutations in pncA, which codes for pyrazinamidase, stop its activation and cause pyrazinamide resistance."
+          },
+          {
+            "text": "DNA gyrase",
+            "why": "Mutations in gyrA cause fluoroquinolone resistance."
+          },
+          {
+            "text": "Catalase-peroxidase",
+            "correct": true,
+            "why": "The mycobacterial catalase-peroxidase (KatG) converts isoniazid into its active form, which then blocks InhA, an enzyme needed to build mycolic acids. Mutations in katG stop activation and cause high-level resistance; mutations in the inhA gene or its promoter cause lower-level resistance (and cross-resistance to ethionamide)."
+          }
+        ],
+        "keyPoint": "Isoniazid is activated by bacterial catalase-peroxidase (KatG) and inhibits mycolic acid synthesis (InhA). Resistance: katG (high level) or inhA mutations. Rifampin resistance: rpoB. Pyrazinamide: pncA. Ethambutol: embB."
+      }
+    ]
+  }
+}

@@ -1318,6 +1318,14 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(41, 17, 3, 1, t.skinShade);
     rect(48, 17, 3, 1, t.skinShade);
   }
+  if (f.has('mydriasis') && !f.has('drowsy') && !f.has('endotracheal-tube') && !f.has('flat-affect') && !f.has('ptosis')) {
+    // dilated pupils: the dark centre fills most of each eye, with a small catchlight
+    for (const x of [41, 48]) {
+      rect(x, 18, 3, 2, t.eyeWhite);
+      rect(x + 1, 18, 2, 2, OUT);
+      px(x + 1, 18, '#3a4250');
+    }
+  }
   if (f.has('periorbital-edema')) {
     // puffy upper lids and bags under both eyes
     const lid = f.has('proptosis') ? 16 : 17;
