@@ -595,6 +595,21 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   if (f.has('flank-bruise')) paintFlankBruise(p, t);
   if (f.has('chest-dressing')) paintChestDressing(p, t);
+  if (f.has('ecg-leads')) {
+    // telemetry: electrode pads peeking out at the neckline, wires running to a small transmitter in the gown pocket
+    rect(42, 34, 2, 2, WHITE);
+    rect(48, 34, 2, 2, WHITE);
+    px(43, 35, '#5a5a5a');
+    px(48, 35, '#5a5a5a');
+    p.line([[43, 36], [47, 40], [51, 45]], '#f2f2f2');
+    p.line([[48, 36], [51, 40], [53, 45]], '#c8423e');
+    p.line([[46, 37], [49, 41], [52, 45]], '#3f8a52');
+    rect(50, 45, 7, 7, '#f4f4f4'); // transmitter
+    rect(50, 51, 7, 1, '#9aa7b1');
+    rect(56, 45, 1, 7, '#c4ccd2');
+    rect(51, 46, 4, 2, '#2f6fb3'); // small screen
+    px(54, 49, '#4f9a5a'); // status light
+  }
   if (f.has('sternotomy-dressing')) {
     // long narrow dressing down the middle of the chest, showing in a V where the gown is opened
     rect(43, 33, 6, 12, t.skin);
