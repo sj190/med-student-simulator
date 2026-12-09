@@ -595,6 +595,16 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('unkempt')) paintUnevenGown(p);
   if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
   if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
+  if (f.has('rlq-dressing')) {
+    // small square dressing low on the patient's right belly (viewer's left), over a kidney graft or appendix site
+    rect(35, 56, 9, 1, GOWN_DARK); // gown edge lifted
+    rect(36, 57, 8, 4, t.skin);
+    rect(37, 57, 5, 3, WHITE);
+    rect(37, 59, 5, 1, GAUZE_SHADE);
+    rect(36, 57, 1, 2, TAPE);
+    rect(42, 57, 1, 2, TAPE);
+    rect(36, 61, 8, 1, t.skinShade);
+  }
   if (f.has('gastrostomy-tube')) {
     // feeding tube out of the upper belly on the patient's left: round skin disc, tube with a capped end
     rect(49, 52, 8, 5, t.skin);
