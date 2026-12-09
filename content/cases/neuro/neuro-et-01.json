@@ -1,0 +1,521 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-et-01",
+  "status": "draft",
+  "title": "Essential tremor in a loan officer who can no longer sign his name",
+  "rotation": "neuro",
+  "guideline": "International Parkinson and Movement Disorder Society evidence-based review of treatments for essential tremor (2019), AAN evidence-based guideline update on the treatment of essential tremor (2011), and the MDS consensus statement on the classification of tremors (2018)",
+  "topics": [
+    {
+      "topicId": "essential-tremor",
+      "name": "Tremor types (rest, postural/action, intention) and the diagnosis of essential tremor",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-tremor",
+      "name": "Work-up of a new action tremor: clinical diagnosis, TSH and a medication review; no imaging when the picture is typical",
+      "level": "step2"
+    },
+    {
+      "topicId": "essential-tremor",
+      "name": "Treatment ladder: propranolol or primidone, then second-line drugs, botulinum toxin for head/voice, VIM thalamic DBS or focused ultrasound",
+      "level": "step2"
+    },
+    {
+      "topicId": "parkinson-disease",
+      "name": "Essential tremor vs Parkinson disease: rest tremor, bradykinesia, rigidity, micrographia",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-blockers",
+      "name": "Propranolol: nonselective beta-blocker; contraindications and dose-limiting bradycardia",
+      "level": "step1"
+    },
+    {
+      "topicId": "barbiturates",
+      "name": "Primidone is converted to phenobarbital and PEMA; barbiturates prolong GABA-A chloride channel opening",
+      "level": "step1"
+    },
+    {
+      "topicId": "cytochrome-p450-drug-interactions",
+      "name": "Phenobarbital (from primidone) induces hepatic CYP450 enzymes and lowers warfarin levels",
+      "level": "step1"
+    },
+    {
+      "topicId": "wilson-disease",
+      "name": "Wilson disease in a young person with tremor: ceruloplasmin, 24-hour urine copper, slit-lamp exam; chelation and zinc",
+      "level": "step2"
+    },
+    {
+      "topicId": "cerebellum",
+      "name": "Cerebellar intention tremor and dysmetria localize to the same-side cerebellar hemisphere",
+      "level": "step1"
+    },
+    {
+      "topicId": "valproate-adverse-effects",
+      "name": "Drug-induced tremor: valproate (with weight gain and hair loss), lithium, beta-agonists, SSRIs, caffeine",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Neil Corrigan",
+    "age": 46,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Thanks for seeing me. My hands shake every time I sign something, and I sign papers all day.",
+    "afterEncounter": "It helps to know what this is and that there is a plan for it."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 46-year-old loan officer at a credit union is referred to the neurology clinic by his primary care physician. For about 4 years both of his hands have shaken whenever he uses them: signing loan documents in front of clients, fastening the buttons on his shirt cuffs, lifting a mug of coffee. He now holds his mug with both hands. Last month, at his son's graduation dinner, he spilled his drink trying to raise it for a toast. The shaking stops when his hands rest in his lap.",
+      "The tremor is worse when he is nervous, when a client watches him sign, and after his third cup of coffee of the morning. A bottle of beer with dinner calms it for about an hour. His late father, a dairy farmer, had shaky hands from his 40s, and his older sister has the same problem.",
+      "He has not noticed slowness, stiffness, falls, a softer voice, loss of smell, constipation or acting out his dreams. He has no palpitations, weight loss, heat intolerance or sweating. He takes no regular medicines and uses ibuprofen a few times a year. He drinks 2 or 3 beers a week, never in the morning, and has never smoked. He has no asthma, heart disease or diabetes."
+    ],
+    "exam": {
+      "general": "Calm, well-appearing man. Holds his hands clasped together while giving the history.",
+      "heent": "No eyelid lag or stare. Thyroid not enlarged, no nodules.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "skin": "Warm and dry. No sweating.",
+      "neuro": "With both arms held straight out in front, a fine, fast tremor of both hands, slightly larger on the right. The tremor continues during finger-to-nose testing but he reaches the target without overshooting. No tremor with the hands resting in his lap, even while counting backward. Normal tone with no cogwheeling. Finger tapping is fast with full amplitude and no slowing over time. Handwriting is large and shaky. A spiral drawn with the right hand is of normal size, with jagged lines along a single consistent direction. No abnormal postures of the hands or neck. No head or voice tremor. Gait, arm swing and tandem walking are normal. Strength, reflexes and sensation are normal.",
+      "mental": "Alert, oriented, fluent speech, normal mood."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "128/80",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 84
+    },
+    "findings": [
+      "tremor"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "essential-tremor",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Parkinson disease",
+          "why": "Parkinson disease causes a rest tremor (slow, 4-6 Hz, pill-rolling) that usually starts in one hand and eases when the hand moves. It comes with bradykinesia (taps that get slower and smaller), rigidity and small, cramped handwriting (micrographia). His tremor appears only with action, tone and tapping are normal, and his writing is large."
+        },
+        {
+          "text": "Essential tremor",
+          "correct": true,
+          "why": "Essential tremor is a bilateral action tremor of the hands: it appears when the arms are held up against gravity (postural) and during movement (kinetic), and is absent at rest. It builds slowly over years, often runs in families in an autosomal dominant pattern (his father and sister), eases for a while after a small amount of alcohol, and worsens with stress and caffeine. The rest of the neurologic exam is normal. Over time it can spread to the head (a 'yes-yes' or 'no-no' tremor) and the voice."
+        },
+        {
+          "text": "Enhanced physiologic tremor",
+          "why": "Everyone has a fine physiologic tremor. It becomes visible with a reversible cause: hyperthyroidism, caffeine, anxiety, low blood sugar, withdrawal from alcohol or benzodiazepines, or drugs such as beta-agonists, lithium, valproate and SSRIs. It looks like essential tremor but is usually recent and has a trigger. A 4-year course, a strong family history and relief with alcohol point to essential tremor, though a TSH is still worth checking."
+        },
+        {
+          "text": "Cerebellar intention tremor",
+          "why": "A cerebellar tremor is slow and grows larger as the hand nears a target, with overshoot (dysmetria), clumsy rapid alternating movements, an unsteady wide-based gait and often nystagmus. It comes from a lesion of the cerebellum or its outflow (multiple sclerosis, stroke, alcohol). He reaches the target accurately and walks normally."
+        },
+        {
+          "text": "Dystonic tremor",
+          "why": "Dystonic tremor is irregular and jerky and occurs in a body part with dystonia, such as a twisting neck in cervical dystonia or a cramping hand in writer's cramp. A light touch (a 'sensory trick') often eases it. He has no abnormal postures."
+        }
+      ],
+      "keyPoint": "Classify tremor by when it appears: at rest (Parkinson disease), with posture and action (essential or enhanced physiologic tremor), or growing toward a target (cerebellar). Essential tremor = bilateral action tremor of the arms for at least 3 years, no other neurologic signs; often a family history and better with alcohol.",
+      "reveal": {
+        "text": [
+          "The attending agrees that the history and exam fit essential tremor and asks you what, if anything, should be ordered before treatment is discussed."
+        ]
+      }
+    },
+    {
+      "id": "q2-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "essential-tremor",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain with gadolinium",
+          "why": "Imaging is needed when the exam shows something besides tremor: weakness, ataxia, sudden onset, or a one-sided cerebellar or other focal sign. In essential tremor with an otherwise normal exam the MRI would be normal, and it would not change his care."
+        },
+        {
+          "text": "Dopamine transporter SPECT scan",
+          "why": "This scan shows loss of dopamine nerve terminals in the striatum. It is reserved for cases where Parkinson disease cannot be told apart from essential tremor at the bedside. His tremor has no rest component, and he has no bradykinesia or rigidity, so the answer is already clear."
+        },
+        {
+          "text": "Serum ceruloplasmin",
+          "why": "Wilson disease is checked in children and young adults (generally under about 40, and up to the mid-50s if other features fit) with an unexplained tremor or other movement disorder, liver disease or psychiatric change. He is 46, has a slowly progressive tremor inherited in a dominant pattern, and has no liver, speech or psychiatric problems."
+        },
+        {
+          "text": "Serum TSH",
+          "correct": true,
+          "why": "Essential tremor is a clinical diagnosis, so the work-up is short: a TSH to exclude hyperthyroidism, which makes physiologic tremor larger, and a review of medicines and substances that cause tremor (beta-agonists, lithium, valproate, SSRIs, stimulants, caffeine, alcohol withdrawal). A comprehensive metabolic panel is often added; normal liver tests also make Wilson disease less likely. If these are normal and the exam is otherwise normal, no further tests are needed."
+        },
+        {
+          "text": "Electromyography with nerve conduction studies",
+          "why": "Nerve studies look for a neuropathy, which can rarely come with a tremor. His sensation, strength and reflexes are normal, so they would not add anything. Specialized tremor recordings exist but are not needed for a typical case."
+        }
+      ],
+      "keyPoint": "Essential tremor is diagnosed at the bedside. Check TSH and review medicines and caffeine or alcohol use; image only if the exam shows other neurologic signs or the picture is atypical.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "His TSH and metabolic panel are normal. On review he takes no medicines that cause tremor, and his tremor is not worse in the morning or after a day without alcohol. He has already cut back to one cup of coffee a day, with little change in the shaking.",
+          "He asks to start treatment. Client signings have become embarrassing, and his coworkers have started filling in forms for him. He has no asthma, heart block, heart failure or diabetes."
+        ],
+        "labs": [
+          {
+            "title": "Thyroid",
+            "values": {
+              "tsh": 1.7
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 102,
+              "hco3": 26,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 92,
+              "ca": 9.4,
+              "tp": 7.1,
+              "alb": 4.3,
+              "ast": 24,
+              "alt": 27,
+              "alp": 74,
+              "tbili": 0.6
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "essential-tremor",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Propranolol",
+          "correct": true,
+          "why": "Propranolol and primidone are the two first-line drugs for essential tremor and work about equally well, each lowering tremor size in roughly half to two-thirds of patients. Propranolol is a nonselective beta-blocker; it can be taken daily (often as a long-acting capsule, started low and raised every 1-2 weeks) or as a single dose before a predictable event. Before starting, check for asthma or severe COPD, slow heart rate or heart block, and diabetes treated with insulin (it hides the warning signs of low blood sugar). He has none of these."
+        },
+        {
+          "text": "Carbidopa-levodopa",
+          "why": "Levodopa replaces dopamine in Parkinson disease. Essential tremor does not come from dopamine loss, and levodopa does not reduce it."
+        },
+        {
+          "text": "Gabapentin",
+          "why": "Gabapentin has modest benefit in essential tremor and is a second-line drug, used when propranolol and primidone fail or are not tolerated, or as an add-on. It is not the first choice."
+        },
+        {
+          "text": "Trihexyphenidyl",
+          "why": "This anticholinergic can help the rest tremor of Parkinson disease in younger patients and some dystonias. It does not help essential tremor and causes dry mouth, constipation, blurred vision and confusion."
+        },
+        {
+          "text": "Referral for deep brain stimulation",
+          "why": "Surgery is kept for tremor that remains disabling despite adequate trials of medicines. He has not tried any drug yet."
+        }
+      ],
+      "keyPoint": "First-line drugs for essential tremor: propranolol or primidone. Avoid propranolol in asthma, bradycardia or heart block, and use it with care in diabetes treated with insulin.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 8",
+        "text": [
+          "Long-acting propranolol was started at 60 mg daily and raised to 120 mg daily after 2 weeks. His signature is a little steadier, but he feels worn out by mid-afternoon, cannot keep pace on his weekend hikes, and twice had to sit down after climbing the stairs at work because he felt lightheaded. He has not fainted and has no chest pain."
+        ],
+        "vitals": {
+          "hr": 50,
+          "bp": "106/68"
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 50. PR interval 180 ms. QRS and QT normal. No heart block. No ST or T-wave changes."
+          }
+        ],
+        "exam": {
+          "neuro": "Postural and action tremor of both hands, somewhat smaller than at the first visit. The rest of the exam is unchanged."
+        },
+        "findings": [
+          "tremor"
+        ]
+      }
+    },
+    {
+      "id": "q4-side-effects",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "essential-tremor",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase propranolol to 240 mg daily",
+          "why": "His slow heart rate and low-normal blood pressure are already causing fatigue and lightheadedness. A higher dose would lower them further and could cause fainting.",
+          "harmful": true
+        },
+        {
+          "text": "Switch from propranolol to metoprolol",
+          "why": "Metoprolol blocks mainly beta-1 receptors. It works less well for tremor than propranolol, which also blocks beta-2 receptors, and it would still slow his heart."
+        },
+        {
+          "text": "Add clonazepam at bedtime",
+          "why": "Benzodiazepines have weak evidence in essential tremor and bring sedation, falls and dependence. Adding a drug does nothing about the bradycardia that is limiting him."
+        },
+        {
+          "text": "Refer for deep brain stimulation",
+          "why": "Surgery is for tremor that stays disabling after adequate trials of at least two medicines. Only one has been tried, and the other first-line drug has not."
+        },
+        {
+          "text": "Taper propranolol and start primidone",
+          "correct": true,
+          "why": "Propranolol is causing symptomatic bradycardia at a dose that gives only partial benefit. The other first-line drug, primidone, works about as well and does not slow the heart. Taper propranolol over 1-2 weeks rather than stopping it at once (abrupt withdrawal can cause rebound fast heart rate and higher blood pressure). Start primidone at a very low dose at bedtime and raise it slowly, because the first doses often cause drowsiness, dizziness, nausea and unsteadiness."
+        }
+      ],
+      "keyPoint": "If one first-line drug for essential tremor fails or is not tolerated, switch to the other (propranolol and primidone are about equally effective). Taper beta-blockers rather than stopping them abruptly.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 5",
+        "text": [
+          "Propranolol was tapered off over 2 weeks. Primidone was started at 25 mg at bedtime and raised slowly to 125 mg twice daily. The first week he felt groggy in the mornings and slightly unsteady; this faded. His tremor is now clearly smaller, he signs documents with one hand again, and his energy has returned.",
+          "His pharmacist explains that the liver turns part of each dose into two other active drugs, phenobarbital and phenylethylmalonamide (PEMA). Primidone itself is thought to do most of the work against tremor; phenobarbital given alone helps less."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "126/78"
+        },
+        "exam": {
+          "neuro": "Small postural tremor of both hands with arms outstretched. Writing is legible. The rest of the exam is normal."
+        },
+        "findings": [
+          "tremor"
+        ]
+      }
+    },
+    {
+      "id": "q5-cyp-induction",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "cytochrome-p450-drug-interactions",
+      "ask": "Suppose he had also been taking warfarin for antiphospholipid syndrome after a pulmonary embolism, with a stable INR of 2.5. Four weeks after primidone reached its full dose, his INR is 1.4, with no change in his warfarin dose, diet or adherence. Which of the following best explains the fall in his INR?",
+      "options": [
+        {
+          "text": "Inhibition of hepatic CYP2C9 enzymes",
+          "why": "CYP2C9 breaks down the more potent S-isomer of warfarin. Blocking it (as trimethoprim-sulfamethoxazole, fluconazole and amiodarone do) raises warfarin levels and the INR, the opposite of what happened."
+        },
+        {
+          "text": "Inhibition of hepatic glucuronidation",
+          "why": "This is how valproate raises the levels of drugs such as lamotrigine. It slows drug clearance, so it would raise drug levels rather than lower them, and warfarin is cleared mainly by oxidation."
+        },
+        {
+          "text": "Induction of hepatic cytochrome P450 enzymes",
+          "correct": true,
+          "why": "Phenobarbital, formed from primidone, is a strong inducer: over 1-3 weeks it increases how much CYP450 enzyme the liver makes (including CYP2C9 and CYP3A4), so warfarin is broken down faster and the INR falls. The INR needs close checks and a higher warfarin dose, and the reverse happens when primidone is stopped. The same effect lowers oral contraceptives, many anticonvulsants and some antiretrovirals, and strong inducers lower apixaban and rivaroxaban levels enough that the combination is avoided. Induction of heme synthesis can trigger acute intermittent porphyria. Separately, phenobarbital's sedative action comes from prolonging GABA-A chloride channel opening."
+        },
+        {
+          "text": "Decreased intestinal absorption of warfarin",
+          "why": "Bile-acid binders such as cholestyramine bind warfarin in the gut and lower the INR this way. Primidone does not affect how warfarin is absorbed."
+        },
+        {
+          "text": "Displacement of warfarin from plasma albumin",
+          "why": "Displacing warfarin from albumin briefly raises the free, active drug, which would push the INR up, not down. The effect is usually small and short-lived."
+        }
+      ],
+      "keyPoint": "Phenobarbital (and so primidone) strongly induces hepatic CYP450 enzymes: warfarin, oral contraceptives and many anticonvulsants lose effect.",
+      "reveal": {
+        "time": "3 years later",
+        "at": "Year 3",
+        "text": [
+          "Mr. Corrigan, now 49, returns. Over the past year his tremor has steadily worsened. Raising primidone to 250 mg twice daily made him too sleepy to work, so he went back to 125 mg twice daily. Topiramate, added last spring, caused tingling in his fingers and trouble finding words, and was stopped. Propranolol was not tried again because of the bradycardia.",
+          "He can no longer write a legible signature, spills soup unless he holds the bowl to his mouth, and drinks through a straw. He has moved to a back-office job to avoid client meetings. His wife has noticed that his head shakes side to side when he talks, and his voice now quavers."
+        ],
+        "exam": {
+          "neuro": "Large postural and action tremor of both hands, worse on the right, with spilling when he pours water from cup to cup. Side-to-side ('no-no') head tremor and a shaky voice. No rest tremor, normal tone, normal finger tapping, normal gait. No other deficits."
+        },
+        "tests": [
+          {
+            "id": "moca",
+            "result": "Score 29/30. Normal attention, memory, language and executive function."
+          }
+        ],
+        "findings": [
+          "tremor"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-refractory",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "essential-tremor",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start carbidopa-levodopa",
+          "why": "His tremor is still purely an action tremor with no rest tremor, bradykinesia or rigidity. Levodopa does not treat essential tremor."
+        },
+        {
+          "text": "Deep brain stimulation of the subthalamic nucleus",
+          "why": "The subthalamic nucleus (and the internal globus pallidus) are the usual targets in Parkinson disease, where they ease rigidity, slowness and tremor. They are not the standard target for essential tremor."
+        },
+        {
+          "text": "Botulinum toxin injections into both forearms",
+          "why": "Botulinum toxin is most useful for isolated head or voice tremor. In the hands, the doses that reduce tremor often weaken the fingers and wrist, and the benefit is modest. It would not restore function in a disabling tremor of both hands."
+        },
+        {
+          "text": "Deep brain stimulation of the ventral intermediate thalamus",
+          "correct": true,
+          "why": "His tremor is disabling despite adequate trials of three drugs, his cognition is normal and he has no surgical contraindication. The ventral intermediate (VIM) nucleus of the thalamus relays output from the cerebellum (dentate nucleus, through the superior cerebellar peduncle) to the motor cortex, the circuit that drives essential tremor. Stimulating it reduces tremor in the opposite arm by roughly 60-90%, and the settings can be adjusted. MRI-guided focused ultrasound, which makes a small VIM lesion without an incision, is an alternative; it is usually done one side at a time and cannot be adjusted afterward."
+        },
+        {
+          "text": "Raise primidone to 750 mg daily",
+          "why": "He has already shown he cannot tolerate 500 mg a day because of sedation. Higher doses would make him less able to work without controlling the tremor."
+        }
+      ],
+      "keyPoint": "Essential tremor that stays disabling after adequate trials of medicines: deep brain stimulation of the ventral intermediate (VIM) nucleus of the thalamus, or focused ultrasound thalamotomy of the same target.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Year 3, Month 4",
+        "text": [
+          "Brain MRI and neuropsychological testing before surgery were normal. After discussing focused ultrasound, he chose deep brain stimulation because both hands and his head are affected and the settings can be adjusted. Leads were placed in the ventral intermediate nucleus of the thalamus on both sides, with a battery under the skin of the chest.",
+          "The day after surgery his scalp incisions are dressed. His tremor is already much smaller, a temporary effect of the electrode placement itself. The stimulators will be switched on and programmed at a visit in 3-4 weeks. He tapers primidone only after that, with his neurologist. He asks whether his son, now 24, should worry about the tremor. With a dominant pattern in the family, his son has about a 50% chance of inheriting the tendency; there is no clinical gene test for essential tremor, and the team offers a genetic counseling referral."
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "Normal brain for age. No lesions of the basal ganglia, thalamus or cerebellum."
+          }
+        ],
+        "exam": {
+          "neuro": "Minimal tremor of both hands with arms outstretched. Speech clear. Strength and sensation normal. No new deficits."
+        },
+        "findings": [
+          "head-bandage"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Corrigan to Dr. Liu: a 46-year-old loan officer with a 4-year bilateral action tremor and a family history, the short work-up, the switch from propranolol to primidone, and deep brain stimulation when the tremor became disabling.",
+    "questions": [
+      {
+        "id": "p1-wilson",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "wilson-disease",
+        "lead": "A new tremor does not mean the same thing at every age.",
+        "ask": "A 22-year-old woman who works as a barista has 5 months of a tremor that makes it hard to steam milk and write orders. Her family says her speech has become slurred and that she has been tearful and short-tempered. She was started on an antidepressant 3 months ago. When she holds her arms out to the sides with the elbows bent, her arms jerk up and down in a coarse, flapping motion. The spleen tip is palpable. ALT is 84 U/L, AST 66 U/L and platelets 112,000/mm3. Which of the following is the most appropriate next step in diagnosis?",
+        "options": [
+          {
+            "text": "Dopamine transporter SPECT scan",
+            "why": "This scan helps separate Parkinson disease from essential tremor in older adults. It does not explain liver disease, a large spleen or psychiatric change in a young woman."
+          },
+          {
+            "text": "Liver biopsy with tissue copper measurement",
+            "why": "Hepatic copper content is very useful when the first tests are unclear, but a biopsy is invasive. It comes after the blood, urine and eye tests, and after ATP7B genetic testing, which is now part of the standard work-up."
+          },
+          {
+            "text": "Ceruloplasmin, 24-hour urine copper and slit-lamp exam",
+            "correct": true,
+            "why": "A young person with a new movement disorder, liver disease and psychiatric symptoms has Wilson disease until proven otherwise. It is autosomal recessive (ATP7B on chromosome 13): copper cannot be put into ceruloplasmin or excreted in bile, so it builds up in the liver, basal ganglia and cornea. Expect a low ceruloplasmin, a high 24-hour urine copper and Kayser-Fleischer rings on slit-lamp exam, which are present in nearly all patients with neurologic disease. Copper can also cause a Coombs-negative hemolytic anemia. ATP7B genetic testing confirms the diagnosis. Treatment is lifelong: a chelator (D-penicillamine or trientine; trientine is often preferred with neurologic disease because penicillamine can worsen it early on) and zinc, which blocks copper absorption in the gut; liver transplant for acute liver failure. Screen her brothers and sisters."
+          },
+          {
+            "text": "Iron studies and HFE gene testing",
+            "why": "Hereditary hemochromatosis causes liver disease, diabetes, joint pain and darker skin, usually in middle age. It does not cause a tremor, slurred speech or psychiatric change in a young woman."
+          },
+          {
+            "text": "A trial of propranolol for the tremor",
+            "why": "Treating the tremor alone would miss a treatable cause that is already damaging her liver and brain. Wilson disease left untreated progresses to cirrhosis and permanent neurologic injury.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Tremor or another movement disorder in a child or young adult, especially with liver disease or psychiatric change: check ceruloplasmin, 24-hour urine copper and a slit-lamp exam for Wilson disease. Treat with chelation (penicillamine or trientine) and zinc."
+      },
+      {
+        "id": "p2-cerebellar-tremor",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "cerebellum",
+        "lead": "Now a tremor that gets worse as the hand gets closer to its goal.",
+        "ask": "A 31-year-old man with multiple sclerosis has 2 weeks of clumsiness of his right arm. On finger-to-nose testing his right hand develops a slow, wide tremor that grows larger as his finger nears the examiner's finger, and he overshoots the target. Rapid alternating movements of the right hand are slow and irregular, and the right heel wobbles on heel-to-shin testing. There is no tremor at rest or with the arms held out. Strength and sensation are normal. Which of the following is the most likely site of his new lesion?",
+        "options": [
+          {
+            "text": "Right cerebellar hemisphere",
+            "correct": true,
+            "why": "A lesion of a cerebellar hemisphere causes intention tremor, dysmetria (overshoot) and clumsy rapid alternating movements of the limbs on the same side. The pathways cross twice (the cerebellar output crosses to the opposite thalamus and cortex, and the corticospinal tract crosses back), so the signs end up on the side of the lesion."
+          },
+          {
+            "text": "Left cerebellar hemisphere",
+            "why": "Cerebellar hemisphere lesions cause signs on the same side. A left-sided lesion would make the left arm and leg clumsy."
+          },
+          {
+            "text": "Cerebellar vermis",
+            "why": "The vermis controls the trunk and gait. A lesion there causes a wide-based, unsteady walk and truncal sway, with relatively normal arm coordination."
+          },
+          {
+            "text": "Left substantia nigra",
+            "why": "Loss of dopamine neurons in the substantia nigra causes parkinsonism: a rest tremor with bradykinesia and rigidity, not a tremor that grows toward a target."
+          },
+          {
+            "text": "Right subthalamic nucleus",
+            "why": "A subthalamic lesion causes hemiballismus: wild, flinging movements of the opposite arm and leg, present without any goal-directed action."
+          }
+        ],
+        "keyPoint": "Intention tremor with dysmetria and clumsy rapid alternating movements of one arm points to the cerebellar hemisphere on the same side. Vermis lesions affect the trunk and gait."
+      },
+      {
+        "id": "p3-drug-tremor",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "valproate-adverse-effects",
+        "lead": "Last one: always read the medication list.",
+        "ask": "A 39-year-old man with bipolar I disorder has had a fine tremor of both hands for 6 weeks, worse when he holds a cup or types. He also notes a 5-kg weight gain and more hair than usual in his shower drain. His medicines are divalproex, started 2 months ago, plus famotidine for heartburn, loratadine and fluticasone nasal spray for allergies, and acetaminophen as needed. He drinks one cup of coffee a day. Nobody in his family has a tremor, and he has no rest tremor, slowness or stiffness. TSH is normal. Which of the following medicines is the most likely cause of his tremor?",
+        "options": [
+          {
+            "text": "Famotidine",
+            "why": "This H2 blocker can rarely cause confusion in older adults with kidney disease, but it does not cause an action tremor, weight gain or hair loss."
+          },
+          {
+            "text": "Acetaminophen",
+            "why": "Acetaminophen at usual doses has no effect on tremor. Its main risk is liver injury in overdose."
+          },
+          {
+            "text": "Fluticasone nasal spray",
+            "why": "An intranasal corticosteroid acts locally with very little absorbed into the body. It does not cause tremor."
+          },
+          {
+            "text": "Loratadine",
+            "why": "This second-generation antihistamine has few central nervous system effects and does not cause tremor."
+          },
+          {
+            "text": "Divalproex",
+            "correct": true,
+            "why": "Valproate commonly causes a postural and action tremor that looks like essential tremor, and is usually dose-related. It began within weeks of the drug, with no family history to suggest essential tremor and no signs of Parkinson disease. Weight gain and hair loss are two other typical side effects. Check the level and consider a lower dose or a different mood stabilizer. Other common drug causes of tremor are lithium, beta-agonists, SSRIs, stimulants, amiodarone, tacrolimus, excess thyroid hormone and caffeine."
+          }
+        ],
+        "keyPoint": "A new action tremor soon after starting a drug is drug-induced until proven otherwise. Valproate causes tremor, weight gain and hair loss; lithium, beta-agonists, SSRIs and caffeine are other common causes."
+      }
+    ]
+  }
+}
