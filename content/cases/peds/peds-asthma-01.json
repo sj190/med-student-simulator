@@ -1,0 +1,597 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-asthma-01",
+  "status": "draft",
+  "title": "Severe asthma attack in a school-age girl on a reliever inhaler only",
+  "rotation": "peds",
+  "guideline": "GINA Global Strategy for Asthma Management and Prevention (2025); NAEPP Expert Panel Report 3 (2007) with the 2020 Focused Updates to the Asthma Management Guidelines; IDSA Clinical Practice Guideline for the Management of Candidiasis (2016) for the presentation question",
+  "topics": [
+    {
+      "topicId": "asthma",
+      "name": "Grading an acute asthma attack in a school-age child (speech, accessory muscles, rates, SpO2)",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Emergency treatment: oxygen, albuterol plus ipratropium, early oral corticosteroid, IV magnesium for poor response",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypercapnic-respiratory-failure",
+      "name": "A normal or rising pCO2 in a breathless child means tiring; expected side effects of albuterol and steroids",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Airway pathology: Th2 inflammation, eosinophils, Curschmann spirals and Charcot-Leyden crystals",
+      "level": "step1"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Discharge readiness after an asthma admission: albuterol every 4 hours or less often, SpO2 94% or more on room air, action plan, follow-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Classifying asthma severity in children 5-11 (impairment and risk, graded by the worst feature)",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Controller therapy: inhaled corticosteroid-formoterol as maintenance and reliever (SMART); no LABA without an inhaled corticosteroid",
+      "level": "step2"
+    },
+    {
+      "topicId": "asthma",
+      "name": "Before stepping up: check inhaler and spacer technique, adherence and triggers such as tobacco smoke",
+      "level": "step2"
+    },
+    {
+      "topicId": "glucocorticoids",
+      "name": "Preschool wheeze only with colds (ages 0-4): short daily inhaled corticosteroid course at the start of each cold plus albuterol as needed",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta2-adrenergic-agonists",
+      "name": "Beta2-agonist mechanism: Gs, cAMP, protein kinase A; compared with ipratropium, theophylline and montelukast",
+      "level": "step1"
+    },
+    {
+      "topicId": "candidiasis",
+      "name": "Oral thrush from inhaled corticosteroids: topical antifungal, rinse and spit, spacer",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Zara Ahmed",
+    "age": 8,
+    "sex": "F",
+    "weightKg": 25,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Zara: Can't... get the air... out. (Her mother:) Her inhaler isn't working this time. I gave her four puffs three times since four o'clock, and she's getting worse. She was practicing her songs for the choir concert when it started.",
+    "afterEncounter": "Zara: Breathe out, press once, slow breath in, count to ten. (Her mother:) Her father smokes outside by the car now, never on the balcony, and he called the quit line on Monday."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "An 8-year-old girl with asthma is brought to the emergency department at 7 p.m. by her mother because of 3 hours of worsening wheeze and shortness of breath. She has had a runny nose and a cough at night for 2 days, after her younger brother had a cold. The attack began while she was singing at choir practice. At home her mother gave 4 puffs of albuterol from a metered-dose inhaler three times over the past 3 hours; each dose helped for less than half an hour.",
+      "She was diagnosed with asthma at age 5 and has only ever been prescribed an albuterol inhaler. She had eczema as a toddler. Her vaccines are up to date except for this season's influenza vaccine."
+    ],
+    "exam": {
+      "general": "Sitting upright and leaning forward with her hands on her knees. Anxious. Speaks two or three words at a time. Too breathless to blow into a peak flow meter.",
+      "heent": "Clear nasal discharge. Nasal flaring. Lips pink.",
+      "cardio": "Tachycardic, regular rhythm, no murmur. Capillary refill 2 seconds.",
+      "pulm": "Suprasternal, intercostal and subcostal retractions. Wheeze on breathing out over both lungs with a long expiratory phase. Air entry reduced at both bases but equal on the two sides.",
+      "skin": "Dry, rough patches in the creases of both elbows.",
+      "neuro": "Alert. Answers questions appropriately."
+    },
+    "vitals": {
+      "temp": 37.8,
+      "hr": 134,
+      "bp": "112/68",
+      "rr": 38,
+      "spo2": 89,
+      "weight": 25
+    },
+    "findings": [
+      "retractions",
+      "tachypnea"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-severity",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following best describes this child's condition?",
+      "options": [
+        {
+          "text": "Mild asthma exacerbation that can be treated with her home inhaler",
+          "why": "Mild attacks allow full sentences, normal oxygen saturation and little or no use of accessory muscles. She has needed three rounds of albuterol in 3 hours with only brief relief, and her saturation is 89%. Home treatment has already failed."
+        },
+        {
+          "text": "Moderate asthma exacerbation",
+          "why": "Speaking in phrases fits a moderate attack, but severity is set by the worst feature present, not the mildest. Accessory muscle use, a respiratory rate over 30, a heart rate over 120 and a saturation under 90% each place her in the severe group."
+        },
+        {
+          "text": "Severe asthma exacerbation",
+          "correct": true,
+          "why": "In a child aged 6-11, an attack is severe when she talks only in words or short phrases, sits hunched forward, uses accessory muscles (here suprasternal and intercostal retractions), breathes more than 30 times a minute, has a heart rate over 120, has an SpO2 under 90% on room air, or cannot manage a peak flow. She has almost all of these, and three courses of home albuterol did not help. She needs treatment in the emergency department now."
+        },
+        {
+          "text": "Life-threatening asthma exacerbation with impending respiratory failure",
+          "why": "Life-threatening features are drowsiness or confusion, a silent chest, cyanosis, weak breathing effort or a falling heart rate. She is alert and anxious, her lips are pink and she is moving enough air to wheeze. She is severe, and she must be watched for these signs."
+        },
+        {
+          "text": "Viral bronchiolitis rather than an asthma attack",
+          "why": "Bronchiolitis is a first-time wheezing illness of children under 2 years. An 8-year-old with known asthma, eczema in the past and wheeze set off by a cold is having an asthma attack; viral colds are the most common trigger at this age."
+        }
+      ],
+      "keyPoint": "Grade a child's asthma attack by its worst feature. Words or short phrases, hunched posture, accessory muscle use, respiratory rate over 30, heart rate over 120, SpO2 under 90% or no peak flow = severe. Drowsiness, a silent chest or cyanosis = life-threatening.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Arrival",
+        "text": [
+          "The nurse starts oxygen by nasal cannula, aiming for a saturation of 94-98%. Her saturation rises to 93%. She is placed on a cardiac monitor."
+        ],
+        "vitals": {
+          "spo2": 93,
+          "o2": "2 L nasal cannula"
+        },
+        "findings": [
+          "retractions",
+          "tachypnea",
+          "nasal-cannula"
+        ]
+      }
+    },
+    {
+      "id": "q2-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "In addition to oxygen, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Nebulized albuterol every 4 hours, with a corticosteroid added tomorrow if she is not better",
+          "why": "Far too little, far too late. A severe attack needs albuterol every 20 minutes in the first hour, and a corticosteroid given within the first hour, because steroids take 4-6 hours to work. Waiting until tomorrow raises the chance of admission and intensive care.",
+          "harmful": true
+        },
+        {
+          "text": "Chest x-ray first, with treatment chosen according to the result",
+          "why": "A chest film is not needed in a typical attack and must never delay treatment. Get one only if she does not respond, has focal findings, or a pneumothorax, pneumonia or foreign body is suspected."
+        },
+        {
+          "text": "High-dose inhaled fluticasone in place of a systemic corticosteroid",
+          "why": "Inhaled corticosteroids are daily controllers. They do not replace a systemic corticosteroid during a severe attack."
+        },
+        {
+          "text": "Albuterol plus ipratropium by nebulizer, three doses in the first hour, and an oral corticosteroid",
+          "correct": true,
+          "why": "Albuterol relaxes airway smooth muscle within minutes. In a moderate or severe attack, adding ipratropium for the first three doses reduces hospital admission in children. A systemic corticosteroid given in the first hour speeds recovery and lowers relapse. Oral is as good as intravenous when she can swallow: dexamethasone 0.6 mg/kg (maximum 16 mg), usually with a second dose the next day, or prednisolone 1-2 mg/kg a day for 3-5 days."
+        },
+        {
+          "text": "Oral azithromycin with albuterol by nebulizer every 4 hours",
+          "why": "Her trigger is a viral cold. Antibiotics do not help an asthma attack unless there is clear evidence of bacterial pneumonia, and albuterol every 4 hours is not enough for a severe attack."
+        }
+      ],
+      "keyPoint": "Severe asthma attack in a child: oxygen to SpO2 94-98%, albuterol plus ipratropium every 20 minutes for three doses, and a systemic corticosteroid (oral is fine) within the first hour.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "Zara received three back-to-back nebulizer treatments of albuterol 5 mg with ipratropium 0.5 mg, and swallowed dexamethasone 15 mg. An IV line was placed and blood was sent.",
+          "She is not better. She has slumped back against the pillow and now answers with single words, though she still opens her eyes and answers each question. Her wheeze sounds softer than on arrival, and less air moves at both bases. Her hands shake slightly."
+        ],
+        "vitals": {
+          "hr": 152,
+          "bp": "114/62",
+          "rr": 40,
+          "spo2": 91
+        },
+        "exam": {
+          "general": "Tired, slumped back on the stretcher. Answers in single words. Fine tremor of both hands.",
+          "pulm": "Retractions persist. Wheeze is softer than on arrival, with poor air entry at both bases.",
+          "neuro": "Eyes open, answers questions appropriately."
+        },
+        "labs": [
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.32,
+              "vbg-pco2": 48,
+              "vbg-hco3": 24
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 3.3,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 10,
+              "cr": 0.4,
+              "glu": 168,
+              "ca": 9.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 15.4,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 330
+            }
+          }
+        ],
+        "findings": [
+          "retractions",
+          "tachypnea",
+          "tremor",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q3-normal-pco2",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypercapnic-respiratory-failure",
+      "ask": "Which of the following findings is most concerning in this patient?",
+      "options": [
+        {
+          "text": "Serum potassium of 3.3 mEq/L",
+          "why": "Repeated albuterol moves potassium into cells, so a mild fall is expected. It should be rechecked and replaced if it falls further, but it is not what threatens her now."
+        },
+        {
+          "text": "Venous pCO2 of 48 mm Hg",
+          "correct": true,
+          "why": "A child breathing 40 times a minute should blow off carbon dioxide and have a low pCO2. Venous pCO2 runs about 5 mm Hg above arterial, so hers means an arterial pCO2 of about 43: normal for a resting child, but not low as it should be in this attack. A pCO2 in the normal range means she can no longer move enough air to keep up: her breathing muscles are tiring. Together with single-word speech, a softer wheeze with less air entry, and slumping, it warns of impending respiratory failure. A quieter chest here is a bad sign, not an improvement."
+        },
+        {
+          "text": "Serum glucose of 168 mg/dL",
+          "why": "Beta-agonists and corticosteroids both raise glucose. A mild rise is expected and needs no treatment."
+        },
+        {
+          "text": "Serum lactate of 3.0 mmol/L",
+          "why": "High-dose albuterol increases glycolysis and can raise lactate in a well-perfused child. Her capillary refill and blood pressure are normal. It is worth repeating, but it is a drug effect, not shock."
+        },
+        {
+          "text": "Leukocyte count of 15,400/mm3",
+          "why": "Stress and corticosteroids release neutrophils from the vessel walls into the blood. She has no focal lung findings to suggest a bacterial infection."
+        }
+      ],
+      "keyPoint": "In an asthma attack the pCO2 should be low. A normal or rising pCO2, a quiet chest, single words, drowsiness or confusion mean the child is tiring and close to respiratory failure. Tremor, tachycardia, low potassium, high glucose and a mildly raised lactate are expected albuterol effects.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "The emergency physician agreed that Zara was tiring. Albuterol was changed to a continuous nebulizer, and she received one dose of IV magnesium sulfate, 1.25 g (50 mg/kg) over 20 minutes. Her blood pressure dipped briefly to 98/56 during the infusion and recovered. She was moved to the pediatric intensive care unit, and ipratropium was stopped.",
+          "By 3 hours after the magnesium she was speaking in sentences, and a repeat venous gas showed a pCO2 of 38. During a strong coughing spell she brought up a small, rubbery plug of thick mucus, which the nurse sent to the laboratory. Overnight she was weaned from the continuous nebulizer to 8 puffs of albuterol every 2 hours by inhaler and spacer, and this morning she moved to the pediatric ward.",
+          "She is eating breakfast and asks when she can go home. Her mother asks the same."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 118,
+          "bp": "106/64",
+          "rr": 26,
+          "spo2": 95,
+          "o2": "1 L nasal cannula"
+        },
+        "exam": {
+          "general": "Comfortable, sitting up in bed. Speaks in full sentences.",
+          "pulm": "No retractions. Wheeze on breathing out throughout both lungs, with good air entry at both bases.",
+          "neuro": "Alert and chatty."
+        },
+        "findings": [
+          "tachypnea",
+          "tremor",
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-discharge-ready",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following best indicates that she is ready for discharge home?",
+      "options": [
+        {
+          "text": "Complete clearing of wheeze on auscultation of both lungs",
+          "why": "Some wheeze often lasts for days after an attack while the airway inflammation settles. Waiting for a silent chest on auscultation keeps a child in hospital without benefit; what matters is a stable, sustained response to spaced-out albuterol."
+        },
+        {
+          "text": "A chest x-ray that no longer shows hyperinflation",
+          "why": "Hyperinflation is expected during and soon after an attack, and a chest film plays no part in deciding discharge. She has no focal findings that would call for one."
+        },
+        {
+          "text": "A repeat venous blood gas with a normal pCO2",
+          "why": "Her gas has already improved, and discharge is decided at the bedside: work of breathing, oxygen saturation and how often she needs albuterol. Another needle stick adds nothing."
+        },
+        {
+          "text": "Completion of the full corticosteroid course in the hospital",
+          "why": "The steroid course is finished at home. With dexamethasone the second dose is given about 24 hours after the first; with prednisolone the rest of the 3-5 days is taken at home."
+        },
+        {
+          "text": "Albuterol needed only every 4 hours on room air",
+          "correct": true,
+          "why": "A child is ready to go home when the response is sustained: albuterol needed only every 4 hours or less often, oxygen saturation of 94% or more on room air, little work of breathing and, if she can do one, a peak flow of 70% or more of her best or predicted. The family must also be able to use the inhaler and spacer, have a written asthma action plan and the medicines in hand, and have follow-up within a few days. Right now she still needs albuterol every 2 hours and oxygen."
+        }
+      ],
+      "keyPoint": "Discharge after an asthma attack: albuterol needed every 4 hours or less often, SpO2 94% or more on room air, good technique, a written action plan, medicines in hand and early follow-up. Some remaining wheeze is fine.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2",
+        "text": [
+          "Zara came off oxygen at noon and has needed albuterol only every 4 hours since then. Her peak flow is 78% of predicted for her height. Her second dose of dexamethasone was given this evening, about 24 hours after the first. She is drawing a card for her choir."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 108,
+          "bp": "104/64",
+          "rr": 22,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "exam": {
+          "pulm": "No retractions. Faint wheeze at the end of a forced breath out only."
+        },
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-airway-pathology",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "asthma",
+      "ask": "The mucus plug she coughed up in the intensive care unit is examined under the microscope. Which of the following is it most likely to show?",
+      "options": [
+        {
+          "text": "Spiral mucus casts and needle-shaped crystals of eosinophil protein",
+          "correct": true,
+          "why": "In asthma, Th2 cells release IL-4 (switch to IgE), IL-5 (eosinophils) and IL-13 (mucus). Thick mucus forms spiral casts of the small airways with shed epithelial cells (Curschmann spirals), and breakdown of eosinophil protein forms needle-shaped Charcot-Leyden crystals. An airway biopsy would add a thickened basement membrane, goblet cell increase and larger smooth muscle."
+        },
+        {
+          "text": "Golden-brown beaded rods coated with iron and protein",
+          "why": "These are ferruginous bodies, asbestos fibers coated with iron and protein, seen in adults with years of asbestos exposure."
+        },
+        {
+          "text": "Alveolar macrophages filled with hemosiderin granules",
+          "why": "Hemosiderin-laden macrophages show bleeding into the alveoli, as in left heart failure or pulmonary hemorrhage syndromes, not asthma."
+        },
+        {
+          "text": "Lancet-shaped gram-positive diplococci with many neutrophils",
+          "why": "This is the sputum of pneumococcal pneumonia. She has no high fever or focal findings, and asthma mucus is rich in eosinophils rather than bacteria."
+        },
+        {
+          "text": "Septate hyphae branching at acute angles",
+          "why": "Aspergillus hyphae in mucus plugs suggest allergic bronchopulmonary aspergillosis, which complicates long-standing asthma or cystic fibrosis with very high IgE and central bronchiectasis. It is not expected in a first severe attack."
+        }
+      ],
+      "keyPoint": "Asthma is Th2 airway inflammation: IL-4 drives IgE, IL-5 drives eosinophils, IL-13 drives mucus. Mucus shows Curschmann spirals (airway casts) and Charcot-Leyden crystals (eosinophil protein).",
+      "reveal": {
+        "text": [
+          "Before writing the discharge plan, you ask about her asthma over the past months. Since school started in September, Zara has used her albuterol 4 or 5 days a week and wakes up coughing 2 or 3 nights a week, but not every night. She sat out of two soccer practices last month because of cough. She needed oral steroids for an attack in March. Her father smokes, usually on the balcony of their apartment. Zara has never used a spacer at home."
+        ]
+      }
+    },
+    {
+      "id": "q6-classify",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following best describes the severity of her asthma over the past months?",
+      "options": [
+        {
+          "text": "Exercise-induced bronchoconstriction only",
+          "why": "Exercise-induced symptoms come only with exertion and settle within an hour. She coughs at night and wheezes with colds, which is persistent asthma."
+        },
+        {
+          "text": "Intermittent asthma",
+          "why": "Intermittent asthma means symptoms and albuterol use on 2 days a week or fewer, night waking 2 times a month or fewer, no limit on activity and no more than one steroid-requiring attack a year. She exceeds every one of these."
+        },
+        {
+          "text": "Mild persistent asthma",
+          "why": "Her daytime albuterol use on 4-5 days a week fits mild persistent asthma on its own. But severity is set by the worst feature, and waking 2-3 nights a week goes beyond the mild range of 3-4 nights a month."
+        },
+        {
+          "text": "Moderate persistent asthma",
+          "correct": true,
+          "why": "In children 5-11, severity is graded by the worst feature across impairment and risk. Night waking more than once a week but not every night is a moderate feature. Two attacks needing oral steroids in a year also mark her as persistent. Spirometry (an FEV1 of 60-80% of predicted would also be moderate) can be done once she is well; the history is enough to choose treatment. Moderate persistent asthma at this age starts at step 3."
+        },
+        {
+          "text": "Severe persistent asthma",
+          "why": "Severe persistent asthma means symptoms throughout the day, albuterol several times a day, waking most nights (often every night) and marked limits on activity. She does not wake every night and plays between symptoms."
+        }
+      ],
+      "keyPoint": "Asthma severity is graded by the worst feature. Ages 5-11: night waking 3-4 times a month = mild, more than once a week but not nightly = moderate, often every night = severe. Two or more attacks needing oral steroids in a year = persistent.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 4",
+        "text": [
+          "For moderate persistent asthma in a child aged 5-11, the preferred step 3 treatment is one inhaler for both control and relief (SMART). Zara went home that night on budesonide 80 mcg with formoterol 4.5 mcg, 1 puff twice a day plus 1 puff when she has symptoms, up to 8 puffs a day, with a spacer. Formoterol works within minutes, so each reliever puff also delivers a corticosteroid. A long-acting beta-agonist is never used without an inhaled corticosteroid. She also left with a written asthma action plan and her influenza vaccine, and her parents were told that tobacco smoke anywhere in the home can trigger her asthma.",
+          "Today she is at her follow-up visit in clinic. She is much better than before the attack, but she still wakes up coughing about 2 nights a week and takes extra puffs 3 or 4 days a week. Her mother says she never misses a morning or evening dose, and the dose counter on the inhaler matches that. Her father still smokes on the balcony, with the door closed."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 92,
+          "bp": "102/64",
+          "rr": 20,
+          "spo2": 98
+        },
+        "exam": {
+          "general": "Well, playing with a puzzle in the exam room.",
+          "pulm": "No retractions. Faint wheeze on a forced breath out only."
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "q7-check-technique",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "asthma",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase budesonide-formoterol to 2 puffs twice a day",
+          "why": "Stepping up may be needed later, but only after checking the common, fixable reasons for poor control. Raising the dose of a drug that is not reaching her lungs adds side effects without benefit."
+        },
+        {
+          "text": "Watch her use the inhaler with the spacer and review smoke exposure at home",
+          "correct": true,
+          "why": "Before any step-up, check inhaler technique, adherence, triggers and other conditions. The dose counter suggests she takes her doses, so technique and triggers are the next things to check. Poor technique is very common in children, and smoke still drifts into the home from the balcony. Correct technique with a valved spacer: shake the inhaler, fit it to the spacer, breathe out, seal the lips around the mouthpiece, press once, then take one slow deep breath and hold it for up to 10 seconds (or take 4-6 normal breaths through the valve), and rinse and spit afterward. Reassess in 4-6 weeks."
+        },
+        {
+          "text": "Add daily montelukast to her current inhaler",
+          "why": "Adding a second drug before checking technique and triggers repeats the same mistake as stepping up, and montelukast carries a boxed warning for mood and sleep changes."
+        },
+        {
+          "text": "Give a 5-day course of oral prednisolone",
+          "why": "She is not having an attack: she is comfortable with a normal saturation. Oral steroid courses are kept for exacerbations, and each one adds to the side effects a child accumulates."
+        },
+        {
+          "text": "Refer her for an injected anti-IgE biologic",
+          "why": "Biologics such as omalizumab are kept for severe asthma that stays uncontrolled despite high-step inhaled treatment with good technique and adherence. She is nowhere near that point."
+        }
+      ],
+      "keyPoint": "Asthma still not controlled on treatment: check inhaler technique, adherence, triggers (tobacco smoke) and other conditions before stepping up.",
+      "reveal": {
+        "time": "During the visit",
+        "at": "Week 4",
+        "text": [
+          "Asked to show how she uses her inhaler, Zara presses the canister twice into the spacer, then takes one quick, shallow breath and starts talking. The nurse practices the steps with her until she can do them alone: one press at a time, a slow deep breath, a 10-second hold, and rinse and spit after each use.",
+          "Her father joins by phone. He agrees to smoke only outside and away from the building, never in the car, and accepts a referral to the state quit line. Spirometry is planned once she has been well for a few weeks, to document airflow obstruction that improves after albuterol. Her next visit is in 4 weeks, before any change in her medicine is considered."
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Zara to Dr. Nwosu: an 8-year-old with moderate persistent asthma on albuterol alone who arrived with a severe attack after a cold, was tiring with a normal pCO2 after the first hour, recovered with IV magnesium and continuous albuterol in the intensive care unit, and went home on budesonide-formoterol; at follow-up her inhaler technique and her father's smoking were the problems.",
+    "questions": [
+      {
+        "id": "p1-preschool-wheeze",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "glucocorticoids",
+        "lead": "Younger children wheeze too, but the plan is different. Here is a 3-year-old.",
+        "ask": "A 3-year-old boy has had three episodes of cough and wheeze in the past year. Each began with a cold, lasted about a week and eased with albuterol from an inhaler with a spacer and mask. None needed oral steroids or a hospital stay. Between colds he runs, sleeps and plays with no cough or wheeze. Which of the following is the most appropriate plan for future colds?",
+        "options": [
+          {
+            "text": "Albuterol as needed during colds, with nothing else added",
+            "why": "Albuterol relieves the wheeze but does nothing for the airway inflammation that each cold sets off. Adding a short inhaled corticosteroid course at each cold reduces the number of episodes that need oral steroids."
+          },
+          {
+            "text": "A 3-day course of oral prednisolone at the start of each cold",
+            "why": "In preschool children with viral wheeze who are well enough to stay home, oral steroids do not shorten episodes or prevent admission, and repeated courses add up side effects. They are kept for severe attacks."
+          },
+          {
+            "text": "Daily montelukast throughout the year, with albuterol as needed",
+            "why": "Montelukast is a weaker option for young children, and it carries a boxed warning for mood and sleep changes, including nightmares and agitation. He has no symptoms between colds to justify a year-round drug."
+          },
+          {
+            "text": "Budesonide-formoterol inhaler daily and as needed for symptoms",
+            "why": "Single maintenance and reliever therapy is recommended from age 4 and up (NAEPP 2020; GINA from age 6). It is not used in children under 4."
+          },
+          {
+            "text": "A week of daily inhaled corticosteroid at each cold, plus albuterol as needed",
+            "correct": true,
+            "why": "For children 0-4 who wheeze only with colds and are well between them, NAEPP 2020 recommends starting a short course of daily inhaled corticosteroid at the first sign of each cold, given with a spacer and mask, together with albuterol as needed. This lowers the number of episodes needing oral steroids while keeping the total steroid dose low. His parents should get a written plan for when to start it and when to seek care."
+          }
+        ],
+        "keyPoint": "Child 0-4 with wheeze only during colds and well between them: a short daily inhaled corticosteroid course started at the onset of each cold, plus albuterol as needed (NAEPP 2020). SMART is for age 4 and up (NAEPP 2020; GINA from 6)."
+      },
+      {
+        "id": "p2-albuterol-mechanism",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "beta2-adrenergic-agonists",
+        "lead": "Now some pharmacology.",
+        "ask": "Albuterol relaxed Zara's airway smooth muscle within minutes. Which of the following best describes how it does this?",
+        "options": [
+          {
+            "text": "It activates a Gq-coupled receptor, raising IP3 and intracellular calcium",
+            "why": "This pathway causes contraction. Acetylcholine at M3 receptors and histamine at H1 receptors use Gq and IP3 to raise calcium and constrict the airway."
+          },
+          {
+            "text": "It blocks M3 muscarinic receptors on airway smooth muscle",
+            "why": "This is how ipratropium works. Blocking vagal acetylcholine at M3 receptors relaxes the airways and reduces mucus, adding to albuterol early in an attack."
+          },
+          {
+            "text": "It activates a Gs-coupled receptor, raising cAMP and protein kinase A activity",
+            "correct": true,
+            "why": "Albuterol stimulates beta2 receptors, which act through Gs to switch on adenylyl cyclase. The rise in cAMP activates protein kinase A, which inactivates myosin light-chain kinase and lowers intracellular calcium, so the smooth muscle relaxes. The same receptors cause her tremor (skeletal muscle), tachycardia, and the shift of potassium into cells."
+          },
+          {
+            "text": "It inhibits phosphodiesterase, slowing the breakdown of cAMP",
+            "why": "This is theophylline (and aminophylline), which also blocks adenosine receptors. Its narrow safety margin, with seizures and arrhythmias, keeps it out of routine use."
+          },
+          {
+            "text": "It blocks the receptor for cysteinyl leukotrienes",
+            "why": "This is montelukast. It prevents leukotriene-driven bronchoconstriction and mucus but has no quick relieving effect in an attack."
+          }
+        ],
+        "keyPoint": "Beta2-agonists: Gs, adenylyl cyclase, more cAMP, protein kinase A, inactive myosin light-chain kinase, relaxed airway. Side effects: tremor, tachycardia, low potassium. Compare ipratropium (M3 blocker), theophylline (PDE inhibitor), montelukast (leukotriene receptor blocker)."
+      },
+      {
+        "id": "p3-thrush",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "candidiasis",
+        "lead": "Last one: a side effect of her new inhaler.",
+        "ask": "Suppose that 2 months later Zara's mother notices white patches on the inside of her cheeks and on her palate. They scrape off with a tongue depressor and leave raw red patches underneath. Zara is otherwise well and her asthma is controlled. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Stop budesonide-formoterol and use albuterol alone",
+            "why": "Her asthma is finally controlled. Thrush from an inhaled corticosteroid is easy to treat and prevent; stopping the controller would return her to the pattern that led to her severe attack."
+          },
+          {
+            "text": "Topical antifungal treatment, and rinse and spit after each inhaler dose",
+            "correct": true,
+            "why": "White plaques that scrape off to a red base are oral candidiasis (thrush), a local side effect of inhaled corticosteroid deposited in the mouth. Mild thrush is treated with a topical agent such as clotrimazole troches or nystatin suspension for 1-2 weeks. Using a spacer and rinsing and spitting after each dose prevent it from coming back. Inhaled steroids can also cause a hoarse voice."
+          },
+          {
+            "text": "HIV antibody testing and a CD4 count",
+            "why": "Thrush in a child without a cause would prompt a search for immune deficiency, but she has a clear local cause: a new inhaled corticosteroid."
+          },
+          {
+            "text": "Switch her controller to daily montelukast",
+            "why": "Montelukast controls asthma less well and has a boxed warning for mood and sleep changes. Thrush is not a reason to give up her inhaled corticosteroid."
+          },
+          {
+            "text": "Culture of the plaques before any treatment is given",
+            "why": "The appearance is typical and the cause is clear, so thrush is diagnosed clinically. Culture is kept for disease that does not respond to treatment."
+          }
+        ],
+        "keyPoint": "Thrush on an inhaled corticosteroid: treat with a topical antifungal, keep the controller, and prevent it with a spacer and rinsing and spitting after each dose."
+      }
+    ]
+  }
+}
