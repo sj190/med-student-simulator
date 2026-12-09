@@ -1,0 +1,669 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-cap-01",
+  "status": "draft",
+  "title": "Pneumococcal pneumonia complicated by a parapneumonic effusion",
+  "rotation": "im",
+  "guideline": "ATS/IDSA guideline for community-acquired pneumonia in adults (2019); AATS consensus guideline on empyema (2017); CDC/ACIP adult pneumococcal vaccine recommendations (2024)",
+  "topics": [
+    {
+      "topicId": "community-acquired-pneumonia",
+      "name": "Community-acquired pneumonia: site of care (PSI, CURB-65, IDSA/ATS severe CAP criteria) and empiric inpatient antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "pneumococcal-pneumonia",
+      "name": "Streptococcus pneumoniae: polysaccharide capsule, optochin sensitivity, alpha-hemolysis, quellung reaction",
+      "level": "step1"
+    },
+    {
+      "topicId": "pleural-effusion",
+      "name": "Parapneumonic effusion: when to sample it; Light's criteria",
+      "level": "step2"
+    },
+    {
+      "topicId": "empyema",
+      "name": "Complicated parapneumonic effusion and empyema: chest tube drainage, intrapleural tPA plus DNase, VATS",
+      "level": "step2"
+    },
+    {
+      "topicId": "pneumococcal-vaccination",
+      "name": "Adult pneumococcal vaccination (PCV20 or PCV21 alone, or PCV15 then PPSV23) from age 50",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-cancer-screening",
+      "name": "Follow-up chest imaging after pneumonia in an older former smoker; low-dose CT screening eligibility",
+      "level": "step2"
+    },
+    {
+      "topicId": "lung-abscess",
+      "name": "Lung abscess after aspiration: anaerobic coverage with ampicillin-sulbactam",
+      "level": "step2"
+    },
+    {
+      "topicId": "aspiration-pneumonia",
+      "name": "When anaerobic coverage is (and is not) needed in aspiration",
+      "level": "step2"
+    },
+    {
+      "topicId": "legionella-pneumonia",
+      "name": "Legionella pneumonia: hyponatremia, diarrhea, urine antigen, macrolide or fluoroquinolone",
+      "level": "step2"
+    },
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "Heart failure effusion after diuresis: false exudate by Light's criteria, serum-pleural albumin gradient",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Emmanuel Adeyemi",
+    "age": 63,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Doctor, it stabs right here when I breathe in. I have forty children waiting on my bus route on Monday. Can you fix this quickly?",
+    "afterEncounter": "My wife says the route can wait. Thank you for explaining every step to me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 63-year-old man is brought to the emergency department by his wife in December after 4 days of fever and cough. It started with shaking chills while he was checking the tires on his school bus before the morning route. Since then he has been coughing up thick, rust-colored sputum, and for 2 days he has had a sharp pain low in the right side of his chest that catches every time he breathes in. Since yesterday he has been too short of breath to climb the stairs at home.",
+      "He has type 2 diabetes treated with metformin and hypertension treated with lisinopril. He smoked a pack of cigarettes a day for 35 years and quit 3 years ago. He drinks one or two beers on weekends. He has not been in a hospital or taken antibiotics in the past 2 years and has not traveled. He has no diarrhea, confusion or trouble swallowing, and no drug allergies. He did not get a flu shot this season.",
+      "The emergency physician has placed an IV, drawn blood cultures as part of the sepsis screen, and obtained the first results."
+    ],
+    "exam": {
+      "general": "Ill-appearing and sweating. Holds his right side and takes shallow breaths because of the pain. Speaks in full sentences with pauses.",
+      "heent": "Mucous membranes slightly dry. No dental decay.",
+      "cardio": "Tachycardic, regular rhythm, no murmurs. No jugular venous distension.",
+      "pulm": "Over the lower right back: dull to percussion, increased tactile fremitus, bronchial breath sounds, egophony and coarse crackles. Left lung clear.",
+      "abdomen": "Soft, not tender.",
+      "extremities": "No edema. No clubbing.",
+      "mental": "Alert and oriented to person, place and time."
+    },
+    "vitals": {
+      "temp": 39.2,
+      "hr": 106,
+      "bp": "124/78",
+      "rr": 26,
+      "spo2": 89,
+      "o2": "room air",
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "CBC with differential",
+        "values": {
+          "wbc": 17.6,
+          "hgb": 14.1,
+          "hct": 42,
+          "plt": 248,
+          "neut": 82,
+          "bands": 9,
+          "lymph": 6
+        }
+      },
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 136,
+          "k": 4.3,
+          "cl": 102,
+          "hco3": 23,
+          "bun": 26,
+          "cr": 1.1,
+          "glu": 176,
+          "ca": 9.2
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Lactate",
+        "values": {
+          "lactate": 1.6
+        }
+      },
+      {
+        "title": "Arterial blood gas (room air)",
+        "values": {
+          "abg-ph": 7.46,
+          "abg-pco2": 33,
+          "abg-po2": 57,
+          "abg-hco3": 23,
+          "abg-sao2": 89
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "PA and lateral views: dense consolidation of the right lower lobe with air bronchograms. Costophrenic angles sharp; no pleural effusion. No cavity. Left lung clear. Normal heart size."
+      }
+    ],
+    "findings": [
+      "tachypnea",
+      "diaphoresis",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-site-of-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "community-acquired-pneumonia",
+      "ask": "Which of the following is the most appropriate site of care for this patient?",
+      "options": [
+        {
+          "text": "Discharge home on oral amoxicillin-clavulanate and azithromycin",
+          "harmful": true,
+          "why": "That is a reasonable outpatient regimen for someone with comorbidities such as diabetes, but he should not go home. His oxygen saturation is 89% and his PaO2 57 mm Hg on room air. A new need for oxygen is a reason to admit whatever the severity score says."
+        },
+        {
+          "text": "Admit to the intensive care unit",
+          "why": "Severe pneumonia under the IDSA/ATS criteria needs 1 major criterion (septic shock needing vasopressors, or respiratory failure needing mechanical ventilation) or at least 3 minor ones (respiratory rate 30 or more, PaO2/FiO2 250 or less, multilobar infiltrates, confusion, BUN 20 or more, WBC under 4,000, platelets under 100,000, temperature under 36 C, hypotension needing aggressive fluids). He has 1 minor criterion, the BUN of 26. His PaO2/FiO2 is about 57/0.21 = 271."
+        },
+        {
+          "text": "Admit to the general medical ward",
+          "correct": true,
+          "why": "His CURB-65 score is 1 (only the BUN over 19 mg/dL: no confusion, respiratory rate under 30, normal blood pressure, age under 65). His Pneumonia Severity Index, which the 2019 IDSA/ATS guideline prefers, is 73: 63 points for age plus 10 for a PaO2 under 60, which is class III. Scores support judgment rather than replace it, and his hypoxemia alone means he needs inpatient care with oxygen. He does not meet the criteria for severe pneumonia, so a regular ward bed is the right level."
+        },
+        {
+          "text": "Observe in the emergency department for 6 hours, then discharge if afebrile",
+          "why": "Fever is not what decides the site of care. Hypoxemia from a lobar pneumonia will not clear in a few hours, and a fall in temperature after acetaminophen would give false reassurance."
+        },
+        {
+          "text": "Discharge home after one dose of intravenous ceftriaxone",
+          "harmful": true,
+          "why": "A single IV dose does not change the need for oxygen. He would go home hypoxemic, with no plan for the next 24-48 hours when patients with pneumonia often worsen before they improve."
+        }
+      ],
+      "keyPoint": "Site of care in pneumonia: PSI (preferred) or CURB-65, plus judgment; hypoxemia means admission even with a low score. ICU if 1 major IDSA/ATS criterion (vasopressors or mechanical ventilation) or 3 or more minor ones.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "He is admitted to the medicine ward. On 2 L of oxygen by nasal cannula his saturation is 94%. A respiratory sample for influenza and COVID-19 is sent because influenza is circulating in the community, and he coughs up a good sputum sample for Gram stain and culture."
+        ],
+        "vitals": {
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "nasal-cannula",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-empiric-antibiotics",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "community-acquired-pneumonia",
+      "ask": "He has never had MRSA or Pseudomonas isolated and has had no hospital stays or IV antibiotics in the past 90 days. Which of the following is the most appropriate empiric antibiotic regimen?",
+      "options": [
+        {
+          "text": "Intravenous vancomycin plus piperacillin-tazobactam",
+          "why": "MRSA and Pseudomonas coverage is added only for a prior respiratory isolate of either organism, or for a hospital stay with IV antibiotics in the past 90 days (with locally validated risk factors). He has none. Unneeded broad coverage adds kidney injury, C. difficile infection and resistance without benefit."
+        },
+        {
+          "text": "Intravenous ceftriaxone plus azithromycin",
+          "correct": true,
+          "why": "For an adult admitted to a ward with pneumonia and no MRSA or Pseudomonas risk factors, the guideline regimen is a beta-lactam (ceftriaxone, cefotaxime, ampicillin-sulbactam or ceftaroline) plus a macrolide. Ceftriaxone covers S. pneumoniae, H. influenzae and Moraxella; azithromycin covers the atypical organisms (Mycoplasma, Chlamydophila, Legionella). A respiratory fluoroquinolone alone (levofloxacin or moxifloxacin) is the alternative. Treat for at least 5 days and until he is clinically stable. Routine blood and sputum cultures are recommended for severe pneumonia or when MRSA or Pseudomonas coverage is started; his blood cultures were drawn as part of the emergency department sepsis screen."
+        },
+        {
+          "text": "Intravenous ceftriaxone plus doxycycline",
+          "why": "Doxycycline is the atypical partner only when both macrolides and fluoroquinolones cannot be used, and the evidence for it in hospitalized patients is weaker. He has no reason to avoid azithromycin."
+        },
+        {
+          "text": "Intravenous ceftriaxone alone",
+          "why": "Ceftriaxone covers the typical bacteria but not the atypical ones such as Legionella. Hospitalized patients get combination therapy or a respiratory fluoroquinolone."
+        },
+        {
+          "text": "Oral amoxicillin alone",
+          "why": "High-dose amoxicillin is a first-line choice for healthy outpatients without comorbidities. He is hypoxemic, has diabetes and is being admitted."
+        }
+      ],
+      "keyPoint": "Inpatient, non-severe pneumonia without MRSA or Pseudomonas risk factors: beta-lactam (ceftriaxone) plus macrolide (azithromycin), or a respiratory fluoroquinolone alone. Add vancomycin or antipseudomonal drugs only for prior isolation or recent hospitalization with IV antibiotics.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Ceftriaxone 1 g IV daily and azithromycin 500 mg daily were started within an hour of arrival. His metformin is held and his glucose is covered with insulin while he is in the hospital.",
+          "The microbiology lab calls: both blood culture sets drawn in the emergency department are growing gram-positive, lancet-shaped cocci in pairs. On blood agar the colonies have a green zone of partial (alpha) hemolysis, an optochin disk stops their growth, and they dissolve in bile. He is still febrile but a little less short of breath."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 98,
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "2 of 2 sets: Streptococcus pneumoniae; susceptibilities pending",
+              "sputum-cx": "Gram stain: many neutrophils, few epithelial cells, many gram-positive lancet-shaped diplococci. Culture: Streptococcus pneumoniae",
+              "flu-covid": "Negative for influenza A, influenza B and SARS-CoV-2"
+            }
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-capsule",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "pneumococcal-pneumonia",
+      "ask": "Which of the following features of this organism most directly allows it to avoid phagocytosis and survive in his bloodstream?",
+      "options": [
+        {
+          "text": "Secretion of IgA protease",
+          "why": "Pneumococci do make IgA protease, which cuts secretory IgA and helps them colonize the nasopharynx. It acts at mucosal surfaces and does not protect them from phagocytes in the blood."
+        },
+        {
+          "text": "M protein that binds complement regulators",
+          "why": "M protein is the main antiphagocytic factor of Streptococcus pyogenes (group A strep), which is beta-hemolytic and bacitracin-sensitive. Pneumococci do not rely on it."
+        },
+        {
+          "text": "Protein A that binds the Fc portion of IgG",
+          "why": "Protein A belongs to Staphylococcus aureus, a catalase-positive coccus in clusters. Binding IgG by its Fc end blocks opsonization in staphylococcal infection, not pneumococcal."
+        },
+        {
+          "text": "Lipopolysaccharide in the outer membrane",
+          "why": "Lipopolysaccharide (endotoxin) is found only in gram-negative bacteria. Pneumococci are gram-positive; their cell wall contains teichoic acids and has no outer membrane."
+        },
+        {
+          "text": "Polysaccharide capsule",
+          "correct": true,
+          "why": "The capsule is the pneumococcus's main virulence factor. It blocks deposition of complement (C3b) and antibody on the bacterial surface, so neutrophils and macrophages cannot grab and swallow it. Unencapsulated strains are barely virulent. Antibody against a capsule type makes the capsule swell under the microscope (quellung reaction), protects against that serotype, and is the target of every pneumococcal vaccine. The spleen clears opsonized encapsulated bacteria, which is why asplenic patients are at high risk."
+        }
+      ],
+      "keyPoint": "S. pneumoniae: gram-positive lancet-shaped diplococci, alpha-hemolytic, optochin-sensitive and bile-soluble. Its polysaccharide capsule blocks opsonization and phagocytosis; IgA protease helps it colonize mucosa.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "He has now had 72 hours of ceftriaxone and finished 3 days of azithromycin. He still spikes a fever every evening, the right-sided chest pain is worse, and he needs more oxygen. Repeat blood cultures from Day 2 show no growth. A repeat chest X-ray is obtained, and a bedside ultrasound shows a moderate right pleural effusion about 4 cm deep."
+        ],
+        "vitals": {
+          "temp": 38.8,
+          "hr": 104,
+          "bp": "122/74",
+          "rr": 24,
+          "spo2": 93,
+          "o2": "3 L nasal cannula"
+        },
+        "exam": {
+          "pulm": "Over the lowest third of the right back: dull to percussion, decreased tactile fremitus and absent breath sounds. Just above that level: bronchial breath sounds and egophony. Left lung clear."
+        },
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "Arrival sets: Streptococcus pneumoniae, susceptible to penicillin and ceftriaxone. Day 2 repeat sets: no growth at 48 hours"
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 18.9,
+              "hgb": 13.2,
+              "hct": 39,
+              "plt": 402,
+              "neut": 86,
+              "bands": 6,
+              "lymph": 5
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Right lower lobe consolidation unchanged. New moderate right pleural effusion with a meniscus, obscuring the right hemidiaphragm and blunting the costophrenic angle. No cavity. Left lung clear."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "nasal-cannula",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-thoracentesis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pleural-effusion",
+      "ask": "His organism is susceptible to the antibiotic he is receiving. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Ultrasound-guided diagnostic thoracentesis",
+          "correct": true,
+          "why": "Pneumonia that is not improving after 72 hours on an appropriate antibiotic usually has a complication, and the new effusion is the obvious one. Any parapneumonic effusion more than about 1 cm deep should be sampled: pH, glucose, LDH, protein, cell count, Gram stain and culture decide whether it needs drainage. Ultrasound guidance lowers the risk of pneumothorax."
+        },
+        {
+          "text": "Change antibiotics to intravenous vancomycin plus meropenem",
+          "why": "His pneumococcus is fully susceptible to ceftriaxone and repeat blood cultures are sterile. Broadening antibiotics does not help a collection of infected fluid that antibiotics cannot clear; it has to be sampled and, if needed, drained."
+        },
+        {
+          "text": "Intravenous furosemide and a repeat chest X-ray tomorrow",
+          "why": "He has no signs of heart failure: no jugular venous distension, no edema, and a one-sided effusion next to a pneumonia. A diuretic would not treat an infected effusion."
+        },
+        {
+          "text": "Bronchoscopy with bronchoalveolar lavage",
+          "why": "Bronchoscopy looks for an obstructing lesion or an unusual organism. The organism is already known, and the new finding is in the pleural space, which bronchoscopy cannot sample."
+        },
+        {
+          "text": "Continue current antibiotics and repeat the chest X-ray in 1 week",
+          "why": "Waiting lets an infected effusion organize into loculations and a thick pleural peel, which makes drainage much harder and may require surgery. The fluid should be sampled now."
+        }
+      ],
+      "keyPoint": "Pneumonia not improving after 72 hours on the right antibiotic: look for a complication (effusion, empyema, abscess) before changing drugs. A parapneumonic effusion more than about 1 cm deep is sampled by thoracentesis, under ultrasound guidance.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 4",
+        "text": [
+          "The fluid is cloudy and yellow but thin, without a foul smell; it is not frank pus. The pleural fluid cell count is 34,000 white cells per microliter, 92% neutrophils. Serum was drawn at the same time for comparison."
+        ],
+        "labs": [
+          {
+            "title": "Pleural fluid",
+            "values": {
+              "pl-ph": 7.05,
+              "pl-glu": 38,
+              "pl-ldh": 1350,
+              "pl-prot": 4.4,
+              "pl-gram": "Gram stain: many neutrophils, no organisms seen. Culture pending"
+            }
+          },
+          {
+            "title": "Serum (same time)",
+            "values": {
+              "tp": 6.3,
+              "ldh": 240,
+              "glu": 152
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "thoracentesis",
+            "result": "Ultrasound-guided right thoracentesis in the posterior axillary line, needle passed over the upper edge of the rib. 60 mL of cloudy yellow fluid removed. No complications; no pneumothorax on the follow-up chest X-ray."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-fluid-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "empyema",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Transudative effusion from heart failure",
+          "why": "His fluid meets all three of Light's criteria for an exudate, and he has no signs of heart failure. Transudates are low in protein and LDH, with normal pH and glucose."
+        },
+        {
+          "text": "Uncomplicated parapneumonic effusion",
+          "why": "An uncomplicated parapneumonic effusion is a free-flowing exudate with pH 7.20 or higher, glucose 60 mg/dL or higher and a negative Gram stain and culture. It clears with antibiotics alone. His pH of 7.05 and glucose of 38 put him past that stage."
+        },
+        {
+          "text": "Tuberculous pleuritis",
+          "why": "Tuberculous pleuritis is a subacute, lymphocyte-predominant exudate with a high adenosine deaminase. His fluid is 92% neutrophils and appeared during an acute bacterial pneumonia."
+        },
+        {
+          "text": "Complicated parapneumonic effusion",
+          "correct": true,
+          "why": "It is an exudate by Light's criteria: pleural/serum protein 4.4/6.3 = 0.70 (over 0.5), pleural/serum LDH 1,350/240 = 5.6 (over 0.6), and pleural LDH far above two-thirds of the upper normal serum LDH. Bacteria and neutrophils in the pleural space burn glucose and produce lactic acid and CO2, so pH below 7.20 and glucose below 60 mark an infected space that antibiotics alone will not clear. A negative Gram stain is common after days of antibiotics. If frank pus had been aspirated, it would be called empyema; both are drained."
+        },
+        {
+          "text": "Malignant pleural effusion",
+          "why": "Malignant effusions are usually lymphocytic and often bloody, and they build up over weeks. Low pH and glucose can occur with a heavy tumor burden, but this neutrophil-rich fluid appeared alongside an acute pneumonia."
+        }
+      ],
+      "keyPoint": "Light's criteria (any one = exudate): pleural/serum protein over 0.5, pleural/serum LDH over 0.6, pleural LDH over two-thirds of the serum upper limit. Parapneumonic effusion with pH under 7.20, glucose under 60, positive Gram stain or culture, or pus = complicated or empyema: it needs drainage.",
+      "reveal": {
+        "text": [
+          "The attending agrees and asks you what should happen next. Mr. Adeyemi asks whether the antibiotics he is already getting will take care of the fluid."
+        ]
+      }
+    },
+    {
+      "id": "q6-chest-tube",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "empyema",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue intravenous ceftriaxone alone and repeat imaging in 48 hours",
+          "why": "A complicated parapneumonic effusion rarely resolves with antibiotics alone, because they penetrate an infected, acidic pleural collection poorly. Delay lets fibrin wall the fluid into pockets."
+        },
+        {
+          "text": "Change antibiotics to intravenous vancomycin plus meropenem",
+          "why": "The organism is susceptible to ceftriaxone. The problem is an undrained collection, not the wrong drug."
+        },
+        {
+          "text": "Insert a chest tube and continue intravenous antibiotics",
+          "correct": true,
+          "why": "Infected pleural fluid needs source control: drainage plus antibiotics. A small-bore tube (about 14 French) placed under imaging guidance works as well as a large-bore tube for most patients and is less painful. If it drains poorly because the fluid is divided into pockets, intrapleural tPA plus DNase is given through the tube (the combination works; neither drug alone does). If that fails, video-assisted thoracoscopic surgery (VATS) breaks down the pockets and removes the peel."
+        },
+        {
+          "text": "Refer for open thoracotomy with decortication",
+          "why": "Open decortication is kept for late, organized empyema with a thick peel trapping the lung after less invasive steps have failed. Tube drainage comes first, and VATS is the usual surgical step after that."
+        },
+        {
+          "text": "Switch to oral amoxicillin and discharge with clinic follow-up",
+          "harmful": true,
+          "why": "He is still febrile and needs oxygen, with an infected pleural space that has not been drained. Sending him home risks sepsis and a trapped lung."
+        }
+      ],
+      "keyPoint": "Complicated parapneumonic effusion or empyema = antibiotics plus chest tube drainage. Poor drainage from loculations: intrapleural tPA plus DNase; still not resolved: VATS.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "A 14 French chest tube was placed under ultrasound guidance on Day 4. It drained 420 mL of cloudy fluid in the first 12 hours, then less than 20 mL a day, while he kept having evening fevers. A CT of the chest was obtained. Pleural fluid culture shows no growth, likely because he had already received 3 days of antibiotics.",
+          "Because the fluid is walled into pockets, the team starts intrapleural alteplase (tPA) 10 mg with dornase alfa (DNase) 5 mg through the tube twice a day for 3 days, clamping the tube for an hour after each dose. Thoracic surgery has seen him and will offer VATS if this does not work."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 96,
+          "bp": "126/76",
+          "rr": 20,
+          "spo2": 95,
+          "o2": "1 L nasal cannula"
+        },
+        "tests": [
+          {
+            "id": "ct-chest",
+            "result": "Right pleural fluid divided into three loculated pockets, with enhancing, thickened visceral and parietal pleura (split pleura sign). The chest tube lies in the lowest pocket. Right lower lobe consolidation improving. No lung abscess. No endobronchial or hilar mass."
+          }
+        ],
+        "findings": [
+          "chest-tube",
+          "nasal-cannula",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-pneumococcal-vaccine",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pneumococcal-vaccination",
+      "ask": "His records confirm he has never received a pneumococcal vaccine. Once he has recovered, which of the following is the most appropriate pneumococcal vaccination plan?",
+      "options": [
+        {
+          "text": "No vaccine, because this infection has given him lasting immunity",
+          "why": "Immunity after pneumococcal infection is specific to the capsule type that infected him. There are about 100 capsule types, so he remains at risk from the others."
+        },
+        {
+          "text": "A single dose of 20-valent pneumococcal conjugate vaccine (PCV20)",
+          "correct": true,
+          "why": "Since 2024, ACIP recommends pneumococcal vaccination for every adult aged 50 or older who has not had a conjugate vaccine: one dose of PCV20 or PCV21 alone, or PCV15 followed by PPSV23 at least a year later. His diabetes alone would have qualified him at a younger age as well. Linking the capsule to a carrier protein recruits helper T cells, so the conjugate vaccine produces memory B cells and a stronger, longer response than the polysaccharide alone. It can be given before discharge once the acute illness has settled, along with this season's influenza vaccine."
+        },
+        {
+          "text": "A single dose of 23-valent polysaccharide vaccine (PPSV23)",
+          "why": "Pure polysaccharide vaccines trigger a T-cell-independent response with no memory and weaker protection. PPSV23 is now used only to complete a series after PCV15, not alone."
+        },
+        {
+          "text": "A single dose of 15-valent conjugate vaccine (PCV15) alone",
+          "why": "PCV15 covers too few serotypes on its own. When PCV15 is used, it must be followed by PPSV23 at least 1 year later (at least 8 weeks for people with immune compromise, a CSF leak or a cochlear implant)."
+        },
+        {
+          "text": "No pneumococcal vaccine until he turns 65",
+          "why": "Age 65 was the old threshold. The recommendation now starts at 50, and chronic conditions such as diabetes (or current smoking) qualify adults even younger."
+        }
+      ],
+      "keyPoint": "Adults 50 and older (or younger with risk conditions) who have never had a conjugate pneumococcal vaccine: PCV20 or PCV21 once, or PCV15 then PPSV23 a year later. Give the influenza vaccine every season as well.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 10",
+        "text": [
+          "Over the 3 days of tPA and DNase, the tube drained another 1.7 L. His fever settled on Day 7 and a chest X-ray on Day 8 showed only a thin rim of pleural thickening, so the tube was removed. He received PCV20 and the influenza vaccine before discharge.",
+          "He goes home on Day 10 on oral amoxicillin to complete about 4 weeks of antibiotics, with the length guided by how he and his imaging respond. He will be seen in clinic in 1-2 weeks and have a chest X-ray in 6-8 weeks to check that the pleural space has cleared after the infected effusion; routine follow-up imaging is not needed after an uncomplicated pneumonia that resolves. His metformin is restarted at discharge. At 63 with 35 pack-years, having quit 3 years ago, he is eligible for yearly low-dose CT lung cancer screening, which his primary care doctor will arrange."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 78,
+          "bp": "128/76",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, walking the hallway without stopping.",
+          "pulm": "Mildly decreased breath sounds at the right base. No egophony. Left lung clear."
+        },
+        "findings": [
+          "chest-wall-dressing-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Adeyemi to Dr. Hale: a 63-year-old school bus driver and former smoker with diabetes, admitted with pneumococcal pneumonia and bacteremia, whose fever persisted because of a complicated parapneumonic effusion that needed a chest tube and intrapleural tPA and DNase.",
+    "questions": [
+      {
+        "id": "p1-lung-abscess",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "lung-abscess",
+        "lead": "Pneumonia does not always come in through the front door this way. Consider a different patient.",
+        "ask": "A 58-year-old man with epilepsy who often misses doses of his antiseizure medication has badly decayed teeth and several dental abscesses. He has had 3 weeks of fevers, night sweats, a 4-kg weight loss and a cough with foul-tasting sputum. A month ago he had a generalized seizure in his sleep and bit his tongue. Chest X-ray shows a thick-walled cavity with an air-fluid level in the posterior segment of the right upper lobe. Three sputum acid-fast smears are negative. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Intravenous ceftriaxone plus azithromycin",
+            "why": "This covers the usual community pathogens but has weak activity against the oral anaerobes that cause a lung abscess after aspiration."
+          },
+          {
+            "text": "Oral metronidazole alone",
+            "why": "Metronidazole kills strict anaerobes but misses the aerobic and microaerophilic streptococci that are part of this mixed infection; used alone it often fails in lung abscess."
+          },
+          {
+            "text": "CT-guided percutaneous drainage of the cavity",
+            "why": "Most lung abscesses drain on their own through the bronchus and heal with antibiotics. Drainage or resection is kept for those that do not respond, are very large, or are complicated by empyema."
+          },
+          {
+            "text": "Intravenous ampicillin-sulbactam",
+            "correct": true,
+            "why": "Aspiration during a seizure, poor dentition and dental infection, a subacute course, foul sputum and a cavity in a dependent segment (posterior upper lobe or superior lower lobe when lying down) point to an anaerobic lung abscess from mouth flora (Peptostreptococcus, Prevotella, Fusobacterium, Bacteroides). A beta-lactam with a beta-lactamase inhibitor covers them, followed by oral amoxicillin-clavulanate for weeks until imaging clears; clindamycin is an alternative for penicillin allergy. By contrast, ordinary aspiration pneumonia without abscess or empyema does not routinely need added anaerobic coverage."
+          },
+          {
+            "text": "Isoniazid, rifampin, pyrazinamide and ethambutol",
+            "why": "Reactivation tuberculosis can cavitate in the upper lobes, but his smears are negative, and the foul sputum, recent aspiration and dependent location point to an anaerobic abscess."
+          }
+        ],
+        "keyPoint": "Lung abscess after aspiration (seizures, alcohol, stroke, poor teeth): cavity with an air-fluid level in a dependent segment. Treat with ampicillin-sulbactam, then amoxicillin-clavulanate (clindamycin if penicillin-allergic); drainage only if it fails. Plain aspiration pneumonia without abscess or empyema does not need routine anaerobic coverage."
+      },
+      {
+        "id": "p2-legionella",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "legionella-pneumonia",
+        "lead": "Next, an atypical one.",
+        "ask": "A 66-year-old man who services the rooftop cooling towers of an office building has had 3 days of fever to 39.8 C, a dry cough, watery diarrhea and new confusion. Sodium is 127 mEq/L and ALT 96 U/L. Chest X-ray shows patchy left lower lobe infiltrates. Sputum Gram stain shows many neutrophils but no organisms. Which of the following tests is most likely to confirm the diagnosis quickly?",
+        "options": [
+          {
+            "text": "Urine Legionella antigen",
+            "correct": true,
+            "why": "High fever, diarrhea, confusion, hyponatremia and abnormal liver tests with neutrophils but no bacteria on Gram stain, after exposure to aerosolized water, point to Legionella pneumophila. The urine antigen returns within hours and stays positive after antibiotics start, but it detects only serogroup 1 (most cases), so sputum culture on buffered charcoal yeast extract with cysteine and iron is sent as well. Treat with levofloxacin or azithromycin; it lives inside macrophages, so beta-lactams do not work."
+          },
+          {
+            "text": "Cold agglutinin titer",
+            "why": "Cold agglutinins suggest Mycoplasma, which usually causes a milder walking pneumonia in younger adults. The test is nonspecific and no longer used to diagnose it."
+          },
+          {
+            "text": "Sputum acid-fast smear",
+            "why": "Tuberculosis is subacute, with weight loss and night sweats, often with upper lobe cavities. It does not cause 3 days of high fever with diarrhea and hyponatremia."
+          },
+          {
+            "text": "Blood cultures",
+            "why": "Legionella rarely grows in routine blood cultures, and results would take days. They help in pneumococcal pneumonia, not here."
+          },
+          {
+            "text": "Urine pneumococcal antigen",
+            "why": "Pneumococcus usually shows gram-positive diplococci on sputum Gram stain and rarely causes diarrhea with marked hyponatremia. The exposure and features point elsewhere."
+          }
+        ],
+        "keyPoint": "Legionella: water aerosol exposure, high fever, diarrhea, confusion, hyponatremia, raised liver enzymes, Gram stain with neutrophils but no organisms. Urine antigen (serogroup 1) for a fast diagnosis; treat with a fluoroquinolone or macrolide."
+      },
+      {
+        "id": "p3-diuresed-transudate",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "congestive-heart-failure",
+        "lead": "Last one: Light's criteria do not always tell the truth.",
+        "ask": "A 77-year-old woman with heart failure and an ejection fraction of 25% is admitted with dyspnea and bilateral pleural effusions, larger on the right. After 4 days of intravenous furosemide, a right thoracentesis shows: pleural protein 3.4 g/dL (serum 6.2), pleural LDH 110 U/L (serum 210; upper normal 280), pleural albumin 1.6 g/dL (serum 3.5). The fluid is clear yellow with 600 white cells per microliter, mostly lymphocytes. Which of the following is the most likely cause of the effusion?",
+        "options": [
+          {
+            "text": "Parapneumonic effusion",
+            "why": "Parapneumonic fluid is neutrophil-rich with a high LDH and accompanies a pneumonia. Hers is clear, has few cells and a low LDH, and the effusions are on both sides."
+          },
+          {
+            "text": "Malignant pleural effusion",
+            "why": "Malignant effusions are true exudates with a high LDH and usually a low albumin gradient. Her albumin gradient points to a transudate."
+          },
+          {
+            "text": "Heart failure, with protein concentrated by diuresis",
+            "correct": true,
+            "why": "Heart failure raises pulmonary capillary pressure, pushing protein-poor fluid through intact capillaries into the pleural space: a transudate. Diuretics remove water from the effusion faster than protein, so after several days her protein ratio (3.4/6.2 = 0.55) crosses the exudate cutoff while both LDH criteria stay negative. When Light's criteria call an effusion an exudate but heart failure is the likely cause, check the serum-pleural albumin gradient: over 1.2 g/dL (hers is 1.9) means a transudate. The serum-pleural protein gradient (over 3.1 g/dL) is less reliable: hers is 2.8, which is why the albumin gradient is preferred. A high pleural NT-proBNP supports the same conclusion."
+          },
+          {
+            "text": "Pulmonary embolism with infarction",
+            "why": "Effusions from pulmonary embolism are usually small, one-sided, often bloody exudates with sudden pleuritic pain. Her bilateral effusions and albumin gradient fit heart failure."
+          },
+          {
+            "text": "Tuberculous pleuritis",
+            "why": "Tuberculous effusions are lymphocytic but are true exudates with a high protein, high LDH and high adenosine deaminase, usually on one side. A low LDH and a large albumin gradient argue against it."
+          }
+        ],
+        "keyPoint": "Diuresis can make a heart failure transudate look like an exudate by Light's protein criterion. If the clinical picture says transudate, a serum-pleural albumin gradient over 1.2 g/dL confirms it."
+      }
+    ]
+  }
+}

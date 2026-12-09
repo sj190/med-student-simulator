@@ -432,6 +432,14 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     rect(x - 1, 72, w + 2, 11, WHITE);
     for (let y = 74; y < 83; y += 2) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
   }
+  if (f.has('knee-dressing-right')) {
+    // bulky gauze dressing wrapped around the patient's right knee (after a washout)
+    const { x, w } = legs[0];
+    rect(x - 2, 65, w + 4, 1, GOWN_DARK); // gown hem pushed up
+    rect(x - 1, 66, w + 2, 7, WHITE);
+    for (const y of [68, 70]) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
+    rect(x + w, 66, 1, 7, GAUZE_SHADE);
+  }
   if (f.has('leg-dressing-right')) {
     // gauze wrapped around the patient's right shin (fasciotomy or wound dressing)
     const { x, w } = legs[0];
@@ -629,6 +637,13 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     rect(60, 49, 5, 4, '#e9f1f5'); // clear dressing
     rect(61, 50, 3, 2, WHITE);
     px(64, 51, '#7cc4ff'); // hub
+  }
+  if (f.has('chest-wall-dressing-right') && !f.has('chest-tube')) {
+    // square gauze dressing on the right side of the chest where a chest tube was removed
+    rect(32, 46, 4, 4, WHITE);
+    rect(32, 49, 4, 1, GAUZE_SHADE);
+    rect(31, 47, 1, 2, TAPE);
+    rect(36, 47, 1, 2, TAPE);
   }
   if (f.has('chest-tube')) {
     // tube out of a dressing on the side of the chest, down past the hand to the drain on the floor
