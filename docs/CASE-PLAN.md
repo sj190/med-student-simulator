@@ -81,7 +81,7 @@ Hair styles: short, long, bun, buzz.
 | ob-preterm-labor-01 | preterm-labor, preterm-premature-rupture-of-membranes, group-b-streptococcus-in-pregnancy | 31 weeks: steroids, magnesium, tocolysis, GBS | Mrs. Lina Nguyen, 28 F, #f1c27d, long #141414 | reviewed |
 | ob-labor-arrest-01 | labor-protraction-and-arrest, fetal-heart-rate-tracing, normal-labor | Active-phase arrest; decelerations; cesarean | Mrs. Rachel Goldberg, 34 F, #ffdbac, long #6b4a2f | planned |
 | ob-molar-01 | hydatidiform-mole, gestational-trophoblastic-neoplasia, hyperemesis-gravidarum | Very high hCG; suction D&C; hCG follow-up | Ms. Abena Mensah, 22 F, #5c3a21, bun #141414 | reviewed |
-| ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Mrs. Katarzyna Zielinski, 37 F, #ffdbac, long #6b4a2f | planned |
+| ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Ms. Hana Kobayashi, 33 F, #f1c27d, long #141414 | reviewed |
 | ob-ovarian-ca-01 | ovarian-cancer | Bloating, ascites, complex adnexal mass; BRCA | Mrs. Judith Abrams, 61 F, #f1c27d, short #9a9a9a | planned |
 | ob-fibroids-01 | uterine-leiomyoma | Heavy periods, anemia, enlarged irregular uterus | Ms. Ebony Mitchell, 41 F, #5c3a21, long #141414 | planned |
 | ob-cervical-ca-01 | cervical-cancer, cervical-cancer-screening | Postcoital bleeding; screening history; colposcopy | Ms. Valeria Castillo, 39 F, #c68642, long #2b1a10 | planned |
