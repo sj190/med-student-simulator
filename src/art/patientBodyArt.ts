@@ -1197,6 +1197,16 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x + 1, 21, 3, 1, t.skinDark);
     }
   }
+  if (f.has('eyes-up')) {
+    // oculogyric crisis: both eyes fixed upward, white showing below the irises, brows raised
+    for (const x of [41, 48]) {
+      rect(x, 15, 3, 1, brow);
+      rect(x, 16, 3, 1, t.skin);
+      rect(x, 17, 3, 3, t.eyeWhite);
+      rect(x + 1, 17, 1, 1, OUT);
+      rect(x, 20, 3, 1, t.skin);
+    }
+  }
   // esotropia-right/-left: one eye turned in toward the nose (the pupil sits at the inner corner)
   for (const [id, x, inner] of [['esotropia-right', 41, 43], ['esotropia-left', 48, 48]] as [string, number, number][]) {
     if (!f.has(id)) continue;
@@ -1218,6 +1228,18 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   // nose
   rect(45, 20, 1, 3, t.skinShade);
   rect(45, 23, 2, 1, t.skinDark);
+  if (f.has('nose-papule')) {
+    // pearly, shiny pink bump on the left side of the nose with a tiny red vessel across it (basal cell carcinoma)
+    px(47, 21, blend(t.skin, '#f6e6e0', 0.6));
+    px(47, 22, blend(t.skin, '#e0a8a0', 0.45));
+    px(48, 21, blend(t.skin, '#c0505a', 0.5));
+  }
+  if (f.has('nose-dressing')) {
+    // small square dressing on the left side of the nose (after skin surgery)
+    rect(46, 20, 3, 3, WHITE);
+    px(48, 22, GAUZE_SHADE);
+    px(46, 20, TAPE);
+  }
   if (f.has('retractions')) {
     // nostrils flaring out with each breath
     px(44, 23, t.skinDark);
@@ -1241,6 +1263,15 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(44, 25, 4, 1, t.lips);
     px(43, 24, t.lips);
     px(48, 24, t.lips);
+  }
+  if (f.has('orofacial-dyskinesia')) {
+    // puckered, pursed lips with the tongue tip pushing out and one cheek bulging (lip smacking, tongue movements)
+    rect(43, 24, 6, 3, t.skin);
+    rect(44, 24, 3, 2, t.lips);
+    px(45, 25, lipsDark);
+    px(47, 25, '#d0606a'); // tongue tip at the corner
+    px(49, 24, shade(t.skin, 0.12)); // cheek pushed out from inside
+    px(49, 25, t.skinShade);
   }
   if (f.has('drooling')) {
     // saliva running from the corner of the mouth down the chin
@@ -1384,6 +1415,12 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 2, 58, t.skinShade);
       p.px(x + 2, 59, t.skinShade);
       p.px(x + 5, 60, t.skinShade);
+    }
+    if (f.has('actinic-keratoses')) {
+      // rough pink scaly spots on the backs of the hands (sun damage)
+      p.px(x + 1, 58, blend(t.skin, '#d98a7a', 0.6));
+      p.px(x + 4, 59, blend(t.skin, '#d98a7a', 0.6));
+      p.px(x + 2, 60, blend(t.skin, '#e8c9a8', 0.5));
     }
     if (f.has('clubbing')) {
       // rounded, bulging fingertips with shiny bluish-pink nail beds
