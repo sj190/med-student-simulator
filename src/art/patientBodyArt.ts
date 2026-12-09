@@ -1517,6 +1517,14 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     p.rect(x, 58, 6, 3, t.skin);
     p.rect(x, 61, 6, 1, t.fingertips);
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
+    if (f.has('vitiligo-hands')) {
+      // vitiligo: sharply outlined milk-white patches on the backs of the hands and around the knuckles
+      const white = blend(t.skin, '#fbf4ec', 0.8);
+      p.rect(x + 1, 58, 2, 2, white);
+      p.px(x + 3, 58, white);
+      p.px(x + 4, 60, white);
+      p.px(x + (x === 26 ? 4 : 1), 61, blend(t.fingertips, '#fbf4ec', 0.7));
+    }
     if (x === 60 && f.has('thumb-spica-left')) {
       // thumb spica: the cast wraps the wrist and the thumb (inner side of the patient's left hand); fingers free
       p.rect(x, 57, 3, 4, '#f3f1ea');
