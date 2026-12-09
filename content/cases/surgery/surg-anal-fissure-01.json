@@ -1,0 +1,474 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-anal-fissure-01",
+  "status": "draft",
+  "title": "Posterior midline anal fissure after iron-induced constipation, from conservative care to sphincterotomy",
+  "rotation": "surgery",
+  "guideline": "ASCRS Clinical Practice Guideline for the Management of Anal Fissures (2023); ASCRS Clinical Practice Guideline for the Management of Hemorrhoids (2018)",
+  "topics": [
+    {
+      "topicId": "anal-fissure",
+      "name": "Anal fissure: tearing pain during and after defecation with a streak of bright red blood; diagnosis by gentle inspection with the buttocks separated",
+      "level": "step2"
+    },
+    {
+      "topicId": "anal-fissure",
+      "name": "Fissure care ladder: fiber, fluids, stool softener, sitz baths, topical anesthetic -> topical diltiazem or nitroglycerin -> botulinum toxin -> lateral internal sphincterotomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "anal-fissure",
+      "name": "Chronic fissure (over 8 weeks): sentinel skin tag, hypertrophied anal papilla, exposed internal sphincter fibers",
+      "level": "step2"
+    },
+    {
+      "topicId": "nitrates",
+      "name": "Nitroglycerin releases nitric oxide -> guanylyl cyclase -> cGMP -> smooth muscle relaxation; headache from vasodilation",
+      "level": "step1"
+    },
+    {
+      "topicId": "calcium-channel-blockers",
+      "name": "Topical diltiazem relaxes the internal sphincter by blocking L-type calcium channels, with fewer headaches than nitroglycerin",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhoids",
+      "name": "Internal hemorrhoids: painless bright red bleeding, grading by prolapse, rubber band ligation; thrombosed external hemorrhoid as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "anogenital-warts",
+      "name": "Atypical anal ulcer or fissure (off the midline, painless, indurated) in a person with HIV and prior HPV warts: anal squamous cell carcinoma until biopsy shows otherwise; chemoradiation is first-line treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "pudendal-nerve",
+      "name": "Pectinate line: somatic pudendal sensation, systemic veins, superficial inguinal nodes and squamous lining below; visceral, portal, internal iliac and columnar above",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Renata Oliveira",
+    "age": 28,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "I'm sorry, I'd rather stand. Every time I go to the bathroom it feels like I'm tearing, and then it burns for an hour.",
+    "afterEncounter": "I've started setting an alarm to drink water during my shifts. I don't want to go through that again."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 28-year-old woman is seen in the general surgery clinic, referred by her primary care clinician for rectal pain and bleeding. Nine days ago she passed a large, hard stool and felt a sudden sharp, tearing pain at the anus. Since then every bowel movement brings the same cutting pain, followed by a deep burning ache that lasts 1-2 hours. She sees a streak of bright red blood on the toilet paper and on the surface of the stool, but no blood in the bowl and no clots. She has started putting off going to the bathroom because she dreads the pain.",
+      "She is a pastry chef who starts work at 4 a.m. and says she rarely stops to drink water during a shift. Five weeks ago her primary care clinician started ferrous sulfate 325 mg once daily for iron deficiency from heavy periods, which began after a copper IUD was placed last year. Since then her stools have been hard and come every 3-4 days. She has not felt a lump at the anus and has had no fever, discharge, diarrhea, abdominal pain or weight loss. She has never been pregnant. She has had one male partner for 3 years and has never had anal intercourse. There is no family history of inflammatory bowel disease or colorectal cancer."
+    ],
+    "exam": {
+      "general": "Well appearing but uncomfortable. Prefers to stand and shifts her weight often.",
+      "heent": "Conjunctivae slightly pale.",
+      "cardio": "Regular rhythm. No murmur.",
+      "abdomen": "Soft, not tender, not distended. Normal bowel sounds. No masses.",
+      "lymph": "No inguinal lymphadenopathy."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 88,
+      "bp": "116/72",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Primary care labs, 5 weeks ago",
+        "values": {
+          "hgb": 10.6,
+          "mcv": 76,
+          "ferritin": 7
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "anal-fissure",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Thrombosed external hemorrhoid",
+          "why": "A clot in an external hemorrhoid causes constant, severe pain from a tender, bluish lump at the anal verge that the patient can usually feel. The pain does not come and go with each bowel movement, and she has felt no lump."
+        },
+        {
+          "text": "Internal hemorrhoids",
+          "why": "Internal hemorrhoids sit above the pectinate line, where there are no somatic pain fibers, so they bleed bright red blood painlessly, often dripping into the bowl. Severe pain with every bowel movement argues against them."
+        },
+        {
+          "text": "Anal fissure",
+          "correct": true,
+          "why": "A hard stool tearing the anoderm, then a sharp, cutting pain with each bowel movement, a burning ache that lasts an hour or more as the internal sphincter spasms, and a small streak of bright red blood on the paper: this is the classic fissure. Fear of the pain makes her delay, the stool gets harder and the tear reopens. Most fissures lie in the posterior midline; anterior midline fissures are more common in women, especially after childbirth."
+        },
+        {
+          "text": "Perianal abscess",
+          "why": "An abscess causes a constant, throbbing pain that builds over a few days whether or not she has a bowel movement, often with fever and a tender, warm swelling beside the anus. Bleeding is not a typical feature."
+        },
+        {
+          "text": "Anal squamous cell carcinoma",
+          "why": "Anal cancer can cause bleeding and pain, but it is rare at 28 without risk factors such as HIV, receptive anal intercourse, prior anal warts or smoking, and it usually presents as a mass or a nonhealing ulcer rather than pain that began abruptly with one hard stool."
+        }
+      ],
+      "keyPoint": "Sharp, tearing pain during defecation that lingers for an hour or more, with a streak of bright red blood on the paper after hard stools, is an anal fissure. Painless bright red bleeding points to internal hemorrhoids.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Visit 1",
+        "text": [
+          "You explain that the next step is to look at the area. She agrees, but asks that nothing be put inside because even wiping hurts. A nurse joins the room as a chaperone, and she lies on her left side with her knees drawn up and a drape over her legs."
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-exam",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "anal-fissure",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Gentle inspection of the anal verge with the buttocks spread apart",
+          "correct": true,
+          "why": "Most fissures sit at the lower end of the anal canal and can be seen simply by gently separating the buttocks. The diagnosis is clinical, so this is enough to confirm it. Inserting a finger or an anoscope into a spastic, torn canal causes severe pain and adds little when the tear is in plain view."
+        },
+        {
+          "text": "Digital rectal examination followed by anoscopy",
+          "why": "These are part of a full anorectal exam, but in a patient with an acute, very painful fissure they cause intense pain and sphincter spasm. They can wait until the pain settles, or be done under anesthesia if the diagnosis is still unclear."
+        },
+        {
+          "text": "Flexible sigmoidoscopy",
+          "why": "Sigmoidoscopy looks at the rectum and sigmoid colon. Her bleeding comes from the anal canal and is fully explained by the history; a scope through a painful fissure would add pain without changing management."
+        },
+        {
+          "text": "CT scan of the pelvis with contrast",
+          "why": "CT helps when a deep perirectal abscess is suspected, for example with fever and pain but nothing visible outside. A superficial tear of the anoderm does not show on CT."
+        },
+        {
+          "text": "Examination of the anal canal under general anesthesia",
+          "why": "An exam under anesthesia is useful when pain makes any exam impossible and an abscess, fistula or tumor must be excluded. It is not the first step when gentle inspection in clinic is likely to show the problem."
+        }
+      ],
+      "keyPoint": "Diagnose an anal fissure by gentle inspection with the buttocks separated. Avoid a digital exam or anoscopy while the fissure is acutely painful.",
+      "reveal": {
+        "time": "During the exam",
+        "at": "Visit 1",
+        "text": [
+          "With gentle separation of the buttocks, a thin, linear tear about 6 mm long is seen in the anoderm in the posterior midline. Its base is pink and clean and its edges are flat. The anal opening is tightly puckered from sphincter spasm. There is no skin tag, lump, swelling, redness, discharge, warts or second tear. A digital exam is deferred."
+        ],
+        "exam": {
+          "rectal": "Posterior midline tear of the anoderm, about 6 mm long, with a clean pink base and flat edges. Tight, puckered anal opening (sphincter spasm). No sentinel tag, mass, fluctuance or other fissure. Digital exam deferred because of pain.",
+          "skin": "Perianal skin intact apart from the tear. No warts, ulcers or rash."
+        },
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-initial-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anal-fissure",
+      "ask": "Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "text": "Lateral internal sphincterotomy",
+          "harmful": true,
+          "why": "Sphincterotomy heals more than 90% of fissures, but it permanently weakens the internal sphincter and carries a small risk of incontinence. It is reserved for chronic fissures that fail medical treatment. Most acute fissures heal without any procedure."
+        },
+        {
+          "text": "Rubber band ligation in the office",
+          "why": "Banding treats internal hemorrhoids, which lie above the pectinate line and are painless. A band placed on the sensitive anoderm below the line would cause severe pain, and she has no hemorrhoid to band."
+        },
+        {
+          "text": "Hydrocortisone enemas for 2 weeks",
+          "why": "Steroid enemas treat inflammation of the rectal lining, as in ulcerative proctitis. They do nothing for a mechanical tear of the anoderm and do not soften the stool or relax the sphincter."
+        },
+        {
+          "text": "Fiber, fluids, sitz baths and topical lidocaine",
+          "correct": true,
+          "why": "Soft, bulky stools stop the tear from reopening, warm sitz baths relax the spastic internal sphincter and improve blood flow, and a topical anesthetic eases the pain so she stops delaying bowel movements. About half of acute fissures heal within a few weeks with these measures alone. Her iron can be switched to every other day, which is absorbed better and constipates less."
+        },
+        {
+          "text": "Oral metronidazole and ciprofloxacin",
+          "why": "This combination is used for perianal Crohn disease with fistulas or for some abscesses after drainage. A simple fissure is not an infection, and antibiotics will not heal it."
+        }
+      ],
+      "keyPoint": "Acute anal fissure: start with fiber, fluids, a stool softener, sitz baths and a topical anesthetic. Treat the cause of the constipation as well.",
+      "reveal": {
+        "time": "12 weeks later",
+        "at": "Week 12",
+        "text": [
+          "She started a fiber supplement and polyethylene glycol, took warm sitz baths twice a day, used lidocaine gel before bowel movements, and her primary care clinician changed her iron to every other day. Within 2 weeks the pain was much better and the bleeding stopped.",
+          "During a busy holiday season at the bakery she stopped the fiber and the softener. Her stools became hard again, and for the past 8 weeks the tearing pain and the streak of blood have been back after most bowel movements. Four weeks ago her primary care clinician prescribed 0.4% nitroglycerin ointment twice a day. Within 20 minutes of each use she had a pounding headache across her forehead and felt lightheaded when she stood up, so she stopped it after 3 days. She returns to the surgery clinic."
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-nitroglycerin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "nitrates",
+      "ask": "Which of the following best explains both how the ointment she stopped is meant to heal the fissure and why it caused her headaches?",
+      "options": [
+        {
+          "text": "Blocks L-type calcium channels in vascular and sphincter smooth muscle",
+          "why": "This is how diltiazem and nifedipine relax the internal sphincter. They reach the same end result, a relaxed sphincter and better blood flow, but by lowering calcium entry into smooth muscle cells rather than through cGMP. Less calcium means less calcium-calmodulin to activate myosin light-chain kinase."
+        },
+        {
+          "text": "Releases nitric oxide, which raises cGMP and relaxes smooth muscle",
+          "correct": true,
+          "why": "Nitroglycerin is converted to nitric oxide, which activates soluble guanylyl cyclase. The rise in cGMP activates protein kinase G and, through myosin light-chain phosphatase, removes phosphate from myosin light chains, so smooth muscle relaxes. In the internal sphincter this lowers resting pressure and improves blood flow to the poorly perfused posterior anoderm. The same effect absorbed into the bloodstream dilates cerebral and meningeal vessels, causing headache, and dilates veins, causing lightheadedness on standing."
+        },
+        {
+          "text": "Inhibits phosphodiesterase-5, which slows the breakdown of cGMP",
+          "why": "This is the mechanism of sildenafil and tadalafil. They raise cGMP by blocking its breakdown, not by making more of it. Combined with a nitrate the effects add up and can cause severe hypotension, which is why the two must not be taken together."
+        },
+        {
+          "text": "Blocks acetylcholine release from presynaptic nerve terminals",
+          "why": "This is the action of botulinum toxin, which cleaves the SNARE proteins needed for vesicle release. Injected into the internal sphincter it lowers tone for about 3 months, but it does not cause headaches or dilate blood vessels throughout the body."
+        },
+        {
+          "text": "Stimulates beta-2 receptors, which raises cAMP in smooth muscle",
+          "why": "Beta-2 agonists such as albuterol relax bronchial and uterine smooth muscle through cAMP. They are not used for anal fissures, and their typical side effects are tremor and a fast heart rate rather than a pounding headache."
+        }
+      ],
+      "keyPoint": "Nitroglycerin donates nitric oxide, which activates guanylyl cyclase, raises cGMP and relaxes smooth muscle. Headache and lightheadedness are its most common side effects and often limit its use for fissures.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 12",
+        "text": [
+          "With a chaperone present and the buttocks gently separated, the posterior midline fissure is now deeper and wider, with raised, firm, rolled edges. Pale, horizontal white fibers of the internal sphincter are visible in its base. A small, soft skin tag sits at its outer end, and when she bears down gently a firm, pale nub of tissue is seen at its inner end. There is no other fissure and no swelling or discharge.",
+          "She asks whether there is a treatment that will not give her headaches and that does not involve an operation."
+        ],
+        "exam": {
+          "rectal": "Posterior midline fissure with indurated, rolled edges and exposed horizontal internal sphincter fibers at its base. Sentinel skin tag at the outer end; hypertrophied anal papilla at the inner end. No other fissure, mass or fluctuance."
+        },
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-chronic-fissure",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "calcium-channel-blockers",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Botulinum toxin injection into the internal sphincter",
+          "why": "Botulinum toxin is a good option for a chronic fissure that has not healed with a topical agent, and it is usually done with sedation or anesthesia. She has not yet tried the topical agent that causes few headaches, so it is a step too early."
+        },
+        {
+          "text": "Lateral internal sphincterotomy",
+          "why": "Sphincterotomy has the highest healing rate, but it permanently weakens part of the sphincter and carries a small risk of incontinence to gas or stool. It is usually offered after medical treatment has failed, and she wants to avoid an operation if possible."
+        },
+        {
+          "text": "Nitroglycerin ointment at twice the strength",
+          "why": "A higher dose raises the amount of nitric oxide reaching the bloodstream and makes headaches more likely. She could not tolerate the standard strength."
+        },
+        {
+          "text": "Oral nifedipine twice daily",
+          "why": "Oral calcium channel blockers can lower sphincter pressure, but they heal fewer fissures than the topical form and cause more systemic effects such as flushing, headache, dizziness and ankle swelling. Applying the drug where it is needed gives the benefit with far less exposure."
+        },
+        {
+          "text": "Topical diltiazem ointment",
+          "correct": true,
+          "why": "Her fissure is now chronic: symptoms for about 3 months with only a short break, plus a sentinel tag, a hypertrophied papilla and exposed sphincter fibers. The next step is a topical agent that lowers internal sphincter pressure. Topical diltiazem, a calcium channel blocker, heals about as many chronic fissures as nitroglycerin with far fewer headaches, so it is the clear choice for a patient who could not tolerate the nitrate. Fiber, a stool softener and sitz baths must continue alongside it, or the fissure will keep reopening."
+        }
+      ],
+      "keyPoint": "A chronic anal fissure (over 8 weeks, sentinel tag, hypertrophied papilla, exposed sphincter fibers) is treated first with a topical calcium channel blocker or nitroglycerin; diltiazem causes fewer headaches.",
+      "reveal": {
+        "time": "Over the next 8 months",
+        "at": "Month 10",
+        "text": [
+          "She used 2% diltiazem ointment three times a day for 8 weeks and restarted fiber and polyethylene glycol. The pain eased, but the fissure never fully closed. A urine pregnancy test was negative, and the surgeon injected botulinum toxin into the internal sphincter under brief sedation. The fissure healed over the next 6 weeks.",
+          "Now, 5 months after the injection and a week after a road trip with little water and hard stools, the tearing pain and bleeding are back. Gentle inspection shows the same posterior midline fissure, again with a sentinel tag and exposed sphincter fibers. A careful digital exam, tolerable this time with lidocaine gel, shows high resting tone and a strong squeeze. She has had no anal surgery, has never given birth and has normal control of gas and stool. She asks for something more lasting."
+        ],
+        "labs": [
+          {
+            "title": "Before the injection",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "exam": {
+          "rectal": "Recurrent posterior midline fissure with sentinel tag and exposed internal sphincter fibers. High resting anal tone, strong voluntary squeeze. No mass, fluctuance or other fissure."
+        },
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-refractory",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anal-fissure",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Manual dilation of the anus under anesthesia",
+          "harmful": true,
+          "why": "Forceful stretching tears the sphincter in an uncontrolled way and causes fecal incontinence far more often than a measured cut. It has been abandoned in favor of sphincterotomy."
+        },
+        {
+          "text": "Fissurectomy with an anal skin advancement flap",
+          "why": "A flap covers the fissure with healthy skin without cutting the sphincter. It is used for low-pressure fissures, for example after an obstetric sphincter injury, where weakening the sphincter further would risk incontinence. Her tone is high, which is the problem sphincterotomy fixes."
+        },
+        {
+          "text": "Lateral internal sphincterotomy",
+          "correct": true,
+          "why": "Her chronic fissure has recurred after a topical agent and botulinum toxin, and her sphincter tone is high with normal continence. Dividing part of the internal sphincter on the side of the canal permanently lowers resting pressure and heals more than 90% of fissures, with a low recurrence rate. The cut is made laterally, not through the posterior fissure, to avoid a keyhole deformity. She should be told about the small risk of minor incontinence, mostly to gas. She has never given birth; a later vaginal delivery could add to the risk, so this is part of the discussion, but with normal continence and high tone sphincterotomy is still the standard choice."
+        },
+        {
+          "text": "Colonoscopy with biopsy of the fissure",
+          "why": "Recurrence of a typical posterior midline fissure after a clear trigger, with no diarrhea, weight loss or other atypical features, does not suggest Crohn disease or cancer. The biopsy would add pain without changing the plan."
+        },
+        {
+          "text": "Another 8 weeks of topical diltiazem ointment",
+          "why": "Diltiazem did not heal this fissure on the first course, and it has now recurred after botulinum toxin as well. Repeating a treatment that already failed delays the one with the best chance of lasting healing."
+        }
+      ],
+      "keyPoint": "Lateral internal sphincterotomy is the treatment of choice for a chronic anal fissure that fails medical therapy; discuss the small risk of incontinence. Never treat a fissure with forceful anal dilation.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Month 12",
+        "text": [
+          "After counseling about the benefits and the small risk of incontinence, she had a left lateral internal sphincterotomy as an outpatient. The pain with bowel movements was gone within a week. At her 6-week visit the fissure has healed completely, and she controls gas and stool normally. She now keeps a water bottle at her workstation and takes a daily fiber supplement. She finished her iron course and her latest blood count is normal. Her primary care clinician is replacing the copper IUD with a levonorgestrel IUD to lighten her periods so the iron deficiency does not return."
+        ],
+        "labs": [
+          {
+            "title": "Primary care labs",
+            "values": {
+              "hgb": 12.9,
+              "mcv": 84,
+              "ferritin": 46
+            }
+          }
+        ],
+        "exam": {
+          "rectal": "Healed posterior midline fissure; small residual skin tag. Healed incision on the left lateral side. Normal resting tone and squeeze."
+        },
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Oliveira to Dr. Okoye: a pastry chef whose constipation from oral iron and low fluid intake led to a posterior midline fissure, which healed with conservative care, then recurred and became chronic, did not tolerate nitroglycerin, improved only partly with diltiazem and botulinum toxin, and finally healed after a lateral internal sphincterotomy.",
+    "questions": [
+      {
+        "id": "p1-internal-hemorrhoids",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hemorrhoids",
+        "lead": "Good. Bright red blood from below has another common source, and it behaves very differently.",
+        "ask": "A 36-year-old delivery driver has had painless bright red blood dripping into the toilet bowl after bowel movements for 4 months. Tissue bulges from the anus when he strains and slips back inside on its own. He has no weight loss, no change in bowel habits and no family history of colorectal cancer, and his hemoglobin is normal. Anoscopy shows enlarged, friable internal hemorrhoids above the pectinate line and no fissure. Eight weeks of fiber and more water have reduced the bleeding but not stopped it. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Excisional hemorrhoidectomy",
+            "why": "Surgical excision is reserved for hemorrhoids that stay prolapsed (grade IV), large grade III hemorrhoids, mixed internal and external disease, or failure of office procedures. It is more painful and has a longer recovery than banding."
+          },
+          {
+            "text": "Rubber band ligation in the office",
+            "correct": true,
+            "why": "His hemorrhoids prolapse and reduce on their own (grade II), and fiber alone has not controlled the bleeding. A band placed above the pectinate line, where there are no pain fibers, cuts off the blood supply; the tissue dies and falls off within about a week. It is done in the office without anesthesia."
+          },
+          {
+            "text": "Lateral internal sphincterotomy",
+            "why": "Sphincterotomy lowers sphincter pressure to heal chronic fissures. It does not shrink hemorrhoidal cushions, and he has no fissure."
+          },
+          {
+            "text": "Topical nitroglycerin ointment",
+            "why": "Nitroglycerin relaxes a spastic sphincter to heal a fissure. It does not treat bleeding internal hemorrhoids."
+          },
+          {
+            "text": "Excision of a thrombosed hemorrhoid",
+            "why": "Excision treats a thrombosed external hemorrhoid, a painful bluish lump at the anal verge, when the patient is seen within about 72 hours of onset; removing the whole hemorrhoid recurs less often than simply cutting out the clot. After 72 hours the pain is already fading and conservative care is used. His hemorrhoids are internal, painless and not thrombosed."
+          }
+        ],
+        "keyPoint": "Internal hemorrhoids bleed painlessly; grade by prolapse. Start with fiber and fluids, then rubber band ligation for grades I-II and most grade III; hemorrhoidectomy for grade IV, large grade III, mixed disease or failed office treatment. Excise a thrombosed external hemorrhoid within about 72 hours."
+      },
+      {
+        "id": "p2-atypical-anal-ulcer",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "anogenital-warts",
+        "lead": "Her fissure was in the typical place, with a typical cause. What if it had not been?",
+        "ask": "A 58-year-old man has had a sore at the anus for 3 months that leaves a little blood on the paper. It is nearly painless, even during bowel movements. He has had HIV for 20 years, now well controlled, had perianal warts treated several times in his 30s, and smokes a pack a day. Inspection shows a 1.5-cm ulcer on the right side of the anal verge, running into the canal, with firm, raised, rolled edges and a hard base. A firm, nontender 2-cm lymph node is felt in the right groin. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Topical diltiazem ointment and fiber",
+            "why": "This is right for a typical posterior midline fissure. A painless, hard, off-midline ulcer with a firm groin node is not a simple fissure, and treating it as one delays the diagnosis of a cancer."
+          },
+          {
+            "text": "Lateral internal sphincterotomy",
+            "harmful": true,
+            "why": "Cutting the sphincter next to a probable tumor delays the diagnosis, can spread tumor into the wound and weakens the sphincter that chemoradiation is meant to preserve."
+          },
+          {
+            "text": "Oral valacyclovir for 10 days",
+            "why": "Herpes can cause chronic anal ulcers in people with HIV, but those are usually painful, shallow and multiple, with soft edges. A single hard, rolled ulcer with a firm node needs tissue first; a herpes PCR can be sent from the same exam."
+          },
+          {
+            "text": "Examination under anesthesia with biopsy",
+            "correct": true,
+            "why": "Fissures or ulcers that are off the midline, painless, indurated, multiple, or that keep failing full treatment must be biopsied. Long-standing HIV, past anal HPV infection and smoking are the main risk factors for anal squamous cell carcinoma. His warts came from low-risk HPV types 6 and 11, but they mark anal HPV infection; the cancer comes from high-risk types, mainly HPV 16. A firm groin node suggests spread. An exam under anesthesia allows a full look at the canal and a deep biopsy of the edge; fine-needle aspiration of the node and staging imaging follow."
+          },
+          {
+            "text": "Abdominoperineal resection",
+            "why": "There is no tissue diagnosis yet, and even when anal squamous cell carcinoma is confirmed the first-line treatment is chemoradiation (the Nigro protocol: fluorouracil or capecitabine with mitomycin and radiation), which usually cures it and keeps the sphincter. Resection with a permanent colostomy is kept for disease that persists or returns after chemoradiation."
+          }
+        ],
+        "keyPoint": "Biopsy a fissure or ulcer that is off the midline, painless, indurated, multiple, or that keeps failing full treatment, and look for its cause: anal cancer, Crohn disease, HIV, syphilis, herpes or tuberculosis. Anal squamous cell carcinoma comes from high-risk HPV (mainly type 16), is more common with HIV and smoking, is treated first with chemoradiation, and is screened for in people with HIV with anal cytology or high-resolution anoscopy."
+      },
+      {
+        "id": "p3-pectinate-line",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "pudendal-nerve",
+        "lead": "Last one, from anatomy. Her fissure hurt so much because of where it was.",
+        "ask": "Ms. Oliveira's fissure lies in the anoderm below the pectinate line. Which of the following is also true of the anal canal below this line?",
+        "options": [
+          {
+            "text": "Its sensation travels in the inferior rectal branches of the pudendal nerve",
+            "correct": true,
+            "why": "Below the pectinate line the canal has somatic innervation from the inferior rectal nerves, branches of the pudendal nerve (S2-S4). Somatic fibers sense sharp, well-localized pain, which is why fissures and thrombosed external hemorrhoids hurt so much."
+          },
+          {
+            "text": "Its venous blood drains through the superior rectal vein to the portal system",
+            "why": "The superior rectal vein drains the canal above the pectinate line into the inferior mesenteric vein and the portal system. Below the line, the inferior rectal veins drain to the internal pudendal and internal iliac veins and on to the systemic circulation."
+          },
+          {
+            "text": "Its lymph drains first to the internal iliac lymph nodes",
+            "why": "Internal iliac nodes receive lymph from the canal above the pectinate line. Below the line, lymph goes to the superficial inguinal nodes, which is why a tumor of the lower anal canal can present with a lump in the groin."
+          },
+          {
+            "text": "Its lining is simple columnar epithelium with mucus-secreting glands",
+            "why": "Columnar lining belongs to the endoderm-derived canal above the pectinate line, where adenocarcinoma arises. Below the line the canal is lined by stratified squamous epithelium derived from ectoderm, where squamous cell carcinoma arises."
+          },
+          {
+            "text": "Its arterial supply comes from the superior rectal branch of the inferior mesenteric artery",
+            "why": "The superior rectal artery from the inferior mesenteric artery supplies the canal above the pectinate line. Below the line, blood comes from the inferior rectal arteries, branches of the internal pudendal artery."
+          }
+        ],
+        "keyPoint": "Below the pectinate line: somatic pudendal nerve (painful), inferior rectal artery and vein (systemic drainage), superficial inguinal nodes, squamous lining. Above it: visceral nerves (painless), superior rectal vessels (portal drainage), internal iliac nodes, columnar lining."
+      }
+    ]
+  }
+}
