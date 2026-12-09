@@ -151,7 +151,7 @@ Hair styles: short, long, bun, buzz.
 | peds-itp-01 | immune-thrombocytopenia, acute-lymphoblastic-leukemia | Petechiae after a virus; when to treat | Sofia Marino, 4 F, #f1c27d, long #6b4a2f | reviewed |
 | peds-neonatal-fever-01 | neonatal-sepsis, bacterial-meningitis, group-b-streptococcus-in-pregnancy | Febrile 3-week-old: full work-up and empiric antibiotics | Isaac Levi, 3 weeks (age 0), M, #ffdbac, short #6b4a2f | reviewed |
 | peds-hus-01 | hemolytic-uremic-syndrome, thrombotic-thrombocytopenic-purpura | Bloody diarrhea, then kidney injury; no antibiotics | Ella Schmidt, 3 F, #ffdbac, long #d8b45a | reviewed |
-| peds-cf-01 | cystic-fibrosis | Recurrent chest infections and poor growth; sweat chloride | Liam O'Brien, 2 M, #ffdbac, short #a8461e | planned |
+| peds-cf-01 | cystic-fibrosis | Recurrent chest infections and poor growth; sweat chloride | Liam O'Brien, 2 M, #ffdbac, short #a8461e | reviewed |
 | peds-asthma-01 | asthma | School-age asthma attack; steroids; controller therapy | Zara Ahmed, 8 F, #a8723f, long #141414 | planned |
 | peds-croup-01 | croup, epiglottitis | Barky cough and stridor; dexamethasone, nebulized epinephrine | Oliver Novak, 2 M, #ffdbac, short #d8b45a | reviewed |
 | peds-volvulus-01 | malrotation-with-midgut-volvulus | Newborn with bilious vomiting; upper GI series; surgery | Amir Rahimi, 6 days (age 0), M, #e0ac69, short #141414 | planned |
