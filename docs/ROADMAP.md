@@ -65,8 +65,8 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 Batches of ~10 cases per floor: `case-author` drafts from target topics, `case-reviewer` checks,
 fix, designer spot-checks, `npm run coverage`. Targets: IM 60, Peds 40, OB/GYN 30, Surgery 30,
 Psych 30, Neuro 30, FM 30; launch goal 20 per floor. New findings/catalog entries as cases need them.
-- [ ] Batch 1: 10 per floor (IM: 7 more to reach 10)
-- [ ] Batch 2: 20 per floor (launch goal)
+- [x] Batch 1: 10 per floor
+- [x] Batch 2: 20 per floor (launch goal; all reviewed, still status "draft" awaiting designer spot-checks)
 - [ ] Batch 3+: up to the targets (IM and Peds first)
 
 ## Later
