@@ -83,7 +83,7 @@ Hair styles: short, long, bun, buzz.
 | ob-molar-01 | hydatidiform-mole, gestational-trophoblastic-neoplasia, hyperemesis-gravidarum | Very high hCG; suction D&C; hCG follow-up | Ms. Abena Mensah, 22 F, #5c3a21, bun #141414 | reviewed |
 | ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Ms. Hana Kobayashi, 33 F, #f1c27d, long #141414 | reviewed |
 | ob-ovarian-ca-01 | ovarian-cancer | Bloating, ascites, complex adnexal mass; BRCA | Mrs. Judith Abrams, 61 F, #f1c27d, short #9a9a9a | planned |
-| ob-fibroids-01 | uterine-leiomyoma | Heavy periods, anemia, enlarged irregular uterus | Ms. Ebony Mitchell, 41 F, #5c3a21, long #141414 | planned |
+| ob-fibroids-01 | uterine-leiomyoma | Heavy periods, anemia, enlarged irregular uterus | Ms. Ebony Mitchell, 41 F, #5c3a21, long #141414 | reviewed |
 | ob-cervical-ca-01 | cervical-cancer, cervical-cancer-screening | Postcoital bleeding; screening history; colposcopy | Ms. Valeria Castillo, 39 F, #c68642, long #2b1a10 | planned |
 | ob-vaginitis-01 | bacterial-vaginosis, trichomoniasis, vulvovaginal-candidiasis | Vaginal discharge in pregnancy | Ms. Kayla Reed, 23 F, #e0ac69, long #6b4a2f | planned |
 | ob-syphilis-01 | syphilis | Positive prenatal syphilis screen; penicillin allergy; congenital syphilis | Ms. Destiny Howard, 20 F, #8d5524, bun #141414 | planned |
