@@ -453,6 +453,17 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     for (const y of [68, 70]) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
     rect(x + w, 66, 1, 7, GAUZE_SHADE);
   }
+  if (f.has('afo-right')) {
+    // plastic ankle-foot orthosis on the patient's right leg: off-white shell edges along the calf, held by dark straps
+    const { x, w } = legs[0];
+    const shell = '#eef0ee';
+    rect(x - 1, 73, 1, 12, shell);
+    rect(x + w, 73, 1, 12, '#c9ccc9');
+    rect(x - 1, 84, w + 2, 1, shell); // footplate edge under the heel
+    rect(x - 1, 74, w + 2, 2, '#34415a'); // strap below the knee
+    px(x + w - 1, 74, '#56637c');
+    rect(x - 1, 81, w + 2, 1, '#34415a'); // strap over the ankle
+  }
   if (f.has('leg-dressing-right')) {
     // gauze wrapped around the patient's right shin (fasciotomy or wound dressing)
     const { x, w } = legs[0];
@@ -746,6 +757,14 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     }
   }
   if (f.has('cervical-collar')) paintCollar(p);
+  if (f.has('neck-dressing-left')) {
+    // gauze dressing taped along the left side of the neck (viewer's right), along the front edge of the neck muscle
+    rect(48, 29, 3, 5, WHITE);
+    rect(48, 33, 3, 1, GAUZE_SHADE);
+    px(50, 29, GAUZE_SHADE);
+    rect(48, 28, 3, 1, '#e8dcc0'); // tape
+    rect(48, 34, 3, 1, '#e8dcc0');
+  }
 
   // hair on top
   if (style === 'buzz') {
