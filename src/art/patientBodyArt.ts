@@ -1587,12 +1587,18 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   }
 }
 
-/** Spots and shading on the skin of the face: thin-wasted, acne, rash-maculopapular. */
+/** Spots and shading on the skin of the face: thin-wasted, temporal-wasting, acne, rash-maculopapular. */
 function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('thin-wasted')) {
     dots(p, [[40, 23], [40, 24], [40, 25], [51, 23], [51, 24], [51, 25], [39, 15], [39, 16]], t.skinShade); // hollow cheeks, temples
     dots(p, [[52, 15], [52, 16]], t.skinDark);
     dots(p, [[40, 21], [51, 21]], t.skinLight); // cheekbones
+  }
+  if (f.has('temporal-wasting')) {
+    // long, narrow face: hollow temples and thin jaw muscles, with the face otherwise normal
+    dots(p, [[38, 15], [38, 16], [39, 15], [39, 16], [39, 17], [52, 15], [52, 16], [52, 17], [53, 15], [53, 16]], t.skinShade);
+    dots(p, [[40, 24], [40, 25], [40, 26], [51, 24], [51, 25], [51, 26]], t.skinShade);
+    dots(p, [[39, 16], [52, 16]], t.skinDark);
   }
   if (f.has('acne')) {
     dots(p, [[43, 15], [49, 15], [46, 14], [40, 22], [42, 23], [50, 23], [51, 21], [44, 27], [47, 27], [39, 24]], blend(t.skin, '#c0453f', 0.6));
