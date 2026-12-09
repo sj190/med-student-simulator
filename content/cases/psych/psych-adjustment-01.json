@@ -1,0 +1,472 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-adjustment-01",
+  "status": "draft",
+  "title": "Adjustment disorder after a separation that deepens into major depression",
+  "rotation": "psych",
+  "guideline": "DSM-5-TR (APA, 2022) diagnostic criteria; VA/DoD Clinical Practice Guideline for the Management of Major Depressive Disorder (2022)",
+  "topics": [
+    {
+      "topicId": "adjustment-disorder",
+      "name": "Adjustment disorder: onset within 3 months of a stressor, distress out of proportion or impaired functioning, not another disorder, ends within 6 months; psychotherapy first",
+      "level": "step2"
+    },
+    {
+      "topicId": "major-depressive-disorder",
+      "name": "PHQ-9 to screen and rate severity; when adjustment disorder becomes MDD; adding an SSRI; giving an antidepressant 4-8 weeks",
+      "level": "step2"
+    },
+    {
+      "topicId": "suicide-risk-assessment",
+      "name": "Ask directly about suicidal thoughts; outpatient safety plan for a passive death wish",
+      "level": "step2"
+    },
+    {
+      "topicId": "defense-mechanisms",
+      "name": "Displacement vs projection, reaction formation, sublimation and passive aggression",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-stress-disorder",
+      "name": "Acute stress disorder needs a traumatic event, not just a stressful one",
+      "level": "step2"
+    },
+    {
+      "topicId": "normal-grief",
+      "name": "Normal grief (support and follow-up) vs prolonged grief disorder (DSM-5-TR: 12 months or more in adults, intense yearning; grief-focused psychotherapy)",
+      "level": "step2"
+    },
+    {
+      "topicId": "persistent-depressive-disorder",
+      "name": "Persistent depressive disorder: 2 years or more of depressed mood most days; SSRI plus psychotherapy",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Ana Sousa",
+    "age": 45,
+    "sex": "F",
+    "weightKg": 62,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Hello. I'm sorry, I told myself I wouldn't cry today. My doctor thought I should talk to someone.",
+    "afterEncounter": "Thank you for listening to me. I feel more like myself than I have in months."
+  },
+  "opening": {
+    "time": "First visit",
+    "at": "Visit 1",
+    "text": [
+      "A 45-year-old woman is referred to the outpatient psychiatry clinic by her primary care physician for low mood. Seven weeks ago her husband of 20 years moved out and told her he wants a divorce. About 2 weeks later she began crying most days, often in her car before work. Most nights she lies awake for 1-2 hours going over their last conversations, and she has trouble keeping her focus at work.",
+      "She works as a Portuguese-English interpreter at the county courthouse. Last month she lost her place twice during witness testimony, and she has asked her supervisor to keep her off long trials for now. She lives with her two children, aged 16 and 13, who spend weekends with their father.",
+      "She has no psychiatric history and says that before the separation her mood was 'steady, even in the hard years.' She takes no medications. Her primary care physician saw her last week; the physical exam and blood tests were normal."
+    ],
+    "exam": {
+      "general": "Well groomed, cooperative, good eye contact. Holding a tissue.",
+      "mental": "Mood 'worn down.' Affect sad and tearful when she speaks about the separation, brighter when she describes her daughter's swim meets. Speech normal in rate and volume. Thought process linear. No delusions or hallucinations. Alert and fully oriented. Insight and judgment good.",
+      "neuro": "No focal deficits. Normal gait."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 78,
+      "bp": "118/76",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 62
+    },
+    "labs": [
+      {
+        "title": "Primary care labs (last week)",
+        "values": {
+          "tsh": 1.8,
+          "hgb": 13.2,
+          "b12": 520
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "major-depressive-disorder",
+      "ask": "Which of the following is the most appropriate instrument to screen for and rate the severity of her main symptoms?",
+      "options": [
+        {
+          "text": "GAD-7 anxiety questionnaire",
+          "why": "The GAD-7 screens for generalized anxiety and rates its severity. Her main complaints are low mood, crying, poor sleep and poor focus, not excessive worry across many areas of life, so it does not measure the problem she came with."
+        },
+        {
+          "text": "Mood Disorder Questionnaire",
+          "why": "This questionnaire screens for past manic or hypomanic episodes, which matters before starting an antidepressant. It does not rate current depressive symptoms, and her history so far contains nothing that suggests mania; asking about it in the interview is enough at this point."
+        },
+        {
+          "text": "AUDIT-C alcohol questionnaire",
+          "why": "Asking about alcohol is part of the history of anyone in distress, and it can be done in the interview. The AUDIT-C screens for unhealthy drinking; it does not measure the depressive symptoms she came in with."
+        },
+        {
+          "text": "PHQ-9 depression questionnaire",
+          "correct": true,
+          "why": "The PHQ-9 asks how often each of the 9 depressive symptoms has been present over the past 2 weeks. It shows which symptoms she has, gives a severity score and sets a baseline to follow her progress. Its last item asks about thoughts of death or self-harm, but anyone with low mood should also be asked about suicidal thoughts directly; asking does not put the idea in a person's head. The questionnaire screens and rates severity; the diagnosis still comes from the interview."
+        },
+        {
+          "text": "Montreal Cognitive Assessment",
+          "why": "Poor concentration is a common symptom of low mood. Cognitive screening is for suspected neurocognitive disorders, and she has no memory loss in daily life, no decline in her skills and a clear explanation for her poor focus."
+        }
+      ],
+      "keyPoint": "Low mood after a stressor: rate the symptoms with a standard tool such as the PHQ-9 and ask directly about suicidal thoughts. The diagnosis comes from the interview, not the score.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Visit 1",
+        "text": [
+          "She fills out the PHQ-9 and you go over each answer with her. Her low mood, broken sleep and poor focus have been present most days for about 5 weeks. She still cooks with her daughter on Sundays and enjoys her Thursday evening choir, although she skipped one rehearsal. Her appetite is a little lower but her weight has not changed. She feels 'foolish for not seeing it coming' but does not feel worthless, and her energy is fair.",
+          "She denies any thoughts of death or suicide, now or in the past, and has never harmed herself. There are no firearms at home. She drinks a glass of wine on about 2 evenings a week, the same as before the separation, and uses no other drugs. She has never had a period of depression, mania or long-standing low mood."
+        ],
+        "tests": [
+          {
+            "id": "phq9",
+            "result": "Total score 11 (moderate range, 10-14). Item scores (0 = not at all, 3 = nearly every day): depressed mood 2, trouble sleeping 3, poor concentration 2, little interest 1, tiredness 1, appetite 1, feeling bad about herself 1, slowed or restless 0, thoughts of death or self-harm 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "adjustment-disorder",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute stress disorder",
+          "why": "Acute stress disorder follows a traumatic event (actual or threatened death, serious injury or sexual violence) and brings intrusive memories, dissociation, avoidance and high arousal lasting 3 days to 1 month. A separation is a painful stressor but not a trauma in this sense, and she has none of those symptoms."
+        },
+        {
+          "text": "Adjustment disorder with depressed mood",
+          "correct": true,
+          "why": "Her symptoms began within 3 months of a clear stressor (about 2 weeks after her husband left). They cause marked distress and are impairing her work: errors during testimony and asking to be taken off trials. They do not meet criteria for another disorder: only 3 depressive symptoms are present on most days, her interest in activities is largely kept and she has no worthlessness or suicidal thoughts. Adjustment disorder should end within 6 months once the stressor and its consequences have ended. The subtype names the main symptoms, here depressed mood."
+        },
+        {
+          "text": "Major depressive disorder, single episode",
+          "why": "Major depression needs at least 5 of 9 symptoms nearly every day for at least 2 weeks, including depressed mood or loss of interest. She has 3 symptoms on most days (low mood, poor sleep, poor concentration), and only her sleep trouble is nearly daily; her interest, energy and appetite are only mildly affected some days. A PHQ-9 of 11 screens positive but does not make the diagnosis."
+        },
+        {
+          "text": "Persistent depressive disorder",
+          "why": "This needs depressed mood on more days than not for at least 2 years (1 year in children and adolescents) with at least 2 other depressive symptoms. Her symptoms are 5 weeks old and her mood was steady before the separation."
+        },
+        {
+          "text": "Normal reaction to a stressful life event",
+          "why": "Sadness after a separation is expected, and not every reaction is a disorder. What makes hers a disorder is the degree: her distress is affecting her work, with errors in court and reduced duties."
+        }
+      ],
+      "keyPoint": "Adjustment disorder: emotional or behavioral symptoms within 3 months of an identifiable stressor, with distress out of proportion or impaired functioning, not meeting criteria for another disorder, and ending within 6 months after the stressor and its consequences end.",
+      "reveal": {
+        "text": [
+          "As you summarize what she has told you, she adds something that troubles her. After each tense phone call with her husband about selling the house, she snaps at her 13-year-old son over small things, such as shoes left in the hallway. She says he has done nothing wrong and she is not angry with him, and she apologizes to him later."
+        ]
+      }
+    },
+    {
+      "id": "q3-displacement",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "defense-mechanisms",
+      "ask": "Which of the following defense mechanisms best describes her behavior toward her son?",
+      "options": [
+        {
+          "text": "Projection",
+          "why": "Projection attributes one's own unacceptable feelings to someone else, for example insisting that her son is the one who is angry with her. She knows the anger is her own."
+        },
+        {
+          "text": "Reaction formation",
+          "why": "Reaction formation replaces an unacceptable feeling with its opposite, for example treating her husband with exaggerated warmth while furious with him."
+        },
+        {
+          "text": "Sublimation",
+          "why": "Sublimation channels an unacceptable impulse into a socially valued activity, for example pouring her anger into training for a long-distance race. It is a mature defense; snapping at a child is not."
+        },
+        {
+          "text": "Passive aggression",
+          "why": "Passive aggression expresses hostility indirectly toward the real source, for example repeatedly 'forgetting' to sign the papers her husband needs. Her anger lands on someone else, not on him."
+        },
+        {
+          "text": "Displacement",
+          "correct": true,
+          "why": "Displacement moves feelings from their real source to a safer, less threatening target. Her anger belongs to the conflict with her husband, but it comes out at her son, who is easier to be angry with. Naming the pattern in therapy helps her catch it and protect her relationship with him."
+        }
+      ],
+      "keyPoint": "Displacement redirects feelings from their true source to a safer target (angry at a spouse, snaps at a child). Projection assigns one's own feelings to another person; reaction formation turns a feeling into its opposite.",
+      "reveal": {
+        "text": [
+          "She is relieved to hear that this is a common pattern under stress and that it can be worked on. The psychiatrist asks you to propose a treatment plan."
+        ]
+      }
+    },
+    {
+      "id": "q4-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "adjustment-disorder",
+      "ask": "Which of the following is the most appropriate initial treatment?",
+      "options": [
+        {
+          "text": "Sertraline 50 mg once daily",
+          "why": "Antidepressants are not routine first-line treatment for adjustment disorder: evidence of benefit is weak and the condition is usually self-limited. They become appropriate if her symptoms come to meet criteria for major depression."
+        },
+        {
+          "text": "Alprazolam 0.5 mg as needed for distress",
+          "why": "A benzodiazepine dulls distress for a few hours without helping her cope, and short-acting ones carry a risk of dependence and rebound anxiety. At most, a short course of a sleep or anxiety medicine is sometimes added for severe symptoms, never as the main treatment."
+        },
+        {
+          "text": "Brief psychotherapy focused on coping and problem-solving",
+          "correct": true,
+          "why": "Psychotherapy is first line for adjustment disorder. Supportive therapy, problem-solving therapy or CBT help her name the concrete problems (custody schedule, the house, money, her work), build ways to cope, use her supports and manage the anger that is spilling onto her son. Add sleep habits for her insomnia and schedule regular follow-up, with the PHQ-9 and suicide questions repeated, because adjustment disorder can progress to major depression."
+        },
+        {
+          "text": "Quetiapine 25 mg at bedtime for sleep",
+          "why": "Low-dose quetiapine for insomnia is an off-label use with real risks (weight gain, high glucose and lipids, daytime sedation) and little evidence of benefit for sleep. It does not treat the adjustment disorder."
+        },
+        {
+          "text": "Reassurance, with follow-up only if symptoms last past 6 months",
+          "why": "Her symptoms are already impairing her work, so she needs treatment now. Waiting 6 months without follow-up would also miss a progression to major depression or new suicidal thoughts."
+        }
+      ],
+      "keyPoint": "First-line treatment for adjustment disorder is psychotherapy (supportive, problem-solving or CBT) with regular follow-up. Antidepressants are not routine unless another disorder, such as major depression, develops.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 5",
+        "text": [
+          "She started weekly problem-solving therapy with the clinic psychologist and kept a regular sleep schedule. For the first 2 weeks she felt a little steadier. Then her husband filed for divorce and asked for the house to be sold, and over the past 3 weeks she has become steadily worse.",
+          "She now feels low nearly all day, every day. She has stopped going to choir and no longer cooks with her daughter because 'nothing feels worth the effort.' She wakes at 4 a.m. and cannot get back to sleep, eats one meal a day and is tired all the time. She says she has failed her children. She has called in sick 4 times this month.",
+          "When asked directly, she says that some mornings she wishes she would not wake up. She has no thoughts of killing herself, no plan and no intent, and says her children are the reason she would never act on it. She has never attempted suicide, has no firearms and is not drinking more than before."
+        ],
+        "vitals": {
+          "weight": 58
+        },
+        "exam": {
+          "general": "Neatly dressed but looks tired; her clothes are looser than before.",
+          "mental": "Mood 'empty.' Affect constricted and sad, with little change when she talks about her children. Speech soft and slow to start. Thought process linear. Passive wish not to wake up, without plan or intent. No delusions or hallucinations. Insight and judgment good."
+        },
+        "tests": [
+          {
+            "id": "phq9",
+            "result": "Total score 20 (severe range, 20-27). Item scores: depressed mood 3, little interest 2, trouble sleeping 3, tiredness 3, appetite 2, feeling bad about herself 2, poor concentration 3, slowed or restless 1, thoughts of death or self-harm 1."
+          }
+        ],
+        "findings": [
+          "flat-affect"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-now-mdd",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "major-depressive-disorder",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Revise the diagnosis to major depressive disorder and add sertraline",
+          "correct": true,
+          "why": "For 3 weeks she has had depressed mood, loss of interest, early waking, fatigue, poor appetite with a 4 kg weight loss, feelings of failure, poor concentration and a passive death wish: far more than 5 symptoms nearly every day. Once criteria for another disorder are met, adjustment disorder no longer applies, even when the symptoms clearly follow a stressor. Her symptoms deepened despite weekly therapy and are now severe on the PHQ-9, so an SSRI is added to psychotherapy (switched to CBT for depression). Her passive death wish without plan or intent, with strong protective factors, is managed as an outpatient with a written safety plan and follow-up within 1-2 weeks."
+        },
+        {
+          "text": "Keep the current diagnosis, as adjustment disorder may last up to 6 months",
+          "why": "The 6-month limit describes how long adjustment symptoms may continue after the stressor and its consequences end. It does not allow keeping the label once full criteria for major depression are met, and keeping it would delay the right treatment."
+        },
+        {
+          "text": "Admit her to an inpatient psychiatric unit today",
+          "why": "She has a passive death wish with no plan, intent or past attempts, no firearms, strong reasons for living and good engagement in care. That supports outpatient treatment with a safety plan. Admission is for imminent danger to self or others, inability to care for oneself, or psychosis."
+        },
+        {
+          "text": "Add nightly zolpidem and continue weekly problem-solving therapy",
+          "why": "A hypnotic treats one symptom and leaves her major depression untreated. Zolpidem can also cause next-day sedation, complex sleep behaviors and dependence."
+        },
+        {
+          "text": "Refer her for a course of electroconvulsive therapy",
+          "why": "ECT is for severe or treatment-resistant depression, psychotic features, catatonia, refusal to eat or drink, or high acute suicide risk. She has not yet had a trial of first-line treatment for major depression."
+        }
+      ],
+      "keyPoint": "When symptoms after a stressor come to meet criteria for major depression, the diagnosis becomes MDD and treatment follows MDD: an antidepressant and/or psychotherapy, plus a safety plan for any suicidal thoughts.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 7",
+        "text": [
+          "She started sertraline 50 mg daily, and her therapy changed to weekly cognitive behavioral therapy for depression. Together you wrote a safety plan: her warning signs, things she can do to cope, people to call (her sister has come to stay for a few weeks), the 988 crisis line and the clinic number.",
+          "Today, 2 weeks later, the nausea she had in the first few days is almost gone and she is sleeping until 5:30 a.m. But she says her mood is 'no different' and asks whether the medicine is working at all and whether she should stop it. The mornings when she wishes she would not wake up are less frequent, with no plan or intent; once she used her safety plan and called her sister."
+        ],
+        "exam": {
+          "mental": "Mood 'the same.' Affect constricted and sad. Speech soft. Thought process linear. Occasional passive death wish without plan or intent. Insight and judgment good."
+        },
+        "findings": [
+          "flat-affect"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-give-it-time",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "major-depressive-disorder",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop sertraline and continue psychotherapy alone",
+          "why": "Two weeks is too early to judge an antidepressant. Her side effects are fading and her sleep is already improving, which often comes before the mood lifts."
+        },
+        {
+          "text": "Continue sertraline 50 mg and reassess in 2-4 weeks",
+          "correct": true,
+          "why": "Antidepressants take time. Sleep, energy and appetite often improve within 1-2 weeks, while mood usually takes 4-8 weeks. Early side effects such as nausea tend to fade. Response is judged after 4-8 weeks at an adequate dose, for example a fall in the PHQ-9 of at least 50%. Explain this to her, keep her therapy going and keep asking about suicidal thoughts at every visit."
+        },
+        {
+          "text": "Switch from sertraline to fluoxetine",
+          "why": "Switching is for side effects she cannot tolerate or little response after an adequate trial of 4-8 weeks. Her nausea is settling and the trial has barely begun."
+        },
+        {
+          "text": "Increase sertraline to 200 mg daily",
+          "why": "A dose increase is considered when improvement is small after several weeks at the current dose. Jumping to the maximum dose at 2 weeks adds side effects before the starting dose has had time to work."
+        },
+        {
+          "text": "Add aripiprazole to sertraline",
+          "why": "Adding an antipsychotic is an augmentation step for depression that has responded poorly to one or more adequate antidepressant trials. It adds risks such as akathisia, weight gain and metabolic changes."
+        }
+      ],
+      "keyPoint": "Give an antidepressant 4-8 weeks at an adequate dose before calling it a failure; sleep and energy often improve before mood. Keep asking about suicidal thoughts at every visit.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 15",
+        "text": [
+          "She stayed on sertraline 50 mg and kept up her CBT sessions. By her sixth week on the medicine her mood had begun to lift, and today she says she feels 'like myself on most days.' She is back at the courthouse full time, including trials, sings with her choir again and cooks with her daughter on Sundays. She has had no thoughts of death for more than a month. She and her son have talked about the snapping, and she now notices when anger about the divorce is spilling onto him.",
+          "The plan is to continue sertraline at the dose that brought remission for 6-12 months after remission and then taper slowly, finish her course of CBT, and return early if her mood drops again, especially around the divorce hearings."
+        ],
+        "vitals": {
+          "weight": 60
+        },
+        "exam": {
+          "general": "Well groomed, relaxed, good eye contact.",
+          "mental": "Mood 'much better.' Affect full and reactive; she smiles when talking about choir. Thought process linear. No suicidal thoughts. Insight and judgment good."
+        },
+        "tests": [
+          {
+            "id": "phq9",
+            "result": "Total score 4 (minimal range, 0-4). Item scores: depressed mood 1, trouble sleeping 1, tiredness 1, poor concentration 1; all other items 0."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Sousa to Dr. Hale: low mood, poor sleep and poor focus at work starting weeks after her husband left, why it was adjustment disorder at first, the problem-solving therapy, the change to major depressive disorder when her symptoms deepened, and her recovery on sertraline with CBT.",
+    "questions": [
+      {
+        "id": "p1-normal-grief",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "normal-grief",
+        "lead": "Good. A loss through death can look a lot like what she went through. Here is one.",
+        "ask": "A 71-year-old retired letter carrier's wife of 46 years died of a stroke 7 weeks ago. He cries when he finds her handwriting on recipe cards or hears her favorite songs, and he sleeps about an hour less than usual. Twice, while dozing in his armchair, he briefly heard her call his name from the kitchen and knew at once it could not be real. He still walks with a friend every morning, looks forward to his granddaughter's visits and has kept up the garden his wife planted. He wishes he had noticed her symptoms sooner but does not feel worthless and has no thoughts of suicide. His daughter asks whether he needs treatment. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Start sertraline 50 mg daily",
+            "why": "He does not have major depression: his sadness comes in waves tied to reminders, and his self-worth, enjoyment and daily life are intact. Antidepressants are not used for normal grief."
+          },
+          {
+            "text": "Start low-dose risperidone at bedtime",
+            "harmful": true,
+            "why": "Briefly hearing the voice of someone who has died, while drowsy and knowing it is not real, is common in grief and is not psychosis. An antipsychotic would expose an older man to sedation, falls and metabolic and cardiovascular harm for no benefit."
+          },
+          {
+            "text": "Explain that this is normal grief and arrange follow-up",
+            "correct": true,
+            "why": "This is normal grief: waves of sadness set off by reminders, some guilt about what he might have done, a little less sleep, and brief experiences of hearing her, with his self-worth, enjoyment and routines preserved. Acknowledge the loss, encourage his walks, family visits and other supports (a bereavement group if he wants one), and follow up to watch for major depression or prolonged grief."
+          },
+          {
+            "text": "Order an MRI of the brain",
+            "why": "He heard the voice only briefly, while drifting off, with full insight, and he has no focal deficits or cognitive decline. Nothing points to a structural brain problem."
+          },
+          {
+            "text": "Refer him for grief-focused psychotherapy",
+            "why": "Targeted grief therapy is the treatment for prolonged grief disorder, which in adults needs at least 12 months since the death with intense, impairing yearning. At 7 weeks, with his life intact, support and follow-up are enough."
+          }
+        ],
+        "keyPoint": "Normal grief: waves of sadness tied to reminders, with self-worth, enjoyment and functioning preserved; briefly hearing or seeing the person who died can be normal. Treat with support and follow-up, not medication."
+      },
+      {
+        "id": "p2-prolonged-grief",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "normal-grief",
+        "lead": "Now one where grief does not settle.",
+        "ask": "A 50-year-old pharmacist's only son died in a motorcycle crash 18 months ago. Nearly every day since, she has longed for him so intensely that she can think of little else. She keeps his room exactly as he left it, avoids driving past the street where he died and says part of her died with him. She feels numb at family gatherings, has not been able to return to full-time work and says life has no meaning without him. She was not at the scene, and she has no nightmares or flashbacks of the crash and is not easily startled. Apart from these waves of longing, her sleep and appetite are close to normal, and she has no thoughts of suicide. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Normal grief",
+            "why": "Normal grief eases over time and allows a return to daily life. Intense, daily yearning that still prevents her from working 18 months after the death goes beyond expected grief."
+          },
+          {
+            "text": "Persistent depressive disorder",
+            "why": "This needs depressed mood on most days for at least 2 years with symptoms such as low energy, low self-esteem and changes in sleep or appetite. Her distress centers on longing for her son, and her sleep and appetite are close to normal."
+          },
+          {
+            "text": "Major depressive disorder",
+            "why": "Major depression brings a broad low mood and loss of interest with symptoms such as poor sleep and appetite, worthlessness and fatigue. Her suffering is focused on the person she lost, and those other symptoms are largely absent."
+          },
+          {
+            "text": "Post-traumatic stress disorder",
+            "why": "Learning of a close family member's violent death can count as a trauma, but PTSD needs intrusive memories or nightmares of the event, avoidance, and changes in arousal. Her distress centers on her son, not on the crash itself."
+          },
+          {
+            "text": "Prolonged grief disorder",
+            "correct": true,
+            "why": "In DSM-5-TR, prolonged grief disorder needs at least 12 months since the death in adults (6 months in children and adolescents), intense yearning for or preoccupation with the person nearly every day, and at least 3 more symptoms such as feeling part of oneself has died, avoiding reminders, emotional numbness, a sense that life is meaningless, or trouble re-engaging with life, with clear impairment beyond cultural norms. She has all of these. The treatment is grief-focused psychotherapy; antidepressants are added only for co-existing depression."
+          }
+        ],
+        "keyPoint": "Prolonged grief disorder: intense yearning for or preoccupation with the person who died, nearly every day, at least 12 months after the death in adults (6 months in children), with impairment. Treat with grief-focused psychotherapy."
+      },
+      {
+        "id": "p3-pdd",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "persistent-depressive-disorder",
+        "lead": "Last one: low mood with no single stressor behind it.",
+        "ask": "A 38-year-old bookkeeper asks for help because she is 'tired of feeling gray.' For at least the past 4 years she has felt down on more days than not, with low energy, poor sleep and a sense that she is less capable than her coworkers. In that time she has never felt well for more than a few weeks. She has never had a 2-week period that met criteria for major depression and has never had a manic or hypomanic episode. She keeps her job and her friendships, but says everything takes effort. She does not use alcohol or drugs, and her TSH is normal. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Lorazepam taken as needed on low days",
+            "why": "Benzodiazepines do not treat depression and carry a risk of dependence. They have no role as treatment for a chronic depressive disorder."
+          },
+          {
+            "text": "An SSRI combined with psychotherapy",
+            "correct": true,
+            "why": "She has persistent depressive disorder: depressed mood more days than not for at least 2 years, with at least 2 other symptoms (low energy, poor sleep, low self-esteem) and no symptom-free stretch longer than 2 months. It is treated like major depression, and in chronic depression an antidepressant (an SSRI first, for tolerability) together with psychotherapy such as CBT works better than either alone."
+          },
+          {
+            "text": "Reassurance that this is her temperament",
+            "why": "Long-standing low mood is often mistaken for personality, but persistent depressive disorder is a treatable illness, and untreated it raises the risk of a later major depressive episode on top of it."
+          },
+          {
+            "text": "Lithium as a single agent",
+            "why": "Lithium is a mainstay for bipolar disorder and can augment an antidepressant in treatment-resistant depression. She has no history of mania or hypomania and has not tried first-line treatment."
+          },
+          {
+            "text": "A course of electroconvulsive therapy",
+            "why": "ECT is for severe, psychotic or treatment-resistant depression or high acute suicide risk. Her depression is chronic but mild to moderate and has not been treated."
+          }
+        ],
+        "keyPoint": "Persistent depressive disorder: depressed mood more days than not for at least 2 years (1 year in children and adolescents) with at least 2 other depressive symptoms. Treat like major depression: an SSRI plus psychotherapy."
+      }
+    ]
+  }
+}
