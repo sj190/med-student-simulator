@@ -1,0 +1,616 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-obesity-01",
+  "status": "draft",
+  "title": "Obesity with metabolic syndrome and fatty liver disease (MASLD)",
+  "rotation": "fm",
+  "guideline": "AASLD practice guidance on the clinical assessment and management of MASLD (2023) with the AASLD resmetirom guidance (2024); ASMBS/IFSO indications for metabolic and bariatric surgery (2022); ADA Standards of Care (2026) for prediabetes",
+  "topics": [
+    {
+      "topicId": "obesity",
+      "name": "Person-first obesity care; anti-obesity medication indications (BMI 30 or more, or 27 or more with a comorbidity); semaglutide and tirzepatide",
+      "level": "step2"
+    },
+    {
+      "topicId": "motivational-interviewing",
+      "name": "Starting a weight conversation with the patient's own goals and open-ended questions",
+      "level": "step2"
+    },
+    {
+      "topicId": "metabolic-syndrome",
+      "name": "Metabolic syndrome: 3 of 5 criteria (waist, triglycerides, HDL, blood pressure, fasting glucose)",
+      "level": "step2"
+    },
+    {
+      "topicId": "prediabetes",
+      "name": "Prediabetes thresholds (A1c 5.7-6.4%, fasting glucose 100-125 mg/dL) and lifestyle first",
+      "level": "step2"
+    },
+    {
+      "topicId": "cushing-syndrome",
+      "name": "When to look for secondary causes of weight gain (Cushing syndrome, hypothyroidism)",
+      "level": "step2"
+    },
+    {
+      "topicId": "nonalcoholic-fatty-liver-disease",
+      "name": "MASLD: work-up of a raised ALT, definition, FIB-4 then elastography, weight-loss targets, resmetirom and semaglutide for MASH with F2-F3 fibrosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "medullary-thyroid-cancer",
+      "name": "GLP-1 receptor agonists are contraindicated with a personal or family history of medullary thyroid carcinoma or MEN2",
+      "level": "step2"
+    },
+    {
+      "topicId": "insulin-secretion",
+      "name": "Incretin (GLP-1) action: glucose-dependent insulin release, less glucagon, slower gastric emptying, satiety",
+      "level": "step1"
+    },
+    {
+      "topicId": "obstructive-sleep-apnea",
+      "name": "Obstructive sleep apnea: who to test, sleep study, CPAP",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Iron deficiency after Roux-en-Y gastric bypass (duodenum bypassed); lifelong supplements",
+      "level": "step1"
+    },
+    {
+      "topicId": "ghrelin",
+      "name": "Ghrelin (gastric fundus, hunger) and leptin (fat tissue, satiety); sleeve gastrectomy",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Latoya Edwards",
+    "age": 44,
+    "sex": "F",
+    "weightKg": 101,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hi. I came for my blood pressure, but honestly, I want to talk about my weight. I'm ready to do something, I just don't know what works anymore.",
+    "afterEncounter": "I walked the whole trail with my boys last weekend. Thank you for listening to me."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 44-year-old woman comes to the family medicine clinic for a blood pressure follow-up. Before you can start, she says she would like help with her weight. She has worked as an emergency call dispatcher on 12-hour night shifts for 7 years and has gained about 20 kg over that time. She has tried two commercial diet programs, lost about 6 kg each time, and regained it within a year. She wants to hike with her two teenage sons this summer and does not want the stroke and diabetes her mother had at 58.",
+      "She has had hypertension for 4 years, treated with lisinopril 20 mg daily. A1c was 6.0% a year ago. She has a copper IUD. She drinks about two glasses of wine a month, does not smoke and takes no supplements. Her periods are regular."
+    ],
+    "exam": {
+      "general": "Well-appearing woman in no distress. Height 163 cm, weight 101 kg, BMI 38.0. Waist circumference 106 cm.",
+      "heent": "Crowded oropharynx (Mallampati class 3). Neck circumference 38 cm. Thyroid not enlarged, no nodules.",
+      "skin": "Dark, velvety skin at the back of the neck and in both armpits. No purple stretch marks, no bruising, skin not thin.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "abdomen": "Soft, not tender, central adiposity. Liver edge not felt. No enlarged spleen, no ascites.",
+      "msk": "Rises from a chair without using her arms. Normal proximal muscle strength.",
+      "extremities": "No edema."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 82,
+      "bp": "142/90",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 101
+    },
+    "findings": [
+      "acanthosis-nigricans"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-start-conversation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "motivational-interviewing",
+      "ask": "She adds, \"I'm tired of being told to just eat less.\" Which of the following is the most appropriate response?",
+      "options": [
+        {
+          "text": "\"Your BMI is 38, which means you are morbidly obese and at high risk.\"",
+          "why": "Labels such as \"morbidly obese\" are stigmatizing and tend to make patients avoid care. Person-first language (\"a person with obesity\") and her own goals come first; risk can be discussed later, in a way that connects to what she wants."
+        },
+        {
+          "text": "\"If you cut 500 calories a day, you will lose about a pound a week.\"",
+          "why": "Accurate arithmetic, but it is the advice she just said she is tired of hearing. Giving a plan before learning her routine, past attempts and goals rarely leads to lasting change."
+        },
+        {
+          "text": "\"What would you most like to change, and what has made it hard so far?\"",
+          "correct": true,
+          "why": "An open-ended question that starts from her goals and her experience is the core of motivational interviewing. It shows respect, uncovers barriers specific to her (night shifts, sleep, food access at work) and lets the plan be built with her rather than for her. She raised the topic herself; when a patient has not, ask permission before discussing weight."
+        },
+        {
+          "text": "\"Many people at your weight need surgery, so I will refer you to a surgeon.\"",
+          "why": "She may well qualify for metabolic surgery, but jumping to a referral before hearing her goals and preferences skips shared decision-making. Surgery is one of several options to discuss once you know what she wants."
+        },
+        {
+          "text": "\"Let's focus on your blood pressure today and talk about weight next time.\"",
+          "why": "She has asked for help now. Postponing her request sends the message that it does not matter and wastes a moment when she is ready to act."
+        }
+      ],
+      "keyPoint": "Start a weight conversation with the patient's goals and open-ended questions, in person-first language. If the patient has not raised it, ask permission first.",
+      "reveal": {
+        "text": [
+          "She explains that on night shifts the only food after midnight comes from a vending machine, she sleeps about 5 hours during the day, and she is too tired to exercise. She feels hungry most of the time. Her husband says she does not snore and he has never seen her stop breathing in her sleep; she feels rested on days off when she sleeps 8 hours. She agrees to go over the fasting labs she had drawn last week."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel (fasting)",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.8,
+              "glu": 112,
+              "ca": 9.4,
+              "tp": 7.2,
+              "alb": 4.3,
+              "ast": 52,
+              "alt": 74,
+              "alp": 96,
+              "tbili": 0.6
+            }
+          },
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 214,
+              "ldl": 130,
+              "hdl": 42,
+              "tg": 210
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "a1c": 6.2,
+              "tsh": 2.3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 13.1,
+              "hct": 39.5,
+              "mcv": 86,
+              "plt": 172
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-metabolic-syndrome",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "metabolic-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Type 2 diabetes mellitus",
+          "why": "Diabetes needs an A1c of 6.5% or more, a fasting glucose of 126 mg/dL or more, a 2-hour glucose of 200 or more on a glucose tolerance test, or a random glucose of 200 or more with symptoms. Her A1c of 6.2% and fasting glucose of 112 are in the prediabetes range."
+        },
+        {
+          "text": "Cushing syndrome",
+          "why": "Look for it when weight gain comes with features that are more specific: wide purple stretch marks, easy bruising, thin skin, proximal muscle weakness, or new hypertension and diabetes that are hard to explain. She has none of these, so testing is not indicated."
+        },
+        {
+          "text": "Primary hypothyroidism",
+          "why": "Hypothyroidism causes modest weight gain, mostly fluid, with fatigue and cold intolerance. Her TSH of 2.3 is normal, which rules it out."
+        },
+        {
+          "text": "Primary hyperaldosteronism",
+          "why": "This causes hypertension, often with low potassium and a mild metabolic alkalosis, and does not explain the weight, glucose or lipid changes. Her potassium is 4.2 and her blood pressure is only mildly raised on one drug."
+        },
+        {
+          "text": "Metabolic syndrome",
+          "correct": true,
+          "why": "Three of five criteria are needed, and she has all five: waist of 88 cm or more in a woman (hers 106), triglycerides of 150 or more (210), HDL under 50 in a woman (42), blood pressure of 130/85 or more or on treatment (142/90 on lisinopril), and fasting glucose of 100 or more (112). Insulin resistance links them; the velvety skin on her neck and armpits (acanthosis nigricans) is a visible sign of it. Her A1c and fasting glucose also meet criteria for prediabetes."
+        }
+      ],
+      "keyPoint": "Metabolic syndrome = 3 or more of: waist 88 cm or more (women) or 102 cm or more (men), triglycerides 150 or more, HDL under 50 (women) or under 40 (men), BP 130/85 or more, fasting glucose 100 or more (drug treatment counts). Test for secondary causes only when features point to them.",
+      "reveal": {
+        "text": [
+          "You also notice her AST of 52 and ALT of 74. She has taken lisinopril for 4 years, and her liver enzymes were normal 3 years ago. She uses no herbal products, over-the-counter pain relievers or other supplements, and her alcohol intake is about two drinks a month. She has never used injection drugs and has had no blood transfusions.",
+          "Her potassium and creatinine are normal, so you increase her lisinopril to 40 mg daily, with a blood pressure goal under 130/80."
+        ]
+      }
+    },
+    {
+      "id": "q3-raised-alt",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "nonalcoholic-fatty-liver-disease",
+      "ask": "Which of the following is the most appropriate next step in evaluation of her liver enzymes?",
+      "options": [
+        {
+          "text": "Antimitochondrial antibody testing",
+          "why": "This tests for primary biliary cholangitis, which causes a cholestatic pattern with a raised alkaline phosphatase, usually with itching and fatigue. Her alkaline phosphatase is normal and her rise is in ALT and AST."
+        },
+        {
+          "text": "Abdominal ultrasound, viral hepatitis tests and iron studies",
+          "correct": true,
+          "why": "A mild ALT rise is first evaluated with a history of alcohol, medicines and supplements, then tests for the common causes: hepatitis B and C, iron overload (hemochromatosis) and an ultrasound to look for fat in the liver, biliary problems or signs of cirrhosis. With her metabolic risk factors, fatty liver disease is most likely, but other causes must be excluded first."
+        },
+        {
+          "text": "CT scan of the abdomen with intravenous contrast",
+          "why": "CT adds radiation and contrast and is less useful than ultrasound for detecting fatty liver. It is not a first-line test for mildly raised liver enzymes."
+        },
+        {
+          "text": "Stop lisinopril and recheck liver enzymes in 4 weeks",
+          "why": "Liver injury from ACE inhibitors is rare, and she has taken lisinopril for 4 years. Stopping it would leave her hypertension untreated without addressing a far more likely cause."
+        },
+        {
+          "text": "Ceruloplasmin, alpha-1 antitrypsin and autoimmune antibodies",
+          "why": "These look for Wilson disease, alpha-1 antitrypsin deficiency and autoimmune hepatitis, which are uncommon. They are second-line tests when the first work-up is unrevealing or the pattern suggests them."
+        }
+      ],
+      "keyPoint": "Mildly raised ALT: review alcohol, medicines and supplements, then test for hepatitis B and C and iron overload and get a right upper quadrant ultrasound. Biopsy is not a first step.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "The results are back."
+        ],
+        "labs": [
+          {
+            "title": "Hepatitis panel",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbs": "Positive (vaccinated)",
+              "anti-hbc": "Negative",
+              "hcv-ab": "Negative"
+            }
+          },
+          {
+            "title": "Iron studies",
+            "values": {
+              "ferritin": 142,
+              "tsat": 26
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-ruq",
+            "result": "Liver mildly enlarged (17 cm) with diffusely increased echogenicity and poor visualization of the deep liver and the diaphragm, consistent with moderate to severe steatosis. Smooth liver surface. No focal lesion. Gallbladder without stones. Common bile duct 4 mm. Spleen normal in size (10 cm). No ascites."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-fib4",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "nonalcoholic-fatty-liver-disease",
+      "ask": "She has fat in the liver, cardiometabolic risk factors and no other cause of liver disease, so she has metabolic dysfunction-associated steatotic liver disease (MASLD). Which of the following is the most appropriate next step to assess her risk of advanced liver fibrosis?",
+      "options": [
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Biopsy is the reference standard for grading inflammation and staging fibrosis, but it is invasive, costly and subject to sampling error. Current guidance uses noninvasive tests first and reserves biopsy for unclear or discordant results."
+        },
+        {
+          "text": "Magnetic resonance elastography of the liver",
+          "why": "Accurate for fibrosis, but expensive and not widely available. It is a later step when a simple score and ultrasound-based elastography leave the answer unclear."
+        },
+        {
+          "text": "MRI proton density fat fraction of the liver",
+          "why": "This measures how much fat the liver holds, very accurately, but not how much scarring there is. Her ultrasound already shows the fat; what predicts her outcome is fibrosis."
+        },
+        {
+          "text": "FIB-4 score from her age, AST, ALT and platelet count",
+          "correct": true,
+          "why": "FIB-4 (age x AST / [platelets x square root of ALT]) uses tests she already has and is the recommended first step in everyone with MASLD. Under 1.3 makes advanced fibrosis unlikely (repeat every 1-3 years); 1.3-2.67 is indeterminate and over 2.67 is high risk, and both lead to a second test such as elastography. For patients over 65, the low-risk cut-off is 2.0."
+        },
+        {
+          "text": "Repeat liver enzymes in 6 months to follow the trend",
+          "why": "ALT does not track fibrosis: many people with advanced fibrosis have normal enzymes. Fibrosis stage is what predicts liver-related outcomes, so it must be assessed directly."
+        }
+      ],
+      "keyPoint": "MASLD = liver fat + at least 1 cardiometabolic risk factor + no other cause. Stage fibrosis risk first with FIB-4: under 1.3 low risk, 1.3 or more needs elastography.",
+      "reveal": {
+        "text": [
+          "Her FIB-4 score is 1.55 (age 44, AST 52, ALT 74, platelets 172)."
+        ]
+      }
+    },
+    {
+      "id": "q5-indeterminate-fib4",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "nonalcoholic-fatty-liver-disease",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Vibration-controlled transient elastography of the liver",
+          "correct": true,
+          "why": "A FIB-4 between 1.3 and 2.67 cannot rule advanced fibrosis in or out, so a second noninvasive test is needed. Ultrasound-based transient elastography measures liver stiffness (fibrosis) and the controlled attenuation parameter (fat). Under 8 kPa is low risk, 8-12 kPa is intermediate and over 12 kPa makes advanced fibrosis likely; intermediate or high results go to hepatology."
+        },
+        {
+          "text": "Reassure her and repeat the FIB-4 score in 2-3 years",
+          "why": "That plan is for a FIB-4 under 1.3. Her score of 1.55 is indeterminate, so stopping here could miss significant fibrosis. Even with a low score, people with prediabetes or several metabolic risk factors should have it repeated every 1-2 years."
+        },
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Not yet. A second noninvasive test usually settles the risk. Biopsy is considered if noninvasive results are discordant or another diagnosis is suspected."
+        },
+        {
+          "text": "Liver ultrasound with alpha-fetoprotein every 6 months",
+          "why": "Liver cancer surveillance is for people with cirrhosis (and some with hepatitis B). Nothing so far suggests she has cirrhosis."
+        },
+        {
+          "text": "Start resmetirom for presumed steatohepatitis",
+          "why": "Resmetirom is approved for MASH with moderate to advanced fibrosis (stage F2-F3) without cirrhosis. Her fibrosis stage is not yet known, so starting it would be premature."
+        }
+      ],
+      "keyPoint": "Indeterminate (1.3-2.67) or high FIB-4: get elastography. Liver stiffness under 8 kPa low risk, 8-12 kPa intermediate, over 12 kPa advanced fibrosis likely; refer intermediate and high results to hepatology.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "Her elastography showed intermediate liver stiffness with heavy steatosis. The hepatologist who saw her thinks at-risk steatohepatitis (MASH) with moderate (stage F2) fibrosis is likely and advises losing at least 10% of her body weight.",
+          "Since then she has met with a dietitian twice. She packs meals for her shifts, has stopped sweetened coffee drinks, aims for about 500 kcal a day less than before and walks about 90 minutes a week. She has lost 2.5 kg and is discouraged. She asks whether a medicine could help. She does not want surgery at this point."
+        ],
+        "tests": [
+          {
+            "id": "liver-elastography",
+            "result": "Liver stiffness 9.6 kPa (8-12 kPa: intermediate; significant fibrosis possible). Controlled attenuation parameter 318 dB/m (severe steatosis)."
+          }
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "128/80",
+          "weight": 98.5
+        },
+        "exam": {
+          "general": "Weight 98.5 kg, BMI 37.1. Waist circumference 104 cm."
+        }
+      }
+    },
+    {
+      "id": "q6-anti-obesity-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "obesity",
+      "ask": "Which of the following medications is most appropriate to help her lose weight and treat her liver disease?",
+      "options": [
+        {
+          "text": "Phentermine taken every morning",
+          "why": "A sympathomimetic appetite suppressant approved alone only for short-term use. It raises heart rate and blood pressure, so it is a poor fit with her hypertension, and it does nothing specific for her liver."
+        },
+        {
+          "text": "Orlistat taken with each meal",
+          "why": "Blocks gut lipase so less dietary fat is absorbed. Weight loss is modest (about 3% beyond placebo), oily stools are common, it lowers fat-soluble vitamin absorption, and it has no proven benefit for MASH."
+        },
+        {
+          "text": "Semaglutide injected once a week",
+          "correct": true,
+          "why": "Anti-obesity medication is indicated with a BMI of 30 or more (or 27 or more with a comorbidity) when lifestyle change alone is not enough. Semaglutide 2.4 mg weekly gives about 15% average weight loss, lowers glucose and blood pressure, and is FDA-approved for MASH with F2-F3 fibrosis. Tirzepatide, a combined GIP/GLP-1 agonist, gives even more weight loss and is a reasonable alternative for weight, but it is not yet approved for MASH. Resmetirom could be added later by hepatology if fibrosis does not improve. She also qualifies for metabolic and bariatric surgery (BMI 35 or more), the most effective option, which remains open if she changes her mind."
+        },
+        {
+          "text": "Pioglitazone taken once daily",
+          "why": "Pioglitazone improves MASH on biopsy, mostly in people with diabetes, but it causes weight gain and fluid retention. That works against her main goal."
+        },
+        {
+          "text": "Metformin taken twice daily",
+          "why": "Metformin can be considered for prediabetes in people with a BMI of 35 or more, but weight loss is small (about 2%) and it does not improve liver inflammation or fibrosis."
+        }
+      ],
+      "keyPoint": "Anti-obesity medication: BMI 30 or more, or 27 or more with a comorbidity. GLP-1 based drugs (semaglutide, tirzepatide) give the most weight loss, and semaglutide is approved for MASH with F2-F3 fibrosis. Metabolic surgery: BMI 35 or more, or 30 or more with metabolic disease.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 7",
+        "text": [
+          "Before prescribing, you confirmed that she has no personal or family history of medullary thyroid cancer or multiple endocrine neoplasia type 2 and no history of pancreatitis, and that her copper IUD is in place (these drugs are not used in pregnancy and are stopped at least 2 months before trying to conceive). She started at 0.25 mg weekly, increasing every 4 weeks. You told her to eat slowly, stop when full, keep drinking fluids, and call for severe or lasting abdominal pain (pancreatitis) or pain under the right ribs after meals (gallstones).",
+          "She is now on 1.7 mg weekly. She had mild nausea for the first few weeks after each increase, which settled. She feels full after half her usual plate and no longer thinks about food all night at work. Her glucose has improved, and she has had no shaky or sweaty spells."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "124/78",
+          "weight": 92
+        },
+        "labs": [
+          {
+            "title": "Follow-up labs",
+            "values": {
+              "glu": 98,
+              "a1c": 5.8
+            }
+          }
+        ],
+        "exam": {
+          "general": "Weight 92 kg, BMI 34.6."
+        }
+      }
+    },
+    {
+      "id": "q7-glp1-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "insulin-secretion",
+      "ask": "Which of the following best explains why semaglutide lowered her glucose without causing hypoglycemia?",
+      "options": [
+        {
+          "text": "It closes ATP-sensitive potassium channels in the beta-cell membrane",
+          "why": "This is how sulfonylureas work. Closing the channel depolarizes the beta cell and releases insulin whatever the glucose level, which is why sulfonylureas cause hypoglycemia."
+        },
+        {
+          "text": "It activates a Gs-coupled receptor, boosting glucose-triggered insulin release",
+          "correct": true,
+          "why": "Semaglutide is a GLP-1 receptor agonist. The receptor is Gs-coupled: it raises cAMP in beta cells, which strengthens insulin release only when glucose is already raised, and it lowers glucagon when glucose is high. GLP-1 also slows gastric emptying and acts on the hypothalamus and brainstem to increase fullness, which explains her smaller appetite. A fatty-acid chain that binds albumin and resistance to DPP-4 let it last a week."
+        },
+        {
+          "text": "It inhibits the enzyme that breaks down the body's own incretin hormones",
+          "why": "This describes DPP-4 inhibitors such as sitagliptin. They raise the body's own GLP-1 and GIP modestly and are weight-neutral; semaglutide acts on the receptor directly."
+        },
+        {
+          "text": "It activates a nuclear receptor that makes tissues more sensitive to insulin",
+          "why": "This describes thiazolidinediones (PPAR-gamma agonists) such as pioglitazone, which act mainly on fat, muscle and liver and cause weight gain, not satiety."
+        },
+        {
+          "text": "It mimics amylin, a hormone that beta cells release along with insulin",
+          "why": "This describes pramlintide, which slows gastric emptying and lowers glucagon after meals. It is used with mealtime insulin in diabetes, not as semaglutide's mechanism."
+        }
+      ],
+      "keyPoint": "GLP-1 receptor agonists act on a Gs-coupled receptor: glucose-dependent insulin release (little hypoglycemia alone), less glucagon, slower gastric emptying and more satiety. Tirzepatide also activates the GIP receptor.",
+      "reveal": {
+        "time": "5 months later",
+        "at": "Month 12",
+        "text": [
+          "She has been on the full dose of semaglutide (2.4 mg weekly) for about 5 months. She walks for 30 minutes after most shifts and hiked a 10 km trail with her sons last weekend. She has lost 14 kg since her first visit, about 14% of her starting weight. Her repeat elastography and labs are back. The hepatologist plans to recheck her liver stiffness in a year. You remind her that statins are safe in fatty liver disease if she ever needs one; with an LDL of 118 and a low 10-year cardiovascular risk, she does not need one now."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "120/76",
+          "weight": 87
+        },
+        "labs": [
+          {
+            "title": "Follow-up labs",
+            "values": {
+              "glu": 94,
+              "a1c": 5.6,
+              "ast": 25,
+              "alt": 31
+            }
+          },
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 193,
+              "ldl": 118,
+              "hdl": 47,
+              "tg": 140
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "liver-elastography",
+            "result": "Liver stiffness 7.0 kPa (under 8 kPa: advanced fibrosis unlikely). Controlled attenuation parameter 262 dB/m (mild steatosis)."
+          }
+        ],
+        "exam": {
+          "general": "Weight 87 kg, BMI 32.7. Waist circumference 95 cm.",
+          "skin": "The dark, velvety skin at the back of the neck is lighter."
+        },
+        "findings": [
+          "acanthosis-nigricans"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Edwards to Dr. Hale: her request for help with her weight, the metabolic syndrome and prediabetes, the fatty liver found from a raised ALT and staged with FIB-4 and elastography, and the semaglutide that helped her lose 14% of her weight.",
+    "questions": [
+      {
+        "id": "p1-sleep-apnea",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "obstructive-sleep-apnea",
+        "lead": "Obesity rarely comes alone. Here is another patient from this clinic.",
+        "ask": "A 52-year-old man with a BMI of 36 and hypertension comes in because his wife says he snores loudly and sometimes stops breathing during sleep. He wakes with headaches and has nodded off at red lights. His neck circumference is 44 cm. Oxygen saturation is 96% on room air and his serum bicarbonate is 25 mEq/L. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Overnight pulse oximetry at home",
+            "why": "Oximetry alone misses events that do not lower oxygen much and cannot count apneas and hypopneas. It is not an accepted diagnostic test for sleep apnea."
+          },
+          {
+            "text": "Continuous positive airway pressure without testing",
+            "why": "CPAP is the treatment, but the diagnosis and severity should be confirmed first, and pressure settings depend on the study."
+          },
+          {
+            "text": "Modafinil for daytime sleepiness",
+            "why": "Wakefulness drugs may be added for sleepiness that persists despite treated sleep apnea. They do not treat the airway collapse and should not replace diagnosis."
+          },
+          {
+            "text": "Sleep study (home sleep apnea test or polysomnography)",
+            "correct": true,
+            "why": "Loud snoring, witnessed pauses, daytime sleepiness, hypertension, a BMI over 35, a large neck, age over 50 and male sex give him a very high STOP-BANG score. A sleep study confirms the diagnosis and measures the apnea-hypopnea index. A home test is fine for an otherwise uncomplicated adult; in-lab polysomnography is used for heart or lung disease or a negative home test. Treatment is CPAP plus weight loss; tirzepatide is also approved for moderate to severe sleep apnea with obesity. Advise him not to drive drowsy."
+          },
+          {
+            "text": "Arterial blood gas and pulmonary function tests",
+            "why": "These look for obesity hypoventilation syndrome (daytime PaCO2 over 45 mm Hg) or lung disease. His normal bicarbonate and saturation make hypoventilation unlikely, and they do not diagnose sleep apnea."
+          }
+        ],
+        "keyPoint": "Suspected obstructive sleep apnea (STOP-BANG): confirm with a sleep study (home test in uncomplicated adults, otherwise polysomnography). Treat with CPAP and weight loss."
+      },
+      {
+        "id": "p2-bypass-iron",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "iron-deficiency-anemia",
+        "lead": "Now suppose a patient chose surgery instead.",
+        "ask": "A 41-year-old woman had a Roux-en-Y gastric bypass 4 years ago and stopped her daily multivitamin and supplements 2 years ago. She is tired and craves ice. Hemoglobin is 9.4 g/dL, MCV 71 fL and ferritin 6 ng/mL. A stool test for blood is negative, and upper endoscopy shows a healthy anastomosis without ulcers. Which of the following best explains her anemia?",
+        "options": [
+          {
+            "text": "Food no longer passes through the duodenum, where most iron is absorbed",
+            "correct": true,
+            "why": "Iron is absorbed mainly in the duodenum and upper jejunum, which the bypass skips. Less stomach acid also keeps dietary iron in its poorly absorbed ferric form. Microcytosis with a very low ferritin confirms iron deficiency. After bypass, people need lifelong iron, B12, calcium citrate with vitamin D and a multivitamin. Other complications to know: dumping syndrome (cramps, flushing, palpitations and diarrhea soon after sugary meals), marginal ulcers at the anastomosis and internal hernias causing bowel obstruction."
+          },
+          {
+            "text": "Loss of intrinsic factor made by parietal cells in the bypassed stomach",
+            "why": "This causes vitamin B12 deficiency, which gives a large-cell (macrocytic) anemia, not an MCV of 71 with a ferritin of 6. B12 deficiency is also common after bypass and needs lifelong replacement."
+          },
+          {
+            "text": "Low folate intake from the smaller stomach pouch",
+            "why": "Folate deficiency causes a macrocytic anemia with a normal ferritin. Her small red cells and empty iron stores point elsewhere."
+          },
+          {
+            "text": "Inflammation trapping iron inside macrophages",
+            "why": "Anemia of chronic inflammation has a normal or high ferritin because iron is stored but not released. A ferritin of 6 means the stores are empty."
+          },
+          {
+            "text": "Inherited reduction in beta-globin chain production",
+            "why": "Beta-thalassemia trait causes a microcytic anemia with normal iron studies, usually from childhood. Her anemia is new and her ferritin is very low."
+          }
+        ],
+        "keyPoint": "After Roux-en-Y gastric bypass, iron deficiency is common because the duodenum is bypassed and acid is reduced; B12 deficiency follows the loss of intrinsic factor. Supplements are lifelong."
+      },
+      {
+        "id": "p3-ghrelin",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "ghrelin",
+        "lead": "Last one, on appetite.",
+        "ask": "Patients often report much less hunger after a sleeve gastrectomy, which removes most of the gastric fundus and body. Removal of the cells that make which of the following hormones best explains this?",
+        "options": [
+          {
+            "text": "Leptin",
+            "why": "Leptin is made by fat cells in proportion to fat mass and signals satiety to the hypothalamus. People with obesity usually have high leptin levels with resistance to its effect. It is not made in the stomach."
+          },
+          {
+            "text": "Cholecystokinin",
+            "why": "CCK is released by I cells of the duodenum and jejunum in response to fat and protein. It promotes fullness, gallbladder contraction and pancreatic enzyme release, and these cells are not removed by a sleeve."
+          },
+          {
+            "text": "Peptide YY",
+            "why": "PYY comes from L cells of the ileum and colon after meals and reduces appetite. Levels tend to rise after bariatric surgery; it is not made in the stomach."
+          },
+          {
+            "text": "Gastrin",
+            "why": "Gastrin is made by G cells in the antrum, much of which a sleeve leaves in place. It stimulates acid secretion, not hunger."
+          },
+          {
+            "text": "Ghrelin",
+            "correct": true,
+            "why": "Ghrelin is made mostly by endocrine cells in the gastric fundus. Its level rises before meals and falls after eating, and it stimulates hunger by activating NPY/AgRP neurons in the arcuate nucleus of the hypothalamus. Removing the fundus lowers ghrelin, which helps explain the reduced appetite after a sleeve."
+          }
+        ],
+        "keyPoint": "Ghrelin (gastric fundus) rises before meals and drives hunger; leptin (fat cells) signals satiety, and obesity usually means high leptin with leptin resistance."
+      }
+    ]
+  }
+}

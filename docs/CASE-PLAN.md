@@ -82,7 +82,7 @@ Hair styles: short, long, bun, buzz.
 | ob-labor-arrest-01 | labor-protraction-and-arrest, fetal-heart-rate-tracing, normal-labor | Active-phase arrest; decelerations; cesarean | Mrs. Rachel Goldberg, 34 F, #ffdbac, long #6b4a2f | reviewed |
 | ob-molar-01 | hydatidiform-mole, gestational-trophoblastic-neoplasia, hyperemesis-gravidarum | Very high hCG; suction D&C; hCG follow-up | Ms. Abena Mensah, 22 F, #5c3a21, bun #141414 | reviewed |
 | ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Ms. Hana Kobayashi, 33 F, #f1c27d, long #141414 | reviewed |
-| ob-ovarian-ca-01 | ovarian-cancer | Bloating, ascites, complex adnexal mass; BRCA | Mrs. Judith Abrams, 61 F, #f1c27d, short #9a9a9a | planned |
+| ob-ovarian-ca-01 | ovarian-cancer | Bloating, ascites, complex adnexal mass; BRCA | Mrs. Judith Abrams, 61 F, #f1c27d, short #9a9a9a | reviewed |
 | ob-fibroids-01 | uterine-leiomyoma | Heavy periods, anemia, enlarged irregular uterus | Ms. Ebony Mitchell, 41 F, #5c3a21, long #141414 | reviewed |
 | ob-cervical-ca-01 | cervical-cancer, cervical-cancer-screening | Postcoital bleeding; screening history; colposcopy | Ms. Valeria Castillo, 39 F, #c68642, long #2b1a10 | planned |
 | ob-vaginitis-01 | bacterial-vaginosis, trichomoniasis, vulvovaginal-candidiasis | Vaginal discharge in pregnancy | Ms. Kayla Reed, 23 F, #e0ac69, long #6b4a2f | reviewed |
@@ -183,7 +183,7 @@ Hair styles: short, long, bun, buzz.
 | fm-shoulder-01 | rotator-cuff-tear | Painful arc; strength testing; imaging | Mr. Gary Pruitt, 61 M, #ffdbac, short #9a9a9a | reviewed |
 | fm-acne-01 | acne-vulgaris | Stepwise acne treatment; isotretinoin safety | Bianca Lopez, 16 F, #e0ac69, long #6b4a2f | reviewed |
 | fm-skin-lesion-01 | melanoma, seborrheic-keratosis, basal-cell-carcinoma | Changing mole; ABCDE; excisional biopsy | Mr. Douglas Moreland, 65 M, #ffdbac, short #b5651d | reviewed |
-| fm-obesity-01 | obesity, metabolic-syndrome, nonalcoholic-fatty-liver-disease | Weight-related risks; lifestyle, medication, surgery | Mrs. Latoya Edwards, 44 F, #8d5524, long #141414 | planned |
+| fm-obesity-01 | obesity, metabolic-syndrome, nonalcoholic-fatty-liver-disease | Weight-related risks; lifestyle, medication, surgery | Mrs. Latoya Edwards, 44 F, #8d5524, long #141414 | reviewed |
 | fm-hypothyroid-01 | hashimoto-thyroiditis | Fatigue and weight gain; TSH; levothyroxine dosing | Mrs. Svetlana Ivanova, 52 F, #ffdbac, short #d8b45a | reviewed |
 | fm-gout-01 | gout, calcium-pyrophosphate-deposition-disease | Acute podagra; joint fluid; flare treatment; urate lowering later | Mr. Sione Tuilagi, 48 M, #a8723f, short #141414 | reviewed |
 | fm-wellvisit-01 | colorectal-cancer-screening, adult-immunizations | Health maintenance visit at 50; a positive stool test | Mr. Hector Navarro, 50 M, #c68642, short #9a9a9a | planned |
