@@ -525,6 +525,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   if (f.has('unkempt')) paintUnevenGown(p);
   if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
   if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
+  if (f.has('gastrostomy-tube')) {
+    // feeding tube out of the upper belly on the patient's left: round skin disc, tube with a capped end
+    rect(49, 52, 8, 5, t.skin);
+    rect(48, 51, 10, 1, GOWN_DARK); // gown edge lifted
+    rect(51, 53, 3, 3, WHITE); // disc at the skin
+    px(52, 54, '#c9b98e');
+    p.line([[53, 55], [55, 58], [56, 62]], '#e3dcb2');
+    rect(55, 62, 3, 2, '#7d8b96'); // capped port
+  }
   if (f.has('flank-bruise')) paintFlankBruise(p, t);
   if (f.has('chest-dressing')) paintChestDressing(p, t);
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
@@ -553,6 +562,12 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   paintArmFindings(p, t, f);
   if (f.has('forearm-bandage')) paintForearmBandage(p);
+  if (f.has('forearm-bandage-right')) {
+    // white bandage wrapped around the patient's right forearm (mirror of forearm-bandage)
+    rect(26, 46, 6, 10, WHITE);
+    rect(26, 46, 1, 10, GAUZE_SHADE);
+    for (const y of [48, 51, 54]) p.line([[26, y], [31, y + 1]], GAUZE_SHADE);
+  }
   if (f.has('cast-arm')) paintCast(p, limpArm(f, 60) ? 62 : 58);
   // arm-sling-right/-left: a navy fabric pouch cradling the forearm, strap across the chest to the other shoulder
   for (const [id, x, strapTo] of [['arm-sling-right', 26, 54], ['arm-sling-left', 59, 38]] as [string, number, number][]) {
@@ -673,6 +688,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     face.line([[47, 23], [49, 24], [51, 26], [53, 29], [56, 33], [58, 35]], '#e3dcb2');
   }
   if (f.has('face-mask')) paintFaceMask(face, p);
+  if (f.has('nippv-mask')) paintNippvMask(face, p);
   if (f.has('endotracheal-tube')) paintBreathingTube(face, p);
   if (f.has('nasal-cannula')) {
     const c = O2_TUBE;
@@ -1025,6 +1041,26 @@ function paintFaceMask(face: Painter, body: Painter): void {
   body.line([[42, 37], [38, 46], [34, 56]], O2_TUBE);
 }
 
+/** nippv-mask: a snug bilevel (BiPAP) mask over nose and mouth with head straps and a wide hose to the machine; no reservoir bag. */
+function paintNippvMask(face: Painter, body: Painter): void {
+  const rows: [number, number, number][] = [[20, 44, 47], [21, 43, 48], [22, 42, 49], [23, 41, 50], [24, 41, 50], [25, 41, 50], [26, 41, 50], [27, 42, 49]];
+  for (const [y, x0, x1] of rows) {
+    face.rect(x0, y, x1 - x0 + 1, 1, 'rgba(214, 240, 246, 0.45)');
+    face.px(x0, y, '#5d6f7d'); // firm gray cushion around the edge
+    face.px(x1, y, '#5d6f7d');
+  }
+  face.rect(44, 20, 4, 1, '#5d6f7d');
+  face.rect(42, 27, 8, 1, '#5d6f7d');
+  face.line([[41, 21], [38, 16]], '#3d4a56'); // upper straps toward the crown
+  face.line([[50, 21], [53, 16]], '#3d4a56');
+  face.line([[41, 26], [38, 27]], '#3d4a56'); // lower straps behind the neck
+  face.line([[50, 26], [53, 27]], '#3d4a56');
+  face.rect(45, 27, 2, 2, '#9aa7b1'); // elbow connector
+  // wide hose down over the chest to the machine beside the bed
+  body.line([[45, 29], [44, 34], [40, 42], [34, 52]], '#b8c4cc');
+  body.line([[46, 29], [45, 34], [41, 42], [35, 52]], '#8e9ca6');
+}
+
 /** endotracheal-tube: tube taped at the mouth (on the face), ventilator tubing over the shoulder (on the body). */
 function paintBreathingTube(face: Painter, body: Painter): void {
   face.rect(40, 24, 12, 2, TAPE); // tape over the upper lip and cheeks
@@ -1311,6 +1347,13 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 1, 59, shade(t.skin, -0.45));
       p.px(x + 3, 58, shade(t.skin, -0.45));
       p.px(x + 4, 59, shade(t.skin, -0.45));
+    }
+    if (x === 26 && f.has('hand-wasting-right')) {
+      // wasted small hand muscles: a hollow between thumb and index finger and grooves between the bones
+      p.rect(x + 4, 58, 2, 2, t.skinDark);
+      p.px(x + 2, 58, t.skinShade);
+      p.px(x + 2, 59, t.skinShade);
+      p.px(x + 5, 60, t.skinShade);
     }
     if (f.has('clubbing')) {
       // rounded, bulging fingertips with shiny bluish-pink nail beds

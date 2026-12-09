@@ -1,0 +1,574 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-als-01",
+  "status": "draft",
+  "title": "Amyotrophic lateral sclerosis in an electrician with a weak right hand",
+  "rotation": "neuro",
+  "guideline": "AAN practice parameter update: care of the patient with ALS (2009, reaffirmed), Gold Coast diagnostic criteria for ALS (2020), CHEST guideline on respiratory management of patients with neuromuscular weakness (2023)",
+  "topics": [
+    {
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "name": "ALS: mixed upper and lower motor neuron signs in the same limbs, sensation and bladder spared; EMG shows widespread denervation",
+      "level": "step2"
+    },
+    {
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "name": "Riluzole (less glutamate release) prolongs survival; edaravone and tofersen",
+      "level": "step2"
+    },
+    {
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "name": "Noninvasive ventilation for orthopnea, low vital capacity or high CO2; gastrostomy before vital capacity falls below 50%",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-spondylotic-myelopathy",
+      "name": "MRI of the cervical spine to exclude cord compression, the main structural ALS mimic",
+      "level": "step2"
+    },
+    {
+      "topicId": "delivering-bad-news",
+      "name": "Disclosing a serious diagnosis: start with what the patient understands and wants to know",
+      "level": "step2"
+    },
+    {
+      "topicId": "spinal-cord-lesion-localization",
+      "name": "ALS pathology: loss of anterior horn cells and lateral corticospinal tracts; SOD1 and C9orf72",
+      "level": "step1"
+    },
+    {
+      "topicId": "syringomyelia",
+      "name": "Syringomyelia: cape-like loss of pain and temperature with hand wasting; Chiari I malformation",
+      "level": "step1"
+    },
+    {
+      "topicId": "vitamin-b12-deficiency",
+      "name": "Subacute combined degeneration from nitrous oxide; high methylmalonic acid with a normal B12 level",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Dennis Kowal",
+    "age": 61,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Thanks for seeing me. My right hand won't do what I tell it anymore, and now my right leg is getting stiff. My doctor thinks it's my neck.",
+    "afterEncounter": "Thank you for being honest with us. Teresa and I want to make the plans while I can still make them myself."
+  },
+  "opening": {
+    "time": "Neurology clinic",
+    "at": "Visit 1",
+    "text": [
+      "A 61-year-old right-handed electrician is referred to the neurology clinic for 9 months of slowly worsening weakness. It began in his right hand: he could no longer squeeze wire strippers or twist wire connectors, and he started dropping screws. Over the past 4 months his right foot has caught on stairs and the leg feels stiff. He has painful cramps in his hands and calves at night. His wife has seen the muscles of his shoulders ripple under the skin while he rests. In the past month his coworkers have said his speech has started to sound thick, and he sometimes coughs when he drinks water. He has lost 4 kg without trying.",
+      "He has no numbness, tingling, neck or arm pain, double vision or drooping eyelids, and the weakness does not get worse as the day goes on. Bladder and bowel function are normal. He takes lisinopril for hypertension and no supplements. He drinks 2 beers a week and quit smoking 15 years ago. No one in his family has had a neurologic disease. His primary care physician obtained neck X-rays, which showed degenerative changes at C5-C6 and C6-C7, and referred him here and to a spine surgeon."
+    ],
+    "exam": {
+      "general": "Alert, in no distress. Slight slurring of 'l' and 't' sounds.",
+      "heent": "Tongue mildly wasted along its edges, with fine twitching at rest inside the mouth. Palate rises symmetrically. Jaw jerk brisk. No ptosis. Eye movements full, with no fatigue on sustained upgaze.",
+      "neuro": "Wasting of the right thenar eminence and first dorsal interosseous. Strength: right hand intrinsic muscles 3/5, right wrist extensors 4/5, right ankle dorsiflexion 4/5, left hand intrinsic muscles 4+/5, all other muscles 5/5. Fasciculations in both deltoids, the right biceps and the left calf. Increased tone in the right leg with a catch. Reflexes 3+ in both arms, including the wasted right arm, and 3+ at both knees, with 3 beats of clonus at the right ankle. Hoffmann sign present on the right. Right plantar response extensor, left flexor. Pinprick, temperature, vibration and joint position sense normal in all four limbs. Romberg sign negative. Gait: stiff right leg that catches its toe.",
+      "msk": "Neck rotation mildly reduced, no tenderness. Turning the head and pressing down on it causes no arm pain.",
+      "pulm": "Clear lungs. Normal chest expansion and a strong cough.",
+      "mental": "Oriented, normal attention and memory. His wife reports no change in behavior or personality."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 76,
+      "bp": "134/82",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 78
+    },
+    "findings": [
+      "hand-wasting-right"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Cervical spondylotic myelopathy",
+          "why": "Cord compression in the neck can mix lower motor neuron signs at the level with upper motor neuron signs below it, so it is the main mimic to exclude. But it usually brings neck or arm pain, numb hands and bladder urgency, and it cannot explain a wasted, twitching tongue or a brisk jaw jerk, which come from the brainstem above the neck."
+        },
+        {
+          "text": "Multifocal motor neuropathy",
+          "why": "This immune neuropathy causes slowly progressive, patchy hand weakness with wasting and fasciculations, but only lower motor neuron signs: reflexes are reduced or normal. It does not cause a Babinski sign, clonus or bulbar weakness."
+        },
+        {
+          "text": "Amyotrophic lateral sclerosis",
+          "correct": true,
+          "why": "He has progressive, painless, asymmetric weakness with lower motor neuron signs (wasting, fasciculations, cramps) and upper motor neuron signs (brisk reflexes in a wasted arm, Hoffmann sign, clonus, extensor plantar, spasticity) in the same limbs, plus bulbar involvement (tongue wasting and fasciculations, brisk jaw jerk, slurred speech). Sensation, eye movements and bladder are spared. This mix is the hallmark of ALS. The diagnosis still needs electrodiagnostic support and exclusion of mimics."
+        },
+        {
+          "text": "Myasthenia gravis",
+          "why": "Myasthenia causes bulbar and limb weakness that worsens with use through the day, often with ptosis and double vision. Muscles do not waste or twitch, and reflexes are normal. His weakness is fixed, with atrophy and hyperreflexia."
+        },
+        {
+          "text": "Spinal and bulbar muscular atrophy",
+          "why": "This X-linked disease (CAG repeat in the androgen receptor gene) causes slowly progressive bulbar and limb weakness with tongue and facial fasciculations, but only lower motor neuron signs: reflexes are reduced. Men often have enlarged breasts and reduced fertility. His brisk reflexes and Babinski sign argue against it."
+        }
+      ],
+      "keyPoint": "Upper and lower motor neuron signs in the same limbs, with no sensory loss and no bladder problems, point to ALS. A wasted, twitching tongue or brisk jaw jerk places disease above the neck.",
+      "reveal": {
+        "text": [
+          "The attending agrees that a disease of the motor neurons is the leading concern, but says the diagnosis must be confirmed and its lookalikes excluded before it is named to the patient."
+        ]
+      }
+    },
+    {
+      "id": "q2-emg",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Electromyography and nerve conduction studies",
+          "correct": true,
+          "why": "Needle EMG finds lower motor neuron loss in muscles that still look normal, and can show it in several body regions (bulbar, cervical, thoracic, lumbosacral) at once, which a neck lesion cannot explain. Nerve conduction studies exclude lookalikes: normal sensory responses argue against a neuropathy, and the absence of conduction block argues against multifocal motor neuropathy."
+        },
+        {
+          "text": "Acetylcholine receptor antibody levels",
+          "why": "This is the first test for myasthenia gravis. His weakness is fixed, with wasting, fasciculations and hyperreflexia, none of which fit a neuromuscular junction disease."
+        },
+        {
+          "text": "Lumbar puncture with CSF analysis",
+          "why": "CSF is usually normal in ALS. A lumbar puncture helps when an inflammatory, infectious or malignant cause is suspected, such as a high protein in a demyelinating neuropathy. It does not confirm motor neuron loss."
+        },
+        {
+          "text": "Biopsy of the right deltoid muscle",
+          "why": "A biopsy would show signs of denervation but is invasive and adds little. It is reserved for suspected muscle diseases such as inclusion body myositis, which spare the reflexes and do not cause a Babinski sign."
+        },
+        {
+          "text": "CT of the head without contrast",
+          "why": "A brain lesion could explain upper motor neuron signs but not wasting and fasciculations. CT also shows the brainstem poorly; MRI is the scan when a structural lesion is suspected."
+        }
+      ],
+      "keyPoint": "Suspected ALS: EMG and nerve conduction studies are the key test. They show active and chronic denervation in several regions with normal sensory nerves and no conduction block.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 10",
+        "text": [
+          "The electrodiagnostic study is done, and blood was drawn at the same visit. His CK is mildly raised, which is common in ALS as muscle loses its nerve supply. His spine surgery appointment is next week; the surgeon's office has asked whether he still needs it."
+        ],
+        "tests": [
+          {
+            "id": "emg-ncs",
+            "result": "Sensory nerve responses normal in the median, ulnar and sural nerves. Motor responses reduced in size in the right median and ulnar nerves, with normal conduction speeds and latencies and no conduction block in any segment tested. Needle EMG: fibrillation potentials, positive sharp waves and fasciculation potentials in both arms (C5-T1 muscles), the thoracic paraspinal muscles, both legs (L2-S1 muscles) and the tongue. Large, long-lasting motor unit potentials with reduced recruitment in the same muscles. Impression: widespread active and chronic denervation in the bulbar, cervical, thoracic and lumbosacral regions, consistent with a disease of the motor neurons."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 140,
+              "k": 4.3,
+              "cr": 0.8,
+              "ca": 9.4,
+              "alb": 4.1,
+              "ast": 24,
+              "alt": 28,
+              "ck": 386,
+              "tsh": 1.9,
+              "a1c": 5.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-mri-cspine",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cervical-spondylotic-myelopathy",
+      "ask": "His neck X-rays show spondylosis. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Refer for anterior cervical decompression and fusion",
+          "why": "Surgery without MRI evidence of cord compression would not help him. Spondylosis on X-ray is common at his age and does not show whether the cord is squeezed, and his tongue and thoracic findings cannot come from the neck. Needless surgery and anesthesia carry real risk in a patient whose breathing and swallowing muscles are weakening.",
+          "harmful": true
+        },
+        {
+          "text": "Soft cervical collar and physical therapy",
+          "why": "These treat neck pain from spondylosis, which he does not have. They do not answer whether the cord is compressed."
+        },
+        {
+          "text": "No further imaging, because the EMG is diagnostic",
+          "why": "EMG shows that motor neurons are being lost but not why. A compressed cervical cord can coexist with arthritis and mimic part of the picture, so imaging is part of the standard work-up before ALS is diagnosed."
+        },
+        {
+          "text": "MRI of the cervical spine",
+          "correct": true,
+          "why": "Cervical spondylotic myelopathy is the most common treatable structural mimic of ALS, and his X-rays show arthritis at C5-C7. MRI shows whether discs or bone spurs compress the cord and whether the cord itself shows damage. Brain MRI is added when bulbar signs could come from a brainstem lesion. Blood tests for other reversible mimics (B12 with methylmalonic acid, copper, a monoclonal protein) are sent at the same time; his thyroid and calcium results are already normal."
+        },
+        {
+          "text": "Flexion and extension X-rays of the neck",
+          "why": "These look for an unstable spine that slips when the neck bends. They do not show the spinal cord, so they cannot exclude cord compression."
+        }
+      ],
+      "keyPoint": "Before diagnosing ALS, get an MRI of the cervical spine to exclude cord compression, the main treatable mimic. X-ray spondylosis is common and does not explain bulbar or thoracic signs.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 4",
+        "text": [
+          "The MRI and the blood tests for reversible mimics are back. The spine surgery appointment is cancelled with the surgeon's agreement.",
+          "Mr. Kowal and his wife, Teresa, return for the results. He has asked that she be with him. The attending has booked a quiet room and an hour, and asks you to begin the conversation."
+        ],
+        "tests": [
+          {
+            "id": "mri-spine",
+            "name": "MRI cervical spine",
+            "result": "Mild disc-bone spur complexes at C5-C6 and C6-C7 with mild narrowing of the canal. Spinal fluid still surrounds the cord at every level. No cord compression and no abnormal signal within the cord. Mild narrowing of the left C6-C7 nerve root opening."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Tests for reversible mimics",
+            "values": {
+              "b12": 488,
+              "mma": 0.21,
+              "copper": 102,
+              "spep": "No monoclonal protein"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-disclosure",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "delivering-bad-news",
+      "ask": "Which of the following is the most appropriate way to begin the conversation?",
+      "options": [
+        {
+          "text": "Tell his wife the diagnosis first so she can decide how to tell him",
+          "why": "He is an adult with full decision-making capacity, and the diagnosis is his. Telling a family member first without his permission breaks confidentiality and takes the decision about what he hears away from him."
+        },
+        {
+          "text": "Ask what he understands so far about his symptoms and the tests",
+          "correct": true,
+          "why": "Starting with what the patient already knows and fears shows you where to begin, which words to use and whether there are mistaken ideas to correct. Then ask how much detail he wants, give a short warning that the news is serious, say the diagnosis in plain words, and pause to let him react before giving more facts."
+        },
+        {
+          "text": "Begin with survival statistics so he can start planning",
+          "why": "Numbers given before the diagnosis is named, and before you know what he wants to hear, overwhelm most people. Prognosis is discussed after the diagnosis is shared, in the amount of detail the patient asks for."
+        },
+        {
+          "text": "Say the tests point to a pinched nerve until more is known",
+          "why": "The work-up is complete, and the MRI showed no cord compression. Telling him something untrue would break his trust and delay the decisions he needs to make while he still can."
+        },
+        {
+          "text": "Give him a support group leaflet and then go over the results",
+          "why": "Written material and support groups help after the diagnosis is shared, not before. Handing them over first gives the news indirectly and leaves him guessing."
+        }
+      ],
+      "keyPoint": "Delivering bad news: private setting with time set aside, ask what the patient understands and how much he wants to know, warn, then state the diagnosis plainly, pause and respond to emotion before planning.",
+      "reveal": {
+        "text": [
+          "Mr. Kowal says he looked up 'twitching and weakness' online and has been afraid it is ALS. He says he wants the whole picture. The attending tells him in plain words that the tests show amyotrophic lateral sclerosis, then waits. Teresa takes his hand. After a while he asks how long he has. The attending answers honestly: on average people live 3 to 5 years from the first symptoms, but the range is wide and about 1 in 10 live longer than 10 years. Much can be done to keep him comfortable, eating and breathing well.",
+          "He asks whether there is any treatment, and whether his son could get it. He is offered genetic counseling and testing, now recommended for everyone with ALS, and a referral to a multidisciplinary ALS clinic."
+        ]
+      }
+    },
+    {
+      "id": "q5-riluzole",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "ask": "In addition to multidisciplinary care, which of the following medications is most appropriate to prolong his survival?",
+      "options": [
+        {
+          "text": "Intravenous immune globulin every 4 weeks",
+          "why": "IVIG treats multifocal motor neuropathy and other immune neuropathies. It has no benefit in ALS, which is not an immune disease of the nerves."
+        },
+        {
+          "text": "Oral pyridostigmine three times a day",
+          "why": "This acetylcholinesterase inhibitor helps myasthenia gravis. It does not slow motor neuron loss, and its side effects (cramps, diarrhea, more saliva) would make his symptoms worse."
+        },
+        {
+          "text": "Edaravone infusions in on-off cycles",
+          "why": "Edaravone, a free radical scavenger, was approved in the US after a trial showed slower functional decline in a selected group of early patients. It is given IV or by mouth in cycles: daily for 14 days in the first cycle, then on 10 of 14 days, each followed by 14 days off. It has not been shown to prolong survival, and it may be offered in addition to the standard drug, not instead of it."
+        },
+        {
+          "text": "Oral baclofen three times a day",
+          "why": "Baclofen, a GABA-B agonist, can ease his stiffness and cramps, so it may be used for symptoms. It does not change the course of the disease."
+        },
+        {
+          "text": "Oral riluzole twice a day",
+          "correct": true,
+          "why": "Riluzole is the only drug shown to prolong survival in ALS, by a few months on average. It lowers glutamate release from nerve endings (partly by blocking sodium channels), reducing excitotoxic injury to motor neurons. Check liver enzymes at the start, monthly for 3 months and then every 3 months; it can also cause nausea, fatigue and, rarely, neutropenia."
+        }
+      ],
+      "keyPoint": "Riluzole (less glutamate release) modestly prolongs survival in ALS; monitor liver enzymes. Edaravone (antioxidant) may slow decline in selected patients; tofersen is for SOD1-related ALS.",
+      "reveal": {
+        "time": "8 months later",
+        "at": "Month 9",
+        "text": [
+          "He started riluzole 50 mg twice a day, and his liver enzymes have stayed normal. Genetic testing found no disease-causing change in SOD1, C9orf72, FUS or TARDBP, so tofersen (an antisense drug only for SOD1-related ALS) does not apply. He stopped working 4 months ago and walks with an ankle brace and a cane. He has been seen every 3 months in the ALS clinic by a neurologist, physical, occupational and speech therapists, a dietitian, a respiratory therapist and a social worker.",
+          "Today he says he has been sleeping propped up in a recliner because he feels short of breath lying flat. He wakes with headaches and dozes off in the afternoon. Meals take him about an hour, he coughs with thin liquids, and he often has saliva pooling in his mouth. His weight has dropped from 78 kg to 71 kg (82 kg before he became ill)."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "128/80",
+          "rr": 22,
+          "spo2": 93,
+          "weight": 71
+        },
+        "exam": {
+          "general": "Thin. Speech slow and nasal; he pauses for breath between short sentences. Wipes saliva from his lips with a tissue.",
+          "heent": "Tongue clearly wasted with fasciculations. Palate rises weakly.",
+          "pulm": "Shallow breathing using the neck muscles. When he lies flat, his abdomen moves inward as he breathes in. Weak cough. Lungs clear.",
+          "neuro": "Right hand 2/5, right shoulder 3/5, left hand 4-/5, legs 4/5 with spasticity. Widespread fasciculations. Reflexes still brisk. Sensation normal."
+        },
+        "tests": [
+          {
+            "id": "fvc-nif",
+            "result": "Forced vital capacity sitting 2.2 L (54% of predicted); lying flat 1.5 L (37% of predicted). Negative inspiratory force -42 cm H2O."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Arterial blood gas (room air, daytime)",
+            "values": {
+              "abg-ph": 7.38,
+              "abg-pco2": 49,
+              "abg-po2": 72,
+              "abg-hco3": 28
+            }
+          }
+        ],
+        "findings": [
+          "hand-wasting-right",
+          "arm-weakness-right",
+          "thin-wasted",
+          "drooling",
+          "tachypnea",
+          "cane"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-niv",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "ask": "Which of the following is the most appropriate next step in management of his breathing?",
+      "options": [
+        {
+          "text": "Low-flow oxygen by nasal cannula at night",
+          "why": "His problem is weak breathing muscles that cannot move enough air, not a lung that cannot take up oxygen. Oxygen alone does not help ventilation, can blunt the drive to breathe and raise CO2 further, and hides falling saturations that signal worsening.",
+          "harmful": true
+        },
+        {
+          "text": "Elective tracheostomy with invasive ventilation now",
+          "why": "Noninvasive ventilation comes first and works well at this stage. Tracheostomy is a major decision about long-term life support that some patients choose later and many decline; it is discussed ahead of time but not started now."
+        },
+        {
+          "text": "Noninvasive bilevel positive airway pressure at night",
+          "correct": true,
+          "why": "Orthopnea, morning headaches, daytime sleepiness, a sitting vital capacity of 54% that falls sharply when lying flat, inward abdominal movement on breathing in (a weak diaphragm), a negative inspiratory force weaker than -60 and a PaCO2 over 45 all show respiratory muscle weakness. Bilevel pressure adds support with each breath, lowers CO2, improves symptoms and quality of life, and can prolong survival in ALS. Start at night and add daytime use as needed."
+        },
+        {
+          "text": "Continuous positive airway pressure at night",
+          "why": "CPAP keeps the upper airway open in obstructive sleep apnea but gives one steady pressure, which does not help weak muscles move more air. Bilevel pressure, which adds a higher pressure when he breathes in, is needed for hypoventilation."
+        },
+        {
+          "text": "Surgical placement of a diaphragm pacing system",
+          "why": "In ALS, diaphragm pacing was linked to shorter survival in a randomized trial and is not recommended. The nerves and muscle it relies on are themselves failing.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "ALS with orthopnea or other symptoms of hypoventilation, vital capacity under 50% (or under 80% with symptoms), weak inspiratory force or PaCO2 of 45 or more: start nocturnal bilevel noninvasive ventilation. Oxygen alone is not the treatment.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Month 9",
+        "text": [
+          "The respiratory therapist fits a mask and starts bilevel ventilation (spontaneous-timed mode, inspiratory pressure 12 and expiratory pressure 5 cm H2O, backup rate 12). After 30 minutes he is breathing more slowly and says it is the most comfortable he has felt lying back in weeks. He will use it every night.",
+          "The speech-language pathologist sees him in the same visit. A video swallow study shows thin liquids entering the airway with a weak, late cough, and slow, effortful swallowing of solids. Thickened liquids help but do not stop the problem."
+        ],
+        "vitals": {
+          "rr": 16,
+          "spo2": 96,
+          "o2": "bilevel mask, no added oxygen"
+        },
+        "findings": [
+          "hand-wasting-right",
+          "arm-weakness-right",
+          "thin-wasted",
+          "drooling",
+          "cane",
+          "nippv-mask"
+        ]
+      }
+    },
+    {
+      "id": "q7-gastrostomy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "amyotrophic-lateral-sclerosis",
+      "ask": "Which of the following is the most appropriate recommendation regarding his nutrition?",
+      "options": [
+        {
+          "text": "Gastrostomy tube placement within the next few weeks",
+          "correct": true,
+          "why": "He has unsafe, slow swallowing and has lost 11 kg, about 13% of his pre-illness weight of 82 kg, so a feeding tube is indicated. The procedure is safest while the sitting vital capacity is still above about 50%; his is 54% and falling. It can be done with his bilevel mask in place; once vital capacity is lower, a radiologically inserted gastrostomy is an option. The tube keeps up calories, fluids and medicines, and he can still eat small amounts by mouth for pleasure. A tube does not stop him from aspirating saliva."
+        },
+        {
+          "text": "Gastrostomy only once he can no longer swallow at all",
+          "why": "Waiting lets weight loss continue, which speeds decline, and by then his breathing will likely be weaker, making sedation and the procedure riskier. The tube is placed before swallowing fails completely."
+        },
+        {
+          "text": "Long-term feeding through a nasogastric tube",
+          "why": "Nasogastric tubes are for short-term use. Over months they irritate the nose and throat, add to secretions, dislodge easily and interfere with his mask."
+        },
+        {
+          "text": "Parenteral nutrition through a central venous catheter",
+          "why": "His gut works. Feeding into the veins carries risks of line infection, clots and liver problems, and is reserved for patients who cannot be fed through the gut."
+        },
+        {
+          "text": "Oral supplements alone with a weight check in 6 months",
+          "why": "High-calorie drinks help early, but he is already aspirating thin liquids and losing weight. Six months is far too long to wait in a disease that is progressing."
+        }
+      ],
+      "keyPoint": "ALS with dysphagia or weight loss over 10% from pre-illness weight: offer a gastrostomy early, ideally while vital capacity is above 50%, because procedural risk rises as breathing weakens.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Month 10",
+        "text": [
+          "A gastrostomy tube was placed 2 weeks ago with his bilevel mask on, without problems. He takes most of his calories and his medicines through the tube and still eats small amounts of soft food for pleasure. His weight has held at 71 kg. Glycopyrrolate has reduced his drooling. He uses the bilevel mask every night, his morning headaches are gone, and he no longer falls asleep in the afternoon.",
+          "Before the procedure, he and Teresa met with the palliative care team. He named Teresa as his health care agent and completed an advance directive: he wants noninvasive ventilation and tube feeding, but not a tracheostomy or long-term invasive ventilation, and he wants care focused on comfort if his breathing fails despite the mask. A portable medical order records these wishes. He has started recording his voice for a speech device and has been measured for a power wheelchair."
+        ],
+        "vitals": {
+          "hr": 84,
+          "rr": 16,
+          "spo2": 95,
+          "o2": "room air",
+          "weight": 71
+        },
+        "findings": [
+          "hand-wasting-right",
+          "arm-weakness-right",
+          "thin-wasted",
+          "cane",
+          "gastrostomy-tube"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Kowal to Dr. Liu: a 61-year-old electrician with progressive, painless weakness and mixed upper and lower motor neuron signs including the tongue, the EMG showing widespread denervation, the normal cervical MRI and blood tests for mimics, the disclosure, riluzole, and the later start of nighttime bilevel ventilation and a gastrostomy tube.",
+    "questions": [
+      {
+        "id": "p1-als-pathology",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "spinal-cord-lesion-localization",
+        "lead": "Let's go back to the spinal cord.",
+        "ask": "Which of the following best describes the changes in the spinal cord that produce his combination of signs?",
+        "options": [
+          {
+            "text": "Demyelination of the dorsal columns and lateral corticospinal tracts",
+            "why": "This is subacute combined degeneration from B12 or copper deficiency. It causes loss of vibration and position sense with spasticity, but not wasting or fasciculations. His sensation is normal."
+          },
+          {
+            "text": "Loss of anterior horn cells and the lateral corticospinal tracts",
+            "correct": true,
+            "why": "ALS destroys lower motor neurons (anterior horn cells and the motor nuclei of the brainstem) and upper motor neurons (motor cortex cells whose axons run in the lateral corticospinal tracts, which scar and harden: 'lateral sclerosis'). Denervated muscle wastes ('amyotrophic'). Eye-movement nuclei and the sacral nucleus that controls the bladder are largely spared. Most cases have TDP-43 protein inclusions. About 10% are familial: a C9orf72 repeat expansion (also a cause of frontotemporal dementia) is the most common, and SOD1, which encodes a free radical-neutralizing enzyme, is another."
+          },
+          {
+            "text": "Loss of anterior horn cells with intact corticospinal tracts",
+            "why": "Pure anterior horn cell loss, as in spinal muscular atrophy or polio, causes only lower motor neuron signs: weakness, wasting, fasciculations and reduced reflexes. It cannot explain his brisk reflexes, clonus and Babinski sign."
+          },
+          {
+            "text": "Degeneration of the dorsal roots and dorsal columns",
+            "why": "This is tabes dorsalis from late syphilis: loss of position sense, a positive Romberg sign, absent reflexes and sharp shooting pains. Strength is spared."
+          },
+          {
+            "text": "A fluid-filled cavity in the central gray matter of the cord",
+            "why": "A syrinx damages crossing pain and temperature fibers first, giving a cape-like sensory loss, before reaching the anterior horns. His sensation is normal and his tongue is involved."
+          }
+        ],
+        "keyPoint": "ALS = loss of anterior horn cells (lower motor neuron) plus degeneration of the lateral corticospinal tracts (upper motor neuron), with sensory pathways spared. Genes: C9orf72 (most common, also FTD) and SOD1."
+      },
+      {
+        "id": "p2-syringomyelia",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "syringomyelia",
+        "lead": "Wasted hands do not always mean motor neuron disease.",
+        "ask": "A 34-year-old woman has noticed burns on her fingers from cooking that she did not feel, and her hands have become weak. She has wasting of the small hand muscles and absent arm reflexes. Pain and temperature sensation are lost over both shoulders, arms and hands, while light touch, vibration and position sense are normal. MRI of her brain and spine is most likely to show which of the following associated abnormalities?",
+        "options": [
+          {
+            "text": "Multiple lesions near the lateral ventricles",
+            "why": "These suggest multiple sclerosis, which causes attacks separated in time and place, often with optic neuritis. It does not usually give a symmetric cape-like loss of pain and temperature with wasted hands."
+          },
+          {
+            "text": "A disc-bone spur compressing the cord at C5-C6",
+            "why": "Cervical spondylosis affects older adults and usually brings neck pain and patchy numbness without the strict split between lost pain and temperature and preserved touch and vibration."
+          },
+          {
+            "text": "An enlarged fourth ventricle with absent cerebellar vermis",
+            "why": "This is the Dandy-Walker malformation, which presents in infancy with hydrocephalus and an enlarged back of the skull, not a cord syndrome in adulthood."
+          },
+          {
+            "text": "Cerebellar tonsils extending below the foramen magnum",
+            "correct": true,
+            "why": "She has syringomyelia: a fluid-filled cavity in the central cervical cord. It first cuts the pain and temperature fibers that cross in front of the central canal, giving a cape-like loss with touch and vibration spared, then reaches the anterior horns, causing hand wasting and absent arm reflexes. It is most often linked to a Chiari I malformation, in which the cerebellar tonsils sit low and disturb spinal fluid flow. Unlike ALS, the sensory loss is the clue."
+          },
+          {
+            "text": "Lumbar myelomeningocele with a low-lying brainstem",
+            "why": "This is the Chiari II malformation, found at birth with an open spinal defect and usually hydrocephalus. She has no history of a spinal defect."
+          }
+        ],
+        "keyPoint": "Cape-like loss of pain and temperature with preserved touch and vibration, plus hand wasting: syringomyelia, often with a Chiari I malformation. Sensory loss separates it from ALS."
+      },
+      {
+        "id": "p3-nitrous-b12",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vitamin-b12-deficiency",
+        "lead": "Last one: another cord disease that can look like motor neuron disease at first glance.",
+        "ask": "A 23-year-old man has 6 weeks of tingling in his feet and hands, unsteadiness in the dark and stiff legs. For several months he has inhaled the contents of whipped-cream chargers most evenings. Vibration and position sense are reduced in his feet, the Romberg sign is positive, knee reflexes are brisk and both plantar responses are extensor. Hemoglobin is 13.1 g/dL with an MCV of 99 fL. Vitamin B12 is 248 pg/mL, methylmalonic acid is 1.2 umol/L, and serum copper is 96 mcg/dL. Which of the following best explains his findings?",
+        "options": [
+          {
+            "text": "Copper deficiency myelopathy",
+            "why": "Copper deficiency, often from excess zinc or after gastric surgery, damages the same cord tracts and looks almost identical. His copper level is normal."
+          },
+          {
+            "text": "Folate deficiency from a poor diet",
+            "why": "Folate deficiency causes a large-cell anemia but does not raise methylmalonic acid and rarely damages the spinal cord. His high methylmalonic acid points to a B12 problem."
+          },
+          {
+            "text": "Primary progressive multiple sclerosis",
+            "why": "This usually begins around age 40 with slowly worsening weakness and stiffness over years. A symmetric dorsal column syndrome developing over weeks with a clear exposure and high methylmalonic acid has a reversible cause."
+          },
+          {
+            "text": "Amyotrophic lateral sclerosis",
+            "why": "ALS spares sensation. His loss of vibration and position sense and positive Romberg sign show dorsal column damage, which ALS does not cause."
+          },
+          {
+            "text": "Inactivation of vitamin B12 by nitrous oxide",
+            "correct": true,
+            "why": "Nitrous oxide oxidizes the cobalt in B12 and makes it useless as a cofactor, so the blood level can look normal or low-normal while the vitamin does not work. Methylmalonic acid (and homocysteine) rise, which proves the deficiency at the tissue level. The dorsal columns and lateral corticospinal tracts lose myelin (subacute combined degeneration). Treatment is to stop nitrous oxide and give B12 injections; giving folate alone does not protect the nerves."
+          }
+        ],
+        "keyPoint": "Subacute combined degeneration with a normal B12 level and high methylmalonic acid: think of nitrous oxide, which inactivates B12. Stop the exposure and give B12."
+      }
+    ]
+  }
+}
