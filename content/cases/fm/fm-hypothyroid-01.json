@@ -1,0 +1,673 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-hypothyroid-01",
+  "status": "draft",
+  "title": "Hashimoto hypothyroidism mistaken for menopause",
+  "rotation": "fm",
+  "guideline": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (2014), with the AACE/ATA Clinical Practice Guidelines for Hypothyroidism in Adults (2012)",
+  "topics": [
+    {
+      "topicId": "hashimoto-thyroiditis",
+      "name": "Primary hypothyroidism: high TSH, then free T4 to separate overt from subclinical; anti-TPO antibodies",
+      "level": "step2"
+    },
+    {
+      "topicId": "hashimoto-thyroiditis",
+      "name": "Subclinical hypothyroidism: treat when TSH is over 10, consider below that with symptoms, anti-TPO or heart disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "hashimoto-thyroiditis",
+      "name": "Hashimoto pathology: lymphoid follicles with germinal centers, Hürthle cells; HLA-DR3/DR5; risk of primary thyroid B-cell lymphoma",
+      "level": "step1"
+    },
+    {
+      "topicId": "hashimoto-thyroiditis",
+      "name": "Levothyroxine: full weight-based dose in healthy adults, low start in older or cardiac patients; do not chase symptoms with T3",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroid-hormone-synthesis-and-transport",
+      "name": "Levothyroxine (T4) kinetics: half-life about 7 days, peripheral conversion to T3, TSH recheck at 6-8 weeks",
+      "level": "step1"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Hypothyroidism as a cause of mild hyponatremia",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperlipidemia",
+      "name": "Hypothyroidism raises LDL; recheck lipids once euthyroid",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Heavy menstrual bleeding with iron deficiency; iron and calcium block levothyroxine absorption",
+      "level": "step2"
+    },
+    {
+      "topicId": "adrenal-insufficiency",
+      "name": "Myxedema coma: stress-dose hydrocortisone, then IV levothyroxine",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypopituitarism",
+      "name": "Central hypothyroidism: low TSH with low free T4; dose by free T4, not TSH",
+      "level": "step2"
+    },
+    {
+      "topicId": "subacute-granulomatous-thyroiditis",
+      "name": "Subacute (de Quervain) thyroiditis: tender gland after a viral illness, low radioiodine uptake",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Svetlana Ivanova",
+    "age": 52,
+    "sex": "F",
+    "weightKg": 80,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "I interpret in court all day, and last week I lost a simple word in the middle of a hearing. I'm cold, I'm tired, and my clothes don't fit. Everyone tells me it's menopause.",
+    "afterEncounter": "I take the thyroid pill by itself when I wake up, the iron mid-morning and the calcium with dinner. I can keep up with the witnesses again."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 52-year-old woman comes to the family medicine clinic with 8 months of tiredness. She works as a Russian-English court interpreter and says her thinking has become slow: she falls asleep by 8 pm, needs a cardigan in heated rooms, and has gained 6 kg without eating more. She has a bowel movement every 3-4 days, her skin is dry and itchy, and her hair comes out in the shower. Her periods, which had become irregular over the past year, are now heavier and last 7-8 days; her last period ended 2 weeks ago.",
+      "Two years ago her gynecologist found a TSH of 6.8 mIU/L with a normal free T4. She felt well then, and the plan was to repeat the test in a year; it was never repeated. She asked the clinic to check her blood last week, and the results are below.",
+      "She has no chest pain, palpitations or shortness of breath, and she walks the 2 km to the courthouse every day. She takes no medicines or supplements. Her mother took 'a thyroid pill' for most of her life, and her younger sister has vitiligo. She does not smoke and drinks a glass of wine on holidays. She is 165 cm tall (BMI 29)."
+    ],
+    "exam": {
+      "general": "Tired-appearing woman who speaks slowly and pauses to find words. No distress.",
+      "heent": "Puffy eyelids. Coarse, dry hair; the outer thirds of the eyebrows are thin. Thyroid diffusely enlarged to about twice normal size, firm and rubbery, slightly bumpy, not tender. No discrete nodule. It moves with swallowing.",
+      "lymph": "No cervical or supraclavicular lymph nodes.",
+      "cardio": "Slow, regular rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Normal bowel sounds.",
+      "skin": "Dry, cool and rough, especially over the elbows and shins.",
+      "extremities": "No pitting edema.",
+      "neuro": "Strength normal. Ankle reflexes contract normally but relax slowly. Sensation intact."
+    },
+    "vitals": {
+      "temp": 36.3,
+      "hr": 56,
+      "bp": "142/92",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 80
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel (last week)",
+        "values": {
+          "na": 132,
+          "k": 4.2,
+          "cl": 98,
+          "hco3": 25,
+          "bun": 11,
+          "cr": 0.9,
+          "glu": 92,
+          "ca": 9.3
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Lipid panel (last week, fasting)",
+        "values": {
+          "chol": 262,
+          "ldl": 171,
+          "hdl": 52,
+          "tg": 196
+        }
+      },
+      {
+        "title": "Complete blood count (last week)",
+        "values": {
+          "wbc": 5.9,
+          "hgb": 12.1,
+          "hct": 36.4,
+          "mcv": 82,
+          "plt": 324
+        }
+      },
+      {
+        "title": "Creatine kinase (last week)",
+        "values": {
+          "ck": 236
+        }
+      },
+      {
+        "title": "Thyroid (last week)",
+        "values": {
+          "tsh": 21.4
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus bradycardia, rate 56. Normal axis. PR, QRS and QT intervals normal. No ST-segment or T-wave changes."
+      }
+    ],
+    "findings": [
+      "goiter",
+      "periorbital-edema"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-free-t4",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hashimoto-thyroiditis",
+      "ask": "Her TSH is 21.4 mIU/L. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Serum total T3",
+          "why": "T3 is kept in the normal range until late in hypothyroidism, because the remaining gland and the tissues convert more T4 to T3. A normal T3 would not reassure you, and a low one adds nothing to the decision. T3 is useful in suspected hyperthyroidism, not here."
+        },
+        {
+          "text": "Serum free T4",
+          "correct": true,
+          "why": "A high TSH says the pituitary is pushing a failing gland; the free T4 says whether the gland is still keeping up. A low free T4 means overt primary hypothyroidism, which is treated. A normal free T4 means subclinical hypothyroidism, which is treated when TSH is over 10 and considered below that for symptoms, positive anti-TPO antibodies or heart disease. Her TSH of 6.8 two years ago was subclinical; leaving it untreated then was reasonable, but it needed yearly follow-up."
+        },
+        {
+          "text": "Anti-thyroid peroxidase antibodies",
+          "why": "Anti-TPO antibodies point to the cause (autoimmune thyroiditis) and predict that subclinical disease will progress. They do not tell you how much thyroid hormone she has, so they cannot decide whether she needs treatment now. They are often added to the same sample once the free T4 is known."
+        },
+        {
+          "text": "Thyroid ultrasound",
+          "why": "Ultrasound is for a palpable nodule or an uneven gland with a dominant lump. Her gland is diffusely enlarged without a nodule, and ultrasound does not measure thyroid function. It is not part of the routine work-up of hypothyroidism."
+        },
+        {
+          "text": "24-hour radioactive iodine uptake",
+          "why": "Uptake scans sort out the causes of hyperthyroidism (Graves disease, toxic nodules, thyroiditis). They have no role in hypothyroidism and do not change treatment."
+        }
+      ],
+      "keyPoint": "High TSH: check free T4 next. Low free T4 = overt hypothyroidism, treat. Normal free T4 = subclinical: treat if TSH is over 10; between the upper limit and 10, consider it for symptoms, positive anti-TPO antibodies or heart disease.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Week 0",
+        "text": [
+          "The lab added a free T4 to last week's sample, and the attending also asked for thyroid antibodies."
+        ],
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "ft4": 0.5,
+              "tpo": "Positive (high titer)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hashimoto-thyroiditis",
+      "ask": "Which of the following is the most likely cause of her hypothyroidism?",
+      "options": [
+        {
+          "text": "Secondary hypothyroidism from a pituitary adenoma",
+          "why": "When the pituitary fails, TSH is low or inappropriately normal while free T4 is low. Her TSH is very high, so the pituitary is working and the problem is in the thyroid itself."
+        },
+        {
+          "text": "Iodine deficiency goiter",
+          "why": "The most common cause of goiter and hypothyroidism worldwide, but rare in the United States, where salt and bread are iodized. It would not explain positive anti-TPO antibodies."
+        },
+        {
+          "text": "Riedel (fibrosing) thyroiditis",
+          "why": "Riedel thyroiditis is rare. The gland is rock-hard and fixed to the neck structures, often with trouble swallowing or breathing, and it may come with fibrosis elsewhere (an IgG4-related disease). Her gland is rubbery and moves with swallowing."
+        },
+        {
+          "text": "Chronic autoimmune (Hashimoto) thyroiditis",
+          "correct": true,
+          "why": "This is the most common cause of hypothyroidism in iodine-sufficient countries. It fits a middle-aged woman with a family history of thyroid and other autoimmune disease, a firm, rubbery, nontender goiter, a high TSH with low free T4, and strongly positive anti-TPO antibodies. Her other findings are typical of hypothyroidism: slow reflex relaxation, bradycardia, diastolic hypertension, mild hyponatremia (less free water is excreted), high LDL (fewer LDL receptors in the liver), a mildly raised CK (hypothyroid myopathy) and heavier periods. The high TRH that drives TSH also stimulates prolactin, which can cause galactorrhea or irregular cycles. Early in the disease, follicle destruction can briefly release stored hormone and cause a short thyrotoxic phase (hashitoxicosis) before hypothyroidism sets in."
+        },
+        {
+          "text": "Euthyroid sick syndrome",
+          "why": "Seen in people who are acutely and seriously ill: T3 falls, while TSH is usually normal or low. She is not acutely ill, and her TSH is very high."
+        }
+      ],
+      "keyPoint": "Hashimoto thyroiditis is the most common cause of hypothyroidism in the US: high TSH, low free T4, positive anti-TPO antibodies, often a firm, rubbery, painless goiter. Hypothyroidism can also cause mild hyponatremia, high LDL and heavy menstrual bleeding.",
+      "reveal": {
+        "text": [
+          "You explain that her symptoms come from an underactive thyroid caused by an autoimmune process, not from menopause, and that it is very treatable. She asks what the antibodies are doing to the gland."
+        ]
+      }
+    },
+    {
+      "id": "q3-pathology",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hashimoto-thyroiditis",
+      "ask": "Which of the following histologic findings are most likely present in her thyroid?",
+      "options": [
+        {
+          "text": "Lymphoid follicles with germinal centers and Hürthle cells",
+          "correct": true,
+          "why": "In Hashimoto thyroiditis, T cells and antibodies (anti-TPO, anti-thyroglobulin) destroy the follicles. The gland fills with lymphocytes and plasma cells that form lymphoid follicles with germinal centers. The surviving follicular cells become Hürthle cells: large cells with granular pink cytoplasm packed with mitochondria. Late disease adds fibrosis and atrophy. It is linked to HLA-DR3 and HLA-DR5."
+        },
+        {
+          "text": "Granulomas with multinucleated giant cells around colloid",
+          "why": "This is subacute granulomatous (de Quervain) thyroiditis, which follows a viral illness and makes the gland painful and tender."
+        },
+        {
+          "text": "Dense fibrosis extending into the surrounding neck muscles",
+          "why": "Fibrosis that spreads beyond the capsule into the strap muscles is Riedel thyroiditis. Hashimoto fibrosis stays within the gland."
+        },
+        {
+          "text": "Tall, crowded follicles with scalloped pale colloid",
+          "why": "Overactive follicular cells that eat into their colloid are the picture of Graves disease, driven by antibodies that stimulate the TSH receptor."
+        },
+        {
+          "text": "Papillae with grooved, clear nuclei and psammoma bodies",
+          "why": "These are the features of papillary thyroid carcinoma, which usually presents as a single nodule rather than a diffusely enlarged gland."
+        }
+      ],
+      "keyPoint": "Hashimoto thyroiditis: lymphoid follicles with germinal centers, Hürthle cells, later fibrosis; HLA-DR3/DR5. It raises the risk of primary thyroid B-cell lymphoma, so a goiter that suddenly grows needs ultrasound and biopsy.",
+      "reveal": {
+        "text": [
+          "The attending adds that the same chronic lymphocyte activity is why people with Hashimoto thyroiditis have a higher (though still small) risk of primary thyroid lymphoma, usually a B-cell lymphoma. A goiter that suddenly grows, hardens or causes trouble swallowing needs prompt imaging and biopsy. It is time to choose her treatment."
+        ]
+      }
+    },
+    {
+      "id": "q4-levothyroxine-dose",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hashimoto-thyroiditis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Levothyroxine 25 mcg daily, raised slowly over months",
+          "why": "Starting low (25-50 mcg) and going up slowly is for people over about 60-65 or with coronary disease, in whom a sudden rise in heart work can bring on angina or arrhythmia. She is 52, walks 2 km a day without symptoms and has a normal ECG apart from a slow rate, so a low start only delays her recovery."
+        },
+        {
+          "text": "Liothyronine (T3) 25 mcg twice daily",
+          "why": "T3 has a short half-life, so blood levels rise and fall through the day with peaks that can cause palpitations. Levothyroxine gives steady levels because the body converts T4 to T3 as it needs it. T3 alone is not used for long-term replacement."
+        },
+        {
+          "text": "Levothyroxine about 1.6 mcg/kg daily (125 mcg)",
+          "correct": true,
+          "why": "Levothyroxine is the treatment for hypothyroidism. She has no coronary disease and walks 2 km a day without symptoms, so the full replacement dose of about 1.6 mcg/kg per day (125 mcg for her 80 kg) can be started at once. She should take it alone with water on an empty stomach, 30-60 minutes before breakfast (or at bedtime, 3 or more hours after eating). TSH is rechecked in 6-8 weeks."
+        },
+        {
+          "text": "Desiccated thyroid extract once daily",
+          "why": "Animal thyroid extract has a fixed T4-to-T3 ratio with much more T3 than the human gland makes, and the amount can vary between batches. Guidelines do not recommend it as treatment."
+        },
+        {
+          "text": "Recheck TSH and free T4 in 3 months before treating",
+          "why": "Repeating the tests first is right for a mildly high TSH with a normal free T4. She has overt hypothyroidism with symptoms, a low free T4 and positive antibodies, so it will not resolve on its own and treatment should start now."
+        }
+      ],
+      "keyPoint": "Overt hypothyroidism: levothyroxine. Healthy adults can start the full dose (about 1.6 mcg/kg/day); people over about 60-65 or with coronary disease start at 25-50 mcg and go up slowly. Take it alone on an empty stomach.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 0",
+        "text": [
+          "She starts levothyroxine 125 mcg each morning with water, 45 minutes before breakfast. She asks why her blood test must wait 6 weeks, since she would like to know sooner whether the dose is right."
+        ]
+      }
+    },
+    {
+      "id": "q5-why-six-weeks",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "thyroid-hormone-synthesis-and-transport",
+      "ask": "Which of the following best explains why her TSH is rechecked 6-8 weeks after a levothyroxine dose is started or changed?",
+      "options": [
+        {
+          "text": "It must first be converted to T3 by the liver over several weeks",
+          "why": "T4 is converted to the active T3 by deiodinase enzymes in the liver, kidney, muscle and pituitary. The conversion is continuous and takes hours, not weeks, so it does not explain the wait."
+        },
+        {
+          "text": "Thyroxine-binding globulin must first fall to normal levels",
+          "why": "TBG levels change with estrogen, pregnancy, liver disease and some drugs, not with the start of levothyroxine. Free T4, which the pituitary senses, is what matters."
+        },
+        {
+          "text": "Its absorption from the gut rises slowly over the first weeks",
+          "why": "About 70-80% of an oral dose is absorbed in the small intestine from the first dose, as long as it is taken on an empty stomach."
+        },
+        {
+          "text": "The thyroid gland must first regain the ability to make hormone",
+          "why": "Her gland is being destroyed by autoimmune inflammation and is not expected to recover. Levothyroxine replaces the hormone; it does not repair the gland."
+        },
+        {
+          "text": "Its half-life of about a week delays steady state for about 6 weeks",
+          "correct": true,
+          "why": "T4 is tightly bound to plasma proteins and has a half-life of about 7 days (longer in hypothyroidism). A drug reaches steady state after about 4-5 half-lives, so the free T4 level, and the TSH that responds to it, settle only after about 5-6 weeks. Checking earlier gives a misleading result. The long half-life is also why a single missed dose matters little and why it can be dosed once daily."
+        }
+      ],
+      "keyPoint": "Levothyroxine has a half-life of about 7 days, so steady state takes about 6 weeks: recheck TSH 6-8 weeks after starting or changing the dose.",
+      "reveal": {
+        "time": "7 weeks later",
+        "at": "Week 7",
+        "text": [
+          "She has taken every dose. She feels warm again, her bowels are regular, her skin is softer and she has lost 3 kg. Her thinking at work is clearer. She is still exhausted by mid-afternoon and gets short of breath climbing the two flights of stairs to the courtroom. Her last period lasted 9 days and she changed a soaked pad every 1-2 hours on the heaviest days.",
+          "She has read online that some people feel better only with added T3 or with 'natural' thyroid, and she asks whether she should switch."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 72,
+          "bp": "128/80",
+          "weight": 77
+        },
+        "exam": {
+          "general": "Brighter, speaks at a normal pace.",
+          "heent": "Eyelids no longer puffy. Conjunctivae pale. Thyroid enlarged, firm and nontender as before.",
+          "neuro": "Ankle reflexes now relax normally."
+        },
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 2.4,
+              "ft4": 1.4
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.8,
+              "glu": 90,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 210,
+              "ldl": 128,
+              "hdl": 54,
+              "tg": 140
+            }
+          }
+        ],
+        "findings": [
+          "goiter",
+          "pallor"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-persistent-fatigue",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hashimoto-thyroiditis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add liothyronine (T3) to her levothyroxine",
+          "why": "Her TSH and free T4 are in range, so her thyroid replacement is adequate. Trials of added T3 have not shown a consistent benefit, and it can cause palpitations and bone loss. Persistent tiredness on a correct dose calls for a search for another cause, which she has clear clues for."
+        },
+        {
+          "text": "Switch to desiccated thyroid extract",
+          "why": "Desiccated extract delivers a large share of T3 with peaks after each dose and variable content between batches. It would not treat what is still making her tired."
+        },
+        {
+          "text": "Raise the levothyroxine dose to push TSH below 1",
+          "why": "Her TSH of 2.4 is in the target range. Overtreating to a low TSH risks atrial fibrillation and bone loss, especially as she reaches menopause, and does not reliably improve energy."
+        },
+        {
+          "text": "Keep the same dose and look for another cause",
+          "correct": true,
+          "why": "Her thyroid levels are now normal and most of her hypothyroid symptoms have gone. Her remaining fatigue and breathlessness on stairs, pale conjunctivae and very heavy periods suggest anemia from blood loss. Check a CBC and iron studies. Because she is over 45 with heavy, prolonged bleeding, she also needs an endometrial evaluation. Other common causes to consider are sleep apnea and depression."
+        },
+        {
+          "text": "Measure a reverse T3 level",
+          "why": "Reverse T3 is an inactive form that rises in acute illness. It is not a validated guide to thyroid replacement and would not change treatment."
+        }
+      ],
+      "keyPoint": "Once TSH is in range on levothyroxine, do not chase leftover symptoms with more hormone or added T3: look for another cause (anemia, sleep apnea, depression).",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Week 24",
+        "text": [
+          "Her week-7 CBC showed a hemoglobin of 10.2 g/dL with an MCV of 76 fL and a ferritin of 8 ng/mL: iron deficiency anemia from heavy menstrual bleeding. Her gynecologist found no structural cause on transvaginal ultrasound, and an endometrial biopsy was benign. She chose a levonorgestrel IUD, and her periods are now light. She started ferrous sulfate, and on her own she added a calcium carbonate supplement to protect her bones.",
+          "Now she says the cold, the constipation and the slow thinking have come back over the past month. To keep things simple, she has been taking her levothyroxine, iron and calcium tablets together with breakfast and her morning coffee."
+        ],
+        "vitals": {
+          "hr": 62,
+          "bp": "134/86",
+          "weight": 78
+        },
+        "exam": {
+          "heent": "Conjunctivae pink. Thyroid enlarged, firm and nontender, unchanged.",
+          "neuro": "Ankle reflexes relax slightly slowly."
+        },
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 9.6,
+              "ft4": 0.9
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 11.9,
+              "hct": 36,
+              "mcv": 81,
+              "plt": 302
+            }
+          },
+          {
+            "title": "Ferritin",
+            "values": {
+              "ferritin": 34
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-tv",
+            "result": "Uterus normal in size with a smooth outline and an endometrial thickness of 7 mm. No fibroids or polyps seen. Ovaries normal."
+          },
+          {
+            "id": "pathology",
+            "name": "Endometrial biopsy",
+            "result": "Proliferative endometrium. No hyperplasia or malignancy."
+          }
+        ],
+        "findings": [
+          "goiter"
+        ]
+      }
+    },
+    {
+      "id": "q7-absorption",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Raise the levothyroxine dose to 150 mcg daily",
+          "why": "Her need for hormone has not changed; her absorption has. A higher dose taken with the same tablets might bring TSH down, but it leaves her dependent on an unpredictable interaction and would overtreat her if she later separates them. A dose increase is right when the need truly rises: in pregnancy (about 25-30% more as soon as pregnancy is confirmed) or after starting oral estrogen, both of which raise thyroxine-binding globulin."
+        },
+        {
+          "text": "Take levothyroxine alone, hours apart from iron and calcium",
+          "correct": true,
+          "why": "Iron and calcium bind levothyroxine in the gut and block its absorption, and food and coffee lower it further. That explains a TSH that rose from 2.4 to 9.6 on an unchanged dose. She should take levothyroxine alone with water on waking, on an empty stomach, and wait 30-60 minutes before breakfast or coffee. Iron and calcium go at least 4 hours later, and apart from each other: calcium and coffee also block iron absorption, and she is still iron deficient. For example: levothyroxine on waking, iron mid-morning with water or juice, calcium with dinner. Recheck TSH in 6-8 weeks."
+        },
+        {
+          "text": "Stop the iron supplement until her TSH is normal",
+          "why": "She still needs iron: her ferritin of 34 is only part-way to refilled stores. Separating the tablets solves the interaction without leaving her anemia untreated."
+        },
+        {
+          "text": "Test for celiac disease before any other change",
+          "why": "Celiac disease is more common with Hashimoto thyroiditis and can cause poor levothyroxine absorption, so it is worth testing if TSH stays high despite correct timing. Here the timing problem is obvious and should be fixed first."
+        },
+        {
+          "text": "Order a thyroid ultrasound with biopsy",
+          "why": "Her gland is unchanged in size and feel. A rising TSH reflects her hormone dose, not a new lesion. Imaging and biopsy would be for a goiter that grows quickly or a new nodule."
+        }
+      ],
+      "keyPoint": "TSH rising on a stable levothyroxine dose: first check adherence and absorption (iron, calcium, PPIs, food, coffee, celiac disease). Separate levothyroxine from iron and calcium by 4 hours. Raise the dose when need truly rises, such as pregnancy (about 25-30% at once).",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 32",
+        "text": [
+          "She now takes levothyroxine alone with water when she wakes, has breakfast and coffee an hour later, takes her iron mid-morning with a glass of juice, and takes her calcium with dinner. The cold and slow thinking have gone again, and her periods remain light on the IUD.",
+          "Her dose stays the same. TSH will be checked again in 6 months, then once a year while she is stable, and sooner if she starts a new medicine that affects absorption or estrogen, or if her goiter changes."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "126/78",
+          "weight": 76
+        },
+        "exam": {
+          "neuro": "Ankle reflexes relax normally."
+        },
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 2.2,
+              "ft4": 1.3
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.2,
+              "hgb": 12.8,
+              "hct": 38.5,
+              "mcv": 84,
+              "plt": 276
+            }
+          }
+        ],
+        "findings": [
+          "goiter"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Ivanova to Dr. Hale: her Hashimoto hypothyroidism found after it was blamed on menopause, the full-dose levothyroxine, the iron deficiency behind her leftover fatigue, and the rise in TSH from taking her tablets together.",
+    "questions": [
+      {
+        "id": "p1-myxedema-coma",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "adrenal-insufficiency",
+        "lead": "Untreated, this disease can end in an emergency. Here is one.",
+        "ask": "A 78-year-old woman with Hashimoto thyroiditis stopped taking levothyroxine 6 months ago. In January a neighbor finds her at home, confused and hard to rouse. Temperature is 33.9 C, pulse 46/min, blood pressure 86/52 mm Hg and respirations 8/min. Her face is puffy and her skin cool and dry. Sodium is 122 mEq/L, glucose 64 mg/dL, TSH 74 mIU/L and free T4 under 0.3 ng/dL. She is intubated for hypoventilation, and blood is drawn for a cortisol level. Which of the following is the most appropriate drug therapy now?",
+        "options": [
+          {
+            "text": "Oral levothyroxine at a low starting dose",
+            "why": "Low oral doses suit stable outpatients. In myxedema coma the gut is swollen and slow, absorption is unreliable, and the low dose would take weeks to act. She needs intravenous hormone."
+          },
+          {
+            "text": "Intravenous levothyroxine alone",
+            "why": "IV levothyroxine is the core treatment, but giving it first and alone can bring on an adrenal crisis: thyroid hormone speeds up cortisol breakdown, and adrenal insufficiency (autoimmune or pituitary) may coexist and has not been excluded."
+          },
+          {
+            "text": "IV hydrocortisone, then IV levothyroxine",
+            "correct": true,
+            "why": "Myxedema coma is decompensated hypothyroidism with low temperature, slowed breathing, low sodium and altered mental status, often triggered by cold, infection or stopping treatment. Give stress-dose IV hydrocortisone (after drawing the cortisol) until adrenal insufficiency is ruled out, then an IV levothyroxine loading dose followed by daily IV doses; some add a small dose of IV T3. Support breathing, warm her passively with blankets, give glucose and look for a trigger."
+          },
+          {
+            "text": "Intravenous liothyronine (T3) alone",
+            "why": "T3 acts fast but raises the risk of arrhythmia and myocardial ischemia in an older patient. It is at most an add-on to IV levothyroxine, and alone it still leaves possible adrenal insufficiency untreated."
+          },
+          {
+            "text": "Wait for the cortisol result before any hormone",
+            "why": "Myxedema coma is fatal in a large share of cases, and treatment cannot wait for results. Draw the cortisol, then give hydrocortisone and levothyroxine without delay.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Myxedema coma: draw a cortisol, give stress-dose IV hydrocortisone, then IV levothyroxine; support breathing, warm passively and treat the trigger."
+      },
+      {
+        "id": "p2-central-hypothyroidism",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hypopituitarism",
+        "lead": "Now a patient whose TSH misleads you.",
+        "ask": "A 46-year-old man had a nonfunctioning pituitary macroadenoma removed through the nose 3 years ago, followed by radiation. He takes hydrocortisone, testosterone and levothyroxine 75 mcg daily. For 3 months he has been tired, cold and constipated and has gained 4 kg. TSH is 0.2 mIU/L and free T4 is 0.6 ng/dL. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Lower the levothyroxine dose because his TSH is low",
+            "why": "A low TSH would mean overtreatment only if the pituitary worked. His pituitary is damaged, his free T4 is low and he has hypothyroid symptoms; lowering the dose would make him worse.",
+            "harmful": true
+          },
+          {
+            "text": "Order a 24-hour radioactive iodine uptake",
+            "why": "Uptake scans assess an overactive gland. His thyroid is normal but under-stimulated, and he is already taking replacement hormone."
+          },
+          {
+            "text": "Measure a serum TRH level",
+            "why": "TRH is released into the hypothalamic-pituitary portal blood and is not measured in routine practice. The cause, pituitary surgery and radiation, is already known."
+          },
+          {
+            "text": "Recheck the TSH alone in 6 weeks",
+            "why": "In central hypothyroidism TSH stays low or normal whatever the thyroid hormone level, so following it alone cannot guide his dose."
+          },
+          {
+            "text": "Increase levothyroxine and follow the free T4",
+            "correct": true,
+            "why": "After pituitary surgery or radiation, TSH no longer reflects thyroid status. Low TSH with low free T4 is central (secondary) hypothyroidism. Raise the levothyroxine dose and aim for a free T4 in the middle to upper half of the normal range, checked 6-8 weeks after each change. Cortisol must be replaced before or alongside thyroid hormone; he already takes hydrocortisone."
+          }
+        ],
+        "keyPoint": "Central hypothyroidism: low or normal TSH with low free T4. TSH cannot guide treatment; dose levothyroxine by free T4, and replace cortisol first."
+      },
+      {
+        "id": "p3-de-quervain",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "subacute-granulomatous-thyroiditis",
+        "lead": "Last one: a thyroiditis that looks very different.",
+        "ask": "A 41-year-old woman has had 10 days of aching pain in the front of her neck that spreads to both ears. It began 2 weeks after a cold. She feels hot and shaky and has palpitations. Temperature is 37.9 C and pulse 108/min. Her thyroid is slightly enlarged and very tender. TSH is under 0.01 mIU/L, free T4 is 2.9 ng/dL and the erythrocyte sedimentation rate is 78 mm/h. Which of the following would a 24-hour radioactive iodine uptake most likely show?",
+        "options": [
+          {
+            "text": "Diffusely low uptake",
+            "correct": true,
+            "why": "This is subacute granulomatous (de Quervain) thyroiditis, thought to follow a viral infection. Inflamed follicles leak stored hormone, which causes thyrotoxicosis and suppresses TSH, so the damaged gland takes up almost no iodine. Treat the pain with an NSAID (prednisone if severe) and the symptoms with a beta-blocker; antithyroid drugs do not help because no new hormone is being made. A short hypothyroid phase may follow before most patients recover. Biopsy, rarely needed, shows granulomas with giant cells."
+          },
+          {
+            "text": "Diffusely high uptake",
+            "why": "Diffusely high uptake means the whole gland is making too much hormone, as in Graves disease, which is painless and often comes with eye disease."
+          },
+          {
+            "text": "One hot nodule with the rest of the gland suppressed",
+            "why": "This pattern is a toxic adenoma: a single autonomous nodule, usually felt as a painless lump."
+          },
+          {
+            "text": "Several hot and cold areas",
+            "why": "Patchy uptake is toxic multinodular goiter, typical of older adults with a lumpy, painless gland."
+          },
+          {
+            "text": "Normal uptake with one cold nodule",
+            "why": "A cold nodule in a normally functioning gland is evaluated with ultrasound and possibly biopsy for cancer. It does not cause a painful, inflamed gland with thyrotoxicosis."
+          }
+        ],
+        "keyPoint": "Painful, tender thyroid after a viral illness with thyrotoxicosis and a high ESR = subacute (de Quervain) thyroiditis: low radioiodine uptake; treat with NSAIDs and a beta-blocker, not antithyroid drugs."
+      }
+    ]
+  }
+}
