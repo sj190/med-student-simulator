@@ -1,0 +1,555 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-acne-01",
+  "status": "draft",
+  "title": "Acne in a teenager: stepwise treatment from topical gel to isotretinoin",
+  "rotation": "fm",
+  "guideline": "AAD guidelines of care for the management of acne vulgaris (2024); iPLEDGE REMS program requirements for isotretinoin; AAP/Bright Futures guidance on confidential adolescent care",
+  "topics": [
+    {
+      "topicId": "adolescent-confidentiality",
+      "name": "Routine private time with adolescents; limits of confidentiality",
+      "level": "step2"
+    },
+    {
+      "topicId": "acne-vulgaris",
+      "name": "Acne pathogenesis: follicular hyperkeratinization, androgen-driven sebum, Cutibacterium acnes, inflammation",
+      "level": "step1"
+    },
+    {
+      "topicId": "acne-vulgaris",
+      "name": "Stepwise acne treatment by severity: topical retinoid + benzoyl peroxide, adding oral doxycycline, then isotretinoin",
+      "level": "step2"
+    },
+    {
+      "topicId": "antibiotic-resistance-mechanisms",
+      "name": "No antibiotic monotherapy in acne; benzoyl peroxide prevents C. acnes resistance; limit oral antibiotics to 3-4 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "tetracyclines",
+      "name": "Doxycycline counseling: photosensitivity, pill esophagitis, chelation, avoid in pregnancy and under age 8",
+      "level": "step2"
+    },
+    {
+      "topicId": "retinoids",
+      "name": "Isotretinoin: teratogenicity and iPLEDGE, lipid and liver monitoring, dry lips, no tetracyclines (intracranial hypertension), mood monitoring",
+      "level": "step2"
+    },
+    {
+      "topicId": "informed-consent-minors",
+      "name": "Minors can consent to confidential contraception and STI testing",
+      "level": "step2"
+    },
+    {
+      "name": "Rosacea as an acne lookalike: no comedones; topical ivermectin or metronidazole",
+      "level": "step2"
+    },
+    {
+      "topicId": "hidradenitis-suppurativa",
+      "name": "Hidradenitis suppurativa: follicular occlusion in skin folds; topical clindamycin and lifestyle changes for mild disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "anabolic-steroid-use",
+      "name": "Anabolic steroid acne: sudden severe truncal acne (often nodular) with small testes, gynecomastia and high hematocrit",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Bianca Lopez",
+    "age": 16,
+    "sex": "F",
+    "weightKg": 60,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Hi. My mom made the appointment. It's my skin... I've tried everything at the drugstore and it keeps getting worse.",
+    "afterEncounter": "Thanks for actually explaining all of this to me."
+  },
+  "opening": {
+    "time": "First visit",
+    "at": "Visit 1",
+    "text": [
+      "A 16-year-old girl comes to the family medicine clinic with her mother because of acne. Spots started on her forehead and nose at age 14 and have spread to her cheeks over the past 6 months. She has tried a drugstore salicylic acid wash and, for the last 2 months, a gritty facial scrub followed by rubbing-alcohol pads twice a day. Her skin now stings and peels, and the spots are no better.",
+      "She is in 11th grade, plays outfield on the school softball team and takes photos for the yearbook. Her mother says she asked to be left out of this year's team picture. Menarche was at age 12, and her periods come every 28-30 days. She takes no medications or supplements and has no allergies.",
+      "As you start the history, her mother says she would like to stay in the room for the whole visit: \"She doesn't keep secrets from me.\""
+    ],
+    "exam": {
+      "general": "Well-appearing, quiet, keeps her hair pulled forward over her cheeks.",
+      "skin": "Forehead, nose and chin: many open comedones (blackheads) and closed comedones (whiteheads). Cheeks and forehead: about 15 red papules and 6 small pustules. Mild redness and fine peeling across both cheeks. No nodules, cysts or scars. Chest and upper back: scattered comedones only. No excess facial or body hair, no acanthosis nigricans.",
+      "heent": "Normal.",
+      "cardio": "Regular rate and rhythm, no murmur."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 74,
+      "bp": "112/68",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 60
+    },
+    "findings": [
+      "acne"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-private-time",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "adolescent-confidentiality",
+      "ask": "Which of the following is the most appropriate response to her mother's request?",
+      "options": [
+        {
+          "text": "Let the mother stay for the entire visit because Bianca is a minor",
+          "why": "Teenagers are less likely to talk honestly about mood, substances, sex or safety with a parent present. Being a minor does not remove the need for private time, and skipping it misses exactly the problems a teenage visit is meant to find."
+        },
+        {
+          "text": "Explain that every teen visit includes time alone, then bring her mother back",
+          "correct": true,
+          "why": "Private time with the adolescent is a routine part of every visit from early adolescence, not a sign that something is wrong. Framing it as standard practice keeps the parent on side. The parent rejoins afterward for the plan, and the teen chooses what to share. Confidentiality is explained to both at the start, including its limits."
+        },
+        {
+          "text": "Promise both of them that nothing Bianca says will ever be shared",
+          "why": "Confidentiality has limits that must be stated up front: risk of serious harm to herself or others, and abuse, must be acted on and may need to be shared. An unconditional promise can't be kept."
+        },
+        {
+          "text": "Ask the mother to sign a consent form before you speak with Bianca alone",
+          "why": "No separate written consent is needed to interview an adolescent privately. Treating it as a legal step makes private time seem unusual rather than routine."
+        },
+        {
+          "text": "Save the sensitive questions for a visit when Bianca comes by herself",
+          "why": "Teenagers rarely come to the doctor alone, so this visit may be the only chance. The psychosocial screen belongs in every visit."
+        }
+      ],
+      "keyPoint": "Every adolescent visit includes time alone with the patient. Explain it as routine to the parent and teen, and state the limits of confidentiality (risk of serious harm, abuse) at the start.",
+      "reveal": {
+        "text": [
+          "Her mother agrees and steps out to the waiting room. You explain to Bianca what stays private and what would have to be shared if she or someone else were at risk.",
+          "Using a HEADSS-style interview, she tells you she lives with her mother and 10-year-old brother and feels safe at home. She gets mostly B's. She does not smoke, vape, drink or use other drugs. She has had a boyfriend for 2 months and they have not had sex. Her mood is \"fine,\" but she hates seeing herself in photos and has stopped posting pictures of herself. She denies sadness most days, loss of interest, or thoughts of self-harm.",
+          "Her mother rejoins the visit, and you explain how acne forms before discussing treatment."
+        ]
+      }
+    },
+    {
+      "id": "q2-pathogenesis",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acne-vulgaris",
+      "ask": "Which of the following is the initial event in the formation of the comedones on her forehead and nose?",
+      "options": [
+        {
+          "text": "Infection of the eccrine sweat glands by skin bacteria",
+          "why": "Acne is a disease of the pilosebaceous unit (hair follicle plus sebaceous gland), not the eccrine sweat glands, and it begins as a blocked follicle rather than an infection."
+        },
+        {
+          "text": "Dirt and grime packed into the pores from poor washing",
+          "why": "The dark color of a blackhead comes from oxidized lipid and melanin at the open follicle, not dirt. Scrubbing and alcohol pads irritate the skin and can make acne worse."
+        },
+        {
+          "text": "A decline in sebum production as puberty progresses",
+          "why": "Puberty raises androgens, which enlarge the sebaceous glands and increase sebum. More sebum, not less, feeds the comedone and C. acnes."
+        },
+        {
+          "text": "Abnormal keratinization that plugs the follicle opening",
+          "correct": true,
+          "why": "The first lesion is the microcomedone: keratinocytes lining the upper follicle multiply and stick together instead of shedding, plugging the opening. Androgen-driven sebum then fills the plugged follicle (a closed or open comedone). Cutibacterium acnes thrives in this lipid-rich, low-oxygen space, and its products trigger inflammation (papules, pustules), with nodules if the follicle wall ruptures into the dermis. Retinoids act on the first step by normalizing follicular keratinization."
+        },
+        {
+          "text": "Overgrowth of Cutibacterium acnes deep in the dermis",
+          "why": "C. acnes lives inside the follicle and drives the inflammatory stage, after the plug and sebum are already there. It is not the first step, and it is not a dermal infection."
+        }
+      ],
+      "keyPoint": "Acne begins with follicular hyperkeratinization (the microcomedone), then androgen-driven sebum, C. acnes growth and inflammation. Retinoids target the first step, benzoyl peroxide and antibiotics the bacteria, hormonal therapy the sebum.",
+      "reveal": {
+        "text": [
+          "You summarize for Bianca and her mother: she has mixed comedonal and inflammatory acne of mild to moderate severity, limited to the face, with no nodules or scars. Her regular periods and lack of excess hair make a hormonal disorder such as polycystic ovary syndrome unlikely. Her mother asks whether chocolate is the cause; you explain that diet plays at most a small role and no food needs to be banned."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acne-vulgaris",
+      "ask": "Which of the following is the most appropriate initial treatment?",
+      "options": [
+        {
+          "text": "Adapalene-benzoyl peroxide gel applied once nightly",
+          "correct": true,
+          "why": "For mixed comedonal and inflammatory acne, a topical retinoid plus benzoyl peroxide treats the plug (retinoid) and the bacteria and inflammation (benzoyl peroxide), and a fixed combination is easy to use. Apply a pea-sized amount to the whole face, not just the spots. Expect dryness and irritation in the first weeks and improvement over 8-12 weeks. Stop the scrub and alcohol pads; use a gentle cleanser, a noncomedogenic moisturizer and sunscreen. Benzoyl peroxide bleaches towels and pillowcases. Topical clindamycin can be added for more inflammation, but always with benzoyl peroxide."
+        },
+        {
+          "text": "Clindamycin gel applied twice daily on its own",
+          "why": "Antibiotic monotherapy, topical or oral, selects resistant C. acnes and does nothing for comedones. A topical antibiotic should always be paired with benzoyl peroxide, which kills bacteria without causing resistance."
+        },
+        {
+          "text": "Oral doxycycline taken daily for 6 months",
+          "why": "Oral antibiotics are for moderate to severe inflammatory acne, always with topical therapy, and for no longer than 3-4 months when possible. Her acne is mild to moderate and limited to the face, and she has not yet tried a proper topical regimen."
+        },
+        {
+          "text": "Hydrocortisone 1% cream applied to the spots",
+          "why": "Corticosteroids on the face can cause steroid acne, perioral dermatitis and skin thinning. They have no role in treating acne vulgaris.",
+          "harmful": true
+        },
+        {
+          "text": "Oral isotretinoin after iPLEDGE registration",
+          "why": "Isotretinoin is for severe nodular acne, scarring acne, or acne that fails good conventional treatment. Its teratogenicity and monitoring burden are not justified for mild to moderate acne that has not been treated properly."
+        }
+      ],
+      "keyPoint": "Mild to moderate acne: topical retinoid plus benzoyl peroxide (a topical antibiotic may be added, never alone). Pure comedonal acne: a topical retinoid alone is enough.",
+      "reveal": {
+        "time": "12 weeks later",
+        "at": "Week 12",
+        "text": [
+          "Bianca has used the gel every night. The stinging settled after 2 weeks, and the blackheads and whiteheads are much fewer. Softball season started 6 weeks ago, and since then red bumps have spread along her jaw and onto her upper back and chest under her jersey. Some are tender. She has started wearing a hoodie at practice to hide her back."
+        ],
+        "exam": {
+          "general": "Well-appearing. Looks at the floor while discussing her skin.",
+          "skin": "Face: few comedones. About 25 inflammatory papules and pustules on the cheeks and along the jaw. Upper back and chest: about 30 papules and pustules. No nodules or scars. Mild dryness, no peeling."
+        },
+        "vitals": {
+          "hr": 70,
+          "bp": "110/66"
+        },
+        "findings": [
+          "acne"
+        ]
+      }
+    },
+    {
+      "id": "q4-escalation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acne-vulgaris",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop the gel and start oral doxycycline alone",
+          "why": "Antibiotic monotherapy encourages resistance, and stopping the retinoid gives up the control of comedones she has gained. The topical gel continues alongside any oral antibiotic and is the maintenance treatment afterward."
+        },
+        {
+          "text": "Start oral isotretinoin with iPLEDGE enrollment",
+          "why": "She has moderate inflammatory acne without nodules or scarring and has not yet had an oral antibiotic. Isotretinoin is kept for severe, nodular or scarring acne, or acne that fails standard treatment."
+        },
+        {
+          "text": "Replace benzoyl peroxide with clindamycin gel",
+          "why": "Removing benzoyl peroxide leaves the topical antibiotic unprotected against resistance. A gel is also impractical for widespread acne on the back and chest."
+        },
+        {
+          "text": "Start oral minocycline and continue it for a year",
+          "why": "Oral antibiotics are limited to about 3-4 months, then stopped while the topical gel continues. Minocycline has no clear advantage over doxycycline and adds risks with long use: blue-gray skin pigmentation, dizziness, drug-induced lupus and hepatitis."
+        },
+        {
+          "text": "Add oral doxycycline and continue the topical gel",
+          "correct": true,
+          "why": "Moderate inflammatory acne that has spread to the trunk despite a good topical regimen warrants an oral tetracycline, combined with the retinoid and benzoyl peroxide; a benzoyl peroxide wash covers the chest and back. Doxycycline is preferred and acts mostly as an anti-inflammatory. Reassess at 3-4 months and stop it once she is better, keeping the topical gel. She is over 8, so tooth staining is not a concern, but it must not be used in pregnancy."
+        }
+      ],
+      "keyPoint": "Moderate to severe inflammatory acne or truncal acne: add oral doxycycline to a topical retinoid plus benzoyl peroxide, for no longer than 3-4 months, and never as monotherapy.",
+      "reveal": {
+        "text": [
+          "Doxycycline 100 mg once daily is added to the nightly face gel, with a benzoyl peroxide wash in the shower for her chest and back. You counsel Bianca: take it with a full glass of water and stay upright for at least 30 minutes, never right before bed (it can cause pill esophagitis); take it 2-3 hours apart from milk, calcium, iron or antacids, which bind it; and use sunscreen and a hat at practice, since it makes the skin burn easily in the sun. The plan is to stop it after 3-4 months.",
+          "Five months later, Bianca returns. Her skin improved a great deal on doxycycline, which was stopped after 4 months as planned while she kept using the gel nightly. Two to three weeks after stopping, deep painful lumps began to appear on her cheeks, jaw and upper back, and some have left marks. She has stopped taking photos for the yearbook because she does not want to be around the other students. She says her mood is \"okay, just frustrated.\" Her periods are still regular."
+        ],
+        "time": "5 months later",
+        "at": "Month 8",
+        "exam": {
+          "general": "Tearful when talking about school; otherwise well-appearing.",
+          "skin": "Cheeks, jaw and upper back: many inflammatory papules and pustules and 9 tender nodules, 5-12 mm across, some fluctuant. Several new shallow pitted and box-shaped scars on both cheeks. No excess facial or body hair.",
+          "mental": "Good eye contact, appropriate speech, mildly anxious mood with full range of affect. Denies thoughts of self-harm."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 76,
+          "bp": "112/70"
+        },
+        "findings": [
+          "acne-severe"
+        ]
+      }
+    },
+    {
+      "id": "q5-severe-acne",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acne-vulgaris",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Restart oral doxycycline for at least 12 months",
+          "why": "Her acne came back within weeks of a full course and is now nodular and scarring. Long antibiotic courses breed resistance and are unlikely to control this degree of disease."
+        },
+        {
+          "text": "Start oral spironolactone with the topical gel",
+          "why": "Spironolactone blocks androgen effects on the sebaceous gland and helps adult women with hormonal acne, but it is not the treatment for severe nodular scarring acne. It also requires reliable contraception because it can feminize a male fetus."
+        },
+        {
+          "text": "Start oral isotretinoin through iPLEDGE",
+          "correct": true,
+          "why": "Severe nodular acne, acne causing scars, and acne that relapses after an adequate course of oral antibiotic plus topicals are the indications for isotretinoin. It is the only treatment that can produce long-term remission. It shrinks the sebaceous glands and cuts sebum production, normalizes keratinization and reduces C. acnes and inflammation. Treating now also limits further scarring."
+        },
+        {
+          "text": "Inject every nodule with triamcinolone monthly",
+          "why": "Intralesional corticosteroid can quickly flatten a single painful nodule, but it is an add-on. It does not stop new lesions across the face and back and can cause skin atrophy."
+        },
+        {
+          "text": "Check testosterone and DHEA-S before treating",
+          "why": "Androgen testing is for signs of hyperandrogenism: irregular periods, hirsutism, sudden severe acne with virilization. Her periods are regular and she has no excess hair, so testing would delay treatment without changing it."
+        }
+      ],
+      "keyPoint": "Severe nodular acne, scarring acne, or acne that relapses after oral antibiotic plus topical therapy: isotretinoin.",
+      "reveal": {
+        "text": [
+          "Your attending, who is registered with iPLEDGE, discusses isotretinoin with Bianca and her mother: dry lips, skin and eyes; possible rises in triglycerides and liver enzymes; avoiding tetracyclines and vitamin A supplements because they add to the risk of intracranial hypertension; and its severe teratogenicity. Anyone who can become pregnant must use two forms of contraception, or commit to abstinence, from 1 month before until 1 month after treatment, with a pregnancy test every month and at the end of treatment. Depression and suicidal thoughts are listed on the label; large studies have not shown that isotretinoin causes them, and mood often improves as the skin clears, but her mood will be screened at every visit, and she and her mother should report any mood change right away and stop the drug. Both agree to go ahead. A urine pregnancy test today is negative.",
+          "During private time, Bianca tells you that she and her boyfriend began having sex about 6 weeks ago. They have used a condom every time, most recently 4 days ago. She asks you not to tell her mother."
+        ],
+        "labs": [
+          {
+            "title": "Urine",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "phq9",
+            "name": "PHQ-9 modified for adolescents (PHQ-A)",
+            "result": "Score 4 (minimal). No thoughts of self-harm in the past month or ever."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-pregnancy-prevention",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "retinoids",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start isotretinoin today because her pregnancy test is negative",
+          "why": "One negative test does not rule out a pregnancy conceived in the last 2 weeks, and she does not yet have two forms of contraception. Isotretinoin taken in early pregnancy causes severe birth defects (ear, heart, brain and thymus) and miscarriage.",
+          "harmful": true
+        },
+        {
+          "text": "Inform her mother of her sexual activity before starting therapy",
+          "why": "In nearly every US state, minors can consent on their own to confidential STI care, and most states (and Title X family planning clinics in most states) also allow them to consent to contraception. Her sexual history is hers to share. The contraception requirement applies to every patient who can become pregnant, so it can be discussed openly with her mother without disclosing anything else."
+        },
+        {
+          "text": "Return to oral doxycycline because she is sexually active now",
+          "why": "Being sexually active does not rule out isotretinoin; it means pregnancy prevention must be reliable. Doxycycline already failed, and it is also unsafe in pregnancy."
+        },
+        {
+          "text": "Add a hormonal contraceptive to condoms; retest pregnancy in 1 month",
+          "correct": true,
+          "why": "iPLEDGE requires two forms of contraception (or committed abstinence) for at least 1 month before the first prescription, and two negative pregnancy tests: a screening test (today) and a confirmation test after that month. Condoms alone are not enough. A combined oral contraceptive is a good choice here because it also improves acne by lowering free androgens; an implant or IUD would also work. Condoms continue for STI protection."
+        },
+        {
+          "text": "Tell her that abstinence is the only method she may use on therapy",
+          "why": "Committed abstinence is an accepted iPLEDGE choice only if she chooses it and can keep to it. She is sexually active, so imposing it is unrealistic and leaves her unprotected."
+        }
+      ],
+      "keyPoint": "Before isotretinoin: two negative pregnancy tests (screening and confirmation after 1 month) and two forms of contraception from 1 month before until 1 month after treatment, with monthly tests. A minor's contraception and sexual history stay confidential.",
+      "reveal": {
+        "time": "1 month later",
+        "at": "Month 9",
+        "text": [
+          "Bianca started a combined oral contraceptive the day after her visit and has used it with condoms every day since. A confidential gonorrhea and chlamydia test was negative. Her mother knows that a second birth control method is part of the isotretinoin program. A confirmation pregnancy test done today in the clinic laboratory is negative. She and her mother have completed the iPLEDGE consent forms."
+        ],
+        "labs": [
+          {
+            "title": "Confirmation tests",
+            "values": {
+              "hcg-serum": 1,
+              "gc-ct": "Negative for both"
+            }
+          }
+        ],
+        "vitals": {
+          "bp": "114/70"
+        },
+        "findings": [
+          "acne-severe"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-baseline-labs",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "retinoids",
+      "ask": "In addition to a pregnancy test every month, which of the following should be checked before she starts isotretinoin and again during treatment?",
+      "options": [
+        {
+          "text": "Complete blood count each month",
+          "why": "Blood count changes on isotretinoin are rare and mild. Current guidelines do not recommend routine CBC monitoring in otherwise healthy patients."
+        },
+        {
+          "text": "Lipid panel and liver enzymes",
+          "correct": true,
+          "why": "Isotretinoin commonly raises triglycerides and can raise liver enzymes. Check a lipid panel and liver enzymes before starting and again after about 2 months, when she reaches her target dose. If triglycerides rise but stay under about 500 mg/dL, treatment continues with diet advice; higher levels need a dose cut or a stop because of pancreatitis risk."
+        },
+        {
+          "text": "Serum creatinine and urinalysis",
+          "why": "Isotretinoin does not harm the kidneys, so kidney function needs no monitoring."
+        },
+        {
+          "text": "Testosterone and DHEA-S levels",
+          "why": "Androgen levels are for suspected hyperandrogenism and are not affected or monitored on isotretinoin."
+        },
+        {
+          "text": "Thyroid-stimulating hormone level",
+          "why": "Isotretinoin does not affect thyroid function, and she has no thyroid symptoms."
+        }
+      ],
+      "keyPoint": "Isotretinoin monitoring: monthly pregnancy tests (iPLEDGE), lipids and liver enzymes at baseline and about 2 months in, and mood at each visit. Routine CBC is not needed.",
+      "reveal": {
+        "time": "7 months later",
+        "at": "Month 16",
+        "text": [
+          "Bianca took isotretinoin 30 mg daily for the first month, then 60 mg daily (about 1 mg/kg). At month 2 her triglycerides had risen from 92 to 268 mg/dL with normal liver enzymes; she cut back on sweet drinks, the drug was continued at the same dose, and they were 231 a month later. She had dry, cracked lips and a few small nosebleeds, eased by lip balm and a saline gel, and her mood screens stayed in the minimal range. Every monthly pregnancy test was negative.",
+          "She finished after about 5 and a half months, a total dose of about 150 mg/kg. Her skin is now clear apart from a few shallow scars on her cheeks, which a dermatologist can treat now that she has finished. She continues the adapalene gel to keep new comedones away, and her pregnancy test 1 month after the last dose was negative. She was in this year's team photo."
+        ],
+        "labs": [
+          {
+            "title": "Lipid panel (month 2)",
+            "values": {
+              "chol": 196,
+              "ldl": 94,
+              "hdl": 48,
+              "tg": 268
+            }
+          },
+          {
+            "title": "Liver enzymes (month 2)",
+            "values": {
+              "ast": 22,
+              "alt": 25
+            }
+          },
+          {
+            "title": "Urine (1 month after the last dose)",
+            "values": {
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "exam": {
+          "general": "Smiling, talkative.",
+          "skin": "No active comedones, papules or nodules on the face or back. A few small shallow atrophic scars on both cheeks. Lips moist."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Bianca Lopez to Dr. Hale: the private time at her first visit, the topical retinoid and benzoyl peroxide, the doxycycline added when her acne spread to her trunk, and the isotretinoin course with iPLEDGE contraception and lab monitoring.",
+    "questions": [
+      {
+        "id": "p1-rosacea",
+        "kind": "lookalike",
+        "level": "step2",
+        "lead": "Not every red, bumpy face is acne.",
+        "ask": "A 47-year-old woman has had redness of the central face for 3 years that flares with hot coffee, sun and exercise. Her cheeks and nose show fixed redness, fine dilated vessels and a few small papules and pustules. There are no comedones. Her eyes often feel gritty. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Adapalene-benzoyl peroxide gel each night",
+            "why": "Retinoids and benzoyl peroxide irritate rosacea skin, which is sensitive and easily inflamed. Comedones, the target of retinoids, are absent in rosacea."
+          },
+          {
+            "text": "Hydrocortisone 1% cream twice daily",
+            "why": "Topical steroids may calm redness briefly but worsen rosacea over time and can cause steroid-induced rosacea and skin thinning."
+          },
+          {
+            "text": "Ivermectin 1% cream once daily",
+            "correct": true,
+            "why": "This is papulopustular rosacea: flushing with triggers, central facial redness, telangiectasias and papules or pustules without comedones, often in adults over 30, with eye symptoms in many. First-line topicals are ivermectin, metronidazole or azelaic acid. Low-dose oral doxycycline is added for more extensive disease, and trigger avoidance and daily sunscreen help all patients."
+          },
+          {
+            "text": "Ketoconazole cream twice daily",
+            "why": "Ketoconazole treats seborrheic dermatitis, which causes greasy yellow scale in the eyebrows, nasolabial folds and scalp, not flushing with pustules."
+          },
+          {
+            "text": "Hydroxychloroquine by mouth daily",
+            "why": "Hydroxychloroquine treats cutaneous lupus. The malar rash of lupus spares the nasolabial folds and has no pustules, and it does not flare with hot drinks."
+          }
+        ],
+        "keyPoint": "Rosacea: adult with flushing triggers, central facial redness, telangiectasias and papulopustules but no comedones. Treat with topical ivermectin, metronidazole or azelaic acid; avoid topical steroids."
+      },
+      {
+        "id": "p2-hidradenitis",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "hidradenitis-suppurativa",
+        "lead": "Another follicle disease, in a different place.",
+        "ask": "A 26-year-old woman who smokes a pack of cigarettes a day and has a BMI of 34 has had painful lumps in both armpits and the groin for 2 years. Each swells over a few days, sometimes drains, and heals, and new ones keep appearing in the same areas. Exam shows several tender nodules and paired blackheads in both axillae, without sinus tracts or scarring. Which of the following is the most appropriate initial management?",
+        "options": [
+          {
+            "text": "Incision and drainage of each lump as it forms",
+            "why": "Draining a single very painful lump can give relief, but repeated drainage does not change the course of the disease and the lumps keep recurring in the same sites."
+          },
+          {
+            "text": "Wide surgical excision of both axillae",
+            "why": "Excision is for advanced disease with interconnected sinus tracts and scarring that has failed medical treatment. She has early disease without tracts."
+          },
+          {
+            "text": "Oral isotretinoin for 5 months",
+            "why": "Unlike acne, hidradenitis responds poorly to isotretinoin because it is not driven by sebum production."
+          },
+          {
+            "text": "Adalimumab injections every week",
+            "why": "TNF-alpha inhibitors such as adalimumab are for moderate to severe disease that has not responded to antibiotics. They are not the first step in mild disease."
+          },
+          {
+            "text": "Topical clindamycin, smoking cessation and weight loss",
+            "correct": true,
+            "why": "This is mild (Hurley stage I) hidradenitis suppurativa: recurrent painful nodules and paired comedones in skin folds from blocked hair follicles that rupture, worsened by smoking, obesity and friction. Mild disease is treated with topical clindamycin, antiseptic washes, loose clothing, quitting smoking and weight loss. Oral tetracyclines come next, then biologics or surgery for advanced disease."
+          }
+        ],
+        "keyPoint": "Hidradenitis suppurativa: recurrent nodules, paired comedones and later sinus tracts in the axillae, groin and under the breasts. Mild disease: topical clindamycin plus quitting smoking and weight loss; then oral tetracyclines, adalimumab, surgery."
+      },
+      {
+        "id": "p3-steroid-acne",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "anabolic-steroid-use",
+        "lead": "Last one: sudden acne in an adult man.",
+        "ask": "A 20-year-old man who competes in bodybuilding has had a sudden eruption on his shoulders, upper back and chest over 6 weeks. There are many red papules and pustules, some comedones and several deep nodules. His testes are small and soft, and he has tender breast tissue under both nipples. Hematocrit is 53%. Which of the following is the most likely cause of his eruption?",
+        "options": [
+          {
+            "text": "Use of anabolic-androgenic steroids",
+            "correct": true,
+            "why": "High doses of exogenous androgens drive sebum production and cause sudden, severe acne on the back, shoulders and chest that is often nodular. The same drugs suppress LH and FSH (small testes, low sperm count), are converted to estrogen (gynecomastia), and stimulate red cell production (high hematocrit). Glucocorticoids cause a different steroid acne: small uniform (monomorphic) papules and pustules without comedones."
+          },
+          {
+            "text": "Malassezia (Pityrosporum) folliculitis",
+            "why": "This yeast folliculitis causes itchy, uniform small papules and pustules on the upper trunk after sweating, but it does not explain small testes, gynecomastia or a high hematocrit."
+          },
+          {
+            "text": "Pseudomonas hot tub folliculitis",
+            "why": "This causes itchy pustules on the areas covered by a swimsuit 1-2 days after hot tub use and clears on its own. It has no hormonal signs."
+          },
+          {
+            "text": "Klinefelter syndrome",
+            "why": "Klinefelter syndrome (47,XXY) gives small firm testes and gynecomastia, but testosterone is low, so acne is not a feature and hematocrit tends to be low rather than high."
+          },
+          {
+            "text": "Cortisol-secreting adrenal adenoma",
+            "why": "Cushing syndrome can cause acne, but it brings proximal muscle wasting and weakness rather than a bodybuilder's bulk, along with central fat gain, wide purple striae, easy bruising and high blood pressure."
+          }
+        ],
+        "keyPoint": "Sudden severe, often nodular truncal acne in a young athlete with small testes, gynecomastia and high hematocrit: anabolic steroid use. Glucocorticoid acne is different: monomorphic papules without comedones."
+      }
+    ]
+  }
+}

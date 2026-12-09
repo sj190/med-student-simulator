@@ -180,7 +180,7 @@ Hair styles: short, long, bun, buzz.
 | fm-sinusitis-01 | acute-bacterial-sinusitis, upper-respiratory-tract-infection, acute-bronchitis | When antibiotics help and when they don't | Mr. Craig Hansen, 44 M, #ffdbac, short #6b4a2f | reviewed |
 | fm-ankle-01 | ankle-sprain, stress-fracture | Inversion injury; Ottawa rules | Ms. Tamika Freeman, 19 F, #5c3a21, bun #141414 | reviewed |
 | fm-shoulder-01 | rotator-cuff-tear | Painful arc; strength testing; imaging | Mr. Gary Pruitt, 61 M, #ffdbac, short #9a9a9a | reviewed |
-| fm-acne-01 | acne-vulgaris | Stepwise acne treatment; isotretinoin safety | Bianca Lopez, 16 F, #e0ac69, long #6b4a2f | planned |
+| fm-acne-01 | acne-vulgaris | Stepwise acne treatment; isotretinoin safety | Bianca Lopez, 16 F, #e0ac69, long #6b4a2f | reviewed |
 | fm-skin-lesion-01 | melanoma, seborrheic-keratosis, basal-cell-carcinoma | Changing mole; ABCDE; excisional biopsy | Mr. Douglas Moreland, 65 M, #ffdbac, short #b5651d | reviewed |
 | fm-obesity-01 | obesity, metabolic-syndrome, nonalcoholic-fatty-liver-disease | Weight-related risks; lifestyle, medication, surgery | Mrs. Latoya Edwards, 44 F, #8d5524, long #141414 | planned |
 | fm-hypothyroid-01 | hashimoto-thyroiditis | Fatigue and weight gain; TSH; levothyroxine dosing | Mrs. Svetlana Ivanova, 52 F, #ffdbac, short #d8b45a | reviewed |
