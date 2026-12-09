@@ -1,0 +1,605 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-vsd-01",
+  "status": "draft",
+  "title": "Large ventricular septal defect in a 2-month-old: heart failure, feeding support and surgical closure",
+  "rotation": "peds",
+  "guideline": "ISHLT guidelines for the management of pediatric heart failure (2014); AHA scientific statement on prevention of viridans group streptococcal infective endocarditis (2021)",
+  "topics": [
+    {
+      "topicId": "ventricular-septal-defect",
+      "name": "Large VSD: heart failure at 1-3 months as pulmonary resistance falls, echocardiography, diuretics and calorie-dense feeds, timing of surgical closure",
+      "level": "step2"
+    },
+    {
+      "topicId": "ventricular-septal-defect",
+      "name": "VSD embryology: the membranous septum; most common congenital heart defect; trisomy 21, 22q11 deletion and fetal alcohol associations",
+      "level": "step1"
+    },
+    {
+      "topicId": "failure-to-thrive",
+      "name": "Poor weight gain from a heart lesion: energy needs, calorie-dense feeds and nasogastric top-ups",
+      "level": "step2"
+    },
+    {
+      "topicId": "dental-antibiotic-prophylaxis",
+      "name": "Endocarditis prophylaxis: not for unrepaired VSD; for 6 months after repair with prosthetic material; lifelong with a residual leak next to the patch",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-septal-defect",
+      "name": "ASD: fixed split S2, ejection murmur at the upper left sternal border, ostium secundum, step-up in the right atrium, paradoxical emboli",
+      "level": "step2"
+    },
+    {
+      "topicId": "patent-ductus-arteriosus",
+      "name": "PDA: continuous murmur; COX inhibitors close it in preterm infants, prostaglandin E1 keeps it open in duct-dependent lesions; congenital rubella",
+      "level": "step1"
+    },
+    {
+      "topicId": "pulmonary-hypertension",
+      "name": "Eisenmenger syndrome: shunt reversal, late cyanosis, clubbing and erythrocytosis",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Amara Diallo",
+    "age": 0,
+    "ageLabel": "2 months",
+    "sex": "F",
+    "weightKg": 4.1,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Her mother: She is hungry, I can see it, but after a few sucks she has to stop and breathe. And her head gets wet with sweat at every bottle.",
+    "afterEncounter": "Her mother: Thank you for explaining it slowly. I kept thinking I was doing something wrong with her bottles."
+  },
+  "opening": {
+    "time": "2-month visit",
+    "at": "Clinic",
+    "text": [
+      "A 9-week-old girl is brought to the pediatric clinic by her mother for her 2-month checkup. For about 3 weeks, feeds have been getting harder. Amara now takes about 60 mL (2 ounces) of formula per bottle, about 8 bottles a day, stops every few sucks to catch her breath, and often falls asleep before finishing; a single bottle can take 40 minutes. Her forehead and hair become damp with sweat during feeds, and her mother has noticed that she breathes fast even while asleep. She has had no fever, cough, runny nose, vomiting or diarrhea, and she still has about 6 wet diapers a day.",
+      "She was born at 39 weeks after an uncomplicated pregnancy with normal prenatal ultrasounds. Birth weight was 3.3 kg (50th percentile). Her newborn exam was normal and she passed the newborn pulse oximetry screen. At her 2-week visit she weighed 3.5 kg, and a soft systolic murmur was noted, with a plan to listen again at this visit. She has been formula-fed since 3 weeks of age. Her mother does hair braiding from a chair in their living room and has cancelled her clients this week; her father works early shifts at a commercial bakery. Her 6-year-old brother is healthy. There is no family history of heart disease."
+    ],
+    "exam": {
+      "general": "Thin, alert infant breathing quickly. Weight 4.1 kg, down from the 50th to about the 3rd percentile; length 56 cm (25th percentile); head circumference normal. No dysmorphic features.",
+      "heent": "Anterior fontanelle soft and flat. Moist mucous membranes. Lips pink.",
+      "cardio": "Heart rate 168 at rest. Hyperdynamic precordium. Grade 3/6 harsh holosystolic murmur loudest at the left lower sternal border. Loud pulmonic component of S2. Low-pitched mid-diastolic rumble at the apex. Brachial and femoral pulses strong and equal. Capillary refill 2 seconds.",
+      "pulm": "Mild nasal flaring and subcostal retractions. Breath sounds clear on both sides, no wheezes or crackles.",
+      "abdomen": "Soft. Liver edge firm, 3 cm below the right costal margin.",
+      "skin": "No cyanosis. Forehead damp with sweat. No rash.",
+      "neuro": "Good tone. Social smile present. Strong cry."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 168,
+      "bp": "85/48",
+      "rr": 68,
+      "spo2": 96,
+      "weight": 4.1
+    },
+    "findings": [
+      "tachypnea",
+      "retractions",
+      "diaphoresis",
+      "thin-wasted"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "ventricular-septal-defect",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Ostium secundum atrial septal defect",
+          "why": "An ASD rarely causes symptoms in infancy because the pressure difference between the atria is small. Its murmur is a soft ejection murmur at the upper left sternal border with a widely split S2 that does not vary with breathing, not a harsh holosystolic murmur at the left lower sternal border."
+        },
+        {
+          "text": "Tetralogy of Fallot",
+          "why": "Tetralogy causes cyanosis and a harsh systolic ejection murmur at the upper left sternal border from the narrowed right ventricular outflow. The lungs get too little blood, not too much. Amara is pink with a saturation of 96% and has signs of too much pulmonary flow."
+        },
+        {
+          "text": "Large ventricular septal defect with heart failure",
+          "correct": true,
+          "why": "A harsh holosystolic murmur at the left lower sternal border is the sound of blood forced from the left ventricle into the right. Loudness does not measure the size of the defect: a large defect lets the two ventricular pressures come close, so the gradient is small and the murmur is often softer than that of a small, tight defect. At birth, high pulmonary vascular resistance limits that flow, which is why the murmur was soft at 2 weeks. As resistance falls over the first 4-8 weeks, a large defect lets more and more blood flood the lungs: fast breathing, sweating with feeds (sympathetic drive), tiring before the bottle is finished, poor weight gain and an enlarged liver. The apical diastolic rumble means a large volume is returning across the mitral valve, and the loud P2 means pulmonary artery pressure is high. She is acyanotic because the shunt runs left to right."
+        },
+        {
+          "text": "Coarctation of the aorta",
+          "why": "Severe coarctation usually presents in the first 2 weeks, when the ductus closes, with weak or absent femoral pulses, a blood pressure gap between arms and legs and sometimes shock. Amara's femoral pulses are strong and equal to her brachial pulses."
+        },
+        {
+          "text": "Large patent ductus arteriosus",
+          "why": "A large PDA can also cause heart failure at this age, but its murmur is continuous (through systole and diastole), heard best below the left clavicle, with bounding pulses and a wide pulse pressure. Amara's murmur is holosystolic at the left lower sternal border and her pulse pressure is not wide."
+        }
+      ],
+      "keyPoint": "Large VSD: murmur louder over the first weeks and heart failure at 4-8 weeks as pulmonary vascular resistance falls. Harsh holosystolic murmur at the left lower sternal border, tachypnea, sweating with feeds, poor weight gain, hepatomegaly.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Ward",
+        "text": [
+          "The pediatrician explains to Amara's mother that the murmur and the fast breathing most likely come from a hole between the pumping chambers of the heart, and that Amara will stay in the hospital for tests and to help her feed and grow. She is admitted to the pediatric ward and the cardiology team is called. Her mother calls her husband to come from work."
+        ],
+        "findings": [
+          "tachypnea",
+          "retractions",
+          "diaphoresis",
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-echo",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "ventricular-septal-defect",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiogram",
+          "correct": true,
+          "why": "Echocardiography with Doppler shows the defect's size and location (perimembranous, muscular, inlet or outlet), the direction of flow, how enlarged the left atrium and ventricle are, and other lesions such as an ASD, a PDA or coarctation. The speed of the jet across the defect gives an estimate of right ventricular pressure. It needs no radiation and usually no sedation."
+        },
+        {
+          "text": "Chest X-ray",
+          "why": "It may show a large heart and increased pulmonary vascular markings, which support a large left-to-right shunt, but it cannot show the defect or where it is."
+        },
+        {
+          "text": "12-lead electrocardiogram",
+          "why": "It may show left or both-ventricle hypertrophy and a large left atrium, but these are nonspecific. A normal ECG would not rule out a large defect."
+        },
+        {
+          "text": "Cardiac catheterization",
+          "why": "Catheterization is invasive. It is reserved for questions echo cannot answer, mainly measuring pulmonary vascular resistance in an older child with suspected fixed pulmonary hypertension, or for device closure in selected defects."
+        },
+        {
+          "text": "Serum B-type natriuretic peptide",
+          "why": "BNP rises when the heart is stretched and may be high here, but it does not identify the cause. It can help follow heart failure over time."
+        }
+      ],
+      "keyPoint": "Suspected VSD or any significant murmur with symptoms in an infant: transthoracic echocardiogram. Chest X-ray, ECG and BNP only support the diagnosis.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 1",
+        "text": [
+          "The pediatric cardiologist performs the echocardiogram at the bedside while Amara sleeps on her father's chest. Blood was drawn when the IV was placed."
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Large perimembranous ventricular septal defect, 6 mm (aortic valve annulus 7 mm), with left-to-right flow throughout systole. Peak gradient across the defect 20 mmHg; with a systolic blood pressure of 85 mmHg, estimated right ventricular systolic pressure is about 65 mmHg (about three quarters of systemic). Left atrium and left ventricle dilated. Normal systolic function of both ventricles. No aortic valve prolapse or regurgitation. Atrial septum intact. No patent ductus arteriosus. Normal aortic arch, no coarctation."
+          },
+          {
+            "id": "cxr",
+            "result": "Enlarged cardiac silhouette (cardiothoracic ratio 0.62). Increased pulmonary vascular markings in both lungs. No consolidation or effusion."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 166. Tall R waves and deep S waves of similar size in the mid-precordial leads, consistent with hypertrophy of both ventricles. Left atrial enlargement. Normal PR and QRS intervals."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.9,
+              "cl": 103,
+              "hco3": 21,
+              "bun": 6,
+              "cr": 0.2,
+              "glu": 84,
+              "ca": 9.8
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 10.1,
+              "hct": 30,
+              "mcv": 84,
+              "plt": 380
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "bnp": 820
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-heart-failure-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "ventricular-septal-defect",
+      "ask": "Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "text": "Start an alprostadil (prostaglandin E1) infusion",
+          "why": "Prostaglandin E1 keeps the ductus arteriosus open in newborns whose lung or body circulation depends on it. Amara's echo shows no ductus and her circulation does not depend on one; the drug would add nothing but apnea, fever and low blood pressure.",
+          "harmful": true
+        },
+        {
+          "text": "Give oxygen to keep her saturation at 100%",
+          "why": "Her saturation is normal. Oxygen relaxes the pulmonary arteries, lowering pulmonary resistance and pulling even more blood through the defect into the lungs, which can worsen the heart failure.",
+          "harmful": true
+        },
+        {
+          "text": "Dilute her formula to limit total fluid volume",
+          "why": "Diluting formula cuts calories at the moment she needs more of them, and can cause low sodium. Infants with large shunts need extra energy; when volume must be limited, feeds are made more concentrated, not more dilute.",
+          "harmful": true
+        },
+        {
+          "text": "Furosemide plus calorie-dense feeds with tube top-ups",
+          "correct": true,
+          "why": "A loop diuretic (furosemide, about 1 mg/kg once or twice a day by mouth) relieves lung congestion and liver swelling. Infants with large shunts burn energy breathing fast and may need 120-150 kcal/kg a day; she is taking about 80. Formula is concentrated (24, then up to 27-30 kcal per ounce) and oral feeds are limited to about 20 minutes, with the rest given by nasogastric tube so feeding itself does not exhaust her. Some cardiologists add an ACE inhibitor to lower afterload, or spironolactone. Watch furosemide's effects: low potassium and chloride with a contraction alkalosis, calcium loss in the urine (kidney calcification with long use) and, at high doses, hearing loss."
+        },
+        {
+          "text": "Schedule surgical closure within the next 24 hours",
+          "why": "She is stable, so medical treatment comes first. Surgery is planned electively, usually within the next few months, if poor growth or high pulmonary pressure persist despite treatment; it is not an emergency today."
+        }
+      ],
+      "keyPoint": "Infant heart failure from a large VSD: diuretic (furosemide) plus more calories (concentrated feeds, nasogastric top-ups); never dilute feeds. Avoid extra oxygen, which increases the shunt.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "Amara has had furosemide 4 mg (1 mg/kg) by mouth twice a day. Her formula is mixed to 24 kcal per ounce (about 0.8 kcal/mL). She takes the bottle for up to 20 minutes, and the rest of each feed goes down a nasogastric tube, giving about 150 mL/kg and 120 kcal/kg a day. She sweats less with feeds and sleeps between them. Her parents have learned to check the tube position and give the top-ups themselves.",
+          "Holding Amara during a feed, her mother asks quietly whether this happened because of something she did in pregnancy. She had a cold in the second month of her pregnancy and took acetaminophen for a few days."
+        ],
+        "vitals": {
+          "hr": 150,
+          "rr": 52,
+          "bp": "84/50",
+          "weight": 4.1
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 3.8,
+              "cl": 99,
+              "hco3": 25,
+              "bun": 9,
+              "cr": 0.3,
+              "glu": 86,
+              "ca": 9.6
+            }
+          }
+        ],
+        "exam": {
+          "pulm": "No retractions. Breath sounds clear.",
+          "abdomen": "Soft. Liver edge 2 cm below the right costal margin.",
+          "skin": "No cyanosis. Skin dry."
+        },
+        "findings": [
+          "ng-tube",
+          "thin-wasted",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-embryology",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "ventricular-septal-defect",
+      "ask": "Amara's defect lies at the top of the interventricular septum, just below the aortic valve. Which of the following developmental errors most likely produced it?",
+      "options": [
+        {
+          "text": "Failure of the aorticopulmonary septum to spiral",
+          "why": "A septum that divides the outflow tract without spiraling leaves the aorta arising from the right ventricle and the pulmonary artery from the left: transposition of the great arteries, which causes cyanosis in the first days of life."
+        },
+        {
+          "text": "Incomplete fusion of cushion tissue with the muscular septum",
+          "correct": true,
+          "why": "The muscular septum grows up from the floor of the ventricles, leaving a gap at the top. That gap is closed late (by the end of the seventh week) by the membranous septum, made from tissue of the endocardial cushions and the aorticopulmonary septum joining the top of the muscular septum. Because so many pieces must meet, it is the most common site of a defect, and VSD is the most common congenital heart defect. Most occur alone. Associations include trisomy 21 (which also has atrioventricular septal defects), trisomies 13 and 18, 22q11 deletion, Holt-Oram syndrome, fetal alcohol exposure and maternal diabetes. A cold and acetaminophen in pregnancy are not causes. Small muscular defects often close on their own; large perimembranous ones seldom do."
+        },
+        {
+          "text": "Anterosuperior displacement of the infundibular (outlet) septum",
+          "why": "This misalignment produces tetralogy of Fallot: pulmonary outflow narrowing, a VSD, an aorta overriding the defect and right ventricular hypertrophy. Amara has an isolated defect with a normal outflow tract."
+        },
+        {
+          "text": "Excessive resorption of the septum primum",
+          "why": "Too much resorption of the septum primum (or too little septum secundum) leaves an ostium secundum atrial septal defect. Her atrial septum is intact."
+        },
+        {
+          "text": "Failure of the ductus arteriosus to close after birth",
+          "why": "The ductus, which comes from the sixth aortic arch, normally closes within days of birth as oxygen rises and prostaglandin levels fall. Failure to close gives a PDA, which her echo excluded."
+        }
+      ],
+      "keyPoint": "Membranous VSD = failed fusion of the endocardial cushions, aorticopulmonary septum and muscular septum. VSD is the most common congenital heart defect; associations include trisomy 21, 22q11 deletion and fetal alcohol syndrome.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 5",
+        "text": [
+          "The cardiologist reassured Amara's mother that nothing she did caused the defect. Amara went home on day 5 with nasogastric top-ups, a home nursing visit each week and weekly weight checks.",
+          "She is now 14 weeks old and back in the cardiology clinic. Her feeds were increased to 27 kcal per ounce (about 0.9 kcal/mL) at about 150 mL/kg a day, and low-dose enalapril was added 3 weeks ago to her furosemide. Even so, she has gained only about 400 g in 5 weeks (about 11 g a day; infants her age usually gain 20-30 g a day). She still sweats with every bottle and breathes fast, and a cold last week left her too tired to take any bottle by mouth for 2 days. A repeat echocardiogram has been done."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 162,
+          "bp": "87/50",
+          "rr": 64,
+          "spo2": 96,
+          "weight": 4.5
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Large perimembranous ventricular septal defect, unchanged at 6 mm, with left-to-right flow. Peak gradient across the defect 22 mmHg; with a systolic blood pressure of 87 mmHg, estimated right ventricular systolic pressure is about 65 mmHg. Left atrium and left ventricle remain dilated. Normal systolic function of both ventricles. No aortic valve prolapse."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.4,
+              "cl": 100,
+              "hco3": 25,
+              "bun": 10,
+              "cr": 0.2,
+              "glu": 82
+            }
+          }
+        ],
+        "exam": {
+          "general": "Thin, alert infant breathing quickly. Weight 4.5 kg, below the 3rd percentile.",
+          "cardio": "Grade 3/6 harsh holosystolic murmur at the left lower sternal border. Loud P2. Apical mid-diastolic rumble. Femoral pulses strong.",
+          "pulm": "Mild subcostal retractions. Breath sounds clear.",
+          "abdomen": "Soft. Liver edge 3 cm below the right costal margin.",
+          "skin": "No cyanosis. Damp forehead after feeding."
+        },
+        "findings": [
+          "tachypnea",
+          "retractions",
+          "diaphoresis",
+          "ng-tube",
+          "thin-wasted"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-closure",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ventricular-septal-defect",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue current treatment and repeat the echo in 6 months",
+          "why": "Small defects, especially muscular ones, often close in the first years of life. A large perimembranous defect that is unchanged in size, with heart failure and poor growth despite full medical treatment, is unlikely to close enough. Waiting also exposes her lungs to high flow and pressure, which can cause pulmonary vascular disease that becomes permanent."
+        },
+        {
+          "text": "Start sildenafil to lower her pulmonary artery pressure",
+          "why": "Her pulmonary pressure is high because a large defect sends left ventricular pressure and flow into the lungs, not because her pulmonary arteries are constricted. A pulmonary vasodilator would lower resistance and pull even more blood through the defect, worsening the heart failure."
+        },
+        {
+          "text": "Place a band around the main pulmonary artery",
+          "why": "Banding limits lung blood flow as a temporary step. Today it is kept for infants in whom primary repair is too risky, such as multiple muscular (Swiss-cheese) defects or very small, sick premature babies. A single perimembranous defect is repaired directly, even in small infants."
+        },
+        {
+          "text": "Close the defect with a catheter-delivered device",
+          "why": "Device closure is used for some muscular defects and in selected older children. In a 4.5 kg infant with a perimembranous defect, a device risks complete heart block and injury to the aortic or tricuspid valve, so surgery is the standard."
+        },
+        {
+          "text": "Surgical patch closure of the defect on cardiopulmonary bypass",
+          "correct": true,
+          "why": "Closure is indicated when a large VSD causes heart failure or poor growth despite medical treatment, or pulmonary artery pressure stays high; it is usually done by about 6 months of age, before pulmonary vascular disease becomes fixed. She has both poor growth and right ventricular pressure about three quarters of systemic. Through a sternotomy, the surgeon sews a patch over the defect, usually working through the right atrium and tricuspid valve. Mortality is under 1-2%. The main risks are complete heart block (the conduction bundle runs along the lower rim of a perimembranous defect), a small residual leak and short-term arrhythmias."
+        }
+      ],
+      "keyPoint": "Large VSD with heart failure or poor growth despite medical treatment, or persistent pulmonary hypertension: surgical patch closure, usually by about 6 months of age. Small muscular VSDs often close on their own and need only follow-up.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Post-op day 5",
+        "text": [
+          "At 15 weeks of age Amara had her defect closed with a synthetic patch through the right atrium. An echocardiogram in the operating room showed no residual leak. She came off the breathing tube the same evening. Her chest drain was removed on day 2 and she was off oxygen by day 3. Furosemide and enalapril have been stopped.",
+          "Today, the fifth day after surgery, she takes most of each bottle by mouth and the tube is used only for top-ups. Her father says she has stopped sweating when she feeds. The team is getting her ready to go home."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 138,
+          "bp": "88/52",
+          "rr": 40,
+          "spo2": 99,
+          "weight": 4.6
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Ventricular septal defect patch intact, with no residual flow. Estimated right ventricular systolic pressure about 25 mmHg. Left ventricle mildly dilated, smaller than before surgery. Normal systolic function of both ventricles. Trivial tricuspid regurgitation. No pericardial effusion."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 136. Normal PR interval. Right bundle branch block, common after VSD repair. No heart block."
+          }
+        ],
+        "exam": {
+          "cardio": "No murmur. Normal S2. Pulses strong.",
+          "pulm": "No retractions. Breath sounds clear.",
+          "abdomen": "Soft. Liver edge 1 cm below the right costal margin.",
+          "skin": "Midline sternotomy wound clean and dry."
+        },
+        "findings": [
+          "sternotomy-dressing",
+          "ng-tube",
+          "thin-wasted"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-prophylaxis",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "dental-antibiotic-prophylaxis",
+      "ask": "Before discharge, Amara's mother asks whether her daughter will need antibiotics before dental work. Which of the following is the most accurate advice?",
+      "options": [
+        {
+          "text": "She will need them before dental work for the rest of her life",
+          "why": "Lifelong prophylaxis is for a prosthetic valve, prior endocarditis, unrepaired cyanotic heart disease, or a repair that leaves a leak at or next to the patch. Her echo shows no residual leak."
+        },
+        {
+          "text": "She will never need them, because her defect was not cyanotic",
+          "why": "Before the repair this was true, but placing prosthetic material puts her in the highest-risk group for a limited time while the patch is being covered by her own tissue."
+        },
+        {
+          "text": "She needs them for dental work only in the first 6 months after surgery",
+          "correct": true,
+          "why": "US guidance limits prophylaxis to the hearts at highest risk of a bad outcome. A congenital defect completely repaired with prosthetic material or a device qualifies only for the first 6 months, while new lining grows over the patch. If a leak remained at or next to the patch, it would be lifelong. It applies to procedures that manipulate the gums or the area around the tooth root or perforate the lining of the mouth; for a child the dose is amoxicillin 50 mg/kg by mouth 30-60 minutes before. Good oral hygiene and regular dental care from the first tooth matter more in the long run."
+        },
+        {
+          "text": "She needed them before the surgery but no longer needs them now",
+          "why": "An unrepaired VSD on its own is not an indication for prophylaxis. Her need starts with the patch and ends 6 months later if there is no residual leak."
+        },
+        {
+          "text": "She needs them only if she develops a fever after dental work",
+          "why": "Prophylaxis is given before the procedure to cover the brief bacteremia it causes. A fever after a procedure in a child with a heart repair calls for blood cultures and evaluation, not a single dose of antibiotics."
+        }
+      ],
+      "keyPoint": "Endocarditis prophylaxis is not given for an unrepaired VSD. After complete repair with prosthetic material, it is given for 6 months; lifelong only if a leak remains at or next to the patch.",
+      "reveal": {
+        "time": "6 weeks after surgery",
+        "at": "Week 6 post-op",
+        "text": [
+          "At the cardiology clinic Amara weighs 5.8 kg, a gain of about 28 g a day since surgery. Her nasogastric tube was removed 3 weeks after the operation and she now takes regular-strength formula by bottle, finishing each feed in about 15 minutes. She laughs, rolls from front to back and reaches for her brother's toys.",
+          "Her sternotomy scar has healed. Her mother has gone back to braiding a few clients a week. Amara will see cardiology again in 6 months and then yearly, with an ECG to watch for late heart block."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 130,
+          "bp": "90/54",
+          "rr": 36,
+          "spo2": 99,
+          "weight": 5.8
+        },
+        "exam": {
+          "general": "Well-nourished, smiling infant. Weight 5.8 kg, about the 10th percentile.",
+          "cardio": "No murmur. Normal S2.",
+          "abdomen": "Soft. Liver not enlarged.",
+          "skin": "Healed midline sternotomy scar."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Amara to Dr. Nwosu: a 2-month-old with fast breathing, sweating with feeds and falling weight from a large perimembranous VSD, treated with furosemide and calorie-dense tube feeds, who still did not grow and had her defect patched at 15 weeks.",
+    "questions": [
+      {
+        "id": "p1-asd",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "atrial-septal-defect",
+        "lead": "A septal defect that behaves very differently.",
+        "ask": "A 31-year-old woman at 28 weeks of pregnancy has had increasing breathlessness on stairs for a month. She has a soft grade 2/6 midsystolic murmur at the left upper sternal border, and S2 is widely split during both inspiration and expiration. An ECG shows an incomplete right bundle branch block with right axis deviation. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Ventricular septal defect",
+            "why": "A VSD gives a harsh holosystolic murmur at the left lower sternal border, usually found in childhood. It does not cause a fixed split S2."
+          },
+          {
+            "text": "Ostium secundum atrial septal defect",
+            "correct": true,
+            "why": "Blood shunts from the left to the right atrium, overloading the right atrium and ventricle with volume. The murmur is from extra flow across the pulmonic valve, not from the defect, so it is soft and at the upper left sternal border. The right ventricle takes longer to empty, so the pulmonic valve closes late, and because the atria share pressure, breathing no longer changes the split: a fixed, wide split S2. Secundum is the most common type; primum defects go with trisomy 21. Many are silent until adulthood, when pregnancy's extra volume or atrial arrhythmias bring them out. On catheterization, oxygen saturation steps up in the right atrium (in a VSD, the step-up is in the right ventricle). Venous clots can cross it to cause a stroke (paradoxical embolism). Echo confirms it; significant secundum defects are usually closed with a catheter device."
+          },
+          {
+            "text": "Physiologic flow murmur of pregnancy",
+            "why": "The extra blood volume of pregnancy often causes a soft ejection murmur, but S2 still splits normally with breathing, and the ECG does not show right heart strain."
+          },
+          {
+            "text": "Pulmonic valve stenosis",
+            "why": "Pulmonic stenosis gives an ejection murmur at the upper left sternal border, often with an ejection click, and a split S2 that is wide but still widens further with inspiration. It does not cause a fixed split."
+          },
+          {
+            "text": "Mitral stenosis",
+            "why": "Mitral stenosis often worsens in pregnancy, but it causes an opening snap and a low-pitched diastolic rumble at the apex, not a systolic murmur with a fixed split S2."
+          }
+        ],
+        "keyPoint": "ASD: fixed, wide split S2 plus a soft ejection murmur at the upper left sternal border (flow across the pulmonic valve). Secundum most common, primum with trisomy 21. Oxygen step-up in the right atrium; risk of paradoxical embolism."
+      },
+      {
+        "id": "p2-pda-drugs",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "patent-ductus-arteriosus",
+        "lead": "Now the third shunt you should know.",
+        "ask": "A boy born at 27 weeks is 5 days old and still on the ventilator. He has a continuous murmur below the left clavicle, bounding pulses and a blood pressure of 52/22 mmHg. An echocardiogram shows a large patent ductus arteriosus with left-to-right flow and an enlarged left atrium. Treatment to close the ductus is chosen. Which of the following is the most appropriate drug?",
+        "options": [
+          {
+            "text": "Alprostadil (prostaglandin E1) infusion",
+            "why": "Prostaglandin E1 does the opposite: it keeps the ductus open. It is used in newborns whose circulation depends on the ductus, such as transposition, critical coarctation, hypoplastic left heart or pulmonary atresia. Apnea is its main side effect.",
+            "harmful": true
+          },
+          {
+            "text": "Inhaled nitric oxide",
+            "why": "Nitric oxide relaxes the pulmonary arteries and is used for persistent pulmonary hypertension of the newborn. Lowering pulmonary resistance here would only increase flow through the ductus into the lungs."
+          },
+          {
+            "text": "Oral sildenafil",
+            "why": "Sildenafil is also a pulmonary vasodilator. It does nothing to close the ductus and, like nitric oxide, would increase the left-to-right shunt."
+          },
+          {
+            "text": "Intravenous ibuprofen",
+            "correct": true,
+            "why": "Prostaglandin E2, made by cyclooxygenase, keeps the ductus open; the preterm ductus is especially sensitive to it and responds less to the rise in oxygen after birth. Cyclooxygenase inhibitors (ibuprofen or indomethacin) lower prostaglandin levels and close many preterm ducts; acetaminophen is an alternative when these are contraindicated. Side effects include reduced urine output, bowel injury (perforation, necrotizing enterocolitis) and platelet dysfunction. They work poorly in term babies, whose ducts are closed with a catheter device or surgery. Congenital rubella is a classic cause of PDA."
+          },
+          {
+            "text": "Oral digoxin",
+            "why": "Digoxin increases contractility but has no effect on the ductus, and preterm infants are prone to toxicity. The heart failure here is treated by closing the shunt."
+          }
+        ],
+        "keyPoint": "PDA: continuous machine-like murmur, bounding pulses, wide pulse pressure. Close in preterm infants with a COX inhibitor (ibuprofen or indomethacin; acetaminophen as alternative). Keep open in duct-dependent lesions with prostaglandin E1. Associated with congenital rubella and prematurity."
+      },
+      {
+        "id": "p3-eisenmenger",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "pulmonary-hypertension",
+        "lead": "Last one: what if her defect had never been closed?",
+        "ask": "Suppose Amara's defect had never been repaired. At 15 years old she has breathlessness on exertion, blue lips, clubbed fingers and a hematocrit of 62%. The loud murmur she had as a baby has become soft, and S2 is loud and single. Which of the following best explains these changes?",
+        "options": [
+          {
+            "text": "Pulmonary vascular resistance rose above systemic, reversing the shunt",
+            "correct": true,
+            "why": "Years of high flow and pressure thicken the muscle and lining of the small pulmonary arteries until resistance is fixed and exceeds systemic resistance. Blood then flows right to left across the defect: Eisenmenger syndrome. Unoxygenated blood reaching the body causes late cyanosis, clubbing and a high red cell count (more erythropoietin from low oxygen). The murmur fades as the pressures equalize, and the pulmonic closure sound is loud. At this stage closing the defect is contraindicated, because the right ventricle would lose its outlet and fail. Care uses pulmonary vasodilators and avoidance of pregnancy (very high maternal risk); transplantation is the last option. Closing large defects in infancy prevents it."
+          },
+          {
+            "text": "The defect closed on its own and the right ventricle then failed",
+            "why": "If the defect closed, the shunt and the cyanosis it causes would disappear. Cyanosis with clubbing means unoxygenated blood is reaching the body through a shunt."
+          },
+          {
+            "text": "Chronic lung infection has lowered her blood oxygen",
+            "why": "Lung disease can cause low oxygen and clubbing, but nothing suggests it here, and it would not explain the soft murmur and loud single S2 in someone with a known large defect."
+          },
+          {
+            "text": "Her left ventricle has failed and backs blood into the lungs",
+            "why": "Left heart failure causes lung congestion with crackles and breathlessness but not cyanosis from a right-to-left shunt, clubbing or a hematocrit of 62%."
+          },
+          {
+            "text": "Recurrent pulmonary emboli from clots in the leg veins",
+            "why": "Chronic emboli can raise pulmonary pressure, but there is no history of clots, and her known unrepaired defect explains the whole picture."
+          }
+        ],
+        "keyPoint": "Eisenmenger syndrome: an uncorrected left-to-right shunt (VSD, ASD, PDA) causes fixed pulmonary hypertension and shunt reversal, with late cyanosis, clubbing and erythrocytosis. Closure is then contraindicated."
+      }
+    ]
+  }
+}
