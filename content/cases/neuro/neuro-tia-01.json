@@ -1,0 +1,624 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-tia-01",
+  "status": "draft",
+  "title": "A weak right hand after amaurosis fugax: TIA from left carotid stenosis",
+  "rotation": "neuro",
+  "guideline": "AHA/ASA guideline for the prevention of stroke in patients with stroke and transient ischemic attack (2021); AHA/ASA scientific statement on the definition and evaluation of TIA (2009)",
+  "topics": [
+    {
+      "topicId": "transient-ischemic-attack",
+      "name": "TIA: tissue-based definition and urgent work-up (MRI with diffusion-weighted imaging, vessel imaging, ECG and telemetry, glucose, lipids, A1c)",
+      "level": "step2"
+    },
+    {
+      "topicId": "transient-ischemic-attack",
+      "name": "ABCD2 score; aspirin plus clopidogrel for 21 days after a high-risk TIA or minor stroke",
+      "level": "step2"
+    },
+    {
+      "topicId": "transient-ischemic-attack",
+      "name": "Symptomatic carotid stenosis of 70-99%: carotid endarterectomy within 2 weeks; endarterectomy preferred over stenting after age 70",
+      "level": "step2"
+    },
+    {
+      "topicId": "transient-ischemic-attack",
+      "name": "Cerebral hyperperfusion syndrome after carotid endarterectomy: headache, seizures, hemorrhage; strict blood pressure control",
+      "level": "step2"
+    },
+    {
+      "topicId": "amaurosis-fugax",
+      "name": "Transient monocular vision loss as a retinal TIA from carotid atheroemboli; Hollenhorst plaque; carotid duplex",
+      "level": "step2"
+    },
+    {
+      "topicId": "amaurosis-fugax",
+      "name": "Ophthalmic artery: first intracranial branch of the internal carotid artery, gives the central retinal artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "central-retinal-artery-occlusion",
+      "name": "Central retinal artery occlusion: pale retina, cherry-red spot, treat as a stroke",
+      "level": "step2"
+    },
+    {
+      "topicId": "antithrombotic-drugs",
+      "name": "Clopidogrel: prodrug activated by CYP2C19, irreversible P2Y12 (ADP receptor) blocker; other antiplatelet mechanisms",
+      "level": "step1"
+    },
+    {
+      "topicId": "giant-cell-arteritis",
+      "name": "Giant cell arteritis as a cause of transient vision loss: start high-dose glucocorticoids before the biopsy",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Clifford Barnes",
+    "age": 72,
+    "sex": "M",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My right hand gave out at my workbench this morning. I couldn't hold a screwdriver for about 20 minutes. It's fine now, but my wife wouldn't let me wait.",
+    "afterEncounter": "Thank you for explaining it all. I'd like to keep fixing clocks for a good while yet."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 72-year-old man comes to the emergency department 2 hours after an episode of right hand weakness. He was repairing a neighbor's mantel clock at his workbench when his right hand suddenly became weak and clumsy. He dropped his screwdriver and could not pinch the small parts. His speech and face were normal. After about 20 minutes the hand returned to normal.",
+      "When asked about other recent symptoms, he describes a second episode. Three days ago, while driving to the hardware store, a gray shade moved down from the top of his left eye's view until that eye saw nothing. He pulled over. About 4 minutes later the shade lifted and his sight returned to normal. He had no eye pain, flashing lights or headache, and he did not tell anyone.",
+      "He is a retired machinist who repairs clocks as a hobby. He has hypertension and type 2 diabetes and takes lisinopril and metformin. Two years ago he was told his cholesterol was high but did not start medication. He smoked a pack of cigarettes a day for 40 years and quit 6 years ago. He drinks 1-2 beers on weekends. He has no headache, jaw pain when chewing, scalp tenderness or weight loss."
+    ],
+    "exam": {
+      "general": "Alert and calm. Speaks in full, clear sentences.",
+      "heent": "Visual acuity 20/25 in each eye with his glasses. Pupils equal and reactive, no relative afferent pupillary defect. Full visual fields to confrontation. Temporal arteries soft, not tender, with normal pulses.",
+      "cardio": "Regular rate and rhythm. No murmurs. Soft systolic bruit over the left carotid artery. Blood pressure similar in both arms.",
+      "pulm": "Clear to auscultation on both sides.",
+      "neuro": "NIH Stroke Scale score 0. Fluent speech with normal naming and repetition. Strength 5/5 in all four limbs, including grip and finger spreading on the right. Fast finger taps equal on both sides. Sensation, coordination and gait normal."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 74,
+      "bp": "162/88",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 86
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 156
+        }
+      }
+    ],
+    "findings": [
+      "iv-line"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "amaurosis-fugax",
+      "ask": "Which of the following is the most likely cause of both of his episodes?",
+      "options": [
+        {
+          "text": "Focal seizures with postictal weakness",
+          "why": "Weakness after a seizure (Todd paralysis) follows a spell of jerking, stiffening or other positive symptoms. Both of his episodes were purely negative (loss of vision, loss of strength) with nothing before them, and a seizure does not blind one eye."
+        },
+        {
+          "text": "Giant cell arteritis",
+          "why": "Giant cell arteritis can cause brief vision loss in one eye in people over 50, so it must always be considered. He has none of its other features (new headache, scalp tenderness, jaw pain when chewing, weight loss), his temporal arteries are normal, and it would not explain a weak right hand."
+        },
+        {
+          "text": "Atheroemboli from the left internal carotid artery",
+          "correct": true,
+          "why": "Both events lie in the territory of one artery. The left retina and the left motor cortex, which controls the right hand, are both supplied by the left internal carotid artery. Small pieces of plaque breaking off a narrowed left internal carotid explain both episodes, and the bruit over the left carotid supports it. Transient monocular vision loss from retinal ischemia is called amaurosis fugax; it is a TIA of the eye."
+        },
+        {
+          "text": "Stenosis of the left vertebral artery",
+          "why": "The vertebrobasilar system feeds the brainstem, cerebellum and occipital lobes. Its TIAs cause vertigo, double vision, imbalance, slurred speech or loss of the same half of the visual field in both eyes, not darkening of one eye."
+        },
+        {
+          "text": "Hypoglycemia from his diabetes medicine",
+          "why": "Low glucose can occasionally cause focal weakness, but metformin alone rarely causes hypoglycemia, his fingerstick is 156, and hypoglycemia does not cause vision loss in one eye."
+        }
+      ],
+      "keyPoint": "Transient vision loss in one eye plus weakness of the opposite hand points to the internal carotid artery on the side of the eye: it supplies both that retina and that hemisphere.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The first results are back. The neurology resident examines both eyes through dilated pupils."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.8,
+              "hgb": 14.6,
+              "hct": 44,
+              "mcv": 89,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 18,
+              "cr": 1,
+              "glu": 154,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Coagulation panel",
+            "values": {
+              "pt": 12.4,
+              "inr": 1,
+              "ptt": 30
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 12,
+              "crp": 0.4
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No hemorrhage, mass or sign of acute infarction. Mild patchy low density in the deep white matter from chronic small vessel disease."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 72. Left ventricular hypertrophy by voltage criteria. No acute ST or T wave changes."
+          },
+          {
+            "id": "fundoscopy",
+            "result": "Left eye: a tiny, bright yellow, glinting plaque wedged at a branch point of an inferior retinal arteriole. The retina is not pale or swollen. Optic disc normal. Right eye: mild narrowing of the arterioles, no emboli."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-ophthalmic-artery",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "amaurosis-fugax",
+      "ask": "The glinting plaque in his left retina is a cholesterol embolus. To reach the retina, it most likely passed through which of the following arteries?",
+      "options": [
+        {
+          "text": "Ophthalmic artery",
+          "correct": true,
+          "why": "The ophthalmic artery is the first major branch of the internal carotid artery, arising just after the carotid leaves the cavernous sinus. It runs with the optic nerve through the optic canal and gives off the central retinal artery, which supplies the inner retina. Debris from an internal carotid plaque can travel this route, which is why carotid disease causes vision loss in one eye. A cholesterol embolus seen in a retinal arteriole is called a Hollenhorst plaque."
+        },
+        {
+          "text": "Posterior cerebral artery",
+          "why": "The posterior cerebral artery feeds the occipital cortex. Ischemia there causes loss of the same half of the visual field in both eyes (homonymous hemianopia), often sparing central vision, not darkening of one eye."
+        },
+        {
+          "text": "Superficial temporal artery",
+          "why": "This terminal branch of the external carotid artery supplies the scalp. It is the artery biopsied in giant cell arteritis, but it does not supply the retina."
+        },
+        {
+          "text": "Anterior choroidal artery",
+          "why": "This branch of the internal carotid supplies the optic tract, lateral geniculate body and posterior limb of the internal capsule. Its occlusion causes a homonymous hemianopia with weakness and numbness of the opposite side, not loss of vision in one eye."
+        },
+        {
+          "text": "Maxillary artery",
+          "why": "The maxillary artery is a branch of the external carotid that supplies the jaws, teeth, nasal cavity and (through the middle meningeal artery) the dura. It does not supply the retina."
+        }
+      ],
+      "keyPoint": "Internal carotid artery -> ophthalmic artery (its first intracranial branch) -> central retinal artery. Carotid emboli cause amaurosis fugax; a Hollenhorst plaque is a cholesterol embolus seen in a retinal arteriole.",
+      "reveal": {
+        "text": [
+          "The CT shows no bleeding, and his hand has been normal for more than 2 hours. The neurology resident asks you to calculate the ABCD2 score for today's episode from the history and the first set of vital signs, then plan the first treatment. He has no history of bleeding and no allergies to medications."
+        ]
+      }
+    },
+    {
+      "id": "q3-antiplatelet",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "transient-ischemic-attack",
+      "ask": "Which of the following is the most appropriate antithrombotic therapy at this time?",
+      "options": [
+        {
+          "text": "Aspirin alone, continued long term",
+          "why": "Aspirin alone is the right long-term choice after a low-risk TIA. His ABCD2 score is 6 (high risk), and in high-risk TIA a short course of two antiplatelet drugs prevents more early strokes than aspirin alone."
+        },
+        {
+          "text": "Intravenous tenecteplase",
+          "harmful": true,
+          "why": "Thrombolysis treats a disabling deficit from an ischemic stroke that is still present. His symptoms have fully resolved and his NIH Stroke Scale is 0, so there is nothing to treat and only bleeding risk, including brain hemorrhage."
+        },
+        {
+          "text": "Apixaban, continued long term",
+          "why": "Anticoagulation is for a cardiac source of emboli such as atrial fibrillation. He is in sinus rhythm and the likely source is an atherosclerotic artery, where anticoagulants add bleeding without preventing more strokes than antiplatelet drugs."
+        },
+        {
+          "text": "Aspirin plus clopidogrel for 21 days, then aspirin alone",
+          "correct": true,
+          "why": "ABCD2 for today's episode: Age 60 or older (1), Blood pressure 140/90 or higher at first evaluation (1), Clinical features: one-sided weakness (2; speech trouble without weakness scores 1), Duration 10-59 minutes (1; 60 minutes or more scores 2), Diabetes (1) = 6. A score of 4 or more is high risk, and his eye episode 3 days ago, from the same artery, adds to that risk. After a high-risk TIA or a minor stroke (NIH Stroke Scale 3 or less), aspirin plus clopidogrel, with a loading dose of each, lowers the risk of stroke over the next 90 days. Start it as early as possible, ideally within 24 hours (his event was 3 hours ago) and no later than 7 days. Most of the benefit comes early while bleeding keeps rising, so the pair is given for 21 days and then one drug is continued."
+        },
+        {
+          "text": "Aspirin plus clopidogrel, continued long term",
+          "why": "Long-term use of both drugs after a TIA or stroke increases major bleeding, including brain hemorrhage, without preventing more strokes. Dual therapy is limited to the first 21 days."
+        }
+      ],
+      "keyPoint": "High-risk TIA (ABCD2 4 or more) or minor stroke (NIH Stroke Scale 3 or less): aspirin plus clopidogrel, ideally within 24 hours (up to 7 days), for 21 days, then a single antiplatelet drug. Never thrombolysis for symptoms that have resolved.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 3",
+        "text": [
+          "He received loading doses of aspirin 325 mg and clopidogrel 300 mg, followed by 81 mg and 75 mg daily. He is admitted to the stroke unit on cardiac telemetry for a rapid work-up. His lisinopril is continued, and the team avoids lowering his blood pressure quickly until the arteries have been imaged."
+        ],
+        "vitals": {
+          "bp": "154/84",
+          "hr": 70
+        },
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q4-brain-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "transient-ischemic-attack",
+      "ask": "His CT scan showed no acute infarct. Which of the following is the most sensitive test for a small new infarct?",
+      "options": [
+        {
+          "text": "Repeat noncontrast CT of the head in 24 hours",
+          "why": "Noncontrast CT is used first to exclude bleeding, but it misses most small infarcts, especially in the first day. Repeating it adds radiation without matching the sensitivity of MRI."
+        },
+        {
+          "text": "MRI of the brain with diffusion-weighted imaging",
+          "correct": true,
+          "why": "Diffusion-weighted MRI shows new infarcts within minutes of onset, even very small ones. TIA is now defined by tissue: a brief episode of focal brain, spinal cord or retinal ischemia without infarction. If MRI shows a new infarct, the event is a stroke, whatever the length of the symptoms, and the early risk of another stroke is higher. MRI is recommended within 24 hours of a TIA when available."
+        },
+        {
+          "text": "CT angiogram of the head and neck",
+          "why": "CT angiography shows the arteries: narrowing, occlusion or dissection. It is part of the vessel work-up but is not designed to detect small infarcts in the brain tissue."
+        },
+        {
+          "text": "CT perfusion of the brain",
+          "why": "CT perfusion maps blood flow during an acute stroke to find brain that can still be saved, mainly to select patients for thrombectomy. It is not sensitive for small completed infarcts after symptoms have resolved."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "An EEG looks for seizure activity. His episodes were sudden losses of function without any positive symptoms, typical of ischemia, and an EEG cannot show an infarct."
+        }
+      ],
+      "keyPoint": "MRI with diffusion-weighted imaging is the most sensitive test for acute infarction. TIA = transient symptoms with no infarct on imaging; symptoms plus a new infarct = stroke.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "His MRI shows no infarct, so his episodes are transient ischemic attacks. He has had no further symptoms overnight. Telemetry has shown sinus rhythm throughout. The morning labs are back."
+        ],
+        "vitals": {
+          "bp": "148/82",
+          "hr": 68,
+          "temp": 36.6
+        },
+        "labs": [
+          {
+            "title": "Lipid panel (fasting)",
+            "values": {
+              "chol": 228,
+              "ldl": 148,
+              "hdl": 38,
+              "tg": 210
+            }
+          },
+          {
+            "title": "Hemoglobin A1c",
+            "values": {
+              "a1c": 7.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "No restricted diffusion: no acute or subacute infarct. No hemorrhage. A few small T2/FLAIR bright spots in the deep white matter of both hemispheres, consistent with chronic small vessel disease."
+          },
+          {
+            "id": "tele",
+            "result": "18 hours of sinus rhythm, rate 58-84. No atrial fibrillation or flutter, no pauses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-vessel-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "amaurosis-fugax",
+      "ask": "Which of the following tests is most likely to identify the source of his emboli?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiogram",
+          "why": "An echocardiogram looks for a cardiac source such as a clot in the left ventricle, a valve vegetation or a shunt, and is often done in a TIA work-up. Here the events match one carotid territory, there is a carotid bruit and a cholesterol embolus in the retina, so the neck artery is the most likely source."
+        },
+        {
+          "text": "Ambulatory ECG monitor for 30 days",
+          "why": "Long-term rhythm monitoring looks for brief episodes of atrial fibrillation when no cause has been found. It comes after artery and heart imaging are unrevealing, not before them."
+        },
+        {
+          "text": "Temporal artery biopsy",
+          "why": "Biopsy confirms giant cell arteritis. He has no headache, scalp tenderness or jaw pain, his temporal arteries are normal, and his ESR (12 mm/h) and CRP are normal for his age, so arteritis is very unlikely."
+        },
+        {
+          "text": "Transcranial Doppler ultrasound",
+          "why": "Transcranial Doppler measures flow in the arteries inside the skull and can count passing microemboli, but it does not show the plaque or measure the degree of narrowing at the carotid bifurcation in the neck."
+        },
+        {
+          "text": "Carotid duplex ultrasound",
+          "correct": true,
+          "why": "Amaurosis fugax and carotid-territory TIAs come most often from plaque at the internal carotid origin. Duplex ultrasound is quick, noninvasive and measures blood flow velocity, which estimates the percentage of narrowing. CT angiography or MR angiography of the neck is an equally good first choice and also shows the arteries inside the head. If duplex finds 50% or more narrowing, a second study confirms it before surgery."
+        }
+      ],
+      "keyPoint": "Every TIA or amaurosis fugax needs urgent imaging of the neck arteries (carotid duplex, CT angiography or MR angiography), plus an ECG and rhythm monitoring for atrial fibrillation.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 2",
+        "text": [
+          "The carotid duplex was done in the morning, and a CT angiogram of the head and neck was done afterward to confirm it. A transthoracic echocardiogram was also done."
+        ],
+        "tests": [
+          {
+            "id": "carotid-duplex",
+            "result": "Left internal carotid artery: irregular, mixed plaque at its origin. Peak systolic velocity 342 cm/s, end-diastolic velocity 128 cm/s, internal carotid/common carotid velocity ratio 5.2: 70% or greater stenosis, not occluded. Right internal carotid artery: smooth plaque, peak systolic velocity 104 cm/s: under 50% stenosis. Normal forward flow in both vertebral arteries."
+          },
+          {
+            "id": "cta-head-neck",
+            "result": "Left internal carotid artery: 80% stenosis just above the bifurcation (by NASCET measurement) with an ulcerated plaque. Right internal carotid artery: 30% stenosis. Vertebral and intracranial arteries open without significant narrowing."
+          },
+          {
+            "id": "tte",
+            "result": "Left ventricular ejection fraction 60%. Mild concentric left ventricular hypertrophy. Normal left atrial size. No thrombus, vegetation or significant valve disease."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-endarterectomy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "transient-ischemic-attack",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Left carotid endarterectomy within the next 2 weeks",
+          "correct": true,
+          "why": "His TIAs came from an 80% stenosis of the left internal carotid, a symptomatic stenosis of 70-99%. Removing the plaque with endarterectomy, added to medical therapy, cuts his risk of a later stroke on that side by about two thirds compared with medical therapy alone, provided the surgical team's stroke and death rate is under 6%. The risk of stroke is highest in the first days after a TIA, so surgery should be done within 2 weeks of the first symptom. For 50-69% stenosis the benefit is smaller and depends on the patient; under 50% there is no benefit."
+        },
+        {
+          "text": "Medical therapy alone, with repeat duplex in 6 months",
+          "why": "Antiplatelet drugs, a statin and blood pressure control are needed, but alone they leave a high risk of stroke with a symptomatic stenosis of 70-99%. Endarterectomy adds a large benefit."
+        },
+        {
+          "text": "Left carotid endarterectomy after 3 months of medical therapy",
+          "why": "Waiting gives up most of the benefit. The risk of a second event is highest in the first days and weeks after a TIA, which is when endarterectomy prevents the most strokes."
+        },
+        {
+          "text": "Stenting of the left internal carotid artery",
+          "why": "Stenting is an alternative for patients at high surgical risk or with a neck that is hard to operate on (prior radiation, prior neck surgery, a very high lesion). In patients over 70, stenting causes more strokes around the time of the procedure than endarterectomy, so endarterectomy is preferred for him."
+        },
+        {
+          "text": "Endarterectomy of both carotid arteries",
+          "why": "His right internal carotid is narrowed only 30% and has caused no symptoms. Operating on it adds surgical risk without benefit."
+        }
+      ],
+      "keyPoint": "Symptomatic carotid stenosis of 70-99%: carotid endarterectomy, ideally within 2 weeks of the TIA or minor stroke. Endarterectomy is preferred over stenting in patients over 70.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 6",
+        "text": [
+          "Atorvastatin 80 mg was started on day 2 for his LDL of 148 mg/dL, with a goal under 70. He stayed on aspirin and clopidogrel through the operation: stopping them would raise the risk of stroke while it is highest, and continuing them adds only a small risk of a neck hematoma. On hospital day 4, 6 days after his first symptom, he had a left carotid endarterectomy without complications, and he felt well the next day.",
+          "On the second day after surgery he develops a severe, throbbing headache over his left forehead and temple, with nausea. He asks for the lights to be turned off. His blood pressure, which had been near 140/80, is now much higher. A noncontrast CT and two ultrasound studies are done right away."
+        ],
+        "vitals": {
+          "bp": "194/102",
+          "hr": 88,
+          "temp": 37
+        },
+        "exam": {
+          "general": "Holding his head, eyes closed, in obvious pain.",
+          "heent": "Neck incision clean and dry, no swelling. Tongue in the midline. Pupils equal and reactive.",
+          "neuro": "Alert and oriented. NIH Stroke Scale score 0. No weakness, numbness or speech difficulty."
+        },
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No hemorrhage and no new infarct. Mild swelling of the left frontal and parietal lobes, with slightly narrowed sulci compared with the right side."
+          },
+          {
+            "id": "carotid-duplex",
+            "result": "Left internal carotid artery widely open at the endarterectomy site, peak systolic velocity 86 cm/s. No flap, clot or narrowing."
+          },
+          {
+            "id": "tcd",
+            "result": "Left middle cerebral artery mean flow velocity 128 cm/s; right middle cerebral artery 60 cm/s. Flow on the operated side is more than double the other side."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-hyperperfusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "transient-ischemic-attack",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Re-exploration of the endarterectomy site",
+          "why": "Re-exploration is for a new deficit caused by a clot or flap at the repair. His duplex shows a widely open artery with no flap, and he has no deficit. The problem is too much flow, not too little."
+        },
+        {
+          "text": "Intravenous tenecteplase",
+          "harmful": true,
+          "why": "Thrombolysis treats an ischemic stroke with a disabling deficit. He has no deficit and no occlusion, he had neck surgery 2 days ago, and hyperperfusion can turn into brain hemorrhage. Thrombolysis could cause catastrophic bleeding."
+        },
+        {
+          "text": "Holding all antihypertensive medications",
+          "harmful": true,
+          "why": "Letting blood pressure run high is used in acute ischemic stroke to support blood flow to threatened brain. Here the brain is already receiving too much flow, and high pressure raises the risk of swelling, seizures and hemorrhage."
+        },
+        {
+          "text": "Intravenous labetalol",
+          "correct": true,
+          "why": "This is cerebral hyperperfusion syndrome. Beyond a tight stenosis, the small brain arteries stay widely dilated for months to keep flow up, and they lose their ability to adjust to pressure. Once the stenosis is removed, the full blood pressure reaches them and flow surges: one-sided headache, then seizures, focal deficits or brain hemorrhage, usually in the first week after surgery. Severe stenosis and high blood pressure after the operation are the main risk factors. Treatment is strict blood pressure control in an ICU, commonly to a systolic of about 120-140, with seizures treated if they occur. Labetalol (or clonidine) is preferred because it lowers blood pressure with little effect on cerebral blood flow. Direct vasodilators such as nitroprusside and nitroglycerin are avoided because they dilate brain vessels and raise intracranial blood volume and pressure."
+        },
+        {
+          "text": "Intravenous nitroprusside",
+          "why": "Nitroprusside lowers blood pressure quickly, but it is a direct vasodilator that also widens brain arteries. That raises cerebral blood volume and intracranial pressure in a brain that is already swelling from too much flow, so it (like nitroglycerin) is avoided here."
+        }
+      ],
+      "keyPoint": "Headache, seizures or a deficit with high blood pressure in the first week after carotid endarterectomy or stenting: cerebral hyperperfusion syndrome. Image for hemorrhage and lower the blood pressure promptly, preferably with labetalol or clonidine; avoid nitroprusside and nitroglycerin.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 8",
+        "text": [
+          "He was moved to the neurologic ICU and given intravenous labetalol, with his systolic pressure kept between 120 and 140. The headache faded over 36 hours and he had no seizures. Amlodipine was added to his lisinopril, and the IV labetalol was stopped. On the day of discharge his neurologic exam is normal and his neck incision has healed well.",
+          "He goes home on aspirin and clopidogrel until 21 days after it was started, then aspirin alone, with atorvastatin, lisinopril, amlodipine and metformin. His goals are a blood pressure under 130/80 and an LDL under 70, with lipids rechecked in 6 weeks. He and his wife are taught to call 911 right away for any new weakness, numbness, trouble speaking, vision loss or severe headache."
+        ],
+        "vitals": {
+          "bp": "132/76",
+          "hr": 66,
+          "temp": 36.7
+        },
+        "exam": {
+          "general": "Comfortable, no headache."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Barnes to Dr. Liu: a 72-year-old retired machinist with a brief spell of right hand weakness 3 days after a brief loss of vision in his left eye, the Hollenhorst plaque, the normal MRI, his ABCD2 score and dual antiplatelet therapy, the 80% left carotid stenosis, his endarterectomy and the hyperperfusion syndrome that followed.",
+    "questions": [
+      {
+        "id": "p1-crao",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "central-retinal-artery-occlusion",
+        "lead": "Amaurosis fugax is a warning. Here is what can follow it.",
+        "ask": "A 69-year-old woman with known carotid stenosis suddenly loses most of the vision in her right eye, without pain, 1 hour before arrival. She can only count fingers with that eye, and the right pupil constricts poorly to direct light. The right retina is pale and swollen, with a bright red spot at the center of the macula and narrowed arterioles. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Central retinal vein occlusion",
+            "why": "Vein occlusion causes painless vision loss too, but the retina shows widespread hemorrhages, swollen tortuous veins and a swollen disc, not a pale retina with a red macula."
+          },
+          {
+            "text": "Retinal detachment",
+            "why": "Detachment usually starts with flashes and new floaters, then a shadow that spreads and stays. The detached retina is gray and folded, and the macula does not appear cherry red."
+          },
+          {
+            "text": "Anterior ischemic optic neuropathy",
+            "why": "Ischemia of the optic nerve head causes painless vision loss with a swollen optic disc. The rest of the retina keeps its normal color, and there is no cherry-red spot."
+          },
+          {
+            "text": "Vitreous hemorrhage",
+            "why": "Blood in the vitreous blurs or blocks the view of the retina, often in people with diabetic retinopathy. Here the retina is seen clearly, and it is pale."
+          },
+          {
+            "text": "Central retinal artery occlusion",
+            "correct": true,
+            "why": "An embolus lodged in the central retinal artery starves the inner retina, which turns pale and swollen. The fovea has no inner retinal layers and is fed by the choroid underneath, so it stays red against the white background (cherry-red spot). It is a stroke of the eye: send her at once to a stroke center, where IV thrombolysis may be considered within 4.5 hours of onset, image her arteries and heart as for a TIA, and check ESR and CRP to exclude giant cell arteritis."
+          }
+        ],
+        "keyPoint": "Central retinal artery occlusion: sudden painless severe vision loss in one eye, afferent pupillary defect, pale retina with a cherry-red spot. Treat it as an acute stroke."
+      },
+      {
+        "id": "p2-clopidogrel",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "antithrombotic-drugs",
+        "lead": "Now the drugs he went home on.",
+        "ask": "Which of the following best describes how clopidogrel reduces platelet aggregation?",
+        "options": [
+          {
+            "text": "It irreversibly acetylates cyclooxygenase-1",
+            "why": "That is aspirin. It blocks thromboxane A2 production for the life of the platelet (about 7-10 days)."
+          },
+          {
+            "text": "It irreversibly blocks the P2Y12 ADP receptor",
+            "correct": true,
+            "why": "Clopidogrel is a prodrug. Liver enzymes, mainly CYP2C19, turn it into an active metabolite that binds the P2Y12 ADP receptor on platelets permanently, so ADP can no longer activate glycoprotein IIb/IIIa. People who carry loss-of-function CYP2C19 variants make little active drug and are less protected. Ticagrelor blocks the same receptor reversibly and needs no activation."
+          },
+          {
+            "text": "It blocks the glycoprotein IIb/IIIa receptor directly",
+            "why": "That is abciximab, eptifibatide and tirofiban, intravenous drugs used during coronary interventions. They block the final common step that links platelets through fibrinogen."
+          },
+          {
+            "text": "It inhibits phosphodiesterase 3 and raises cAMP",
+            "why": "That is cilostazol, used for claudication, and partly dipyridamole. Higher cAMP in platelets reduces aggregation and also dilates arteries."
+          },
+          {
+            "text": "It inhibits factor Xa and lowers thrombin production",
+            "why": "That is apixaban or rivaroxaban, oral anticoagulants that act on the clotting cascade, not on platelets."
+          }
+        ],
+        "keyPoint": "Clopidogrel, prasugrel and ticagrelor block the platelet P2Y12 (ADP) receptor. Clopidogrel needs CYP2C19 activation; poor metabolizers get less effect. Aspirin blocks COX-1 irreversibly."
+      },
+      {
+        "id": "p3-gca",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "giant-cell-arteritis",
+        "lead": "Last one: transient vision loss with a different cause.",
+        "ask": "A 76-year-old woman has had two spells of dim vision in her left eye this week, each lasting a few minutes. For 3 weeks she has had a new ache over her left temple, pain in her jaw while chewing, and stiffness in her shoulders. Her left temporal artery is tender and has a weak pulse. Visual acuity is normal in both eyes. ESR is 94 mm/h and CRP 7.8 mg/dL. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Carotid duplex ultrasound before any treatment",
+            "why": "Carotid imaging is the right step for amaurosis from atherosclerosis. Her headache, jaw pain, tender temporal artery and very high ESR and CRP point to arteritis, and waiting for tests risks permanent blindness."
+          },
+          {
+            "text": "Temporal artery biopsy, then treatment if it is positive",
+            "harmful": true,
+            "why": "Biopsy confirms the diagnosis but must not delay treatment: holding steroids while waiting for it risks permanent blindness. The biopsy findings remain visible for at least 1-2 weeks after steroids start."
+          },
+          {
+            "text": "High-dose glucocorticoids now, then temporal artery biopsy",
+            "correct": true,
+            "why": "This is giant cell arteritis threatening her vision: brief vision loss is a warning that the ophthalmic or posterior ciliary arteries are inflamed, and permanent blindness can follow within days, sometimes in both eyes. Start high-dose glucocorticoids the same day (intravenous pulse methylprednisolone is often used when vision is threatened, otherwise prednisone about 1 mg/kg), then get a temporal artery biopsy or ultrasound within 1-2 weeks."
+          },
+          {
+            "text": "Aspirin plus clopidogrel for 21 days",
+            "why": "Dual antiplatelet therapy is for a high-risk atherosclerotic TIA. It does not treat the arterial inflammation that is closing her arteries."
+          },
+          {
+            "text": "Prednisone 15 mg daily for her shoulder stiffness",
+            "why": "A low dose is enough for polymyalgia rheumatica alone. Once cranial symptoms or vision changes appear, high doses are needed to protect her sight."
+          }
+        ],
+        "keyPoint": "Transient vision loss with headache, jaw claudication or a high ESR/CRP in someone over 50: start high-dose glucocorticoids immediately, then confirm with temporal artery biopsy or ultrasound."
+      }
+    ]
+  }
+}
