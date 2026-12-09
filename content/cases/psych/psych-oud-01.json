@@ -1,0 +1,623 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-oud-01",
+  "status": "draft",
+  "title": "Opioid withdrawal on the ward and buprenorphine for opioid use disorder",
+  "rotation": "psych",
+  "guideline": "ASAM National Practice Guideline for the Treatment of Opioid Use Disorder (2020 focused update) and SAMHSA TIP 63 (2021)",
+  "topics": [
+    {
+      "topicId": "opioid-withdrawal",
+      "name": "Recognizing opioid withdrawal (yawning, tearing, runny nose, dilated pupils, gooseflesh, cramps, diarrhea) and scoring it with the COWS",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-withdrawal",
+      "name": "Symptom relief (clonidine, loperamide, ondansetron) and waiting for moderate withdrawal before the first buprenorphine dose",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-use-disorder",
+      "name": "Buprenorphine: high-affinity partial mu agonist; precipitated withdrawal when given too early",
+      "level": "step1"
+    },
+    {
+      "topicId": "opioid-use-disorder",
+      "name": "Medications for opioid use disorder (buprenorphine, methadone, naltrexone); continuing treatment at discharge; naloxone and harm reduction",
+      "level": "step2"
+    },
+    {
+      "topicId": "postoperative-pain-management",
+      "name": "Acute and procedural pain in a patient on buprenorphine: continue it, split the dose, add multimodal analgesia",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-c",
+      "name": "Positive hepatitis C antibody: confirm current infection with HCV RNA",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-overdose",
+      "name": "Opioid overdose: miosis, slow breathing, coma; ventilation and naloxone",
+      "level": "step2"
+    },
+    {
+      "topicId": "torsades-de-pointes",
+      "name": "Methadone prolongs the QT interval: ECG before and during treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "skin-abscess",
+      "name": "Oral antibiotic for MRSA skin infection; inducible clindamycin resistance (D-test)",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Kyle Brandt",
+    "age": 31,
+    "sex": "M",
+    "weightKg": 72,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "buzz",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Is there anything you can give me? My stomach's cramping and I feel like I'm crawling out of my skin.",
+    "afterEncounter": "I've got the clinic appointment on Monday. My brother's driving me so I don't miss it."
+  },
+  "opening": {
+    "time": "Hospital day 1, 7 a.m.",
+    "at": "Day 1 7am",
+    "text": [
+      "A 31-year-old roofer was admitted to the medicine ward at 2 a.m. with an abscess of the left forearm. In the emergency department the abscess was opened and drained, a wound culture and blood cultures were sent, and intravenous vancomycin was started. He told the emergency team that he injects drugs but did not say what or when.",
+      "The night nurse pages you at 7 a.m. because he keeps asking for something to calm him down and has said he may leave. He reports a stuffy nose and stomach cramps that began about an hour ago, with no vomiting or diarrhea so far. He drinks 2 or 3 beers on weekends, last 4 days ago. He takes no prescribed medicines. He lives with his older brother and sees his 6-year-old daughter every weekend."
+    ],
+    "exam": {
+      "general": "Sitting on the edge of the bed. Yawns once or twice while you talk. Able to sit still when asked.",
+      "heent": "Pupils 5 mm, slightly large for room light, equal and briskly reactive. Eyes moist; nose stuffy, no visible discharge.",
+      "cardio": "Regular rhythm, mildly fast. No murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft and nontender. Hyperactive bowel sounds.",
+      "skin": "Old and recent needle marks over both elbow creases and forearms. Dressing over the drained left forearm abscess; the surrounding redness is inside the pen line drawn last night. Skin warm, no sweating, no gooseflesh.",
+      "neuro": "Alert and oriented. No tremor. Normal reflexes, no clonus.",
+      "mental": "Says he feels anxious; calm and cooperative during the interview. Thought process logical. No hallucinations. Denies thoughts of suicide."
+    },
+    "vitals": {
+      "temp": 37.3,
+      "hr": 94,
+      "bp": "142/88",
+      "rr": 18,
+      "spo2": 98,
+      "weight": 72
+    },
+    "findings": [
+      "track-marks",
+      "forearm-bandage",
+      "iv-line",
+      "iv-bag"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "opioid-withdrawal",
+      "ask": "Which of the following is the most likely cause of his symptoms?",
+      "options": [
+        {
+          "text": "Alcohol withdrawal",
+          "why": "Alcohol withdrawal also causes anxiety, a fast pulse and high blood pressure, but it usually starts 6-24 hours after the last drink, not 4 days later, and he drinks lightly. It does not cause yawning, tearing, a runny nose or cramping diarrhea."
+        },
+        {
+          "text": "Sepsis from the forearm abscess",
+          "why": "His temperature is normal and the redness around the abscess is shrinking. Sepsis does not explain the yawning, stuffy nose, moist eyes and dilated pupils."
+        },
+        {
+          "text": "Opioid withdrawal",
+          "correct": true,
+          "why": "He injects drugs and has been in hospital without access to them overnight. Yawning, a stuffy nose, moist eyes, dilated pupils and stomach cramps, with anxiety, a fast pulse and raised blood pressure, are the early pattern of opioid withdrawal; sweating, gooseflesh, aches and diarrhea usually follow over the next hours. He is alert and oriented: withdrawal from opioids is very unpleasant but rarely causes confusion or seizures."
+        },
+        {
+          "text": "Sympathomimetic intoxication",
+          "why": "Cocaine or methamphetamine also cause dilated pupils, a fast pulse and high blood pressure, but they bring agitation, sweating and sometimes paranoia and fever, not yawning, a stuffy nose or cramping. Intoxication would fade after a night in hospital; his symptoms are building."
+        },
+        {
+          "text": "Anticholinergic toxicity",
+          "why": "Anticholinergic drugs dilate the pupils and speed the heart, but they dry the skin, eyes and mouth, slow the bowel and often cause delirium. His eyes are moist, his bowel sounds are hyperactive and his mind is clear."
+        }
+      ],
+      "keyPoint": "Opioid withdrawal: yawning, tearing, runny nose, dilated pupils, gooseflesh, cramps and diarrhea, with anxiety, a fast pulse and high blood pressure, in a fully oriented patient.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Day 1 7am",
+        "text": [
+          "When you ask him directly, he says he has injected fentanyl several times a day for about 3 years. His last injection was at 9 p.m. last night, about 10 hours ago. It started with oxycodone prescribed after he fell from a ladder at work 5 years ago; when the prescriptions stopped he bought pills, then heroin, and now he says nearly everything sold near him is fentanyl. He has tried to stop on his own twice and could not get through the withdrawal.",
+          "He says he wants to stop for good and asks to be started on buprenorphine right now, because a friend of his is on it.",
+          "You score his withdrawal with the Clinical Opiate Withdrawal Scale. The admission labs are back."
+        ],
+        "tests": [
+          {
+            "id": "cows",
+            "result": "Score 6 (mild withdrawal, 5-12). Pulse 94 (1), pupils slightly large for room light (1), stuffy nose and moist eyes (1), yawning once or twice (1), reported anxiety (1), stomach cramps without diarrhea (1). No sweating, restlessness, tremor, bone or joint aches, or gooseflesh yet."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "hgb": 14.6,
+              "hct": 44,
+              "plt": 268
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.0,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 96,
+              "ca": 9.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other",
+            "values": {
+              "crp": 6.8,
+              "etoh": "Not detected",
+              "uds": "Fentanyl: positive (separate fentanyl immunoassay). Opiates (morphine/codeine): negative. Methadone, buprenorphine, cocaine, amphetamines, benzodiazepines, cannabinoids: negative.",
+              "bcx": "Pending (drawn before antibiotics)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-induction-timing",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-withdrawal",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give buprenorphine-naloxone 4 mg/1 mg under the tongue now",
+          "harmful": true,
+          "why": "Buprenorphine is the right drug, but not yet. Only 10 hours after fentanyl, with mild withdrawal, his receptors are still largely occupied by fentanyl (which is stored in fat and released slowly). Buprenorphine would push it off and cause sudden, severe precipitated withdrawal, which often drives people to leave and use again."
+        },
+        {
+          "text": "Give oral naltrexone 50 mg now to block further cravings",
+          "harmful": true,
+          "why": "Naltrexone is a full opioid antagonist. Given to someone physically dependent on fentanyl, it causes severe precipitated withdrawal. It can only be started after 7-10 days or more without any opioid, which few people using fentanyl manage."
+        },
+        {
+          "text": "Give intravenous naloxone to confirm physical dependence",
+          "harmful": true,
+          "why": "A naloxone challenge would throw him into abrupt, severe withdrawal and gives no useful information: his history, urine screen and exam already show dependence. It is never needed before buprenorphine."
+        },
+        {
+          "text": "Give scheduled lorazepam as the only withdrawal treatment",
+          "why": "Benzodiazepines are the treatment for alcohol withdrawal, not opioid withdrawal. They do not relieve the cramps, diarrhea or craving, and combined with opioids they raise the risk of fatal breathing problems if he uses again."
+        },
+        {
+          "text": "Treat symptoms and recheck the COWS score in 2 to 4 hours",
+          "correct": true,
+          "why": "Give clonidine for the anxiety, sweating and racing pulse (an alpha-2 agonist that calms overactive noradrenergic neurons in the locus coeruleus), loperamide for diarrhea, ondansetron for nausea and acetaminophen or ibuprofen for aches. Then rescore. Start buprenorphine once withdrawal is clearly moderate (a COWS score of at least 8-12; with fentanyl many teams wait for 12 or more, often 12-24 hours after the last use). If waiting is not possible, a low-dose start that overlaps with full agonists is an alternative some hospitals use."
+        }
+      ],
+      "keyPoint": "Start standard buprenorphine only in objective, moderate withdrawal (COWS about 8-12 or more; later after fentanyl). Until then, treat symptoms with clonidine, loperamide, antiemetics and simple analgesics.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 1 eve",
+        "text": [
+          "He received clonidine 0.1 mg, loperamide, ondansetron and acetaminophen at 7 a.m. and agreed to wait. By 1 p.m., 16 hours after his last fentanyl, he is sweating, shifting in bed, rubbing his knees, and has diarrhea and gooseflesh on his arms. His COWS score is now 18.",
+          "At 1:15 p.m. he receives buprenorphine-naloxone 4 mg/1 mg under the tongue. An hour later his symptoms are clearly better and he gets a second 4 mg dose, then a third in the evening for craving, for a total of 12 mg on day 1. By 8 p.m. he is resting and asks for something to eat."
+        ],
+        "tests": [
+          {
+            "id": "cows",
+            "result": "1 p.m.: score 18 (moderate withdrawal, 13-24). Pulse 112 (2), sweating (1), restlessness (1), dilated pupils (2), bone and joint aches (2), runny nose and tearing (2), nausea and loose stools (2), tremor (1), yawning (1), anxiety (1), gooseflesh (3). 2:15 p.m.: score 8. 8 p.m.: score 2."
+          }
+        ],
+        "vitals": {
+          "temp": 37.0,
+          "hr": 82,
+          "bp": "128/80"
+        },
+        "exam": {
+          "general": "Resting comfortably. No yawning.",
+          "heent": "Pupils 4 mm and reactive. No nasal discharge or tearing.",
+          "skin": "No gooseflesh. Needle marks and forearm dressing unchanged."
+        },
+        "findings": [
+          "track-marks",
+          "forearm-bandage",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-partial-agonist",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "opioid-use-disorder",
+      "ask": "If his first buprenorphine dose had been given at 7 a.m., 10 hours after his last fentanyl, his withdrawal would most likely have become abruptly worse. Which of the following properties of buprenorphine best explains this?",
+      "options": [
+        {
+          "text": "High affinity but low intrinsic activity at the mu-opioid receptor",
+          "correct": true,
+          "why": "Buprenorphine is a partial mu agonist that binds more tightly than fentanyl, heroin or morphine. It displaces the full agonist but activates each receptor less, so total opioid effect suddenly drops: precipitated withdrawal. The same property gives it a ceiling on breathing suppression, which makes it safer than full agonists, and lets it block the effect of opioids used on top of it."
+        },
+        {
+          "text": "Full agonist activity at the kappa-opioid receptor",
+          "why": "Buprenorphine is an antagonist at kappa receptors, not an agonist. Kappa activity is not what causes precipitated withdrawal; withdrawal reflects a sudden fall in mu receptor activity."
+        },
+        {
+          "text": "Absorption of the naloxone in the tablet under the tongue",
+          "why": "Naloxone is barely absorbed under the tongue or by mouth; it is added only to discourage injecting the product. Buprenorphine alone precipitates withdrawal just as readily."
+        },
+        {
+          "text": "Rapid conversion to an inactive metabolite in the liver",
+          "why": "Buprenorphine has a long half-life (about 24-42 hours), which is why it can be taken once a day. Its main metabolite, norbuprenorphine, is active. Fast loss of the drug would cause slowly returning withdrawal, not an abrupt worsening."
+        },
+        {
+          "text": "Low affinity that lets fentanyl outcompete it at the receptor",
+          "why": "This is the reverse of the truth. Because buprenorphine binds more tightly than fentanyl, it wins the receptor; that is exactly what causes precipitated withdrawal and what blunts the effect of opioids used later."
+        }
+      ],
+      "keyPoint": "Buprenorphine is a high-affinity partial mu agonist: it displaces full agonists (precipitated withdrawal if given too early), has a ceiling on respiratory depression and blocks other opioids.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "On buprenorphine-naloxone 16 mg/4 mg once daily he slept through the night, his COWS score is 1 and he describes only mild craving. The microbiology results are back. He has no new murmur.",
+          "By the afternoon the forearm is more painful. There is a new tender, fluctuant swelling at the inner edge of the drained area, and the redness has spread past the pen line. Bedside ultrasound shows a 3 cm fluid collection lying deep, next to the flexor tendon sheath. Because of its depth and location, the surgeons plan a repeat drainage in the operating room tomorrow morning.",
+          "He asks whether he has to stop buprenorphine before the procedure and says he is afraid the pain will be unbearable."
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 98,
+          "bp": "126/78"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.6,
+              "hgb": 14.2,
+              "hct": 43,
+              "plt": 281
+            }
+          },
+          {
+            "title": "Microbiology",
+            "values": {
+              "wound-cx": "Staphylococcus aureus, methicillin-resistant (MRSA). Resistant to oxacillin and erythromycin; inducible clindamycin resistance (D-test positive). Susceptible to vancomycin, trimethoprim-sulfamethoxazole and doxycycline.",
+              "bcx": "No growth at 48 hours"
+            }
+          }
+        ],
+        "exam": {
+          "cardio": "Regular rhythm. No murmur.",
+          "skin": "Left forearm: new 3 cm tender, fluctuant swelling at the inner edge of the drained area; redness extends 2 cm past the pen line. Needle marks unchanged."
+        },
+        "findings": [
+          "track-marks",
+          "forearm-bandage",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-pain-on-buprenorphine",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "postoperative-pain-management",
+      "ask": "Which of the following is the most appropriate plan for his pain around the procedure?",
+      "options": [
+        {
+          "text": "Hold buprenorphine for 72 hours before the procedure",
+          "harmful": true,
+          "why": "This was older advice and is no longer recommended. Stopping would put him back into withdrawal with an untreated infection, delay the drainage, and remove his protection against relapse and overdose. Restarting later would need a new induction."
+        },
+        {
+          "text": "Replace buprenorphine with a hydromorphone pump until discharge",
+          "why": "Swapping his stable treatment for a full agonist pump undoes the induction he just completed, and at discharge he would have to go through withdrawal and induction again. Full agonists can be added on top of buprenorphine if needed; they should not replace it."
+        },
+        {
+          "text": "Continue buprenorphine alone and give no other pain medicine",
+          "why": "Buprenorphine relieves pain only for about 6-8 hours after a once-daily dose (the same is true of once-daily methadone), and opioid tolerance and opioid-induced hyperalgesia raise his analgesic needs. Leaving acute surgical pain undertreated raises the risk that he leaves early or uses."
+        },
+        {
+          "text": "Continue buprenorphine, split the dose, add nonopioid analgesics",
+          "correct": true,
+          "why": "Current guidance is to continue buprenorphine through surgery. Splitting the daily dose (for example every 8 hours) uses its pain-relieving effect, which is shorter than its effect on craving. Add scheduled acetaminophen and an NSAID, plus local or regional anesthesia. If pain is still severe, a high-affinity full agonist such as hydromorphone or fentanyl can be added at higher than usual doses with monitoring."
+        },
+        {
+          "text": "Replace buprenorphine with naltrexone after the procedure",
+          "harmful": true,
+          "why": "Naltrexone would precipitate withdrawal while buprenorphine is still on his receptors, and it blocks every opioid analgesic, leaving no option for severe pain. It is also the wrong time to stop an effective treatment."
+        }
+      ],
+      "keyPoint": "Acute or surgical pain on buprenorphine: keep it going, split the daily dose, use multimodal nonopioid analgesia and regional anesthesia, and add a full agonist on top if needed.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "The collection was drained in the operating room under a regional nerve block. His buprenorphine-naloxone was given as 8 mg/2 mg every 8 hours, with scheduled acetaminophen and ibuprofen. He needed two doses of intravenous hydromorphone on the first evening and none since. His pain is now 3/10, the fever has gone and the redness is receding.",
+          "With his consent, the screening tests for infections spread by shared needles were sent on admission. They are back."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "122/76"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.1,
+              "hgb": 14.0,
+              "hct": 42,
+              "plt": 292
+            }
+          },
+          {
+            "title": "Liver tests",
+            "values": {
+              "tp": 7.2,
+              "alb": 4.1,
+              "ast": 61,
+              "alt": 78,
+              "alp": 84,
+              "tbili": 0.6,
+              "dbili": 0.1
+            }
+          },
+          {
+            "title": "Infection screening",
+            "values": {
+              "hiv": "Nonreactive",
+              "hbsag": "Negative",
+              "anti-hbs": "Negative",
+              "anti-hbc": "Negative",
+              "hcv-ab": "Reactive",
+              "hav-igm": "Negative"
+            }
+          }
+        ],
+        "exam": {
+          "skin": "Left forearm: packed wound with clean edges; redness inside the pen line and fading. Needle marks unchanged."
+        },
+        "findings": [
+          "track-marks",
+          "forearm-bandage",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-hcv-confirm",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hepatitis-c",
+      "ask": "Which of the following is the most appropriate next step in evaluating his hepatitis C result?",
+      "options": [
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Biopsy is no longer needed to stage hepatitis C; scarring is estimated with blood-based scores (such as FIB-4) and elastography. And before staging, you first need to know whether he has an active infection at all."
+        },
+        {
+          "text": "Quantitative HCV RNA by PCR",
+          "correct": true,
+          "why": "A reactive antibody shows exposure but not whether the virus is still present: about a quarter of people clear it on their own, and some results are false positives. Detectable HCV RNA confirms current infection and gives a baseline viral load. Many labs now run it automatically on the same sample."
+        },
+        {
+          "text": "Repeat HCV antibody in 6 months",
+          "why": "The antibody stays positive for life after exposure, even after the virus is cleared or cured, so repeating it adds nothing. Waiting would also delay treatment."
+        },
+        {
+          "text": "HCV genotype testing",
+          "why": "Genotype only matters once infection is confirmed, and with pangenotypic regimens it is often not needed before treatment. It is not the next step after a positive antibody."
+        },
+        {
+          "text": "Recombinant immunoblot assay",
+          "why": "The immunoblot was once used to confirm a positive antibody but is no longer available. Even when it was, it showed only exposure, not current infection."
+        }
+      ],
+      "keyPoint": "Positive HCV antibody: order HCV RNA. Detectable RNA means current infection; antibody without RNA means a cleared past infection (or a false positive).",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 5",
+        "text": [
+          "HCV RNA is detectable, so he has a current hepatitis C infection. Current drug use is not a reason to delay treatment: an 8-12 week course of an all-oral, pangenotypic regimen cures more than 95% of people. The team arranges treatment through the same clinic that will prescribe his buprenorphine.",
+          "His hepatitis B tests show he has never been infected or vaccinated, so he receives the first dose of hepatitis B vaccine, and hepatitis A vaccine is offered as well. HIV pre-exposure prophylaxis is discussed. The forearm is healing, and intravenous vancomycin will be changed to an oral antibiotic for discharge tomorrow. He is back on buprenorphine-naloxone 16 mg/4 mg once daily."
+        ],
+        "labs": [
+          {
+            "title": "Hepatitis C RNA",
+            "values": {
+              "hcv-rna": "Detected: 2,350,000 IU/mL"
+            }
+          }
+        ],
+        "findings": [
+          "track-marks",
+          "forearm-bandage",
+          "iv-line",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-discharge-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-use-disorder",
+      "ask": "Which of the following is the most appropriate discharge plan for his opioid use disorder?",
+      "options": [
+        {
+          "text": "Taper buprenorphine off before discharge so he leaves opioid-free",
+          "harmful": true,
+          "why": "Stopping removes the treatment that halves the risk of death in opioid use disorder. After even a few days off opioids his tolerance falls, so a usual dose of fentanyl could kill him. The weeks after leaving hospital are a time of very high overdose risk."
+        },
+        {
+          "text": "Switch to take-home methadone prescribed through his pharmacy",
+          "why": "In the US, methadone for opioid use disorder can be dispensed only by a certified opioid treatment program, usually with daily observed doses at first; it cannot be sent to a regular pharmacy for this purpose. He is also doing well on buprenorphine, so there is no reason to switch."
+        },
+        {
+          "text": "Continue buprenorphine with a bridge prescription and a naloxone kit",
+          "correct": true,
+          "why": "Keep the dose that works, prescribe enough to reach a follow-up visit within a few days (any clinician with a standard DEA registration can now prescribe it), and hand him naloxone, teaching him and his brother how to use it. Add harm reduction: never use alone, fentanyl test strips, sterile equipment from a syringe services program, and wound care."
+        },
+        {
+          "text": "Continue buprenorphine but hold naloxone unless he relapses",
+          "why": "Naloxone should be given to everyone with opioid use disorder, before any relapse. The person who uses it is usually a family member or friend, and an overdose leaves no time to fill a prescription."
+        },
+        {
+          "text": "Refer him to a 12-step group in place of any medication",
+          "why": "Mutual-help groups can support recovery but are an addition to medication, not a substitute. Stopping buprenorphine for a group alone greatly raises his risk of relapse and death."
+        }
+      ],
+      "keyPoint": "At discharge, continue buprenorphine with a bridge prescription and early follow-up, give naloxone to every patient with opioid use disorder, and teach harm reduction. Never taper medication just because the patient is leaving hospital.",
+      "reveal": {
+        "time": "Day 6",
+        "at": "Discharge",
+        "text": [
+          "Mr. Brandt goes home with his brother on day 6. He has a 7-day supply of buprenorphine-naloxone 16 mg/4 mg once daily and an appointment at an outpatient addiction clinic in 4 days, where his hepatitis C treatment and hepatitis B vaccine series will continue. He also has an oral antibiotic for the forearm and a wound check with the surgeons.",
+          "His brother was shown how to give nasal naloxone, and the kit goes home in Kyle's bag. A peer recovery coach gave him fentanyl test strips and the address of the local syringe services program. He says he wants to be able to keep his weekends with his daughter."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "120/76"
+        },
+        "exam": {
+          "skin": "Left forearm wound granulating, no surrounding redness. Needle marks unchanged."
+        },
+        "findings": [
+          "track-marks",
+          "forearm-bandage"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Brandt to Dr. Hale: a roofer who injects fentanyl, admitted for an MRSA forearm abscess, who developed opioid withdrawal on the ward, the wait for moderate withdrawal before buprenorphine, pain control around the repeat drainage, his new hepatitis C diagnosis and the discharge plan.",
+    "questions": [
+      {
+        "id": "p1-overdose",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "opioid-overdose",
+        "lead": "The risk you were protecting him from is overdose.",
+        "ask": "Suppose that 2 months later he stopped buprenorphine and his brother found him on the bathroom floor. Paramedics find him unresponsive with a weak pulse of 54/min, 4 shallow breaths per minute, blue lips and pupils 1 mm wide. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Activated charcoal through a nasogastric tube",
+            "why": "Charcoal does nothing for injected drugs, and giving it to someone who cannot protect his airway risks aspiration. The problem that will kill him is the lack of breathing."
+          },
+          {
+            "text": "Bag-mask ventilation and naloxone",
+            "correct": true,
+            "why": "Coma, very slow breathing and pinpoint pupils are the opioid overdose triad. Breathe for him with a bag and mask and give naloxone (intranasal, or small intravenous doses repeated until breathing is adequate). The goal is enough breathing, not full wakefulness, which avoids severe precipitated withdrawal. Fentanyl may need repeated doses, and he must be watched for at least several hours because naloxone wears off in 30-90 minutes, sooner than many opioids."
+          },
+          {
+            "text": "Intravenous flumazenil",
+            "why": "Flumazenil reverses benzodiazepines, not opioids, and can trigger seizures in people who use benzodiazepines regularly or have taken stimulants. Nothing points to a benzodiazepine overdose here."
+          },
+          {
+            "text": "Immediate endotracheal intubation",
+            "why": "Intubation is needed only if breathing does not return after naloxone and bag-mask ventilation. Naloxone usually restores breathing within minutes, so it comes first."
+          },
+          {
+            "text": "Intravenous physostigmine",
+            "why": "Physostigmine reverses anticholinergic poisoning, which causes large pupils, dry skin and agitation. It has no effect on opioids and can slow the heart further."
+          }
+        ],
+        "keyPoint": "Opioid overdose: coma, slow breathing and pinpoint pupils. Support breathing and give naloxone, titrated to breathing; observe because naloxone wears off before many opioids do."
+      },
+      {
+        "id": "p2-methadone-ecg",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "torsades-de-pointes",
+        "lead": "Some patients do better on methadone. Let's compare.",
+        "ask": "If he later chose to switch from buprenorphine to methadone, which of the following should be checked before starting it, and why?",
+        "options": [
+          {
+            "text": "Liver tests, because methadone is directly toxic to the liver",
+            "why": "Methadone is broken down by the liver but is not a significant liver toxin. His hepatitis C is followed for its own sake; it is not the main safety check for methadone."
+          },
+          {
+            "text": "Serum creatinine, because methadone is cleared only by the kidneys",
+            "why": "Methadone is cleared mainly by liver enzymes (CYP3A4 and CYP2B6), which is why many drugs interact with it. Kidney function is not the key pre-treatment check."
+          },
+          {
+            "text": "Urine drug screen, because methadone requires abstinence first",
+            "why": "A drug screen is part of starting any treatment, but methadone does not require abstinence first. Like buprenorphine, it is started while the person is still dependent; only naltrexone needs 7-10 or more opioid-free days."
+          },
+          {
+            "text": "Serum testosterone, because methadone lowers it",
+            "why": "Long-term opioids, methadone included, can lower testosterone, and this is checked if symptoms appear (low libido, fatigue). It is not a safety test required before the first dose."
+          },
+          {
+            "text": "An ECG, because methadone can prolong the QT interval",
+            "correct": true,
+            "why": "Methadone is a long-acting full mu agonist that also blocks cardiac potassium channels, so it prolongs the QT interval and can cause torsades de pointes, especially at high doses or with other QT-prolonging drugs. Get an ECG before starting, again within about 30 days and when the dose goes above 100 mg/day, and yearly; avoid or reconsider methadone if the QTc is above 500 ms. Buprenorphine has much less effect on the QT interval. Methadone's long, variable half-life also means doses are raised slowly, because it accumulates over days."
+          }
+        ],
+        "keyPoint": "Methadone: long-acting full mu agonist given through opioid treatment programs; it prolongs the QT interval (ECG before and during treatment) and accumulates slowly. Naltrexone needs 7-10 or more opioid-free days first."
+      },
+      {
+        "id": "p3-mrsa-oral",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "skin-abscess",
+        "lead": "Last one: the antibiotic he went home on.",
+        "ask": "His wound grew MRSA with a positive D-test. Vancomycin is being stopped before discharge. Which of the following oral antibiotics is most appropriate to finish his treatment?",
+        "options": [
+          {
+            "text": "Trimethoprim-sulfamethoxazole",
+            "correct": true,
+            "why": "His MRSA is susceptible to it, it is well absorbed by mouth and it is a first-line oral choice for MRSA skin infections (doxycycline is the other). For any skin abscess, drainage is the main treatment; antibiotics are added when there is surrounding cellulitis, fever, a large or recurrent abscess, or an immune problem."
+          },
+          {
+            "text": "Cephalexin",
+            "why": "Cephalexin covers streptococci and methicillin-sensitive staph but not MRSA. MRSA's altered penicillin-binding protein (PBP2a, from the mecA gene) resists almost all beta-lactams."
+          },
+          {
+            "text": "Amoxicillin-clavulanate",
+            "why": "Clavulanate blocks beta-lactamases, but MRSA's resistance comes from an altered penicillin-binding protein, which clavulanate does not affect."
+          },
+          {
+            "text": "Clindamycin",
+            "why": "A positive D-test means the strain carries inducible resistance: it looks sensitive to clindamycin in the lab but can switch on resistance during treatment. Clindamycin should not be used for this isolate."
+          },
+          {
+            "text": "Dicloxacillin",
+            "why": "Dicloxacillin is a penicillinase-resistant penicillin that treats methicillin-sensitive staph. Oxacillin resistance on his culture means dicloxacillin will not work either."
+          }
+        ],
+        "keyPoint": "MRSA skin infection: drain the abscess; oral options are trimethoprim-sulfamethoxazole or doxycycline (clindamycin only if the D-test is negative). Beta-lactams, including with clavulanate, do not cover MRSA."
+      }
+    ]
+  }
+}

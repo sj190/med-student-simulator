@@ -520,6 +520,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   paintArmFindings(p, t, f);
   if (f.has('forearm-bandage')) paintForearmBandage(p);
   if (f.has('cast-arm')) paintCast(p, limpArm(f, 60) ? 62 : 58);
+  // arm-sling-right/-left: a navy fabric pouch cradling the forearm, strap across the chest to the other shoulder
+  for (const [id, x, strapTo] of [['arm-sling-right', 26, 54], ['arm-sling-left', 59, 38]] as [string, number, number][]) {
+    if (!f.has(id)) continue;
+    const sling = '#3d5a80';
+    rect(x, 48, 7, 9, sling);
+    rect(x, 56, 7, 1, shade(sling, -0.25));
+    rect(x === 26 ? x + 6 : x, 48, 1, 9, shade(sling, -0.25));
+    p.line([[x === 26 ? x + 6 : x, 48], [strapTo, 35]], shade(sling, 0.15));
+  }
   if (f.has('iv-line') || f.has('iv-bag') || f.has('insulin-drip')) {
     rect(60, 49, 5, 4, '#e9f1f5'); // clear dressing
     rect(61, 50, 3, 2, WHITE);
