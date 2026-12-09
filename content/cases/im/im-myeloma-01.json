@@ -1,0 +1,754 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-myeloma-01",
+  "status": "draft",
+  "title": "Multiple myeloma presenting with hypercalcemia and kidney injury",
+  "rotation": "im",
+  "guideline": "Endocrine Society guideline on treatment of hypercalcemia of malignancy in adults (2023); IMWG diagnostic criteria for multiple myeloma (2014) and IMWG bone disease recommendations (2021)",
+  "topics": [
+    {
+      "topicId": "hypercalcemia-of-malignancy",
+      "name": "Severe symptomatic hypercalcemia: saline first, then calcitonin plus zoledronic acid or denosumab; loop diuretics only for volume overload",
+      "level": "step2"
+    },
+    {
+      "topicId": "bisphosphonates",
+      "name": "Zoledronic acid: osteoclast inhibitor, slow onset, cleared by the kidney (check creatinine, infuse over at least 15 minutes, avoid below a clearance of 30); calcitonin tachyphylaxis",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-myeloma",
+      "name": "CRAB features, protein gap, rouleaux, low anion gap; PTH-independent hypercalcemia",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-myeloma",
+      "name": "Work-up: SPEP with immunofixation and free light chains, bone marrow biopsy, low-dose whole-body CT (bone scan misses lytic lesions)",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-myeloma",
+      "name": "Bone disease mechanism: RANKL, IL-6 and MIP-1 alpha activate osteoclasts while osteoblasts are suppressed (normal alkaline phosphatase)",
+      "level": "step1"
+    },
+    {
+      "topicId": "multiple-myeloma",
+      "name": "Light-chain (Bence Jones) cast nephropathy; dipstick misses light chains; avoid NSAIDs, IV contrast and dehydration",
+      "level": "step2"
+    },
+    {
+      "topicId": "nsaid-induced-kidney-injury",
+      "name": "Stop NSAIDs in kidney injury and in myeloma",
+      "level": "step2"
+    },
+    {
+      "topicId": "monoclonal-gammopathy-of-undetermined-significance",
+      "name": "MGUS vs smoldering myeloma vs multiple myeloma",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Lab pattern of primary hyperparathyroidism compared with PTH-independent hypercalcemia, FHH and secondary hyperparathyroidism",
+      "level": "step1"
+    },
+    {
+      "topicId": "amyloidosis",
+      "name": "AL amyloidosis: light-chain amyloid, nephrotic syndrome, Congo red apple-green birefringence",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Clarence Booker",
+    "age": 67,
+    "sex": "M",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "buzz",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My daughter says I'm not making sense. I just feel worn out, and my back won't let up.",
+    "afterEncounter": "My head is a lot clearer now. Thank you for explaining what all these tests mean."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 67-year-old retired mail carrier is brought to the emergency department by his daughter. For the past 2 days he has been confused: he called her twice the same morning with no memory of the first call, and he could not work the radio in the church van he drives on weekends.",
+      "Over the past 3 months he has had a dull ache in his lower back that he blamed on carrying boxes at the church food pantry. He has been taking ibuprofen 600 mg three times a day for 6 weeks. He has also felt tired, thirsty and has been urinating more, has not had a bowel movement in 5 days, and has lost 4 kg without trying. He was treated for pneumonia at an urgent care clinic in February.",
+      "He takes hydrochlorothiazide and amlodipine for high blood pressure. He has never smoked and drinks rarely. A creatinine checked a year ago was 1.0 mg/dL. The emergency physician sent blood work on arrival."
+    ],
+    "exam": {
+      "general": "Drowsy but rousable. Oriented to person and place, not to date. Inattentive. Pale.",
+      "heent": "Dry mucous membranes. Pale conjunctivae.",
+      "cardio": "Tachycardic, regular rhythm, no murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, mildly distended, hypoactive bowel sounds, not tender. No liver or spleen enlargement.",
+      "msk": "Tenderness to palpation over the second lumbar spinous process. No step-off.",
+      "neuro": "Strength full in all limbs. Reflexes 1+ and symmetric. Sensation normal, including the perineum. No bladder or bowel incontinence.",
+      "lymph": "No enlarged lymph nodes."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 102,
+      "bp": "106/64",
+      "rr": 16,
+      "spo2": 97,
+      "weight": 76
+    },
+    "labs": [
+      {
+        "title": "Comprehensive metabolic panel",
+        "values": {
+          "na": 136,
+          "k": 4.4,
+          "cl": 109,
+          "hco3": 24,
+          "bun": 42,
+          "cr": 2.4,
+          "glu": 108,
+          "ca": 14.2,
+          "tp": 9.8,
+          "alb": 3.9,
+          "ast": 24,
+          "alt": 19,
+          "alp": 88,
+          "tbili": 0.6
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Other chemistry",
+        "values": {
+          "phos": 4.3,
+          "mg": 2.1
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 5,
+          "hgb": 9.2,
+          "hct": 27,
+          "mcv": 91,
+          "plt": 174
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus tachycardia, rate 102. Short QT interval (QTc 350 ms). No ST-segment or T-wave changes."
+      }
+    ],
+    "findings": [
+      "drowsy",
+      "pallor",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypercalcemia-of-malignancy",
+      "ask": "Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "text": "Intravenous furosemide to increase calcium excretion",
+          "harmful": true,
+          "why": "He is already volume depleted from the calcium-driven diuresis. A loop diuretic now would worsen the dehydration and the kidney injury, and the kidneys would hold on to more calcium, not less. Loop diuretics are used only after the volume is restored, and only if fluid overload develops."
+        },
+        {
+          "text": "IV 0.9% saline bolus, then an infusion",
+          "correct": true,
+          "why": "A calcium of 14.2 mg/dL with confusion is severe, symptomatic hypercalcemia. High calcium blocks the kidney's response to ADH, so he has been losing water, and the lower filtration then lets calcium accumulate further. Isotonic saline refills the circulation, raises filtration and increases calcium excretion. Give it quickly at first, then adjust to a urine output of about 100-150 mL/hour while watching the lungs for fluid overload."
+        },
+        {
+          "text": "Intravenous zoledronic acid as the only treatment",
+          "why": "Bisphosphonates are an important part of treatment, but they take 2-4 days to lower calcium, and they are cleared by the kidneys, which are underperfused right now. They are added to fluids, not given in place of them."
+        },
+        {
+          "text": "Intravenous potassium phosphate to bind calcium",
+          "harmful": true,
+          "why": "Phosphate lowers calcium by precipitating it as calcium phosphate in tissues, including the kidneys, blood vessels and heart. With a normal phosphate and kidney injury, this would cause harm. It is not used to treat hypercalcemia."
+        },
+        {
+          "text": "Urgent hemodialysis with a low-calcium bath",
+          "why": "Dialysis is reserved for extreme calcium levels (about 18 mg/dL or higher) with neurologic symptoms, or for patients whose kidney or heart failure keeps them from receiving saline. He can take fluids."
+        }
+      ],
+      "keyPoint": "Severe or symptomatic hypercalcemia: start with IV isotonic saline. Also stop drugs that raise calcium or reduce its excretion (thiazides, calcium and vitamin D supplements) and nephrotoxins such as NSAIDs.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 3",
+        "text": [
+          "Two liters of 0.9% saline have run in, and an infusion continues at 200 mL per hour. His hydrochlorothiazide and ibuprofen have been stopped. He is making urine and is a little more awake, but still slow to answer. His lungs are clear and there is no leg swelling.",
+          "The repeat calcium is still high. The admitting resident asks what should be added to the fluids."
+        ],
+        "vitals": {
+          "hr": 90,
+          "bp": "122/72"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 110,
+              "hco3": 24,
+              "bun": 38,
+              "cr": 2.2,
+              "glu": 101,
+              "ca": 13.4
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "exam": {
+          "heent": "Mucous membranes slightly moist. Pale conjunctivae."
+        },
+        "findings": [
+          "drowsy",
+          "pallor",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-add-calcitonin-bisphosphonate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypercalcemia-of-malignancy",
+      "ask": "Which of the following is the most appropriate addition to his treatment?",
+      "options": [
+        {
+          "text": "Furosemide every 6 hours alongside the saline",
+          "why": "Routine loop diuretics are no longer recommended: they add little calcium loss and risk renewed volume depletion and low potassium. They are kept for patients who become fluid overloaded during saline treatment, which he has not."
+        },
+        {
+          "text": "Oral alendronate once a week",
+          "why": "Oral bisphosphonates are poorly absorbed and act far too slowly for a calcium of 13.4 with confusion. They are drugs for osteoporosis, not for hypercalcemic emergencies."
+        },
+        {
+          "text": "Oral cinacalcet twice a day",
+          "why": "Cinacalcet makes the parathyroid calcium-sensing receptor more sensitive, so it lowers calcium only by lowering PTH. It is used for parathyroid carcinoma and secondary hyperparathyroidism, not for severe hypercalcemia in a patient whose calcium is likely driven by bone destruction."
+        },
+        {
+          "text": "Calcitonin now, plus zoledronic acid or denosumab",
+          "correct": true,
+          "why": "Calcitonin inhibits osteoclasts and increases kidney calcium excretion within hours, but the receptors downregulate after about 48 hours (tachyphylaxis), so it serves as a bridge. Zoledronic acid (or denosumab) gives the lasting effect, starting in 2-4 days. Zoledronic acid is cleared by the kidneys and can injure them: check creatinine before each dose and infuse it over at least 15 minutes. Many clinicians use the lower, kidney-adjusted myeloma dose when the kidneys are injured, and it is avoided when creatinine clearance is under 30 mL/min. There, denosumab, which is not cleared by the kidneys, is used instead, with monitoring for low calcium later."
+        },
+        {
+          "text": "Calcitonin injections alone for the next 2 weeks",
+          "why": "Calcitonin works fast but loses its effect within about 2 days as its receptors downregulate. Used alone, the calcium would rise again. It must be paired with a longer-acting drug."
+        }
+      ],
+      "keyPoint": "After saline: calcitonin for a fast effect (lasts about 48 hours) plus zoledronic acid or denosumab for a lasting effect (2-4 days to work). Zoledronic acid: check creatinine, infuse over at least 15 minutes, avoid below a creatinine clearance of 30 (use denosumab).",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 2",
+        "text": [
+          "He received calcitonin every 12 hours overnight. The pharmacist estimated his creatinine clearance at about 35 mL/min, so zoledronic acid was given at the myeloma dose for his clearance (3 mg) and infused over 30 minutes. Saline continues.",
+          "He is now oriented to date and place, though still tired. He asks what caused this. The tests sent from the emergency department are back."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "128/76"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.9,
+              "cl": 111,
+              "hco3": 24,
+              "bun": 34,
+              "cr": 2.3,
+              "glu": 98,
+              "ca": 11.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Calcium work-up",
+            "values": {
+              "pth": 7,
+              "pthrp": 0.4,
+              "vitd": 32,
+              "phos": 4
+            }
+          },
+          {
+            "title": "Hematology",
+            "values": {
+              "smear": "Normocytic red cells stacked in long rouleaux. White cells and platelets normal in number and appearance.",
+              "esr": 104
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-sg": 1.01,
+              "ua-protein": "Trace",
+              "ua-blood": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Few granular casts",
+              "upcr": 2.4,
+              "uacr": 90
+            }
+          }
+        ],
+        "exam": {
+          "general": "Awake, oriented to person, place and date. Tired. Pale.",
+          "neuro": "Attentive. Strength full. Reflexes 2+ and symmetric."
+        },
+        "findings": [
+          "pallor",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-cause-of-calcium",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "multiple-myeloma",
+      "ask": "Which of the following is the most likely cause of his hypercalcemia?",
+      "options": [
+        {
+          "text": "Primary hyperparathyroidism",
+          "why": "In primary hyperparathyroidism the PTH is high or inappropriately normal and phosphate is low. His PTH of 7 pg/mL is suppressed, which is the normal response of healthy parathyroid glands to high calcium, so the calcium is coming from somewhere else."
+        },
+        {
+          "text": "Thiazide-induced hypercalcemia",
+          "why": "Thiazides lower urine calcium and can raise serum calcium a little, usually under 11 mg/dL, often by unmasking hyperparathyroidism. They do not produce a calcium of 14, anemia, a protein gap or rouleaux."
+        },
+        {
+          "text": "Squamous cell carcinoma secreting PTH-related peptide",
+          "why": "Humoral hypercalcemia of malignancy suppresses PTH too, but the PTH-related peptide would be high, and phosphate is usually low. His PTH-related peptide is normal, he has never smoked, and this would not explain the protein gap."
+        },
+        {
+          "text": "Granulomatous disease producing calcitriol",
+          "why": "Sarcoidosis, tuberculosis and some lymphomas make 1,25-dihydroxyvitamin D, which raises gut calcium absorption. Nothing in his history points to a granulomatous disease, and it would not explain the high globulins, rouleaux and low anion gap."
+        },
+        {
+          "text": "Multiple myeloma",
+          "correct": true,
+          "why": "PTH-independent hypercalcemia (PTH suppressed, PTH-related peptide normal) in an older adult with back pain, a normocytic anemia, kidney injury and a recent pneumonia is myeloma until proven otherwise: the CRAB features (calcium, renal, anemia, bone). His total protein of 9.8 with an albumin of 3.9 leaves a globulin gap of about 6 g/dL (over 4 is suspicious). Excess immunoglobulin coats red cells and makes them stack (rouleaux) and raises the ESR. His anion gap is low for two reasons: monoclonal IgG is positively charged and holds extra chloride in the blood, and the high calcium itself is an unmeasured cation. The gap widens as the calcium and then the IgG fall. The trace dipstick protein beside a urine protein-to-creatinine ratio of 2.4 means most of the urine protein is not albumin: likely light chains."
+        }
+      ],
+      "keyPoint": "High calcium with suppressed PTH means a PTH-independent cause. Add anemia, kidney injury, back pain, a protein gap, rouleaux or a low anion gap, and think multiple myeloma.",
+      "reveal": {
+        "text": [
+          "The resident agrees that myeloma is the leading diagnosis and asks what test to send next."
+        ]
+      }
+    },
+    {
+      "id": "q4-initial-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "multiple-myeloma",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Serum protein electrophoresis, immunofixation and free light chains",
+          "correct": true,
+          "why": "Electrophoresis shows whether there is a monoclonal spike and how large it is, immunofixation identifies its heavy and light chain type, and the serum free light chain assay picks up light-chain-only disease that electrophoresis can miss. Together they find a monoclonal protein in nearly all patients with myeloma. Urine electrophoresis with immunofixation is usually sent at the same time."
+        },
+        {
+          "text": "Quantitative serum IgG, IgA and IgM levels only",
+          "why": "Immunoglobulin levels show which classes are high or low, but they cannot show whether a protein is monoclonal. They support the work-up but do not replace electrophoresis and immunofixation."
+        },
+        {
+          "text": "Technetium-99m bone scan of the whole skeleton",
+          "why": "A bone scan detects osteoblast activity. Myeloma lesions are purely lytic with little new bone formation (which is also why his alkaline phosphatase is normal), so a bone scan often looks normal. It also cannot find a monoclonal protein."
+        },
+        {
+          "text": "Percutaneous kidney biopsy",
+          "why": "A kidney biopsy is considered when the cause of kidney injury remains unclear. Here, blood and urine tests can make the diagnosis without the bleeding risk of a biopsy."
+        },
+        {
+          "text": "CT of the chest, abdomen and pelvis with IV contrast",
+          "harmful": true,
+          "why": "IV contrast in a patient with kidney injury and likely free light chains in the urine can worsen the kidney damage. Imaging for myeloma bone disease is done without contrast (low-dose whole-body CT), and imaging cannot detect a monoclonal protein."
+        }
+      ],
+      "keyPoint": "Suspected myeloma: serum protein electrophoresis with immunofixation plus serum free light chains (and urine electrophoresis with immunofixation).",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2",
+        "text": [
+          "The protein studies are back. Calcitonin continues for one more day, and his calcium keeps falling."
+        ],
+        "labs": [
+          {
+            "title": "Protein studies",
+            "values": {
+              "spep": "Monoclonal spike of 4.1 g/dL in the gamma region. Immunofixation: IgG kappa.",
+              "flc": "Free kappa 1,240 mg/L, free lambda 8.2 mg/L, ratio 151 (normal 0.26-1.65)",
+              "immunoglobulins": "IgG 4,700 mg/dL (high). IgA 40 mg/dL and IgM 20 mg/dL (both low)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-confirm-diagnosis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "multiple-myeloma",
+      "ask": "Which of the following is the most appropriate next step to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Low-dose whole-body CT without contrast",
+          "why": "This is the preferred imaging to look for lytic lesions and is part of the work-up, but imaging cannot show clonal plasma cells. A diagnosis of myeloma still needs a marrow (or tissue) biopsy."
+        },
+        {
+          "text": "Repeat protein electrophoresis in 3 months",
+          "why": "Watching and repeating is the plan for MGUS. He already has end-organ damage (high calcium, kidney injury, anemia), so waiting would delay needed treatment."
+        },
+        {
+          "text": "Bone marrow aspirate and biopsy",
+          "correct": true,
+          "why": "Myeloma is diagnosed by clonal plasma cells making up at least 10% of the marrow (or a biopsy-proven plasmacytoma) plus a myeloma-defining event: CRAB features, 60% or more marrow plasma cells, a free light chain ratio of 100 or more (with the involved light chain at 100 mg/L or more), or more than one focal lesion on MRI. The marrow also gives cytogenetics and FISH, which set his risk and guide treatment."
+        },
+        {
+          "text": "Abdominal fat pad aspirate with Congo red stain",
+          "why": "This looks for AL amyloidosis, which can accompany myeloma and is suspected with nephrotic-range albuminuria, heart failure, neuropathy or a large tongue. His urine protein is mostly light chains, not albumin, and the fat pad cannot confirm myeloma."
+        },
+        {
+          "text": "Flow cytometry of peripheral blood",
+          "why": "Circulating plasma cells can be counted in blood, but they are few in most patients, and blood flow cytometry does not measure the marrow plasma cell percentage that defines the disease."
+        }
+      ],
+      "keyPoint": "Myeloma is confirmed by bone marrow biopsy: clonal plasma cells of 10% or more (or a plasmacytoma) plus CRAB or another myeloma-defining event.",
+      "reveal": {
+        "time": "The next day",
+        "at": "Day 3",
+        "text": [
+          "A bone marrow biopsy was done from the back of the pelvis. Because myeloma lesions destroy bone without new bone formation, the team chose low-dose whole-body CT, which finds more lesions than plain-film skeletal surveys, rather than a bone scan. His legs are strong and his sensation is normal, so an urgent spine MRI for cord compression is not needed."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4,
+              "cl": 110,
+              "hco3": 25,
+              "bun": 31,
+              "cr": 2.3,
+              "glu": 95,
+              "ca": 10.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 4.8,
+              "hgb": 8.9,
+              "hct": 26,
+              "mcv": 91,
+              "plt": 168
+            }
+          },
+          {
+            "title": "24-hour urine",
+            "values": {
+              "upep": "Free kappa light chains (Bence Jones protein), 1.9 g per 24 hours"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bone-marrow",
+            "result": "Hypercellular marrow. Plasma cells 42% of nucleated cells, in sheets, CD138 positive and kappa-restricted (monoclonal). Cytogenetics and FISH pending."
+          },
+          {
+            "id": "ct-wb-lowdose",
+            "result": "Multiple punched-out lytic lesions in the skull, ribs, pelvis and both humeri. Compression fracture of L2 with about 30% loss of height and no bone pushed into the spinal canal. No soft-tissue mass in the canal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-bone-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "multiple-myeloma",
+      "ask": "His bone lesions are purely lytic, and his alkaline phosphatase is normal. Which of the following best explains his bone disease?",
+      "options": [
+        {
+          "text": "Tumor secretion of PTH-related peptide into the blood",
+          "why": "This is how squamous cell and some other solid tumors raise calcium. Myeloma acts locally in the marrow rather than through a circulating hormone, and his PTH-related peptide is normal."
+        },
+        {
+          "text": "More RANKL signaling with suppressed osteoblast activity",
+          "correct": true,
+          "why": "Myeloma cells and the marrow stroma around them raise RANKL and lower its decoy receptor osteoprotegerin, and release IL-6 and MIP-1 alpha, so osteoclasts multiply and resorb bone. IL-6, made mainly by the stroma, is also the key growth factor for myeloma cells. At the same time, myeloma cells release Wnt inhibitors (DKK1, sclerostin) that silence osteoblasts. Bone is destroyed and not rebuilt, so the lesions are punched-out, alkaline phosphatase stays normal and bone scans miss them. Denosumab (anti-RANKL) and bisphosphonates target this pathway."
+        },
+        {
+          "text": "Increased kidney 1-alpha-hydroxylase producing calcitriol",
+          "why": "PTH and granulomatous macrophages raise calcitriol. His PTH is suppressed and his kidneys are injured, so calcitriol is not the driver of his calcium or his bone lesions."
+        },
+        {
+          "text": "Osteoblastic metastases stimulated by endothelin-1",
+          "why": "This describes sclerotic bone metastases, as from prostate cancer, which raise alkaline phosphatase and light up on bone scan. His lesions are lytic and his alkaline phosphatase is normal."
+        },
+        {
+          "text": "Defective mineralization of new bone matrix",
+          "why": "Osteomalacia from vitamin D deficiency gives soft, poorly mineralized bone with low or normal calcium and a high alkaline phosphatase. His vitamin D is normal and his calcium is high."
+        }
+      ],
+      "keyPoint": "Myeloma bone disease: RANKL, IL-6 and MIP-1 alpha drive osteoclasts while DKK1 and sclerostin block osteoblasts, giving lytic lesions with a normal alkaline phosphatase and a negative bone scan.",
+      "reveal": {
+        "time": "The next day",
+        "at": "Day 4",
+        "text": [
+          "His calcium is now normal and his thinking is back to his usual. He is eating and drinking, his mucous membranes are moist, he has no change in blood pressure on standing, and his urine output is about 2.5 L a day. Overnight his back pain flared, and the cross-cover physician held off on ibuprofen.",
+          "His creatinine, however, has not come down. A renal ultrasound and a repeat urine sample were done."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "132/78"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4,
+              "cl": 110,
+              "hco3": 25,
+              "bun": 30,
+              "cr": 2.3,
+              "glu": 96,
+              "ca": 9.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-protein": "Trace",
+              "ua-blood": "Negative",
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Several dense, waxy-appearing granular casts; no red or white cell casts",
+              "upcr": 2.5,
+              "uacr": 95
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-renal",
+            "result": "Both kidneys normal in size (11.2 and 11.0 cm) with mildly increased echogenicity. No hydronephrosis, stones or masses."
+          }
+        ],
+        "exam": {
+          "general": "Alert, oriented, conversing normally. Pale.",
+          "heent": "Moist mucous membranes. Pale conjunctivae."
+        },
+        "findings": [
+          "pallor",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-kidney-injury",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "multiple-myeloma",
+      "ask": "Which of the following best explains why his kidney function has not recovered?",
+      "options": [
+        {
+          "text": "Prerenal azotemia from ongoing volume depletion",
+          "why": "He has received several liters of saline, his mucous membranes are moist, he has no orthostatic changes, his urine output is high and his BUN-to-creatinine ratio is about 13. A prerenal injury would have improved by now."
+        },
+        {
+          "text": "Renal vasoconstriction caused by high calcium",
+          "why": "High calcium does constrict kidney vessels and cause a water diuresis, and it contributed on arrival. His calcium has been normal for a day, yet his creatinine has not moved, so something else is damaging the kidneys."
+        },
+        {
+          "text": "AL amyloid deposits in the glomeruli",
+          "why": "Amyloid in the glomeruli leaks albumin, giving nephrotic syndrome with a strongly positive dipstick and a high albumin-to-creatinine ratio. His urine protein is mostly not albumin."
+        },
+        {
+          "text": "Acute interstitial nephritis from ibuprofen",
+          "why": "NSAIDs can cause interstitial nephritis, usually with white cells and white cell casts in the urine, and sometimes rash or eosinophils. His sediment has no white cells, and he has a far stronger explanation. Stopping the ibuprofen was still right."
+        },
+        {
+          "text": "Light-chain cast nephropathy in the distal tubules",
+          "correct": true,
+          "why": "Free light chains (Bence Jones proteins) are small enough to be filtered. In large amounts they overwhelm reabsorption in the proximal tubule, then bind uromodulin (Tamm-Horsfall protein) in the thick ascending limb and distal tubule, forming dense casts that block and injure the tubules. The urine dipstick reacts mainly with albumin, so it reads trace while the total urine protein is high. Dehydration, high calcium, NSAIDs, loop diuretics and IV contrast all make casts form more readily. Treatment is to lower the light chains quickly with myeloma therapy (a bortezomib-based regimen with high-dose dexamethasone), keep him well hydrated and avoid nephrotoxins."
+        }
+      ],
+      "keyPoint": "Myeloma kidney: filtered light chains bind uromodulin and form obstructing casts. Dipstick misses light chains (trace on dipstick, high protein-to-creatinine ratio). Lower light chains fast, hydrate, and avoid NSAIDs, IV contrast and dehydration.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 8",
+        "text": [
+          "Hematology started a bortezomib-based regimen with high-dose dexamethasone on day 4; bortezomib is not cleared by the kidneys, so it can be given at full dose. He takes acyclovir to prevent shingles while on bortezomib. His free light chains are falling and his creatinine is improving. He will be evaluated for autologous stem cell transplant once his kidney function settles. His normal antibodies are suppressed (low IgA and IgM), which raises his risk of infection with encapsulated bacteria such as pneumococcus, so his vaccines will be brought up to date.",
+          "His back pain is controlled with scheduled acetaminophen, a low-dose opioid with a stool softener and laxative, and a back brace. NSAIDs and IV contrast are listed as 'avoid' in his chart, and his blood pressure is managed with amlodipine alone. After a dental check, he will continue a bone-protecting drug on a regular schedule to prevent fractures. His daughter will drive him to his first clinic visit next week."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "130/78"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 107,
+              "hco3": 25,
+              "bun": 24,
+              "cr": 1.6,
+              "glu": 112,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Protein studies",
+            "values": {
+              "flc": "Free kappa 290 mg/L, free lambda 7.6 mg/L, ratio 38"
+            }
+          }
+        ],
+        "findings": [
+          "pallor"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Booker to Dr. Hale: his confusion and back pain, the hypercalcemia and its treatment, the work-up for myeloma, and his kidney injury.",
+    "questions": [
+      {
+        "id": "p1-mgus-smoldering",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "monoclonal-gammopathy-of-undetermined-significance",
+        "lead": "Not everyone with a monoclonal protein has myeloma. Let's sort out the spectrum.",
+        "ask": "A 72-year-old woman has a high total protein on routine blood work. Serum electrophoresis shows an IgG kappa monoclonal spike of 3.4 g/dL. A bone marrow biopsy shows 18% clonal plasma cells. Her hemoglobin is 13.1 g/dL, calcium 9.3 mg/dL and creatinine 0.8 mg/dL. Her free light chain ratio is 12, and whole-body CT and spine MRI show no lesions. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Monoclonal gammopathy of undetermined significance",
+            "why": "MGUS needs a monoclonal spike under 3 g/dL and marrow plasma cells under 10%, with no end-organ damage. Her spike and marrow count are both above those limits."
+          },
+          {
+            "text": "Waldenström macroglobulinemia",
+            "why": "Waldenström is a lymphoplasmacytic lymphoma that makes monoclonal IgM, often with hyperviscosity, enlarged nodes or spleen, and neuropathy. Her protein is IgG."
+          },
+          {
+            "text": "Smoldering multiple myeloma",
+            "correct": true,
+            "why": "Smoldering myeloma: a monoclonal spike of 3 g/dL or more (or urine monoclonal protein of 500 mg/24 h or more) and/or 10-59% clonal marrow plasma cells, with no myeloma-defining event. She has no CRAB features, fewer than 60% plasma cells, a free light chain ratio under 100 and no focal lesions. She is watched closely because her risk of progression is much higher than in MGUS; high-risk patients may be offered early treatment."
+          },
+          {
+            "text": "Multiple myeloma",
+            "why": "Myeloma needs 10% or more clonal plasma cells (or a plasmacytoma) plus a myeloma-defining event: high calcium, kidney injury, anemia, bone lesions, 60% or more marrow plasma cells, a light chain ratio of 100 or more, or more than one focal MRI lesion. She has none of these."
+          },
+          {
+            "text": "AL amyloidosis",
+            "why": "AL amyloidosis is defined by organ damage from light-chain amyloid (nephrotic syndrome, heart failure, neuropathy, large tongue) proven on biopsy with Congo red staining. She has no organ involvement."
+          }
+        ],
+        "keyPoint": "MGUS: spike under 3 g/dL, marrow plasma cells under 10%, no end-organ damage. Smoldering: spike 3 g/dL or more and/or 10-59% plasma cells, no myeloma-defining event. Myeloma: 10% or more plasma cells plus CRAB or another myeloma-defining event."
+      },
+      {
+        "id": "p2-phpt-labs",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "primary-hyperparathyroidism",
+        "lead": "His PTH was suppressed. Contrast that with the most common cause of high calcium in outpatients.",
+        "ask": "Which of the following laboratory patterns would point to primary hyperparathyroidism?",
+        "options": [
+          {
+            "text": "Calcium high, phosphate low, PTH high, urine calcium high",
+            "correct": true,
+            "why": "Excess PTH raises calcium by increasing bone resorption, distal tubule calcium reabsorption and kidney production of calcitriol (which raises gut absorption). It also blocks phosphate reabsorption in the proximal tubule, so phosphate falls. So much calcium is filtered that urine calcium is high or high-normal despite PTH, which can lead to kidney stones. A single parathyroid adenoma causes most cases."
+          },
+          {
+            "text": "Calcium high, phosphate high, PTH low, calcitriol high",
+            "why": "High calcium and phosphate with suppressed PTH fits excess vitamin D activity, as in vitamin D intoxication or granulomatous disease, because calcitriol raises gut absorption of both."
+          },
+          {
+            "text": "Calcium high, phosphate normal, PTH low, PTHrP normal",
+            "why": "This is Mr. Booker's pattern: PTH-independent hypercalcemia from bone destruction, as in myeloma or lytic bone metastases. The parathyroid glands are working normally and have shut down."
+          },
+          {
+            "text": "Calcium high, PTH normal or mildly high, urine calcium very low",
+            "why": "This fits familial hypocalciuric hypercalcemia, an inherited loss-of-function variant in the calcium-sensing receptor. The urine calcium-to-creatinine clearance ratio is usually under 0.01. It is benign, and parathyroid surgery does not help."
+          },
+          {
+            "text": "Calcium low, phosphate high, PTH high, vitamin D normal",
+            "why": "Low calcium with high phosphate and high PTH is secondary hyperparathyroidism of chronic kidney disease: the kidneys cannot excrete phosphate or make calcitriol, and the parathyroids respond appropriately."
+          }
+        ],
+        "keyPoint": "Primary hyperparathyroidism: high calcium with high or inappropriately normal PTH, low phosphate and high urine calcium; most often a single adenoma. A suppressed PTH points to a PTH-independent cause such as malignancy."
+      },
+      {
+        "id": "p3-al-amyloidosis",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "amyloidosis",
+        "lead": "Last one. Light chains can damage the kidney in more than one way.",
+        "ask": "Suppose that a year from now Mr. Booker develops leg swelling, an enlarged tongue and 6 g/day of proteinuria that is mostly albumin. A kidney biopsy is performed. Which of the following findings is most likely?",
+        "options": [
+          {
+            "text": "Nodular PAS-positive sclerosis of the mesangium",
+            "why": "Nodular glomerulosclerosis (Kimmelstiel-Wilson nodules) is the classic lesion of diabetic kidney disease. He does not have diabetes, and it would not explain an enlarged tongue."
+          },
+          {
+            "text": "Normal glomeruli on light microscopy with foot process effacement",
+            "why": "This is minimal change disease, which NSAIDs can trigger and which causes nephrotic syndrome. It does not cause an enlarged tongue, and with a known plasma cell disorder amyloid is far more likely."
+          },
+          {
+            "text": "Subepithelial immune deposits with spikes on silver stain",
+            "why": "This is membranous nephropathy, usually caused by antibodies to the podocyte PLA2 receptor, and sometimes by solid tumors, lupus or drugs. It does not cause an enlarged tongue."
+          },
+          {
+            "text": "Congo red-positive deposits with apple-green birefringence",
+            "correct": true,
+            "why": "In AL amyloidosis, fragments of monoclonal light chains (more often lambda, but kappa occurs) fold into beta-pleated sheets and deposit in the glomeruli, heart, tongue, nerves and gut. The deposits stain with Congo red and show apple-green birefringence under polarized light. Glomerular deposits leak albumin, causing nephrotic syndrome, unlike cast nephropathy, which leaks mostly light chains."
+          },
+          {
+            "text": "Dense tubular casts of light chains with giant cells",
+            "why": "This is cast nephropathy, the lesion he has now. It causes kidney injury with mostly light-chain proteinuria, not nephrotic-range albuminuria, swelling and an enlarged tongue."
+          }
+        ],
+        "keyPoint": "AL amyloidosis: misfolded light-chain fragments form beta-pleated sheets that stain with Congo red (apple-green birefringence). Nephrotic albuminuria, heart failure, an enlarged tongue and neuropathy are typical."
+      }
+    ]
+  }
+}
