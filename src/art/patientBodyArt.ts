@@ -652,7 +652,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     rect(26, 46, 1, 10, GAUZE_SHADE);
     for (const y of [48, 51, 54]) p.line([[26, y], [31, y + 1]], GAUZE_SHADE);
   }
-  if (f.has('cast-arm')) paintCast(p, limpArm(f, 60) ? 62 : 58);
+  if (f.has('cast-arm') || f.has('thumb-spica-left')) paintCast(p, limpArm(f, 60) ? 62 : 58);
   // arm-sling-right/-left: a navy fabric pouch cradling the forearm, strap across the chest to the other shoulder
   for (const [id, x, strapTo] of [['arm-sling-right', 26, 54], ['arm-sling-left', 59, 38]] as [string, number, number][]) {
     if (!f.has(id)) continue;
@@ -1082,6 +1082,18 @@ function paintNeckFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     px(43, 34, shade(dark, -0.15));
     px(48, 34, shade(dark, -0.15));
   }
+  if (f.has('webbed-neck')) {
+    // pterygium colli: broad folds of skin running from the sides of the neck out to the shoulders
+    for (let y = 29; y < 34; y++) {
+      const w = y - 28;
+      rect(42 - w, y, w, 1, t.skin);
+      rect(50, y, w, 1, t.skin);
+      px(42 - w, y, t.skinShade); // outer edge of each fold
+      px(49 + w, y, t.skinShade);
+    }
+    line([[41, 29], [37, 33]], t.skinShade); // crease where each fold meets the neck
+    line([[50, 29], [54, 33]], t.skinShade);
+  }
   if (f.has('head-tilt')) {
     // tight neck muscle running from behind the ear down to the breastbone
     line([[48, 29], [48, 30], [47, 32], [46, 34]], t.skinLight);
@@ -1505,6 +1517,12 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     p.rect(x, 58, 6, 3, t.skin);
     p.rect(x, 61, 6, 1, t.fingertips);
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
+    if (x === 60 && f.has('thumb-spica-left')) {
+      // thumb spica: the cast wraps the wrist and the thumb (inner side of the patient's left hand); fingers free
+      p.rect(x, 57, 3, 4, '#f3f1ea');
+      p.rect(x + 2, 57, 1, 4, '#d9d6cc');
+      p.px(x, 61, '#e2dfd6');
+    }
     if (f.has('raw-hands')) {
       // red, chapped backs of the hands with dark cracks over the knuckles (from constant washing)
       p.rect(x, 58, 6, 2, blend(t.skin, '#d0574a', 0.4));

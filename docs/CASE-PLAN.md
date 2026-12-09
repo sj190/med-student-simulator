@@ -80,7 +80,7 @@ Hair styles: short, long, bun, buzz.
 | surg-zenker-01 | zenker-diverticulum, achalasia | Dysphagia, regurgitating old food, bad breath; barium swallow before endoscopy | Mr. Bernard Lacroix, 78 M, #ffdbac, short #e8e8e8 | planned |
 | surg-pituitary-01 | pituitary-adenoma, craniopharyngioma, hypopituitarism | Headaches and bitemporal field loss; hormone screen; transsphenoidal surgery | Ms. Ayesha Qureshi, 44 F, #a8723f, long #141414 | planned |
 | surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | planned |
-| surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | planned |
+| surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | reviewed |
 | surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | planned |
 
 ## OB/GYN (obgyn)
