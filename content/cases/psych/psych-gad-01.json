@@ -1,0 +1,555 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-gad-01",
+  "status": "draft",
+  "title": "Generalized anxiety disorder: a print shop owner who cannot stop worrying",
+  "rotation": "psych",
+  "guideline": "USPSTF Recommendation on Screening for Anxiety Disorders in Adults (2023); Joint Clinical Practice Guideline on Benzodiazepine Tapering (ASAM and partner societies, 2025); DSM-5-TR criteria (2022); NICE CG113 Generalised anxiety disorder and panic disorder in adults (2011, updated 2020); Canadian clinical practice guidelines for anxiety disorders (Katzman et al., 2014)",
+  "topics": [
+    {
+      "topicId": "generalized-anxiety-disorder",
+      "name": "GAD: DSM-5-TR criteria, ruling out thyroid and substance causes, GAD-7 screening and follow-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "generalized-anxiety-disorder",
+      "name": "GAD treatment: SSRI or SNRI and/or CBT first line; switch to another SSRI or an SNRI after no response to an adequate trial",
+      "level": "step2"
+    },
+    {
+      "topicId": "generalized-anxiety-disorder",
+      "name": "Buspirone: 5-HT1A partial agonist, slow onset, no sedation or dependence, no cross-tolerance with benzodiazepines",
+      "level": "step1"
+    },
+    {
+      "topicId": "benzodiazepines",
+      "name": "Benzodiazepines in anxiety: short-term only; dependence, falls and dangerous sedation with alcohol",
+      "level": "step2"
+    },
+    {
+      "topicId": "benzodiazepine-withdrawal",
+      "name": "Taper benzodiazepines gradually after weeks of daily use; interdose rebound anxiety",
+      "level": "step2"
+    },
+    {
+      "topicId": "panic-disorder",
+      "name": "GAD vs panic disorder, adjustment disorder, depression and caffeine-induced anxiety",
+      "level": "step2"
+    },
+    {
+      "topicId": "social-anxiety-disorder",
+      "name": "Social anxiety disorder, performance-only: CBT; propranolol as needed before the event",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Check TSH to exclude thyroid excess before diagnosing an anxiety disorder",
+      "level": "step2"
+    },
+    {
+      "topicId": "specific-phobia",
+      "name": "Specific phobia, blood-injection-injury type: exposure-based CBT with applied tension; little role for medication",
+      "level": "step2"
+    },
+    {
+      "topicId": "caffeine-withdrawal",
+      "name": "Caffeine withdrawal: headache, drowsiness, low mood 12-24 hours after stopping; cut down gradually",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Wei Zhang",
+    "age": 41,
+    "sex": "M",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My wife made this appointment. I worry about everything, all day, and I can't make it stop.",
+    "afterEncounter": "I wrote down what you said so I don't lie awake wondering about it."
+  },
+  "opening": {
+    "time": "First visit",
+    "at": "Week 0",
+    "text": [
+      "A 41-year-old man is referred to the outpatient psychiatry clinic by his primary care physician. He co-owns a small commercial print shop with his older brother and keeps the accounts. For about 9 months he has worried most of every day about many things: whether the shop can pay for next month's paper order, whether their largest client will leave, his 12-year-old daughter's grades and her bike ride to school, his mother's blood pressure, and whether the brakes on his car will fail. He knows the worry is far out of proportion and says he cannot turn it off.",
+      "He lies awake for 1-2 hours most nights and wakes unrefreshed. By midday he is tired, he loses his place when checking invoices, and by evening his neck and shoulders ache. He cannot sit through his daughter's soccer games and paces the sideline instead. Last week he shouted at her over a lost jacket, and his wife asked him to get help. He has never had a sudden surge of intense fear. He describes his mood as 'tense, not sad,' and he still enjoys cooking on weekends when he can stop worrying.",
+      "He takes no medications or supplements. Over the past 2 months he has gone from 1 to 3 cups of coffee a day to stay alert at work. He drinks 1 or 2 beers most evenings 'to switch off.' He does not smoke and does not use cannabis, stimulants or other drugs. He has no personal or family history of thyroid disease."
+    ],
+    "exam": {
+      "general": "Well groomed. Sits on the edge of the chair and keeps turning his wedding ring.",
+      "heent": "No lid lag or proptosis. Thyroid normal in size, smooth and nontender.",
+      "cardio": "Regular rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "skin": "Normal temperature and moisture.",
+      "neuro": "No tremor of the outstretched hands. Reflexes 2+ and symmetric.",
+      "msk": "Tight, mildly tender trapezius muscles on both sides.",
+      "mental": "Alert and cooperative. Speech normal in rate and volume. Mood 'on edge'; affect anxious with full range. Thought process linear. Thought content centered on everyday worries, with no obsessions, delusions or hallucinations. Denies suicidal or homicidal thoughts. Insight and judgment good."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 86,
+      "bp": "128/80",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 74
+    },
+    "findings": [],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-medical-cause",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "generalized-anxiety-disorder",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "MRI of the brain",
+          "why": "Brain imaging is for new focal deficits, seizures or a changed headache pattern. His neurologic exam is normal, and constant worry with muscle tension does not point to a structural brain lesion."
+        },
+        {
+          "text": "Serum TSH",
+          "correct": true,
+          "why": "Excess thyroid hormone causes nervousness, irritability, poor sleep, fatigue and poor concentration, and can look exactly like an anxiety disorder. TSH is a cheap, sensitive screen and should be checked before diagnosing a primary anxiety disorder, even when the exam is normal. Along with it, review substances that cause anxiety: caffeine, alcohol, stimulants, decongestants and thyroid hormone."
+        },
+        {
+          "text": "Polysomnography",
+          "why": "A sleep study looks for obstructive sleep apnea or periodic limb movements, suggested by loud snoring, witnessed pauses in breathing or kicking in sleep. His trouble falling asleep is explained by worry, and insomnia of this kind is diagnosed from the history."
+        },
+        {
+          "text": "Plasma free metanephrines",
+          "why": "Pheochromocytoma causes spells of headache, sweating and palpitations with high blood pressure. He has constant worry rather than spells, and his blood pressure is normal."
+        },
+        {
+          "text": "24-hour Holter monitor",
+          "why": "Ambulatory heart monitoring is for episodic palpitations, fainting or a suspected arrhythmia. He has none of these, and his rhythm is regular."
+        }
+      ],
+      "keyPoint": "Before diagnosing an anxiety disorder, check TSH and take a substance history (caffeine, alcohol, stimulants, decongestants, thyroid hormone).",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "His results are back. He agreed to a urine drug screen. In the waiting room he filled in two questionnaires."
+        ],
+        "labs": [
+          {
+            "title": "Thyroid",
+            "values": {
+              "tsh": 2.1
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 92,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 15.1,
+              "hct": 44,
+              "mcv": 88,
+              "plt": 240
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "uds": "Negative for all drugs tested"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "gad7",
+            "result": "Score 14/21 (moderate anxiety; 10 or more suggests a likely anxiety disorder)."
+          },
+          {
+            "id": "phq9",
+            "result": "Score 6/27 (mild): points for poor sleep, low energy and poor concentration. No depressed mood, no loss of interest and no thoughts of self-harm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "generalized-anxiety-disorder",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Major depressive disorder",
+          "why": "Depression needs depressed mood or loss of interest for at least 2 weeks plus other symptoms, to 5 in total. He feels tense rather than sad, still enjoys cooking, and his PHQ-9 score is in the mild range, driven by sleep, energy and concentration, which worry also explains."
+        },
+        {
+          "text": "Panic disorder",
+          "why": "Panic disorder is recurrent unexpected surges of intense fear that peak within minutes, followed by a month or more of worry about further attacks. He has never had an attack; his anxiety is a steady background worry about many things."
+        },
+        {
+          "text": "Adjustment disorder with anxiety",
+          "why": "Adjustment disorder starts within 3 months of an identifiable stressor, is out of proportion to it, and is diagnosed only when another disorder's criteria are not met. His worry spans many topics, has lasted 9 months and meets criteria for another disorder."
+        },
+        {
+          "text": "Generalized anxiety disorder",
+          "correct": true,
+          "why": "He has had excessive worry about many everyday matters on most days for more than 6 months, he finds it hard to control, and he has more than the 3 required associated symptoms: restlessness, tiring easily, poor concentration, irritability, muscle tension and poor sleep. It harms his work and family life, and thyroid disease and drugs have been excluded. His GAD-7 score of 14 fits moderate anxiety."
+        },
+        {
+          "text": "Caffeine-induced anxiety disorder",
+          "why": "A substance-induced anxiety disorder begins during or soon after use of the substance and is not better explained by a primary disorder. His worry started about 7 months before he raised his coffee intake, so caffeine is not the cause, though cutting back is still sensible."
+        }
+      ],
+      "keyPoint": "GAD = excessive, hard-to-control worry about many things on most days for 6 months or more, plus at least 3 of restlessness, fatigue, poor concentration, irritability, muscle tension and sleep disturbance, not explained by a medical condition or substance.",
+      "reveal": {
+        "text": [
+          "You explain the diagnosis. He is relieved that there is a name for it and asks to start treatment today. The clinic's cognitive behavioral therapy (CBT) group has a 4-week waiting list, and he agrees to join it.",
+          "You advise him to cut back on coffee gradually rather than all at once, and to stop his evening beers, because alcohol worsens sleep and rebound anxiety."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "generalized-anxiety-disorder",
+      "ask": "Which of the following medications is the most appropriate to start today?",
+      "options": [
+        {
+          "text": "Escitalopram 10 mg once daily",
+          "correct": true,
+          "why": "SSRIs and SNRIs are first-line drug treatment for GAD, alone or with CBT, and escitalopram is approved for it. Warn him that benefit begins after 2-4 weeks and builds over 8-12 weeks, that the first week can bring jitteriness or nausea, and that he should not stop it suddenly. They do not cause dependence and also treat depression, which often develops alongside GAD."
+        },
+        {
+          "text": "Clonazepam 0.5 mg twice daily",
+          "harmful": true,
+          "why": "Benzodiazepines act quickly but cause tolerance, dependence, falls and impaired thinking, and with alcohol they can dangerously depress breathing. He drinks most evenings. In GAD, a benzodiazepine is at most a short bridge in carefully chosen patients, never the first long-term treatment."
+        },
+        {
+          "text": "Quetiapine 50 mg at bedtime",
+          "why": "Low-dose quetiapine has some evidence in GAD, but weight gain, high glucose and lipids, and sedation make it a later option after first-line drugs have failed. It is not approved for GAD in the United States."
+        },
+        {
+          "text": "Pregabalin 75 mg twice daily",
+          "why": "Some non-US guidelines list pregabalin as an option for GAD, but it is not FDA-approved for GAD and carries a risk of misuse, especially combined with alcohol, which he drinks most evenings. SSRIs and SNRIs come first."
+        },
+        {
+          "text": "Hydroxyzine 25 mg as needed",
+          "why": "This sedating antihistamine can ease short spells of anxiety without dependence, but it causes drowsiness and anticholinergic effects and it has much weaker evidence for long-term control of GAD than an SSRI or SNRI. It is an occasional add-on at most, not the main treatment."
+        }
+      ],
+      "keyPoint": "First-line treatment of GAD is an SSRI or SNRI (escitalopram, sertraline, paroxetine, venlafaxine, duloxetine) and/or CBT. Benzodiazepines are not first-line long-term therapy.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 7",
+        "text": [
+          "Mr. Zhang returns with a cast on his left forearm. During his first week on escitalopram he felt jittery and slept worse, so he went to an urgent care clinic and was prescribed alprazolam 0.5 mg as needed. It helped him fall asleep, and within 2 weeks he was taking 1 mg every night, usually after 1 or 2 beers. Twelve days ago he got up at 2 a.m., missed a step on the stairs and fell onto his outstretched hand. An x-ray showed a distal radius fracture.",
+          "The jitteriness settled after the first week, and he has taken escitalopram 10 mg every day. He started the CBT group 2 weeks ago. His worry is slightly better, but now he feels shaky and on edge every afternoon until his evening alprazolam, and he says he cannot sleep without it. He asks whether he could also take it during the day."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "132/84"
+        },
+        "exam": {
+          "neuro": "Mild fine tremor of the outstretched right hand (left forearm in a cast). Reflexes 2+ and symmetric.",
+          "mental": "Mood 'jumpy in the afternoons.' Affect anxious. No suicidal thoughts. Thought content still centered on everyday worries, now also on running out of alprazolam."
+        },
+        "tests": [
+          {
+            "id": "gad7",
+            "result": "Score 12/21 (moderate)."
+          }
+        ],
+        "findings": [
+          "cast-arm",
+          "tremor"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-benzo-taper",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "benzodiazepines",
+      "ask": "Which of the following is the most appropriate next step regarding his alprazolam?",
+      "options": [
+        {
+          "text": "Stop alprazolam today and continue escitalopram",
+          "why": "Stopping is the right goal, but not all at once. After several weeks of nightly use, a sudden stop brings rebound insomnia and anxiety and withdrawal symptoms, and withdrawal seizures can occur, especially with a short-acting drug like alprazolam. A gradual taper is safer and more likely to succeed."
+        },
+        {
+          "text": "Change alprazolam to 0.5 mg three times daily",
+          "harmful": true,
+          "why": "His afternoon shakiness is interdose withdrawal from a short-acting benzodiazepine, a sign of dependence, not of an untreated disorder. Raising the dose deepens dependence and adds to the risk of falls and dangerous sedation with alcohol, which has already cost him a broken wrist."
+        },
+        {
+          "text": "Taper alprazolam gradually and continue escitalopram",
+          "correct": true,
+          "why": "He has taken a benzodiazepine every night for about 5 weeks, has fallen, drinks with it and now has interdose withdrawal. The plan is to lower the dose in small steps, adjusted to how he feels; a fairly quick taper (0.25 mg every 1-2 weeks) is acceptable only because his use has been short. After long-term use, the 2025 Joint guideline advises slower steps of about 5-10% every 2-4 weeks (switching to a longer-acting benzodiazepine first is an alternative), while the escitalopram dose is optimized and CBT continues. Counsel him to avoid alcohol completely while he is taking it."
+        },
+        {
+          "text": "Replace alprazolam with zolpidem at bedtime",
+          "why": "Zolpidem also acts at the GABA-A receptor. It carries the same risks of falls, dependence and dangerous sedation with alcohol, plus complex sleep behaviors such as sleepwalking. Swapping one sedative for another does not solve the problem."
+        },
+        {
+          "text": "Continue alprazolam 1 mg nightly and stop drinking",
+          "why": "Stopping alcohol is important, but continuing a nightly benzodiazepine keeps the dependence, the interdose withdrawal and the fall risk. Benzodiazepines are not a long-term treatment for GAD."
+        }
+      ],
+      "keyPoint": "In GAD, benzodiazepines are at most a short bridge. After more than a few weeks of daily use, taper them gradually rather than stopping suddenly, and never combine them with alcohol.",
+      "reveal": {
+        "time": "10 weeks later",
+        "at": "Week 17",
+        "text": [
+          "Alprazolam was lowered by 0.25 mg every 1-2 weeks and stopped 4 weeks ago. He had a few restless nights during the taper, which the sleep techniques from CBT helped with. He stopped drinking on weeknights. His cast came off 3 weeks ago.",
+          "Escitalopram was raised to 20 mg at the week-7 visit, and he has taken 20 mg daily for the 10 weeks since, with no troublesome side effects. He has attended 12 weekly CBT sessions and does the homework. Even so, he says the worry is 'about the same as when I started.' He still lies awake most nights and still paces at his daughter's games."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "126/80"
+        },
+        "exam": {
+          "neuro": "No tremor. Reflexes 2+ and symmetric.",
+          "msk": "Left wrist mildly stiff, with slightly reduced range of motion; he is doing home exercises from physical therapy. Trapezius muscles still tight.",
+          "mental": "Mood 'still on edge.' Affect anxious. No suicidal thoughts."
+        },
+        "tests": [
+          {
+            "id": "gad7",
+            "result": "Score 13/21 (moderate). Score 14 at diagnosis."
+          }
+        ],
+        "findings": [],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-ssri-failure",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "generalized-anxiety-disorder",
+      "ask": "Which of the following is the most appropriate next step in pharmacotherapy?",
+      "options": [
+        {
+          "text": "Continue escitalopram 20 mg for 3 more months",
+          "why": "He has had an adequate trial: 10 weeks at the maximum dose, taken every day, with CBT alongside. A drop of only 1 point on the GAD-7 means no meaningful response, and waiting longer delays effective treatment."
+        },
+        {
+          "text": "Increase escitalopram to 30 mg daily",
+          "why": "The maximum approved dose is 20 mg. Higher doses add QT prolongation and side effects without proven extra benefit."
+        },
+        {
+          "text": "Add quetiapine 50 mg at bedtime",
+          "why": "Antipsychotic augmentation is reserved for anxiety that has not responded to several first-line drugs, because of weight gain, metabolic effects and sedation. He has tried only one."
+        },
+        {
+          "text": "Add clonazepam 0.5 mg twice daily",
+          "harmful": true,
+          "why": "He has just tapered off a benzodiazepine after dependence, a fall and a fracture, and he still drinks at times. Restarting one would undo that work and bring the same risks back."
+        },
+        {
+          "text": "Switch to venlafaxine extended-release, starting at 75 mg daily",
+          "correct": true,
+          "why": "When a first SSRI gives no meaningful benefit after an adequate dose and duration, switch to another SSRI or to an SNRI; venlafaxine and duloxetine are both approved for GAD. Escitalopram is reduced over 1-2 weeks while venlafaxine is started at a low dose and raised. Check blood pressure, because venlafaxine can raise it at higher doses, and warn that missed doses can cause discontinuation symptoms. Adding a second drug is more often chosen after a partial response."
+        }
+      ],
+      "keyPoint": "No response to an adequate trial of an SSRI (about 8-12 weeks at a full dose, taken reliably): switch to another SSRI or an SNRI. Partial response: consider adding a second agent.",
+      "reveal": {
+        "time": "12 weeks later",
+        "at": "Week 29",
+        "text": [
+          "Escitalopram was tapered off over 2 weeks while venlafaxine extended-release was started at 75 mg, then raised to 150 mg. After 6 weeks at 150 mg he is clearly better: he sleeps about 6 hours, watches his daughter's games from the stands and has had no shouting episodes. He still spends most evenings going over the shop's finances in his head.",
+          "A short trial of 225 mg raised his blood pressure to 146/92 and made him sweat heavily, so the dose went back to 150 mg. Rather than push the dose again, the psychiatrist adds buspirone 7.5 mg twice daily."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "130/82"
+        },
+        "exam": {
+          "general": "Sits back in the chair. Calmer.",
+          "mental": "Mood 'better, not there yet.' Affect mildly anxious, reactive. No suicidal thoughts."
+        },
+        "tests": [
+          {
+            "id": "gad7",
+            "result": "Score 9/21 (mild)."
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-buspirone",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "generalized-anxiety-disorder",
+      "ask": "Buspirone relieves anxiety mainly through which of the following actions?",
+      "options": [
+        {
+          "text": "Increasing the frequency of GABA-A chloride channel opening",
+          "why": "This is how benzodiazepines work. They act within an hour, sedate and cause dependence, which is why he was tapered off alprazolam."
+        },
+        {
+          "text": "Acting as a partial agonist at serotonin 5-HT1A receptors",
+          "correct": true,
+          "why": "Buspirone is a partial agonist at 5-HT1A receptors. It takes 1-2 weeks to start working and several weeks for full effect, so it is useless as needed. It does not sedate, does not impair coordination, adds little to the effect of alcohol, and causes no dependence or withdrawal. It has no cross-tolerance with benzodiazepines, so it cannot prevent benzodiazepine or alcohol withdrawal."
+        },
+        {
+          "text": "Binding the alpha-2-delta subunit of voltage-gated calcium channels",
+          "why": "This is the action of pregabalin and gabapentin, which reduce release of excitatory neurotransmitters. Some non-US guidelines list pregabalin for GAD, but it is not FDA-approved for GAD and carries a misuse risk, especially with alcohol."
+        },
+        {
+          "text": "Blocking central histamine H1 receptors",
+          "why": "This is how hydroxyzine calms anxiety, at the cost of drowsiness. Buspirone has little antihistamine effect and does not sedate."
+        },
+        {
+          "text": "Blocking reuptake of both serotonin and norepinephrine",
+          "why": "This is the action of venlafaxine and duloxetine, the drug class he is already taking. Buspirone does not block reuptake."
+        }
+      ],
+      "keyPoint": "Buspirone = 5-HT1A partial agonist for GAD: slow onset (weeks), no sedation, no dependence, no use as needed and no protection against benzodiazepine or alcohol withdrawal.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 37",
+        "text": [
+          "On venlafaxine extended-release 150 mg daily and buspirone 15 mg twice daily, Mr. Zhang sleeps about 7 hours and says the worry 'comes and goes now, and I can let it go.' He has finished the CBT group and still uses its worksheets. He drinks only an occasional beer on weekends.",
+          "The plan is to continue both medications for at least 12 months after he is well, then taper venlafaxine slowly to avoid discontinuation symptoms, and to recheck his blood pressure at each visit."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "126/80"
+        },
+        "exam": {
+          "msk": "Trapezius muscles relaxed and nontender.",
+          "mental": "Mood 'pretty good.' Affect full and calm. No suicidal thoughts."
+        },
+        "tests": [
+          {
+            "id": "gad7",
+            "result": "Score 4/21 (minimal)."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "Good presentation. Anxiety shows up in many forms, and the plan depends on which one you are looking at. Let's try a few.",
+    "questions": [
+      {
+        "id": "p1-performance-anxiety",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "social-anxiety-disorder",
+        "lead": "Not every anxious patient needs a daily medication.",
+        "ask": "A 31-year-old architect must present her designs to the city planning board 4 times a year. For the past 2 years she has dreaded each meeting for days, afraid the board will see her hands shake. During each presentation her heart pounds, her voice wavers and her palms sweat. She is at ease in team meetings, at parties and on client calls, and she does not worry much about other matters. She has no asthma and takes no medications. Which of the following is the most appropriate medication for her to take before each presentation?",
+        "options": [
+          {
+            "text": "Lorazepam 1 mg about 1 hour before",
+            "why": "A benzodiazepine calms her but can slow thinking, blur memory and cause dependence, all unhelpful during a presentation. It is a fallback when a beta-blocker cannot be used, for example in asthma."
+          },
+          {
+            "text": "Buspirone 10 mg about 1 hour before",
+            "why": "Buspirone takes weeks to work and has no effect when taken as a single dose before an event."
+          },
+          {
+            "text": "Sertraline 50 mg once daily",
+            "why": "A daily SSRI, with CBT, is first-line drug treatment for generalized social anxiety disorder, where fear covers many social situations. Her fear is limited to a few predictable performances, so daily treatment is not needed."
+          },
+          {
+            "text": "Propranolol 20 mg about 1 hour before",
+            "correct": true,
+            "why": "She has social anxiety disorder, performance-only type. A beta-blocker taken before the event blunts the adrenergic symptoms she fears others will notice (tremor, racing heart, shaky voice) without sedation. CBT with exposure is the main long-term treatment. Avoid nonselective beta-blockers in asthma."
+          },
+          {
+            "text": "Hydroxyzine 25 mg about 1 hour before",
+            "why": "This antihistamine sedates and can cloud thinking without reliably stopping tremor or a pounding heart. It is not a standard treatment for performance anxiety."
+          }
+        ],
+        "keyPoint": "Social anxiety disorder, performance-only: CBT, plus propranolol as needed before the event. Generalized social anxiety disorder: CBT and/or a daily SSRI or SNRI."
+      },
+      {
+        "id": "p2-needle-phobia",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "specific-phobia",
+        "lead": "Now a patient who faints at the sight of a needle.",
+        "ask": "A 27-year-old woman who plans to become pregnant comes for a preconception visit and needs blood tests and two vaccines. She has refused every blood draw and injection since age 10, when she fainted during a school vaccination. Seeing a needle, or even a photo of one, makes her heart race; then she feels lightheaded, and she has fainted twice. She knows the fear is excessive. She has no other fears, does not worry much about other matters and is otherwise well. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Sertraline 50 mg once daily",
+            "why": "SSRIs treat GAD, panic disorder and social anxiety disorder, but they have little evidence in specific phobia, and daily medication is not needed for a fear limited to one kind of situation."
+          },
+          {
+            "text": "Exposure-based cognitive behavioral therapy",
+            "correct": true,
+            "why": "She has specific phobia, blood-injection-injury type. Graded exposure, from pictures of needles to watching a blood draw to having one, is the treatment of choice and often works within a few sessions. For this type, which can cause fainting from a vasovagal drop in heart rate and blood pressure, patients also learn applied tension: tensing the large muscles of the arms, legs and trunk to keep blood pressure up."
+          },
+          {
+            "text": "Lorazepam before every blood draw or injection",
+            "why": "A benzodiazepine before a single unavoidable procedure is sometimes used, but as the main treatment it blocks the learning that exposure depends on, risks dependence and is best avoided while she tries to conceive."
+          },
+          {
+            "text": "Propranolol before every blood draw or injection",
+            "why": "A beta-blocker blunts a racing heart in performance anxiety, but it does not treat phobic fear, and in this type, where fainting comes from a fall in heart rate and blood pressure, it could make fainting more likely."
+          },
+          {
+            "text": "Long-term psychodynamic psychotherapy",
+            "why": "Exploring the origins of the fear over many months has little evidence in specific phobia. Brief, structured exposure works better and faster."
+          }
+        ],
+        "keyPoint": "Specific phobia: exposure-based CBT is the treatment of choice; medication plays little role. Blood-injection-injury type can cause vasovagal fainting, so add applied tension."
+      },
+      {
+        "id": "p3-caffeine-withdrawal",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "caffeine-withdrawal",
+        "lead": "You told him to cut back on coffee gradually. Here is why.",
+        "ask": "Suppose that after his first visit, before starting any medication, Mr. Zhang had stopped all 3 of his daily cups of coffee at once. By the next afternoon he has a dull headache over his whole head, feels drowsy and foggy, and is irritable and low. His muscles ache and he is mildly nauseated. Temperature is 36.8 C. He has no neck stiffness or focal deficit. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Caffeine withdrawal",
+            "correct": true,
+            "why": "Stopping regular caffeine causes symptoms 12-24 hours later that peak over 1-2 days and fade within about a week: headache, fatigue or drowsiness, low or irritable mood, poor concentration and flu-like aches or nausea. Even 2-3 cups a day can cause it. Lowering intake gradually prevents it, and a small dose of caffeine relieves it."
+          },
+          {
+            "text": "Tension-type headache",
+            "why": "He does have muscle tension, and this headache is also dull and on both sides. But tension-type headache does not bring drowsiness, low mood, aches and nausea together, and the timing right after stopping coffee points to withdrawal."
+          },
+          {
+            "text": "Migraine without aura",
+            "why": "Migraine is usually one-sided and throbbing, worse with activity, with sensitivity to light and sound. A first migraine at 41 with a diffuse dull headache and drowsiness is unlikely."
+          },
+          {
+            "text": "Alcohol withdrawal",
+            "why": "One or two beers most evenings does not cause physical dependence, and alcohol withdrawal brings tremor, sweating, a fast pulse and high blood pressure, not drowsiness."
+          },
+          {
+            "text": "Cluster headache",
+            "why": "Cluster headache is a severe, one-sided pain around the eye lasting 15-180 minutes, with tearing and a runny nose on the same side and restlessness rather than drowsiness."
+          }
+        ],
+        "keyPoint": "Caffeine withdrawal: headache, fatigue or drowsiness, low mood, poor concentration and flu-like symptoms starting 12-24 hours after the last dose. Taper caffeine rather than stopping it suddenly."
+      }
+    ]
+  }
+}
