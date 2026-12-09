@@ -1,0 +1,720 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-tca-01",
+  "status": "draft",
+  "title": "Tricyclic antidepressant overdose: wide QRS, seizure and suicide risk care",
+  "rotation": "psych",
+  "guideline": "AAPCC evidence-based consensus guideline for out-of-hospital management of tricyclic antidepressant poisoning (2007) and current toxicology practice; 2023 US expert consensus guidelines on acetaminophen poisoning; VA/DoD Clinical Practice Guideline for the Assessment and Management of Patients at Risk for Suicide (2024)",
+  "topics": [
+    {
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "name": "TCA overdose: anticholinergic signs, hypotension, wide QRS and terminal R in aVR; ECG as the key test; sodium bicarbonate; benzodiazepines for seizures; norepinephrine for hypotension; avoid physostigmine, phenytoin and class IA/IC drugs",
+      "level": "step2"
+    },
+    {
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "name": "How bicarbonate works in TCA poisoning: sodium load and alkalemia lessen fast sodium channel block",
+      "level": "step1"
+    },
+    {
+      "topicId": "anticholinergic-toxicity",
+      "name": "Anticholinergic toxidrome in tricyclic overdose (hot, dry, flushed, wide pupils, retention, delirium); sweating separates sympathomimetic toxicity",
+      "level": "step2"
+    },
+    {
+      "topicId": "serotonin-syndrome",
+      "name": "Serotonin syndrome and NMS as lookalikes of anticholinergic toxicity",
+      "level": "step2"
+    },
+    {
+      "topicId": "salicylate-toxicity",
+      "name": "Urine alkalinization speeds salicylate excretion; it is not why bicarbonate helps in TCA poisoning",
+      "level": "step1"
+    },
+    {
+      "topicId": "salicylate-toxicity",
+      "name": "Salicylate poisoning: mixed respiratory alkalosis and anion gap acidosis, alkalinization, hemodialysis indications, ventilation after intubation",
+      "level": "step2"
+    },
+    {
+      "topicId": "acetaminophen-toxicity",
+      "name": "Co-ingestant screening; N-acetylcysteine when the time of ingestion is unknown",
+      "level": "step2"
+    },
+    {
+      "topicId": "suicide-risk-assessment",
+      "name": "Medical stabilization first, then structured suicide risk assessment (Columbia scale), disposition, safety planning and lethal-means counseling",
+      "level": "step2"
+    },
+    {
+      "topicId": "major-depressive-disorder",
+      "name": "Lethal-means counseling when prescribing an antidepressant after an overdose: small supplies, locked medicines, family help",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Renee Dubois",
+    "age": 52,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Marc...? Is that you? Everything is blurry... and my mouth is so dry.",
+    "afterEncounter": "I'm still here. I don't know yet how I feel about that, but I'll keep talking with you."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "Mrs. Renee Dubois, a 52-year-old piano teacher, is brought to the emergency department by ambulance at 12:50 PM. Her husband came home at midday and found her on the sofa, very sleepy, mumbling and picking at the blanket. On the table beside her were several medicine bottles from their bathroom cabinet: her amitriptyline and sumatriptan, his sertraline, and a large bottle of acetaminophen. He does not know how full any of them had been or which, if any, she took. She had spoken normally with her sister by phone at about 10 AM.",
+      "Her neurologist started amitriptyline 2 years ago to prevent migraines; she takes it at bedtime and uses sumatriptan for attacks, last taken yesterday morning. Her mother died 4 months ago after a long illness during which Mrs. Dubois was her main caregiver. Since then, her husband says, she has cancelled most of her lessons, sleeps poorly and seems withdrawn. She has no psychiatric history and no previous suicide attempts. She does not drink alcohol or use other drugs.",
+      "She is on the cardiac monitor, which shows a regular, fast rhythm."
+    ],
+    "exam": {
+      "general": "Drowsy. Opens her eyes to her name and answers in short, confused phrases (Glasgow Coma Scale 13). Picks at the sheets and at things in the air.",
+      "heent": "Pupils 7 mm, round, sluggish to light. Dry mouth and lips. Coughs and swallows normally.",
+      "cardio": "Tachycardic, regular. Pulses present in all limbs. Capillary refill 3 seconds.",
+      "pulm": "Clear on both sides. Breathing regularly.",
+      "abdomen": "Soft. Bowel sounds faint. A firm, tender bladder is felt halfway to the umbilicus.",
+      "skin": "Hot, flushed and dry. No sweat in the armpits. No injuries.",
+      "neuro": "Moves all four limbs. Normal muscle tone. Reflexes 2+ and symmetric. No clonus, rigidity or tremor.",
+      "mental": "Disoriented to place and time. Cannot hold attention long enough to name the months backward."
+    },
+    "vitals": {
+      "temp": 38.1,
+      "hr": 128,
+      "bp": "94/56",
+      "rr": 16,
+      "spo2": 96,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 124
+        }
+      }
+    ],
+    "findings": [
+      "drowsy",
+      "flushing",
+      "mydriasis",
+      "dry-mucosa",
+      "iv-line",
+      "ecg-leads"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-ecg",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Which of the following is the most useful study to judge how dangerous her poisoning is and to guide her treatment?",
+      "options": [
+        {
+          "text": "Serum tricyclic antidepressant concentration",
+          "why": "Results take hours to days, and blood levels match the degree of toxicity poorly because the drug spreads widely into the tissues. A level never decides the first steps of treatment."
+        },
+        {
+          "text": "Qualitative urine drug screen",
+          "why": "A screen only says a tricyclic may be present, not how much, and it gives false positives with diphenhydramine, cyclobenzaprine, quetiapine and carbamazepine. It cannot tell you how close she is to a seizure or an arrhythmia."
+        },
+        {
+          "text": "12-lead electrocardiogram",
+          "correct": true,
+          "why": "Tricyclics block fast sodium channels in the heart, and the ECG shows that effect directly, at the bedside, in minutes. A QRS over 100 ms predicts seizures and over 160 ms predicts ventricular arrhythmias. A tall terminal R wave in aVR (over 3 mm) is another warning sign. Repeat it often, because toxicity can worsen over the first few hours."
+        },
+        {
+          "text": "CT scan of the head without contrast",
+          "why": "She has no sign of head injury and no focal deficit, and her confusion is explained by the toxidrome. A CT would not tell you how close she is to a seizure or an arrhythmia."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "She is not seizing, and an EEG does not measure the drug's main danger, which is to the heart. It is not part of the urgent evaluation of an overdose."
+        }
+      ],
+      "keyPoint": "Suspected tricyclic overdose: get a 12-lead ECG right away and repeat it. QRS over 100 ms predicts seizures, over 160 ms predicts ventricular arrhythmias; a terminal R wave in aVR over 3 mm also signals toxicity.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "+20 min",
+        "text": [
+          "The ECG is done. As for every intentional overdose, acetaminophen, salicylate and ethanol levels were sent with the first blood tests. A 1 L bolus of 0.9% saline is running."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 126. PR 180 ms. QRS 118 ms. QTc 496 ms. The last part of the QRS points to the right: tall terminal R wave in aVR (4 mm, R/S ratio 0.9) with a broad, slurred S wave in leads I and aVL. No ST elevation."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.8,
+              "cl": 105,
+              "hco3": 22,
+              "bun": 15,
+              "cr": 0.8,
+              "glu": 126,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.34,
+              "vbg-pco2": 44,
+              "vbg-hco3": 23
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 2,
+              "ck": 140,
+              "lactate": 1.6
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "apap": "Not detected",
+              "asa": "Not detected",
+              "etoh": "Not detected"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 13.2,
+              "plt": 248
+            }
+          }
+        ],
+        "findings": [
+          "drowsy",
+          "flushing",
+          "mydriasis",
+          "dry-mucosa",
+          "iv-bag",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Which of the following is the most likely cause of her presentation?",
+      "options": [
+        {
+          "text": "Serotonin syndrome",
+          "why": "Sertraline, sumatriptan and amitriptyline were all within reach, so this is worth considering. But serotonin syndrome causes neuromuscular excitation (clonus, especially at the ankles, hyperreflexia, tremor), sweating and diarrhea. Her skin is dry, her reflexes are normal, she has no clonus, and serotonin syndrome does not widen the QRS."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome",
+          "why": "NMS follows a dopamine antagonist (usually an antipsychotic), develops over days, and causes lead-pipe rigidity, high fever, sweating and a high CK. She takes no antipsychotic, her tone is normal and her CK is normal."
+        },
+        {
+          "text": "Sympathomimetic toxicity",
+          "why": "Stimulants such as cocaine or amphetamines also cause tachycardia, fever, wide pupils and agitation, but the skin is wet with sweat, bowel sounds are active and blood pressure is usually high. Her skin is dry, her bowel sounds are faint and her blood pressure is low."
+        },
+        {
+          "text": "Tricyclic antidepressant poisoning",
+          "correct": true,
+          "why": "Her findings come from the drug's several actions. Muscarinic blockade: hot, dry, flushed skin, wide pupils, faint bowel sounds, a full bladder, tachycardia and delirium. Alpha-1 blockade: low blood pressure. Fast sodium channel blockade: a QRS of 118 ms with a terminal R wave in aVR. Sedation comes from H1 blockade. Of the bottles beside her, only the amitriptyline explains this combination: sertraline and sumatriptan do not cause a dry anticholinergic picture or this ECG, and her acetaminophen level is undetectable. The 3 Cs of tricyclic overdose are cardiotoxicity, convulsions and coma."
+        },
+        {
+          "text": "Salicylate poisoning",
+          "why": "Salicylates cause tinnitus, vomiting, fast deep breathing and a mixed respiratory alkalosis with an anion gap acidosis. Her breathing rate is normal, her anion gap is normal at 12, and her salicylate level is undetectable."
+        }
+      ],
+      "keyPoint": "Tricyclic overdose = anticholinergic toxidrome (hot, dry, flushed, wide pupils, retention, delirium) + hypotension from alpha-1 blockade + sodium channel blockade (wide QRS, terminal R in aVR). Watch for the 3 Cs: cardiotoxicity, convulsions, coma.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "+40 min",
+        "text": [
+          "A urinary catheter drains 650 mL of urine. After the first liter of saline her blood pressure is 90/54. She is sleepier but still opens her eyes to a firm voice, coughs and keeps her oxygen saturation at 96% on room air. The monitor shows the same wide-complex sinus tachycardia.",
+          "The emergency physician asks you what should be done next."
+        ],
+        "vitals": {
+          "hr": 130,
+          "bp": "90/54"
+        },
+        "findings": [
+          "drowsy",
+          "flushing",
+          "mydriasis",
+          "dry-mucosa",
+          "iv-bag",
+          "ecg-leads",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q3-bicarbonate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Activated charcoal by mouth",
+          "harmful": true,
+          "why": "Charcoal binds tricyclics, but only if given within about 1-2 hours and with a protected airway. She is getting sleepier and may seize, so swallowing charcoal now risks aspiration into the lungs. It can be given through a tube after intubation if it is still early."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate bolus",
+          "correct": true,
+          "why": "A QRS over 100 ms, a ventricular arrhythmia or hypotension from a tricyclic are the triggers for bicarbonate. Give 1-2 mEq/kg (for her, about two 50 mEq ampules) as a fast IV push and repeat it until the QRS narrows and blood pressure improves. Then run an infusion to keep the serum pH around 7.50-7.55, and check potassium often because alkalemia drives it into cells."
+        },
+        {
+          "text": "Intravenous physostigmine",
+          "harmful": true,
+          "why": "Physostigmine can reverse a pure anticholinergic delirium, but in tricyclic poisoning with a wide QRS it can cause severe bradycardia, asystole and seizures. It is contraindicated here."
+        },
+        {
+          "text": "Intravenous amiodarone",
+          "harmful": true,
+          "why": "She has sinus tachycardia, not a ventricular arrhythmia, and amiodarone itself blocks sodium channels, lengthens the QT and lowers blood pressure. Class IA and IC drugs (procainamide, flecainide) are also avoided. If an arrhythmia persists after bicarbonate, lidocaine is the usual choice."
+        },
+        {
+          "text": "Continued monitoring with a repeat ECG in 1 hour",
+          "why": "Watching alone fits only a patient with no symptoms and a normal ECG, who is observed on a monitor for at least 6 hours, because the drug's anticholinergic effect slows the gut and can delay absorption, so toxicity may appear late. She has a QRS of 118 ms and low blood pressure, and tricyclic toxicity can worsen to seizures and arrhythmias within the hour."
+        }
+      ],
+      "keyPoint": "Tricyclic overdose with QRS over 100 ms, ventricular arrhythmia or hypotension: IV sodium bicarbonate 1-2 mEq/kg, repeated until the QRS narrows, then an infusion to a pH of about 7.50-7.55. Avoid physostigmine and class IA/IC antiarrhythmics.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "+1 h",
+        "text": [
+          "Two 50 mEq ampules of 8.4% sodium bicarbonate (100 mEq, about 1.6 mEq/kg) were pushed over 2 minutes. Within minutes the QRS narrowed and her blood pressure rose. A bicarbonate infusion (150 mEq in 1 L of 5% dextrose) was started, and the intensive care unit has accepted her."
+        ],
+        "vitals": {
+          "hr": 122,
+          "bp": "102/62"
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 122. QRS 104 ms. QTc 478 ms. Terminal R wave in aVR now 3 mm."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.47,
+              "vbg-pco2": 41,
+              "vbg-hco3": 29
+            }
+          },
+          {
+            "title": "Potassium",
+            "values": {
+              "k": 3.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-bicarbonate-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Her QRS complex narrowed within minutes of the bicarbonate. Which of the following best explains this effect?",
+      "options": [
+        {
+          "text": "Sodium load and alkalemia lessen the drug's block of fast sodium channels",
+          "correct": true,
+          "why": "Tricyclics bind cardiac fast sodium channels and slow the phase 0 upstroke, which widens the QRS. The extra sodium raises the gradient that drives sodium into the cell through the channels that are still open, and a higher blood pH reduces how much drug stays bound to the channel. Both parts matter: hypertonic saline (sodium without alkali) also narrows the QRS and is used when the pH is already near 7.55, and hyperventilation of an intubated patient is another way to raise the pH."
+        },
+        {
+          "text": "Alkaline urine traps the drug and speeds its renal excretion",
+          "why": "This is how bicarbonate helps in salicylate poisoning. Tricyclics are highly protein-bound, spread widely into tissues and are cleared by the liver, so urine pH barely changes their elimination, and the QRS narrows far too fast for excretion to explain it."
+        },
+        {
+          "text": "Bicarbonate reverses the drug's blockade of cardiac muscarinic receptors",
+          "why": "Bicarbonate has no effect on muscarinic receptors; her heart rate stays fast. Muscarinic blockade explains the tachycardia, not the wide QRS."
+        },
+        {
+          "text": "Bicarbonate opens potassium channels and shortens repolarization",
+          "why": "Repolarization is reflected in the QT interval, not the QRS. Alkalemia actually lowers serum potassium by shifting it into cells, which is why potassium must be watched during treatment."
+        },
+        {
+          "text": "Bicarbonate binds the drug in plasma to form an inactive complex",
+          "why": "Bicarbonate is not an antidote that binds the drug. Binding a drug in the blood is how digoxin immune Fab or chelators work, not bicarbonate."
+        }
+      ],
+      "keyPoint": "Bicarbonate reverses tricyclic cardiotoxicity through its sodium load plus alkalemia, which together overcome fast sodium channel block. Alkalinizing the urine to speed excretion is the rationale in salicylate poisoning, not tricyclic poisoning.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "+1 h 40 min",
+        "text": [
+          "While she waits for the ICU bed, her eyes deviate to the right and her arms and legs stiffen, then jerk rhythmically. The seizure has lasted 2 minutes. She is turned on her side and given oxygen by mask. The monitor shows the QRS widening again."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 144,
+          "bp": "88/50",
+          "spo2": 90,
+          "o2": "15 L non-rebreather mask"
+        },
+        "labs": [
+          {
+            "title": "Bedside",
+            "values": {
+              "poc-glu": 138
+            }
+          }
+        ],
+        "findings": [
+          "flushing",
+          "mydriasis",
+          "dry-mucosa",
+          "iv-bag",
+          "ecg-leads",
+          "foley-catheter",
+          "face-mask"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-seizure",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Which of the following is the most appropriate treatment for her seizure?",
+      "options": [
+        {
+          "text": "Intravenous fosphenytoin",
+          "harmful": true,
+          "why": "Phenytoin works by blocking sodium channels, so it adds to the tricyclic's sodium channel block in the heart, and it does not stop toxin-induced seizures well. It is avoided in tricyclic poisoning."
+        },
+        {
+          "text": "Intravenous levetiracetam",
+          "why": "Levetiracetam is a second-line drug for status epilepticus after a benzodiazepine. For seizures caused by a toxin, a benzodiazepine comes first, followed by phenobarbital or propofol if they continue."
+        },
+        {
+          "text": "Intravenous magnesium sulfate",
+          "why": "Magnesium treats eclamptic seizures and torsades de pointes. It is not an anticonvulsant for toxin-induced seizures, and it can lower her blood pressure further."
+        },
+        {
+          "text": "Intravenous flumazenil",
+          "harmful": true,
+          "why": "Flumazenil reverses benzodiazepines and does not stop seizures. In a tricyclic overdose it can provoke seizures and is contraindicated."
+        },
+        {
+          "text": "Intravenous lorazepam",
+          "correct": true,
+          "why": "Benzodiazepines are first-line for tricyclic-induced seizures: lorazepam 4 mg IV (or diazepam, or midazolam IM if there is no IV), repeated once if needed. Stop seizures fast, because the muscle activity produces lactic acid and the acidosis worsens the sodium channel block. Give more bicarbonate when the QRS widens after a seizure."
+        }
+      ],
+      "keyPoint": "Seizures in tricyclic poisoning: benzodiazepines first, then phenobarbital or propofol; avoid phenytoin. Seizures cause acidosis, which worsens cardiotoxicity, so give more bicarbonate afterward.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "+2 h 40 min",
+        "text": [
+          "Lorazepam 4 mg IV stopped the seizure within 2 minutes. She did not wake afterward: she responded only to pain (Glasgow Coma Scale 7), her breathing was slow and snoring, and the QRS had widened to 146 ms. A gas drawn just after the seizure showed a pH of 7.24 with a PCO2 of 58 mm Hg, an acidosis that deepens the sodium channel block.",
+          "She was intubated by rapid-sequence intubation, and the ventilator was set to a higher minute ventilation than usual so carbon dioxide does not build up and lower her pH. Two more bicarbonate boluses were given. With her airway now protected and the ingestion now probably 3-5 hours ago, the toxicologist advised against charcoal. She has received 3 L of crystalloid in total. These are her findings one hour later."
+        ],
+        "vitals": {
+          "temp": 38,
+          "hr": 128,
+          "bp": "76/44",
+          "rr": 22,
+          "spo2": 99,
+          "o2": "Ventilator, FiO2 40%"
+        },
+        "exam": {
+          "general": "Intubated and sedated. Does not respond to voice.",
+          "cardio": "Tachycardic, regular. Hands cool. Capillary refill 4 seconds.",
+          "pulm": "Clear on both sides; no crackles.",
+          "gu": "Urine output 25 mL in the last hour."
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 128. QRS 114 ms. No ventricular ectopy."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.51,
+              "vbg-pco2": 34,
+              "vbg-hco3": 26
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 144,
+              "k": 3.4,
+              "cl": 105,
+              "hco3": 27,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 142,
+              "ca": 8.8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 2.8
+            }
+          }
+        ],
+        "findings": [
+          "flushing",
+          "iv-bag",
+          "ecg-leads",
+          "foley-catheter",
+          "endotracheal-tube"
+        ]
+      }
+    },
+    {
+      "id": "q6-hypotension",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "tricyclic-antidepressant-toxicity",
+      "ask": "Despite 3 L of crystalloid and a serum pH of 7.51, her blood pressure remains low. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start a dopamine infusion",
+          "why": "Dopamine raises blood pressure partly by releasing norepinephrine from nerve endings. Tricyclics block norepinephrine reuptake and leave those stores depleted, so indirect-acting drugs often fail. A direct-acting vasopressor is preferred."
+        },
+        {
+          "text": "Give intravenous lipid emulsion",
+          "why": "Lipid emulsion is a rescue treatment for poisoning by fat-soluble drugs when bicarbonate and vasopressors fail or the heart stops. It is not used before a vasopressor has been tried."
+        },
+        {
+          "text": "Start a norepinephrine infusion",
+          "correct": true,
+          "why": "Her low blood pressure comes mainly from alpha-1 blockade (dilated vessels), with some weaker heart contraction from sodium channel block. She has had fluids and her pH is at target, so a direct-acting vasopressor comes next. Norepinephrine stimulates alpha-1 receptors directly and overcomes the blockade; titrate to a mean arterial pressure of at least 65 mm Hg. If shock persists despite bicarbonate and vasopressors, consider lipid emulsion or extracorporeal support with the toxicologist."
+        },
+        {
+          "text": "Give intravenous esmolol",
+          "harmful": true,
+          "why": "Her fast heart rate comes from muscarinic blockade and from compensating for low blood pressure. Slowing it with a beta-blocker would lower her cardiac output and blood pressure further."
+        },
+        {
+          "text": "Give more 0.9% saline boluses",
+          "why": "She has already had 3 L without a response, and her lungs are clear now but would not stay so with much more. Extra fluid does not fix the vessel dilation caused by alpha-1 blockade."
+        }
+      ],
+      "keyPoint": "Tricyclic hypotension: fluids and bicarbonate first; if it persists, a direct-acting vasopressor such as norepinephrine (not dopamine). Lipid emulsion or ECMO are rescue options for refractory shock.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Norepinephrine brought her mean arterial pressure above 65 within 20 minutes. Over the next day the bicarbonate infusion kept her pH between 7.50 and 7.55, potassium was replaced, the QRS narrowed below 100 ms, and norepinephrine was weaned off. On day 2 she woke, was extubated, and the bicarbonate infusion was stopped; her ECG stayed normal for the next 24 hours. The catheter was removed and she is passing urine normally.",
+          "On day 3 she is medically cleared, and you see her with the psychiatry consultant. She tells you she had thought about ending her life for several weeks, chose a day when she knew she would be alone for hours, and had hoped not to be found. Now she says she does not want to die today, but she feels like a burden and cannot see things getting better. She sleeps about 4 hours a night and has lost 6 kg since her mother died. There are no firearms at home. On the Columbia Suicide Severity Rating Scale she reports active thoughts of suicide with a plan and intent in the past month and an actual attempt. She is close to her 24-year-old daughter, and her husband is supportive.",
+          "She asks if she can go home today and see her own doctor next week."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 92,
+          "bp": "116/72",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Awake, alert and oriented. Quiet, tearful at times.",
+          "heent": "Pupils 4 mm and reactive. Moist mouth.",
+          "cardio": "Regular rhythm, rate 92. Warm hands.",
+          "abdomen": "Normal bowel sounds. Bladder not felt.",
+          "skin": "Warm, not flushed.",
+          "neuro": "No focal deficits.",
+          "mental": "Depressed mood, constricted affect. Speech slow and soft. Thought process logical. Hopeless; feels she is a burden to her family. No psychotic symptoms. Good understanding of what happened."
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 92. QRS 88 ms. QTc 446 ms. No terminal R wave in aVR."
+          },
+          {
+            "id": "phq9",
+            "result": "Score 23 of 27 (severe depression). Item 9, thoughts of being better off dead: nearly every day."
+          }
+        ],
+        "findings": [
+          "flat-affect",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-disposition",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "suicide-risk-assessment",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Discharge home with a safety plan and follow-up next week",
+          "harmful": true,
+          "why": "A safety plan with close follow-up suits a patient at lower risk with a reliable plan for safety. She made a medically serious, planned attempt, took steps to avoid being found, and is still hopeless with severe depression. Sending her home now would leave her at high risk of another attempt."
+        },
+        {
+          "text": "Discharge once she signs a no-suicide contract",
+          "why": "No-suicide contracts have no evidence of preventing suicide and can give the team false reassurance. They are not a substitute for an assessment-based plan."
+        },
+        {
+          "text": "Start sertraline and arrange daily telephone check-ins",
+          "why": "She will need an antidepressant, but sertraline takes weeks to work and phone calls cannot keep her safe at home during the highest-risk period right after an attempt."
+        },
+        {
+          "text": "Recommend admission to an inpatient psychiatric unit",
+          "correct": true,
+          "why": "Her risk is high: a recent, planned, medically serious attempt, precautions against discovery, ongoing hopelessness and feeling like a burden, severe depression, insomnia, weight loss, recent bereavement and chronic pain. Her protective factors are real but do not outweigh this. Offer voluntary admission first, with close observation until transfer; if she refused while still at imminent risk, an emergency involuntary hold would be justified."
+        },
+        {
+          "text": "Refer to a partial hospitalization program next week",
+          "why": "Day programs are a step down for patients who are safe overnight at home. She is not yet safe at home, and the referral would leave her without care for days."
+        }
+      ],
+      "keyPoint": "After an overdose: medical stabilization first, then a structured suicide risk assessment (such as the Columbia scale) weighing risk and protective factors. A recent, planned, high-lethality attempt with ongoing hopelessness calls for inpatient psychiatric admission, voluntary if possible.",
+      "reveal": {
+        "time": "Same day",
+        "at": "Day 3",
+        "text": [
+          "After a long conversation with you, the psychiatrist and her daughter, she agrees to a voluntary admission to the psychiatric unit. A staff member stays with her until the transfer.",
+          "Amitriptyline is marked as stopped in her record, and her neurologist will choose a different way to prevent her migraines. On the unit she will begin treatment for depression and write a safety plan with her therapist: her warning signs, ways to cope on her own, people and places that help, who to call for help (including the 988 Suicide & Crisis Lifeline), and how to keep her surroundings safe."
+        ],
+        "findings": [
+          "flat-affect"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Dubois to Dr. Hale: a piano teacher with untreated depression after her mother's death who took an overdose of amitriptyline prescribed for migraine, the wide QRS treated with bicarbonate, the seizure, intubation and vasopressor support, and her admission to the psychiatric unit after a full suicide risk assessment.",
+    "questions": [
+      {
+        "id": "p1-salicylate",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "salicylate-toxicity",
+        "lead": "Her salicylate level was undetectable, but salicylate is the other overdose where bicarbonate matters, for a different reason.",
+        "ask": "A 34-year-old man is brought in 6 hours after swallowing a large number of aspirin tablets. He has vomited several times and hears ringing in his ears, and over the past hour he has become confused and agitated. Temperature is 38.0 C, pulse 118/min, blood pressure 128/76 mm Hg and respirations 30/min. Arterial blood gas on room air: pH 7.39, PaCO2 22 mm Hg, bicarbonate 13 mEq/L. Sodium is 141 mEq/L, chloride 104 mEq/L, glucose 104 mg/dL and creatinine 0.9 mg/dL. His salicylate level is 78 mg/dL, up from 64 mg/dL 2 hours ago, despite a sodium bicarbonate infusion that has made his urine alkaline. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Increase the bicarbonate infusion and recheck the level in 2 hours",
+            "why": "More alkalinization keeps salicylate out of the brain and speeds its excretion, and it should continue. But his level is still rising and he has new confusion, a sign that salicylate has reached the brain. Waiting another 2 hours on bicarbonate alone is not enough."
+          },
+          {
+            "text": "Intubate him and ventilate at a normal respiratory rate",
+            "harmful": true,
+            "why": "His fast breathing keeps his pH normal. A ventilator at a normal rate lets carbon dioxide rise, the blood turns acidic, and more salicylate moves into the brain; patients can deteriorate or arrest soon after intubation. If he must be intubated, the ventilator has to match his high minute ventilation, and dialysis should be arranged."
+          },
+          {
+            "text": "Urgent hemodialysis",
+            "correct": true,
+            "why": "His gas shows a mixed disorder: an anion gap metabolic acidosis (gap 24) plus a respiratory alkalosis (the PaCO2 of 22 is lower than the expected 1.5 x 13 + 8 = about 27.5), the typical salicylate picture. Hemodialysis removes salicylate quickly and corrects the acidosis. Indications include altered mental status, new hypoxemia needing oxygen, a level over 100 mg/dL (over 90 with poor kidney function), a pH of 7.20 or less, or worsening despite standard treatment. His confusion alone qualifies. Continue bicarbonate until dialysis starts, and give dextrose, because brain glucose can be low even when the blood glucose is normal."
+          },
+          {
+            "text": "Multiple-dose activated charcoal alone",
+            "why": "Charcoal can reduce ongoing absorption of aspirin, especially enteric-coated tablets, but it cannot clear salicylate already in his brain, and it adds aspiration risk in a man who is becoming confused."
+          },
+          {
+            "text": "Intravenous acetazolamide",
+            "harmful": true,
+            "why": "Acetazolamide makes the urine alkaline but causes a metabolic acidosis in the blood, which pushes more salicylate into the brain. It is avoided in salicylate poisoning."
+          }
+        ],
+        "keyPoint": "Salicylate poisoning: mixed respiratory alkalosis and anion gap metabolic acidosis, tinnitus, vomiting. Alkalinize the blood and urine with bicarbonate; hemodialysis for altered mental status, new hypoxemia, a level over 100 mg/dL (90 with kidney impairment), pH 7.20 or less, or failure of standard care. Never let an intubated patient's ventilation fall."
+      },
+      {
+        "id": "p2-acetaminophen-unknown-time",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "acetaminophen-toxicity",
+        "lead": "Her acetaminophen level was undetectable. Suppose it had not been.",
+        "ask": "Suppose her first acetaminophen level had been 42 mcg/mL with normal AST and ALT, and no one could say when she had taken the acetaminophen. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Repeat the level in 4 hours and plot it on the nomogram",
+            "why": "The treatment nomogram works only for a single ingestion at a known time, starting 4 hours after it. With an unknown time the level cannot be plotted, and waiting delays the antidote."
+          },
+          {
+            "text": "No antidote, because the level is below the treatment line",
+            "why": "A level of 42 mcg/mL could be harmless 20 hours after ingestion or dangerous at 4 hours. Without a known time you cannot say which side of the line she is on."
+          },
+          {
+            "text": "Single-dose activated charcoal and observation",
+            "why": "Charcoal helps only within a few hours of ingestion and does not replace the antidote. It also needs a protected airway in a drowsy patient."
+          },
+          {
+            "text": "Urgent hemodialysis",
+            "why": "Dialysis is reserved for massive acetaminophen poisoning with very high levels plus coma or severe metabolic acidosis. N-acetylcysteine is the treatment for a level like this."
+          },
+          {
+            "text": "Start intravenous N-acetylcysteine now",
+            "correct": true,
+            "why": "When the time of ingestion is unknown (or doses were taken over hours), start N-acetylcysteine if acetaminophen is detectable or the aminotransferases are raised. It restores glutathione, which neutralizes the toxic metabolite NAPQI, and it prevents liver injury almost completely when started within 8 hours of ingestion. Continue it until acetaminophen is undetectable and AST is normal or falling."
+          }
+        ],
+        "keyPoint": "The acetaminophen nomogram needs a single ingestion at a known time. If the time is unknown, start N-acetylcysteine whenever acetaminophen is detectable or AST/ALT is elevated."
+      },
+      {
+        "id": "p3-lethal-means",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "major-depressive-disorder",
+        "lead": "Last one. She will leave the unit on sertraline. How it is prescribed matters as much as which drug it is.",
+        "ask": "Which of the following plans for her medicines after discharge is most likely to lower her risk of another overdose?",
+        "options": [
+          {
+            "text": "A 90-day supply by mail, kept in her bathroom cabinet",
+            "why": "A large supply in an unlocked cabinet is exactly the kind of access that made her attempt possible. Convenience is not the priority in the months after an attempt."
+          },
+          {
+            "text": "A 30-day supply, after she signs a no-suicide contract",
+            "why": "No-suicide contracts have no evidence of preventing suicide and do nothing to limit access to a lethal amount of medicine."
+          },
+          {
+            "text": "A 30-day supply, with her daughter phoning her each evening",
+            "why": "Regular contact from family is supportive, but it does not change what is within reach in the house during a crisis."
+          },
+          {
+            "text": "Small supplies, with home medicines locked and held by her husband",
+            "correct": true,
+            "why": "This is lethal-means counseling. Suicidal crises are often short, and people tend to use whatever is at hand, so putting time and distance between a person and a lethal method saves lives. Prescribe small amounts (for example 1-2 weeks at a time), and with her consent ask her husband to lock up or remove all medicines in the house, including over-the-counter drugs such as acetaminophen and his own prescriptions, and to hand out her doses. Ask about firearms every time. Sertraline is safer in overdose than a tricyclic, but combinations are still dangerous, and risk stays high in the weeks after discharge."
+          },
+          {
+            "text": "No antidepressant prescribed until her mood fully recovers",
+            "why": "Leaving severe depression untreated keeps her risk high. The answer is to treat it while limiting access to large amounts of medicine, not to withhold treatment."
+          }
+        ],
+        "keyPoint": "Lethal-means counseling after a suicide attempt: prescribe small quantities, lock up or remove medicines (including over-the-counter drugs and other household members' prescriptions) and firearms, with family help. Limiting access to methods lowers suicide deaths."
+      }
+    ]
+  }
+}

@@ -143,7 +143,7 @@ Hair styles: short, long, bun, buzz.
 | psych-eps-01 | acute-dystonic-reaction, tardive-dyskinesia, antipsychotic-induced-parkinsonism | Dystonia after haloperidol; other movement side effects | Mr. Ricardo Santos, 27 M, #c68642, short #141414 | reviewed |
 | psych-pcp-01 | phencyclidine-intoxication, methamphetamine-use-disorder | Agitation with vertical nystagmus | Mr. Travis Dalton, 25 M, #ffdbac, buzz #d8b45a | reviewed |
 | psych-cocaine-01 | cocaine-intoxication, beta-blockers | Agitated, hot and tachycardic after cocaine; benzodiazepines first; chest pain care | Mr. Dominic Ferraro, 33 M, #f1c27d, short #141414 | planned |
-| psych-tca-01 | tricyclic-antidepressant-toxicity, anticholinergic-toxicity | Overdose of an older antidepressant; wide QRS; sodium bicarbonate; safety plan | Mrs. Renee Dubois, 52 F, #ffdbac, short #6b4a2f | planned |
+| psych-tca-01 | tricyclic-antidepressant-toxicity, anticholinergic-toxicity | Overdose of an older antidepressant; wide QRS; sodium bicarbonate; safety plan | Mrs. Renee Dubois, 52 F, #ffdbac, short #6b4a2f | reviewed |
 | psych-phobia-01 | specific-phobia, vasovagal-syncope | Fainting at the sight of needles delays his care; exposure therapy | Mr. Kenneth Ofori, 35 M, #5c3a21, short #141414 | reviewed |
 | psych-delusional-01 | delusional-disorder, paranoid-personality-disorder, schizotypal-personality-disorder | Fixed belief that a neighbor tampers with her water; otherwise functioning well | Mrs. Esther Blum, 63 F, #ffdbac, short #9a9a9a | reviewed |
 | psych-rbd-01 | rem-sleep-behavior-disorder, sleepwalking, nightmare-disorder | Acting out dreams and hitting his wife in sleep; sleep study; link to Parkinson disease | Mr. Ramon Esquivel, 66 M, #e0ac69, short #9a9a9a | planned |
