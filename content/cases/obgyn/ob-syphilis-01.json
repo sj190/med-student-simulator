@@ -1,0 +1,612 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-syphilis-01",
+  "status": "draft",
+  "title": "Latent syphilis found at a first prenatal visit",
+  "rotation": "obgyn",
+  "guideline": "CDC Sexually Transmitted Infections Treatment Guidelines (2021); ACOG Clinical Practice Update: Screening for Syphilis in Pregnancy (2024)",
+  "topics": [
+    {
+      "topicId": "syphilis",
+      "name": "Syphilis screening algorithms (traditional and reverse sequence) and what each result means",
+      "level": "step2"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Staging: primary, secondary, early latent, late latent; unknown duration is treated as late latent",
+      "level": "step2"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Treatment in pregnancy: benzathine penicillin G only; 3 weekly doses for late latent; restart the series if a dose is more than 9 days late",
+      "level": "step2"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Penicillin allergy in pregnancy: allergy evaluation and desensitization, never doxycycline",
+      "level": "step2"
+    },
+    {
+      "topicId": "syphilis",
+      "name": "Treponema pallidum: thin spirochete, not seen on Gram stain, not grown in routine culture; dark-field or PCR of lesions, serology otherwise",
+      "level": "step1"
+    },
+    {
+      "topicId": "jarisch-herxheimer-reaction",
+      "name": "Jarisch-Herxheimer reaction after the first penicillin dose; contractions and fetal heart changes after 20 weeks",
+      "level": "step2"
+    },
+    {
+      "topicId": "prenatal-care",
+      "name": "Syphilis screening at the first visit, 28 weeks and delivery; HIV and STI testing; follow-up titers and partner treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "tetracyclines",
+      "name": "Tetracyclines are avoided in pregnancy (teeth and bone)",
+      "level": "step1"
+    },
+    {
+      "topicId": "antiphospholipid-syndrome",
+      "name": "Biologic false-positive nontreponemal test: antiphospholipid antibodies react with the cardiolipin antigen",
+      "level": "step1"
+    },
+    {
+      "topicId": "anterior-uveitis",
+      "name": "Ocular syphilis is treated as neurosyphilis with IV aqueous penicillin G",
+      "level": "step2"
+    },
+    {
+      "topicId": "hearing-loss-in-children",
+      "name": "Late congenital syphilis: Hutchinson teeth, saddle nose, saber shins, interstitial keratitis, eighth nerve deafness",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Destiny Howard",
+    "age": 20,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "bun",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hi. The nurse called and said a couple of my blood tests came back and the doctor wanted to go over them in person. Is the baby okay?",
+    "afterEncounter": "Thank you for explaining all of it straight. I've written down my own RPR checks at 6, 12 and 24 months so I don't miss them."
+  },
+  "opening": {
+    "time": "First prenatal visit",
+    "at": "14 wk",
+    "text": [
+      "A 20-year-old woman, gravida 1 para 0, comes to the obstetrics clinic for her first prenatal visit at 14 weeks 2 days of gestation, dated by a first-trimester ultrasound. Her periods have always been irregular, so she did not realize she was pregnant until about 10 weeks, and it then took several weeks to finish her insurance enrollment. She works early mornings at a commercial bakery and is in the first year of a dental hygiene program. The father is her partner of 14 months; they live together.",
+      "She has had some nausea, now improving. She has no bleeding, cramping or abnormal discharge. She has no medical problems and takes a prenatal vitamin. She does not smoke, drink alcohol or use drugs.",
+      "Her prenatal labs were drawn at a nurse intake visit 8 days ago. The hospital laboratory screens for syphilis with an automated treponemal antibody immunoassay; no other syphilis test has been run yet."
+    ],
+    "exam": {
+      "general": "Well-appearing young woman, calm but clearly worried about the call.",
+      "heent": "No oral ulcers or mucous patches. Pupils equal and reactive to light.",
+      "lymph": "No cervical, axillary, epitrochlear or inguinal lymphadenopathy.",
+      "skin": "No rash, including on the palms and soles. No patchy hair loss.",
+      "cardio": "Regular rate and rhythm. Soft systolic flow murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "pelvic": "Normal external genitalia with no ulcers, scars or moist plaques. Cervix closed, no discharge. Uterus soft and about 14-week size.",
+      "obstetric": "Fetal heart rate 156/min by handheld Doppler.",
+      "neuro": "Alert and oriented. Cranial nerves intact. Normal strength, reflexes, position sense and gait."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 82,
+      "bp": "108/66",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Prenatal panel (8 days ago)",
+        "values": {
+          "wbc": 8.4,
+          "hgb": 12.1,
+          "hct": 36,
+          "mcv": 86,
+          "plt": 236,
+          "abo-rh": "O, Rh(D) positive",
+          "ab-screen": "Negative",
+          "rubella": "Immune",
+          "varicella-igg": "Immune",
+          "hbsag": "Negative",
+          "anti-hbs": "Positive (vaccinated)",
+          "anti-hbc": "Negative",
+          "hcv-ab": "Negative",
+          "hiv": "Nonreactive",
+          "gc-ct": "Negative for both",
+          "ucx": "No growth",
+          "treponemal": "Reactive (treponemal chemiluminescence immunoassay)"
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-next-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "syphilis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Treponema pallidum particle agglutination (TP-PA) test",
+          "why": "A second, different treponemal test is the tie-breaker in the reverse sequence, used only when the treponemal immunoassay is reactive and the RPR is nonreactive. Run first, it would only repeat what the immunoassay already shows and would give no titer."
+        },
+        {
+          "text": "Quantitative rapid plasma reagin (RPR) test",
+          "correct": true,
+          "why": "Her lab uses the reverse sequence: a treponemal immunoassay first, then a quantitative nontreponemal test. A reactive RPR means current or past syphilis, and without documented past treatment she needs treatment; the titer is also the baseline for judging response. If the RPR were nonreactive, a second treponemal test (TP-PA) would decide between a false-positive screen and past or latent infection. In the traditional sequence the order is reversed: RPR or VDRL first, confirmed by a treponemal test."
+        },
+        {
+          "text": "Dark-field microscopy of a cervical swab",
+          "why": "Dark-field microscopy (or PCR) looks for spirochetes in fluid from a moist lesion such as a chancre or condyloma latum. She has no lesion, so there is nothing to sample."
+        },
+        {
+          "text": "Lumbar puncture for a CSF VDRL test",
+          "why": "Cerebrospinal fluid is examined when there are neurologic, eye or ear symptoms or signs. Her history and exam show none, and an asymptomatic woman with a positive screen does not need a lumbar puncture."
+        },
+        {
+          "text": "Repeat treponemal immunoassay in 4 weeks",
+          "why": "Treponemal antibodies usually stay positive for life, so repeating the same test adds nothing, and waiting a month delays treatment while the infection can cross the placenta."
+        }
+      ],
+      "keyPoint": "Reverse sequence: reactive treponemal immunoassay, then quantitative RPR; if the RPR is nonreactive, a second treponemal test (TP-PA) settles it. Traditional sequence: RPR or VDRL first, then a treponemal test to confirm.",
+      "reveal": {
+        "time": "Next day",
+        "at": "14 wk",
+        "text": [
+          "The RPR, drawn at the end of yesterday's visit, is reactive at a titer of 1:16. She comes back that afternoon to talk about it, and you go over her history in more detail.",
+          "She has never had a syphilis test that she knows of; this is her first pregnancy and her first prenatal care. She has never noticed a sore in the genital area or mouth, a rash on her palms or soles, patchy hair loss, or a flu-like illness with swollen glands. She has had two sexual partners: her current partner of 14 months, and a previous partner whom she stopped seeing a little over 2 years ago. She has no headache, vision changes, hearing loss, ringing in the ears or trouble with balance. She has never been treated for syphilis."
+        ],
+        "labs": [
+          {
+            "title": "Syphilis testing",
+            "values": {
+              "rpr": "Reactive, titer 1:16"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-stage",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "syphilis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Primary syphilis",
+          "why": "Primary syphilis is the stage of the chancre, a painless, firm, clean-based ulcer at the site of contact about 3 weeks after exposure. She has no ulcer now and recalls none."
+        },
+        {
+          "text": "Secondary syphilis",
+          "why": "Secondary syphilis brings a rash that often involves the palms and soles, mucous patches, condylomata lata, patchy hair loss, fever and swollen nodes. Her exam and history show none of these."
+        },
+        {
+          "text": "Early latent syphilis",
+          "why": "Latent syphilis is called early only when the infection clearly began within the past 12 months: a negative test in that time, symptoms of primary or secondary syphilis she remembers from that time (such as a painless sore months ago), or a partner with early syphilis. She has no such evidence."
+        },
+        {
+          "text": "Latent syphilis of unknown duration",
+          "correct": true,
+          "why": "Both tests are reactive, she has never been treated, and she has no signs or symptoms, so the infection is latent. Nothing places its start within the past 12 months: no prior negative test, no remembered sore or rash, and one of her two partners was more than 2 years ago. When the duration cannot be pinned down, it is managed as late latent syphilis. Her neurologic, eye and hearing review is normal, and nothing suggests tertiary disease (gummas, aortitis, tabes dorsalis)."
+        },
+        {
+          "text": "Biologic false-positive test",
+          "why": "A false positive is suspected when a nontreponemal test is reactive but the treponemal test is negative (for example in pregnancy, lupus or antiphospholipid syndrome). Here both a treponemal and a nontreponemal test are reactive, which confirms infection."
+        }
+      ],
+      "keyPoint": "Reactive treponemal and nontreponemal tests with no symptoms = latent syphilis. Early latent needs proof of infection within 12 months; otherwise it is late latent or unknown duration, and both are treated the same way.",
+      "reveal": {
+        "text": [
+          "You explain that the tests show a syphilis infection with no current symptoms, that it is common, curable and is passed on by sexual contact, and that treating it now protects the baby as well as her. She asks quietly whether this means her partner was unfaithful. You explain that the tests cannot say when or from whom she was infected, since the infection may have been present for years without symptoms.",
+          "She wants her partner tested and treated. The clinic offers to have the health department's partner services team notify him confidentially, or to give her information to share; she prefers to tell him herself tonight and agrees to the referral as a backup. She asks why a blood test was needed at all rather than a swab, as she had for chlamydia."
+        ]
+      }
+    },
+    {
+      "id": "q3-organism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "syphilis",
+      "ask": "Which of the following characteristics of the causative organism best explains why her diagnosis relies on antibody tests rather than staining or culture?",
+      "options": [
+        {
+          "text": "A thin spirochete that is not seen on Gram stain and does not grow on routine media",
+          "correct": true,
+          "why": "Treponema pallidum is a very thin, tightly coiled spirochete, too slender to be seen with ordinary light microscopy after Gram staining, and it cannot be grown on routine laboratory media. It can be seen in fluid from a moist lesion with dark-field microscopy or detected by PCR; without a lesion, as here, diagnosis depends on serology."
+        },
+        {
+          "text": "An obligate intracellular bacterium that needs living host cells to grow",
+          "why": "That describes Chlamydia trachomatis, which is why chlamydia is diagnosed with a nucleic acid test on a swab. Treponema pallidum lives outside cells."
+        },
+        {
+          "text": "A bacterium with no cell wall that does not retain the Gram stain",
+          "why": "That describes Mycoplasma, which lacks peptidoglycan and has sterols in its membrane. Treponema pallidum has a thin cell wall, the target of penicillin."
+        },
+        {
+          "text": "An acid-fast bacillus with a waxy mycolic acid wall that grows slowly",
+          "why": "That describes Mycobacterium, which is seen with acid-fast stains and is grown in culture over weeks. Neither applies to Treponema pallidum."
+        },
+        {
+          "text": "A gram-negative diplococcus that needs selective chocolate-based agar",
+          "why": "That describes Neisseria gonorrhoeae, which can be Gram-stained and cultured on Thayer-Martin agar, although nucleic acid tests are now used first."
+        }
+      ],
+      "keyPoint": "Treponema pallidum is a thin spirochete: invisible on Gram stain and not cultured routinely. Lesion fluid is examined by dark-field microscopy or PCR; otherwise syphilis is diagnosed by serology.",
+      "reveal": {
+        "text": [
+          "You tell her that the recommended treatment is benzathine penicillin G, 2.4 million units by intramuscular injection once a week for 3 weeks. She hesitates. When she was about 7, she developed itchy raised welts over her body on the second day of amoxicillin for an ear infection. She had no trouble breathing and no swelling of the lips or face. Her mother told her never to take penicillin again, and she has avoided it since. Her chart lists a penicillin allergy with hives."
+        ]
+      }
+    },
+    {
+      "id": "q4-penicillin-allergy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "syphilis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral doxycycline twice daily for 28 days instead of penicillin",
+          "harmful": true,
+          "why": "Doxycycline is the alternative for late latent syphilis in a nonpregnant patient with penicillin allergy. In pregnancy, tetracyclines bind to developing fetal teeth and bone (staining and impaired bone growth), and no regimen other than penicillin is proven to treat the fetus."
+        },
+        {
+          "text": "Intramuscular ceftriaxone daily for 10 days instead of penicillin",
+          "why": "Ceftriaxone has some activity against Treponema pallidum, but its dose and duration in pregnancy are not established, and it is not shown to prevent congenital syphilis. There is no proven alternative to penicillin in pregnancy."
+        },
+        {
+          "text": "Penicillin allergy evaluation, with desensitization if testing is positive",
+          "correct": true,
+          "why": "Penicillin is the only treatment known to cure syphilis in the mother and prevent congenital infection, so a pregnant woman with a penicillin allergy label should not be given another drug. Most people with such a label are not truly allergic. A history of hives raises the possibility of an IgE-mediated reaction, so she is referred to an allergist for penicillin skin testing, followed by an observed oral amoxicillin dose if negative; for a remote, hives-only reaction like hers, many allergists go straight to an observed oral amoxicillin challenge. If testing is positive, she is desensitized under monitoring and then given penicillin."
+        },
+        {
+          "text": "A single 2-g oral dose of azithromycin instead of penicillin",
+          "why": "Macrolide resistance in Treponema pallidum is widespread, a single dose is not a regimen for latent syphilis, and azithromycin does not reliably treat the fetus. It is not recommended for syphilis."
+        },
+        {
+          "text": "Postpone treatment until after delivery, then review the allergy",
+          "harmful": true,
+          "why": "Treponema pallidum can cross the placenta at any stage of pregnancy and maternal infection, causing miscarriage, stillbirth, hydrops or congenital syphilis. Treatment should start as soon as possible, and treatment at least 30 days before delivery is the goal."
+        }
+      ],
+      "keyPoint": "Syphilis in pregnancy is treated only with penicillin. With a penicillin allergy history: allergy evaluation (skin testing, then an observed challenge) and desensitization if truly allergic. Never doxycycline in pregnancy.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "14w6d",
+        "text": [
+          "She is seen in the allergy clinic. Skin prick and intradermal testing with penicillin reagents is negative, and she takes an observed oral dose of amoxicillin with no reaction over the next hour. The allergy label is removed from her chart.",
+          "That afternoon she receives her first injection of benzathine penicillin G 2.4 million units intramuscularly. Her partner has been referred to the county sexual health clinic.",
+          "Seven hours later she calls the obstetric triage line with chills and a headache and is asked to come in. She has a fever, aching muscles and feels flushed. She has no itching, hives, lip swelling, wheezing, abdominal pain, vaginal bleeding or leaking fluid. The injection site is mildly sore."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 108,
+          "bp": "104/62",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Flushed, sweating and shivering, uncomfortable, speaking in full sentences.",
+          "skin": "Warm and flushed. No hives or rash.",
+          "pelvic": "Cervix closed. No bleeding or fluid.",
+          "obstetric": "Uterus soft and not tender. Fetal heart rate 160/min by handheld Doppler."
+        },
+        "tests": [
+          {
+            "id": "pcn-allergy-test",
+            "result": "Skin prick and intradermal tests with penicillin major and minor determinant reagents negative; histamine control positive. Observed oral amoxicillin challenge: no reaction after 60 minutes."
+          }
+        ],
+        "findings": [
+          "flushing",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-fever-after-dose",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "jarisch-herxheimer-reaction",
+      "ask": "Which of the following is the most likely cause of her symptoms?",
+      "options": [
+        {
+          "text": "IgE-mediated allergic reaction to penicillin",
+          "why": "An immediate allergic reaction starts within minutes to an hour, with hives, itching, swelling, wheezing or low blood pressure. She has none of these, and her allergy testing and challenge were negative."
+        },
+        {
+          "text": "Serum sickness-like reaction to penicillin",
+          "why": "This immune-complex reaction appears 1-3 weeks after the drug, with rash, joint pain and fever. Her symptoms began within hours."
+        },
+        {
+          "text": "Acute HIV infection",
+          "why": "Acute HIV causes a flu-like illness with fever, sore throat, rash and swollen glands 2-4 weeks after exposure. Her HIV test was nonreactive, and her symptoms started a few hours after penicillin, which points to the treatment."
+        },
+        {
+          "text": "Intra-amniotic infection",
+          "why": "Infection of the amniotic fluid and membranes causes fever with uterine tenderness and often foul fluid, usually after the membranes rupture later in pregnancy. Her uterus is not tender and she has no leakage of fluid."
+        },
+        {
+          "text": "Jarisch-Herxheimer reaction",
+          "correct": true,
+          "why": "Within about 24 hours of the first dose of treatment for syphilis, spirochetes killed by penicillin release lipoproteins that trigger a burst of cytokines: fever, chills, headache, muscle aches and sometimes flushing or a fall in blood pressure. It is most common in early syphilis and less frequent in latent syphilis, but it can follow treatment of any stage. It is not an allergy and is not a reason to stop penicillin. Treat with antipyretics, fluids and rest; it settles within a day. After 20 weeks it can trigger contractions or fetal heart rate changes, so a pregnant patient that far along is evaluated for both."
+        }
+      ],
+      "keyPoint": "Fever, chills and myalgia within 24 hours of the first penicillin dose for syphilis = Jarisch-Herxheimer reaction: supportive care, continue treatment. After 20 weeks, check for contractions and fetal heart rate changes.",
+      "reveal": {
+        "time": "3.5 weeks later",
+        "at": "18w2d",
+        "text": [
+          "She was given acetaminophen and oral fluids, her fever fell within a few hours, and she went home that night; by the next morning she felt well. One week after the first dose, at 15 weeks 6 days, she received her second injection with no reaction.",
+          "Her partner was seen at the county sexual health clinic: his RPR was reactive at 1:8 with a reactive treponemal test, he had no symptoms or prior tests, and he started the same 3-week course.",
+          "She did not come to her visit for the third injection at 16 weeks 6 days. She returns today at 18 weeks 2 days, 17 days after her second injection: her grandmother had a stroke, and she spent two weeks out of state helping care for her. She feels well and has no fever or rash."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 80,
+          "bp": "108/64",
+          "rr": 14,
+          "weight": 66
+        },
+        "exam": {
+          "general": "Well-appearing.",
+          "skin": "No rash.",
+          "obstetric": "Fetal heart rate 150/min by handheld Doppler. Uterus soft, not tender."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-missed-dose",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "syphilis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give the third injection today to finish the series",
+          "why": "In a nonpregnant patient, a gap of up to 10-14 days between doses may be accepted. In pregnancy the doses must be 7 days apart (no more than 9), because steady penicillin levels are needed to treat both her and the fetus. A 17-day gap means the course has to start over."
+        },
+        {
+          "text": "Restart the full 3-dose weekly series today",
+          "correct": true,
+          "why": "Missed doses are not acceptable in pregnancy. When an interval between weekly doses of benzathine penicillin is longer than 9 days, the full course of 3 weekly doses is repeated, starting now. Plan around her schedule and set up reminders so the next doses are on time."
+        },
+        {
+          "text": "Give the third injection today and add a fourth next week",
+          "why": "Adding one extra dose is not an accepted regimen. The guideline is clear: after a missed dose in pregnancy the whole 3-dose series is repeated."
+        },
+        {
+          "text": "Switch to oral doxycycline for the rest of treatment",
+          "harmful": true,
+          "why": "Doxycycline is avoided in pregnancy because of effects on fetal teeth and bone, and it does not reliably treat the fetus. She now tolerates penicillin, so there is no reason to switch."
+        },
+        {
+          "text": "Check the RPR today and restart only if the titer has not fallen",
+          "why": "The titer is not used to decide whether an interrupted course was enough. Titers fall slowly in latent syphilis, and a single value at this point cannot show that the fetus is protected."
+        }
+      ],
+      "keyPoint": "Late latent syphilis in pregnancy: benzathine penicillin G 2.4 million units IM weekly for 3 weeks, 7-9 days apart. If any interval exceeds 9 days, restart the full series.",
+      "reveal": {
+        "time": "10 weeks later",
+        "at": "28 wk",
+        "text": [
+          "The series was restarted: she received injections at 18 weeks 2 days, 19 weeks 2 days and 20 weeks 2 days, each on time, with no reaction. Her partner completed his course. They were advised to avoid sex until both had finished treatment.",
+          "Her 20-week anatomy ultrasound was normal, with no signs of fetal infection. Now, at 28 weeks, she feels the baby move many times a day. Her third-trimester labs are back."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 86,
+          "bp": "110/68",
+          "rr": 14,
+          "weight": 72
+        },
+        "exam": {
+          "general": "Well.",
+          "skin": "No rash.",
+          "obstetric": "Fundal height 28 cm. Fetal heart rate 144/min.",
+          "pelvic": "Not examined today."
+        },
+        "labs": [
+          {
+            "title": "28-week labs",
+            "values": {
+              "rpr": "Reactive, titer 1:8",
+              "hiv": "Nonreactive",
+              "gc-ct": "Negative for both",
+              "ogtt-1h": 118
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-ob",
+            "name": "Anatomy ultrasound (20 weeks)",
+            "result": "Single live intrauterine pregnancy, size consistent with dates. Normal fetal anatomy. No hepatomegaly, ascites or hydrops; normal placental thickness; normal amniotic fluid volume."
+          }
+        ],
+        "findings": [
+          "gravid-abdomen"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-follow-up-titer",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "prenatal-care",
+      "ask": "Which of the following is the most appropriate next step in managing her syphilis?",
+      "options": [
+        {
+          "text": "Repeat the 3-dose benzathine penicillin series now",
+          "why": "Retreatment is for a sustained fourfold rise in titer (reinfection or treatment failure) or new signs of syphilis. Her titer has fallen from 1:16 to 1:8."
+        },
+        {
+          "text": "Lumbar puncture for a CSF VDRL test",
+          "why": "Cerebrospinal fluid is examined for neurologic, eye or ear findings, or when the titer fails to respond as expected over a much longer follow-up. She has no symptoms and her titer is falling."
+        },
+        {
+          "text": "Continue prenatal care and repeat the RPR at delivery",
+          "correct": true,
+          "why": "She completed adequate treatment at 20 weeks, well over 4 weeks before her due date, and her titer is falling. Many women do not reach a fourfold drop before delivery, especially in latent syphilis, and that alone is not treatment failure. All pregnant women are screened at the first visit, at 28 weeks and at delivery (ACOG 2024); for her, the 28-week and delivery RPRs also track her response and look for reinfection. Her delivery result and treatment record go to the pediatric team, who use them to decide how to evaluate the baby."
+        },
+        {
+          "text": "Measure a quantitative treponemal antibody level",
+          "why": "Treponemal tests are not reported as titers to follow treatment and usually stay positive for life. Response is followed with the same nontreponemal test (RPR), ideally from the same lab."
+        },
+        {
+          "text": "Intravenous aqueous penicillin G for 10-14 days",
+          "why": "Intravenous aqueous penicillin is the regimen for neurosyphilis and ocular or otic syphilis. She has no such findings and has responded to treatment."
+        }
+      ],
+      "keyPoint": "Follow treated syphilis with the same nontreponemal test (RPR). In pregnancy, retest at 28 weeks and at delivery; a fall of less than fourfold by delivery is common, while a sustained fourfold rise means reinfection or failure.",
+      "reveal": {
+        "time": "11 weeks later",
+        "at": "Delivery",
+        "text": [
+          "At 39 weeks 1 day she goes into labor and has a vaginal delivery of a healthy boy weighing 3.3 kg. Her RPR at delivery is reactive at 1:4, a fourfold fall from 1:16.",
+          "The pediatric team examines the baby, who has no rash, nasal discharge, enlarged liver or spleen, or jaundice. His RPR is 1:2, less than fourfold higher than his mother's. Because her penicillin course was adequate for her stage and ended more than 4 weeks before delivery, with no sign of reinfection, they classify him as 'congenital syphilis less likely': no spinal fluid testing, long-bone X-rays or blood count are needed. They recommend a single intramuscular dose of benzathine penicillin G 50,000 units/kg (close serologic follow-up is the alternative), and she agrees to the injection. She asks you to write down when her own next RPR checks are due."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 84,
+          "bp": "114/70",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Tired and happy, holding her son.",
+          "obstetric": "Fundus firm, 1 cm below the umbilicus. Normal lochia."
+        },
+        "labs": [
+          {
+            "title": "Delivery labs",
+            "values": {
+              "rpr": "Reactive, titer 1:4"
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Howard to the attending: a 20-year-old found at her first prenatal visit to have latent syphilis of unknown duration, treated with three weekly doses of benzathine penicillin after her allergy label was removed, with the series restarted after a missed dose, and a falling RPR by delivery.",
+    "questions": [
+      {
+        "id": "p1-false-positive-rpr",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "antiphospholipid-syndrome",
+        "lead": "Good. A screening result that points somewhere else.",
+        "ask": "A 31-year-old woman at her first prenatal visit has had two pregnancy losses at 10 and 12 weeks and a deep vein thrombosis in her calf last year. Her RPR is reactive at 1:2. A treponemal immunoassay and a TP-PA test are both negative. Which of the following best explains her RPR result?",
+        "options": [
+          {
+            "text": "Very early primary syphilis before antibodies to the organism form",
+            "why": "In the first days of infection all tests can be negative, but there is usually a chancre, and treponemal tests typically turn positive as early as or earlier than the RPR. Two negative treponemal tests argue against syphilis."
+          },
+          {
+            "text": "Syphilis that was treated in the past",
+            "why": "After treated syphilis the treponemal tests usually stay reactive for life, while the RPR falls or becomes nonreactive. Her treponemal tests are negative."
+          },
+          {
+            "text": "A prozone effect from a very high antibody level",
+            "why": "The prozone effect makes an RPR falsely negative when antibody levels are very high, mostly in secondary syphilis. It does not cause a low-titer positive result."
+          },
+          {
+            "text": "Antiphospholipid antibodies that react with the test antigen",
+            "correct": true,
+            "why": "Nontreponemal tests (RPR, VDRL) detect antibodies against a cardiolipin-lecithin-cholesterol antigen, not against the organism itself. Antiphospholipid antibodies can react with cardiolipin and give a low-titer false-positive RPR. With recurrent early losses and a venous clot, she should be tested for lupus anticoagulant, anticardiolipin and anti-beta2 glycoprotein I antibodies. Pregnancy, lupus, other infections, injection drug use and older age can also cause false positives."
+          },
+          {
+            "text": "Latent syphilis of unknown duration",
+            "why": "Latent syphilis is diagnosed when both treponemal and nontreponemal tests are reactive without symptoms. Two negative treponemal tests mean she does not have syphilis."
+          }
+        ],
+        "keyPoint": "RPR and VDRL use a cardiolipin antigen, so they can be falsely positive (usually low titer) in antiphospholipid syndrome, lupus, pregnancy and other infections. A negative treponemal test identifies the false positive."
+      },
+      {
+        "id": "p2-ocular-syphilis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "anterior-uveitis",
+        "lead": "Now a stage that needs a different treatment.",
+        "ask": "A 34-year-old man had a rash on his trunk, palms and soles 4 weeks ago that faded on its own. For 5 days he has had blurred vision and floaters in his right eye. Slit-lamp exam shows inflammatory cells in the anterior chamber and vitreous of the right eye. His neurologic exam is otherwise normal. RPR is reactive at 1:128 and a treponemal immunoassay is reactive. HIV testing is negative. He has no drug allergies. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Intravenous aqueous penicillin G for 10-14 days",
+            "correct": true,
+            "why": "Syphilis affecting the eye is treated as neurosyphilis, whatever the stage: aqueous crystalline penicillin G 18-24 million units a day intravenously (as a continuous infusion or every 4 hours) for 10-14 days, with urgent ophthalmology care. Cerebrospinal fluid testing can help, but treatment should not wait for it. Untreated ocular syphilis can cause permanent vision loss."
+          },
+          {
+            "text": "Benzathine penicillin G 2.4 million units IM once",
+            "why": "A single dose is enough for primary, secondary and early latent syphilis, but benzathine penicillin does not reach adequate levels in the eye or the central nervous system."
+          },
+          {
+            "text": "Benzathine penicillin G 2.4 million units IM weekly for 3 weeks",
+            "why": "Three weekly doses treat late latent syphilis. Like a single dose, it does not give the penicillin levels needed for ocular or neurologic syphilis."
+          },
+          {
+            "text": "Oral doxycycline 100 mg twice daily for 28 days",
+            "why": "Doxycycline is a second-line option for latent syphilis in nonpregnant adults with a penicillin allergy. It is not adequate for ocular syphilis, and he has no allergy."
+          },
+          {
+            "text": "Topical prednisolone eye drops alone",
+            "why": "Steroid drops may be added by the ophthalmologist to calm inflammation, but alone they leave the infection untreated and can let it progress."
+          }
+        ],
+        "keyPoint": "Neurosyphilis, ocular syphilis and otosyphilis (any stage): IV aqueous penicillin G 18-24 million units a day for 10-14 days. Benzathine penicillin does not reach the eye or CNS."
+      },
+      {
+        "id": "p3-late-congenital",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "hearing-loss-in-children",
+        "lead": "Last one: what happens when it is not treated in pregnancy.",
+        "ask": "A 10-year-old girl, adopted at age 6 with no birth or prenatal records, has had worsening hearing in both ears over the past year. Audiometry shows bilateral sensorineural hearing loss. She has widely spaced, notched upper central incisors, a flattened nasal bridge, forward bowing of both shins, and hazy corneas from past inflammation. Which of the following is the most likely underlying cause?",
+        "options": [
+          {
+            "text": "Congenital cytomegalovirus infection",
+            "why": "Congenital CMV is the most common infectious cause of sensorineural hearing loss in children, and the loss can progress. It comes with periventricular calcifications, microcephaly and chorioretinitis, not notched teeth, a saddle nose or bowed shins."
+          },
+          {
+            "text": "Congenital rubella syndrome",
+            "why": "Congenital rubella causes sensorineural deafness with cataracts and heart defects (patent ductus arteriosus, pulmonary artery stenosis), and in newborns a 'blueberry muffin' rash. It does not cause notched teeth or bowed shins."
+          },
+          {
+            "text": "Congenital toxoplasmosis",
+            "why": "Congenital toxoplasmosis causes chorioretinitis, hydrocephalus and calcifications scattered through the brain. Hearing loss can occur, but the dental and bone findings point elsewhere."
+          },
+          {
+            "text": "Osteogenesis imperfecta",
+            "why": "Osteogenesis imperfecta causes hearing loss (often conductive), blue sclerae, fragile bones with many fractures and discolored, brittle teeth. It does not notch the incisors or cause corneal inflammation."
+          },
+          {
+            "text": "Congenital syphilis",
+            "correct": true,
+            "why": "These are the late signs of congenital syphilis, appearing after age 2: Hutchinson teeth (notched, peg-shaped upper incisors), saddle nose, saber shins (forward bowing of the tibia), interstitial keratitis and eighth nerve deafness; the teeth, keratitis and deafness together are called the Hutchinson triad. Early signs in infancy include a runny nose (snuffles), a rash that can involve the palms and soles, hepatosplenomegaly, jaundice and bone changes. Screening and penicillin treatment in pregnancy prevent it."
+          }
+        ],
+        "keyPoint": "Late congenital syphilis: Hutchinson teeth, saddle nose, saber shins, interstitial keratitis and eighth nerve deafness. Early: snuffles, rash including palms and soles, hepatosplenomegaly."
+      }
+    ]
+  }
+}
