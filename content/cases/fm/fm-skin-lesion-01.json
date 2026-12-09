@@ -1,0 +1,514 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-skin-lesion-01",
+  "status": "draft",
+  "title": "Changing mole on the back: melanoma, plus a full skin exam that finds more",
+  "rotation": "fm",
+  "guideline": "NCCN Guidelines: Cutaneous Melanoma (2025); AAD guidelines of care for basal cell carcinoma (2018) and actinic keratosis (2021)",
+  "topics": [
+    {
+      "topicId": "melanoma",
+      "name": "Melanoma: ABCDE and the ugly duckling sign; full-thickness excisional biopsy with 1-3 mm margins",
+      "level": "step2"
+    },
+    {
+      "topicId": "melanoma",
+      "name": "Breslow thickness as the main prognostic factor; wide excision margins by depth; sentinel lymph node biopsy for 0.8 mm or more or ulceration",
+      "level": "step2"
+    },
+    {
+      "topicId": "melanoma",
+      "name": "Melanocytes from the neural crest; S-100, SOX10, HMB-45; radial vs vertical growth; BRAF V600E and the MAPK pathway",
+      "level": "step1"
+    },
+    {
+      "topicId": "melanoma",
+      "name": "Acral lentiginous melanoma in darker skin: palms, soles, nails; Hutchinson sign",
+      "level": "step2"
+    },
+    {
+      "topicId": "seborrheic-keratosis",
+      "name": "Seborrheic keratosis: stuck-on waxy plaques, no malignant potential, reassurance; Leser-Trélat sign",
+      "level": "step2"
+    },
+    {
+      "topicId": "basal-cell-carcinoma",
+      "name": "Basal cell carcinoma: pearly papule with rolled border and telangiectasias; locally invasive, rarely metastatic; Mohs surgery on the face",
+      "level": "step2"
+    },
+    {
+      "topicId": "actinic-keratosis",
+      "name": "Actinic keratosis: premalignant precursor of squamous cell carcinoma; cryotherapy or field therapy with topical 5-fluorouracil",
+      "level": "step2"
+    },
+    {
+      "topicId": "cutaneous-squamous-cell-carcinoma",
+      "name": "Squamous cell carcinoma in chronic scars and wounds (Marjolin ulcer), on the lower lip and in transplant recipients",
+      "level": "step2"
+    },
+    {
+      "topicId": "keratoacanthoma",
+      "name": "Keratoacanthoma: fast-growing crateriform nodule, managed by excision like a well-differentiated squamous cell carcinoma",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Douglas Moreland",
+    "age": 65,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#b5651d"
+      }
+    },
+    "greeting": "My wife made this appointment for me. She says the spot on my back has changed, and I can't see it myself.",
+    "afterEncounter": "I'll keep the hat on this time. My wife will make sure of it."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 65-year-old man comes to the office because his wife is worried about a mole on his upper back. She has rubbed lotion on his back for years and remembers the spot as small and evenly brown. Over the past 6 months it has grown, one side has turned almost black, and last week it left a small spot of blood on his undershirt. It does not itch or hurt.",
+      "He retired last year after 38 years as a land surveyor for the county roads department, most of it spent outdoors walking new road lines. He rarely wore sunscreen and often worked in a short-sleeved shirt without a hat. As a teenager he had several blistering sunburns working summers on a hay-baling crew. He has never had a skin biopsy.",
+      "He has hypertension and high cholesterol and takes lisinopril and atorvastatin. A screening colonoscopy at 60 was normal. He has never smoked and drinks a beer on weekends. No one in his family has had melanoma."
+    ],
+    "exam": {
+      "general": "Fair-skinned man with freckling on his shoulders, in no distress.",
+      "heent": "Thinning hair over the crown.",
+      "skin": "On the left upper back, an 11 x 8 mm brown-black lesion, mostly flat with one slightly raised area. It is asymmetric, with a notched, irregular border and several shades of tan, dark brown and black, plus a blue-gray zone at one edge. A small crust sits near the center. His other moles on the back are 3-5 mm, round, evenly tan to brown and look alike.",
+      "lymph": "No enlarged cervical, supraclavicular, axillary or inguinal lymph nodes."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "134/82",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 84
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "melanoma",
+      "ask": "Which of the following is the most likely diagnosis of the lesion on his back?",
+      "options": [
+        {
+          "text": "Seborrheic keratosis",
+          "why": "Seborrheic keratoses can be dark brown or black, but they look stuck on, with a waxy, rough surface and tiny white cysts. They do not arise from an old mole, turn blue-gray or bleed on their own."
+        },
+        {
+          "text": "Melanoma",
+          "correct": true,
+          "why": "The lesion meets every ABCDE criterion: Asymmetry, an irregular notched Border, several Colors including blue-gray, a Diameter over 6 mm, and Evolution (it grew, darkened and bled over months). It also stands out from his other moles, which all look alike: the ugly duckling sign. His risk factors are fair skin, decades of outdoor work, and blistering sunburns in his youth."
+        },
+        {
+          "text": "Solar lentigo",
+          "why": "Solar lentigines are flat, evenly colored tan to brown spots on sun-exposed skin such as the backs of the hands and the face. They are uniform, do not have a raised area, and do not bleed."
+        },
+        {
+          "text": "Pigmented basal cell carcinoma",
+          "why": "This form of basal cell carcinoma has flecks of pigment, but it keeps the pearly, translucent surface, rolled border and fine surface vessels of basal cell carcinoma and is most common on the face. A mole that changed color and shape over months points to melanoma."
+        },
+        {
+          "text": "Dermatofibroma",
+          "why": "A dermatofibroma is a firm brown papule, usually on the legs, that dimples inward when pinched from the sides. It stays the same size for years and does not have several colors."
+        }
+      ],
+      "keyPoint": "A pigmented lesion with asymmetry, irregular border, several colors, diameter over 6 mm or change over time (ABCDE), or one that looks unlike the patient's other moles (ugly duckling sign), is a melanoma until proven otherwise.",
+      "reveal": {
+        "text": [
+          "Your preceptor agrees that the lesion must be sampled today."
+        ]
+      }
+    },
+    {
+      "id": "q2-biopsy",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "melanoma",
+      "ask": "Which of the following is the most appropriate next step in evaluation of the lesion on his back?",
+      "options": [
+        {
+          "text": "Shave biopsy of the raised part of the lesion",
+          "why": "A superficial shave can cut through the tumor above its deepest point, so the pathologist cannot measure the true depth (Breslow thickness), which decides all later treatment. A deep saucerization shave is used by some dermatologists, but a sample of only the raised part is not acceptable."
+        },
+        {
+          "text": "Punch biopsy of the darkest area of the lesion",
+          "why": "A punch of one area samples only part of the lesion and may miss the thickest part, underestimating depth or missing the melanoma. Partial sampling is kept for lesions too large to remove whole or for sites such as the face where full excision is hard."
+        },
+        {
+          "text": "Wide local excision with 2 cm margins",
+          "why": "Wide margins are chosen by the measured tumor depth, which is not yet known; 2 cm may be more than needed. A wide excision before diagnosis also disturbs the lymph drainage that a sentinel lymph node biopsy needs to map."
+        },
+        {
+          "text": "Excisional biopsy with 1-3 mm margins of normal skin",
+          "correct": true,
+          "why": "A suspected melanoma should be removed whole, down into the fat, with a narrow rim of normal skin. This gives the pathologist the full lesion to make the diagnosis and measure Breslow thickness, ulceration and margins. The ellipse is oriented so that a later wide excision can be done easily, and the narrow margin keeps lymphatic drainage intact for sentinel node mapping."
+        },
+        {
+          "text": "Cryotherapy with liquid nitrogen",
+          "why": "Freezing destroys the lesion without giving any tissue for diagnosis, so the depth of a melanoma could never be measured and staging would be impossible. Cryotherapy is for actinic keratoses, warts and benign lesions, never for a suspicious pigmented lesion.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Suspected melanoma: full-thickness excisional biopsy with 1-3 mm margins. Avoid superficial shaves and partial samples that make depth impossible to measure, and do not do wide excision before the diagnosis and depth are known.",
+      "reveal": {
+        "text": [
+          "Before the biopsy, your preceptor asks you to finish a full skin exam, because a patient with one suspicious lesion often has others. He has three more kinds of lesions.",
+          "On his chest, back and abdomen are about twenty tan to dark brown plaques, 0.5-2 cm across, with a waxy, rough, stuck-on surface and tiny white dots in them. He says they have been showing up slowly over the past 20 years and his late father had the same ones.",
+          "On the left side of his nose is a 6 mm pink, shiny, pearly papule with a rolled border and fine branching blood vessels on its surface, with a small crust in the center. He says it has bled when he blows his nose on and off for about a year, heals, and then bleeds again.",
+          "On the thinning crown of his scalp and the backs of both hands are about a dozen pink patches, 3-8 mm across, with a rough, gritty scale that is easier to feel than to see."
+        ],
+        "exam": {
+          "heent": "6 mm pearly pink papule on the left nasal ala with a rolled border, fine branching surface vessels and a small central crust.",
+          "skin": "Left upper back: 11 x 8 mm asymmetric, multicolored lesion as before. Trunk: about 20 waxy, stuck-on tan to dark brown plaques with small white cysts. Scalp crown and backs of both hands: about 12 rough, scaly pink patches, 3-8 mm."
+        },
+        "findings": [
+          "nose-papule",
+          "actinic-keratoses"
+        ]
+      }
+    },
+    {
+      "id": "q3-trunk-plaques",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "seborrheic-keratosis",
+      "ask": "Which of the following is the most appropriate management of the plaques on his trunk?",
+      "options": [
+        {
+          "text": "Reassurance; no treatment is needed",
+          "correct": true,
+          "why": "These are seborrheic keratoses: benign growths of epidermal keratinocytes that look stuck on, with a waxy surface and small keratin-filled horn cysts. They are very common after 50, often run in families, and have no malignant potential. Their brown color comes from keratin and pigment trapped in the thickened epidermis, not from melanocytes multiplying, which is why they never become melanoma. They need no treatment; curettage or cryotherapy can remove one that is irritated or for cosmetic reasons. Biopsy only a lesion that looks atypical or is changing in a way that does not fit."
+        },
+        {
+          "text": "Shave biopsy of each of the plaques",
+          "why": "Classic seborrheic keratoses are diagnosed by their look. Sampling twenty benign lesions adds scars and cost and changes nothing."
+        },
+        {
+          "text": "Cryotherapy of all of the plaques",
+          "why": "Seborrheic keratoses never turn into cancer, so there is nothing to prevent. Cryotherapy is an option only if a lesion is irritated or he wants it gone for appearance."
+        },
+        {
+          "text": "Topical 5-fluorouracil to the trunk",
+          "why": "Topical 5-fluorouracil treats actinic keratoses, which are premalignant. It is not used for seborrheic keratoses, which are thick, benign and do not respond to it."
+        },
+        {
+          "text": "CT of the chest, abdomen and pelvis",
+          "why": "A sudden eruption of many seborrheic keratoses over weeks to months (the Leser-Trélat sign) can signal an internal cancer, most often a gastrointestinal adenocarcinoma, and calls for a search. His appeared slowly over 20 years, run in his family, and his colonoscopy was normal."
+        }
+      ],
+      "keyPoint": "Seborrheic keratoses are stuck-on, waxy, benign keratinocyte growths with no malignant potential: reassure. A sudden eruption of many of them (Leser-Trélat sign) should prompt a search for internal cancer, usually of the GI tract.",
+      "reveal": {
+        "text": [
+          "He is relieved about the spots on his chest. He asks about the bump on his nose, which he had blamed on dry air."
+        ]
+      }
+    },
+    {
+      "id": "q4-nose-papule",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "basal-cell-carcinoma",
+      "ask": "Which of the following is the most likely diagnosis of the papule on his nose?",
+      "options": [
+        {
+          "text": "Squamous cell carcinoma",
+          "why": "Squamous cell carcinoma is usually a firm, scaly, crusted or ulcerated nodule, often growing from an actinic keratosis on the scalp, ears, lower lip or hands. A smooth pearly surface with a rolled border and fine surface vessels fits basal cell carcinoma better."
+        },
+        {
+          "text": "Sebaceous hyperplasia",
+          "why": "Sebaceous hyperplasia gives soft, yellowish papules a few millimeters wide with a small central dip, often several on the forehead and cheeks. They do not crust or bleed repeatedly."
+        },
+        {
+          "text": "Intradermal nevus",
+          "why": "An intradermal nevus is a soft, skin-colored, dome-shaped mole that has been present and unchanged since early adulthood. It does not ulcerate and bleed, and a papule that bleeds and heals over and over needs a biopsy."
+        },
+        {
+          "text": "Amelanotic melanoma",
+          "why": "Melanoma without pigment can look like a pink papule and is easily missed, but it is rare and usually grows quickly without a pearly, rolled border. Biopsy separates the two; the classic look here is basal cell carcinoma."
+        },
+        {
+          "text": "Basal cell carcinoma",
+          "correct": true,
+          "why": "A pearly papule with a rolled border, branching surface vessels (telangiectasias) and a center that crusts, bleeds and heals again on sun-exposed facial skin is a nodular basal cell carcinoma. It is the most common cancer in the United States. It arises from basal keratinocytes, usually through loss of PTCH1 in the hedgehog pathway, and shows nests of basaloid cells with peripheral palisading. It invades locally and can destroy the nose if ignored, but it almost never metastasizes. A shave or punch biopsy confirms it. Off the face, low-risk tumors are treated by excision with 4 mm margins or by curettage and electrodesiccation; topical imiquimod or 5-fluorouracil can treat thin superficial ones."
+        }
+      ],
+      "keyPoint": "Pearly papule with rolled border and telangiectasias, often with a central ulcer, on the face = basal cell carcinoma: the most common skin cancer, locally destructive, rarely metastatic. On the face it is treated with Mohs surgery.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 10",
+        "text": [
+          "At the first visit, the back lesion was removed as an ellipse with a 2 mm rim of normal skin down to the fat and closed with sutures, and a shave biopsy was taken from the nose. He returns for suture removal and the pathology results."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Excisional biopsy, left upper back",
+            "result": "Ellipse of skin 3.6 x 1.3 cm containing an 11 x 8 mm pigmented lesion. Invasive melanoma, superficial spreading type, arising in a nevus, with radial and vertical growth phases. Breslow thickness 1.3 mm. No ulceration. Mitotic rate 3 per mm². No lymphovascular or perineural invasion. No satellite lesions. Peripheral and deep margins free of tumor (closest 2 mm). Tumor cells positive for S-100, SOX10 and HMB-45."
+          },
+          {
+            "id": "pathology",
+            "name": "Shave biopsy, left nasal ala",
+            "result": "Nodular basal cell carcinoma: nests of basaloid cells with peripheral palisading and clefts separating them from the surrounding stroma. Tumor extends to the deep margin."
+          }
+        ],
+        "exam": {
+          "skin": "Biopsy wound on the left upper back healing well; sutures removed. Seborrheic keratoses and scaly patches on the scalp and hands unchanged.",
+          "heent": "Shave biopsy site on the left nasal ala healing, with residual pearly border at its edge."
+        }
+      }
+    },
+    {
+      "id": "q5-cell-origin",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "melanoma",
+      "ask": "The tumor cells in the biopsy from his back stain for S-100 and HMB-45. These cells arise from which of the following embryologic structures?",
+      "options": [
+        {
+          "text": "Surface ectoderm",
+          "why": "Surface ectoderm forms the epidermal keratinocytes, hair and nails. His seborrheic keratoses, basal cell carcinoma and actinic keratoses all come from keratinocytes, but melanocytes only migrate into the epidermis; they do not arise there."
+        },
+        {
+          "text": "Neural tube",
+          "why": "The neural tube (neuroectoderm) forms the brain, spinal cord, retina and central glia. Melanocytes and Schwann cells come from the cells at the crest of the folding tube, not the tube itself."
+        },
+        {
+          "text": "Neural crest",
+          "correct": true,
+          "why": "Melanocytes come from neural crest cells that migrate to the basal layer of the epidermis, where they make melanin from tyrosine (via tyrosinase) and pass it to keratinocytes. S-100 and SOX10 mark neural crest derivatives; HMB-45 and Melan-A are more specific for melanocytes. Other neural crest derivatives include Schwann cells, dorsal root ganglia, the adrenal medulla, odontoblasts and the aorticopulmonary septum. About half of cutaneous melanomas carry an activating BRAF V600E mutation that keeps the MAPK pathway (RAF, MEK, ERK) switched on; it is the target of BRAF inhibitors such as vemurafenib and dabrafenib, given with a MEK inhibitor such as trametinib."
+        },
+        {
+          "text": "Mesoderm",
+          "why": "Mesoderm forms the dermis, blood vessels, muscle and bone. A dermatofibroma, for example, is a growth of dermal fibroblasts, but pigment cells are not of mesodermal origin."
+        },
+        {
+          "text": "Endoderm",
+          "why": "Endoderm lines the gut and forms the liver, pancreas, lungs and thyroid follicular cells. It contributes nothing to the skin."
+        }
+      ],
+      "keyPoint": "Melanocytes come from the neural crest; melanoma stains with S-100, SOX10, HMB-45 and Melan-A. BRAF V600E (about half of cutaneous melanomas) activates the MAPK pathway and is treated with BRAF plus MEK inhibitors in advanced disease.",
+      "reveal": {
+        "text": [
+          "Your preceptor explains the report to Mr. Moreland and his wife. The melanoma was caught while it is still confined to the skin as far as anyone can tell, and the next step depends on how deep it went."
+        ]
+      }
+    },
+    {
+      "id": "q6-after-breslow",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "melanoma",
+      "ask": "Based on the biopsy results, which of the following is the most appropriate next step in management of the melanoma?",
+      "options": [
+        {
+          "text": "Re-excision of the scar with 0.5 cm margins",
+          "why": "Margins of 0.5-1 cm are for melanoma in situ, which has not crossed into the dermis. His tumor is invasive and 1.3 mm deep, so 0.5 cm leaves too high a risk of local recurrence, and it skips staging of the lymph nodes."
+        },
+        {
+          "text": "Wide local excision with 1-2 cm margins and sentinel lymph node biopsy",
+          "correct": true,
+          "why": "Breslow thickness, the depth from the granular layer to the deepest tumor cell, is the strongest predictor of spread and sets the margins: in situ 0.5-1 cm, up to 1.0 mm 1 cm, 1.01-2.0 mm 1-2 cm, over 2.0 mm 2 cm. His tumor is 1.3 mm without ulceration (T2a), and it has entered the vertical growth phase, the stage in which melanoma can reach lymphatics. Sentinel lymph node biopsy is offered for tumors 0.8 mm or deeper or with ulceration; NCCN advises to consider it for T1b tumors and to offer it for T2 and deeper. It stages the nodes and is done at the same operation, after a tracer maps the first draining node."
+        },
+        {
+          "text": "Wide local excision with 2 cm margins and complete axillary lymph node dissection",
+          "why": "His nodes are normal on exam, and complete dissection without known nodal disease adds lymphedema and wound problems with no survival gain. Even when the sentinel node is positive, trials have shown no survival benefit from completion dissection; nodal ultrasound follow-up is used instead.",
+          "harmful": true
+        },
+        {
+          "text": "PET-CT and brain MRI before any further surgery",
+          "why": "Routine imaging is not recommended for stage I-II melanoma without symptoms: it rarely finds disease and often finds false alarms. Imaging is for nodal disease, thick or high-risk tumors, or symptoms."
+        },
+        {
+          "text": "BRAF mutation testing and a BRAF and MEK inhibitor",
+          "why": "BRAF testing guides therapy in stage III (resected high-risk) and stage IV melanoma. His tumor has not yet been staged with a sentinel node, and targeted therapy has no role in a melanoma that can be cured with surgery alone."
+        }
+      ],
+      "keyPoint": "Breslow thickness is the main prognostic factor in melanoma. It sets the wide excision margin (1 cm up to 1 mm deep, 1-2 cm for 1-2 mm, 2 cm over 2 mm) and the need for sentinel lymph node biopsy (0.8 mm or more, or ulceration).",
+      "reveal": {
+        "time": "1 month later",
+        "at": "Week 6",
+        "text": [
+          "Lymphoscintigraphy mapped the back to the left axilla. A surgical oncologist did a wide local excision with 2 cm margins and a left axillary sentinel lymph node biopsy. Two weeks ago, a dermatologic surgeon removed the basal cell carcinoma of the nose with Mohs surgery, which needed two stages to clear and was closed with a small local flap.",
+          "He returns to the clinic. The back has healed, and the nose repair is healing under a small dressing. Stage: IB (pT2a N0 M0)."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Wide local excision and sentinel nodes",
+            "result": "Wide excision, left upper back: healing biopsy site with scar, no residual melanoma. Margins free. Sentinel lymph nodes, left axilla: 0 of 2 involved (including S-100/SOX10 stains). Final stage pT2a pN0."
+          },
+          {
+            "id": "pathology",
+            "name": "Mohs surgery, left nasal ala",
+            "result": "Nodular basal cell carcinoma cleared after 2 stages. All margins free."
+          }
+        ],
+        "exam": {
+          "heent": "Small dressing over a healing flap repair on the left nasal ala; edges clean, no redness.",
+          "skin": "Healed linear scar about 15 cm long on the left upper back. About 12 rough, scaly pink patches on the scalp crown and backs of both hands, unchanged. Seborrheic keratoses on the trunk unchanged.",
+          "lymph": "Healed small left axillary incision. No enlarged lymph nodes."
+        },
+        "findings": [
+          "actinic-keratoses",
+          "nose-dressing"
+        ]
+      }
+    },
+    {
+      "id": "q7-scaly-patches",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "actinic-keratosis",
+      "ask": "He asks about the rough, scaly patches on his scalp and the backs of his hands. Which of the following is the most appropriate management of these lesions?",
+      "options": [
+        {
+          "text": "Observation only",
+          "why": "These are actinic keratoses: sun-damaged keratinocytes with dysplasia limited to the epidermis. A small fraction become squamous cell carcinoma, and many lesions mean a damaged field of skin, so current guidance is to treat them."
+        },
+        {
+          "text": "Topical corticosteroid cream",
+          "why": "Steroids calm eczema and other inflammatory rashes. They do nothing for dysplastic keratinocytes and can make the scale look better while the lesions persist."
+        },
+        {
+          "text": "Mohs surgery for each lesion",
+          "why": "Mohs surgery is for skin cancers in cosmetically or functionally important sites, like his basal cell carcinoma. It is far too much for a dozen premalignant patches confined to the epidermis."
+        },
+        {
+          "text": "Topical 5-fluorouracil to the scalp and hands",
+          "correct": true,
+          "why": "Actinic keratoses are rough, gritty pink patches on chronically sun-exposed skin, where UVB light causes thymidine dimers in DNA and p53 mutations in keratinocytes. They are the precursor of cutaneous squamous cell carcinoma. With many lesions across a sun-damaged area, field therapy treats the visible patches and the early damage around them. Topical 5-fluorouracil, a pyrimidine analog that blocks thymidylate synthase, is a first-line choice; expect redness and crusting for a few weeks. Cryotherapy is good for a few isolated lesions, and imiquimod or photodynamic therapy are alternatives. A lesion that is thick, tender or growing should be biopsied for squamous cell carcinoma."
+        },
+        {
+          "text": "Excision of each lesion with 4 mm margins",
+          "why": "Excision with 4 mm margins is the standard for a low-risk squamous or basal cell carcinoma. It would mean a dozen scars for lesions that respond to topical treatment."
+        }
+      ],
+      "keyPoint": "Actinic keratoses are rough, scaly patches on sun-damaged skin and the precursor of squamous cell carcinoma. Treat them: cryotherapy for a few, field therapy (topical 5-fluorouracil, imiquimod or photodynamic therapy) for many. Biopsy any that are thick, tender or growing.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 4",
+        "text": [
+          "He used 5-fluorouracil cream twice a day for 3 weeks. The patches turned red and crusted, then healed with smooth skin. At this skin check no new suspicious lesions are found, and the scars on his back and nose are well healed.",
+          "Your preceptor reviews his plan: a full skin exam every 6 months for the next few years, then at least once a year for life; no routine scans for stage IB melanoma. His wife checks his back each month with a mirror and a photo for comparison. He now wears a wide-brimmed hat and long sleeves when he works in his garden, uses a broad-spectrum sunscreen of SPF 30 or higher and reapplies it every 2 hours, and avoids the midday sun. His adult children have been told that a parent with melanoma raises their own risk and that they should have a skin exam."
+        ],
+        "exam": {
+          "skin": "Scalp crown and backs of hands: smooth, with faint pink areas where the actinic keratoses were. Healed scar on the left upper back. Seborrheic keratoses unchanged. No new suspicious lesions.",
+          "heent": "Flap repair on the left nasal ala healed, with a thin pale scar."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Moreland to Dr. Hale: the changing mole his wife found, the excisional biopsy that showed a 1.3 mm melanoma, the wide excision and negative sentinel nodes, and the basal cell carcinoma, seborrheic keratoses and actinic keratoses found on the full skin exam.",
+    "questions": [
+      {
+        "id": "p1-marjolin",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "cutaneous-squamous-cell-carcinoma",
+        "lead": "Skin cancer can also start in skin the sun never damaged.",
+        "ask": "A 58-year-old man has a sore on his left shin that has not healed for 4 months. The skin there was badly burned in a house fire 30 years ago and healed with a thick scar. The sore has hard, heaped-up edges and a crusted base and is slowly getting bigger. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Venous stasis ulcer",
+            "why": "Venous ulcers sit above the inner ankle, with leg swelling, brown hemosiderin staining and varicose veins. They have shallow, flat edges, not hard heaped-up ones."
+          },
+          {
+            "text": "Pyoderma gangrenosum",
+            "why": "Pyoderma gangrenosum is a painful ulcer with a purple, undermined edge that grows fast, often with inflammatory bowel disease or arthritis. It does not arise in an old burn scar."
+          },
+          {
+            "text": "Squamous cell carcinoma",
+            "correct": true,
+            "why": "A nonhealing ulcer with firm, raised edges inside an old burn scar is a Marjolin ulcer, almost always squamous cell carcinoma. Chronic scars, wounds, sinus tracts and osteomyelitis tracts all carry this risk, and these tumors spread more often than sun-related ones. A biopsy of the edge confirms it. Other settings for squamous cell carcinoma are the lower lip, solid organ transplant recipients on immunosuppression (risk many times higher than normal), HPV, arsenic exposure and xeroderma pigmentosum."
+          },
+          {
+            "text": "Basal cell carcinoma",
+            "why": "Basal cell carcinoma is linked to sun exposure and appears as a pearly papule, most often on the face. Cancer arising in a chronic scar is classically squamous cell carcinoma."
+          },
+          {
+            "text": "Diabetic neuropathic ulcer",
+            "why": "Neuropathic ulcers form over pressure points on the sole, such as under the metatarsal heads, in people with diabetes and loss of sensation. Nothing in his history suggests diabetes, and the shin is not a pressure point."
+          }
+        ],
+        "keyPoint": "A chronic wound or scar that changes or will not heal may be squamous cell carcinoma (Marjolin ulcer): biopsy the edge. SCC is also linked to actinic keratoses, the lower lip, and immunosuppression after organ transplant."
+      },
+      {
+        "id": "p2-acral",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "melanoma",
+        "lead": "Pigment changes on the hands and feet need a closer look too.",
+        "ask": "A 52-year-old Black woman notices a dark brown band running the length of her right thumbnail. Over the past year it has become wider and darker, and the brown color now spreads onto the skin of the fold at the base of the nail. She does not recall an injury. Her other nails are normal. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Subungual hematoma",
+            "why": "Blood under the nail follows an injury, is red-purple to black, and grows out toward the tip as the nail grows. It does not widen over a year or spread onto the skin around the nail."
+          },
+          {
+            "text": "Onychomycosis",
+            "why": "Fungal nail infection makes nails thick, yellow-white, crumbly and lifted from the nail bed, usually on the toes. It does not form a widening brown band with pigment on the nail fold."
+          },
+          {
+            "text": "Ethnic (racial) melanonychia",
+            "why": "Darker-skinned people often have thin, stable brown bands in several nails. A single band that widens, darkens and spreads onto the nail fold is not benign and needs a biopsy."
+          },
+          {
+            "text": "Glomus tumor",
+            "why": "A glomus tumor causes severe pain and cold sensitivity in a fingertip with a small blue-red spot under the nail. It is not a widening brown band."
+          },
+          {
+            "text": "Acral lentiginous melanoma",
+            "correct": true,
+            "why": "Acral lentiginous melanoma arises on the palms, soles and under the nails and is the most common melanoma type in people with darker skin; it is not linked to sun exposure. A single widening, darkening nail band, especially with pigment spreading onto the nail fold (Hutchinson nail sign), needs a biopsy of the nail matrix. It is often diagnosed late, which worsens the prognosis."
+          }
+        ],
+        "keyPoint": "In darker skin, melanoma is most often acral: palms, soles and nails. A widening nail band with pigment on the nail fold (Hutchinson nail sign) needs a nail matrix biopsy."
+      },
+      {
+        "id": "p3-keratoacanthoma",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "keratoacanthoma",
+        "lead": "Last one: a fast-growing lesion.",
+        "ask": "A 70-year-old man has a firm, dome-shaped nodule on the back of his right forearm. It appeared 5 weeks ago and grew quickly to 1.5 cm. Its center is a crater filled with a plug of keratin. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Excision with a rim of normal skin",
+            "correct": true,
+            "why": "A crater-shaped nodule with a central keratin plug that grows over a few weeks is a keratoacanthoma. Many shrink on their own, but under the microscope it is hard to tell from a well-differentiated squamous cell carcinoma, so it is removed whole and treated as one. Excision gives both the diagnosis and the cure."
+          },
+          {
+            "text": "Reassurance that it will shrink on its own",
+            "why": "Some keratoacanthomas regress over months, but a squamous cell carcinoma can look identical. Waiting risks leaving a cancer in place."
+          },
+          {
+            "text": "Cryotherapy with liquid nitrogen",
+            "why": "Freezing a nodule this thick may leave tumor behind and gives no tissue to rule out squamous cell carcinoma."
+          },
+          {
+            "text": "Topical corticosteroid cream",
+            "why": "Steroid cream is for inflammatory skin disease. It has no effect on a keratinocyte tumor and delays diagnosis."
+          },
+          {
+            "text": "Oral cephalexin for an infected cyst",
+            "why": "An infected cyst is red, warm, tender and fluctuant, sometimes draining pus. A firm nodule with a central keratin plug that grew over weeks is a tumor, not an infection."
+          }
+        ],
+        "keyPoint": "Keratoacanthoma: a crater-shaped nodule with a central keratin plug that grows over weeks. It is hard to tell from squamous cell carcinoma, so it is excised."
+      }
+    ]
+  }
+}
