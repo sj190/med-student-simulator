@@ -1,0 +1,534 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-vaginitis-01",
+  "status": "draft",
+  "title": "Vaginal discharge at 18 weeks: bacterial vaginosis, then trichomoniasis, then yeast",
+  "rotation": "obgyn",
+  "guideline": "CDC Sexually Transmitted Infections Treatment Guidelines (2021), with ACOG guidance on vaginitis",
+  "topics": [
+    {
+      "topicId": "bacterial-vaginosis",
+      "name": "Bacterial vaginosis: bedside work-up (pH, amine test, saline and KOH microscopy) and Amsel criteria",
+      "level": "step2"
+    },
+    {
+      "topicId": "bacterial-vaginosis",
+      "name": "Treating symptomatic BV in pregnancy (oral or vaginal metronidazole, or clindamycin); link with preterm birth",
+      "level": "step2"
+    },
+    {
+      "topicId": "trichomoniasis",
+      "name": "Trichomoniasis: NAAT beats the wet mount; 7-day metronidazole for women, partner treatment, retest within 3 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "metronidazole",
+      "name": "Disulfiram-like reaction: aldehyde dehydrogenase inhibition and acetaldehyde build-up",
+      "level": "step1"
+    },
+    {
+      "topicId": "vulvovaginal-candidiasis",
+      "name": "Candidiasis after antibiotics in pregnancy: diagnosis and 7-day topical azole; avoid oral fluconazole",
+      "level": "step2"
+    },
+    {
+      "topicId": "genitourinary-syndrome-of-menopause",
+      "name": "Atrophic vaginitis: pale thin mucosa, high pH, parabasal cells; low-dose vaginal estrogen",
+      "level": "step2"
+    },
+    {
+      "topicId": "vaginal-foreign-body",
+      "name": "Foul, blood-tinged discharge in a young girl: retained toilet paper",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervicitis",
+      "name": "Mucopurulent cervicitis: friable cervix, NAAT for gonorrhea and chlamydia, presumptive treatment",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Kayla Reed",
+    "age": 23,
+    "sex": "F",
+    "weightKg": 66,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "Hi. This is a little embarrassing, but something's not right down there and I want to make sure the baby's okay.",
+    "afterEncounter": "Thank you for explaining all of it and not making me feel strange about asking."
+  },
+  "opening": {
+    "time": "Same-day prenatal visit",
+    "at": "Day 1",
+    "text": [
+      "A 23-year-old woman, gravida 1 para 0 at 18 weeks 2 days of gestation, comes to the prenatal clinic at lunchtime between shifts at the bakery where she starts work at 4 a.m. For 6 days she has had a thin, watery, off-white discharge with a fishy smell that is strongest after intercourse. She has no itching, burning, pain, bleeding, cramping or leakage of fluid. Worried about the smell, she has used a vinegar douche twice this week.",
+      "This is a planned pregnancy. She has lived with her boyfriend for 3 years and says neither has had other partners in that time. Her prenatal labs at 11 weeks were normal. She has no medical problems, takes a prenatal vitamin, does not smoke and has not had alcohol since her positive pregnancy test."
+    ],
+    "exam": {
+      "general": "Well-appearing, a little anxious.",
+      "abdomen": "Soft and not tender.",
+      "obstetric": "Fundus about 2 cm below the umbilicus. Fetal heart rate 148/min by Doppler.",
+      "pelvic": "Vulva normal, no redness or swelling. Speculum: thin, homogeneous gray-white discharge coating the vaginal walls. Cervix pink and closed, with no discharge from the os and no bleeding on contact. No cervical motion, uterine or adnexal tenderness."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 86,
+      "bp": "108/66",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 66
+    },
+    "labs": [
+      {
+        "title": "Prenatal labs (11 weeks)",
+        "values": {
+          "abo-rh": "A, Rh(D) positive",
+          "ab-screen": "Negative",
+          "hiv": "Nonreactive",
+          "rpr": "Nonreactive",
+          "hbsag": "Negative",
+          "gc-ct": "Negative for both",
+          "rubella": "Immune"
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-bedside-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "bacterial-vaginosis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Transvaginal ultrasound to measure cervical length",
+          "why": "Cervical length helps estimate preterm birth risk, and many centers check it around the time of the anatomy scan. It tells you nothing about the cause of her discharge, which is what she came for."
+        },
+        {
+          "text": "Vaginal culture for Gardnerella vaginalis",
+          "why": "Gardnerella grows from the vagina of many women without any infection, so a positive culture does not mean bacterial vaginosis. BV is a shift in the whole vaginal flora, diagnosed at the bedside or with a Gram stain, not by culture."
+        },
+        {
+          "text": "Vaginal pH, amine test, and saline and KOH microscopy",
+          "correct": true,
+          "why": "Discharge is first worked up at the bedside with a sample from the side wall of the vagina: pH paper, a drop of KOH to release a fishy amine smell (the whiff test), a saline slide for clue cells, trichomonads and white cells, and a KOH slide for yeast. These separate bacterial vaginosis, trichomoniasis and candidiasis in a few minutes. Because the wet mount misses many trichomonas infections, a NAAT for trichomonas (with gonorrhea and chlamydia) is sent at the same visit."
+        },
+        {
+          "text": "Cervical cytology with HPV co-testing",
+          "why": "Cervical cancer screening starts at 21 with cytology every 3 years, and co-testing with HPV is not recommended before 30. Neither test evaluates vaginal discharge, and her cervix looks normal."
+        },
+        {
+          "text": "Urine culture",
+          "why": "Pregnant women are screened once for asymptomatic bacteriuria early in pregnancy. She has no urinary symptoms, and a urine culture does not explain a fishy vaginal discharge."
+        }
+      ],
+      "keyPoint": "Vaginal discharge: check pH, do the whiff test, and look at saline and KOH slides. Add a NAAT for trichomonas (and gonorrhea and chlamydia) because the wet mount misses many trichomonas infections.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Day 1",
+        "text": [
+          "You look at the slides with the resident. Swabs for trichomonas, gonorrhea and chlamydia NAAT are sent to the lab; results take 2-3 days."
+        ],
+        "labs": [
+          {
+            "title": "Vaginal fluid (bedside)",
+            "values": {
+              "wet-mount": "pH 5.0. Positive amine (whiff) test. Saline: many squamous cells with borders blurred by clinging bacteria (clue cells, about 30% of epithelial cells); few white cells; no motile organisms seen. KOH: no yeast or pseudohyphae."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "bacterial-vaginosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Physiologic leukorrhea of pregnancy",
+          "why": "Pregnancy increases a white, mild-smelling discharge with a normal acidic pH (4.5 or lower) and no clue cells. Her pH of 5.0, fishy odor and clue cells are not normal."
+        },
+        {
+          "text": "Vulvovaginal candidiasis",
+          "why": "Yeast causes itching, a red vulva and a thick white discharge with a normal pH. She has no itching, her pH is high, and the KOH slide shows no yeast or pseudohyphae."
+        },
+        {
+          "text": "Trichomoniasis",
+          "why": "Trichomonas also raises the pH and can give a fishy smell, but the discharge is usually yellow-green and frothy, with irritation, many white cells and sometimes a spotty red cervix. Clue cells, few white cells and no motile organisms make BV the best explanation, but the two often occur together and the wet mount misses many trichomonas infections, so the NAAT was sent."
+        },
+        {
+          "text": "Chlamydial cervicitis",
+          "why": "Cervicitis causes a mucopurulent discharge from the cervical os and a cervix that bleeds easily. Her cervix is normal and her vaginal fluid has few white cells."
+        },
+        {
+          "text": "Bacterial vaginosis",
+          "correct": true,
+          "why": "She meets all four Amsel criteria (three are enough): a thin, homogeneous gray-white discharge, pH above 4.5, a positive whiff test and clue cells making up at least 20% of epithelial cells. BV is an overgrowth of anaerobes and Gardnerella as protective lactobacilli fall. It is not inflammatory, so white cells are few and the vulva is not red. Douching is a known risk factor."
+        }
+      ],
+      "keyPoint": "Amsel criteria for bacterial vaginosis (3 of 4): thin gray-white discharge, pH above 4.5, positive whiff test, clue cells at least 20% of epithelial cells. Few white cells, no itching.",
+      "reveal": {
+        "text": [
+          "She asks whether this is something she caught from her boyfriend, and whether it could hurt the baby. The resident asks you to choose her treatment."
+        ]
+      }
+    },
+    {
+      "id": "q3-treat-bv",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "bacterial-vaginosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "No treatment until after delivery",
+          "why": "Symptomatic bacterial vaginosis is treated at any stage of pregnancy. BV in pregnancy is linked to preterm birth, early rupture of membranes and postpartum endometritis. Treatment relieves her symptoms but has not reliably lowered preterm birth, which is why women without symptoms in a low-risk pregnancy are not screened for BV. Waiting would leave her uncomfortable for 5 months."
+        },
+        {
+          "text": "Oral metronidazole 500 mg twice daily for 7 days",
+          "correct": true,
+          "why": "This is a first-line BV regimen and is safe in every trimester. Metronidazole gel or clindamycin cream in the vagina are also acceptable for BV. She should also stop douching, which upsets the normal flora and makes BV more likely to return. To her question: BV is linked to sex but is not a classic STI, and the 2021 CDC guidelines do not recommend routinely treating male partners. A 2025 trial found that treating male partners lowered recurrence, so this advice may change."
+        },
+        {
+          "text": "Oral fluconazole 150 mg as a single dose",
+          "why": "Fluconazole treats yeast, not the anaerobic overgrowth of BV. Her KOH slide shows no yeast, and oral fluconazole is avoided in pregnancy."
+        },
+        {
+          "text": "Defer treatment until the NAAT results return",
+          "why": "She already meets the criteria for BV, so it can be treated today. The NAAT results will be acted on separately when they come back."
+        },
+        {
+          "text": "Oral doxycycline 100 mg twice daily for 7 days",
+          "why": "Doxycycline is not a treatment for BV, and tetracyclines are avoided after the first trimester because they bind to the developing teeth and bones of the fetus.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Symptomatic BV in pregnancy: treat with oral metronidazole 500 mg twice daily for 7 days (or vaginal metronidazole or clindamycin). Metronidazole is safe in all trimesters.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "She has taken metronidazole for 3 days and the smell is already better. The clinic calls her about the NAAT results. She is upset: she has had only one partner for 3 years and is afraid of what the result means for her relationship.",
+          "The resident explains that trichomonas can be carried for months without symptoms by women and men, so the result does not show when or from whom it was acquired. Repeat HIV and syphilis screening are drawn because of the new STI."
+        ],
+        "labs": [
+          {
+            "title": "Vaginal swab NAAT",
+            "values": {
+              "trich": "Positive: Trichomonas vaginalis detected",
+              "gc-ct": "Negative for both"
+            }
+          },
+          {
+            "title": "STI screening (repeat)",
+            "values": {
+              "hiv": "Nonreactive",
+              "rpr": "Nonreactive"
+            }
+          }
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-trich-result",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "trichomoniasis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Switch her to a single 2-gram dose of oral metronidazole",
+          "why": "The single 2-gram dose is the regimen for men. In women, the 7-day course cures trichomoniasis more often, so she should stay on what she is taking."
+        },
+        {
+          "text": "Stop metronidazole because of the risk to the fetus",
+          "why": "Metronidazole has been studied widely in pregnancy without a rise in birth defects and is recommended for trichomoniasis in any trimester. Stopping would leave both infections untreated, and untreated trichomoniasis is linked to preterm birth and low birth weight.",
+          "harmful": true
+        },
+        {
+          "text": "Add oral tinidazole to her current regimen",
+          "why": "Tinidazole is an alternative for nonpregnant patients, not an add-on. It is avoided in pregnancy, and she is already on a regimen that treats trichomoniasis."
+        },
+        {
+          "text": "Finish the 7-day course and treat her boyfriend now",
+          "correct": true,
+          "why": "Oral metronidazole 500 mg twice daily for 7 days is the recommended trichomoniasis regimen for women, pregnant or not, so the course she started for BV already covers it. (Vaginal metronidazole gel would not have: it does not reach the urethra and nearby glands.) Classic clues she did not have are a frothy yellow-green discharge, motile pear-shaped flagellated organisms on the saline slide and a strawberry cervix with tiny red spots, so the NAAT made the diagnosis. Unlike BV, trichomoniasis is sexually transmitted, so her partner must be treated even without symptoms, by his own clinician or with a prescription she brings him where allowed. They should avoid sex until both have finished treatment and her symptoms are gone."
+        },
+        {
+          "text": "Repeat the trichomonas NAAT one week after treatment",
+          "why": "A NAAT too soon after treatment can detect leftover genetic material. Retesting is recommended for all women within 3 months of treatment because reinfection is common, but the urgent step today is treating her partner."
+        }
+      ],
+      "keyPoint": "Trichomoniasis: women take metronidazole 500 mg twice daily for 7 days (men a single 2 g dose), partners are treated, and women are retested within 3 months. Test for other STIs. BV, by contrast, is not a classic STI: CDC 2021 does not recommend routine partner treatment, though a 2025 trial found treating male partners lowered recurrence, so this may change.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 4",
+        "text": [
+          "Her boyfriend comes with her to the clinic that afternoon. He has no symptoms and agrees to treatment; he is given a single 2-gram dose of metronidazole and offered testing for gonorrhea, chlamydia, HIV and syphilis. Before he leaves, he asks whether he can have a few drinks at his cousin's wedding this weekend."
+        ]
+      }
+    },
+    {
+      "id": "q5-alcohol-reaction",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "metronidazole",
+      "ask": "Metronidazole is classically said to cause flushing, nausea, vomiting, headache and palpitations if alcohol is taken during or shortly after treatment. Which of the following mechanisms is thought to underlie this reaction?",
+      "options": [
+        {
+          "text": "Inhibition of aldehyde dehydrogenase, so acetaldehyde accumulates",
+          "correct": true,
+          "why": "Alcohol dehydrogenase turns ethanol into acetaldehyde, and aldehyde dehydrogenase turns acetaldehyde into acetate. Blocking the second step lets acetaldehyde build up, which causes the flushing, nausea and racing heart. This is how disulfiram works on purpose. Good evidence that metronidazole truly causes this reaction is limited (the 2021 CDC STI guidelines dropped the advice to avoid alcohol), but it remains a classic exam fact. To answer him: the traditional advice was to avoid alcohol for about 72 hours after a dose; CDC no longer requires it, though the drug label still advises against it."
+        },
+        {
+          "text": "Inhibition of alcohol dehydrogenase, so ethanol accumulates",
+          "why": "This is how fomepizole works in methanol and ethylene glycol poisoning. Blocking the first step would lower acetaldehyde, not raise it."
+        },
+        {
+          "text": "Inhibition of monoamine oxidase, so tyramine accumulates",
+          "why": "This describes the hypertensive crisis when someone on an MAO inhibitor, or linezolid, eats aged cheese or cured meat. It is not related to alcohol metabolism."
+        },
+        {
+          "text": "Induction of CYP2E1, so ethanol is cleared faster",
+          "why": "Chronic heavy drinking induces CYP2E1, which speeds up ethanol breakdown and makes acetaminophen more toxic. Faster clearance would not cause flushing and vomiting."
+        },
+        {
+          "text": "Potentiation of GABA-A receptors, so sedation deepens",
+          "why": "This is the dangerous additive effect of alcohol with benzodiazepines or barbiturates: drowsiness and slowed breathing, not flushing and vomiting."
+        }
+      ],
+      "keyPoint": "Disulfiram-like reaction = aldehyde dehydrogenase blocked, acetaldehyde builds up (flushing, nausea, tachycardia). Classic culprits: metronidazole, some cephalosporins (cefotetan, cefoperazone), first-generation sulfonylureas, griseofulvin, procarbazine.",
+      "reveal": {
+        "time": "12 days later",
+        "at": "Day 16",
+        "text": [
+          "She is now 20 weeks 3 days. She finished metronidazole over a week ago and the odor is gone. Her boyfriend took his dose, and they waited a week before having sex again.",
+          "She returns because for 3 days she has had intense vulvar itching, burning when urine touches the skin, and a thick white discharge. She is not sleeping well and has been scratching at night. She has had no fever, pelvic pain, bleeding or contractions, and no new soaps or detergents."
+        ],
+        "exam": {
+          "general": "Uncomfortable, shifting in her seat.",
+          "obstetric": "Fundus at the umbilicus. Fetal heart rate 144/min by Doppler.",
+          "pelvic": "Vulva red and mildly swollen, with scratch marks on the labia but no blisters or ulcers. Speculum: thick, white, clumped discharge stuck to the vaginal walls. Cervix normal and closed. No odor. Vaginal pH 4.2."
+        },
+        "findings": [
+          "gravid-abdomen"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-new-symptoms",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "vulvovaginal-candidiasis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Recurrent bacterial vaginosis",
+          "why": "BV comes back in many women, but it causes a thin, fishy discharge with a pH above 4.5 and no itching. Her discharge is thick, has no odor and her pH is 4.2."
+        },
+        {
+          "text": "Trichomonas reinfection",
+          "why": "Her partner was treated, they waited a week, and trichomoniasis gives a frothy, often yellow-green discharge with a raised pH. Her pH is normal."
+        },
+        {
+          "text": "Allergic contact dermatitis",
+          "why": "Contact dermatitis can make the vulva red and itchy, but it does not produce a thick, clumped vaginal discharge, and she has used nothing new on the skin."
+        },
+        {
+          "text": "Vulvovaginal candidiasis",
+          "correct": true,
+          "why": "Itching, a red swollen vulva and a thick white clumped discharge with a normal pH (4.5 or lower) and no odor are typical of yeast. She has two strong risk factors: pregnancy (high estrogen raises vaginal glycogen, which Candida feeds on) and a recent antibiotic course that cleared protective lactobacilli. Diabetes, corticosteroids and immunosuppression are others."
+        },
+        {
+          "text": "Genital herpes simplex infection",
+          "why": "Herpes causes painful clustered blisters or shallow ulcers, often with fever and tender groin nodes. She has scratch marks but no vesicles or ulcers."
+        }
+      ],
+      "keyPoint": "Itching + thick white discharge + normal pH (4.5 or lower) + no odor = Candida. Pregnancy, recent antibiotics and diabetes are classic risk factors.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Day 16",
+        "text": [
+          "The slides confirm it."
+        ],
+        "labs": [
+          {
+            "title": "Vaginal fluid (bedside)",
+            "values": {
+              "wet-mount": "pH 4.2. Negative amine (whiff) test. Saline: few white cells, no clue cells, no motile organisms. KOH: budding yeast and branching pseudohyphae."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-treat-yeast",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "vulvovaginal-candidiasis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Oral fluconazole 150 mg as a single dose",
+          "why": "This is a standard choice outside pregnancy. In pregnancy oral fluconazole is avoided: it has been linked to miscarriage, and high doses early in pregnancy to a pattern of birth defects.",
+          "harmful": true
+        },
+        {
+          "text": "Clotrimazole vaginal cream nightly for 7 days",
+          "correct": true,
+          "why": "In pregnancy, vulvovaginal candidiasis is treated with a topical azole (clotrimazole or miconazole) for 7 days. Very little is absorbed, and the longer course works better in pregnancy than shorter ones. The cream can also be applied to the vulva for the itching. Four or more episodes in a year is recurrent candidiasis: confirm with a culture (looking for non-albicans species) and, outside pregnancy, give a longer first course followed by weekly fluconazole for 6 months."
+        },
+        {
+          "text": "Another 7-day course of oral metronidazole",
+          "why": "Metronidazole has no activity against yeast. More antibiotic would further suppress lactobacilli and could make the candidiasis worse."
+        },
+        {
+          "text": "Intravaginal boric acid capsules for 14 days",
+          "why": "Boric acid is used for azole-resistant, non-albicans yeast outside pregnancy. It is avoided in pregnancy, and her infection is a first, uncomplicated episode.",
+          "harmful": true
+        },
+        {
+          "text": "Miconazole vaginal suppository as a single dose",
+          "why": "One-day and 3-day azole courses are fine for uncomplicated yeast in women who are not pregnant. In pregnancy only the 7-day topical courses are recommended, because short courses fail more often."
+        }
+      ],
+      "keyPoint": "Yeast vaginitis in pregnancy: topical azole (clotrimazole or miconazole) for 7 days. Avoid oral fluconazole and boric acid in pregnancy.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 22",
+        "text": [
+          "At her 22-week visit she reports that the itching settled within 3 days of starting the cream and she finished the full week. She has no discharge or odor. Her anatomy ultrasound last week was normal.",
+          "The plan: repeat the trichomonas NAAT in about 2 months (within 3 months of treatment), gestational diabetes screening at 24-28 weeks, and a call to the clinic if the itching, odor or discharge return. She is reminded that douching is not needed and makes BV more likely."
+        ],
+        "exam": {
+          "general": "Comfortable.",
+          "obstetric": "Fundus 2 cm above the umbilicus. Fetal heart rate 146/min by Doppler.",
+          "pelvic": "Not repeated; no symptoms."
+        },
+        "tests": [
+          {
+            "id": "us-ob",
+            "result": "Anatomy survey at 21 weeks: single live intrauterine pregnancy, size consistent with dates, normal fetal anatomy, normal amniotic fluid, posterior placenta not low-lying. Cervical length 3.9 cm."
+          }
+        ],
+        "findings": [
+          "gravid-abdomen"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Reed to Dr. Hale: a 23-year-old at 18 weeks with bacterial vaginosis diagnosed by Amsel criteria, a trichomonas NAAT that came back positive while she was on metronidazole, partner treatment, and yeast vaginitis after the antibiotics treated with a 7-day topical azole.",
+    "questions": [
+      {
+        "id": "p1-atrophic-vaginitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "genitourinary-syndrome-of-menopause",
+        "lead": "Good. Discharge and irritation look different at the other end of life.",
+        "ask": "A 61-year-old woman, 9 years past her last period, has had vaginal dryness, burning and pain with intercourse for a year, with a scant yellowish discharge. She has never used hormone therapy. Her vaginal walls are pale, thin and smooth with a few small hemorrhages. Vaginal pH is 6.5. Saline microscopy shows many small round parabasal cells and some white cells, with no clue cells, trichomonads or yeast. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral metronidazole for 7 days",
+            "why": "A high pH can suggest BV, but she has no clue cells, no fishy odor and the mucosa is thin and pale. Her high pH comes from loss of estrogen, not anaerobic overgrowth."
+          },
+          {
+            "text": "Oral fluconazole as a single dose",
+            "why": "No yeast is seen, and candidiasis is uncommon after menopause in women not taking estrogen because the vaginal lining has little glycogen."
+          },
+          {
+            "text": "Low-dose vaginal estrogen",
+            "correct": true,
+            "why": "Without estrogen the vaginal lining thins, loses glycogen and lactobacilli, and the pH rises; immature parabasal cells replace mature squamous cells. Vaginal moisturizers and lubricants help mild symptoms, and low-dose vaginal estrogen treats the cause with very little absorbed into the blood, so a progestin is not needed in a woman with a uterus."
+          },
+          {
+            "text": "Oral estrogen with a progestin",
+            "why": "Systemic hormone therapy is for bothersome hot flashes. For symptoms limited to the vagina and bladder, local estrogen works as well with far less systemic exposure."
+          },
+          {
+            "text": "Endometrial biopsy before any therapy",
+            "why": "Biopsy is needed for postmenopausal bleeding or a thick endometrial stripe. She has no bleeding, and low-dose vaginal estrogen does not require routine endometrial checks."
+          }
+        ],
+        "keyPoint": "Genitourinary syndrome of menopause: pale, thin mucosa, pH above 4.5, parabasal cells, dryness and painful intercourse. Treat with lubricants and moisturizers, then low-dose vaginal estrogen."
+      },
+      {
+        "id": "p2-foreign-body",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "vaginal-foreign-body",
+        "lead": "Now a child.",
+        "ask": "A 6-year-old girl is brought in for 3 weeks of a foul-smelling, brownish, blood-tinged discharge on her underwear. She has no itching, fever or urinary symptoms, and she has recently started wiping by herself. She talks comfortably about home and school, and there are no other concerns about her safety. The external genitalia are normal, with no bruising, tears or redness. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Group A streptococcal vulvovaginitis",
+            "why": "Strep vaginitis can give a blood-tinged discharge, but its hallmark is a bright red, painful vulva and perianal skin, often after a sore throat. Her external genitalia are normal."
+          },
+          {
+            "text": "Gonococcal vulvovaginitis",
+            "why": "Gonorrhea in a prepubertal child is always a sign of sexual contact and must be looked for when there is any concern, but it gives a purulent green-yellow discharge with a red vulva. A foul, blood-tinged discharge in a child who has just started wiping alone fits a retained object better."
+          },
+          {
+            "text": "Pinworm infection",
+            "why": "Pinworms cause intense itching around the anus and vulva at night. She has no itching, and they do not cause a foul, bloody discharge."
+          },
+          {
+            "text": "Lichen sclerosus",
+            "why": "Lichen sclerosus gives white, thin, wrinkled skin in a figure-of-eight around the vulva and anus, with itching and sometimes bruising. Her external genitalia are normal and she has no itching."
+          },
+          {
+            "text": "Retained wad of toilet paper",
+            "correct": true,
+            "why": "A vaginal foreign body, most often toilet paper, classically causes a persistent foul-smelling, blood-tinged discharge. It can often be seen with the child in the knee-chest position and flushed out with warm saline; if she cannot tolerate that, it is removed under sedation or anesthesia. Recurrent foreign bodies, an object she could not have placed herself, or a history that does not fit should prompt an assessment for abuse."
+          }
+        ],
+        "keyPoint": "Foul, blood-tinged vaginal discharge in a young girl suggests a foreign body, most often toilet paper. Look in the knee-chest position and remove it by warm saline irrigation, or under anesthesia if needed."
+      },
+      {
+        "id": "p3-cervicitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "cervicitis",
+        "lead": "Last one. Not every discharge comes from the vagina.",
+        "ask": "A 21-year-old woman has had 10 days of a yellow discharge and spotting after intercourse. She has had two new partners in the past 6 months and uses condoms sometimes. Her pregnancy test is negative. The cervix is red and swollen, yellow pus comes from the os, and a cotton swab touched to the cervix makes it bleed easily. There is no cervical motion, uterine or adnexal tenderness. Vaginal pH is 4.5, and saline microscopy shows many white cells with no clue cells or trichomonads. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "NAAT for gonorrhea and chlamydia and presumptive treatment today",
+            "correct": true,
+            "why": "Pus from the os and a cervix that bleeds easily define cervicitis. The most common identifiable causes are chlamydia and gonorrhea, though often none is found. NAAT is the test of choice. Because she is under 25 with new partners, she is treated presumptively today (doxycycline for chlamydia plus ceftriaxone for gonorrhea), tested for trichomonas, HIV and syphilis, and her partners are referred for treatment."
+          },
+          {
+            "text": "Colposcopy with biopsy of the friable cervix",
+            "why": "A cervix that bleeds on contact can worry clinicians about cancer, but here the pus and her risk factors point to infection. If the friability persists after treatment, or her screening cytology is abnormal, colposcopy is the next step."
+          },
+          {
+            "text": "Oral metronidazole for 7 days",
+            "why": "Metronidazole treats BV and trichomoniasis. She has no clue cells or trichomonads, and it does not treat chlamydia or gonorrhea."
+          },
+          {
+            "text": "Admission for intravenous antibiotics",
+            "why": "Admission is for pelvic inflammatory disease with severe illness, a tubo-ovarian abscess, pregnancy or failed outpatient treatment. She has no cervical motion, uterine or adnexal tenderness, so this is cervicitis, not PID."
+          },
+          {
+            "text": "Cervical culture, treating only if positive",
+            "why": "Culture is less sensitive than NAAT and slower. Waiting to treat a young woman with obvious cervicitis risks spread to her partners and progression to PID."
+          }
+        ],
+        "keyPoint": "Cervicitis = mucopurulent discharge from the os and/or a friable cervix. Send NAAT for gonorrhea and chlamydia (plus trichomonas) and treat presumptively when risk is high or follow-up is uncertain."
+      }
+    ]
+  }
+}
