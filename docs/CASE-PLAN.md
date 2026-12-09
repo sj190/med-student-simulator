@@ -179,7 +179,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-huntington-01 | huntington-disease | Chorea and mood change; repeats, anticipation, testing | Mr. Simon Ashford, 42 M, #ffdbac, short #6b4a2f | reviewed |
 | neuro-vertigo-01 | benign-paroxysmal-positional-vertigo, labyrinthitis, meniere-disease | Positional vertigo; Dix-Hallpike and Epley; HINTS for a stroke mimic (replaces blocked meningitis toward 20) | Mrs. Ingrid Sundberg, 66 F, #ffdbac, bun #d9d9d9 | reviewed |
 | neuro-narcolepsy-01 | narcolepsy, sleep-paralysis | Falling asleep in class; knees buckle when laughing; sleep study; modafinil | Mr. Julian Moss, 20 M, #8d5524, short #141414 | reviewed |
-| neuro-meningioma-01 | meningioma, brain-metastases, glioblastoma | Months of headache and a first seizure; dural-based mass; surgery vs watching | Mrs. Nadia Karimi, 58 F, #e0ac69, bun #2b1a10 | planned |
+| neuro-meningioma-01 | meningioma, brain-metastases, glioblastoma | Months of headache and a first seizure; dural-based mass; surgery vs watching | Mrs. Nadia Karimi, 58 F, #e0ac69, bun #2b1a10 | reviewed |
 | neuro-focal-seizure-01 | focal-seizure, neurocysticercosis | New focal seizure in a recent immigrant; cystic brain lesions; albendazole and an antiseizure drug | Mr. Efrain Quispe, 26 M, #a8723f, short #141414 | planned |
 | neuro-et-01 | essential-tremor, wilson-disease | Shaky hands when writing, better with alcohol; family history; propranolol; Wilson in the young | Mr. Neil Corrigan, 46 M, #ffdbac, short #6b4a2f | reviewed |
 | neuro-myotonic-01 | myotonic-dystrophy, duchenne-muscular-dystrophy | Grip that won't let go, cataracts, early balding; repeat expansion; heart conduction | Mr. Colin Vance, 38 M, #ffdbac, short #d8b45a | planned |
