@@ -1,0 +1,674 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-volvulus-01",
+  "status": "draft",
+  "title": "Sigmoid volvulus in a nursing-home resident with dementia",
+  "rotation": "surgery",
+  "guideline": "ASCRS Clinical Practice Guidelines for the Management of Colonic Volvulus and Acute Colonic Pseudo-Obstruction (2021), with the AGS Beers Criteria (2023) for his medicines",
+  "topics": [
+    {
+      "topicId": "sigmoid-volvulus",
+      "name": "Sigmoid volvulus: diagnosis on X-ray and CT, endoscopic detorsion, colectomy in the same admission, emergency resection for gangrene",
+      "level": "step2"
+    },
+    {
+      "topicId": "sigmoid-volvulus",
+      "name": "Why the sigmoid twists: a long, mobile loop on a mesentery with a narrow base",
+      "level": "step1"
+    },
+    {
+      "topicId": "drug-induced-constipation",
+      "name": "Anticholinergic medicines in older adults with dementia: constipation, deprescribing and the prescribing cascade",
+      "level": "step2"
+    },
+    {
+      "name": "Cecal volvulus: right colectomy, not endoscopic detorsion (lookalike)",
+      "level": "step2"
+    },
+    {
+      "topicId": "colonic-pseudo-obstruction",
+      "name": "Acute colonic pseudo-obstruction (Ogilvie syndrome): supportive care, then neostigmine (lookalike)",
+      "level": "step2"
+    },
+    {
+      "topicId": "acetylcholinesterase-inhibitors",
+      "name": "Neostigmine: cholinesterase inhibition, bradycardia and its reversal with atropine",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Edwin Pryor",
+    "age": 83,
+    "sex": "M",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "My belly is as tight as a drum. The aide says I haven't been to the toilet in days, but I can't remember.",
+    "afterEncounter": "The nurse showed me how the bag on my belly works. My daughter says I can go back to my room at the home soon."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "An 83-year-old man is sent to the emergency department from his nursing home because his abdomen has been swelling for 2 days. He has moderate Alzheimer dementia and cannot give a reliable history, so his daughter, who is his health care proxy, and the nursing-home transfer notes fill in the details. He worked for 30 years as a dispatcher for a county school bus service and has lived at the home for 3 years.",
+      "His last bowel movement was 4 days ago, and the aides have not heard him pass gas since yesterday. He refused breakfast and vomited once on the way in. He has lifelong constipation. Twice in the past year his abdomen swelled up in the same way and went down after a rectal tube and an enema at the home.",
+      "His medicines are donepezil, oxybutynin (started last year for new urinary urgency and incontinence), diphenhydramine at bedtime for sleep, amlodipine and senna as needed. He walks with a walker and feeds himself."
+    ],
+    "exam": {
+      "general": "Thin older man, restless and uncomfortable, holding his abdomen.",
+      "heent": "Dry mucous membranes.",
+      "cardio": "Mildly tachycardic, regular rhythm.",
+      "pulm": "Clear, shallow breaths because of the distended abdomen.",
+      "abdomen": "Massively distended and tympanic. The swelling is lopsided, bulging from the left lower quadrant up toward the right upper quadrant. Mild tenderness throughout, no guarding or rebound. High-pitched bowel sounds.",
+      "rectal": "Empty rectal vault. No mass, no blood on the glove.",
+      "mental": "Alert, oriented to himself only, which the nursing home says is his usual state."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 102,
+      "bp": "138/80",
+      "rr": 20,
+      "spo2": 95,
+      "weight": 64
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 141,
+          "k": 3.3,
+          "cl": 104,
+          "hco3": 25,
+          "bun": 31,
+          "cr": 1.3,
+          "glu": 118,
+          "ca": 9
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 10.9,
+          "hgb": 14.1,
+          "hct": 43,
+          "plt": 236
+        }
+      },
+      {
+        "title": "Other chemistry",
+        "values": {
+          "lactate": 1.5
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "xr-abd",
+        "result": "One enormously dilated loop of colon with no haustral folds, bent on itself like an inner tube. It rises out of the left side of the pelvis, and its rounded top sits under the right hemidiaphragm. Where its two limbs lie against each other, their walls form a dense white line that points down toward the left lower quadrant. Moderate gas in the transverse and descending colon. No gas in the rectum. Small bowel not dilated. No free air on the upright view."
+      }
+    ],
+    "findings": [
+      "distended-abdomen",
+      "dry-mucosa",
+      "thin-wasted",
+      "iv-line",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "sigmoid-volvulus",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Fecal impaction",
+          "why": "Impaction is common in constipated nursing-home residents, but the rectal exam would find hard stool in the vault and the film would show a stool-packed rectum. His rectum is empty, and the film shows a single giant twisted loop."
+        },
+        {
+          "text": "Acute colonic pseudo-obstruction",
+          "why": "Ogilvie syndrome dilates the colon evenly from the cecum down, often to the rectum, without any twist or blockage. It usually develops in someone already in hospital after surgery, trauma or a serious illness. His film shows one bent loop with its limbs side by side, the sign of a twist."
+        },
+        {
+          "text": "Sigmoid volvulus",
+          "correct": true,
+          "why": "An older, institutionalized man with dementia, lifelong constipation and anticholinergic medicines, now with massive distension, no stool or gas, and an empty rectum, fits sigmoid volvulus. The film is typical: a hugely dilated loop shaped like a bent inner tube or coffee bean, rising from the pelvis toward the right upper quadrant, with its limbs meeting at a line that points to the left lower quadrant. His two earlier episodes that settled with a rectal tube were probably twists that untwisted on their own."
+        },
+        {
+          "text": "Cecal volvulus",
+          "why": "When the cecum twists, the dilated loop starts in the right lower quadrant and usually ends up in the left upper abdomen, and the small bowel upstream fills with gas and fluid. It also tends to affect younger adults. His loop arises from the pelvis and his small bowel is not dilated."
+        },
+        {
+          "text": "Obstructing sigmoid carcinoma",
+          "why": "A cancer narrows the colon slowly, often with bleeding, weight loss or iron-deficiency anemia, and the film shows colon dilated down to a cut-off rather than one twisted loop. His hemoglobin is normal and his episodes have come and gone, which a fixed tumor would not do."
+        }
+      ],
+      "keyPoint": "Older, constipated, institutionalized patient with massive distension and obstipation, plus a bent inner tube or coffee-bean loop rising from the pelvis toward the right upper quadrant = sigmoid volvulus.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "He is kept nothing by mouth. A liter of lactated Ringer's is running and 40 mEq of potassium chloride is given IV. A CT scan is done to confirm the twist and to look for signs that the bowel wall is dying. The surgical team is called."
+        ],
+        "tests": [
+          {
+            "id": "ct-abd-contrast",
+            "result": "The sigmoid colon is massively dilated (12 cm) and forms an inverted U rising out of the pelvis. In the left lower quadrant its mesentery and vessels wind into a swirl (whirl sign), and both limbs of the loop taper to a point at the twist (bird's beak). The colon upstream is moderately dilated. The bowel wall enhances normally. No gas in the bowel wall, no portal venous gas, no free air, no free fluid. No mass."
+          }
+        ],
+        "findings": [
+          "distended-abdomen",
+          "dry-mucosa",
+          "thin-wasted",
+          "iv-line",
+          "iv-bag",
+          "emesis-basin"
+        ]
+      }
+    },
+    {
+      "id": "q2-detorsion",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "sigmoid-volvulus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Flexible sigmoidoscopy to untwist the loop, leaving a rectal tube",
+          "correct": true,
+          "why": "He has no peritonitis, his lactate is normal and the CT shows no sign of dead bowel. In that setting, endoscopic detorsion is the first treatment: the scope is passed gently through the twist, the loop empties, and the lining is checked for ischemia. A soft rectal tube is often left beyond the twist for a day or two to keep the loop decompressed. It succeeds in most patients and turns an emergency into a planned operation."
+        },
+        {
+          "text": "Emergency laparotomy with sigmoid resection and end colostomy",
+          "why": "Immediate surgery is for peritonitis, signs of gangrene or perforation, or failed endoscopic detorsion. Operating on an unprepared, distended 83-year-old as an emergency carries much higher mortality than a planned operation after detorsion."
+        },
+        {
+          "text": "Intravenous neostigmine with cardiac monitoring",
+          "harmful": true,
+          "why": "Neostigmine treats acute colonic pseudo-obstruction, where there is no physical blockage. Making the colon contract hard against a closed, twisted loop raises the pressure inside it and can cause perforation. A mechanical obstruction is a contraindication."
+        },
+        {
+          "text": "Nasogastric suction and a repeat abdominal X-ray in 12 hours",
+          "why": "A nasogastric tube can help a vomiting patient, but suction from above does not untwist a closed loop in the colon. Waiting allows the swelling to cut off the blood supply, and every hour raises the risk of gangrene and perforation."
+        },
+        {
+          "text": "Oral polyethylene glycol preparation, then colonoscopy",
+          "harmful": true,
+          "why": "Drinking liters of bowel preparation against a complete obstruction causes vomiting, aspiration and more distension, and can lead to perforation. The rectum and sigmoid can be reached without any preparation."
+        }
+      ],
+      "keyPoint": "Sigmoid volvulus without peritonitis, gangrene or perforation: endoscopic detorsion with flexible sigmoidoscopy, usually leaving a rectal tube, and inspection of the mucosa for ischemia.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 4",
+        "text": [
+          "The gastroenterology fellow performs a flexible sigmoidoscopy with light sedation. As the scope passes the twist, a large rush of gas and liquid stool follows, and the abdomen visibly goes down. A soft rectal tube is left beyond the twist and taped in place.",
+          "His daughter arrives and sits with him. He is calmer and asks for a drink of water."
+        ],
+        "tests": [
+          {
+            "id": "flex-sig",
+            "result": "At 22 cm from the anal verge the lumen spirals into a tight twist. The scope was advanced gently through it, with release of a large volume of gas and liquid stool. The lining of the twisted segment is pink and mildly swollen, with no dark, gray or ulcerated areas and no bleeding. Rectal tube placed above the twist."
+          }
+        ],
+        "vitals": {
+          "hr": 88,
+          "bp": "132/76",
+          "rr": 16,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Resting comfortably.",
+          "abdomen": "Much less distended, soft, mildly tender on the left. Bowel sounds present.",
+          "pulm": "Clear, breathing more deeply."
+        },
+        "findings": [
+          "dry-mucosa",
+          "thin-wasted",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-anatomy",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "sigmoid-volvulus",
+      "ask": "His daughter asks why the sigmoid colon, and not another part of his bowel, twisted. Which of the following features of the sigmoid colon best explains why it can twist?",
+      "options": [
+        {
+          "text": "It lies in the retroperitoneum, fixed to the back wall",
+          "why": "This describes the ascending and descending colon, which are held against the posterior abdominal wall and cannot rotate. The sigmoid is intraperitoneal and hangs free on its own mesentery."
+        },
+        {
+          "text": "It sits in the watershed zone between two arteries",
+          "why": "Watershed zones, such as the splenic flexure and the junction of the sigmoid and rectum, explain where ischemic colitis tends to occur. Blood supply has nothing to do with how mobile a segment is or whether it can rotate."
+        },
+        {
+          "text": "Its taeniae merge into one continuous outer muscle layer",
+          "why": "The taeniae coli spread into a continuous longitudinal layer at the rectum, not the sigmoid, and the muscle layer does not decide whether a segment can rotate."
+        },
+        {
+          "text": "It is a long, mobile loop hung on a mesentery with a narrow base",
+          "correct": true,
+          "why": "The sigmoid colon is intraperitoneal and hangs on the sigmoid mesocolon. When years of constipation stretch the loop until it is long and heavy while the root of its mesentery stays narrow, the two ends of the loop sit close together and act as a pivot. The loop can then rotate around its mesentery, usually counterclockwise. A twist of about 180 degrees blocks the lumen. Further twisting squeezes the mesenteric veins first and then the arteries, so the closed loop swells and can become ischemic."
+        },
+        {
+          "text": "It has the narrowest lumen of any part of the colon",
+          "why": "The sigmoid's small diameter and high pressure explain why diverticula form there and why tumors obstruct it early, but a narrow lumen does not let a segment rotate."
+        }
+      ],
+      "keyPoint": "The sigmoid twists because it is a long, redundant, intraperitoneal loop on a mesentery with a narrow base. Chronic constipation and colonic dysmotility lengthen the loop.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "The rectal tube keeps draining gas and stool. He is drinking clear liquids and walked the hallway with his walker and a physical therapist. His ECG is normal, he has no history of heart or lung disease, and the anesthesiologist judges him fit for surgery.",
+          "His daughter asks what happens next. She wants whatever will keep him safe, as long as he can return to his room at the home."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 3.9,
+              "cl": 105,
+              "hco3": 25,
+              "bun": 18,
+              "cr": 0.9,
+              "glu": 104,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.2,
+              "hgb": 13.2,
+              "hct": 40,
+              "plt": 221
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 80,
+          "bp": "134/78"
+        },
+        "exam": {
+          "heent": "Moist mucous membranes.",
+          "abdomen": "Soft, mildly distended, not tender."
+        },
+        "findings": [
+          "thin-wasted",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q4-definitive-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "sigmoid-volvulus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Return to the nursing home on a daily laxative regimen",
+          "why": "Detorsion fixes the twist but not the long, mobile loop that twisted. More than half of patients treated with detorsion alone twist again, often within weeks, and a recurrence can arrive already gangrenous. He has already had probable earlier episodes."
+        },
+        {
+          "text": "Sigmoid colectomy during this admission",
+          "correct": true,
+          "why": "After successful detorsion, a patient fit for surgery should have the sigmoid removed during the same hospital stay, usually within a few days once fluids and electrolytes are corrected. Removing the redundant loop prevents recurrence, and a planned operation on a decompressed, prepared colon is far safer than an emergency one. His proxy's wishes support it."
+        },
+        {
+          "text": "Repeat sigmoidoscopy only if the swelling comes back",
+          "why": "Waiting for the next twist accepts a high chance of recurrence, and each new episode carries a risk of gangrene. Repeated detorsion alone is kept for patients who cannot have or do not want surgery."
+        },
+        {
+          "text": "Colonoscopy as an outpatient in 6 weeks before deciding",
+          "why": "Sending him home with the loop still in place exposes him to a recurrence while he waits. The rectum and sigmoid were already seen at sigmoidoscopy and the CT showed no mass, so nothing needs to be settled before surgery."
+        },
+        {
+          "text": "Percutaneous endoscopic colostomy to tether the sigmoid",
+          "why": "Fixing the sigmoid to the abdominal wall with endoscopically placed tubes is an option for patients too frail for any operation. It has more complications and recurrences than resection, and he is fit for surgery."
+        }
+      ],
+      "keyPoint": "After successful endoscopic detorsion, sigmoid colectomy during the same admission for any patient fit for surgery, because recurrence after detorsion alone is common.",
+      "reveal": {
+        "time": "Day 3, late evening",
+        "at": "Day 3",
+        "text": [
+          "His laparoscopic sigmoid colectomy was booked for the morning of day 4, after a day of bowel preparation. After his usual bedtime diphenhydramine on day 2 he slept poorly, and through day 3 he was more confused than usual. That afternoon he pulled out his rectal tube. By evening his abdomen had swollen again, he had vomited twice and he felt hot. A nasogastric tube is placed.",
+          "The night resident asks you to see him. He moans when the bed is touched, and the bedside upright film shows the same giant sigmoid loop again, with no free air."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 126,
+          "bp": "90/54",
+          "rr": 24,
+          "spo2": 94
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 18,
+              "bun": 34,
+              "cr": 1.7,
+              "glu": 156,
+              "ca": 8.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 19.6,
+              "neut": 72,
+              "bands": 15,
+              "hgb": 14.6,
+              "hct": 44,
+              "plt": 188
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 4.8
+            }
+          }
+        ],
+        "exam": {
+          "general": "Pale, sweaty and drowsy. Wakes to voice but drifts off.",
+          "abdomen": "Tensely distended. Rigid lower abdomen with guarding and rebound tenderness. No bowel sounds.",
+          "mental": "Drowsy and inattentive, worse than his baseline.",
+          "skin": "Cool hands and feet, mottling over both knees.",
+          "heent": "Dry mucous membranes."
+        },
+        "findings": [
+          "distended-abdomen",
+          "dry-mucosa",
+          "thin-wasted",
+          "pallor",
+          "diaphoresis",
+          "drowsy",
+          "ng-tube",
+          "iv-line",
+          "iv-bag",
+          "emesis-basin"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-gangrene",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "sigmoid-volvulus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat the sigmoidoscopy and replace the rectal tube",
+          "harmful": true,
+          "why": "Endoscopic detorsion is only for a twist without signs of dead bowel. With peritonitis, fever, shock and a lactate of 4.8, the loop is likely gangrenous: inflating and pushing a scope through it can perforate it, and untwisting dead bowel releases bacteria and toxins into the circulation."
+        },
+        {
+          "text": "CT of the abdomen before choosing a treatment",
+          "why": "The diagnosis is already clear from the exam and the film. Peritonitis with septic shock is an indication for surgery whatever the scan shows, and the trip to the scanner only delays source control."
+        },
+        {
+          "text": "Fluids and antibiotics in the intensive care unit, then reassess",
+          "harmful": true,
+          "why": "Fluids and antibiotics are part of the answer, but they cannot help while a dead, twisted loop of colon stays in the abdomen. Without removing it, he will get sicker or the loop will perforate."
+        },
+        {
+          "text": "Fluids, antibiotics and the colectomy already booked for the morning",
+          "why": "The plan for an elective operation was right when the bowel was healthy. He now has peritonitis and septic shock, and waiting until morning leaves the source of sepsis in place for hours.",
+          "harmful": true
+        },
+        {
+          "text": "Fluids, antibiotics and emergency laparotomy with sigmoid resection",
+          "correct": true,
+          "why": "Peritonitis, fever, hypotension, a high white count with bands and a rising lactate after a recurrent twist mean the sigmoid has likely become gangrenous. He needs a 30 mL/kg crystalloid bolus, blood cultures and broad-spectrum antibiotics now, and emergency laparotomy. The dead loop is removed without first untwisting it. In a patient in shock with gangrenous bowel, the surgeon usually avoids joining the bowel ends and performs a Hartmann procedure (end colostomy, rectal stump closed)."
+        }
+      ],
+      "keyPoint": "Volvulus with peritonitis, sepsis or signs of gangrene or perforation: resuscitate, give antibiotics and operate right away. Endoscopy is contraindicated, and the dead loop is resected without untwisting it.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 8",
+        "text": [
+          "He received 2 liters of lactated Ringer's, blood cultures and IV piperacillin-tazobactam, and went to the operating room within the hour. The sigmoid was twisted a full turn; the loop was purple-black and dead, with cloudy, foul fluid around it but no hole. It was removed without untwisting. Because he was in septic shock, the bowel ends were not joined: an end colostomy was brought out in the left lower quadrant and the rectal stump was closed (Hartmann procedure).",
+          "He needed norepinephrine for 14 hours in the intensive care unit. His blood cultures grew nothing. He is now back on the surgical floor, eating a soft diet, walking with his walker, and the colostomy is working. His confusion has settled back to his usual state. The stoma nurse is teaching the nursing-home staff and his daughter how to care for it."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Sigmoid colon, 48 cm, markedly dilated. Hemorrhagic necrosis through the full thickness of the wall in a 30 cm segment. Margins viable. No tumor."
+          }
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 84,
+          "bp": "128/74",
+          "rr": 16,
+          "spo2": 96
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 1,
+              "glu": 110,
+              "ca": 8.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.4,
+              "hgb": 11.8,
+              "hct": 36,
+              "plt": 264
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 1
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, sitting up in a chair.",
+          "abdomen": "Midline incision clean and dry under the dressing. Pink stoma in the left lower quadrant with soft stool in the bag. Soft, appropriately tender around the incision.",
+          "mental": "Alert, oriented to himself, at his baseline.",
+          "skin": "Warm hands and feet. No mottling.",
+          "heent": "Moist mucous membranes."
+        },
+        "findings": [
+          "thin-wasted",
+          "abdominal-dressing",
+          "colostomy-bag",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-medicines",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "drug-induced-constipation",
+      "ask": "Before he returns to the nursing home, you review his medicine list with the team. Which of the following changes is most appropriate?",
+      "options": [
+        {
+          "text": "Keep all his medicines and add daily polyethylene glycol",
+          "why": "A daily osmotic laxative is reasonable, but leaving two strongly anticholinergic drugs in place keeps slowing his colon and clouding his thinking. The drugs that contribute to the problem should go first."
+        },
+        {
+          "text": "Change oxybutynin to tolterodine and keep diphenhydramine",
+          "why": "Tolterodine is another antimuscarinic bladder drug with the same effects on the gut and brain, and diphenhydramine is one of the most anticholinergic medicines in common use. This swaps one problem drug for another."
+        },
+        {
+          "text": "Stop oxybutynin and diphenhydramine",
+          "correct": true,
+          "why": "Both drugs block muscarinic receptors, which slows colonic movement, worsens constipation, and in a person with dementia worsens memory and raises the risk of delirium and falls. The Beers Criteria advise avoiding strongly anticholinergic drugs in older adults, especially those with dementia or chronic constipation. Oxybutynin also works directly against his donepezil, and it was likely started to treat urinary urgency that donepezil, a cholinesterase inhibitor, can itself cause: a prescribing cascade. Timed toileting and sleep routines come first; if a bladder drug is still needed, a beta-3 agonist such as mirabegron has no anticholinergic effects."
+        },
+        {
+          "text": "Replace diphenhydramine with lorazepam at bedtime",
+          "harmful": true,
+          "why": "Benzodiazepines in an 83-year-old with dementia raise the risk of falls, fractures, oversedation and delirium. The Beers Criteria advise avoiding them for sleep in older adults."
+        },
+        {
+          "text": "Replace diphenhydramine with amitriptyline at bedtime",
+          "why": "Amitriptyline is a tricyclic antidepressant with strong anticholinergic effects, so it would keep slowing his colon and clouding his thinking, and it also causes orthostatic hypotension, falls and cardiac conduction problems. The Beers Criteria advise avoiding tricyclics such as amitriptyline in older adults, particularly those with dementia."
+        }
+      ],
+      "keyPoint": "In older adults, and especially those with dementia or constipation, stop strongly anticholinergic drugs (oxybutynin, diphenhydramine, tricyclics). Watch for prescribing cascades such as donepezil causing urgency that is then treated with oxybutynin.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 10",
+        "text": [
+          "Oxybutynin and diphenhydramine are stopped. The nursing home will use a toileting schedule every 3 hours and a fixed bedtime routine, and he will take daily polyethylene glycol to keep his stool soft.",
+          "He returns to his room at the nursing home with his daughter. The surgeon explains that the colostomy could be reversed in a few months if he is well enough, but that many people of his age and health choose to keep it. He will be seen in the surgery clinic in 2 weeks."
+        ],
+        "findings": [
+          "thin-wasted",
+          "abdominal-dressing",
+          "colostomy-bag"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Pryor's case to the attending surgeon: his sigmoid volvulus, the endoscopic detorsion, the early recurrence with a gangrenous loop and the Hartmann procedure, and the changes to his medicines.",
+    "questions": [
+      {
+        "id": "p1-cecal-volvulus",
+        "kind": "lookalike",
+        "level": "step2",
+        "lead": "Good. The colon can twist in another place, and the treatment is different.",
+        "ask": "A 44-year-old woman has 12 hours of colicky abdominal pain, vomiting and distension. A CT shows a dilated, gas-filled cecum lying in the left upper abdomen, a swirl of mesentery in the right lower quadrant, and dilated loops of small bowel. The bowel wall enhances normally and there is no free air. Her abdomen is distended but has no guarding, and her lactate is normal. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Operation with right colectomy",
+            "correct": true,
+            "why": "This is cecal volvulus: the right colon twists and usually ends up in the left upper abdomen, with small bowel dilated upstream. Unlike sigmoid volvulus, it is treated with surgery, and resection of the right colon is preferred because it removes the loop and prevents recurrence. Even without signs of ischemia, the operation should not be delayed."
+          },
+          {
+            "text": "Flexible sigmoidoscopy to untwist the loop",
+            "why": "A sigmoidoscope cannot reach the cecum. Endoscopic detorsion works for the sigmoid, which lies within reach of the anus."
+          },
+          {
+            "text": "Colonoscopic detorsion and observation",
+            "why": "Reaching and untwisting a cecal volvulus with a colonoscope rarely works, risks perforating a distended cecum and delays the operation that will be needed anyway. Guidelines advise against it."
+          },
+          {
+            "text": "Intravenous neostigmine with cardiac monitoring",
+            "why": "Neostigmine is for pseudo-obstruction, where nothing is blocking the colon. Driving contractions against a twisted, closed loop can perforate it."
+          },
+          {
+            "text": "Nasogastric suction and a repeat CT in 24 hours",
+            "why": "Suction does not untwist the cecum, and waiting risks ischemia and perforation of a closed loop. Cecal volvulus is a surgical problem from the start."
+          }
+        ],
+        "keyPoint": "Cecal volvulus (dilated cecum displaced to the left upper abdomen, small bowel dilated): operate and resect the right colon. Endoscopic detorsion is for the sigmoid, not the cecum."
+      },
+      {
+        "id": "p2-ogilvie",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "colonic-pseudo-obstruction",
+        "lead": "Now a colon that is dilated without any twist.",
+        "ask": "A 78-year-old woman is 4 days out from repair of a hip fracture and takes oxycodone for pain. Her abdomen has become steadily more distended, though she passes a little gas. CT shows the colon dilated from the cecum to the rectum with a cecal diameter of 11 cm, no transition point, no twist and no free air. For 48 hours she has had nothing by mouth, nasogastric and rectal tubes, her opioid replaced with acetaminophen and her potassium and magnesium corrected, with no improvement. She has no peritonitis. Pulse is 84/min and blood pressure 126/72 mm Hg. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Emergency right colectomy",
+            "why": "Surgery is for perforation, ischemia or failure of both drug treatment and endoscopic decompression. She has none of these yet."
+          },
+          {
+            "text": "Flexible sigmoidoscopy to untwist the colon",
+            "why": "There is no twist to undo. The CT shows even dilation of the whole colon without a transition point, which means a motility problem, not a mechanical one."
+          },
+          {
+            "text": "Oral polyethylene glycol bowel preparation",
+            "why": "Large volumes of fluid by mouth add to the distension in a colon that cannot move it along, and raise the risk of vomiting and aspiration."
+          },
+          {
+            "text": "Intravenous neostigmine with cardiac monitoring",
+            "correct": true,
+            "why": "This is acute colonic pseudo-obstruction (Ogilvie syndrome): massive colonic dilation without a blockage, triggered by surgery, immobility and opioids. Supportive care comes first. When it fails after 24-48 hours, as here, IV neostigmine is the next step if there is no mechanical obstruction, no bradycardia and no active bronchospasm. It works within minutes in most patients. If it fails or cannot be given, colonoscopic decompression follows."
+          },
+          {
+            "text": "Another 72 hours of the same supportive care",
+            "why": "She has already had 48 hours of full supportive care without improvement. The longer the cecum stays this stretched, the higher the risk of ischemia and perforation, so treatment should be stepped up."
+          }
+        ],
+        "keyPoint": "Ogilvie syndrome: whole-colon dilation without obstruction in a hospitalized patient. Supportive care first (tubes, stop opioids and anticholinergics, fix electrolytes), then IV neostigmine, then colonoscopic decompression, and surgery only for ischemia or perforation."
+      },
+      {
+        "id": "p3-neostigmine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "acetylcholinesterase-inhibitors",
+        "lead": "Last one, about the drug you just chose.",
+        "ask": "While intravenous neostigmine is given, which of the following drugs should be ready at the bedside?",
+        "options": [
+          {
+            "text": "Naloxone",
+            "why": "Naloxone reverses opioids at mu receptors. It has no effect on the cholinergic effects of neostigmine."
+          },
+          {
+            "text": "Atropine",
+            "correct": true,
+            "why": "Neostigmine blocks acetylcholinesterase, so acetylcholine builds up at muscarinic and nicotinic receptors. The main danger is excess vagal effect on the heart: sudden, sometimes severe bradycardia, along with bronchospasm, salivation and sweating. Atropine (or glycopyrrolate) blocks muscarinic receptors and reverses these effects, so the patient is kept on a cardiac monitor and atropine is ready at the bedside. Neostigmine is a quaternary amine, so it does not cross into the brain."
+          },
+          {
+            "text": "Pralidoxime",
+            "why": "Pralidoxime reactivates acetylcholinesterase that has been bound by organophosphate poisons. Neostigmine's effect is short and reversible, and the immediate need here is to block muscarinic receptors."
+          },
+          {
+            "text": "Physostigmine",
+            "why": "Physostigmine is another cholinesterase inhibitor, used to reverse anticholinergic toxicity. It would add to neostigmine's effects, not reverse them."
+          },
+          {
+            "text": "Flumazenil",
+            "why": "Flumazenil reverses benzodiazepines at the GABA-A receptor. It does nothing for cholinergic excess."
+          }
+        ],
+        "keyPoint": "Neostigmine (reversible cholinesterase inhibitor, does not enter the brain) can cause bradycardia and bronchospasm: give it on a cardiac monitor with atropine or glycopyrrolate at hand."
+      }
+    ]
+  }
+}

@@ -53,7 +53,7 @@ Hair styles: short, long, bun, buzz.
 | surg-breast-cancer-01 | breast-cancer, intraductal-papilloma | Breast mass work-up: imaging, core biopsy, receptors | Mrs. Denise Carter, 52 F, #8d5524, short #141414 | reviewed |
 | surg-crc-01 | colorectal-cancer | Obstructing left-sided colon cancer; CEA; screening | Mr. Arthur Kim, 66 M, #f1c27d, short #555555 | reviewed |
 | surg-diverticulitis-01 | diverticular-disease | Diverticulitis with abscess; drainage; colonoscopy later | Mrs. Barbara Nowak, 69 F, #ffdbac, short #c9b28a | reviewed |
-| surg-volvulus-01 | sigmoid-volvulus | Elderly nursing-home patient; endoscopic detorsion | Mr. Edwin Pryor, 83 M, #e0ac69, short #e8e8e8 | planned |
+| surg-volvulus-01 | sigmoid-volvulus | Elderly nursing-home patient; endoscopic detorsion | Mr. Edwin Pryor, 83 M, #e0ac69, short #e8e8e8 | reviewed |
 | surg-mesenteric-01 | acute-mesenteric-ischemia, atrial-fibrillation | Pain out of proportion in AF; lactate; CT angiography | Mrs. Irene Vasquez, 77 F, #e0ac69, bun #9a9a9a | planned |
 | surg-limb-ischemia-01 | acute-limb-ischemia, compartment-syndrome, peripheral-artery-disease | Embolic limb ischemia; heparin; reperfusion compartment syndrome | Mr. Raymond Holt, 70 M, #f1c27d, short #9a9a9a | planned |
 | surg-nec-fasc-01 | necrotizing-fasciitis, diabetic-foot-infection | Pain out of proportion; crepitus; urgent debridement | Mr. Curtis Bowman, 55 M, #8d5524, buzz #141414 | planned |
