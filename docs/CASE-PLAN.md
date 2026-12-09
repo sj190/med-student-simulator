@@ -45,7 +45,7 @@ Hair styles: short, long, bun, buzz.
 | im-crohn-01 | crohn-disease, ulcerative-colitis | Diarrhea, weight loss and a perianal fistula; Crohn vs UC; biologic therapy | Mr. Aaron Feldman, 23 M, #ffdbac, short #6b4a2f | planned |
 | im-tb-01 | pulmonary-tuberculosis, histoplasmosis | Cough, night sweats, apical cavity; airborne isolation; four-drug therapy | Mr. Arnel Bautista, 45 M, #c68642, short #141414 | planned |
 | im-psvt-01 | paroxysmal-supraventricular-tachycardia, wolff-parkinson-white-syndrome | Sudden regular narrow-complex tachycardia; vagal maneuvers; adenosine | Ms. Jenna Albright, 34 F, #ffdbac, long #a8461e | reviewed |
-| im-di-01 | central-diabetes-insipidus, nephrogenic-diabetes-insipidus, primary-polydipsia | New polyuria and thirst; water deprivation test; desmopressin response | Mr. Yusuf Demir, 39 M, #e0ac69, short #141414 | planned |
+| im-di-01 | central-diabetes-insipidus, nephrogenic-diabetes-insipidus, primary-polydipsia | New polyuria and thirst; water deprivation test; desmopressin response | Mr. Yusuf Demir, 39 M, #e0ac69, short #141414 | reviewed |
 | im-b12-01 | vitamin-b12-deficiency, folate-deficiency | Macrocytic anemia with numb feet; pernicious anemia; B12 replacement | Mrs. Moira Gallagher, 62 F, #ffdbac, bun #c9b28a | reviewed |
 
 ## Surgery (surgery)

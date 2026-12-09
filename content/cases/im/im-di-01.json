@@ -1,0 +1,645 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-di-01",
+  "status": "draft",
+  "title": "Central diabetes insipidus from Langerhans cell histiocytosis of the pituitary stalk",
+  "rotation": "im",
+  "guideline": "Endocrine Society/ESE statement renaming diabetes insipidus (AVP deficiency and AVP resistance, 2022); Society for Endocrinology guidance on investigating polyuria-polydipsia; adult LCH consensus recommendations (2022)",
+  "topics": [
+    {
+      "topicId": "central-diabetes-insipidus",
+      "name": "Polyuria work-up: confirm over 3 L/day, exclude glucose and calcium, pair serum sodium/osmolality with urine osmolality",
+      "level": "step2"
+    },
+    {
+      "topicId": "central-diabetes-insipidus",
+      "name": "Water deprivation test: stopping rules, desmopressin phase, reading the result",
+      "level": "step2"
+    },
+    {
+      "topicId": "central-diabetes-insipidus",
+      "name": "After central DI is found: pituitary MRI (absent bright spot, stalk thickening) and anterior pituitary hormones; desmopressin and hyponatremia risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-polydipsia",
+      "name": "Primary polydipsia: low-normal sodium, concentrates urine with water deprivation alone",
+      "level": "step2"
+    },
+    {
+      "topicId": "nephrogenic-diabetes-insipidus",
+      "name": "Nephrogenic DI: causes (lithium, hypercalcemia, hypokalemia, X-linked V2 receptor) and treatment (thiazide, low-solute diet, NSAIDs, amiloride for lithium)",
+      "level": "step2"
+    },
+    {
+      "topicId": "langerhans-cell-histiocytosis",
+      "name": "Adult Langerhans cell histiocytosis: smoker's nodular-cystic lung disease with central DI; CD1a, langerin, Birbeck granules",
+      "level": "step1"
+    },
+    {
+      "topicId": "sarcoidosis",
+      "name": "Neurosarcoidosis as a cause of stalk thickening (lookalike)",
+      "level": "step2"
+    },
+    {
+      "topicId": "craniopharyngioma",
+      "name": "Craniopharyngioma: calcified cystic suprasellar mass (lookalike)",
+      "level": "step1"
+    },
+    {
+      "topicId": "syndrome-of-inappropriate-adh",
+      "name": "Vaptans block V2 receptors: used for SIADH, harmful in DI",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypernatremia",
+      "name": "Lowering chronic hypernatremia: 10-12 mEq/L per day at most; cerebral edema; free water deficit",
+      "level": "step2"
+    },
+    {
+      "topicId": "receptor-signaling",
+      "name": "V2 receptor (Gs, cAMP, aquaporin-2) versus V1 receptor (Gq, vasoconstriction)",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypothalamic-nuclei",
+      "name": "ADH is made in the supraoptic and paraventricular nuclei and stored in the posterior pituitary",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Yusuf Demir",
+    "age": 39,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Give me a second, I need to finish this water. I've been drinking like this for weeks and I'm still thirsty.",
+    "afterEncounter": "Thanks. I just want to get through a full shift without stopping every hour."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Clinic",
+    "text": [
+      "A 39-year-old man is seen in the internal medicine clinic for 6 weeks of constant thirst and passing large amounts of urine. He drives a refrigerated delivery truck on a regional route and now has to stop about every hour to find a restroom; his dispatcher has started asking why his deliveries run late. He gets up 4 to 5 times a night to urinate and each time drinks a large glass of water, preferably ice-cold, before going back to bed. He says the problem started over a few days rather than slowly. He has lost about 2 kg.",
+      "He has no known medical problems and takes no medications or supplements. He has never taken lithium, has no psychiatric history, and has had no head injury or surgery. He has smoked about a pack of cigarettes a day since age 19 and has had a dry cough for several months, which he blames on the cigarettes. He drinks 2 or 3 beers on weekends. His wife and two children are well."
+    ],
+    "exam": {
+      "general": "Well appearing. Refills a large water bottle at the sink twice during the visit.",
+      "heent": "Mucous membranes moist. Visual fields full to confrontation.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "pulm": "Clear to auscultation. No crackles or wheezes.",
+      "abdomen": "Soft, not tender. No liver or spleen enlargement. Bladder not palpable.",
+      "skin": "No rash.",
+      "neuro": "Alert and oriented. Cranial nerves normal. No focal deficits.",
+      "mental": "Calm, euthymic, organized thinking. No delusions or compulsions."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 82,
+      "bp": "128/80",
+      "rr": 14,
+      "spo2": 96,
+      "weight": 78
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-polyuria-first-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "Post-void residual volume and serum PSA level",
+          "why": "These look for prostate problems, which cause frequent small voids, a weak stream and incomplete emptying. He passes large volumes each time and drinks heavily, which points to true polyuria, not urinary frequency."
+        },
+        {
+          "text": "Water deprivation test in the clinic today",
+          "why": "The water deprivation test comes later, after polyuria has been confirmed and hyperglycemia and hypercalcemia excluded. It is done under close supervision, not in a clinic visit, because a person with diabetes insipidus can become dangerously dehydrated within hours."
+        },
+        {
+          "text": "Fasting glucose and hemoglobin A1c",
+          "why": "Uncontrolled diabetes mellitus is the most common cause of polyuria and must be excluded, but glucose alone is not enough. Without serum sodium, calcium, potassium and the urine osmolality, you cannot tell a water diuresis from a solute diuresis."
+        },
+        {
+          "text": "Electrolytes with serum and urine osmolality",
+          "correct": true,
+          "why": "Polyuria means more than about 3 L of urine a day; a 24-hour collection confirms it. The first tests separate the two kinds. A solute (osmotic) diuresis, most often from glucose, gives urine osmolality above about 300 mOsm/kg. A water diuresis gives dilute urine, usually under 300 and often under 150. Serum glucose, sodium, calcium and potassium look for diabetes mellitus and for the electrolyte causes of a kidney that cannot concentrate (high calcium, low potassium). Serum sodium also hints at the cause: high-normal in diabetes insipidus, low-normal in primary polydipsia."
+        },
+        {
+          "text": "A trial of desmopressin at bedtime",
+          "why": "Desmopressin before a diagnosis is risky. If the cause were primary polydipsia, he would keep drinking while his kidneys held water, and his sodium could fall dangerously. A trial also blurs the later diagnostic tests."
+        }
+      ],
+      "keyPoint": "Polyuria (over 3 L/day): first check serum glucose, sodium, calcium and potassium plus serum and urine osmolality. Urine osmolality over 300 = solute diuresis; under 300 = water diuresis (diabetes insipidus or primary polydipsia).",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "His 24-hour urine collection measured 7.4 L. The first results are back."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 143,
+              "k": 4.1,
+              "cl": 105,
+              "hco3": 26,
+              "bun": 11,
+              "cr": 0.9,
+              "glu": 92,
+              "ca": 9.4
+            }
+          },
+          {
+            "title": "Osmolality",
+            "values": {
+              "sosm": 293,
+              "u-osm": 112
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Colorless, clear",
+              "ua-sg": 1.003,
+              "ua-glucose": "Negative",
+              "ua-protein": "Negative",
+              "ua-ketones": "Negative",
+              "ua-blood": "Negative"
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "a1c": 5.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-deprivation-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Fluid restriction to 1.5 L a day at home, recheck in a week",
+          "harmful": true,
+          "why": "If he has diabetes insipidus, his kidneys will keep passing several liters a day whatever he drinks. Restricting fluids at home, unsupervised and while driving, could make him severely dehydrated and hypernatremic."
+        },
+        {
+          "text": "Supervised water deprivation test",
+          "correct": true,
+          "why": "He has a hypotonic polyuria (7.4 L/day, urine osmolality 112) with a normal glucose, calcium and potassium. His sodium of 143 is high-normal, which favors diabetes insipidus, but it is not high enough to rule out primary polydipsia. Withholding water under supervision shows whether he can concentrate his urine as his plasma becomes more concentrated. The test stops when the urine osmolality plateaus, sodium rises above 145, or he loses 3-5% of body weight; desmopressin is then given to separate central from nephrogenic causes. A high baseline copeptin (over about 21 pmol/L) without any deprivation already points to nephrogenic DI. Where available, plasma copeptin after a hypertonic saline or arginine stimulus is a newer, more accurate alternative. If his sodium had already been above 145 with dilute urine, deprivation would be skipped and desmopressin given directly."
+        },
+        {
+          "text": "MRI of the brain with pituitary views",
+          "why": "MRI looks for the cause once central diabetes insipidus is confirmed. Done first, a normal scan would not exclude it and an abnormal one would not tell you what kind of polyuria he has."
+        },
+        {
+          "text": "Psychiatric evaluation for compulsive water drinking",
+          "why": "Primary polydipsia is often seen with psychiatric illness and gives a low-normal sodium, because drinking is what drives the urine. He has no psychiatric history, a high-normal sodium, a sudden onset and night-time thirst, all of which favor diabetes insipidus. Testing, not an interview, makes the distinction."
+        },
+        {
+          "text": "Empiric desmopressin with a sodium check in a week",
+          "why": "Treating before the diagnosis is made risks hyponatremia if he turns out to have primary polydipsia, and it would not tell central from nephrogenic diabetes insipidus."
+        }
+      ],
+      "keyPoint": "Hypotonic polyuria with a normal sodium: do a supervised water deprivation test (or stimulated copeptin). Stop at a urine osmolality plateau, sodium over 145 or 3-5% weight loss, then give desmopressin.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Test hr 6",
+        "text": [
+          "He is admitted to the medical short-stay unit for the test. His last drink is at 7 AM. An IV line is placed for blood draws, and he is weighed and his urine collected every hour.",
+          "By 1 PM he is very thirsty and asking for water. His urine output has stayed around 350 to 400 mL per hour. His last three hourly urine osmolalities were 128, 135 and 138 mOsm/kg. He weighed 78.0 kg at the start and now weighs 75.6 kg."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "122/78",
+          "weight": 75.6
+        },
+        "labs": [
+          {
+            "title": "Water deprivation, hour 6",
+            "values": {
+              "na": 148,
+              "sosm": 306,
+              "u-osm": 138
+            }
+          }
+        ],
+        "exam": {
+          "general": "Thirsty and restless, otherwise well.",
+          "heent": "Dry mucous membranes and lips."
+        },
+        "findings": [
+          "dry-mucosa",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-stop-and-give-ddavp",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue water deprivation for another 6 hours",
+          "harmful": true,
+          "why": "He has already met the stopping rules: sodium 148, weight loss of 3.1% and a urine osmolality that has stopped rising. More hours without water add no information and risk severe hypernatremia and low blood pressure."
+        },
+        {
+          "text": "Infuse 0.9% saline and repeat the test tomorrow",
+          "why": "The deprivation phase has done its job. Repeating it wastes a valid result; what is missing is the response to desmopressin, which can be measured right now."
+        },
+        {
+          "text": "Diagnose primary polydipsia and advise fluid restriction",
+          "harmful": true,
+          "why": "In primary polydipsia the kidneys and ADH work, so urine concentrates well above 300 mOsm/kg as soon as drinking stops, and sodium stays normal. His urine stayed at 138 while his sodium rose to 148. Restricting fluids would make him dangerously hypernatremic."
+        },
+        {
+          "text": "Start hydrochlorothiazide and a low-salt diet",
+          "why": "This treats nephrogenic diabetes insipidus. Whether his problem is central or nephrogenic has not been determined yet."
+        },
+        {
+          "text": "Give desmopressin and measure urine osmolality over 2 hours",
+          "correct": true,
+          "why": "His plasma is now clearly concentrated (sodium 148, osmolality 306), a strong stimulus for ADH release, yet his urine is still dilute: he has diabetes insipidus. Desmopressin (for example 2 micrograms subcutaneously) now shows where the defect lies. If the kidneys respond with a large rise in urine osmolality (more than 50%), ADH was missing: central. If they barely respond, the kidney is resistant: nephrogenic."
+        }
+      ],
+      "keyPoint": "Stop water deprivation when sodium exceeds 145, weight falls 3-5% or urine osmolality plateaus. If the urine is still dilute, give desmopressin and recheck urine osmolality at 1 and 2 hours.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Test hr 8",
+        "text": [
+          "Desmopressin 2 micrograms was given subcutaneously at 1 PM. He was then allowed to drink, limited to about the volume of urine he passed during the test, to avoid water overload while the desmopressin acts. Within an hour his urine output fell to under 100 mL per hour."
+        ],
+        "vitals": {
+          "hr": 86,
+          "bp": "126/80"
+        },
+        "labs": [
+          {
+            "title": "1 hour after desmopressin",
+            "values": {
+              "u-osm": 412
+            }
+          },
+          {
+            "title": "2 hours after desmopressin",
+            "values": {
+              "na": 145,
+              "u-osm": 486
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable after drinking."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Central diabetes insipidus",
+          "correct": true,
+          "why": "His urine stayed dilute (138 mOsm/kg) while his plasma became hypertonic, so he could not concentrate it on his own. After desmopressin it rose to 486, an increase of about 250%. Kidneys that respond this well to ADH have been missing ADH: the posterior pituitary is not releasing it. The newer name for this condition is arginine vasopressin (AVP) deficiency. (A rise of about 10-50% is indeterminate and can mean partial central or partial nephrogenic DI.)"
+        },
+        {
+          "text": "Nephrogenic diabetes insipidus",
+          "why": "In nephrogenic diabetes insipidus the kidney does not respond to ADH, so urine osmolality barely changes after desmopressin (usually much less than 50%). Common acquired causes are lithium, high calcium and low potassium; his calcium and potassium are normal and he has never taken lithium."
+        },
+        {
+          "text": "Primary polydipsia",
+          "why": "Drinking too much water lowers plasma osmolality and switches off ADH, but the system is intact. When water is withheld, ADH is released and the urine concentrates without desmopressin, and sodium stays normal. His urine stayed dilute while his sodium reached 148."
+        },
+        {
+          "text": "Osmotic diuresis",
+          "why": "A solute diuresis (glucose, urea, mannitol) produces urine with an osmolality above about 300. His urine osmolality was 112 to 138 and his glucose is normal."
+        },
+        {
+          "text": "Cerebral salt wasting",
+          "why": "This follows brain injury, usually subarachnoid hemorrhage, and causes low sodium with high urine sodium and volume loss. He has a high sodium, dilute urine and no brain injury."
+        }
+      ],
+      "keyPoint": "Water deprivation then desmopressin: central DI = urine stays dilute, then rises more than 50% with desmopressin. Nephrogenic DI = stays dilute, little change with desmopressin. Primary polydipsia = concentrates with deprivation alone.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 6",
+        "text": [
+          "The desmopressin wore off overnight and his large urine volumes returned, but with free access to water his sodium this morning is 141 mEq/L. The resident points out that the diagnosis is made, but not its cause."
+        ],
+        "labs": [
+          {
+            "title": "Morning chemistry",
+            "values": {
+              "na": 141
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-find-the-cause",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT of the head without contrast",
+          "why": "CT shows bleeding and calcification but gives poor detail of the pituitary stalk and posterior pituitary. It misses the subtle changes that explain most cases of central diabetes insipidus."
+        },
+        {
+          "text": "Serum vasopressin (ADH) level",
+          "why": "Vasopressin is small, unstable and hard to measure reliably, and the deprivation test has already shown that it is lacking. Copeptin, made with vasopressin from the same precursor, is the stable marker used when a hormone measurement is needed."
+        },
+        {
+          "text": "MRI of the brain with gadolinium, pituitary views",
+          "correct": true,
+          "why": "Once central diabetes insipidus is confirmed, the next question is why. MRI of the hypothalamus and pituitary looks for tumors (craniopharyngioma, germinoma, metastases), infiltration (Langerhans cell histiocytosis, sarcoidosis) and inflammation (hypophysitis). The normal posterior pituitary is bright on T1 images because of stored hormone; this bright spot is usually lost in central diabetes insipidus. Anterior pituitary hormones are checked at the same time, because the same lesion can affect them; untreated cortisol deficiency can even mask DI, which appears once glucocorticoids are replaced."
+        },
+        {
+          "text": "Genetic testing of the vasopressin gene",
+          "why": "Inherited central diabetes insipidus (usually autosomal dominant mutations in the AVP gene) begins in childhood and runs in families. A man whose symptoms began suddenly at 39 needs imaging for an acquired cause first."
+        },
+        {
+          "text": "Ultrasound of the kidneys and bladder",
+          "why": "His kidneys responded normally to desmopressin, so the problem is not in them. Ultrasound would not show the cause of a lack of ADH."
+        }
+      ],
+      "keyPoint": "Central DI confirmed: get an MRI of the pituitary and hypothalamus (absent posterior bright spot, stalk thickening, mass) and check anterior pituitary hormones.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 6",
+        "text": [
+          "A thickened pituitary stalk usually means an infiltrative, inflammatory or neoplastic process, so the team looks for clues elsewhere in the body. Asked again about his cough, he says it has been there for about 6 months and that he now gets short of breath carrying crates up the loading ramp. A chest CT is done.",
+          "His prolactin is mildly raised, as happens when a stalk lesion interrupts the dopamine that normally holds prolactin down. His other anterior pituitary hormones are normal."
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "result": "Pituitary protocol. The normal T1 bright spot of the posterior pituitary is absent. The pituitary stalk is thickened (5 mm at its upper end; normal under about 3 mm) and enhances evenly with gadolinium. Anterior pituitary normal in size. No suprasellar mass, cyst or calcification. Optic chiasm not compressed. Brain otherwise normal."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Many small nodules, a few with central cavities, and numerous thin-walled cysts of irregular, varied shapes in the upper and middle zones of both lungs. The lung bases and costophrenic angles are spared. No enlarged hilar or mediastinal lymph nodes. No mass."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Anterior pituitary function (8 AM)",
+            "values": {
+              "cortisol": 14,
+              "tsh": 1.6,
+              "ft4": 1.2,
+              "prolactin": 26,
+              "lh": 4.2,
+              "testosterone": 420,
+              "igf1": 165
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-underlying-cause",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "langerhans-cell-histiocytosis",
+      "ask": "Which of the following is the most likely underlying cause of his diabetes insipidus?",
+      "options": [
+        {
+          "text": "Sarcoidosis",
+          "why": "Sarcoidosis can infiltrate the stalk and cause central diabetes insipidus, but its chest CT usually shows enlarged hilar lymph nodes and nodules along the lymphatic channels. Thin-walled cysts with cavitating nodules that spare the bases, in a smoker with no hilar nodes, point elsewhere."
+        },
+        {
+          "text": "Craniopharyngioma",
+          "why": "This tumor arises from remnants of Rathke pouch and appears as a cystic, often calcified mass above the sella, with headache and loss of the outer visual fields. His MRI shows an evenly thickened stalk and no cystic or calcified mass, and the tumor would not explain his lungs."
+        },
+        {
+          "text": "Lymphocytic hypophysitis",
+          "why": "Autoimmune inflammation of the pituitary can thicken the stalk and cause diabetes insipidus, and anterior forms occur mostly in women in late pregnancy or after delivery. It would not explain the nodules and cysts in his lungs."
+        },
+        {
+          "text": "Langerhans cell histiocytosis",
+          "correct": true,
+          "why": "This is a clonal disorder of Langerhans-type dendritic cells. In adults the lung form occurs almost only in smokers aged 20 to 40: small nodules in the upper and middle zones that cavitate and turn into irregular cysts, sparing the bases. The pituitary stalk is the most common site in the brain, and central diabetes insipidus is the most common hormone problem; it can come before or after the other signs. Tissue confirms it: cells that stain for CD1a and CD207 (langerin) and S-100, mixed with eosinophils, with Birbeck granules (tennis-racket shapes) on electron microscopy. About half carry a BRAF V600E mutation. Bone (lytic skull lesions) is the most common site overall; the childhood triad of skull lesions, DI and proptosis is called Hand-Schuller-Christian disease, and adults with the lung form can present with a spontaneous pneumothorax."
+        },
+        {
+          "text": "Metastatic lung cancer",
+          "why": "Lung and breast cancers can spread to the posterior pituitary and cause diabetes insipidus. At 39 with no lung mass and a pattern of cysts and small nodules in both lungs, cancer is much less likely; the cysts are typical of another smoking-related disease."
+        }
+      ],
+      "keyPoint": "Young smoker + central DI with a thickened pituitary stalk + upper-zone lung nodules and cysts sparing the bases = Langerhans cell histiocytosis (CD1a, langerin, Birbeck granules). Confirm with biopsy.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 7",
+        "text": [
+          "Pulmonology and hematology-oncology see him. They explain that the diagnosis must be confirmed on tissue, schedule a lung biopsy, and order a PET-CT to look for disease in bone and other organs. They tell him that stopping smoking is the most important single step for his lungs, and he agrees to set a quit date.",
+          "He wants to get back to work. Before he goes home, his polyuria needs treatment."
+        ],
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q7-treat-central-di",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "central-diabetes-insipidus",
+      "ask": "Which of the following is the most appropriate treatment for his polyuria?",
+      "options": [
+        {
+          "text": "Oral tolvaptan once daily",
+          "harmful": true,
+          "why": "Tolvaptan blocks V2 receptors, the receptors ADH uses in the kidney. It is used for hyponatremia from SIADH and for polycystic kidney disease. In diabetes insipidus it would make the water loss worse."
+        },
+        {
+          "text": "Oral desmopressin at bedtime, adjusted to symptoms",
+          "correct": true,
+          "why": "Desmopressin replaces the missing hormone. Starting with a bedtime dose controls the nights first, and the dose is then adjusted to daytime symptoms. The main risk is hyponatremia: with desmopressin on board his kidneys hold on to water, so he should drink only when thirsty rather than out of habit, and his sodium is checked within about a week and after each dose change. Some patients are told to delay a dose once a week to allow a short spell of urine output (an escape) that clears any retained water."
+        },
+        {
+          "text": "Hydrochlorothiazide with a low-salt diet",
+          "why": "Thiazides and a low-salt diet reduce urine volume in nephrogenic diabetes insipidus, where desmopressin does not work. His kidneys respond well to desmopressin, which corrects the defect directly."
+        },
+        {
+          "text": "Fluid restriction to 1.5 L a day",
+          "harmful": true,
+          "why": "Without ADH his kidneys pass several liters a day regardless of intake. Restricting water would make him hypernatremic and dehydrated, especially on long shifts in the truck."
+        },
+        {
+          "text": "High-dose prednisone to shrink the stalk",
+          "why": "Steroids alone are not the treatment for adult Langerhans cell histiocytosis with pituitary involvement; oncology plans systemic therapy once the biopsy confirms it. Diabetes insipidus from this disease rarely recovers even when the disease responds, so he needs hormone replacement either way."
+        }
+      ],
+      "keyPoint": "Central DI is treated with desmopressin (start at bedtime). Teach the patient to drink only to thirst and check sodium within a week: hyponatremia is the main risk.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "He started desmopressin 0.1 mg by mouth at bedtime and later added a morning dose. He now sleeps through the night and has gone back to full delivery shifts. His sodium one week after starting was 139 mEq/L.",
+          "The lung biopsy confirmed Langerhans cell histiocytosis, and the PET-CT showed disease only in the lungs and the pituitary stalk. Because the disease involves more than one organ, including the pituitary, hematology-oncology is starting systemic treatment. He stopped smoking 10 days ago with varenicline and counseling. Since diabetes insipidus from this disease is usually permanent, he will stay on desmopressin, and his anterior pituitary hormones will be checked every year."
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "126/78",
+          "weight": 78
+        },
+        "labs": [
+          {
+            "title": "1 week on desmopressin",
+            "values": {
+              "na": 139
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pet-ct",
+            "result": "FDG uptake in several nodules in both upper lungs and in the pituitary stalk. No bone, liver, spleen or lymph node lesions."
+          },
+          {
+            "id": "pathology",
+            "result": "Lung biopsy (video-assisted thoracoscopic): nodular collections of Langerhans-type cells with grooved, folded nuclei around small airways, mixed with many eosinophils. The cells stain for CD1a, CD207 (langerin) and S-100. BRAF V600E mutation detected. Diagnosis: Langerhans cell histiocytosis."
+          }
+        ],
+        "exam": {
+          "general": "Well, no longer carrying a water bottle.",
+          "heent": "Mucous membranes moist."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Demir to Dr. Hale: a 39-year-old delivery driver and smoker with central diabetes insipidus confirmed by water deprivation and a strong response to desmopressin, caused by Langerhans cell histiocytosis of the pituitary stalk and lungs.",
+    "questions": [
+      {
+        "id": "p1-hypernatremia-correction",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hypernatremia",
+        "lead": "Good. Now think about what could go wrong with him later.",
+        "ask": "Suppose that a year from now he is admitted after 3 days of vomiting, during which he could not keep down fluids or his desmopressin. He is drowsy, and his serum sodium is 162 mEq/L. Which of the following is the main danger if his sodium is brought down too quickly?",
+        "options": [
+          {
+            "text": "Osmotic demyelination of the pons",
+            "why": "Osmotic demyelination follows raising a chronically low sodium too fast. Here the sodium is being lowered."
+          },
+          {
+            "text": "Subdural bleeding from a shrinking brain",
+            "why": "Rapid brain shrinkage can tear bridging veins, but that is a danger of the hypernatremia itself when it develops fast, mainly in infants. Lowering the sodium does the opposite: it swells the brain."
+          },
+          {
+            "text": "Cerebral edema with seizures",
+            "correct": true,
+            "why": "Over 1 to 2 days of hypernatremia, brain cells protect their size by making extra solutes of their own. If plasma sodium then falls quickly, water moves into these cells faster than they can get rid of the extra solutes, and the brain swells, which risks seizures. In chronic hypernatremia lower the sodium by no more than about 10-12 mEq/L in 24 hours. His free water deficit is about 0.6 x 78 kg x (162/140 - 1), roughly 7.4 L, given over 2 days or more, with isotonic saline first if he is hypotensive, desmopressin restarted and sodium checked every few hours."
+          },
+          {
+            "text": "Hyperkalemia from potassium shifting out of cells",
+            "why": "Giving free water does not shift potassium out of cells. His potassium can actually fall from vomiting and should be replaced as needed."
+          },
+          {
+            "text": "Hyperchloremic metabolic acidosis",
+            "why": "Large volumes of 0.9% saline can cause a mild normal-gap acidosis, but it is harmless and not the main danger of correcting hypernatremia."
+          }
+        ],
+        "keyPoint": "Chronic hypernatremia: lower sodium by no more than about 10-12 mEq/L per day; going faster causes cerebral edema. Free water deficit = total body water x (Na/140 - 1)."
+      },
+      {
+        "id": "p2-v2-receptor",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "receptor-signaling",
+        "lead": "A Step 1 question about his medicine.",
+        "ask": "Desmopressin concentrates his urine but has little effect on his blood pressure, unlike high doses of vasopressin. Which of the following best explains this?",
+        "options": [
+          {
+            "text": "It activates V2 receptors, which signal through Gs and cAMP",
+            "correct": true,
+            "why": "Desmopressin is a synthetic vasopressin analog that is selective for V2 receptors and lasts longer. V2 receptors on collecting duct principal cells signal through Gs, adenylyl cyclase, cAMP and protein kinase A, which moves aquaporin-2 channels into the luminal membrane so water is reabsorbed. V2 receptors on endothelium also release von Willebrand factor and factor VIII, which is why desmopressin helps some bleeding disorders. Natural ADH is made in the supraoptic and paraventricular nuclei of the hypothalamus and carried down axons to the posterior pituitary, where it is stored and released."
+          },
+          {
+            "text": "It activates V1 receptors, which signal through Gq and calcium",
+            "why": "V1 receptors on vascular smooth muscle use Gq, IP3 and calcium to cause vasoconstriction. That is why vasopressin infusions raise blood pressure in septic shock. Desmopressin has very little V1 activity."
+          },
+          {
+            "text": "It blocks sodium entry through ENaC in principal cells",
+            "why": "That is amiloride, a potassium-sparing diuretic. It is used in lithium-induced nephrogenic diabetes insipidus because it also blocks lithium entry into these cells."
+          },
+          {
+            "text": "It inhibits the Na-K-2Cl cotransporter in the loop of Henle",
+            "why": "That is how loop diuretics such as furosemide work. By weakening the medullary concentration gradient they make urine less concentrated, the opposite of desmopressin."
+          },
+          {
+            "text": "It binds an intracellular receptor, as aldosterone does",
+            "why": "Aldosterone, a steroid, binds a receptor inside the cell and changes gene transcription to increase sodium reabsorption. Desmopressin is a peptide that acts on a cell-surface G protein-coupled receptor."
+          }
+        ],
+        "keyPoint": "ADH (made in the supraoptic and paraventricular nuclei, stored in the posterior pituitary): V2 = Gs, cAMP, aquaporin-2 in the collecting duct; V1 = Gq, vasoconstriction. Desmopressin is V2-selective."
+      },
+      {
+        "id": "p3-congenital-ndi",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "nephrogenic-diabetes-insipidus",
+        "lead": "Last one: the kidney-side version.",
+        "ask": "A 7-month-old boy has constantly soaked diapers, poor weight gain and repeated fevers without infection. His mother's brother had the same problem as a baby. His serum sodium is 153 mEq/L and urine osmolality 95 mOsm/kg; after desmopressin his urine osmolality is 102 mOsm/kg. In addition to free access to water, which of the following is the most appropriate long-term treatment?",
+        "options": [
+          {
+            "text": "Higher doses of intranasal desmopressin",
+            "why": "His urine osmolality rose by under 10% after desmopressin: his kidneys do not respond to ADH. With a V2 receptor that does not work, larger doses would have no effect."
+          },
+          {
+            "text": "Furosemide with a high-salt formula",
+            "why": "A loop diuretic weakens the medullary concentration gradient, and extra salt adds solute that must be excreted with water. Both increase urine volume."
+          },
+          {
+            "text": "Fluid restriction to normal intake for age",
+            "harmful": true,
+            "why": "His kidneys lose water whatever he drinks. Restricting fluids in an infant with nephrogenic diabetes insipidus quickly causes severe hypernatremia and dehydration."
+          },
+          {
+            "text": "High-protein formula to support his growth",
+            "why": "Protein is broken down to urea, which must be excreted in urine. More protein means more solute and more urine; a low-solute diet is preferred, with calories provided to support growth."
+          },
+          {
+            "text": "Hydrochlorothiazide with a low-solute diet",
+            "correct": true,
+            "why": "This is X-linked nephrogenic diabetes insipidus from a mutation in the V2 receptor gene (AVPR2), the most common inherited form; mutations in aquaporin-2 cause the autosomal forms. A thiazide causes mild volume depletion, so the proximal tubule reabsorbs more sodium and water and less fluid reaches the collecting duct: urine volume falls. A low-salt, low-protein diet lowers the solute load that obliges urine output. NSAIDs such as indomethacin and amiloride are often added. In adults, lithium is the most common acquired cause (amiloride preferred), followed by high calcium and low potassium."
+          }
+        ],
+        "keyPoint": "Nephrogenic DI (X-linked AVPR2, lithium, hypercalcemia, hypokalemia): no response to desmopressin. Treat with a thiazide, a low-salt low-protein diet, and NSAIDs; amiloride for lithium-induced DI."
+      }
+    ]
+  }
+}
