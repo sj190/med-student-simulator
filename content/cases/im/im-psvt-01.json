@@ -1,0 +1,583 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-psvt-01",
+  "status": "draft",
+  "title": "Racing heart that would not stop: supraventricular tachycardia and a hidden accessory pathway",
+  "rotation": "im",
+  "guideline": "2015 ACC/AHA/HRS Guideline for the Management of Adult Patients With Supraventricular Tachycardia (with the 2019 ESC Guidelines for SVT)",
+  "topics": [
+    {
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "name": "Approach to a regular narrow-complex tachycardia: sinus tachycardia, AVNRT, AVRT, atrial flutter with 2:1 block, atrial tachycardia",
+      "level": "step2"
+    },
+    {
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "name": "Stable SVT: modified Valsalva first, then adenosine 6 mg then 12 mg by rapid push with a flush; cautions and interactions",
+      "level": "step2"
+    },
+    {
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "name": "Adenosine mechanism: A1 receptor, Gi, potassium efflux, hyperpolarization, transient AV nodal block",
+      "level": "step1"
+    },
+    {
+      "topicId": "wolff-parkinson-white-syndrome",
+      "name": "Pre-excitation on the sinus ECG (short PR, delta wave, wide QRS) plus tachycardia = WPW syndrome",
+      "level": "step2"
+    },
+    {
+      "topicId": "wolff-parkinson-white-syndrome",
+      "name": "Reentry circuits: orthodromic vs antidromic AVRT, typical slow-fast AVNRT",
+      "level": "step1"
+    },
+    {
+      "topicId": "wolff-parkinson-white-syndrome",
+      "name": "Symptomatic WPW: catheter ablation; avoid AV nodal blockers and digoxin when pre-excited; asymptomatic pre-excitation risk stratification",
+      "level": "step2"
+    },
+    {
+      "topicId": "ebstein-anomaly",
+      "name": "Accessory pathways are common in Ebstein anomaly: echocardiogram after WPW is found",
+      "level": "step1"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Atrial flutter with 2:1 block as a lookalike: rate near 150, adenosine unmasks flutter waves",
+      "level": "step2"
+    },
+    {
+      "topicId": "theophylline",
+      "name": "Methylxanthines (theophylline, caffeine) block adenosine receptors and blunt its effect",
+      "level": "step1"
+    },
+    {
+      "topicId": "cardiac-arrest",
+      "name": "ACLS tachycardia algorithm: unstable tachycardia with a pulse -> synchronized cardioversion",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Jenna Albright",
+    "age": 34,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#a8461e"
+      }
+    },
+    "greeting": "My heart has been pounding for over an hour. It always stops by itself in a few minutes. Not this time.",
+    "afterEncounter": "It feels strange to have a normal heartbeat again. Thank you for explaining all of it."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 34-year-old woman who owns a flower shop comes to the emergency department because her heart has been racing for 75 minutes. She was bending to lift a full bucket of water for a wedding order when it started all at once, 'like a switch flipped.' She feels lightheaded and notices a pounding in her neck. She has no chest pain, shortness of breath or fainting.",
+      "Since age 16 she has had a few similar spells each year. They start suddenly, last 2-10 minutes, and stop just as suddenly, sometimes when she lies down and holds her breath. She never sought care for them. She drank two large coffees before her 5 a.m. deliveries. She takes no medications, including no decongestants or diet pills, does not have asthma, and does not smoke or use drugs. No one in her family has died suddenly. Her last menstrual period was 2 weeks ago.",
+      "An intravenous line has been placed in her right antecubital vein and she is on the cardiac monitor."
+    ],
+    "exam": {
+      "general": "Alert, anxious and sweaty. Speaking in full sentences.",
+      "heent": "Rapid, regular pulsations visible in the neck.",
+      "cardio": "Rapid, regular rhythm. No murmurs. Radial pulses strong. Capillary refill under 2 seconds. No carotid bruits.",
+      "pulm": "Clear to auscultation on both sides.",
+      "neuro": "Oriented to person, place and time. No focal deficits."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 184,
+      "bp": "118/76",
+      "rr": 18,
+      "spo2": 99,
+      "weight": 64
+    },
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Regular narrow-complex tachycardia, rate 184. QRS 0.08 s. No P waves before the QRS complexes; a small P wave is seen in the ST segment about 0.12 s after each QRS. Normal axis. No sawtooth atrial waves. No ST elevation."
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "ecg-leads",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-rhythm-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Sinus tachycardia",
+          "why": "Sinus tachycardia speeds up and slows down gradually and has a normal P wave in front of every QRS. It is a response to something (fever, pain, bleeding, anxiety). Hers began in an instant, runs at 184 while she is resting, and has no P wave before the QRS."
+        },
+        {
+          "text": "Atrial fibrillation with rapid ventricular response",
+          "why": "Atrial fibrillation is irregularly irregular, with no organized P waves. Her rhythm and pulse are perfectly regular."
+        },
+        {
+          "text": "Paroxysmal supraventricular tachycardia",
+          "correct": true,
+          "why": "A regular, narrow-complex tachycardia that starts and stops abruptly in a healthy young adult, with no P wave before each QRS, is paroxysmal SVT. Most cases are reentry circuits that use the AV node: AV nodal reentrant tachycardia (AVNRT, the most common, especially in women) or AV reentrant tachycardia through an accessory pathway (AVRT). A P wave hidden in or just after the QRS fits both. Bending or straining can set it off, and the neck pounding comes from the atria contracting against closed tricuspid and mitral valves."
+        },
+        {
+          "text": "Atrial flutter with 2:1 block",
+          "why": "Flutter usually drives the atria at about 300 per minute; with every second beat conducted, the ventricular rate sits close to 150. Look for sawtooth waves in leads II, III and aVF. Her rate of 184 and the lack of flutter waves argue against it. A regular rate of almost exactly 150 should always make you think of flutter."
+        },
+        {
+          "text": "Ventricular tachycardia",
+          "why": "Ventricular tachycardia gives wide QRS complexes (0.12 s or more). Her QRS is narrow at 0.08 s, so the ventricles are being activated through the normal His-Purkinje system."
+        }
+      ],
+      "keyPoint": "Regular narrow-complex tachycardia with abrupt onset and no visible P before the QRS = paroxysmal SVT (usually AVNRT or AVRT). Rate near 150 = think of atrial flutter with 2:1 block; irregular = atrial fibrillation; wide QRS = treat as VT.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The first blood results are back. She is still in the same rhythm. Her blood pressure is unchanged, she is thinking clearly, and she has no chest pain or breathlessness. The resident asks you what to try first."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.0,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 12,
+              "cr": 0.8,
+              "glu": 102,
+              "ca": 9.3
+            }
+          },
+          {
+            "title": "Other tests",
+            "values": {
+              "mg": 2.0,
+              "tsh": 1.6,
+              "hcg-urine": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Modified Valsalva maneuver with passive leg raise",
+          "correct": true,
+          "why": "She is stable, so start with a vagal maneuver. A burst of vagal tone slows conduction through the AV node and can break a circuit that depends on it. In the modified version she strains for 15 seconds while half-sitting (for example, blowing into a 10-mL syringe hard enough to move the plunger), then is laid flat at once with her legs lifted to 45 degrees for 15 seconds. The extra blood returning to the heart boosts the vagal reflex, and it ends about 4 in 10 episodes, roughly twice the rate of the standard maneuver. Carotid sinus massage on one side for 5-10 seconds is another option in a young patient with no carotid bruits."
+        },
+        {
+          "text": "Intravenous adenosine 6 mg",
+          "why": "Adenosine is the right next step if vagal maneuvers fail. A vagal maneuver comes first because it is quick, needs no drug, and spares her the unpleasant few seconds of AV block that adenosine causes."
+        },
+        {
+          "text": "Synchronized electrical cardioversion",
+          "why": "Cardioversion is the first step only when a tachycardia makes the patient unstable: low blood pressure, confusion or reduced consciousness, ischemic chest pain, acute heart failure or shock. She has none of these, so the simpler options come first. It is also used if both vagal maneuvers and drugs fail."
+        },
+        {
+          "text": "Intravenous digoxin",
+          "why": "Digoxin takes hours to slow the AV node, so it has no role in ending an acute episode of SVT. It is also avoided in anyone who might have an accessory pathway."
+        },
+        {
+          "text": "Intravenous amiodarone",
+          "why": "Amiodarone is not a first-line drug for SVT. It acts slowly, has many side effects, and is reserved for rhythms that do not respond to simpler treatment, usually in patients with structural heart disease."
+        }
+      ],
+      "keyPoint": "Stable SVT: vagal maneuvers first (modified Valsalva with leg raise works best; carotid massage only on one side and only without bruits); if they fail, move on to drug treatment. Unstable (hypotension, altered mental status, ischemic chest pain, acute heart failure): synchronized cardioversion.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 15",
+        "text": [
+          "She performs the modified Valsalva maneuver twice, correctly, with a nurse lifting her legs each time. The monitor shows no change: still a regular narrow-complex rhythm at 184. She remains stable."
+        ],
+        "findings": [
+          "diaphoresis",
+          "ecg-leads",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q3-adenosine",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous verapamil 5 mg over 2 minutes",
+          "why": "Verapamil or diltiazem can end SVT and are reasonable if adenosine fails or cannot be used. They are not first choice: they act for much longer, can lower blood pressure, and are dangerous if the rhythm turns out to be ventricular tachycardia or atrial fibrillation over an accessory pathway."
+        },
+        {
+          "text": "Adenosine 6 mg infused slowly over 2 minutes",
+          "why": "Adenosine lasts under 10 seconds in the blood because red cells and vessel walls take it up and break it down. Given slowly, it is gone before an effective amount reaches the AV node."
+        },
+        {
+          "text": "Massage of both carotid sinuses at the same time",
+          "harmful": true,
+          "why": "Carotid massage is done on one side only, for 5-10 seconds. Pressing on both carotid arteries at once can cut blood flow to the brain."
+        },
+        {
+          "text": "Adenosine 6 mg by rapid IV push with a flush",
+          "correct": true,
+          "why": "Adenosine ends about 9 in 10 reentrant SVTs that use the AV node. Push 6 mg as fast as possible into a large vein near the heart (here the antecubital line), followed at once by a 20-mL saline flush, with the ECG recording. If nothing happens within 1-2 minutes, give 12 mg the same way. Warn her first: for a few seconds she may feel chest pressure, flushing, breathlessness or a sense of doom, and the monitor may show a brief pause. Keep a defibrillator nearby, because adenosine can briefly trigger atrial fibrillation, which is most dangerous if an accessory pathway is present. Caffeine and theophylline blunt its effect; dipyridamole, a central line or a transplanted heart call for a smaller dose (3 mg); avoid it in severe asthma."
+        },
+        {
+          "text": "Synchronized cardioversion after procedural sedation",
+          "why": "She is still stable, and adenosine works in most patients without sedation or a shock. Cardioversion is kept for instability or for SVT that does not respond to drugs."
+        }
+      ],
+      "keyPoint": "Adenosine for stable SVT: 6 mg by rapid IV push with a saline flush, then 12 mg if needed. Warn about brief chest pressure, flushing and a short pause; keep a defibrillator nearby.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 20",
+        "text": [
+          "After she is warned what to expect, 6 mg of adenosine is pushed with a fast flush. The rhythm does not change; the caffeine she drank this morning may have blunted the dose. Two minutes later 12 mg is given the same way.",
+          "Within seconds she grips the rail and says her chest feels tight and her face hot. On the monitor the tachycardia stops abruptly, there is a pause of about 3 seconds, the first few beats look wide, and then sinus rhythm settles in. The chest tightness fades within 30 seconds. 'That was awful, but my heart feels normal now,' she says."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "122/78",
+          "rr": 16
+        },
+        "tests": [
+          {
+            "id": "tele",
+            "name": "Rhythm strip during adenosine",
+            "result": "Narrow-complex tachycardia at 184 ends abruptly with a P wave not followed by a QRS. Sinus pause of about 3 seconds. The first sinus beats have wide QRS complexes, then sinus rhythm at 92."
+          }
+        ],
+        "exam": {
+          "general": "Calmer. Face flushed. No longer sweaty.",
+          "heent": "No visible neck pulsations.",
+          "cardio": "Regular rhythm at 92. No murmurs."
+        },
+        "findings": [
+          "flushing",
+          "ecg-leads",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-adenosine-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "paroxysmal-supraventricular-tachycardia",
+      "ask": "Which of the following best explains how adenosine produced the pause and ended her tachycardia?",
+      "options": [
+        {
+          "text": "Blockade of L-type calcium channels in AV nodal cells",
+          "why": "This is how verapamil and diltiazem slow the AV node. Their effect lasts hours, not seconds, and they act by blocking a channel, not by activating a receptor."
+        },
+        {
+          "text": "Activation of A1 receptors that open potassium channels in AV nodal cells",
+          "correct": true,
+          "why": "Adenosine binds A1 receptors on AV nodal (and sinus nodal) cells. These receptors are coupled to Gi, which opens potassium channels so potassium flows out and the cells become hyperpolarized, and which lowers cAMP so less calcium enters. The AV node briefly stops conducting. A reentry circuit that needs the AV node is broken, and the heart restarts in sinus rhythm."
+        },
+        {
+          "text": "Blockade of beta-1 receptors on nodal cells",
+          "why": "This is how metoprolol and esmolol work. Like adenosine they lower cAMP in nodal cells, but they do it by blocking a receptor and their effect lasts much longer."
+        },
+        {
+          "text": "Inhibition of the Na+/K+-ATPase with a rise in vagal tone",
+          "why": "This describes digoxin. It slows the AV node over hours and has no role in ending an acute SVT."
+        },
+        {
+          "text": "Blockade of fast sodium channels in the His-Purkinje system",
+          "why": "This is the action of class I antiarrhythmics such as procainamide and flecainide. The AV node depends on calcium, not fast sodium channels, for its upstroke."
+        }
+      ],
+      "keyPoint": "Adenosine: A1 receptor -> Gi -> potassium efflux (hyperpolarization) and less cAMP -> AV nodal block lasting a few seconds. Half-life under 10 seconds.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Minute 35",
+        "text": [
+          "Her flushing has faded and she feels well. A 12-lead ECG is repeated now that she is in sinus rhythm. When she sees it, she remembers being told at a school sports physical at age 17 that her ECG looked 'a little unusual,' but no one followed up."
+        ],
+        "vitals": {
+          "hr": 86,
+          "bp": "120/76"
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 86. PR interval 0.10 s. The QRS begins with a slow, slurred upstroke and measures 0.12 s. This slurred start points upward in V1, where the R wave is tall, and downward in leads I and aVL. ST segments and T waves point opposite to the main QRS direction. QT normal."
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, talking easily.",
+          "cardio": "Regular rhythm at 86. No murmurs."
+        },
+        "findings": [
+          "ecg-leads",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-pre-excitation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "wolff-parkinson-white-syndrome",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Hypertrophic cardiomyopathy",
+          "why": "Hypertrophic cardiomyopathy shows high QRS voltage and deep, narrow Q waves, with a systolic murmur that gets louder with Valsalva. She has no murmur, and a short PR with a slurred QRS upstroke is a different pattern."
+        },
+        {
+          "text": "First-degree AV block",
+          "why": "First-degree AV block is a long PR interval (over 0.20 s) from slow conduction through the AV node. Her PR is short, the opposite."
+        },
+        {
+          "text": "Brugada pattern",
+          "why": "Brugada pattern is a coved ST elevation in leads V1-V3 with a right bundle branch-like shape. It does not shorten the PR or slur the start of the QRS."
+        },
+        {
+          "text": "Right bundle branch block",
+          "why": "Right bundle branch block widens the QRS with an rsR' shape in V1, but the PR is normal and the QRS does not begin with a slurred upstroke."
+        },
+        {
+          "text": "Wolff-Parkinson-White syndrome",
+          "correct": true,
+          "why": "An accessory pathway (bundle of Kent) connects atrium to ventricle and bypasses the normal delay in the AV node. Part of the ventricle is activated early, which shortens the PR (under 0.12 s) and gives the slurred start of the QRS (the delta wave); the QRS is a fusion of early and normal activation, so it is wide. The pattern alone is 'pre-excitation'. Pre-excitation plus episodes of tachycardia, as she has, is Wolff-Parkinson-White syndrome."
+        }
+      ],
+      "keyPoint": "Short PR + delta wave + wide QRS in sinus rhythm = ventricular pre-excitation through an accessory pathway. Pre-excitation with symptomatic tachycardia = Wolff-Parkinson-White syndrome.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "The cardiology fellow reviews both tracings and agrees. She is admitted to a telemetry bed. An echocardiogram is done to look for structural heart disease that can come with accessory pathways, especially Ebstein anomaly."
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal left and right ventricular size and function. Ejection fraction about 60%. Tricuspid valve normal in position and function (no apical displacement of the leaflets). No ventricular hypertrophy. No pericardial effusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-circuit",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "wolff-parkinson-white-syndrome",
+      "ask": "During her tachycardia the QRS complexes were narrow with no delta wave, and a P wave sat in the ST segment just after each QRS. Which of the following best describes the path of the reentry circuit?",
+      "options": [
+        {
+          "text": "Down the AV node to the ventricles, then back up to the atria through the accessory pathway",
+          "correct": true,
+          "why": "This is orthodromic AV reentrant tachycardia, the most common tachycardia in WPW. The ventricles are activated through the normal AV node and His-Purkinje system, so the QRS is narrow and the delta wave disappears. The impulse then climbs back to the atria through the accessory pathway, so each P wave comes a little after the QRS, in the ST segment. Adenosine worked because it blocked the AV node, one limb of the loop."
+        },
+        {
+          "text": "Down the accessory pathway to the ventricles, then back up to the atria through the AV node",
+          "why": "This is antidromic AVRT, which is uncommon. The ventricles are activated entirely through the accessory pathway, so the QRS is wide and fully pre-excited and can look like ventricular tachycardia."
+        },
+        {
+          "text": "Down a slow pathway within the AV node, then back up a fast pathway within the AV node",
+          "why": "This is typical AV nodal reentrant tachycardia, the most common SVT overall. The atria and ventricles are activated at nearly the same time, so the P wave is hidden inside the QRS or appears as a small extra deflection at its end (a pseudo-r' in V1). It needs no accessory pathway, and her P wave came clearly after the QRS."
+        },
+        {
+          "text": "A single atrial focus firing rapidly on its own",
+          "why": "Focal atrial tachycardia shows an abnormally shaped P wave before each QRS. Because the AV node is not part of the circuit, AV block may slow the ventricular rate without stopping the atrial tachycardia."
+        },
+        {
+          "text": "A large circuit around the tricuspid valve in the right atrium",
+          "why": "This is typical atrial flutter, with sawtooth waves at about 300 per minute. The AV node is not part of this circuit, so blocking it with adenosine would not end the rhythm."
+        }
+      ],
+      "keyPoint": "Orthodromic AVRT: down the AV node, up the accessory pathway -> narrow QRS, no delta wave during tachycardia, P wave just after the QRS. Antidromic: the reverse -> wide QRS. Typical AVNRT: slow pathway down, fast pathway up -> P hidden in the QRS (pseudo-r' in V1).",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Telemetry overnight showed no further tachycardia. She asks what can be done, because her spells come on when she lifts heavy buckets at work and she is worried about the next one happening while she is driving the delivery van."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "118/72",
+          "rr": 14
+        },
+        "tests": [
+          {
+            "id": "tele",
+            "result": "Sinus rhythm, rate 62-90, with a short PR and delta wave on every beat. No tachycardia. No pauses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-long-term",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "wolff-parkinson-white-syndrome",
+      "ask": "Which of the following is the most appropriate long-term management?",
+      "options": [
+        {
+          "text": "Daily oral digoxin",
+          "harmful": true,
+          "why": "Digoxin slows the AV node but can shorten the refractory period of the accessory pathway. If she develops atrial fibrillation, impulses could then race down the pathway to the ventricles and cause ventricular fibrillation. It is avoided in pre-excitation."
+        },
+        {
+          "text": "Reassurance and a follow-up visit only if the spells become more frequent",
+          "why": "She has symptomatic WPW. Beyond the recurring episodes, there is a small risk of sudden death if atrial fibrillation conducts rapidly down the pathway. Watching and waiting is not appropriate for a symptomatic pathway."
+        },
+        {
+          "text": "Daily oral verapamil",
+          "why": "Verapamil might reduce her orthodromic episodes, but it does not remove the risk and is not recommended when the resting ECG shows pre-excitation: if atrial fibrillation occurs, blocking the AV node leaves the pathway as the main route to the ventricles. Drugs are second-line to ablation."
+        },
+        {
+          "text": "Electrophysiology study with catheter ablation of the accessory pathway",
+          "correct": true,
+          "why": "For symptomatic WPW, catheter ablation is first-line. The study confirms the pathway, maps its location and tests how fast it can conduct; radiofrequency energy then destroys it. Success is about 95% with few complications, and it removes both the episodes and the risk of sudden death. If she declined, flecainide or propafenone (in a structurally normal heart) would be the drug options. People with pre-excitation but no symptoms are risk-stratified (exercise test, electrophysiology study), and ablation is offered if the pathway looks high-risk or their job demands it."
+        },
+        {
+          "text": "Implantable cardioverter-defibrillator",
+          "why": "An ICD treats ventricular arrhythmias that cannot be cured at their source. Her problem is a single extra connection that can be removed with a catheter, which cures it."
+        }
+      ],
+      "keyPoint": "Symptomatic WPW: electrophysiology study and catheter ablation of the pathway (first-line, about 95% success). Avoid digoxin and AV nodal blockers when the resting ECG is pre-excited. Asymptomatic pre-excitation: risk-stratify.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "In the electrophysiology lab the same tachycardia is induced and a left-sided accessory pathway is mapped. Radiofrequency energy is applied and conduction through the pathway stops; the tachycardia can no longer be induced.",
+          "She goes home the next morning. Her repeat ECG no longer shows pre-excitation. She is told to come back if palpitations return, since a small number of pathways recover, and she practices the modified Valsalva maneuver with the nurse before she leaves."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "116/74"
+        },
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 72. PR interval 0.16 s. QRS 0.08 s with no delta wave. Normal ST segments and T waves."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Albright to Dr. Hale: a 34-year-old flower shop owner with years of brief palpitations, now 75 minutes of a regular narrow-complex tachycardia that did not respond to the modified Valsalva maneuver and ended with 12 mg of adenosine, a sinus ECG showing pre-excitation, a normal echocardiogram, and a successful ablation of a left-sided accessory pathway.",
+    "questions": [
+      {
+        "id": "p1-flutter-lookalike",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "atrial-fibrillation",
+        "lead": "Adenosine does not only treat; sometimes it shows you the answer.",
+        "ask": "A 68-year-old man has palpitations 4 days after coronary bypass surgery. He is alert with a blood pressure of 128/80 mm Hg. His ECG shows a regular narrow-complex tachycardia at 150 per minute. During a few seconds after 6 mg of adenosine, the strip shows regular, sawtooth atrial waves at 300 per minute in leads II, III and aVF with no QRS complexes; then the rate returns to 150. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "AV nodal reentrant tachycardia",
+            "why": "AVNRT uses the AV node as part of its circuit, so adenosine would end it. Here the atrial activity kept going while the AV node was blocked."
+          },
+          {
+            "text": "Atrial flutter with 2:1 block",
+            "correct": true,
+            "why": "Flutter is a large reentry loop in the right atrium firing at about 300 per minute; the AV node lets every second beat through, so the pulse is close to 150. Adenosine blocks the AV node for a few seconds and unmasks the flutter waves, but because the AV node is not part of the circuit, the rhythm continues. It is common after heart surgery. Treat like atrial fibrillation: rate control, anticoagulation by the same stroke-risk rules, and ablation of the cavotricuspid isthmus, which cures typical flutter."
+          },
+          {
+            "text": "Multifocal atrial tachycardia",
+            "why": "Multifocal atrial tachycardia is irregular, with at least three different P-wave shapes, and is classically seen in severe lung disease. His rhythm is regular with uniform flutter waves."
+          },
+          {
+            "text": "Sinus tachycardia",
+            "why": "Sinus tachycardia shows normal P waves before each QRS that slow gradually with adenosine. The sinus node cannot fire at 300 per minute."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation gives an irregularly irregular ventricular rate and chaotic, disorganized atrial activity, not regular sawtooth waves."
+          }
+        ],
+        "keyPoint": "Regular narrow-complex tachycardia at about 150 = suspect atrial flutter with 2:1 block. Adenosine blocks the AV node briefly and reveals the sawtooth waves but does not end the flutter."
+      },
+      {
+        "id": "p2-theophylline-adenosine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "theophylline",
+        "lead": "Her coffee may have blunted the first dose. Here is a stronger version of the same problem.",
+        "ask": "A 66-year-old man with COPD who takes oral theophylline and uses an ipratropium inhaler has a regular narrow-complex tachycardia at 176 per minute. He is stable, and vagal maneuvers do not work. Adenosine 6 mg and then 12 mg are each given by rapid push with a saline flush, but the monitor shows no change at all, not even a brief slowing. His theophylline level is in the upper therapeutic range. Which of the following best explains the lack of response?",
+        "options": [
+          {
+            "text": "Theophylline speeds up the breakdown of adenosine by the liver",
+            "why": "Adenosine never reaches the liver in meaningful amounts. It is cleared within seconds by uptake into red cells and vessel walls and breakdown by adenosine deaminase."
+          },
+          {
+            "text": "His rhythm is atrial flutter, which adenosine cannot end",
+            "why": "Adenosine would still have blocked the AV node for a few seconds and revealed flutter waves. A complete lack of any effect on the AV node points to the drug not reaching its receptor."
+          },
+          {
+            "text": "His inhaled ipratropium blocked the vagal effect of adenosine",
+            "why": "Adenosine does not work through the vagus nerve or muscarinic receptors. It acts directly on A1 receptors in the AV node, so an anticholinergic does not prevent its effect."
+          },
+          {
+            "text": "His rhythm arises in the ventricles",
+            "why": "The QRS complexes are narrow, so the ventricles are being activated through the normal conduction system. That points to a supraventricular rhythm."
+          },
+          {
+            "text": "Theophylline competitively blocks adenosine receptors",
+            "correct": true,
+            "why": "Methylxanthines (theophylline, aminophylline, caffeine) are adenosine receptor antagonists, so adenosine has little or no effect and larger doses or another drug are needed. In this case IV diltiazem or verapamil, or a beta-blocker used cautiously given his lung disease, would be next. The opposite interaction: dipyridamole blocks the uptake of adenosine into cells and strengthens it, so the starting dose is lowered to 3 mg, as it is in heart transplant recipients and when given through a central line. Carbamazepine can also deepen the AV block that adenosine causes."
+          }
+        ],
+        "keyPoint": "Methylxanthines (theophylline, caffeine) block adenosine receptors and blunt its effect. Dipyridamole, heart transplant and central-line use strengthen it: start at 3 mg."
+      },
+      {
+        "id": "p3-unstable-svt",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "cardiac-arrest",
+        "lead": "Last one. Change one thing about how she arrived.",
+        "ask": "Suppose Ms. Albright had waited 6 hours before coming in. She is confused and pale, with cool, mottled hands. Pulse is 196 per minute and regular, and blood pressure is 76/48 mm Hg. The ECG shows the same narrow-complex tachycardia. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Intravenous diltiazem",
+            "harmful": true,
+            "why": "Diltiazem lowers blood pressure and weakens the heart's contraction. In a patient already in shock it can cause collapse. Drugs that slow the AV node are for stable patients."
+          },
+          {
+            "text": "Unsynchronized defibrillation",
+            "why": "Unsynchronized shocks are for pulseless ventricular tachycardia and ventricular fibrillation. A shock that lands on the T wave of a beating heart can trigger ventricular fibrillation, which is why patients with a pulse get a synchronized shock."
+          },
+          {
+            "text": "Synchronized electrical cardioversion",
+            "correct": true,
+            "why": "She is unstable: hypotension with confusion and poor perfusion caused by the tachycardia. The ACLS tachycardia algorithm calls for immediate synchronized cardioversion, timed to the QRS so the shock does not fall on the T wave. For a regular narrow-complex rhythm, start at about 50-100 J. Give sedation if it does not delay the shock."
+          },
+          {
+            "text": "Intravenous amiodarone",
+            "why": "Amiodarone acts over minutes to hours and can lower blood pressure further. An unstable patient needs the rhythm ended now."
+          },
+          {
+            "text": "Transcutaneous pacing",
+            "why": "Pacing treats slow rhythms (unstable bradycardia). It does not end a fast reentrant rhythm in this setting."
+          }
+        ],
+        "keyPoint": "Tachycardia with a pulse causing instability (hypotension, altered mental status, ischemic chest pain, acute heart failure): synchronized cardioversion now. Narrow regular: 50-100 J. Unsynchronized shocks are only for pulseless VT or VF."
+      }
+    ]
+  }
+}
