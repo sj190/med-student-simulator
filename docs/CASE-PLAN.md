@@ -222,7 +222,7 @@ Hair styles: short, long, bun, buzz.
 | peds-osteosarcoma-01 | osteosarcoma, ewing-sarcoma, osteochondroma | Night knee pain and swelling in a teen; sunburst X-ray; biopsy at a cancer center | Xavier Thibodeaux, 15 M, #8d5524, short #141414 | planned |
 | peds-pertussis-01 | pertussis, vaccination-in-pregnancy | Coughing fits and apnea in a young infant; azithromycin; treating contacts; maternal Tdap | Rosa Villanueva, 6 weeks (age 0), F, #c68642, short #141414 | reviewed |
 | peds-cmv-01 | congenital-cytomegalovirus, rubella, hearing-loss-in-children | Small head and a failed newborn hearing screen; brain calcifications; valganciclovir | Kaito Fujimoto, 5 days (age 0), M, #f1c27d, short #141414 | planned |
-| peds-aom-01 | acute-otitis-media, otitis-externa | Fever and ear tugging in a toddler; bulging drum; amoxicillin or watchful waiting | Nora Begay, 1 F, #c68642, short #141414 | planned |
+| peds-aom-01 | acute-otitis-media, otitis-externa | Fever and ear tugging in a toddler; bulging drum; amoxicillin or watchful waiting | Nora Begay, 1 F, #c68642, short #141414 | reviewed |
 
 ## Family Medicine (fm)
 

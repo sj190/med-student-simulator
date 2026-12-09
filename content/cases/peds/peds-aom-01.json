@@ -1,0 +1,509 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-aom-01",
+  "status": "draft",
+  "title": "Bilateral acute otitis media in a 14-month-old at daycare: high-dose amoxicillin, then amoxicillin-clavulanate, then a lingering effusion",
+  "rotation": "peds",
+  "guideline": "AAP Clinical Practice Guideline: The Diagnosis and Management of Acute Otitis Media (2013); AAO-HNS Clinical Practice Guideline: Otitis Media with Effusion (update, 2016)",
+  "topics": [
+    {
+      "topicId": "acute-otitis-media",
+      "name": "Acute otitis media: pneumatic otoscopy, diagnostic criteria (bulging eardrum), treatment by age, laterality and severity, high-dose amoxicillin for 10 days under age 2, analgesia",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-otitis-media",
+      "name": "Acute otitis media after amoxicillin failure: amoxicillin-clavulanate (or ceftriaxone); beta-lactamase-making H. influenzae and Moraxella",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-otitis-media",
+      "name": "Preventing acute otitis media: smoke avoidance, vaccines, breastfeeding; no antibiotic prophylaxis or cold medicines; tube criteria for recurrent infection",
+      "level": "step2"
+    },
+    {
+      "topicId": "antibiotic-resistance-mechanisms",
+      "name": "Penicillin-resistant pneumococcus: altered penicillin-binding proteins, overcome by higher amoxicillin levels",
+      "level": "step1"
+    },
+    {
+      "topicId": "otitis-media-with-effusion",
+      "name": "Otitis media with effusion after an ear infection: watchful waiting for 3 months, hearing test if it persists, tubes for lasting effusion with hearing loss",
+      "level": "step2"
+    },
+    {
+      "topicId": "otitis-externa",
+      "name": "Otitis externa (swimmer's ear): tragal tenderness, Pseudomonas and S. aureus, fluoroquinolone ear drops; malignant otitis externa in older diabetics",
+      "level": "step2"
+    },
+    {
+      "topicId": "mastoiditis",
+      "name": "Acute mastoiditis: swelling behind the ear with a pinna pushed out, contrast CT of the temporal bones and IV antibiotics",
+      "level": "step2"
+    },
+    {
+      "topicId": "conjugate-vaccines",
+      "name": "Nontypeable Haemophilus influenzae has no capsule, so the Hib conjugate vaccine does not prevent it",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Nora Begay",
+    "age": 1,
+    "ageLabel": "14 months",
+    "sex": "F",
+    "weightKg": 9.5,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Her mother: She kept waking up screaming last night and grabbing at both ears. She's never been this miserable, and she's hardly touched her food today.",
+    "afterEncounter": "Her mother: She's sleeping through the night again and playing happily at daycare again. Thank you for explaining everything."
+  },
+  "opening": {
+    "time": "Sick visit",
+    "at": "Day 1",
+    "text": [
+      "A 14-month-old girl is brought to the pediatric clinic on a January morning by her mother, who took the day off from her job as a dispatcher for a regional bus company. Nora has had a runny nose and a mild cough for 4 days. Yesterday evening she became feverish, with a home temperature of 38.9 C, and she woke three times overnight crying hard and pulling at both ears. Today she has eaten very little but is drinking milk and water from her cup and has had her usual number of wet diapers. There has been no vomiting, diarrhea, rash, eye redness or eye discharge.",
+      "She was born at term and has been healthy. She has never had an ear infection and has never taken an antibiotic. She has no drug allergies. Her vaccines are up to date, including the pneumococcal conjugate and Haemophilus influenzae type b series and her 12-month vaccines; she received her first influenza vaccine dose a month ago and the second is due. She was breastfed until 3 months of age. Six weeks ago she started at a home daycare with five other toddlers, several of whom have had colds. Her grandmother cares for her two afternoons a week and smokes indoors during the winter."
+    ],
+    "exam": {
+      "general": "Fussy on her mother's lap but consolable, and she reaches for a toy when offered. Alert, interactive and not toxic-appearing. Well hydrated.",
+      "heent": "Clear nasal discharge. Moist mucous membranes. Pharynx mildly red without exudate. Both ear canals are clear and without discharge. On a quick look with a standard otoscope while she cries, both eardrums look red and dull and the landmarks are hard to see. No swelling, redness or tenderness behind either ear; both ears sit in their normal position. Neck supple with a few small, mobile, nontender lymph nodes.",
+      "cardio": "Mild tachycardia, regular rhythm, no murmur. Capillary refill under 2 seconds.",
+      "pulm": "Comfortable breathing. Clear breath sounds on both sides without wheezes or crackles.",
+      "skin": "Warm and flushed. No rash.",
+      "neuro": "Normal tone, moves all limbs, social smile. Anterior fontanelle nearly closed and flat. No neck stiffness."
+    },
+    "vitals": {
+      "temp": 38.7,
+      "hr": 146,
+      "bp": "92/56",
+      "rr": 30,
+      "spo2": 99,
+      "weight": 9.5
+    },
+    "findings": [
+      "flushing"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-pneumatic-otoscopy",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-otitis-media",
+      "ask": "Which of the following is the most appropriate next step to establish the diagnosis?",
+      "options": [
+        {
+          "text": "CT of the temporal bones with contrast",
+          "why": "CT is for suspected complications such as mastoiditis or an intracranial spread of infection. Nora has no swelling behind the ears and is alert and consolable. Ear infections are diagnosed by looking at the eardrum, and a CT exposes a toddler to radiation and often sedation for no gain."
+        },
+        {
+          "text": "Pneumatic otoscopy with the child held still",
+          "correct": true,
+          "why": "A red eardrum alone means little in a crying child, because crying and fever flush the drum. The diagnosis rests on seeing whether the drum bulges and whether it moves. A pneumatic otoscope seals the canal with a snug speculum and puffs air in: a normal drum moves briskly, while fluid behind it makes the drum move little or not at all. Holding the child firmly on the parent's lap, clearing any wax and using good light make the view reliable."
+        },
+        {
+          "text": "Complete blood count and blood culture",
+          "why": "A well-appearing toddler with a clear source of fever does not need blood tests. The white cell count cannot tell an ear infection from a viral cold, and blood cultures are rarely positive in children who are fully vaccinated against pneumococcus and Hib."
+        },
+        {
+          "text": "Tympanocentesis with Gram stain and culture",
+          "why": "Draining fluid through the eardrum with a needle identifies the organism, but it is invasive and is kept for children who have failed several antibiotics, are very ill, or are immunocompromised. It is not the first step in a first, uncomplicated episode."
+        },
+        {
+          "text": "Nasopharyngeal respiratory virus PCR panel",
+          "why": "Viruses often start the process, but a positive swab does not exclude a bacterial ear infection on top of a cold, and it does not change how the ear is treated. The eardrum itself must be examined."
+        }
+      ],
+      "keyPoint": "Diagnose middle ear disease by looking at the eardrum, best with pneumatic otoscopy: look for bulging and reduced mobility. Redness alone, especially in a crying child, is not enough.",
+      "reveal": {
+        "text": [
+          "Her mother hugs Nora against her chest with one arm around her body and a hand steadying her head. You remove a small flake of wax and use a larger speculum that seals the canal.",
+          "The right eardrum bulges outward markedly. It is opaque and yellow-white with a red rim, and the light reflex and the bones behind it cannot be seen. When you squeeze the bulb, it does not move. The left eardrum is also opaque and moderately bulging, with clearly reduced movement. Neither drum is perforated and there is no fluid in either canal. Gently pulling each ear and pressing the tragus does not bother her more than the rest of the exam."
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-otitis-media",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Otitis media with effusion in both ears",
+          "why": "Otitis media with effusion is fluid behind the drum without signs of acute infection: the drum is dull or retracted, sometimes with an air-fluid level or bubbles, but it does not bulge and the child is usually not febrile or in pain. Nora's drums bulge outward, and she has fever and ear pain."
+        },
+        {
+          "text": "Otitis externa of both ear canals",
+          "why": "Otitis externa is an infection of the ear canal skin. The canal is red and swollen, and pulling the pinna or pressing the tragus hurts. Nora's canals are normal and the disease is behind the drum."
+        },
+        {
+          "text": "Viral upper respiratory infection alone",
+          "why": "A cold can make the drum look pink, especially with crying, but it does not make it bulge with an opaque, yellow middle ear collection that does not move. That combination means a middle ear infection on top of the cold."
+        },
+        {
+          "text": "Acute otitis media in both ears",
+          "correct": true,
+          "why": "Acute otitis media is diagnosed by a moderately to severely bulging eardrum, or a mildly bulging drum with ear pain in the last 2 days or intense redness of the drum, or new ear drainage not caused by otitis externa. A child too young to talk shows ear pain by tugging, rubbing or holding the ear, crying at night and eating poorly. Nora has bulging, immobile drums on both sides after a cold, with fever and ear pulling. If pressure builds enough, the drum can tear on its own: the pain eases suddenly as pus drains from the ear, and the hole usually heals within weeks."
+        },
+        {
+          "text": "Acute mastoiditis",
+          "why": "Mastoiditis is a complication of otitis media in which the infection spreads into the mastoid air cells. It shows as redness, swelling and tenderness behind the ear, with the ear pushed forward and outward. Nora's skin behind both ears is normal and her ears sit normally."
+        }
+      ],
+      "keyPoint": "Acute otitis media = a moderately to severely bulging eardrum, or a mild bulge plus recent ear pain or intense redness, or new drainage not from otitis externa. Effusion without bulging or inflammation is otitis media with effusion.",
+      "reveal": {
+        "text": [
+          "You tell Nora's mother that both of her ears are infected. She asks whether Nora really needs an antibiotic, because her sister was told to wait a couple of days before starting one when her 4-year-old had an ear infection last month."
+        ]
+      }
+    },
+    {
+      "id": "q3-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-otitis-media",
+      "ask": "In addition to ibuprofen for pain, which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "High-dose oral amoxicillin for 10 days",
+          "correct": true,
+          "why": "Children 6 to 23 months old with acute otitis media in both ears should get an antibiotic whether or not the illness is severe, because they are less likely to clear it on their own. High-dose amoxicillin (80 to 90 mg/kg/day in two doses) is first line when the child has not had amoxicillin in the past 30 days, has no purulent conjunctivitis and has no penicillin allergy. Children under 2 years are treated for 10 days; 7 days is enough at 2 to 5 years and 5 to 7 days from age 6. Pain relief with ibuprofen or acetaminophen is given to every child, whether or not an antibiotic is started."
+        },
+        {
+          "text": "Watchful waiting for 48 to 72 hours with a backup prescription",
+          "why": "Observation with a safety-net prescription is an option only for non-severe infection in one ear at 6 to 23 months, or for non-severe infection in one or both ears at 2 years and older, with a parent who can be reached and can return. Infection in both ears at 14 months calls for an antibiotic now. This is why her cousin's plan was different."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate for 10 days",
+          "why": "Amoxicillin-clavulanate is first line when beta-lactamase-producing bacteria are likely: amoxicillin in the past 30 days, purulent conjunctivitis with the ear infection, or a history of ear infections that did not respond to amoxicillin. Nora has none of these, and the clavulanate adds diarrhea without benefit here."
+        },
+        {
+          "text": "Oral azithromycin for 5 days",
+          "why": "Many pneumococci are resistant to macrolides, and azithromycin is weak against H. influenzae. It is not recommended for ear infections, even in children with penicillin allergy, who are given an oral cephalosporin instead."
+        },
+        {
+          "text": "Oral cefdinir for 10 days",
+          "why": "Cefdinir, cefuroxime and cefpodoxime are the choices for a child with a penicillin allergy that was not a severe immediate (type I) reaction. Nora has no allergy, and amoxicillin covers penicillin-resistant pneumococcus better than these cephalosporins."
+        }
+      ],
+      "keyPoint": "AOM treatment: under 6 months, always treat; any age with ear drainage (otorrhea), treat; 6-23 months, treat if both ears or severe (temperature 39 C or more, moderate-severe pain, or pain over 48 hours), may observe one ear non-severe; 2 years and older, may observe non-severe. First line is high-dose amoxicillin (80-90 mg/kg/day), 10 days under age 2. Always give analgesia.",
+      "reveal": {
+        "text": [
+          "You prescribe amoxicillin 90 mg/kg/day divided twice daily (about 430 mg per dose) for 10 days, and ibuprofen 10 mg/kg (about 95 mg) every 6 to 8 hours as needed for pain. You ask her mother to bring Nora back if she is no better or is worse in 2 to 3 days, or sooner if she becomes very sleepy, stops drinking, or develops swelling behind an ear.",
+          "The resident asks you why the amoxicillin dose is twice the dose used for strep throat."
+        ]
+      }
+    },
+    {
+      "id": "q4-pbp-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "antibiotic-resistance-mechanisms",
+      "ask": "The high amoxicillin dose is chosen mainly to overcome which of the following resistance mechanisms?",
+      "options": [
+        {
+          "text": "Beta-lactamase production by Moraxella catarrhalis",
+          "why": "Almost all Moraxella and many H. influenzae make beta-lactamase, which cuts the beta-lactam ring. More amoxicillin does not overcome an enzyme that destroys it; a beta-lactamase inhibitor such as clavulanate or a stable cephalosporin is needed for that."
+        },
+        {
+          "text": "Efflux pumps in Haemophilus influenzae",
+          "why": "Efflux pumps push drugs such as tetracyclines and macrolides out of the cell. They are not the main reason amoxicillin fails in ear infections, and raising the dose is not how efflux is overcome."
+        },
+        {
+          "text": "Altered penicillin-binding proteins in Streptococcus pneumoniae",
+          "correct": true,
+          "why": "Penicillin-binding proteins are the transpeptidases that cross-link peptidoglycan, and they are the target of beta-lactams. Penicillin-resistant pneumococci carry mosaic penicillin-binding protein genes, picked up from related streptococci, whose products bind amoxicillin less tightly. The resistance is usually partial, so a higher dose produces middle ear levels high enough to saturate the altered proteins. Pneumococcus is also the organism most likely to cause severe infection and complications."
+        },
+        {
+          "text": "Thickened capsule that blocks drug entry in pneumococcus",
+          "why": "The polysaccharide capsule helps pneumococcus escape phagocytosis and is the target of the conjugate vaccine. It is a virulence factor, not a barrier to beta-lactam entry, and it is not why the dose is raised."
+        },
+        {
+          "text": "Ribosomal methylation in Streptococcus pneumoniae",
+          "why": "Methylation of the 23S ribosomal RNA (erm genes) causes resistance to macrolides and clindamycin, not to amoxicillin, which acts on the cell wall rather than the ribosome."
+        }
+      ],
+      "keyPoint": "Penicillin-resistant pneumococcus has altered penicillin-binding proteins with lower affinity, overcome by high-dose amoxicillin. Beta-lactamase (H. influenzae, Moraxella) is not overcome by dose and needs clavulanate.",
+      "reveal": {
+        "time": "60 hours later",
+        "at": "Day 3",
+        "text": [
+          "Nora's mother brings her back on the evening of day 3. Nora has taken every dose of amoxicillin and kept each one down, but her fever reached 39.4 C last night and she is still pulling at her ears and waking up crying. She is drinking well and has had normal wet diapers. There is still no eye discharge, vomiting or rash.",
+          "Both eardrums remain opaque, red and bulging, the right more than the left, and neither moves with pneumatic pressure. There is no perforation or drainage. The skin behind both ears is normal and not tender, and the ears are not displaced. She is fussy but consolable, and her neck is supple."
+        ],
+        "exam": {
+          "general": "Fussy, tired but consolable. Drinks from her cup during the visit. Not toxic-appearing.",
+          "heent": "Both eardrums opaque, red and bulging (right more than left), immobile on pneumatic otoscopy. No perforation or canal drainage. No swelling, redness or tenderness behind either ear; ears in normal position. Clear nasal discharge."
+        },
+        "vitals": {
+          "temp": 39.2,
+          "hr": 152,
+          "rr": 32
+        },
+        "findings": [
+          "flushing"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-amoxicillin-failure",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-otitis-media",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue amoxicillin and recheck her in 1 week",
+          "why": "Most children improve within 48 to 72 hours of starting the right antibiotic. Fever and pain that have not improved after 48 to 72 hours, with drums still bulging, mean treatment failure, most often from a beta-lactamase-making organism that amoxicillin cannot kill, so continuing the same drug leaves her infected and in pain."
+        },
+        {
+          "text": "Add oral azithromycin to the amoxicillin",
+          "why": "Adding a macrolide does not cover beta-lactamase-producing H. influenzae well and many pneumococci are macrolide-resistant. The fix is a drug that resists beta-lactamase."
+        },
+        {
+          "text": "CT of the temporal bones with contrast",
+          "why": "Imaging is for suspected complications: swelling or tenderness behind the ear, a displaced pinna, facial weakness, a stiff neck or a drowsy child. Nora's mastoid area and neurologic exam are normal; she needs a different antibiotic, not a scan."
+        },
+        {
+          "text": "Switch to trimethoprim-sulfamethoxazole",
+          "why": "Resistance of pneumococcus to trimethoprim-sulfamethoxazole is common, and it is not recommended for ear infections, either first line or after amoxicillin fails."
+        },
+        {
+          "text": "Switch to high-dose amoxicillin-clavulanate",
+          "correct": true,
+          "why": "Failure after 48 to 72 hours of amoxicillin suggests beta-lactamase-producing nontypeable H. influenzae or Moraxella. Amoxicillin-clavulanate with 90 mg/kg/day of amoxicillin and 6.4 mg/kg/day of clavulanate covers them and keeps pneumococcal coverage. Ceftriaxone 50 mg/kg IM or IV daily for 3 days is an equal alternative, useful when a child is vomiting or doses are hard to give. If the second drug also fails, tympanocentesis with culture and an ear, nose and throat referral are next."
+        }
+      ],
+      "keyPoint": "No improvement 48-72 hours after amoxicillin = treatment failure: switch to high-dose amoxicillin-clavulanate or ceftriaxone 50 mg/kg IM for 3 days (useful if vomiting or poor adherence). Start with amoxicillin-clavulanate if amoxicillin was used in the past 30 days or purulent conjunctivitis is present (otitis-conjunctivitis syndrome, nontypeable H. influenzae).",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 5",
+        "text": [
+          "Nora was switched to amoxicillin-clavulanate (amoxicillin 90 mg/kg/day with clavulanate 6.4 mg/kg/day, divided twice daily) for 10 days. At a recheck visit 2 days later her fever has been gone for 24 hours, she is eating again and she slept through last night. She has had a few loose stools without blood, and she is still wetting her usual number of diapers. Her mother is told to give the doses with food and to finish the course.",
+          "Her mother asks what she can do so Nora does not keep getting ear infections this winter."
+        ],
+        "exam": {
+          "general": "Playful, walking around the exam room. Well hydrated.",
+          "heent": "Eardrums still dull and opaque but less full than before, and less red. No drainage. Clear nasal discharge.",
+          "cardio": "Regular rhythm, no murmur. Normal heart rate for age.",
+          "skin": "No rash. No diaper dermatitis."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 116,
+          "rr": 26
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-prevention",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-otitis-media",
+      "ask": "Which of the following is the most appropriate recommendation to lower her risk of further ear infections?",
+      "options": [
+        {
+          "text": "Daily amoxicillin prophylaxis this winter",
+          "why": "Antibiotic prophylaxis is not recommended to prevent ear infections. Its small benefit is outweighed by resistant bacteria, diarrhea and rash, and it is not used even for recurrent infections."
+        },
+        {
+          "text": "Avoid all tobacco smoke exposure",
+          "correct": true,
+          "why": "Secondhand smoke impairs the lining and clearing action of the eustachian tube and raises the risk of ear infections and lasting middle ear fluid. Stopping exposure is a recommended, safe change. Other risk factors include daycare attendance, pacifier use after 6 months, bottle propping, lying flat to feed, little or no breastfeeding, and young age. Young children are prone to ear infections partly because their eustachian tube is shorter, more horizontal and floppier than an adult's, so nasopharyngeal secretions and bacteria reach the middle ear easily and fluid drains poorly. Her grandmother's indoor smoking is Nora's main exposure; she can be asked to smoke only outside, away from Nora, and be referred to a quitline."
+        },
+        {
+          "text": "Antihistamine-decongestant syrup during colds",
+          "harmful": true,
+          "why": "Antihistamines and decongestants do not prevent or treat ear infections or middle ear fluid. Over-the-counter cough and cold medicines are advised against in children under 2 because of overdose and serious side effects, including fast heart rate, seizures and oversedation."
+        },
+        {
+          "text": "Delay her second influenza vaccine dose",
+          "why": "A resolving ear infection is not a reason to delay vaccines. The influenza vaccine lowers ear infections during flu season, because influenza is a common trigger. Children under 9 receiving the flu vaccine for the first time need two doses 4 weeks apart."
+        },
+        {
+          "text": "Referral for tympanostomy tubes",
+          "why": "This is her first ear infection. Tubes are considered for recurrent infection, 3 episodes in 6 months or 4 in 12 months with one in the last 6 months, when middle ear fluid is present at the time of evaluation, or for lasting fluid with hearing loss."
+        }
+      ],
+      "keyPoint": "Prevent AOM with smoke avoidance, routine vaccines (pneumococcal conjugate and yearly influenza), breastfeeding, no bottle propping and limiting pacifiers after 6 months. No antibiotic prophylaxis. Tubes for recurrent AOM: 3 in 6 months or 4 in 12 months (one in the last 6), with effusion present.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "15 months",
+        "text": [
+          "Nora comes back for her 15-month well-child visit. She finished the amoxicillin-clavulanate, has had no fever or ear pulling since and is back at daycare. Her grandmother now smokes outside and changes her sweater before holding Nora. Nora received her second influenza vaccine dose two weeks ago.",
+          "Her mother has no worries about her hearing. Nora turns when called from across the room, points to things she wants, follows simple requests such as 'bring me your shoes' and says about six words.",
+          "On pneumatic otoscopy, both eardrums are gray, dull and slightly retracted, with no bulging and no redness. An air-fluid level is visible behind the left drum. Both drums move less than normal."
+        ],
+        "exam": {
+          "general": "Well-appearing, walking steadily and babbling to herself.",
+          "heent": "Both eardrums gray, dull and slightly retracted without bulging or redness; air-fluid level behind the left drum; reduced mobility on both sides on pneumatic otoscopy. Ear canals normal. No nasal discharge.",
+          "neuro": "Walks independently, stacks two blocks, uses several words and follows a one-step command."
+        },
+        "vitals": {
+          "temp": 36.7,
+          "hr": 110,
+          "rr": 24,
+          "weight": 9.9
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-effusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "otitis-media-with-effusion",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Another 10-day course of amoxicillin-clavulanate",
+          "why": "This is otitis media with effusion: fluid without a bulging drum, fever or pain. Antibiotics do not clear it in a lasting way and add side effects and resistance. Fluid often stays for weeks after an ear infection treated successfully."
+        },
+        {
+          "text": "Oral prednisolone for 5 days",
+          "why": "Oral and intranasal steroids do not give lasting improvement in middle ear fluid and have side effects, so guidelines recommend against them. Antihistamines and decongestants are not recommended either."
+        },
+        {
+          "text": "Referral for tympanostomy tube placement now",
+          "why": "Tubes are offered for fluid in both ears that lasts 3 months or more with documented hearing difficulty, or earlier in a child at risk for speech or learning problems. Nora's fluid has been present about 5 weeks, she has no developmental risk factors and her language is on track."
+        },
+        {
+          "text": "Watchful waiting with an ear recheck in about 2 months",
+          "correct": true,
+          "why": "About two thirds of children still have middle ear fluid 2 weeks after an ear infection, and most clear it within 3 months. In a child without risk factors, the plan is to wait 3 months from the start of the effusion and recheck the ears at intervals. A hearing test is done if fluid lasts 3 months or more, or sooner if hearing loss or a language delay is suspected. Lasting fluid with hearing loss can delay speech, which is why it is followed."
+        },
+        {
+          "text": "Formal audiology testing at this visit",
+          "why": "Hearing testing is done when fluid has lasted 3 months or more, or at any time in a child at risk for speech, language or learning problems or with parental concern about hearing. Nora's fluid is about 5 weeks old, she responds to sound and her speech is normal for 15 months."
+        }
+      ],
+      "keyPoint": "Otitis media with effusion (dull, retracted or immobile drum, air-fluid level, no bulging or acute signs): watchful waiting for 3 months, no antibiotics, steroids or decongestants. Hearing test if it persists 3 months; tubes for lasting bilateral effusion with hearing loss, or earlier in at-risk children.",
+      "reveal": {
+        "time": "2 months later",
+        "at": "17 months",
+        "text": [
+          "Her mother returns with Nora 2 months later, about 3 months after the infection. Both eardrums are now pearly gray and translucent, the landmarks are clear and both move briskly with pneumatic pressure. No hearing test is needed.",
+          "Nora has had one more cold without ear pain, says about 15 words and is putting them together with gestures. Her mother is told to return for ear pain with fever, ear drainage, swelling behind an ear, or any worry about her hearing or speech."
+        ],
+        "exam": {
+          "heent": "Both eardrums pearly gray and translucent with clear landmarks and brisk movement on pneumatic otoscopy. Ear canals normal."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Nora to Dr. Nwosu: a 14-month-old with bilateral acute otitis media that failed high-dose amoxicillin, cleared on amoxicillin-clavulanate, and left an effusion that resolved with watchful waiting.",
+    "questions": [
+      {
+        "id": "p1-otitis-externa",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "otitis-externa",
+        "lead": "Good. Now an earache from a different part of the ear: the canal, not the middle ear.",
+        "ask": "A 10-year-old boy who swims on a summer swim team has had 2 days of pain in the right ear and a feeling that it is blocked. He has no fever. Pressing on the tragus and pulling the pinna upward are very painful. The ear canal is red and swollen with some white debris; the part of the eardrum that can be seen is gray and intact. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral amoxicillin for 7 days",
+            "why": "Oral amoxicillin treats middle ear infection. Swimmer's ear is a skin infection of the canal, most often from Pseudomonas aeruginosa or Staphylococcus aureus, which amoxicillin does not cover, and oral drugs reach the canal poorly."
+          },
+          {
+            "text": "Oral ciprofloxacin for 7 days",
+            "why": "Oral antibiotics are kept for infection spreading beyond the canal, diabetes or immunosuppression, or when drops cannot reach the canal. Drops deliver far higher drug levels where the infection is, with fewer side effects."
+          },
+          {
+            "text": "Ciprofloxacin-dexamethasone ear drops",
+            "correct": true,
+            "why": "Acute otitis externa (swimmer's ear) follows water, cotton swabs or scratching, which wash away wax and break the acidic skin barrier. Pain on moving the tragus or pinna is the key sign. Topical antibiotic drops are the treatment, with a steroid to reduce swelling; a fluoroquinolone is safe even if the eardrum might be perforated. Debris is cleared, a wick is placed if the canal is too swollen for drops to enter, and the ear is kept dry."
+          },
+          {
+            "text": "IV antipseudomonal antibiotics and CT imaging",
+            "why": "This is for malignant (necrotizing) otitis externa: an older adult with diabetes or immunosuppression, severe ear pain worse at night, granulation tissue on the canal floor at the bone-cartilage junction, and sometimes facial nerve palsy as Pseudomonas spreads into the skull base. A healthy child with swimmer's ear does not need it."
+          },
+          {
+            "text": "Tympanostomy tube placement",
+            "why": "Tubes treat recurrent middle ear infections or lasting middle ear fluid with hearing loss. His eardrum is normal; the disease is in the canal."
+          }
+        ],
+        "keyPoint": "Otitis externa: pain on tragal pressure or pinna traction, red swollen canal, normal drum; Pseudomonas or S. aureus; topical fluoroquinolone (often with steroid) drops. Malignant otitis externa (older diabetic, granulation tissue, CN VII palsy): CT or MRI and IV antipseudomonal antibiotics."
+      },
+      {
+        "id": "p2-mastoiditis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "mastoiditis",
+        "lead": "Suppose a child had come back on day 3 looking different.",
+        "ask": "A 20-month-old girl being treated with amoxicillin for an ear infection returns with fever of 39.6 C. She is irritable but consolable, and her neck is supple. Behind her left ear the skin is red, swollen and tender, the crease behind the ear is lost, and the left ear is pushed forward and outward. The left eardrum is bulging. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Contrast CT of the temporal bones and IV antibiotics",
+            "correct": true,
+            "why": "Swelling and tenderness behind the ear with a protruding pinna after an ear infection is acute mastoiditis: infection has spread into the mastoid air cells. She is admitted for IV antibiotics that cover pneumococcus, S. pyogenes and S. aureus (often including MRSA), with a contrast CT of the temporal bones to look for a subperiosteal abscess, sigmoid (lateral) sinus thrombosis or intracranial spread, and an urgent ENT consult for possible drainage, tympanostomy or mastoidectomy."
+          },
+          {
+            "text": "Switch to oral amoxicillin-clavulanate",
+            "why": "A change of oral antibiotic is right for uncomplicated failure, but mastoiditis is a deep bone infection that can spread to the brain, venous sinuses and neck. It needs IV treatment and imaging."
+          },
+          {
+            "text": "Antibiotic-steroid ear drops",
+            "why": "Drops treat the ear canal, as in otitis externa, or drainage through tubes. They do not reach the mastoid."
+          },
+          {
+            "text": "Needle aspiration of the swelling in clinic",
+            "why": "A subperiosteal abscess may need drainage, but only after imaging defines it, and it is done by ENT as part of a planned procedure, not blindly in clinic."
+          },
+          {
+            "text": "Outpatient MRI of the brain within 1 week",
+            "why": "A week's delay risks intracranial spread. Imaging is needed now, and CT shows the bone of the mastoid best; MRI is added if an intracranial complication is suspected."
+          }
+        ],
+        "keyPoint": "Mastoiditis: fever, red tender swelling behind the ear, ear pushed out and forward, after AOM. Admit, contrast CT of the temporal bones, IV antibiotics, ENT for drainage or surgery. Other complications: Bezold abscess in the neck, perforation, cholesteatoma, hearing loss with speech delay, facial nerve palsy, meningitis."
+      },
+      {
+        "id": "p3-nontypeable-hflu",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "conjugate-vaccines",
+        "lead": "Last one. Nora had all her Hib vaccines, yet H. influenzae was the likely cause of her treatment failure.",
+        "ask": "Which of the following best explains why the Haemophilus influenzae type b vaccine does not protect against the H. influenzae strains that cause most ear infections?",
+        "options": [
+          {
+            "text": "These strains make an IgA protease that destroys vaccine antibodies",
+            "why": "H. influenzae does make an IgA protease that helps it colonize mucosa, but it cleaves secretory IgA, not the IgG made by the vaccine, and it is shared by many strains. It does not explain why the vaccine misses ear strains."
+          },
+          {
+            "text": "The vaccine makes only IgM, which cannot reach the middle ear",
+            "why": "The Hib vaccine is a conjugate vaccine: linking the polysaccharide to a protein carrier recruits helper T cells, giving class switching to IgG and memory. The type of antibody is not the problem."
+          },
+          {
+            "text": "Ear strains change their capsule type every few months",
+            "why": "H. influenzae capsule types (a to f) do not switch in this way. The strains that cause ear infections have no capsule at all."
+          },
+          {
+            "text": "Ear infections are caused by a different Haemophilus species",
+            "why": "The organism is the same species, Haemophilus influenzae. Other species such as H. ducreyi cause unrelated diseases like chancroid."
+          },
+          {
+            "text": "These strains lack a capsule, the vaccine's only target",
+            "correct": true,
+            "why": "The Hib vaccine raises antibodies against the type b capsule polysaccharide (polyribosylribitol phosphate) linked to a protein carrier. Nontypeable H. influenzae has no capsule, so vaccine antibodies do not recognize it. It usually causes mucosal infections such as otitis media, sinusitis, conjunctivitis and COPD exacerbations, while encapsulated type b caused invasive disease such as meningitis and epiglottitis before the vaccine."
+          }
+        ],
+        "keyPoint": "Hib conjugate vaccine targets the type b capsule (PRP). Nontypeable H. influenzae has no capsule, is not prevented by it, and causes mucosal infections (otitis media, sinusitis, conjunctivitis); many strains make beta-lactamase."
+      }
+    ]
+  }
+}
