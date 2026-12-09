@@ -37,6 +37,16 @@ Hair styles: short, long, bun, buzz.
 | im-ida-01 | iron-deficiency-anemia, thalassemia, anemia-of-chronic-disease | Symptomatic anemia that leads to an occult right colon cancer | Mrs. Gloria Mendez, 72 F, #c68642, short #9a9a9a | planned |
 | im-sle-01 | systemic-lupus-erythematosus, nephrotic-syndrome, antiphospholipid-syndrome | SLE flare with lupus nephritis | Ms. Mei Chen, 31 F, #f1c27d, long #141414 | reviewed |
 | im-thyroid-storm-01 | graves-disease, hyperthyroidism, thyroid-nodule | Thyroid storm in Graves disease | Ms. Fatima Haddad, 38 F, #c68642, long #141414 | reviewed |
+| im-ras-01 | renal-artery-stenosis, fibromuscular-dysplasia, primary-hyperaldosteronism | Resistant hypertension; creatinine jumps after starting an ACE inhibitor; renal artery imaging | Mr. Leroy Pendleton, 67 M, #8d5524, short #9a9a9a | planned |
+| im-dvt-01 | deep-vein-thrombosis, heparin-induced-thrombocytopenia | Swollen leg on the ward; compression ultrasound; platelets fall on heparin day 6 | Mrs. Joan Pettigrew, 70 F, #ffdbac, short #e8e8e8 | planned |
+| im-pancreatic-ca-01 | pancreatic-cancer, cholangiocarcinoma | Painless jaundice, weight loss and new diabetes; CT; CA 19-9 | Mr. Ignacio Becerra, 71 M, #e0ac69, short #9a9a9a | planned |
+| im-pericarditis-01 | acute-pericarditis, acute-myocarditis, pericardial-effusion | Pleuritic chest pain eased by leaning forward; ECG vs STEMI; NSAID + colchicine | Mr. Ravi Menon, 33 M, #a8723f, short #141414 | planned |
+| im-ckd-01 | chronic-kidney-disease, renal-osteodystrophy, hyperkalemia | Advanced CKD: high potassium, anemia, bone disease; when to start dialysis | Mrs. Loretta Gaines, 64 F, #5c3a21, short #9a9a9a | planned |
+| im-crohn-01 | crohn-disease, ulcerative-colitis | Diarrhea, weight loss and a perianal fistula; Crohn vs UC; biologic therapy | Mr. Aaron Feldman, 23 M, #ffdbac, short #6b4a2f | planned |
+| im-tb-01 | pulmonary-tuberculosis, histoplasmosis | Cough, night sweats, apical cavity; airborne isolation; four-drug therapy | Mr. Arnel Bautista, 45 M, #c68642, short #141414 | planned |
+| im-psvt-01 | paroxysmal-supraventricular-tachycardia, wolff-parkinson-white-syndrome | Sudden regular narrow-complex tachycardia; vagal maneuvers; adenosine | Ms. Jenna Albright, 34 F, #ffdbac, long #a8461e | planned |
+| im-di-01 | central-diabetes-insipidus, nephrogenic-diabetes-insipidus, primary-polydipsia | New polyuria and thirst; water deprivation test; desmopressin response | Mr. Yusuf Demir, 39 M, #e0ac69, short #141414 | planned |
+| im-b12-01 | vitamin-b12-deficiency, folate-deficiency | Macrocytic anemia with numb feet; pernicious anemia; B12 replacement | Mrs. Moira Gallagher, 62 F, #ffdbac, bun #c9b28a | planned |
 
 ## Surgery (surgery)
 
@@ -62,6 +72,16 @@ Hair styles: short, long, bun, buzz.
 | surg-septic-arthritis-01 | septic-arthritis, osteomyelitis | Hot swollen knee; arthrocentesis; washout | Mr. Omar Siddiqui, 45 M, #a8723f, short #141414 | reviewed |
 | surg-bph-01 | benign-prostatic-hyperplasia, obstructive-uropathy, postoperative-urinary-retention | Acute urinary retention after a cold medicine; catheter; post-obstructive diuresis | Mr. Leonard Fisher, 76 M, #ffdbac, short #e8e8e8 | reviewed |
 | surg-torsion-01 | testicular-torsion, testicular-germ-cell-tumor | Teen with sudden scrotal pain; straight to the OR | Jamal Wright, 15 M, #5c3a21, buzz #141414 | reviewed |
+| surg-bladder-ca-01 | bladder-cancer, renal-cell-carcinoma | Painless gross hematuria in a smoker; CT urogram; cystoscopy | Mr. Vernon Tate, 69 M, #ffdbac, short #9a9a9a | planned |
+| surg-anal-fissure-01 | anal-fissure, hemorrhoids | Tearing pain with bright red blood; posterior midline fissure; conservative care first | Ms. Renata Oliveira, 28 F, #e0ac69, long #2b1a10 | planned |
+| surg-transplant-01 | kidney-transplant-rejection, calcineurin-inhibitors | Rising creatinine months after a kidney transplant; rejection vs drug toxicity; biopsy | Mr. Lamar Coleman, 47 M, #5c3a21, buzz #141414 | planned |
+| surg-spinal-stenosis-01 | lumbar-spinal-stenosis, aortoiliac-occlusive-disease | Leg pain on walking that eases on bending forward; neurogenic vs vascular claudication | Mr. Roland Becker, 73 M, #ffdbac, short #e8e8e8 | planned |
+| surg-urethral-injury-01 | urethral-injury, bladder-rupture | Pelvic fracture with blood at the meatus; no catheter before a retrograde urethrogram | Mr. Austin Mercado, 27 M, #c68642, buzz #141414 | planned |
+| surg-zenker-01 | zenker-diverticulum, achalasia | Dysphagia, regurgitating old food, bad breath; barium swallow before endoscopy | Mr. Bernard Lacroix, 78 M, #ffdbac, short #e8e8e8 | planned |
+| surg-pituitary-01 | pituitary-adenoma, craniopharyngioma, hypopituitarism | Headaches and bitemporal field loss; hormone screen; transsphenoidal surgery | Ms. Ayesha Qureshi, 44 F, #a8723f, long #141414 | planned |
+| surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | planned |
+| surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | planned |
+| surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | planned |
 
 ## OB/GYN (obgyn)
 
@@ -84,9 +104,19 @@ Hair styles: short, long, bun, buzz.
 | ob-sab-01 | spontaneous-abortion | First-trimester bleeding: types and management | Ms. Hana Kobayashi, 33 F, #f1c27d, long #141414 | reviewed |
 | ob-ovarian-ca-01 | ovarian-cancer | Bloating, ascites, complex adnexal mass; BRCA | Mrs. Judith Abrams, 61 F, #f1c27d, short #9a9a9a | reviewed |
 | ob-fibroids-01 | uterine-leiomyoma | Heavy periods, anemia, enlarged irregular uterus | Ms. Ebony Mitchell, 41 F, #5c3a21, long #141414 | reviewed |
-| ob-cervical-ca-01 | cervical-cancer, cervical-cancer-screening | Postcoital bleeding; screening history; colposcopy | Ms. Valeria Castillo, 39 F, #c68642, long #2b1a10 | planned |
+| ob-cervical-ca-01 | cervical-cancer, cervical-cancer-screening | Postcoital bleeding; screening history; colposcopy | Ms. Valeria Castillo, 39 F, #c68642, long #2b1a10 | reviewed |
 | ob-vaginitis-01 | bacterial-vaginosis, trichomoniasis, vulvovaginal-candidiasis | Vaginal discharge in pregnancy | Ms. Kayla Reed, 23 F, #e0ac69, long #6b4a2f | reviewed |
 | ob-syphilis-01 | syphilis | Positive prenatal syphilis screen; penicillin allergy; congenital syphilis | Ms. Destiny Howard, 20 F, #8d5524, bun #141414 | reviewed |
+| ob-herpes-01 | genital-herpes, chancroid, neonatal-herpes-simplex | Painful vulvar ulcers at 30 weeks; PCR; suppression from 36 weeks; cesarean if lesions in labor | Ms. Alexis Serrano, 24 F, #c68642, long #2b1a10 | planned |
+| ob-breast-cyst-01 | breast-cyst, breast-mass-evaluation | Tender lump that changes with the cycle; ultrasound; aspiration and when to biopsy | Ms. Mariam Tadesse, 42 F, #8d5524, long #141414 | planned |
+| ob-prolapse-01 | pelvic-organ-prolapse, stress-urinary-incontinence | Vaginal bulge and leaking with coughing; pelvic floor exercises, pessary or surgery | Mrs. Guadalupe Ortega, 68 F, #c68642, short #9a9a9a | planned |
+| ob-perimenopause-01 | perimenopause, genitourinary-syndrome-of-menopause, primary-ovarian-insufficiency | Hot flashes and irregular periods at 49; hormone therapy benefits and risks | Mrs. Colleen Shaw, 49 F, #ffdbac, short #b5651d | planned |
+| ob-endometriosis-01 | endometriosis, primary-dysmenorrhea, adenomyosis | Cyclic pelvic pain and painful sex despite NSAIDs; hormonal therapy; laparoscopy | Ms. Priya Venkatesan, 29 F, #a8723f, long #141414 | planned |
+| ob-ais-01 | androgen-insensitivity-syndrome, primary-amenorrhea | No periods at 17 with normal breasts and no uterus; karyotype; gonadectomy timing | Naomi Fairbanks, 17 F, #e0ac69, long #6b4a2f | planned |
+| ob-prolactin-01 | hyperprolactinemia, functional-hypothalamic-amenorrhea, secondary-amenorrhea | Missed periods and milky nipple discharge; pregnancy test, TSH, prolactin; cabergoline | Ms. Elena Popescu, 31 F, #ffdbac, long #2b1a10 | planned |
+| ob-twins-01 | twin-gestation, twin-twin-transfusion-syndrome, polyhydramnios | Monochorionic twins at 20 weeks; fluid and growth mismatch; laser referral | Mrs. Halima Abdi, 30 F, #5c3a21, bun #141414 | planned |
+| ob-thyroid-preg-01 | hyperthyroidism-in-pregnancy, fetal-goiter | Graves disease in early pregnancy; PTU then methimazole; fetal monitoring | Mrs. Soo-jin Yoon, 32 F, #f1c27d, long #141414 | planned |
+| ob-uterine-rupture-01 | uterine-rupture, amniotic-fluid-embolism | Labor after a prior cesarean; sudden fetal bradycardia and loss of station; emergency laparotomy | Mrs. Kimberly Vaughn, 36 F, #a8723f, long #2b1a10 | planned |
 
 ## Psychiatry (psych)
 
@@ -112,6 +142,16 @@ Hair styles: short, long, bun, buzz.
 | psych-gad-01 | generalized-anxiety-disorder, social-anxiety-disorder | Months of worry; SSRI/SNRI; buspirone | Mr. Wei Zhang, 41 M, #f1c27d, short #141414 | reviewed |
 | psych-eps-01 | acute-dystonic-reaction, tardive-dyskinesia, antipsychotic-induced-parkinsonism | Dystonia after haloperidol; other movement side effects | Mr. Ricardo Santos, 27 M, #c68642, short #141414 | reviewed |
 | psych-pcp-01 | phencyclidine-intoxication, methamphetamine-use-disorder | Agitation with vertical nystagmus | Mr. Travis Dalton, 25 M, #ffdbac, buzz #d8b45a | reviewed |
+| psych-cocaine-01 | cocaine-intoxication, beta-blockers | Agitated, hot and tachycardic after cocaine; benzodiazepines first; chest pain care | Mr. Dominic Ferraro, 33 M, #f1c27d, short #141414 | planned |
+| psych-tca-01 | tricyclic-antidepressant-toxicity, anticholinergic-toxicity | Overdose of an older antidepressant; wide QRS; sodium bicarbonate; safety plan | Mrs. Renee Dubois, 52 F, #ffdbac, short #6b4a2f | planned |
+| psych-phobia-01 | specific-phobia, vasovagal-syncope | Fainting at the sight of needles delays his care; exposure therapy | Mr. Kenneth Ofori, 35 M, #5c3a21, short #141414 | planned |
+| psych-delusional-01 | delusional-disorder, paranoid-personality-disorder, schizotypal-personality-disorder | Fixed belief that a neighbor tampers with her water; otherwise functioning well | Mrs. Esther Blum, 63 F, #ffdbac, short #9a9a9a | planned |
+| psych-rbd-01 | rem-sleep-behavior-disorder, sleepwalking, nightmare-disorder | Acting out dreams and hitting his wife in sleep; sleep study; link to Parkinson disease | Mr. Ramon Esquivel, 66 M, #e0ac69, short #9a9a9a | planned |
+| psych-inhalant-01 | inhalant-intoxication, cannabis-intoxication | Teen with a rash around the mouth, slurred speech and paint on his hands | Cody Harrington, 15 M, #ffdbac, short #b5651d | planned |
+| psych-aspd-01 | antisocial-personality-disorder, conduct-disorder, malingering | Court-ordered evaluation; childhood conduct problems; lying without remorse | Mr. Shane Corbett, 29 M, #ffdbac, buzz #6b4a2f | planned |
+| psych-valproate-01 | valproate-adverse-effects, carbamazepine-toxicity | Bipolar disorder on valproate: confusion with high ammonia; liver tests; pregnancy planning | Ms. Daniela Acosta, 28 F, #c68642, long #141414 | planned |
+| psych-autism-01 | autism-spectrum-disorder, fragile-x-syndrome | Toddler with no words and repetitive play; parent worried; screening and genetic testing | Lucas Mwangi, 2 M, #5c3a21, short #141414 | planned |
+| psych-postpartum-01 | postpartum-depression, postpartum-blues | Low mood six weeks after delivery; blues vs depression; screening; SSRI while breastfeeding | Mrs. Jia Lim, 30 F, #f1c27d, long #141414 | planned |
 
 ## Neurology (neuro)
 
@@ -137,7 +177,17 @@ Hair styles: short, long, bun, buzz.
 | neuro-hse-01 | herpes-simplex-encephalitis | Fever, confusion, temporal lobe; acyclovir | Mrs. Folake Adebayo, 50 F, #5c3a21, bun #141414 | reviewed |
 | neuro-ich-01 | intracerebral-hemorrhage, hypertensive-emergency | Hypertensive deep bleed; BP targets | Mr. Bao Tran, 63 M, #f1c27d, short #141414 | reviewed |
 | neuro-huntington-01 | huntington-disease | Chorea and mood change; repeats, anticipation, testing | Mr. Simon Ashford, 42 M, #ffdbac, short #6b4a2f | reviewed |
-| neuro-vertigo-01 | benign-paroxysmal-positional-vertigo, labyrinthitis, meniere-disease | Positional vertigo; Dix-Hallpike and Epley; HINTS for a stroke mimic (replaces blocked meningitis toward 20) | Mrs. Ingrid Lindqvist, 66 F, #ffdbac, bun #d9d9d9 | planned |
+| neuro-vertigo-01 | benign-paroxysmal-positional-vertigo, labyrinthitis, meniere-disease | Positional vertigo; Dix-Hallpike and Epley; HINTS for a stroke mimic (replaces blocked meningitis toward 20) | Mrs. Ingrid Sundberg, 66 F, #ffdbac, bun #d9d9d9 | planned |
+| neuro-narcolepsy-01 | narcolepsy, sleep-paralysis | Falling asleep in class; knees buckle when laughing; sleep study; modafinil | Mr. Julian Moss, 20 M, #8d5524, short #141414 | planned |
+| neuro-meningioma-01 | meningioma, brain-metastases, glioblastoma | Months of headache and a first seizure; dural-based mass; surgery vs watching | Mrs. Nadia Karimi, 58 F, #e0ac69, bun #2b1a10 | planned |
+| neuro-focal-seizure-01 | focal-seizure, neurocysticercosis | New focal seizure in a recent immigrant; cystic brain lesions; albendazole and an antiseizure drug | Mr. Efrain Quispe, 26 M, #a8723f, short #141414 | planned |
+| neuro-et-01 | essential-tremor, wilson-disease | Shaky hands when writing, better with alcohol; family history; propranolol; Wilson in the young | Mr. Neil Corrigan, 46 M, #ffdbac, short #6b4a2f | planned |
+| neuro-myotonic-01 | myotonic-dystrophy, duchenne-muscular-dystrophy | Grip that won't let go, cataracts, early balding; repeat expansion; heart conduction | Mr. Colin Vance, 38 M, #ffdbac, short #d8b45a | planned |
+| neuro-peroneal-01 | peroneal-mononeuropathy, sciatic-nerve-injury | Foot drop after rapid weight loss and leg crossing; peroneal nerve vs L5 root | Ms. Leilani Kahale, 34 F, #a8723f, long #141414 | planned |
+| neuro-syrinx-01 | syringomyelia, spinal-cord-lesion-localization | Cape-like loss of pain and temperature; painless burns on the hands; MRI | Mr. Andres Lucero, 31 M, #c68642, short #2b1a10 | planned |
+| neuro-acoustic-01 | vestibular-schwannoma, neurofibromatosis-type-2 | One-sided hearing loss and tinnitus; MRI; tumors on both sides mean NF2 | Mrs. Gwen Talbot, 55 F, #ffdbac, short #c9b28a | planned |
+| neuro-dpn-01 | diabetic-neuropathy, charcot-marie-tooth-disease | Burning feet in long-standing diabetes; foot exam; nerve pain drugs; autonomic signs | Mr. Mohan Iyer, 64 M, #8d5524, short #9a9a9a | planned |
+| neuro-cord-01 | malignant-spinal-cord-compression, spinal-epidural-abscess | Back pain and new leg weakness in prostate cancer; dexamethasone and urgent MRI | Mr. Lionel Fontaine, 71 M, #5c3a21, short #9a9a9a | planned |
 
 ## Pediatrics (peds)
 
@@ -163,6 +213,16 @@ Hair styles: short, long, bun, buzz.
 | peds-fb-aspiration-01 | foreign-body-aspiration | Toddler with sudden cough and one-sided wheeze; bronchoscopy | Henry Lam, 2 M, #f1c27d, short #141414 | reviewed |
 | peds-nat-01 | child-physical-abuse, child-abuse-reporting | Infant fracture with a story that doesn't fit; skeletal survey; reporting | Jayden Miller, 7 months (age 0), M, #ffdbac, short #6b4a2f | reviewed |
 | peds-biliary-atresia-01 | biliary-atresia, physiologic-neonatal-jaundice | Jaundice past 2 weeks with pale stools; direct bilirubin | Aaliyah Davis, 5 weeks (age 0), F, #5c3a21, short #141414 | reviewed |
+| peds-lyme-01 | lyme-disease, rickettsial-infection | Expanding rash after a summer camping trip; treat without testing; later stages | Owen Whitlock, 9 M, #ffdbac, short #a8461e | planned |
+| peds-cgd-01 | chronic-granulomatous-disease, leukocyte-adhesion-deficiency | Repeated staph abscesses and a fungal pneumonia; neutrophil oxidative burst test | Yosef Mizrahi, 4 M, #e0ac69, short #2b1a10 | planned |
+| peds-vsd-01 | ventricular-septal-defect, atrial-septal-defect, patent-ductus-arteriosus | Loud murmur, fast breathing and poor feeding; heart failure care; closure | Amara Diallo, 2 months (age 0), F, #5c3a21, short #141414 | planned |
+| peds-spherocytosis-01 | hereditary-spherocytosis, g6pd-deficiency, parvovirus-b19-infection | Jaundice and a big spleen with a family history; aplastic crisis after a virus | Arjun Mehta, 6 M, #a8723f, short #141414 | planned |
+| peds-turner-01 | turner-syndrome, coarctation-of-the-aorta, constitutional-growth-delay | Short stature at 12 with no signs of puberty; karyotype; heart and kidney checks | Clara Engel, 12 F, #ffdbac, long #6b4a2f | planned |
+| peds-vwd-01 | von-willebrand-disease, hemophilia, heavy-menstrual-bleeding | Heavy first periods and long nosebleeds; vWF studies; desmopressin | Ruby Kaplan, 14 F, #ffdbac, long #d8b45a | planned |
+| peds-osteosarcoma-01 | osteosarcoma, ewing-sarcoma, osteochondroma | Night knee pain and swelling in a teen; sunburst X-ray; biopsy at a cancer center | Xavier Thibodeaux, 15 M, #8d5524, short #141414 | planned |
+| peds-pertussis-01 | pertussis, vaccination-in-pregnancy | Coughing fits and apnea in a young infant; azithromycin; treating contacts; maternal Tdap | Rosa Villanueva, 6 weeks (age 0), F, #c68642, short #141414 | planned |
+| peds-cmv-01 | congenital-cytomegalovirus, rubella, hearing-loss-in-children | Small head and a failed newborn hearing screen; brain calcifications; valganciclovir | Kaito Fujimoto, 5 days (age 0), M, #f1c27d, short #141414 | planned |
+| peds-aom-01 | acute-otitis-media, otitis-externa | Fever and ear tugging in a toddler; bulging drum; amoxicillin or watchful waiting | Nora Begay, 1 F, #c68642, short #141414 | planned |
 
 ## Family Medicine (fm)
 
@@ -188,3 +248,13 @@ Hair styles: short, long, bun, buzz.
 | fm-gout-01 | gout, calcium-pyrophosphate-deposition-disease | Acute podagra; joint fluid; flare treatment; urate lowering later | Mr. Sione Tuilagi, 48 M, #a8723f, short #141414 | reviewed |
 | fm-wellvisit-01 | colorectal-cancer-screening, adult-immunizations | Health maintenance visit at 50; a positive stool test | Mr. Hector Navarro, 50 M, #c68642, short #9a9a9a | planned |
 | fm-zoster-01 | postherpetic-neuralgia, varicella | Shingles rash; antivirals; vaccine; nerve pain after | Mrs. Dorothy Fields, 73 F, #ffdbac, short #e8e8e8 | reviewed |
+| fm-osa-01 | obstructive-sleep-apnea, obesity-hypoventilation-syndrome | Loud snoring, daytime sleepiness, resistant blood pressure; sleep study; CPAP | Mr. Roberto Salazar, 52 M, #c68642, short #555555 | planned |
+| fm-latent-tb-01 | latent-tuberculosis, isoniazid-toxicity | Positive TB test at a work screening; exclude active disease; treatment choice | Ms. Lan Pham, 37 F, #f1c27d, bun #141414 | planned |
+| fm-ibs-01 | irritable-bowel-syndrome, celiac-disease | Cramping eased by a bowel movement, changing stool habits; red flags; celiac serology | Ms. Megan Caldwell, 26 F, #ffdbac, long #b5651d | planned |
+| fm-pmr-01 | polymyalgia-rheumatica, giant-cell-arteritis | Morning shoulder and hip stiffness; ESR; low-dose prednisone; warning signs of GCA | Mrs. Constance Beaumont, 74 F, #ffdbac, bun #e8e8e8 | planned |
+| fm-contact-derm-01 | allergic-contact-dermatitis, atopic-dermatitis | Itchy streaks of blisters after yard work; nickel rash; patch testing | Mr. Wade Buchanan, 40 M, #ffdbac, short #a8461e | planned |
+| fm-hep-a-01 | hepatitis-a, hepatitis-b | Jaundice after travel; reading hepatitis serologies; vaccinating close contacts | Mr. Farid Nasser, 30 M, #c68642, short #141414 | planned |
+| fm-tinea-versicolor-01 | tinea-versicolor, pityriasis-rosea, tinea-corporis | Light patches after a humid summer; KOH prep; topical antifungal; rash lookalikes | Mr. Malcolm Toure, 24 M, #8d5524, buzz #141414 | planned |
+| fm-plantar-01 | plantar-fasciitis, achilles-tendinopathy | Heel pain worst on the first steps of the morning; stretching; when to image | Ms. Gina Marchetti, 45 F, #f1c27d, long #2b1a10 | planned |
+| fm-hpylori-01 | helicobacter-pylori-infection, functional-dyspepsia, gastroesophageal-reflux-disease | Upper abdominal burning; alarm features; test-and-treat; confirming cure | Mr. Bilal Chaudhry, 36 M, #a8723f, short #141414 | planned |
+| fm-mono-01 | infectious-mononucleosis, peritonsillar-abscess | Sore throat and fatigue in a college student; heterophile test; rash after amoxicillin; no contact sports | Mr. Caleb Sorensen, 19 M, #ffdbac, short #d8b45a | planned |

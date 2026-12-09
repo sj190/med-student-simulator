@@ -1,0 +1,556 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-cervical-ca-01",
+  "status": "draft",
+  "title": "Cervical cancer found after postcoital bleeding, with ureteral obstruction",
+  "rotation": "obgyn",
+  "guideline": "NCCN Guidelines: Cervical Cancer (2025) with FIGO 2018 staging; ASCCP risk-based management consensus guidelines (2019); USPSTF cervical cancer screening recommendation (2018); ACIP HPV vaccination recommendations",
+  "topics": [
+    {
+      "topicId": "cervical-cancer",
+      "name": "A visible cervical lesion is biopsied directly; cytology is a screening test, not a diagnostic one",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-cancer",
+      "name": "FIGO 2018 staging (exam plus MRI and PET-CT); hydronephrosis = stage IIIB",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-cancer",
+      "name": "Treatment by stage: radical hysterectomy or trachelectomy for early disease, cisplatin chemoradiation plus brachytherapy for locally advanced disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "cell-cycle-regulation",
+      "name": "HPV 16/18 oncoproteins: E7 inactivates Rb (p16 accumulates), E6 degrades p53; the transformation zone",
+      "level": "step1"
+    },
+    {
+      "topicId": "obstructive-uropathy",
+      "name": "Malignant ureteral obstruction: decompress (nephrostomy) to save the kidney and allow cisplatin",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytotoxic-chemotherapy",
+      "name": "Cisplatin: renally cleared and nephrotoxic; carboplatin as the substitute",
+      "level": "step1"
+    },
+    {
+      "topicId": "cervical-cancer-screening",
+      "name": "Screening schedule 21-65; family history of cervical cancer does not change it",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-intraepithelial-neoplasia",
+      "name": "HSIL in pregnancy: colposcopy and biopsy, no endocervical curettage, treatment deferred unless invasion is suspected",
+      "level": "step2"
+    },
+    {
+      "topicId": "hpv-vaccination",
+      "name": "HPV vaccine: 2 doses if started before 15, 3 doses from 15 on or if immunocompromised",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Valeria Castillo",
+    "age": 39,
+    "sex": "F",
+    "weightKg": 63,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "Hello. My sister made me promise I would keep this appointment. The bleeding after sex with my husband just keeps coming back.",
+    "afterEncounter": "Thank you for going slowly with me. My sister already booked her own checkup, and my daughter gets her first shot next week."
+  },
+  "opening": {
+    "time": "Gynecology clinic",
+    "at": "Day 1",
+    "text": [
+      "A 39-year-old woman comes to the gynecology clinic because of 5 months of spotting after intercourse. For the past 2 months she has also had a thin, pink, watery discharge and light bleeding between periods. Her periods are otherwise regular. For about a month she has had a dull ache in her right lower back that she put down to lifting furniture at work.",
+      "She and her sister run a small upholstery shop. She has been married for 16 years and has a 14-year-old daughter and a 9-year-old son. Her last cervical screening was at a postpartum visit after her son was born, and she recalls it was normal. After that the shop went through hard years without health insurance, and she was also caring for her mother, so routine visits fell away.",
+      "She has smoked about half a pack of cigarettes a day for 20 years. She has never received the HPV vaccine. She takes no medications and has no other medical problems."
+    ],
+    "exam": {
+      "general": "Well-appearing, anxious. Conjunctivae slightly pale.",
+      "abdomen": "Soft, not tender. No masses. No hepatomegaly.",
+      "gu": "No costovertebral angle tenderness.",
+      "pelvic": "Speculum: a firm, exophytic, cauliflower-like mass about 4.5 cm across replaces most of the ectocervix. It is friable and bleeds when touched with a cotton swab. Thin, blood-tinged discharge in the vault. Vaginal walls look normal. Bimanual: the cervix is enlarged, hard and barrel-shaped; the uterus is normal in size; no adnexal masses. Rectovaginal: the right parametrium feels thickened and nodular, and it is hard to tell whether it reaches the side wall; the left parametrium is smooth. Rectal mucosa smooth.",
+      "lymph": "No inguinal or supraclavicular lymph nodes."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 84,
+      "bp": "118/74",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 63
+    },
+    "findings": [
+      "pallor"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-biopsy-visible-lesion",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "cervical-cancer",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Cervical cytology with HPV co-testing",
+          "why": "Cytology and HPV testing are screening tests for people with no symptoms and a normal-looking cervix. On a large tumor, blood, inflammation and dead tissue can hide the malignant cells, so cytology is often falsely reassuring, and even an abnormal result would still need a biopsy. A visible lesion goes straight to biopsy."
+        },
+        {
+          "text": "Ceftriaxone and doxycycline, then re-examination in 4 weeks",
+          "why": "Cervicitis makes the cervix red and friable, but it does not form a hard, raised mass, and a gonorrhea/chlamydia test can be sent at this visit anyway. Treating empirically and waiting would only delay the diagnosis of a probable cancer."
+        },
+        {
+          "text": "Punch biopsy of the cervical mass in the office",
+          "correct": true,
+          "why": "Any visible, suspicious cervical lesion is biopsied directly, whatever any earlier cytology showed. A punch biopsy from the edge of the mass, avoiding the necrotic center, gives the tissue diagnosis in one step. Bleeding at the site is controlled with pressure, silver nitrate or ferric subsulfate paste. Colposcopy is used to find lesions that cannot be seen with the naked eye; it is not needed to locate a mass this obvious."
+        },
+        {
+          "text": "Loop electrosurgical excision of the transformation zone",
+          "why": "Excision procedures (LEEP or cone) treat high-grade precancer and measure depth of invasion when cancer is only microscopic. Cutting through a 4.5 cm tumor causes heavy bleeding, cannot remove it, and distorts later staging. A small office biopsy is enough for the diagnosis."
+        },
+        {
+          "text": "Transvaginal ultrasound of the uterus and ovaries",
+          "why": "Ultrasound helps with abnormal bleeding from the uterus (endometrial thickness, fibroids) or adnexal masses. It gives no tissue and cannot characterize a surface lesion of the cervix that is already in plain view."
+        }
+      ],
+      "keyPoint": "A visible cervical lesion is biopsied directly. Cytology (Pap) and HPV tests are for screening a normal-looking cervix and can be falsely negative on a gross tumor.",
+      "reveal": {
+        "time": "One week later",
+        "at": "Week 1",
+        "text": [
+          "The biopsy site was controlled with ferric subsulfate paste. Blood work and STI tests were sent the same day. Ms. Castillo returns with her sister for the results. The gynecologist explains the diagnosis carefully and gives her time to ask questions."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Cervical punch biopsy",
+            "result": "Invasive squamous cell carcinoma, keratinizing, moderately differentiated. Tumor cells show strong, diffuse (block-type) p16 staining. High-risk HPV in situ hybridization: HPV type 16 detected."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.8,
+              "hgb": 10.2,
+              "hct": 31.5,
+              "mcv": 76,
+              "rdw": 16.2,
+              "plt": 392
+            }
+          },
+          {
+            "title": "Iron studies",
+            "values": {
+              "ferritin": 8
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.6,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 18,
+              "cr": 1.2,
+              "egfr": 59,
+              "glu": 94,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other tests",
+            "values": {
+              "hcg-urine": "Negative",
+              "hiv": "Nonreactive",
+              "gc-ct": "Negative for both"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-e7-rb-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "cell-cycle-regulation",
+      "ask": "The pathologist notes that p16, a cyclin-dependent kinase inhibitor, is strongly overexpressed throughout the tumor. Which of the following viral actions most directly explains this finding?",
+      "options": [
+        {
+          "text": "E7 binds Rb and releases E2F transcription factors",
+          "correct": true,
+          "why": "High-risk HPV E7 binds the unphosphorylated Rb protein and releases E2F, so the cell enters S phase without growth signals. With Rb out of action, the cell keeps making p16 in an attempt to stop the cycle; p16 normally acts upstream of Rb, so it has no effect and simply accumulates. That is why block-type p16 staining is used as a marker of high-risk HPV. The partner protein, E6, marks p53 for breakdown, which removes the DNA-damage checkpoint and apoptosis. Viral DNA integration usually disrupts E2, the gene that normally restrains E6 and E7, so both are overexpressed."
+        },
+        {
+          "text": "E6 binds Rb and blocks its phosphorylation",
+          "why": "The pairing is wrong: E6 targets p53, and E7 targets Rb. Blocking Rb phosphorylation would also keep Rb active and hold the cell in G1, the opposite of what drives this tumor."
+        },
+        {
+          "text": "E7 marks p53 for ubiquitin-mediated breakdown",
+          "why": "This describes E6, which recruits a cellular ubiquitin ligase (E6AP) to destroy p53. Loss of p53 removes the G1 arrest and apoptosis after DNA damage, but it is not what makes p16 pile up."
+        },
+        {
+          "text": "A viral protein mimics CD40 and activates NF-kB",
+          "why": "This is LMP1 of Epstein-Barr virus, which keeps infected B cells alive and is linked to nasopharyngeal carcinoma and some lymphomas. It has no role in cervical cancer."
+        },
+        {
+          "text": "A viral transactivator protein drives IL-2 receptor expression",
+          "why": "This describes Tax of HTLV-1, which drives T-cell proliferation and adult T-cell leukemia/lymphoma. HTLV-1 is a retrovirus with no link to cervical cancer."
+        }
+      ],
+      "keyPoint": "High-risk HPV (16, 18) infects the transformation zone. E6 degrades p53; E7 inactivates Rb (releasing E2F), so p16 accumulates and serves as a marker of HPV-driven tumors.",
+      "reveal": {
+        "text": [
+          "Ms. Castillo asks whether this happened because she stopped going for checkups. The gynecologist tells her that HPV infection is very common and that most people who carry it never develop cancer; what tips the balance includes smoking, HIV or other immunosuppression, many partners, early first intercourse and long-term use of combined birth control pills. Many things kept her from routine care, and that the team's job now is to find out exactly how far the tumor has spread and treat it. She is referred to a gynecologic oncologist, who orders staging studies."
+        ]
+      }
+    },
+    {
+      "id": "q3-staging-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "cervical-cancer",
+      "ask": "Which of the following is the most appropriate next step to determine the extent of her disease?",
+      "options": [
+        {
+          "text": "Exploratory laparotomy with peritoneal washings and lymph node sampling",
+          "why": "Surgical staging is used for ovarian and endometrial cancer. Cervical cancer is staged by examination and imaging, and an operation adds risk without being needed to choose treatment for a tumor this large."
+        },
+        {
+          "text": "Cold-knife cone biopsy to measure the depth of invasion",
+          "why": "A cone is needed when cancer is only microscopic, to separate stage IA from IB by depth and width of invasion. A visible 4.5 cm tumor is already at least stage IB; a cone would add bleeding and give no extra staging information."
+        },
+        {
+          "text": "Serum CA-125 and transvaginal ultrasound",
+          "why": "This pair is used to assess an adnexal mass for ovarian cancer. Neither shows parametrial spread, ureteral obstruction, lymph nodes or distant disease from a cervical cancer."
+        },
+        {
+          "text": "Cystoscopy, proctoscopy and an intravenous pyelogram",
+          "why": "These made up the older exam-based workup. Cross-sectional imaging now does the same job better and also shows lymph nodes. Cystoscopy or proctoscopy is added only if imaging or symptoms suggest the bladder or rectum is involved."
+        },
+        {
+          "text": "MRI of the pelvis and FDG PET-CT",
+          "correct": true,
+          "why": "Since the 2018 FIGO revision, imaging may be used to assign the stage. Pelvic MRI shows tumor size, parametrial and vaginal spread, and the bladder and rectal walls. PET-CT looks for spread to pelvic and para-aortic lymph nodes and distant sites, which changes both the stage and the radiation field. For tumors larger than about 4 cm or with suspected spread, both are recommended."
+        }
+      ],
+      "keyPoint": "Cervical cancer is staged clinically, supplemented by imaging (FIGO 2018): pelvic MRI for local extent and PET-CT for lymph nodes and distant disease. Surgical staging is for ovarian and endometrial cancer.",
+      "reveal": {
+        "time": "Five days later",
+        "at": "Week 2",
+        "text": [
+          "The imaging reports are back. The gynecologic oncologist re-examines her and agrees with the radiologist's findings."
+        ],
+        "tests": [
+          {
+            "id": "mri-pelvis",
+            "result": "Cervical mass 4.7 x 4.1 cm with full-thickness stromal invasion. Tumor extends into the right parametrium and encases the distal right ureter about 2 cm above the bladder, with moderate right hydroureteronephrosis. The tumor does not reach the right pelvic sidewall. Left parametrium clear. Upper vagina not involved. Fat planes around the bladder and rectum preserved. No enlarged pelvic lymph nodes."
+          },
+          {
+            "id": "pet-ct",
+            "result": "Intense FDG uptake in the cervical mass (SUVmax 18). No FDG-avid pelvic or para-aortic lymph nodes. No distant metastases. Moderate right hydronephrosis. Lungs, liver and bones clear."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-figo-stage",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "cervical-cancer",
+      "ask": "Which of the following is the FIGO 2018 stage of her cancer?",
+      "options": [
+        {
+          "text": "Stage IB3",
+          "why": "IB3 is a tumor larger than 4 cm that is still confined to the cervix. Hers has spread into the parametrium and obstructs the ureter, so it is past stage I."
+        },
+        {
+          "text": "Stage IIA2",
+          "why": "Stage IIA means spread into the upper two-thirds of the vagina without parametrial involvement (IIA2 when the tumor is larger than 4 cm). Her vagina is not involved, and her parametrium is."
+        },
+        {
+          "text": "Stage IIB",
+          "why": "Parametrial invasion that does not reach the pelvic sidewall would be IIB on its own. But hydronephrosis caused by the tumor moves the stage up to IIIB, whatever the tumor size or how far the parametrial spread reaches."
+        },
+        {
+          "text": "Stage IIIB",
+          "correct": true,
+          "why": "Stage IIIB is tumor reaching the pelvic sidewall and/or causing hydronephrosis or a nonfunctioning kidney (unless another cause is known). The ureter runs through the parametrium just beside the cervix, so parametrial tumor can trap it even before reaching the sidewall. Her nodes are negative on PET-CT, so she is not IIIC, and there is no bladder, rectal or distant spread."
+        },
+        {
+          "text": "Stage IVA",
+          "why": "IVA requires biopsy-proven spread into the bladder or rectal mucosa. Her MRI shows preserved fat planes around both organs."
+        }
+      ],
+      "keyPoint": "FIGO 2018: I = confined to the cervix (IB3 over 4 cm); IIA = upper vagina; IIB = parametrium; IIIA = lower third of the vagina; IIIB = pelvic sidewall or hydronephrosis; IIIC1 = pelvic nodes, IIIC2 = para-aortic nodes; IVA = bladder or rectal mucosa; IVB = distant. Bilateral ureteral obstruction with kidney failure is a classic cause of death in untreated advanced cervical cancer.",
+      "reveal": {
+        "text": [
+          "Her case is reviewed at the gynecologic tumor board as stage IIIB squamous cell carcinoma of the cervix, HPV 16-related, with no nodal or distant spread. Treatment is aimed at cure."
+        ]
+      }
+    },
+    {
+      "id": "q5-chemoradiation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "cervical-cancer",
+      "ask": "Which of the following is the most appropriate treatment for her cancer?",
+      "options": [
+        {
+          "text": "Radical hysterectomy with pelvic lymph node dissection",
+          "why": "Radical hysterectomy is a choice for early disease (stage IA2 to IB2 and small IIA1 tumors). With parametrial spread and ureteral encasement, surgery is unlikely to reach clear margins, and she would then need chemoradiation anyway, adding the harms of both treatments."
+        },
+        {
+          "text": "Pelvic external-beam radiation with weekly cisplatin, then brachytherapy",
+          "correct": true,
+          "why": "Locally advanced disease (stage IB3 through IVA) is treated with chemoradiation: external-beam radiation to the pelvis with weekly cisplatin as a radiosensitizer, followed by brachytherapy (a radiation source placed in the uterus and cervix) to give a high dose to the tumor. The whole course should be finished within about 8 weeks. For stage III-IVA disease, pembrolizumab is also given during and after chemoradiation. Cisplatin forms cross-links in DNA that block replication and make tumor cells more sensitive to radiation; its main toxicities are kidney injury (prevented with saline hydration, sometimes amifostine), low magnesium, hearing loss, peripheral neuropathy and severe nausea and vomiting."
+        },
+        {
+          "text": "Radical trachelectomy with pelvic lymph node dissection",
+          "why": "Trachelectomy removes the cervix and parametria but keeps the uterus, for people who want future pregnancy and have small tumors (generally 2 cm or less). It cannot treat a 4.7 cm tumor with parametrial spread."
+        },
+        {
+          "text": "Carboplatin, paclitaxel and bevacizumab without radiation",
+          "why": "Systemic therapy alone (often with an immune checkpoint inhibitor) is used for metastatic (stage IVB) or recurrent disease, where cure is not usually possible. Her disease is confined to the pelvis and is treated with curative chemoradiation."
+        },
+        {
+          "text": "External-beam pelvic radiation alone",
+          "why": "Concurrent cisplatin clearly improves survival over radiation alone, and leaving out brachytherapy lowers the chance of cure. Radiation alone is kept for people who cannot receive any chemotherapy."
+        }
+      ],
+      "keyPoint": "Early cervical cancer (IA2-IB2): radical hysterectomy (or trachelectomy to preserve fertility when 2 cm or less) or chemoradiation. Locally advanced (IB3-IVA): external-beam radiation with weekly cisplatin plus brachytherapy (add pembrolizumab for stage III-IVA). Metastatic or recurrent: systemic therapy.",
+      "reveal": {
+        "time": "One week later",
+        "at": "Week 3",
+        "text": [
+          "At her pre-treatment visit, she has started varenicline to stop smoking and has received intravenous iron (anemia lowers tumor oxygen and makes radiation less effective, so hemoglobin is kept above about 10). The medical oncologist reviews the repeat blood work and a kidney ultrasound before booking her first cisplatin dose. Her right back ache is unchanged, and she is passing normal amounts of urine."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.7,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 20,
+              "cr": 1.3,
+              "egfr": 54,
+              "glu": 90,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-wbc": "0-2 /hpf",
+              "ua-rbc": "3-5 /hpf"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-renal",
+            "result": "Moderate right hydronephrosis with a dilated proximal ureter, unchanged from the MRI. Right renal cortex of normal thickness. Left kidney normal with no hydronephrosis. Bladder unremarkable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-decompress-before-cisplatin",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "obstructive-uropathy",
+      "ask": "Which of the following is the most appropriate next step before chemoradiation begins?",
+      "options": [
+        {
+          "text": "Begin full-dose weekly cisplatin with radiation as planned",
+          "harmful": true,
+          "why": "Cisplatin is cleared by the kidneys and injures the proximal tubules. With her creatinine rising (now 1.3, clearance about 55 mL/min, right at the usual cutoff) and one kidney obstructed, a full dose would raise her risk of lasting kidney damage and of severe drug toxicity."
+        },
+        {
+          "text": "Postpone all treatment and recheck creatinine in 4 weeks",
+          "why": "Her obstruction is caused by the tumor, so it will not ease on its own while she waits, and a month of delay lets the cancer grow and the right kidney lose more function."
+        },
+        {
+          "text": "Right percutaneous nephrostomy, then start chemoradiation",
+          "correct": true,
+          "why": "Draining the obstructed kidney relieves the back pressure, recovers kidney function, lowers the risk of infection behind the blockage and lets her receive cisplatin safely (most centers want a creatinine clearance of at least about 50-60 mL/min). One blocked kidney usually raises creatinine only a little, because the other kidney compensates; her steady climb from 1.2 to 1.3 means the right kidney is losing function, and hers sits at the cutoff. When a tumor squeezes the ureter from outside, a stent passed up from the bladder often cannot get through or blocks again, so a nephrostomy placed through the back is usually more reliable. The tube can often be removed once the tumor shrinks with treatment."
+        },
+        {
+          "text": "Swap cisplatin for carboplatin and leave the kidney undrained",
+          "why": "Carboplatin is a reasonable substitute when kidney function cannot be restored. Hers can be: leaving a reversible obstruction in place risks losing the right kidney and infection, and cisplatin remains the preferred radiosensitizer."
+        },
+        {
+          "text": "Give oral furosemide to increase flow through the right ureter",
+          "why": "A diuretic cannot push urine past a fixed blockage. It only raises pressure in the obstructed kidney and adds volume depletion, which makes cisplatin more toxic to the kidneys."
+        }
+      ],
+      "keyPoint": "Hydronephrosis from cervical cancer with reduced kidney function: decompress before cisplatin (percutaneous nephrostomy or ureteral stent; nephrostomy is more reliable when a tumor compresses the ureter from outside). Cisplatin is renally cleared and nephrotoxic; carboplatin is the substitute only if function cannot be recovered.",
+      "reveal": {
+        "time": "Ten days later",
+        "at": "Week 4",
+        "text": [
+          "Interventional radiology placed a right nephrostomy tube the day after the visit. Clear urine drains into the bag, and her back ache has gone. A week later her creatinine is 1.0 mg/dL (eGFR 73), and she starts pelvic radiation with weekly cisplatin and pembrolizumab, with brachytherapy planned for the final weeks.",
+          "She has not smoked for 12 days. Her sister has booked her own screening visit, and her daughter's first HPV vaccine dose is scheduled. Ms. Castillo says she feels less afraid now that she knows the plan."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 105,
+              "hco3": 25,
+              "bun": 13,
+              "cr": 1,
+              "egfr": 73,
+              "glu": 92,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.1,
+              "hgb": 11.4,
+              "hct": 34.8,
+              "mcv": 80,
+              "plt": 330
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "nephrostomy-tube-right",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Castillo to Dr. Hale: postcoital bleeding after 9 years without screening, a friable cervical mass biopsied in the office, HPV 16-related squamous cell carcinoma, FIGO stage IIIB because of right hydronephrosis, a nephrostomy to restore kidney function, and cisplatin chemoradiation with brachytherapy.",
+    "questions": [
+      {
+        "id": "p1-sister-screening",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "cervical-cancer-screening",
+        "lead": "Her sister came to every visit. Let's make sure she is looked after too.",
+        "ask": "Her sister is 35 and has no symptoms. Her only screening, 5 years ago, was a negative primary HPV test. She is not immunosuppressed and has never had an abnormal result. Which of the following is the most appropriate screening plan?",
+        "options": [
+          {
+            "text": "Cytology every year because of her sister's cancer",
+            "why": "A sister with cervical cancer does not raise her risk the way a family history of breast or colon cancer would; cervical cancer is caused by HPV infection, not inherited genes. Yearly screening only adds false positives and procedures."
+          },
+          {
+            "text": "Primary HPV test now, repeated every 5 years if negative",
+            "correct": true,
+            "why": "From 30 to 65, the options are primary high-risk HPV testing every 5 years, co-testing (HPV plus cytology) every 5 years, or cytology alone every 3 years. Her last negative HPV test was 5 years ago, so she is due now. A family history of cervical cancer does not change the schedule. Shorter intervals are for people with HIV or other immunosuppression, in utero DES exposure, or prior treated high-grade precancer."
+          },
+          {
+            "text": "Colposcopy now, because a first-degree relative has cancer",
+            "why": "Colposcopy is for an abnormal screening result or a visible lesion, not for family history. She needs a screening test first."
+          },
+          {
+            "text": "Co-testing with HPV and cytology every 3 years",
+            "why": "Co-testing is an accepted method from age 30, but the interval after a negative result is 5 years, not 3. Testing more often than recommended adds harms without benefit."
+          },
+          {
+            "text": "No further screening, since her last HPV test was negative",
+            "why": "A single negative HPV test lowers her risk for about 5 years, not for life. Screening continues until 65, and stops then only after adequate negative results."
+          }
+        ],
+        "keyPoint": "Screening: 21-29 cytology every 3 years; 30-65 primary HPV every 5 years (or co-test every 5, or cytology every 3). Family history of cervical cancer does not change the schedule; HIV, immunosuppression, DES exposure and prior CIN 2+ do."
+      },
+      {
+        "id": "p2-hsil-pregnancy",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "cervical-intraepithelial-neoplasia",
+        "lead": "A different patient now, from my clinic this morning.",
+        "ask": "A 27-year-old woman at 12 weeks' gestation has cytology at her first prenatal visit showing a high-grade squamous intraepithelial lesion (HSIL). Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Repeat cytology and HPV testing 6 weeks after delivery",
+            "why": "Waiting until after delivery is acceptable for confirmed CIN 2 or 3, but HSIL cytology carries a real risk of an unseen invasive cancer. Colposcopy is still done during pregnancy to rule that out."
+          },
+          {
+            "text": "Loop electrosurgical excision procedure now",
+            "why": "Excision in pregnancy causes heavy bleeding and raises the risk of miscarriage and preterm birth. Treatment of precancer is deferred until after delivery; excision is done in pregnancy only if invasion is suspected."
+          },
+          {
+            "text": "Colposcopy with biopsy and endocervical curettage",
+            "why": "Colposcopy and biopsy are right, but endocervical curettage is not done in pregnancy because of the risk of bleeding and disrupting the pregnancy."
+          },
+          {
+            "text": "Cold-knife conization in the second trimester",
+            "why": "A cone in pregnancy is kept for cases where colposcopy or biopsy raises concern for invasive cancer. It risks hemorrhage, membrane rupture and preterm birth."
+          },
+          {
+            "text": "Colposcopy now, with biopsy of any suspicious area",
+            "correct": true,
+            "why": "Pregnancy does not change the need for colposcopy after HSIL. The goal is to exclude invasive cancer: biopsy of areas that look high-grade or worse is safe, but endocervical curettage is not done. If biopsy shows CIN 2 or 3 without invasion, treatment waits until after delivery, with repeat colposcopy during pregnancy or postpartum, since many of these lesions regress."
+          }
+        ],
+        "keyPoint": "HSIL in pregnancy: colposcopy with biopsy of suspicious areas, no endocervical curettage. Treat precancer after delivery; excision during pregnancy only if invasion is suspected."
+      },
+      {
+        "id": "p3-daughter-vaccine",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "hpv-vaccination",
+        "lead": "Last one. She asked me about her daughter.",
+        "ask": "Ms. Castillo's daughter is 14 years old, healthy, and has never received an HPV vaccine. Which of the following is the most appropriate recommendation?",
+        "options": [
+          {
+            "text": "Two doses, the second given 6 to 12 months after the first",
+            "correct": true,
+            "why": "HPV vaccine is routinely given at 11-12 years (it can start at 9) and catch-up is recommended through 26. Someone who starts before the 15th birthday needs only 2 doses, 6 to 12 months apart. The vaccine covers the types behind most cervical cancers, including 16 and 18. Ms. Castillo herself, at 39, would only be offered it after shared decision-making (ages 27-45); it does not treat existing infection or cancer. Her 9-year-old son can start the series now too, since boys are vaccinated on the same schedule. (WHO has endorsed a single-dose schedule since 2022; the US ACIP schedule for ages 9-14 is 2 doses.)"
+          },
+          {
+            "text": "Three doses, at 0, 1 to 2, and 6 months",
+            "why": "Three doses are for people who start the series at 15 or older, and for anyone immunocompromised (for example, with HIV), at any age. A healthy 14-year-old needs two."
+          },
+          {
+            "text": "Wait until she becomes sexually active",
+            "why": "The vaccine works best when given before any exposure to HPV, which is why it is given at 11-12. Waiting only lowers its benefit."
+          },
+          {
+            "text": "Test her for HPV first, and vaccinate only if negative",
+            "why": "No HPV testing is done before vaccination. Even someone already exposed to one type is still protected against the others in the vaccine."
+          },
+          {
+            "text": "No vaccine is needed; screening from age 21 is enough",
+            "why": "Vaccination and screening work together. Vaccination prevents most of the infections that cause cervical cancer; screening finds precancer from the types the vaccine does not cover. Vaccinated people still start screening at 21."
+          }
+        ],
+        "keyPoint": "HPV vaccine: routine at 11-12 (from 9), catch-up through 26, shared decision 27-45. Two doses if started before 15; three doses if started at 15 or older or if immunocompromised. Screening still starts at 21."
+      }
+    ]
+  }
+}

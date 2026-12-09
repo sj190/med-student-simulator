@@ -288,6 +288,7 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   if (f.has('foley-catheter')) paintUrineBag(p);
   if (f.has('chest-tube')) paintChestDrain(p);
   if (f.has('nephrostomy-tube')) paintNephrostomyBag(p);
+  if (f.has('nephrostomy-tube-right')) paintNephrostomyBagRight(p);
   if (f.has('cane')) {
     // a wooden walking cane leaning against the wall at the foot of the bed, crook handle at the top
     line([[88, 92], [86, 76], [85, 62]], '#7a5230');
@@ -335,6 +336,17 @@ function paintNephrostomyBag({ rect, px, line }: Painter): void {
   rect(74, 76, 6, 5, '#e8d36a'); // clear yellow urine
   rect(74, 76, 6, 1, '#f2e08a');
   px(77, 82, '#9aa7b1'); // drain spout
+}
+
+/** nephrostomy-tube-right: mirror of the left one: tubing from the patient's right flank to a urine bag on the near bed frame. */
+function paintNephrostomyBagRight({ rect, px, line }: Painter): void {
+  line([[25, 64], [21, 67], [16, 70]], TUBE_SHADE); // emerges from behind the right arm
+  rect(15, 69, 1, 3, '#2b3440'); // hook on the frame
+  rect(11, 72, 8, 10, TUBE_SHADE);
+  rect(12, 73, 6, 8, '#eef4f6');
+  rect(12, 76, 6, 5, '#e8d36a'); // clear yellow urine
+  rect(12, 76, 6, 1, '#f2e08a');
+  px(14, 82, '#9aa7b1'); // drain spout
 }
 
 /** chest-tube: a drainage box standing on the floor beside the bed (tubing up to the chest). */
@@ -593,6 +605,7 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
   if (f.has('percutaneous-drain')) paintPercutaneousDrain(p, t);
+  if (f.has('nephrostomy-tube-right')) { rect(33, 57, 3, 3, WHITE); rect(33, 59, 3, 1, GAUZE_SHADE); px(33, 58, '#c9b98e'); } // dressing low on the right flank, just inside the arm
   if (f.has('nephrostomy-tube')) { rect(56, 57, 3, 3, WHITE); rect(56, 59, 3, 1, GAUZE_SHADE); px(58, 58, '#c9b98e'); } // dressing low on the left flank, just inside the arm; the tube runs behind the arm
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 
