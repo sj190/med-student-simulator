@@ -1,0 +1,720 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-spherocytosis-01",
+  "status": "draft",
+  "title": "Hereditary spherocytosis, then an aplastic crisis after parvovirus B19",
+  "rotation": "peds",
+  "guideline": "British Committee for Standards in Haematology guideline on the diagnosis and management of hereditary spherocytosis (2011 update); ICSH guidance on laboratory testing for red cell membrane disorders (2015); CDC/ACIP vaccine recommendations for asplenia",
+  "topics": [
+    {
+      "topicId": "hereditary-spherocytosis",
+      "name": "Coombs-negative extravascular hemolysis with spherocytes, high MCHC, splenomegaly and an affected parent (autosomal dominant)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hereditary-spherocytosis",
+      "name": "Workup of jaundice with pallor: blood count, reticulocytes, smear, fractionated bilirubin; confirmation by EMA binding (preferred over osmotic fragility)",
+      "level": "step2"
+    },
+    {
+      "topicId": "hereditary-spherocytosis",
+      "name": "Membrane defects (ankyrin, band 3, spectrin, protein 4.2): membrane loss, spherocytes trapped in the spleen",
+      "level": "step1"
+    },
+    {
+      "topicId": "hereditary-spherocytosis",
+      "name": "Aplastic crisis: reticulocytes near zero, transfusion; short red cell survival explains the severity",
+      "level": "step2"
+    },
+    {
+      "topicId": "hereditary-spherocytosis",
+      "name": "Long-term care: folic acid, follow-up, splenectomy (partial or total) only for severe disease after age 6",
+      "level": "step2"
+    },
+    {
+      "topicId": "asplenia",
+      "name": "Before elective splenectomy: vaccines at least 2 weeks before, penicillin prophylaxis afterward",
+      "level": "step2"
+    },
+    {
+      "topicId": "parvovirus-b19-infection",
+      "name": "Parvovirus B19 infects erythroid progenitors via the P antigen; disease by host (fifth disease, adult arthropathy, aplastic crisis, chronic aplasia, hydrops)",
+      "level": "step2"
+    },
+    {
+      "topicId": "g6pd-deficiency",
+      "name": "G6PD deficiency: X-linked, oxidant triggers, bite cells and Heinz bodies; enzyme level falsely normal during hemolysis",
+      "level": "step2"
+    },
+    {
+      "topicId": "autoimmune-hemolytic-anemia",
+      "name": "Spherocytes with a positive direct Coombs test mean autoimmune hemolysis",
+      "level": "step2"
+    },
+    {
+      "topicId": "biliary-colic",
+      "name": "Black pigment (calcium bilirubinate) gallstones from chronic hemolysis",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Arjun Mehta",
+    "age": 6,
+    "sex": "M",
+    "weightKg": 21,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "His father: The school nurse called me at the bakery. She says his eyes are yellow, and he has been falling asleep on the bus home. Arjun: My throat doesn't hurt anymore.",
+    "afterEncounter": "His father: I keep a notebook with all of his blood counts now, so he never has to guess about his own blood the way I did. Arjun: I take my yellow pill with breakfast."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Clinic",
+    "text": [
+      "Arjun Mehta, a 6-year-old boy, is brought to the pediatric clinic by his father after the school nurse noticed that the whites of his eyes were yellow. Five days ago he had a sore throat and a fever of 38.4 C that lasted one day. Since then he has been more tired than usual and has asked to sit out of football at recess. His urine and stools look their normal color. He takes no medicines, has not traveled and has not eaten anything new. Last winter his eyes looked slightly yellow for a few days during a cold, and it faded on its own.",
+      "His father had his spleen removed at age 9 in another country for what his family called 'weak blood'. He never learned the name of the condition and has no records. He also had his gallbladder removed at 24. Arjun's paternal grandmother had 'yellow spells' whenever she caught a cold. Arjun's 3-year-old sister is well. His growth has followed the 50th percentile, and his vaccines are up to date."
+    ],
+    "exam": {
+      "general": "Alert and cooperative, mildly pale, not in distress.",
+      "heent": "Scleral icterus. Pale conjunctivae. Mild redness of the throat without exudate.",
+      "cardio": "Regular rhythm. Soft grade 2/6 systolic flow murmur at the left sternal border. Capillary refill under 2 seconds.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Firm spleen tip palpable 3 cm below the left costal margin. Liver edge 1 cm below the right costal margin, smooth and not tender.",
+      "skin": "Mild yellow tint. No petechiae, bruises or rash.",
+      "lymph": "No enlarged lymph nodes."
+    },
+    "vitals": {
+      "temp": 37,
+      "hr": 108,
+      "bp": "98/58",
+      "rr": 20,
+      "spo2": 99,
+      "weight": 21
+    },
+    "findings": [
+      "jaundice",
+      "pallor"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-first-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Which of the following is the most appropriate initial step in evaluation?",
+      "options": [
+        {
+          "text": "Ultrasound of the liver, spleen and gallbladder",
+          "why": "Ultrasound can measure the spleen and look for gallstones, a later complication of chronic hemolysis. It cannot show whether red cells are being destroyed or why, so it comes after the blood tests point to a cause."
+        },
+        {
+          "text": "Blood count, reticulocytes, smear and fractionated bilirubin",
+          "correct": true,
+          "why": "Jaundice with pallor and a big spleen suggests red cells are being destroyed faster than normal. A blood count shows anemia and the red cell indices, the reticulocyte count shows whether the marrow is responding, the smear shows the shape of the cells, and the bilirubin fractions separate unconjugated (hemolysis) from conjugated (liver or bile duct) jaundice. If these point to hemolysis, LDH, haptoglobin and a direct Coombs test follow."
+        },
+        {
+          "text": "EMA binding test of red cells by flow cytometry",
+          "why": "This test confirms a red cell membrane disorder such as hereditary spherocytosis. It is ordered once the blood count and smear point toward that diagnosis, not as the first test for jaundice."
+        },
+        {
+          "text": "Bone marrow aspiration and biopsy of the iliac crest",
+          "why": "Marrow sampling is invasive and is reserved for unexplained cytopenias or suspected marrow disease such as leukemia. A reticulocyte count answers the first question, whether the marrow is working, from a blood sample."
+        },
+        {
+          "text": "Serologies for hepatitis A, B and C viruses",
+          "why": "Viral hepatitis causes jaundice with mostly conjugated bilirubin, high transaminases and a tender liver. Pallor, a big spleen and a family history of splenectomy point to hemolysis; fractionated bilirubin will show which kind of jaundice this is."
+        }
+      ],
+      "keyPoint": "Jaundice with pallor in a child: start with a blood count, reticulocyte count, smear and fractionated bilirubin. Anemia with high reticulocytes and mostly unconjugated bilirubin means hemolysis; LDH, haptoglobin and a direct Coombs test then help find the cause.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Clinic",
+        "text": [
+          "The first results show anemia with high reticulocytes and mostly unconjugated bilirubin, so the resident adds LDH, haptoglobin and a direct Coombs test to the same sample.",
+          "His reticulocyte count corrected for the anemia is still about 6.5%, so his marrow is working hard."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 8.4,
+              "hgb": 9.2,
+              "hct": 25,
+              "mcv": 79,
+              "plt": 312
+            }
+          },
+          {
+            "title": "Red cell indices",
+            "values": {
+              "rbc": 3.16,
+              "mchc": 36.8,
+              "rdw": 17.1
+            }
+          },
+          {
+            "title": "Reticulocyte count",
+            "values": {
+              "retic": 9.6
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 486,
+              "haptoglobin": 8,
+              "tbili": 3.9,
+              "dbili": 0.3
+            }
+          },
+          {
+            "title": "Liver panel",
+            "values": {
+              "ast": 44,
+              "alt": 19,
+              "alp": 212,
+              "alb": 4.3
+            }
+          },
+          {
+            "title": "Direct Coombs test",
+            "values": {
+              "dat": "Negative (IgG and C3)"
+            }
+          },
+          {
+            "title": "Peripheral blood smear",
+            "values": {
+              "smear": "Many small, dense, round red cells without central pallor (spherocytes); polychromasia. No sickle cells, target cells, bite cells or schistocytes. White cells and platelets normal."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Warm autoimmune hemolytic anemia",
+          "why": "IgG antibodies also make spherocytes and cause splenic destruction, but the direct Coombs test is positive. His is negative, and an acquired autoimmune disease would not explain a father and grandmother with the same story."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase deficiency",
+          "why": "G6PD deficiency is X-linked, so a father cannot pass it to his son. Its hemolysis comes in episodes after an oxidant stress and shows bite cells and Heinz bodies rather than round, dense spherocytes, with a normal MCHC and usually no lasting splenomegaly."
+        },
+        {
+          "text": "Gilbert syndrome",
+          "why": "Gilbert syndrome raises unconjugated bilirubin during illness or fasting, but the hemoglobin, reticulocytes, LDH and haptoglobin are normal and the spleen is not enlarged."
+        },
+        {
+          "text": "Hereditary spherocytosis",
+          "correct": true,
+          "why": "He has a Coombs-negative extravascular hemolysis: anemia, reticulocytes of 9.6%, bilirubin 3.9 with only 0.3 conjugated, high LDH and very low haptoglobin. Add spherocytes, an MCHC of 36.8 (the cells have lost membrane and are dehydrated), splenomegaly, and a father who needed both a splenectomy and a cholecystectomy: this is hereditary spherocytosis, autosomal dominant in about three quarters of families. Infections speed up destruction in the spleen, which is why he turned yellow after a sore throat. The urine stays a normal color because unconjugated bilirubin is bound to albumin and is not filtered."
+        },
+        {
+          "text": "Beta-thalassemia intermedia",
+          "why": "Thalassemia makes small, pale cells: a low MCV and a low MCHC, with target cells on the smear. His MCV is normal for his age, his MCHC is high and the smear shows spherocytes."
+        }
+      ],
+      "keyPoint": "Hereditary spherocytosis: Coombs-negative extravascular hemolysis, spherocytes, high MCHC, splenomegaly and often an affected parent (autosomal dominant). Spherocytes with a positive Coombs test mean autoimmune hemolysis instead.",
+      "reveal": {
+        "text": [
+          "The attending agrees. Because the father's diagnosis was never confirmed and no records exist, the hematology team wants a confirmatory test before giving the family a firm diagnosis."
+        ]
+      }
+    },
+    {
+      "id": "q3-confirm",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Eosin-5'-maleimide (EMA) binding by flow cytometry",
+          "correct": true,
+          "why": "EMA is a fluorescent dye that binds band 3 and related proteins on the red cell surface. Spherocytes have lost membrane, so they bind less dye and fluoresce less. The test is quick, needs only a small sample and is both sensitive and specific, so current guidance prefers it to osmotic fragility. When a parent has a confirmed diagnosis and the picture is typical, many hematologists accept the diagnosis without it; here the father's diagnosis was never confirmed."
+        },
+        {
+          "text": "Osmotic fragility test with incubated red cells",
+          "why": "Spherocytes burst at higher salt concentrations than normal cells, which this older test measures. It misses a good share of mild cases, is also abnormal in any disease with spherocytes (including autoimmune hemolysis) and needs more blood and time. It is now a second-line test, used mainly when EMA binding is unavailable or inconclusive."
+        },
+        {
+          "text": "Hemoglobin electrophoresis of red cell lysate",
+          "why": "Electrophoresis finds abnormal or unbalanced hemoglobins, as in sickle cell disease and thalassemia. In spherocytosis the hemoglobin is normal; the defect is in the membrane."
+        },
+        {
+          "text": "Sequencing of red cell membrane protein genes",
+          "why": "Gene panels are kept for atypical, very severe or unclear cases, such as when the smear and EMA test disagree or no parent is affected. They are not the first confirmatory test in a typical case."
+        },
+        {
+          "text": "Bone marrow aspiration with iron staining",
+          "why": "The marrow would show erythroid hyperplasia, which any hemolytic anemia produces. It cannot tell a membrane defect from other causes of hemolysis."
+        }
+      ],
+      "keyPoint": "Confirm hereditary spherocytosis with the EMA binding test (flow cytometry), which has replaced osmotic fragility. Gene testing is for atypical or unclear cases.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "The EMA result comes back the next day and confirms the diagnosis. The hematologist explains the condition to Arjun's father, who asks how a problem in the red cell's outer layer can make the cells round."
+        ],
+        "labs": [
+          {
+            "title": "EMA binding test",
+            "values": {
+              "ema": "Reduced: mean fluorescence 71% of normal controls, consistent with hereditary spherocytosis"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-membrane",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Which of the following best explains why Arjun's red cells become spherical?",
+      "options": [
+        {
+          "text": "Absent GPI-anchored proteins that shield cells from complement",
+          "why": "This is paroxysmal nocturnal hemoglobinuria: loss of CD55 and CD59 lets complement lyse red cells inside the vessels, with dark urine and clots. It is acquired, and the cells keep their normal shape."
+        },
+        {
+          "text": "Low NADPH that leaves hemoglobin open to oxidant damage",
+          "why": "This is G6PD deficiency. Oxidized hemoglobin clumps into Heinz bodies that the spleen bites out, leaving bite cells. The membrane skeleton itself is normal."
+        },
+        {
+          "text": "Weak links between the lipid bilayer and the spectrin skeleton",
+          "correct": true,
+          "why": "Mutations in ankyrin (the most common), band 3, spectrin or protein 4.2 weaken the vertical links that hold the lipid bilayer to the spectrin skeleton beneath it. The unsupported membrane is shed in small pieces, so the cell loses surface area while keeping its volume and turns into a sphere, the shape with the least surface for its volume. Spheres cannot bend through the narrow splenic cords, so they are trapped and eaten by splenic macrophages (extravascular hemolysis). Hereditary elliptocytosis, by contrast, comes from weak side-to-side links between spectrin molecules."
+        },
+        {
+          "text": "IgG coating that splenic macrophages partly remove",
+          "why": "In warm autoimmune hemolysis, macrophages nibble off antibody-coated membrane and leave spherocytes. That process is acquired and gives a positive direct Coombs test, which he does not have."
+        },
+        {
+          "text": "Failure of glycolysis to supply ATP for ion pumps",
+          "why": "This is pyruvate kinase deficiency, an autosomal recessive cause of hemolysis. Red cells without ATP lose potassium and water and become rigid and spiky, not spherical."
+        }
+      ],
+      "keyPoint": "Hereditary spherocytosis: defects in ankyrin, band 3, spectrin or protein 4.2 weaken the links between bilayer and skeleton. Membrane is lost, cells become spheres, and the spleen traps and destroys them.",
+      "reveal": {
+        "time": "7 weeks later",
+        "at": "Week 7",
+        "text": [
+          "Arjun was started on folic acid 1 mg daily. Once the sore throat was over, his jaundice faded: his hemoglobin settled at 9.4 g/dL, reticulocytes at 8% and bilirubin at 2.1 mg/dL. His father's blood shows spherocytes, Howell-Jolly bodies from his old splenectomy and a reduced EMA result, confirming that he has the same condition. His 3-year-old sister's blood count, reticulocytes and smear are normal.",
+          "Today his father brings him to the emergency department. Eight days ago Arjun had a low fever and a runny nose. Three days ago his sister's cheeks turned bright red, and a lacy rash then spread over her arms. For two days Arjun has napped every afternoon, gets out of breath on the stairs, and his father says his lips look white."
+        ],
+        "exam": {
+          "general": "Very pale and tired. Lies quietly on the stretcher but answers questions.",
+          "heent": "Very pale conjunctivae. Faint scleral icterus.",
+          "cardio": "Tachycardic, regular. Grade 3/6 systolic flow murmur. No gallop. Capillary refill 2 seconds.",
+          "pulm": "Clear on both sides, no crackles.",
+          "abdomen": "Soft, not tender. Spleen tip 3 cm below the left costal margin, unchanged. Liver not enlarged.",
+          "skin": "Marked pallor. No rash, petechiae or bruises."
+        },
+        "vitals": {
+          "temp": 37.3,
+          "hr": 138,
+          "bp": "92/50",
+          "rr": 26,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.2,
+              "hgb": 4.4,
+              "hct": 12,
+              "mcv": 82,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Reticulocyte count",
+            "values": {
+              "retic": 0.3
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 310,
+              "haptoglobin": 14,
+              "tbili": 1.5,
+              "dbili": 0.2
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "B, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-aplastic-crisis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat blood count and reticulocytes in 1 week",
+          "harmful": true,
+          "why": "His marrow has stopped making red cells while his short-lived spherocytes keep dying, so his hemoglobin will keep falling until the marrow recovers. At 4.4 g/dL with a heart rate of 138 he could slide into heart failure while waiting."
+        },
+        {
+          "text": "Intravenous immune globulin",
+          "why": "Immune globulin supplies antibodies against parvovirus B19 and is used when a person cannot clear the virus, such as in HIV or after a transplant, causing a long-lasting red cell aplasia. Arjun's immune system will clear it within days, and immune globulin does nothing for a hemoglobin of 4.4 today."
+        },
+        {
+          "text": "Oral prednisone at 2 mg/kg per day",
+          "why": "Steroids treat immune destruction of red cells. His Coombs test was negative, his problem now is a pause in production rather than faster destruction, and steroids do not restart red cell production."
+        },
+        {
+          "text": "Splenectomy within the next 24 hours",
+          "harmful": true,
+          "why": "The spleen is not the cause of this drop: production has stopped. Surgery on a child with a hemoglobin of 4.4 is dangerous, would not raise his hemoglobin for weeks, and an elective splenectomy needs vaccines given at least 2 weeks beforehand."
+        },
+        {
+          "text": "Packed red blood cell transfusion",
+          "correct": true,
+          "why": "His hemoglobin has fallen by more than half, from 9.4 to 4.4, with reticulocytes of 0.3%: a transient aplastic crisis. Bilirubin and LDH have fallen because there are fewer red cells left to destroy, which separates this from a hemolytic crisis, where reticulocytes and bilirubin rise. With symptoms and a hemoglobin this low he needs red cells now. When anemia has built up over days, the heart has adapted to it, so the blood is given slowly in smaller volumes (for example 5-10 mL/kg over 3-4 hours, repeated as needed) to avoid fluid overload. The marrow usually recovers within 1-2 weeks."
+        }
+      ],
+      "keyPoint": "Sudden severe anemia with reticulocytes near zero in a child with chronic hemolysis is a transient aplastic crisis, usually from parvovirus B19. Transfuse red cells, slowly and in smaller volumes when the anemia is severe; the marrow recovers in 1-2 weeks.",
+      "reveal": {
+        "time": "24 hours later",
+        "at": "Hospital day 2",
+        "text": [
+          "Arjun was admitted and received two transfusions of 10 mL/kg packed red cells, each over 4 hours. He is sitting up and asking for his tablet. His parvovirus B19 tests are positive, so he is on droplet precautions while he is contagious, and pregnant staff are not assigned to his room. His sister is no longer contagious: by the time the rash appears, the virus has largely cleared.",
+          "His father asks why the same virus that gave his daughter red cheeks made his son need a transfusion."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 104,
+          "bp": "100/58",
+          "rr": 20
+        },
+        "labs": [
+          {
+            "title": "Complete blood count (after transfusion)",
+            "values": {
+              "wbc": 6,
+              "hgb": 8.3,
+              "hct": 23,
+              "mcv": 84,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Reticulocyte count",
+            "values": {
+              "retic": 0.4
+            }
+          },
+          {
+            "title": "Parvovirus B19",
+            "values": {
+              "b19-igm": "Positive",
+              "b19-pcr": "Detected, high viral load"
+            }
+          }
+        ],
+        "exam": {
+          "general": "Pink lips, sitting up, more talkative.",
+          "cardio": "Regular, soft grade 2/6 systolic flow murmur. No gallop."
+        },
+        "findings": [
+          "pallor",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-why-so-severe",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Most children infected with this virus never have a drop in hemoglobin that anyone notices. Which of the following best explains why Arjun's hemoglobin fell so far?",
+      "options": [
+        {
+          "text": "The virus infects and lyses mature red cells in the blood",
+          "why": "Parvovirus B19 needs a dividing cell to replicate. It infects erythroid progenitors in the marrow; mature red cells have no nucleus and are not its target."
+        },
+        {
+          "text": "His red cells survive only weeks instead of about 4 months",
+          "correct": true,
+          "why": "The virus uses globoside, the P blood group antigen, as its receptor, so it homes in on the red cell line in the marrow. Infected progenitors die as the virus copies itself, and new red cell output stops for roughly a week to 10 days (the marrow shows giant pronormoblasts). Normal red cells live about 120 days, so a week without new cells lowers the hemoglobin by less than a tenth. Spherocytes may last only a few weeks, so the same pause cuts the hemoglobin in half. White cells and platelets are usually spared. Immunity after infection is lifelong, so this rarely happens twice."
+        },
+        {
+          "text": "Antiviral antibodies cross-react with antigens on his red cells",
+          "why": "Cross-reacting cold antibodies are typical of Mycoplasma and Epstein-Barr virus infections and give a positive direct Coombs test with high reticulocytes. His reticulocytes are almost zero."
+        },
+        {
+          "text": "The infection enlarges his spleen, which traps more red cells",
+          "why": "That is splenic sequestration: the spleen grows quickly, platelets fall and reticulocytes stay high. His spleen is unchanged, his platelets are normal and his reticulocytes are almost zero."
+        },
+        {
+          "text": "Viral replication uses up the folate stores in his marrow",
+          "why": "Folate deficiency can complicate chronic hemolysis, but it develops over weeks, makes large cells and does not empty the blood of reticulocytes within days. He is also taking folic acid."
+        }
+      ],
+      "keyPoint": "Parvovirus B19 stops red cell production for about a week by infecting erythroid progenitors through the P antigen. Only people with short red cell survival become severely anemic from that pause.",
+      "reveal": {
+        "time": "12 days later",
+        "at": "Week 9",
+        "text": [
+          "Arjun went home on day 3 and is back at school. At his clinic visit his marrow has recovered: reticulocytes are high again and his eyes are faintly yellow while the new red cells are being made and removed. An abdominal ultrasound was done to look for gallstones.",
+          "His father has been reading about the condition. He asks whether Arjun's spleen should be removed now, as his own was, so this can never happen again."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 100,
+          "bp": "100/60",
+          "rr": 20
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.1,
+              "hgb": 9,
+              "hct": 25,
+              "mcv": 81,
+              "plt": 290
+            }
+          },
+          {
+            "title": "Reticulocyte count",
+            "values": {
+              "retic": 10.8
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 450,
+              "haptoglobin": 8,
+              "tbili": 2.6,
+              "dbili": 0.3
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-abd",
+            "result": "Spleen enlarged at 11.8 cm, uniform texture. Gallbladder normal with no stones or sludge. Common bile duct not dilated. Liver and kidneys normal."
+          }
+        ],
+        "exam": {
+          "general": "Active and playful.",
+          "heent": "Mild scleral icterus. Conjunctivae slightly pale.",
+          "cardio": "Regular, soft grade 1/6 systolic flow murmur."
+        },
+        "findings": [
+          "jaundice",
+          "pallor"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-long-term",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hereditary-spherocytosis",
+      "ask": "Arjun is growing along the 50th percentile and plays football every day. Apart from the aplastic crisis, he has never needed a transfusion. Which of the following is the most appropriate long-term management?",
+      "options": [
+        {
+          "text": "Splenectomy now, vaccines 2 weeks after surgery",
+          "why": "Two problems. One aplastic crisis is not a reason to remove the spleen, and parvovirus immunity is lifelong; with a hemoglobin around 9, no transfusions and normal growth, the lifelong risk of overwhelming infection with encapsulated bacteria outweighs the benefit. And when a splenectomy is planned, the vaccines go at least 2 weeks before the operation; giving them 2 weeks after is the rule only for emergency splenectomy, such as after trauma."
+        },
+        {
+          "text": "Monthly red cell transfusions for 1 year",
+          "why": "Transfusion in hereditary spherocytosis is for aplastic or severe hemolytic crises, or very severe disease. Regular transfusions in a child who is growing and active bring iron overload and red cell antibodies without benefit."
+        },
+        {
+          "text": "Splenectomy once he finishes puberty",
+          "why": "If his disease ever becomes severe, splenectomy should not wait until after puberty; it is done from about age 6, because severe anemia can stunt growth. The question now is whether he needs it at all, and he does not."
+        },
+        {
+          "text": "Folic acid and regular hematology follow-up",
+          "correct": true,
+          "why": "His hemoglobin stays around 9-9.5 g/dL, he has never needed a transfusion apart from the aplastic crisis, and he is growing normally and fully active: moderate disease. Folic acid supports his high red cell turnover, and follow-up tracks growth, energy, spleen size and gallstones (ultrasound every few years or with abdominal pain). Splenectomy is reserved for severe disease (regular transfusions, poor growth, anemia that limits daily life) and is considered in moderate disease only when it affects growth or activity. When it is done: ideally after age 6, partial splenectomy considered to keep some immune function, pneumococcal, meningococcal and Hib vaccines at least 2 weeks before, daily penicillin afterward, and the gallbladder checked at the same time."
+        },
+        {
+          "text": "Daily oral iron sulfate supplements",
+          "why": "In extravascular hemolysis the iron from destroyed red cells stays in the macrophages and is reused, so iron is not lost. Extra iron, especially after transfusions, adds to the risk of iron overload."
+        }
+      ],
+      "keyPoint": "Mild or moderate hereditary spherocytosis: folic acid and follow-up of growth and gallstones. Splenectomy (partial or total) is for severe disease, ideally after age 6, with vaccines at least 2 weeks before and penicillin prophylaxis afterward.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 8",
+        "text": [
+          "Arjun is seen in the hematology clinic. He has had two colds without new yellowing, plays football at recess and has grown 3 cm. He takes folic acid every morning. His parents know to bring him in for marked pallor, unusual tiredness, deeper yellowing, a growing belly on the left, or pain in the upper abdomen after meals. The next gallbladder ultrasound is planned in 2-3 years.",
+          "His father's own care was reviewed as well: as an adult without a spleen he was brought up to date on his pneumococcal, meningococcal and Hib vaccines and now carries a standby antibiotic for any fever."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 96,
+          "bp": "100/62",
+          "rr": 20,
+          "weight": 22.5
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.4,
+              "hgb": 9.6,
+              "hct": 26,
+              "mcv": 80,
+              "plt": 298
+            }
+          },
+          {
+            "title": "Reticulocyte count",
+            "values": {
+              "retic": 8.2
+            }
+          },
+          {
+            "title": "Bilirubin",
+            "values": {
+              "tbili": 2.2,
+              "dbili": 0.3
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Arjun to Dr. Nwosu: a 6-year-old with jaundice after a sore throat, a big spleen and an affected father, Coombs-negative hemolysis with spherocytes confirmed by EMA binding, an aplastic crisis from parvovirus B19 seven weeks later treated with transfusion, and a long-term plan of folic acid and follow-up with his spleen kept.",
+    "questions": [
+      {
+        "id": "p1-g6pd-level",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "g6pd-deficiency",
+        "lead": "Another inherited red cell disorder can also turn a child yellow after a trigger.",
+        "ask": "A 4-year-old boy has dark urine and yellow eyes 2 days after a family dinner where he ate a dish made with fava beans. Hemoglobin is 7.2 g/dL (12.4 g/dL two months ago), reticulocytes 7.8%, and the direct Coombs test is negative. The smear shows bite cells and blister cells, and a supravital stain shows Heinz bodies. A G6PD activity level drawn on day 3 of the illness, before any transfusion, is within the normal range. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Accept the result and test for a membrane disorder",
+            "why": "A normal level drawn during hemolysis does not rule out G6PD deficiency, and his smear shows bite cells and Heinz bodies, not the picture of a membrane disorder."
+          },
+          {
+            "text": "Bone marrow aspiration to look for red cell aplasia",
+            "why": "His reticulocytes are 7.8%, so the marrow is responding well. Aplasia would give reticulocytes near zero."
+          },
+          {
+            "text": "Repeat the G6PD activity about 3 months after recovery",
+            "correct": true,
+            "why": "During and just after a hemolytic episode, the oldest red cells, which have the least enzyme, have already been destroyed. The young cells and reticulocytes left behind have much more G6PD, so the level can look falsely normal. Repeat it about 3 months later (after any transfused cells are gone too). Until then, treat him as deficient: no fava beans and no oxidant drugs such as primaquine, dapsone, sulfonamides, nitrofurantoin, rasburicase or methylene blue. The gene is X-linked, so boys are mostly affected and his mother is a likely carrier."
+          },
+          {
+            "text": "Start daily prednisone for presumed immune hemolysis",
+            "why": "His direct Coombs test is negative, and bite cells with Heinz bodies after fava beans point to oxidant injury, not antibodies."
+          },
+          {
+            "text": "Test both parents' G6PD activity instead of his own",
+            "why": "A son gets his X chromosome from his mother, so his father's result says nothing about him, and a mother's carrier result cannot replace his own measured level."
+          }
+        ],
+        "keyPoint": "G6PD activity can be falsely normal during or right after hemolysis because young red cells have more enzyme. Repeat it about 3 months later, and avoid fava beans and oxidant drugs in the meantime."
+      },
+      {
+        "id": "p2-parvo-adult",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "parvovirus-b19-infection",
+        "lead": "The virus went through the whole household.",
+        "ask": "Ten days after Arjun's admission, his 34-year-old mother has painful, swollen knuckles and wrists on both hands, with 40 minutes of stiffness each morning. Three days ago she had a faint lacy rash on her forearms. She has no fever, and a pregnancy test is negative. Which of the following is the most likely cause of her joint symptoms?",
+        "options": [
+          {
+            "text": "Acute parvovirus B19 arthropathy",
+            "correct": true,
+            "why": "In adults, especially women, parvovirus B19 often causes a sudden, symmetric arthritis of the small joints of the hands, wrists and knees, sometimes with a faint rash instead of slapped cheeks. It can look like rheumatoid arthritis but settles within weeks with NSAIDs; B19 IgM confirms it. The same virus causes fifth disease in children (slapped cheeks, then a lacy rash, contagious before the rash), aplastic crisis in people with short red cell survival, chronic red cell aplasia in the immunocompromised (treated with immune globulin), and fetal anemia with hydrops if caught in pregnancy."
+          },
+          {
+            "text": "Early rheumatoid arthritis",
+            "why": "Rheumatoid arthritis also affects the small hand joints symmetrically, but it usually starts over weeks to months. Symptoms of less than 6 weeks that begin right after a household viral illness with a lacy rash favor a viral arthritis. If her symptoms persist beyond 6 weeks, test rheumatoid factor and anti-CCP antibodies."
+          },
+          {
+            "text": "Disseminated gonococcal infection",
+            "why": "Disseminated gonorrhea gives fever, tenosynovitis, migrating joint pain and a few pustules on the limbs, or a single hot joint. Her symmetric small-joint arthritis after a household exposure fits a different cause."
+          },
+          {
+            "text": "Systemic lupus erythematosus",
+            "why": "Lupus can cause rash and arthritis, but it builds over months, usually with other features such as mouth ulcers, a malar rash, cytopenias or kidney involvement. Her symptoms began within days of a known household infection."
+          },
+          {
+            "text": "Reactive arthritis",
+            "why": "Reactive arthritis follows a gut or genital infection and usually involves a few large joints of the legs, often with eye inflammation or urethritis. It does not cause a symmetric arthritis of the hands after a childhood rash illness."
+          }
+        ],
+        "keyPoint": "Parvovirus B19 by host: children get slapped cheeks and a lacy rash; adults get a symmetric small-joint arthritis; short red cell survival gives aplastic crisis; immunocompromised hosts get chronic red cell aplasia (immune globulin); a fetus gets anemia and hydrops."
+      },
+      {
+        "id": "p3-pigment-stones",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "biliary-colic",
+        "lead": "Last, a complication he may meet as a teenager.",
+        "ask": "Suppose that at age 13 Arjun has bouts of right upper abdominal pain after meals, and an ultrasound shows several small stones in his gallbladder without wall thickening. Which of the following best explains how these stones formed?",
+        "options": [
+          {
+            "text": "Gallbladder stasis from long-term somatostatin analog therapy",
+            "why": "Octreotide blocks cholecystokinin release and gallbladder contraction, so patients treated for acromegaly or carcinoid tumors form sludge and cholesterol stones. He takes no such drug."
+          },
+          {
+            "text": "Stasis from weeks of parenteral nutrition without eating",
+            "why": "Without food in the gut there is no cholecystokinin signal, so the gallbladder does not empty and sludge and stones form, as in long ICU or neonatal stays on parenteral nutrition. He eats normally."
+          },
+          {
+            "text": "Calcium-ceftriaxone salt precipitating in the bile",
+            "why": "High-dose ceftriaxone can form sludge or stone-like material in the gallbladder that clears after the drug is stopped. He has not been taking it."
+          },
+          {
+            "text": "Loss of bile acids after ileal disease or resection",
+            "why": "Losing bile acids in ileal Crohn disease or after resection leaves too little to keep cholesterol dissolved. He has no bowel disease, and his risk comes from hemolysis."
+          },
+          {
+            "text": "Excess unconjugated bilirubin precipitating with calcium",
+            "correct": true,
+            "why": "Chronic hemolysis sends large amounts of bilirubin through the liver into the bile. More unconjugated bilirubin ends up in the bile, where it binds calcium and forms small, hard, black pigment stones of calcium bilirubinate, often visible on X-ray. Many people with hereditary spherocytosis develop them, some in childhood; sickle cell disease and cirrhosis carry the same risk. Symptomatic stones are treated with laparoscopic cholecystectomy, combined with splenectomy if that is also needed. By contrast, brown pigment stones form in infected bile ducts, and cholesterol stones form when bile carries more cholesterol than it can dissolve."
+          }
+        ],
+        "keyPoint": "Chronic hemolysis (spherocytosis, sickle cell disease) causes black pigment stones of calcium bilirubinate, often in childhood. Brown stones form in infected ducts; cholesterol stones form from supersaturated bile and stasis."
+      }
+    ]
+  }
+}
