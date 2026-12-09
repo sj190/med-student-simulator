@@ -1,0 +1,703 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-ckd-01",
+  "status": "draft",
+  "title": "Hyperkalemia in advanced chronic kidney disease after a salt substitute and naproxen",
+  "rotation": "im",
+  "guideline": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (with KDIGO 2017 CKD-MBD update and KDOQI 2019 vascular access guideline)",
+  "topics": [
+    {
+      "topicId": "hyperkalemia",
+      "name": "Hyperkalemia: ECG first; stabilize the heart (calcium), shift (insulin with dextrose, albuterol), then remove",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Chronic hyperkalemia in CKD: potassium binders so RAAS blockade can continue; salt substitutes and NSAIDs as triggers; finerenone limits",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-kidney-disease",
+      "name": "CKD staging by GFR and albuminuria (G and A categories); AKI on CKD",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-kidney-disease",
+      "name": "Planning kidney replacement therapy: transplant referral, fistula in the nondominant arm, vein preservation; dialysis for symptoms, not a number",
+      "level": "step2"
+    },
+    {
+      "topicId": "renal-osteodystrophy",
+      "name": "CKD-mineral bone disorder: phosphate retention, FGF23, low calcitriol, secondary hyperparathyroidism",
+      "level": "step1"
+    },
+    {
+      "topicId": "renal-osteodystrophy",
+      "name": "Treating CKD-mineral bone disorder before dialysis: phosphate diet and binders, vitamin D repletion",
+      "level": "step2"
+    },
+    {
+      "topicId": "anemia-of-chronic-disease",
+      "name": "Anemia of CKD: iron first, ESA when hemoglobin is under 10, do not aim above 11.5",
+      "level": "step2"
+    },
+    {
+      "topicId": "uremic-encephalopathy",
+      "name": "Urgent dialysis indications (acidosis, electrolytes, intoxications, overload, uremia); uremic bleeding and desmopressin",
+      "level": "step2"
+    },
+    {
+      "topicId": "tertiary-hyperparathyroidism",
+      "name": "Tertiary hyperparathyroidism after kidney transplant",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Loretta Gaines",
+    "age": 64,
+    "sex": "F",
+    "weightKg": 79,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My legs feel like they're full of wet sand. This morning I couldn't get up my own stairs.",
+    "afterEncounter": "The salt substitute is in the trash and so are the knee pills. My son checks the labels for me now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 64-year-old woman is brought to the emergency department by her son after 2 days of heavy, weak legs. This morning she needed both hands on the banister to climb her stairs, and twice today she felt her heart 'skip and pause'. She is a retired school-bus dispatcher who looks after her two grandchildren after school. She has had type 2 diabetes for 22 years, hypertension, and chronic kidney disease followed by a nephrologist. She is left-handed.",
+      "Her medicines are lisinopril 40 mg daily, amlodipine 10 mg daily, furosemide 40 mg daily, dapagliflozin 10 mg daily, insulin glargine at night, atorvastatin, and gabapentin 100 mg at bedtime for burning feet. Metformin was stopped last year when her eGFR fell below 30. She says she has also been taking 'something from the drugstore' for her right knee.",
+      "An IV was placed in her left forearm on arrival. A bedside blood gas drawn at the same time is back; the sample is not hemolyzed. She is not yet on a cardiac monitor."
+    ],
+    "exam": {
+      "general": "Tired and pale but alert and oriented. Speaks in full sentences.",
+      "heent": "Pale conjunctivae. Moist mucous membranes.",
+      "cardio": "Slow, regular rhythm. No murmur or rub. Jugular veins not distended.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender.",
+      "extremities": "Pitting edema to the mid-shins on both sides. Right knee has crepitus and a small effusion without warmth or redness.",
+      "neuro": "Strength 4/5 in the hip flexors and 4+/5 in the arms. Reflexes reduced but present. Light touch reduced in both feet up to the ankles. No asterixis.",
+      "skin": "Dry skin with scratch marks on the forearms and shins."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 54,
+      "bp": "166/88",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 79
+    },
+    "labs": [
+      {
+        "title": "Bedside blood gas and chemistry",
+        "values": {
+          "na": 136,
+          "k": 6.9,
+          "glu": 151,
+          "vbg-ph": 7.31,
+          "vbg-pco2": 33,
+          "vbg-hco3": 16
+        }
+      }
+    ],
+    "findings": [
+      "pallor",
+      "leg-edema",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-ecg-first",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hyperkalemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat the potassium from a new, free-flowing blood sample",
+          "why": "False high potassium (from hemolysis, a tight tourniquet with fist clenching, or very high white cell or platelet counts) is worth keeping in mind. Her sample was not hemolyzed, and she has advanced kidney disease, weakness and a slow pulse, so the result must be treated as real. A repeat can be sent, but it must not delay checking her heart."
+        },
+        {
+          "text": "Oral sodium polystyrene sulfonate",
+          "why": "This resin takes hours to days to work, its effect is unpredictable, and it has been linked to colonic necrosis. It does nothing to protect the heart in the next few minutes."
+        },
+        {
+          "text": "12-lead electrocardiogram",
+          "correct": true,
+          "why": "With a potassium this high, the first question is whether the heart is already affected. ECG changes (peaked T waves, a long PR interval with flat P waves, a widening QRS, a slow rhythm, and finally a sine-wave pattern) mean she needs IV calcium right away. The ECG takes a minute and decides how urgent the next steps are. She also needs continuous cardiac monitoring."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "A loop diuretic helps remove potassium in a patient who still makes urine, but it works over hours and does not protect the heart. It belongs later in the plan."
+        },
+        {
+          "text": "Renal ultrasound",
+          "why": "Imaging can look for obstruction as a cause of worsening kidney function, but it can wait. It does not address the immediate danger, which is a cardiac arrhythmia."
+        }
+      ],
+      "keyPoint": "Potassium above about 6.0, or any high potassium with symptoms: get an ECG and a cardiac monitor at once. ECG changes mean immediate IV calcium.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Arrival",
+        "text": [
+          "The ECG is done at the bedside and she is placed on a cardiac monitor. Because the tracing shows hyperkalemic changes, she is given 1 g of 10% calcium gluconate (10 mL) IV over 3 minutes.",
+          "A repeat tracing 5 minutes later shows the QRS narrowed to 104 ms. The T waves are still peaked. The resident reminds you that calcium protects the heart for only 30-60 minutes and does not lower the potassium at all."
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 54. PR interval 220 ms with low, flat P waves. QRS 128 ms. Tall, narrow, peaked T waves in V2-V5. No ST elevation."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "leg-edema",
+          "iv-line",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q2-shift-potassium",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hyperkalemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous regular insulin with dextrose",
+          "correct": true,
+          "why": "Insulin drives potassium into cells within 15-30 minutes and lowers it by about 0.6-1.0 mEq/L for 4-6 hours. The usual dose is 10 units of regular insulin; many protocols use 5 units in advanced kidney disease, because the kidneys clear insulin and hypoglycemia is common. Give 25 g of dextrose with it unless glucose is above about 250 mg/dL, and check glucose every hour for about 6 hours. Nebulized albuterol (10-20 mg) adds to the effect. Shifting buys time while potassium is removed from the body."
+        },
+        {
+          "text": "A second dose of intravenous calcium gluconate",
+          "why": "Calcium is repeated only if ECG changes persist or come back after about 5 minutes (many protocols now start with 3 g of calcium gluconate when the ECG is abnormal). Her QRS has already narrowed. Calcium stabilizes the heart's membranes but does not lower potassium, so the next step must actually move potassium."
+        },
+        {
+          "text": "Oral sodium polystyrene sulfonate",
+          "why": "Its onset is far too slow for an emergency, its effect is small and unreliable, and it can cause colonic necrosis. Newer binders such as sodium zirconium cyclosilicate or patiromer are preferred when a binder is used."
+        },
+        {
+          "text": "Emergent hemodialysis",
+          "why": "Dialysis is the most effective way to remove potassium, but it needs a dialysis catheter and a team, which takes hours. It is for hyperkalemia that does not respond to medical treatment, patients who make little or no urine, or patients with other urgent indications. She still makes urine, so medical treatment comes first, with nephrology aware in case it fails."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate infusion",
+          "why": "Bicarbonate on its own lowers potassium slowly and only a little. It may be added when there is a significant metabolic acidosis, but it is never the main shifting treatment, and the sodium load is a concern in a patient with edema and high blood pressure."
+        }
+      ],
+      "keyPoint": "Hyperkalemia with ECG changes: calcium to protect the heart, then shift potassium into cells (insulin with dextrose, albuterol), then remove it (loop diuretic, gut binder, or dialysis).",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "She was given 5 units of IV regular insulin with 25 g of dextrose and 10 mg of nebulized albuterol. One hour later her potassium is 6.0 and her glucose 128.",
+          "Once she is settled she tells you more. Three weeks ago her nephrologist asked her to cut back on salt, so she switched to a 'lite' salt substitute, which is mostly potassium chloride, and she uses it on everything. Ten days ago she twisted her right knee while gardening, and the bottle her son brought from home shows she has been taking two 220 mg naproxen tablets twice a day since.",
+          "To remove potassium from her body she gets IV furosemide 80 mg and sodium zirconium cyclosilicate 10 g by mouth three times a day. Naproxen, the salt substitute and lisinopril are held. She is admitted to a monitored bed with glucose checks every hour for 6 hours and potassium checks every 2 hours.",
+          "Her nephrologist's records show creatinine values of 2.8 and 2.9 mg/dL 9 and 4 months ago (eGFR 18 both times), with urine albumin-to-creatinine ratios of 1,240 and 1,150 mg/g. A renal ultrasound last year showed small kidneys (9.1 and 9.4 cm) with increased echogenicity and no hydronephrosis. The arrival labs are back."
+        ],
+        "vitals": {
+          "hr": 66,
+          "bp": "158/84"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (arrival)",
+            "values": {
+              "na": 136,
+              "k": 6.8,
+              "cl": 108,
+              "hco3": 16,
+              "bun": 74,
+              "cr": 3.6,
+              "egfr": 13,
+              "glu": 151,
+              "ca": 8
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry (arrival)",
+            "values": {
+              "mg": 2.4,
+              "phos": 6.3,
+              "alb": 3.6
+            }
+          },
+          {
+            "title": "Complete blood count (arrival)",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 9,
+              "hct": 27,
+              "mcv": 87,
+              "rdw": 14.2,
+              "plt": 212
+            }
+          },
+          {
+            "title": "Urinalysis (arrival)",
+            "values": {
+              "ua-sg": 1.01,
+              "ua-protein": "3+",
+              "ua-glucose": "3+",
+              "ua-blood": "Negative",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "None"
+            }
+          },
+          {
+            "title": "Hour 1 recheck",
+            "values": {
+              "k": 6,
+              "poc-glu": 128
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "name": "Repeat 12-lead ECG (hour 1)",
+            "result": "Sinus rhythm, rate 66. PR 180 ms. QRS 92 ms. T waves still tall but less peaked than on arrival."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "leg-edema",
+          "iv-line",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q3-ckd-stage",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "chronic-kidney-disease",
+      "ask": "Which of the following best describes the stage of her chronic kidney disease?",
+      "options": [
+        {
+          "text": "G3b A2",
+          "why": "G3b is an eGFR of 30-44 and A2 an albumin-to-creatinine ratio of 30-300 mg/g. Both of her values are well beyond these ranges."
+        },
+        {
+          "text": "G5 A3",
+          "why": "Today's eGFR of 13 would fall in G5 (under 15), but it was measured during an acute kidney injury from naproxen on top of lisinopril and a diuretic. CKD is staged on stable values over at least 3 months, not on a value taken during an acute illness."
+        },
+        {
+          "text": "G4 A2",
+          "why": "The eGFR category is right, but her albumin-to-creatinine ratio has been over 1,000 mg/g twice. A2 covers only 30-300 mg/g."
+        },
+        {
+          "text": "G4 A3",
+          "correct": true,
+          "why": "KDIGO stages CKD by cause, GFR and albuminuria. Her stable eGFR of 18 on two checks months apart is G4 (15-29), and her albumin-to-creatinine ratio over 300 mg/g is A3. Today's lower eGFR reflects acute kidney injury on top of CKD, triggered by naproxen in a patient taking an ACE inhibitor and a diuretic. The likely cause is diabetic kidney disease with hypertension; her heavy albuminuria and small, echogenic kidneys fit. G4 A3 is in the highest risk group for progression to kidney failure and for cardiovascular events."
+        },
+        {
+          "text": "G5 A2",
+          "why": "Both parts are wrong. Her stable eGFR is 18, which is G4, and her albuminuria is in the A3 range (over 300 mg/g)."
+        }
+      ],
+      "keyPoint": "CKD = abnormal kidney structure or function for more than 3 months, staged by cause, GFR (G1 90 or more, G2 60-89, G3a 45-59, G3b 30-44, G4 15-29, G5 under 15) and albuminuria (A1 under 30, A2 30-300, A3 over 300 mg/g). Don't stage on a value taken during acute kidney injury.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "Naproxen and the salt substitute have been stopped and lisinopril is still on hold. Sodium zirconium cyclosilicate was given three times a day for 48 hours and is now once a day. She is back on her usual furosemide and is passing plenty of urine. She is off the monitor and walked the stairs on the unit with physical therapy this morning.",
+          "Her creatinine is nearly back to her baseline, and the team starts planning her discharge medicines."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "146/80",
+          "weight": 77
+        },
+        "exam": {
+          "general": "Comfortable, walking in the hallway.",
+          "neuro": "Strength 5/5 throughout. Reflexes normal.",
+          "extremities": "Trace pitting edema at both ankles."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (day 3)",
+            "values": {
+              "na": 139,
+              "k": 4.8,
+              "cl": 108,
+              "hco3": 17,
+              "bun": 54,
+              "cr": 3,
+              "egfr": 17,
+              "glu": 138,
+              "ca": 7.9
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": [
+          "pallor",
+          "leg-edema",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-keep-raas-blockade",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hyperkalemia",
+      "ask": "Which of the following is the most appropriate plan for her lisinopril and potassium at discharge?",
+      "options": [
+        {
+          "text": "Stop lisinopril for good and rely on amlodipine for her blood pressure",
+          "why": "With albuminuria over 1,000 mg/g, her ACE inhibitor is one of the main treatments slowing her CKD. KDIGO advises controlling potassium with other measures rather than stopping RAAS blockade; stop or reduce it only if potassium stays high despite those measures."
+        },
+        {
+          "text": "Restart lisinopril with a daily potassium binder and no salt substitute",
+          "correct": true,
+          "why": "Her potassium rose because of a salt substitute made of potassium chloride and an NSAID that lowered her GFR and blunted renin and aldosterone. With both removed, the ACE inhibitor can continue, protected by a gut potassium binder. Sodium zirconium cyclosilicate swaps sodium and hydrogen for potassium and works within hours but adds sodium (watch edema); patiromer swaps calcium for potassium in the colon and can lower magnesium and bind other drugs taken at the same time. A loop diuretic and treating her acidosis also help. Recheck potassium in about 1 week."
+        },
+        {
+          "text": "Restart lisinopril and add finerenone for more kidney protection",
+          "why": "Finerenone, a nonsteroidal mineralocorticoid receptor antagonist, slows diabetic kidney disease, but it raises potassium. It is started only when potassium is 5.0 or less and eGFR is 25 or more. She has just had life-threatening hyperkalemia and her eGFR is 17.",
+          "harmful": true
+        },
+        {
+          "text": "Restart lisinopril with daily sodium polystyrene sulfonate in sorbitol",
+          "why": "This older resin is poorly tolerated, works unpredictably and has been linked to colonic necrosis, especially when mixed with sorbitol. The newer binders are preferred for long-term use."
+        },
+        {
+          "text": "Replace lisinopril with losartan to avoid raising potassium",
+          "why": "An ARB lowers aldosterone's effect just as an ACE inhibitor does, so it raises potassium to a similar degree. Switching gives no potassium advantage, and combining the two is harmful."
+        }
+      ],
+      "keyPoint": "Hyperkalemia in CKD on an ACE inhibitor or ARB: remove the triggers (salt substitutes, NSAIDs, potassium-sparing drugs), use a loop diuretic and a potassium binder, and keep the RAAS blocker whenever possible.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 3",
+        "text": [
+          "Lisinopril is restarted at her usual dose with sodium zirconium cyclosilicate 10 g daily, and a dietitian goes over which foods and products are high in potassium. Dapagliflozin is continued; it can be kept going below an eGFR of 20 until dialysis starts.",
+          "She mentions that her shins ache when she walks and her skin has itched for months. The rest of the labs from admission are back."
+        ],
+        "labs": [
+          {
+            "title": "Mineral and bone labs",
+            "values": {
+              "ca": 7.9,
+              "phos": 5.9,
+              "alb": 3.6,
+              "pth": 386,
+              "vitd": 17,
+              "alp": 176,
+              "mg": 2.3
+            }
+          },
+          {
+            "title": "Anemia labs",
+            "values": {
+              "retic": 0.9,
+              "iron": 44,
+              "tibc": 290,
+              "tsat": 15,
+              "ferritin": 72,
+              "b12": 520,
+              "folate": 12
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "leg-edema",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-pth-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "renal-osteodystrophy",
+      "ask": "Which of the following best explains her elevated parathyroid hormone level?",
+      "options": [
+        {
+          "text": "A single autonomous parathyroid adenoma",
+          "why": "Primary hyperparathyroidism raises calcium and lowers phosphate, because PTH makes the kidney excrete phosphate. She has low calcium (7.9, about 8.2 corrected for her albumin) and high phosphate, the opposite pattern."
+        },
+        {
+          "text": "Kidney resistance to PTH from a Gs-alpha defect",
+          "why": "Pseudohypoparathyroidism also gives low calcium, high phosphate and high PTH, but it is inherited, shows up in childhood (often with short fourth metacarpals and short stature), and occurs with normal kidney function. Her failing kidneys explain the pattern."
+        },
+        {
+          "text": "Ectopic secretion of PTH-related peptide",
+          "why": "PTHrP from a cancer raises calcium, and the high calcium suppresses the patient's own PTH. Her calcium is low and her PTH is high."
+        },
+        {
+          "text": "Lithium raising the parathyroid calcium set point",
+          "why": "Lithium makes the parathyroid glands need a higher calcium level before they turn PTH down, so it causes high PTH with high calcium. She does not take lithium, and her calcium is low."
+        },
+        {
+          "text": "Phosphate retention and reduced renal calcitriol production",
+          "correct": true,
+          "why": "As GFR falls, phosphate builds up. Bone cells release FGF23 early in CKD to push phosphate out in the urine; FGF23 also suppresses renal 1-alpha-hydroxylase. Fewer working tubule cells add to the loss. Calcitriol falls, so less calcium is absorbed from the gut, and phosphate binds calcium in the blood. Low calcium, high phosphate and low calcitriol (which normally restrains the PTH gene) all drive PTH up, and the glands become hyperplastic. This is secondary hyperparathyroidism. The resulting high-turnover bone disease, osteitis fibrosa cystica, explains her aching shins and high alkaline phosphatase."
+        }
+      ],
+      "keyPoint": "Secondary hyperparathyroidism of CKD: phosphate retention, rising FGF23 and less 1-alpha-hydroxylase lead to low calcitriol and low calcium, so PTH rises. Labs: high PTH, high phosphate, low or normal calcium.",
+      "reveal": {
+        "text": [
+          "The nephrology fellow agrees and adds that renal osteodystrophy can also go the other way: adynamic bone disease, with low bone turnover and a low PTH, is common in older and diabetic patients and after too much calcium or vitamin D treatment. The fellow asks what you would start for her bones and phosphate."
+        ]
+      }
+    },
+    {
+      "id": "q6-phosphate-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "renal-osteodystrophy",
+      "ask": "Her low 25-hydroxyvitamin D will be replaced with cholecalciferol. Which of the following is the most appropriate additional treatment for her mineral and bone disorder?",
+      "options": [
+        {
+          "text": "Oral calcitriol each day",
+          "why": "Active vitamin D lowers PTH but also raises calcium and phosphate absorption from the gut, which can speed vascular calcification. KDIGO advises against routine use before dialysis; it is reserved for severe, progressive hyperparathyroidism after phosphate, calcium and vitamin D stores have been corrected."
+        },
+        {
+          "text": "Cinacalcet each day",
+          "why": "Cinacalcet makes the parathyroid calcium-sensing receptor more sensitive to calcium, which lowers PTH. It is used for secondary hyperparathyroidism in patients on dialysis. Before dialysis it causes hypocalcemia and raises phosphate, and her calcium is already low."
+        },
+        {
+          "text": "Low-phosphate diet with sevelamer at meals",
+          "correct": true,
+          "why": "Lowering phosphate removes one of the main drivers of her PTH. Start with less dietary phosphate (processed foods, dark colas and phosphate additives are the biggest sources), then a binder taken with each meal. Sevelamer, a non-calcium resin, also lowers LDL cholesterol. Calcium-based binders (calcium acetate or carbonate) are cheap and effective but are limited in dose because of calcium loading and vascular calcification. Lanthanum is another non-calcium option."
+        },
+        {
+          "text": "Aluminum hydroxide with every meal",
+          "why": "Aluminum binds phosphate well, but the kidneys cannot clear it, so it builds up and causes encephalopathy, low-turnover osteomalacia and a microcytic anemia. It is avoided for long-term use in CKD.",
+          "harmful": true
+        },
+        {
+          "text": "Referral for subtotal parathyroidectomy",
+          "why": "Surgery is for severe hyperparathyroidism that does not respond to medical treatment, or for tertiary hyperparathyroidism. Her PTH of 386 has not been treated yet."
+        }
+      ],
+      "keyPoint": "CKD-mineral bone disorder before dialysis: correct phosphate (diet, then a binder), replace low 25-hydroxyvitamin D, and avoid routine calcitriol. Cinacalcet is for patients on dialysis.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "She starts sevelamer 800 mg with each meal, cholecalciferol, and sodium bicarbonate tablets twice a day because her bicarbonate has stayed at 17. The pharmacist confirms her gabapentin dose is appropriate for her eGFR and that metformin should stay stopped.",
+          "On the morning of discharge she asks you: 'The doctor said my kidneys are working at 17 percent. Does that mean I need dialysis now?' She has no nausea, her appetite is good, she is thinking clearly, and there is no pericardial rub."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "138/78",
+          "weight": 76.5
+        },
+        "exam": {
+          "extremities": "No edema. Right knee effusion smaller."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (day 4)",
+            "values": {
+              "na": 138,
+              "k": 4.9,
+              "cl": 107,
+              "hco3": 17,
+              "bun": 50,
+              "cr": 3,
+              "egfr": 17,
+              "glu": 146,
+              "ca": 8
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "findings": [
+          "pallor",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q7-plan-kidney-failure",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-kidney-disease",
+      "ask": "Which of the following is the most appropriate next step in planning for her kidney failure?",
+      "options": [
+        {
+          "text": "Start maintenance hemodialysis before she goes home",
+          "why": "Her hyperkalemia had a clear, fixable cause and has resolved. She has no uremic symptoms, no fluid overload and no refractory acidosis. Starting dialysis early, on the eGFR alone, does not improve survival."
+        },
+        {
+          "text": "Wait until her eGFR is below 10 before planning access",
+          "why": "A fistula takes months to mature (often 2-4 months or more) and sometimes needs revision. Waiting means she would likely start dialysis through a catheter, with higher rates of infection and death."
+        },
+        {
+          "text": "Place a tunneled dialysis catheter now for later use",
+          "why": "Catheters are the least preferred access: bloodstream infections, clotting and narrowing of the central veins, which can ruin future arm access. They are used when dialysis is needed before a fistula or graft is ready."
+        },
+        {
+          "text": "Refer for transplant evaluation and fistula planning now",
+          "correct": true,
+          "why": "With a stable eGFR under 20 and heavy albuminuria, she is likely to need kidney replacement within 1-2 years. A transplant before dialysis (preemptive) gives the best outcomes; referral is advised once eGFR is under 30, and in the US waiting time starts counting once she is listed with an eGFR of 20 or less. Discuss all options (in-center or home hemodialysis, peritoneal dialysis, transplant, conservative care). For hemodialysis, an arteriovenous fistula in the nondominant arm (her right) is preferred, after vein mapping. Protect that arm's veins now: no IVs, blood draws or PICC lines."
+        },
+        {
+          "text": "Start dialysis as soon as her eGFR falls below 15",
+          "why": "No eGFR number alone is an indication for dialysis. Dialysis starts for refractory acidosis or hyperkalemia, certain toxins, fluid overload that does not respond to diuretics, or uremic signs (pericarditis, encephalopathy, bleeding, nausea and wasting), usually somewhere between an eGFR of 5 and 10."
+        }
+      ],
+      "keyPoint": "Advanced CKD (eGFR under 20-30): refer for transplant early and plan a fistula in the nondominant arm months ahead; protect that arm's veins. Dialysis starts for symptoms and complications, not for an eGFR number alone.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "Mrs. Gaines returns to nephrology clinic with her son. Vein mapping showed a good cephalic vein in her right forearm, and a right radiocephalic fistula was created 8 weeks ago. It is maturing well and will be ready if she needs hemodialysis. She wears a band on that wrist that says no blood pressure cuffs, IVs or blood draws. Her transplant evaluation is booked for next month, and her son has asked to be tested as a living donor.",
+          "She no longer uses any salt substitute or over-the-counter pain medicines and takes acetaminophen for her knee. Her potassium has stayed under 5.0 on lisinopril and the binder."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "134/76",
+          "weight": 77
+        },
+        "exam": {
+          "extremities": "Well-healed scar on the right wrist. A dilated, easily felt cephalic vein along the right forearm with a continuous thrill and a machine-like bruit. No edema."
+        },
+        "labs": [
+          {
+            "title": "Clinic labs (month 3)",
+            "values": {
+              "k": 4.7,
+              "hco3": 20,
+              "cr": 3.1,
+              "egfr": 16,
+              "ca": 8.4,
+              "phos": 4.7,
+              "pth": 301
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "av-fistula-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Gaines to Dr. Hale: her CKD stage and cause, the hyperkalemia and its triggers, the bone and mineral labs, and the plan for kidney failure.",
+    "questions": [
+      {
+        "id": "p1-anemia-of-ckd",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "anemia-of-chronic-disease",
+        "lead": "You didn't mention her anemia.",
+        "ask": "Her hemoglobin is 9.0 g/dL with an MCV of 87 fL and a reticulocyte count of 0.9%. Ferritin is 72 ng/mL, transferrin saturation 15%, and B12 and folate are normal. Her colon cancer screening is up to date and she has no bleeding. Which of the following is the most appropriate next step for her anemia?",
+        "options": [
+          {
+            "text": "Start an ESA and aim for a hemoglobin of 13 g/dL",
+            "why": "Trials of higher hemoglobin targets in CKD showed more strokes, more clotting (including fistula thrombosis), harder-to-control blood pressure and no survival benefit. ESAs are started when hemoglobin is under 10 g/dL, and the dose is adjusted so it does not rise above 11.5. An ESA also works poorly while iron is low.",
+            "harmful": true
+          },
+          {
+            "text": "Replace iron, then reassess the need for an ESA",
+            "correct": true,
+            "why": "Anemia of CKD comes mainly from too little erythropoietin, which is made by peritubular interstitial cells of the kidney cortex, often with iron deficiency and high hepcidin. Her transferrin saturation of 15% and ferritin under 100 show she is short of iron, so iron comes first: before dialysis, either IV iron or a 1-3 month trial of oral iron (IV iron is standard on hemodialysis). If her hemoglobin stays under 10 once iron is replete, an ESA (epoetin or darbepoetin) can be added, keeping hemoglobin no higher than 11.5."
+          },
+          {
+            "text": "Transfuse two units of packed red blood cells",
+            "why": "She is stable without chest pain or shortness of breath. Transfusion also exposes her to foreign HLA antigens, which can sensitize her and make finding a compatible kidney harder. In transplant candidates, avoid transfusion unless it is truly needed."
+          },
+          {
+            "text": "Give vitamin B12 and folic acid by mouth",
+            "why": "Both levels are normal and her red cells are normal-sized. Replacing them would not raise her hemoglobin."
+          },
+          {
+            "text": "Refer her for a bone marrow biopsy",
+            "why": "A normocytic anemia with a low reticulocyte count is fully explained by CKD and iron deficiency. A marrow biopsy is for unexplained anemia or abnormalities in other cell lines."
+          }
+        ],
+        "keyPoint": "Anemia of CKD: check iron (ferritin and transferrin saturation) and replace it first. Start an ESA when hemoglobin is under 10 and keep it no higher than 11.5; higher targets raise stroke and clotting risk."
+      },
+      {
+        "id": "p2-uremic-encephalopathy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "uremic-encephalopathy",
+        "lead": "Now, when would she actually need dialysis?",
+        "ask": "Suppose that she had not come back after discharge, and 8 months later she arrived with 2 weeks of nausea, a metallic taste and poor appetite, and 3 days of confusion. She has a flapping tremor of the outstretched hands and no pericardial rub. BUN is 138 mg/dL, creatinine 7.9 mg/dL, potassium 5.3 mEq/L and bicarbonate 16 mEq/L. She has no fistula. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Lactulose by mouth until 2-3 soft stools a day",
+            "why": "Lactulose treats hepatic encephalopathy, which also causes confusion and asterixis. She has no liver disease, and her BUN of 138 points to uremia."
+          },
+          {
+            "text": "Intravenous thiamine before any glucose",
+            "why": "Thiamine treats Wernicke encephalopathy (confusion, eye movement problems, unsteady gait), usually in people with heavy alcohol use or malnutrition. Nothing in her story suggests it, and it would not treat uremia."
+          },
+          {
+            "text": "Higher-dose furosemide and recheck in 1 week",
+            "why": "A diuretic can help fluid overload, but it does not clear uremic toxins. Uremic encephalopathy is an indication for dialysis now, not in a week."
+          },
+          {
+            "text": "Haloperidol at night for her delirium",
+            "why": "An antipsychotic may calm agitation, but it treats the symptom, not the cause, and can hide worsening. The cause here needs dialysis."
+          },
+          {
+            "text": "Urgent hemodialysis through a dialysis catheter",
+            "correct": true,
+            "why": "Confusion with asterixis in advanced CKD is uremic encephalopathy, one of the uremic indications for urgent dialysis. Without a fistula, dialysis starts through a catheter in a central vein. The urgent indications are refractory acidosis, refractory hyperkalemia, certain intoxications (such as lithium, methanol, ethylene glycol and salicylates), fluid overload that does not respond to diuretics, and uremic complications: encephalopathy, pericarditis and bleeding. Uremic bleeding comes from platelet dysfunction; desmopressin, which releases von Willebrand factor from endothelial cells, is given before procedures, and dialysis improves it."
+          }
+        ],
+        "keyPoint": "Urgent dialysis for acidosis, hyperkalemia or fluid overload that does not respond to medical treatment, for certain intoxications, and for uremic complications (encephalopathy, pericarditis, bleeding), which need dialysis on their own. Uremic encephalopathy causes confusion and asterixis."
+      },
+      {
+        "id": "p3-tertiary-hpt",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "tertiary-hyperparathyroidism",
+        "lead": "Last one. Think a few years ahead.",
+        "ask": "Suppose that she receives a kidney transplant 2 years from now. One year after the transplant her creatinine is 1.2 mg/dL and she feels well, but her calcium is 11.2 mg/dL, phosphate 2.3 mg/dL, PTH 290 pg/mL and 25-hydroxyvitamin D 34 ng/mL. Which of the following is the most likely cause of her high calcium?",
+        "options": [
+          {
+            "text": "Tertiary hyperparathyroidism",
+            "correct": true,
+            "why": "Years of stimulation in CKD made her parathyroid glands hyperplastic, and parts of them now secrete PTH on their own, regardless of calcium. After the transplant removes the original stimulus, PTH stays high, so calcium rises; her new kidney responds to PTH by excreting phosphate, so phosphate falls. It often settles within the first year; if it persists, treatment is cinacalcet or subtotal parathyroidectomy."
+          },
+          {
+            "text": "Persistent secondary hyperparathyroidism",
+            "why": "Secondary hyperparathyroidism is a response to low calcium, so calcium is low or normal. A high calcium with a high PTH means the glands have become autonomous."
+          },
+          {
+            "text": "Hypercalcemia of malignancy",
+            "why": "Cancer raises calcium through PTHrP, bone metastases or calcitriol made by lymphomas. In each case the high calcium suppresses PTH. Her PTH is high."
+          },
+          {
+            "text": "Familial hypocalciuric hypercalcemia",
+            "why": "This inherited calcium-sensing receptor defect causes mild, lifelong high calcium with low urine calcium. Her calcium was low before the transplant, so this is new and acquired."
+          },
+          {
+            "text": "Vitamin D toxicity",
+            "why": "Too much vitamin D raises calcium and phosphate and suppresses PTH. Her phosphate is low, her PTH is high, and her 25-hydroxyvitamin D level is normal."
+          }
+        ],
+        "keyPoint": "Tertiary hyperparathyroidism: after long secondary hyperparathyroidism (often after a kidney transplant), the glands secrete PTH on their own, giving high PTH with high calcium. Treat with cinacalcet or subtotal parathyroidectomy."
+      }
+    ]
+  }
+}
