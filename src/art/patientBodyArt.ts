@@ -399,6 +399,31 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
   if (f.has('erythema-migrans')) paintBullseye(p, t, legs[0].x, 73, 5, 6); // a ring just below the patient's right knee
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
+  if (f.has('thigh-mass-right')) {
+    // firm bulge above the patient's right knee, lifting the gown, with normal-coloured skin
+    const lit = blend(GOWN, '#ffffff', 0.3);
+    rect(29, 63, 3, 7, GOWN); // the thigh bulges outward past the lap
+    px(30, 62, GOWN_DARK);
+    px(29, 63, GOWN_DARK);
+    rect(28, 64, 1, 5, GOWN_DARK);
+    px(29, 69, GOWN_DARK);
+    rect(32, 62, 9, 1, lit);
+    rect(31, 63, 4, 3, lit);
+    rect(33, 68, 9, 1, GOWN_DARK);
+    rect(41, 63, 1, 5, GOWN_DARK);
+  }
+  if (f.has('crutches')) {
+    // a pair of crutches leaning against the bed on the patient's left
+    const metal = '#8a949d';
+    const dark = '#3a3f44';
+    for (const cx of [70, 74]) {
+      p.line([[cx, 40], [cx + 2, 88]], metal);
+      p.line([[cx + 3, 40], [cx + 3, 88]], metal);
+      rect(cx - 1, 38, 5, 2, dark); // underarm pad
+      rect(cx + 1, 60, 3, 1, dark); // hand grip
+      rect(cx + 1, 88, 3, 2, dark); // rubber tip
+    }
+  }
   if (f.has('ischemic-leg-right')) {
     // the patient's right shin pale and waxy with blue-purple mottling toward the foot
     const { x, w } = legs[0];
