@@ -536,6 +536,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   if (f.has('flank-bruise')) paintFlankBruise(p, t);
   if (f.has('chest-dressing')) paintChestDressing(p, t);
+  if (f.has('sternotomy-dressing')) {
+    // long narrow dressing down the middle of the chest, showing in a V where the gown is opened
+    rect(43, 33, 6, 12, t.skin);
+    rect(42, 33, 1, 12, GOWN_DARK);
+    rect(49, 33, 1, 12, GOWN_DARK);
+    rect(44, 34, 4, 11, WHITE);
+    rect(47, 34, 1, 11, GAUZE_SHADE);
+    for (const y of [35, 39, 43]) rect(43, y, 6, 1, TAPE);
+  }
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
   if (f.has('percutaneous-drain')) paintPercutaneousDrain(p, t);
   if (f.has('nephrostomy-tube')) { rect(56, 57, 3, 3, WHITE); rect(56, 59, 3, 1, GAUZE_SHADE); px(58, 58, '#c9b98e'); } // dressing low on the left flank, just inside the arm; the tube runs behind the arm

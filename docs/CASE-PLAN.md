@@ -32,7 +32,7 @@ Hair styles: short, long, bun, buzz.
 | im-pyelo-01 | pyelonephritis, septic-shock, nephrolithiasis | Obstructing infected stone: urosepsis needs drainage | Mrs. Lucia Ferreira, 61 F, #e0ac69, long #2b1a10 | reviewed |
 | im-aki-01 | acute-tubular-necrosis, prerenal-acute-kidney-injury, contrast-induced-nephropathy, acute-interstitial-nephritis | Hospital AKI: prerenal vs ATN (FeNa, casts) | Mr. Hiroshi Tanaka, 69 M, #f1c27d, short #9a9a9a | reviewed |
 | im-myeloma-01 | multiple-myeloma, hypercalcemia-of-malignancy, primary-hyperparathyroidism | Back pain, high calcium, kidney injury, anemia | Mr. Clarence Booker, 67 M, #5c3a21, buzz #9a9a9a | reviewed |
-| im-endocarditis-01 | infective-endocarditis, rheumatic-heart-disease | Right-sided endocarditis in a person who injects drugs; septic emboli | Ms. Brianna Sutter, 29 F, #ffdbac, long #d8b45a | planned |
+| im-endocarditis-01 | infective-endocarditis, rheumatic-heart-disease | Right-sided endocarditis in a person who injects drugs; septic emboli | Ms. Brianna Sutter, 29 F, #ffdbac, long #d8b45a | reviewed |
 | im-cap-01 | community-acquired-pneumonia, empyema, aspiration-pneumonia | CAP whose effusion becomes an empyema; chest tube | Mr. Emmanuel Adeyemi, 63 M, #5c3a21, short #141414 | planned |
 | im-ida-01 | iron-deficiency-anemia, thalassemia, anemia-of-chronic-disease | Symptomatic anemia that leads to an occult right colon cancer | Mrs. Gloria Mendez, 72 F, #c68642, short #9a9a9a | planned |
 | im-sle-01 | systemic-lupus-erythematosus, nephrotic-syndrome, antiphospholipid-syndrome | SLE flare with lupus nephritis | Ms. Mei Chen, 31 F, #f1c27d, long #141414 | planned |

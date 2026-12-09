@@ -1,0 +1,742 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-endocarditis-01",
+  "status": "draft",
+  "title": "Tricuspid valve Staphylococcus aureus endocarditis with septic pulmonary emboli",
+  "rotation": "im",
+  "guideline": "AHA scientific statement on infective endocarditis in adults (2015) with the 2023 Duke-ISCVID criteria and the ESC endocarditis guidelines (2023)",
+  "topics": [
+    {
+      "topicId": "infective-endocarditis",
+      "name": "Right-sided (tricuspid) endocarditis in people who inject drugs: septic pulmonary emboli, murmur louder on inspiration",
+      "level": "step2"
+    },
+    {
+      "topicId": "infective-endocarditis",
+      "name": "Three sets of blood cultures before antibiotics, then transthoracic echocardiography; modified Duke criteria",
+      "level": "step2"
+    },
+    {
+      "topicId": "infective-endocarditis",
+      "name": "MSSA endocarditis: switch vancomycin to cefazolin or an antistaphylococcal penicillin; no routine gentamicin or rifampin",
+      "level": "step2"
+    },
+    {
+      "topicId": "infective-endocarditis",
+      "name": "Peripheral signs: Osler nodes, Roth spots and glomerulonephritis (immune complex) vs Janeway lesions and splinter hemorrhages (embolic)",
+      "level": "step1"
+    },
+    {
+      "topicId": "infective-endocarditis",
+      "name": "Surgery indications: persistent bacteremia, large vegetation with recurrent emboli, heart failure from valve destruction",
+      "level": "step2"
+    },
+    {
+      "topicId": "tricuspid-regurgitation",
+      "name": "Tricuspid regurgitation: holosystolic murmur at the left lower sternal border that increases with inspiration",
+      "level": "step1"
+    },
+    {
+      "topicId": "opioid-use-disorder",
+      "name": "Offering methadone or buprenorphine during a hospital stay for an infection; harm reduction at discharge",
+      "level": "step2"
+    },
+    {
+      "topicId": "rheumatic-heart-disease",
+      "name": "Rheumatic mitral stenosis: molecular mimicry with streptococcal M protein (type II hypersensitivity)",
+      "level": "step1"
+    },
+    {
+      "topicId": "dental-antibiotic-prophylaxis",
+      "name": "Who needs antibiotics before dental work: prosthetic valve or valve repair material, prior endocarditis, certain congenital heart disease, transplant valvulopathy",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-lactam-antibiotics",
+      "name": "Vancomycin mechanism (binds D-Ala-D-Ala), resistance and adverse effects",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Brianna Sutter",
+    "age": 29,
+    "sex": "F",
+    "weightKg": 56,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "long",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "Every breath stabs me in both sides of my chest. I've been shaking under three blankets since Sunday.",
+    "afterEncounter": "Thanks for explaining things to me instead of just looking at my arms."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 29-year-old woman comes to the emergency department with 5 days of fever, shaking chills and sharp pain in both sides of her chest that is worse when she breathes in. For 2 days she has had a cough that brings up small streaks of blood. She works nights restocking shelves at a grocery warehouse and shares an apartment with her younger sister, who drove her in.",
+      "She has injected opioids for about 3 years, now mostly fentanyl, 4 to 6 times a day into the veins of her arms. Her last use was 3 hours ago. She usually gets new syringes from a mobile service, but its van stopped coming to her area a month ago, and since then she has reused her own syringes. She has no known heart disease, takes no prescribed medicines and has never had dental work beyond cleanings. Her last menstrual period was 2 weeks ago."
+    ],
+    "exam": {
+      "general": "Thin, flushed and sweating. Shivering under a blanket. Answers questions clearly.",
+      "heent": "No conjunctival hemorrhages. Dentition fair.",
+      "cardio": "Tachycardic, regular. A grade 3/6 holosystolic murmur at the left lower sternal border that becomes louder when she breathes in. Jugular venous pressure 8 cm with a prominent v wave.",
+      "pulm": "Breathing fast and shallow because of the pain. Scattered crackles at both bases.",
+      "abdomen": "Soft, not tender. Spleen not palpable.",
+      "skin": "Healing puncture marks and linear scars along the veins of both forearms and antecubital fossae. No abscess or cellulitis. No lesions on the palms, soles or nail beds.",
+      "extremities": "No edema. No tender or swollen joints.",
+      "neuro": "Alert and oriented. Pupils 3 mm and reactive. No focal deficits."
+    },
+    "vitals": {
+      "temp": 39.3,
+      "hr": 118,
+      "bp": "106/64",
+      "rr": 24,
+      "spo2": 92,
+      "o2": "room air",
+      "weight": 56
+    },
+    "findings": [
+      "track-marks",
+      "diaphoresis",
+      "flushing",
+      "tachypnea"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-cultures-first",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "infective-endocarditis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiography before any other testing",
+          "why": "Echocardiography is needed soon, but it is never the first step. It cannot identify the organism, and waiting for it delays both the cultures and the antibiotics. Draw cultures first, start treatment, then image the heart."
+        },
+        {
+          "text": "Three sets of blood cultures from separate sites, then intravenous vancomycin",
+          "correct": true,
+          "why": "Fever, a new murmur and injection drug use make endocarditis the leading concern. The organism must be caught in the blood before the first antibiotic dose, because even one dose can sterilize later cultures for days. Three sets from separate venipunctures take only minutes, and drawing them separately shows whether the bacteremia is continuous, which is typical of an infected valve. Then start empiric vancomycin, which covers methicillin-resistant Staphylococcus aureus as well as streptococci."
+        },
+        {
+          "text": "Intravenous vancomycin now, with blood cultures after the first dose",
+          "why": "She is ill but not in shock, so there is no reason to give antibiotics before cultures. A single dose can leave the cultures negative, leaving the organism and its susceptibilities unknown for a 4- to 6-week course."
+        },
+        {
+          "text": "Sputum Gram stain and culture, then oral antibiotics for pneumonia",
+          "why": "Sputum cultures do not identify the cause of a bloodstream or valve infection. Her murmur, fever and drug use point to the heart, and oral treatment for pneumonia would leave endocarditis undertreated.",
+          "harmful": true
+        },
+        {
+          "text": "CT pulmonary angiography before deciding whether to treat",
+          "why": "Chest imaging will be useful, and her lungs are clearly involved, but the immediate priority is cultures followed by antibiotics. Holding treatment until imaging is done gains nothing."
+        }
+      ],
+      "keyPoint": "Suspected endocarditis: at least 3 sets of blood cultures from separate venipunctures before the first antibiotic dose, then empiric therapy. Echocardiography follows; it never replaces or delays the cultures.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 2",
+        "text": [
+          "Three sets of blood cultures were drawn from both arms and a hand vein, and intravenous vancomycin was started. She is now on oxygen. The first results are back."
+        ],
+        "vitals": {
+          "temp": 38.9,
+          "hr": 112,
+          "rr": 22,
+          "spo2": 95,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 17.6,
+              "neut": 86,
+              "bands": 7,
+              "hgb": 10.9,
+              "hct": 33,
+              "mcv": 86,
+              "plt": 132
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 3.8,
+              "cl": 101,
+              "hco3": 21,
+              "bun": 16,
+              "cr": 0.9,
+              "glu": 108,
+              "ca": 8.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other blood tests",
+            "values": {
+              "lactate": 2.4,
+              "crp": 16.2,
+              "esr": 58,
+              "bcx": "3 sets drawn from separate sites; pending",
+              "hiv": "Pending",
+              "hcv-ab": "Pending"
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-blood": "1+",
+              "ua-rbc": "5-10 /hpf",
+              "ua-protein": "Trace",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative",
+              "hcg-urine": "Negative",
+              "uds": "Positive for fentanyl. Negative for other drugs tested."
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Multiple round opacities in both lungs, mostly in the lower zones and near the edges of the lungs, the largest about 2 cm. Small left pleural effusion. Normal heart size."
+          },
+          {
+            "id": "ct-chest",
+            "result": "At least 10 round nodules in both lungs, 0.6 to 2.2 cm, mostly peripheral and in the lower lobes. Four have central cavities with thin walls, and several have a small blood vessel running into them. Two wedge-shaped peripheral opacities touching the pleura. Small left pleural effusion. No filling defect in the main or lobar pulmonary arteries."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 112. PR interval 150 ms. Normal QRS and QT. No ST-segment changes."
+          }
+        ],
+        "findings": [
+          "track-marks",
+          "diaphoresis",
+          "tachypnea",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "infective-endocarditis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Community-acquired pneumonia with a lung abscess",
+          "why": "A lung abscess is usually a single cavity in a dependent segment after aspiration, often in someone with poor teeth or reduced consciousness. Many small peripheral nodules in both lungs at once point to seeding through the bloodstream, and pneumonia does not explain her new murmur."
+        },
+        {
+          "text": "Pulmonary embolism from a deep vein thrombosis",
+          "why": "Bland clots cause wedge-shaped infarcts and filling defects in the pulmonary arteries, not multiple round cavitating nodules, and they do not cause high fever with bands or a new regurgitant murmur. Her CT shows no filling defect in the larger arteries."
+        },
+        {
+          "text": "Granulomatosis with polyangiitis",
+          "why": "This vasculitis can cause cavitating lung nodules and blood in the urine, which makes it a fair lookalike. It typically comes with sinus or nasal disease over weeks to months, and it does not explain an acute febrile illness with a new murmur in someone injecting with reused syringes."
+        },
+        {
+          "text": "Tricuspid valve endocarditis with septic pulmonary emboli",
+          "correct": true,
+          "why": "Bacteria injected into a vein reach the right heart first, so in people who inject drugs the tricuspid valve is the most common site. Its murmur is holosystolic at the left lower sternal border and gets louder with inspiration, because breathing in increases blood return to the right heart; the large v wave in the neck veins is the regurgitant jet. Pieces of the vegetation break off and lodge in the lungs, giving multiple peripheral nodules that cavitate, with a vessel leading into them. That explains her pleuritic pain, bloody sputum and low oxygen."
+        },
+        {
+          "text": "Mitral valve endocarditis",
+          "why": "Mitral regurgitation is heard best at the apex and radiates to the axilla, and it does not get louder with inspiration. Emboli from a left-sided vegetation travel to the brain, spleen, kidneys and skin, not to the lungs. Left-sided disease is more common overall, as in the subacute viridans streptococcal endocarditis seen after dental work on an abnormal valve, but her picture is right-sided."
+        }
+      ],
+      "keyPoint": "Injection drug use + fever + holosystolic murmur at the left lower sternal border that increases with inspiration + multiple peripheral cavitating lung nodules = tricuspid endocarditis with septic pulmonary emboli.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "She was admitted to the medicine floor overnight. All 3 blood culture sets turned positive within 16 hours. A fourth set was drawn this morning."
+        ],
+        "vitals": {
+          "temp": 38.8,
+          "hr": 108,
+          "bp": "110/66",
+          "rr": 22
+        },
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "Gram-positive cocci in clusters in 3 of 3 sets; identification and susceptibilities pending"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-echo",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "infective-endocarditis",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Transthoracic echocardiography",
+          "correct": true,
+          "why": "Echocardiography is required in every patient with Staphylococcus aureus bacteremia, and the transthoracic study comes first. It is quick and noninvasive, and the tricuspid valve sits close to the front of the chest, so right-sided vegetations are usually seen well. A vegetation on echocardiography is a major Duke criterion. A transesophageal study follows if the transthoracic images are poor or negative while suspicion stays high, if a prosthetic valve or device is present, or if a complication such as a perivalvular abscess is suspected."
+        },
+        {
+          "text": "Transesophageal echocardiography as the first study",
+          "why": "Transesophageal imaging is more sensitive for small left-sided vegetations, abscesses and prosthetic valves, but it needs sedation and an esophageal probe. The transthoracic study comes first, and for a native tricuspid valve it is often enough."
+        },
+        {
+          "text": "Cardiac MRI with gadolinium",
+          "why": "Cardiac MRI is used for myocarditis, infiltrative disease and cardiac masses. It is not a standard test for valve vegetations and would only delay the answer."
+        },
+        {
+          "text": "FDG PET-CT of the chest",
+          "why": "PET-CT helps when a prosthetic valve or a pacemaker lead may be infected and echocardiography is unclear. It has a minor role for a native valve and is not the first imaging test."
+        },
+        {
+          "text": "Repeat blood cultures and wait for sensitivities before imaging",
+          "why": "Repeat cultures are drawn to show when the bacteremia clears, and one set was drawn this morning. Waiting for susceptibilities does not change the need for echocardiography, which can show valve damage or a large vegetation that changes management."
+        }
+      ],
+      "keyPoint": "Staphylococcus aureus bacteremia or suspected endocarditis: transthoracic echocardiography first; transesophageal if the first study is nondiagnostic with high suspicion, with a prosthetic valve or device, or to look for complications.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2 PM",
+        "text": [
+          "The echocardiogram confirms the diagnosis. With Staphylococcus aureus in 3 separate sets and a vegetation on imaging, she has 2 major Duke criteria: definite infective endocarditis. Her injection drug use, fever and septic pulmonary infarcts are minor criteria.",
+          "At 7 p.m. the nurse calls you. She is yawning, sweating and restless, and her nose is running. She tells you, \"The last time I was in a hospital I walked out because the withdrawal was so bad. I don't want to do that again, but I can't stand this.\" Her last fentanyl use was about 22 hours ago."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 114,
+          "bp": "128/80",
+          "rr": 22
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "result": "A 1.7 x 1.0 cm mobile, oscillating vegetation on the anterior leaflet of the tricuspid valve, with moderate tricuspid regurgitation. Right ventricle normal in size and function. Left ventricle normal, ejection fraction 60%. Mitral, aortic and pulmonic valves normal, without vegetations. Agitated saline study: no shunt across the atrial septum. No pericardial effusion."
+          },
+          {
+            "id": "cows",
+            "result": "Score 15: moderate opioid withdrawal (sweating, restlessness, yawning, runny nose, gooseflesh, dilated pupils)."
+          }
+        ],
+        "exam": {
+          "general": "Restless, sweating, yawning repeatedly. Gooseflesh on the arms.",
+          "neuro": "Pupils 6 mm. Fine tremor of both hands. Alert and oriented."
+        },
+        "findings": [
+          "track-marks",
+          "diaphoresis",
+          "tremor",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-moud-in-hospital",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-use-disorder",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give clonidine and loperamide only, and refer her to treatment at discharge",
+          "why": "Symptom relief alone treats a few hours of discomfort, not the disorder. Withdrawal will keep driving her toward leaving, and loss of tolerance after a hospital stay raises her risk of a fatal overdose if she returns to fentanyl."
+        },
+        {
+          "text": "Explain that addiction treatment can wait until the infection is cured",
+          "why": "Her infection and her opioid use disorder are linked, and untreated withdrawal is a leading reason patients leave before their antibiotics are finished. Starting treatment during the admission improves the chance that she completes therapy."
+        },
+        {
+          "text": "Offer methadone or buprenorphine for opioid use disorder now",
+          "correct": true,
+          "why": "A hospital stay for an infection is a key chance to start medication for opioid use disorder. A hospital clinician may give either drug to a patient admitted for another condition. Both relieve withdrawal, make it more likely she stays for her full course of antibiotics, and lower the risk of overdose death after discharge. She is in moderate withdrawal about 22 hours after her last fentanyl use, so either one can start now. Arrange a confirmed outpatient follow-up before she leaves."
+        },
+        {
+          "text": "Ask security to keep her on the unit until her antibiotics are finished",
+          "why": "She has decision-making capacity, and an adult with capacity cannot be held against her will to receive treatment. Treating the withdrawal that is pushing her to leave is the way to keep her safe and in the hospital."
+        },
+        {
+          "text": "Give oral oxycodone as needed for her withdrawal symptoms only",
+          "why": "Short-acting opioids as needed cause peaks and troughs, do not treat the disorder and are not a standard way to manage withdrawal. A long-acting medication for opioid use disorder, given on a schedule, is the right approach."
+        }
+      ],
+      "keyPoint": "People who inject drugs and are admitted for an infection should be offered methadone or buprenorphine during the admission. It relieves withdrawal, helps them finish treatment and lowers the risk of overdose after discharge.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 3",
+        "text": [
+          "She took methadone before and says it helped, so she chose it again. She received 20 mg last night with a further 10 mg 4 hours later, and the dose is being raised every few days with the addiction medicine team. She slept and agreed to stay. Her chills and sweats have eased, but she is still febrile.",
+          "The culture results are final."
+        ],
+        "vitals": {
+          "temp": 38.4,
+          "hr": 104,
+          "bp": "112/68",
+          "rr": 20
+        },
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "bcx": "Staphylococcus aureus in 3 of 3 admission sets and in the Day 2 set. Susceptible to oxacillin (MSSA), cefazolin and vancomycin (MIC 1). Resistant to penicillin."
+            }
+          },
+          {
+            "title": "Infection screening",
+            "values": {
+              "hiv": "Nonreactive",
+              "hcv-ab": "Reactive",
+              "hcv-rna": "1,400,000 IU/mL"
+            }
+          }
+        ],
+        "exam": {
+          "general": "Calmer, less sweaty. Still warm to the touch.",
+          "neuro": "Pupils 4 mm. No tremor. Alert and oriented."
+        },
+        "findings": [
+          "track-marks",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-mssa-therapy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "infective-endocarditis",
+      "ask": "Which of the following is the most appropriate change to her antibiotic therapy?",
+      "options": [
+        {
+          "text": "Continue intravenous vancomycin alone for 6 weeks",
+          "why": "Vancomycin kills methicillin-susceptible Staphylococcus aureus more slowly than beta-lactams, and patients treated with it have more treatment failures and deaths. It is the right empiric choice while MRSA is possible, but once the organism is known to be susceptible, switch."
+        },
+        {
+          "text": "Add intravenous gentamicin to the vancomycin",
+          "why": "Gentamicin is not recommended routinely for native valve Staphylococcus aureus endocarditis. It does not improve survival and it often injures the kidneys and the inner ear."
+        },
+        {
+          "text": "Add oral rifampin to the vancomycin",
+          "why": "Rifampin is added for staphylococcal infection of a prosthetic valve, where it helps penetrate biofilm. On a native valve it brings drug interactions (including lowering methadone levels) without a clear benefit."
+        },
+        {
+          "text": "Switch to oral amoxicillin to finish at home",
+          "why": "Her organism is resistant to penicillin: like most Staphylococcus aureus, it makes a penicillinase that breaks down penicillin and amoxicillin. Oral therapy this early, while cultures are still positive, would leave a valve infection undertreated.",
+          "harmful": true
+        },
+        {
+          "text": "Switch vancomycin to intravenous cefazolin",
+          "correct": true,
+          "why": "For methicillin-susceptible Staphylococcus aureus, a beta-lactam that resists staphylococcal penicillinase is the treatment of choice: cefazolin (2 g every 8 hours) or nafcillin or oxacillin (2 g every 4 hours). Cefazolin is as effective and better tolerated, with less kidney injury and easier dosing. For MRSA, vancomycin or daptomycin would be used. Native valve Staphylococcus aureus endocarditis is usually treated for 6 weeks, counted from the first negative blood culture. A 2-week course is an option only for uncomplicated right-sided MSSA endocarditis in people who inject drugs, and only with nafcillin or oxacillin, not cefazolin or vancomycin."
+        }
+      ],
+      "keyPoint": "MSSA endocarditis: cefazolin or nafcillin/oxacillin, not vancomycin. MRSA: vancomycin or daptomycin. Gentamicin is not recommended routinely, and rifampin is only for prosthetic valves.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 4",
+        "text": [
+          "Cefazolin 2 g every 8 hours replaced vancomycin yesterday. She is still febrile once or twice a day.",
+          "This morning she shows you two painful bumps on her fingertips that appeared overnight. An ophthalmology resident did a dilated eye exam, and her urine was repeated."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 102,
+          "bp": "114/70"
+        },
+        "exam": {
+          "skin": "Two tender, raised, purplish nodules about 5 mm across on the pad of the right middle finger and the pad of the left thumb. No lesions on the palms or soles. Track marks unchanged, no abscess.",
+          "heent": "See dilated fundus exam."
+        },
+        "tests": [
+          {
+            "id": "fundoscopy",
+            "result": "Right eye: two small retinal hemorrhages with pale centers near the optic disc. Left eye normal. Optic discs sharp."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 3.9,
+              "cl": 102,
+              "hco3": 23,
+              "bun": 18,
+              "cr": 1.1,
+              "glu": 102,
+              "ca": 8.6
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-blood": "2+",
+              "ua-protein": "1+",
+              "ua-rbc": "20-30 /hpf, many dysmorphic",
+              "ua-casts": "A few red blood cell casts",
+              "ua-le": "Negative"
+            }
+          },
+          {
+            "title": "Immunology",
+            "values": {
+              "c3": 64,
+              "c4": 14,
+              "rf": "Positive (52 IU/mL)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-immune-signs",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "infective-endocarditis",
+      "ask": "The finger nodules, the retinal lesions and the urine findings share one mechanism. Which of the following best explains them?",
+      "options": [
+        {
+          "text": "Septic emboli from the tricuspid vegetation",
+          "why": "Fragments of a tricuspid vegetation are carried to the lungs and stop there; they can reach the fingers only through a shunt in the heart, and her saline study showed none. Embolic signs such as Janeway lesions come mostly from left-sided disease."
+        },
+        {
+          "text": "Immune complex deposition in small vessels",
+          "correct": true,
+          "why": "Ongoing bacteremia drives antibody production, and antigen-antibody complexes deposit in small vessels and glomeruli (a type III hypersensitivity reaction), consuming complement. This produces tender Osler nodes on the finger pads, Roth spots in the retina and a glomerulonephritis with red cell casts and low C3. A positive rheumatoid factor is part of the same response. Because these lesions are immune rather than embolic, they can appear with right-sided endocarditis too."
+        },
+        {
+          "text": "Direct bacterial infection of skin at injection sites",
+          "why": "Infection at injection sites causes cellulitis or abscesses on the arms. It does not explain small tender nodules on the finger pads, retinal hemorrhages and red cell casts."
+        },
+        {
+          "text": "Vasculitis caused by an adulterant in the drug supply",
+          "why": "Levamisole, an adulterant found mainly in cocaine, can cause a vasculitis with purple patches on the ears and cheeks and low white counts. She does not use cocaine, and her findings follow a known pattern of endocarditis."
+        },
+        {
+          "text": "Low platelets causing bleeding into tissues",
+          "why": "Her platelet count of 132 is only mildly low and would not cause bleeding. Bleeding from low platelets gives flat petechiae, not tender raised nodules or red cell casts."
+        }
+      ],
+      "keyPoint": "Endocarditis signs: immune complex (type III) = Osler nodes (painful finger pads), Roth spots, glomerulonephritis, positive rheumatoid factor. Embolic or vascular = Janeway lesions (painless palms and soles), splinter hemorrhages, septic infarcts, mycotic aneurysms.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 7",
+        "text": [
+          "After 4 days of cefazolin she still spikes fevers to 39 °C every day. Blood cultures drawn on Days 4, 5, 6 and this morning all grow MSSA: about a week of bacteremia despite appropriate therapy. Over the last 2 days she has become more short of breath and her legs have swollen; intravenous furosemide made little difference.",
+          "There is no new back pain, no tender joint and no abscess at her injection sites. Her methadone dose is 50 mg a day, and she has no withdrawal symptoms."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 112,
+          "bp": "102/60",
+          "rr": 26,
+          "spo2": 93,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "general": "Tired, breathing fast at rest.",
+          "cardio": "Holosystolic murmur at the left lower sternal border, now grade 4/6, louder with inspiration. Jugular venous pressure 14 cm with large v waves. The liver pulsates under the hand.",
+          "pulm": "Crackles at both bases. Dull to percussion at the left base.",
+          "abdomen": "Liver edge 3 cm below the costal margin, tender and pulsatile.",
+          "extremities": "2+ pitting edema to the knees."
+        },
+        "tests": [
+          {
+            "id": "tte",
+            "name": "Repeat transthoracic echocardiogram",
+            "result": "Tricuspid vegetation now 2.4 x 1.3 cm, still mobile. Part of the anterior leaflet is flail, with severe tricuspid regurgitation. Right ventricle mildly dilated, function mildly reduced. Left-sided valves normal. Left ventricular ejection fraction 60%."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Six new peripheral nodules since admission, and several earlier nodules have cavitated further. Moderate left pleural effusion. No empyema."
+          }
+        ],
+        "findings": [
+          "track-marks",
+          "tachypnea",
+          "jvd",
+          "leg-edema",
+          "nasal-cannula",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-surgery",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "infective-endocarditis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add gentamicin and rifampin to the cefazolin",
+          "why": "Adding drugs does not fix the problem. A large vegetation on a destroyed valve is a reservoir that antibiotics cannot sterilize, and both drugs add toxicity without proven benefit on a native valve."
+        },
+        {
+          "text": "Change cefazolin to daptomycin and restart the course",
+          "why": "Her organism is fully susceptible to cefazolin, so the antibiotic is not the reason for failure. Daptomycin is an option for MRSA or beta-lactam allergy; switching here only delays source control."
+        },
+        {
+          "text": "Start a heparin infusion for the pulmonary emboli",
+          "why": "Septic emboli are infected fragments of vegetation, not blood clots. Anticoagulation does not prevent them and raises the risk of bleeding, including from mycotic aneurysms.",
+          "harmful": true
+        },
+        {
+          "text": "Refer for urgent tricuspid valve surgery",
+          "correct": true,
+          "why": "She meets three indications for surgery in right-sided endocarditis: bacteremia that persists despite the right antibiotic for about a week (more than 5 to 7 days), a vegetation over 2 cm with repeated septic pulmonary emboli, and right heart failure from severe regurgitation that does not respond to diuretics. Repair of the tricuspid valve, with removal of the vegetation, is preferred over replacement when possible, because it leaves less prosthetic material to become infected. Injection drug use is not a reason to deny surgery; the decision is made by a multidisciplinary endocarditis team."
+        },
+        {
+          "text": "Place an inferior vena cava filter",
+          "why": "A filter blocks clots coming from the leg veins. Her emboli come from the tricuspid valve itself, above the filter, and a filter would be another foreign body in an infected bloodstream."
+        }
+      ],
+      "keyPoint": "Endocarditis surgery indications: heart failure from valve destruction, uncontrolled infection (persistent bacteremia after 5-7 days of appropriate therapy, abscess, hard-to-treat organisms) and large vegetations with emboli. For the tricuspid valve, repair is preferred over replacement.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Day 21",
+        "text": [
+          "On Day 9 the cardiac surgeons removed the vegetation and repaired the tricuspid valve with a pericardial patch and an annuloplasty ring. Blood cultures from the day after surgery and since have been negative. She had no fever after Day 11, the oxygen was stopped on Day 14, and her leg swelling is gone. She will receive 6 weeks of antibiotics counted from her first negative culture. The team offered a switch to oral antibiotics once she was stable with negative cultures, which the 2023 ESC guideline allows for selected patients, but she chose to finish intravenous cefazolin in the hospital.",
+          "Her methadone dose is 80 mg a day, and a place at an opioid treatment program near her apartment is booked for the day after discharge. The team has given her a naloxone kit, fentanyl test strips and the address of a syringe service that is still open. They have also started a discussion about HIV preexposure prophylaxis, and a referral has been made to treat her hepatitis C. Her sister visits every evening after work."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 84,
+          "bp": "116/72",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, sitting up in a chair.",
+          "cardio": "Regular rhythm. Soft grade 1/6 systolic murmur at the left lower sternal border. Jugular venous pressure 7 cm. Healing sternotomy incision.",
+          "pulm": "Clear.",
+          "extremities": "No edema."
+        },
+        "findings": [
+          "track-marks",
+          "sternotomy-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Sutter to Dr. Hale: a warehouse worker who injects fentanyl, with MSSA tricuspid endocarditis and septic pulmonary emboli, who needed valve repair for persistent bacteremia and right heart failure, and who started methadone during the admission.",
+    "questions": [
+      {
+        "id": "p1-rheumatic-mechanism",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "rheumatic-heart-disease",
+        "lead": "Her valve was normal before this infection. Let's compare a valve that was damaged long ago.",
+        "ask": "A 38-year-old woman who grew up in a country where streptococcal throat infections often go untreated has had 6 months of worsening breathlessness and one episode of coughing up blood. She has an opening snap after the second heart sound, followed by a low-pitched rumbling diastolic murmur at the apex. Echocardiography shows thickened mitral leaflets fused at their edges. Which of the following best explains how her valve was damaged?",
+        "options": [
+          {
+            "text": "Direct invasion of the valve by group A streptococci",
+            "why": "The streptococcus infects the throat, not the heart. Cultures of the valve are sterile; the damage is caused by the immune response."
+          },
+          {
+            "text": "Immune complexes deposited in the valve tissue",
+            "why": "Immune complex (type III) injury is the mechanism of poststreptococcal glomerulonephritis, which can follow throat or skin infection. Rheumatic heart disease is driven by antibodies that bind the heart directly."
+          },
+          {
+            "text": "Cross-reacting antibodies to streptococcal M protein",
+            "correct": true,
+            "why": "This is molecular mimicry, a type II hypersensitivity reaction. After untreated group A streptococcal pharyngitis, antibodies and T cells made against the bacterial M protein also recognize proteins in heart valves and myocardium. Repeated attacks of rheumatic fever scar the mitral valve, fusing the leaflet edges (commissures) and narrowing the opening over decades. After an attack, monthly intramuscular benzathine penicillin is given for years to prevent recurrences."
+          },
+          {
+            "text": "Myxomatous degeneration of the leaflet tissue",
+            "why": "Myxomatous change causes mitral valve prolapse, with a midsystolic click and a late systolic murmur. It does not fuse the leaflets or cause stenosis."
+          },
+          {
+            "text": "Age-related calcification of the mitral annulus",
+            "why": "Annular calcification occurs in older adults, especially with kidney disease. It rarely causes significant stenosis and would be unusual at 38."
+          }
+        ],
+        "keyPoint": "Rheumatic heart disease: molecular mimicry (type II) between streptococcal M protein and heart proteins. The mitral valve is most affected: regurgitation in acute carditis, stenosis (opening snap, diastolic rumble) years later. Prevent recurrences with long-term benzathine penicillin."
+      },
+      {
+        "id": "p2-dental-prophylaxis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "dental-antibiotic-prophylaxis",
+        "lead": "She will need dental care after discharge, and a history of endocarditis changes what happens then.",
+        "ask": "Each of the following patients is scheduled for a tooth extraction. Which of them should receive a single dose of amoxicillin before the procedure?",
+        "options": [
+          {
+            "text": "A 26-year-old woman with mitral valve prolapse and mild regurgitation",
+            "why": "Native valve disease, including prolapse with regurgitation, does not qualify. The risk of endocarditis from a single procedure is very low, and daily bacteremia from chewing and brushing matters more."
+          },
+          {
+            "text": "A 54-year-old man with a bicuspid aortic valve and moderate stenosis",
+            "why": "A bicuspid valve raises the lifetime risk of endocarditis, but native valve disease is not an indication for prophylaxis under US guidelines. Good dental hygiene is the main prevention."
+          },
+          {
+            "text": "A 67-year-old woman with a total knee replacement 2 years ago",
+            "why": "Antibiotics before dental work are not routinely recommended for people with prosthetic joints. The guideline concerns the heart, not joints."
+          },
+          {
+            "text": "A 45-year-old man with three coronary stents placed last year",
+            "why": "Coronary stents and bypass grafts are not indications for prophylaxis."
+          },
+          {
+            "text": "A 33-year-old man treated for infective endocarditis 2 years ago",
+            "correct": true,
+            "why": "Prophylaxis is reserved for the hearts at highest risk of a bad outcome: a prosthetic valve or prosthetic material used in valve repair, prior infective endocarditis, unrepaired cyanotic congenital heart disease or certain repaired defects, and a transplanted heart with valve disease. Ms. Sutter now qualifies twice, with prior endocarditis and an annuloplasty ring. The procedures that need it are those that manipulate the gums or the area around the tooth root or perforate the oral lining, because viridans group streptococci from the mouth enter the blood. The usual dose is amoxicillin 2 g by mouth 30 to 60 minutes before."
+          }
+        ],
+        "keyPoint": "Dental prophylaxis (amoxicillin 2 g before procedures that manipulate the gums) only for prosthetic valves or valve repair material, prior endocarditis, certain congenital heart disease and transplant valvulopathy. Not for mitral valve prolapse, bicuspid valves, stents or prosthetic joints."
+      },
+      {
+        "id": "p3-vancomycin",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "beta-lactam-antibiotics",
+        "lead": "Last one, on the drug she got first.",
+        "ask": "Vancomycin was her empiric antibiotic until the susceptibilities returned. Which of the following best describes how it kills bacteria?",
+        "options": [
+          {
+            "text": "It binds the D-Ala-D-Ala end of cell wall precursors",
+            "correct": true,
+            "why": "Vancomycin, a glycopeptide, binds tightly to the D-alanyl-D-alanine end of peptidoglycan building blocks. This blocks their addition to the growing cell wall and their cross-linking. Enterococci become resistant by changing the end to D-Ala-D-Lac. Because it works without binding penicillin-binding proteins, it still kills MRSA. Key adverse effects: kidney injury and a flushing reaction with fast infusion from histamine release, prevented by slowing the infusion."
+          },
+          {
+            "text": "It binds penicillin-binding proteins and blocks transpeptidation",
+            "why": "This is how beta-lactams such as cefazolin and nafcillin work. MRSA resists them by making an altered penicillin-binding protein, which is why vancomycin is used instead."
+          },
+          {
+            "text": "It inserts into the cell membrane and depolarizes it",
+            "why": "This describes daptomycin, which needs calcium to insert into the membrane. Lung surfactant inactivates it, so it is not used for pneumonia."
+          },
+          {
+            "text": "It binds the 30S ribosomal subunit and causes misreading",
+            "why": "This describes aminoglycosides such as gentamicin, which are no longer routine in staphylococcal native valve endocarditis."
+          },
+          {
+            "text": "It inhibits bacterial DNA gyrase and topoisomerase IV",
+            "why": "This is the mechanism of fluoroquinolones such as ciprofloxacin and levofloxacin."
+          }
+        ],
+        "keyPoint": "Vancomycin binds D-Ala-D-Ala and blocks cell wall synthesis; enterococcal resistance = D-Ala-D-Lac. It covers MRSA but is inferior to beta-lactams for MSSA. Adverse effects: nephrotoxicity and an infusion-related flushing reaction."
+      }
+    ]
+  }
+}
