@@ -1,0 +1,586 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-incidentaloma-01",
+  "status": "draft",
+  "title": "Adrenal incidentaloma with mild autonomous cortisol secretion, and low potassium from black licorice",
+  "rotation": "im",
+  "guideline": "ESE/ENSAT guideline on the management of adrenal incidentalomas (2023); AACE/AAES adrenal incidentaloma guidance",
+  "topics": [
+    {
+      "topicId": "adrenal-adenoma",
+      "name": "Adrenal incidentaloma: CT attenuation (10 HU or less = benign adenoma) and features that raise concern for cancer",
+      "level": "step2"
+    },
+    {
+      "topicId": "adrenal-adenoma",
+      "name": "Hormone work-up of every incidentaloma: 1 mg dexamethasone test for all, aldosterone/renin with hypertension or low potassium, metanephrines unless clearly lipid-rich",
+      "level": "step2"
+    },
+    {
+      "topicId": "adrenal-adenoma",
+      "name": "Mild autonomous cortisol secretion (MACS): treat linked conditions, yearly review, surgery case by case, no repeat imaging",
+      "level": "step2"
+    },
+    {
+      "topicId": "cushing-syndrome",
+      "name": "MACS versus overt Cushing syndrome: screening tests and clinical features",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypothalamic-pituitary-adrenal-axis",
+      "name": "Adrenal zones and their steroids; ACTH dependence of the fasciculata and reticularis (low DHEA-S in MACS)",
+      "level": "step1"
+    },
+    {
+      "topicId": "apparent-mineralocorticoid-excess",
+      "name": "Licorice: hypertension, low potassium and metabolic alkalosis with low renin and low aldosterone",
+      "level": "step2"
+    },
+    {
+      "topicId": "apparent-mineralocorticoid-excess",
+      "name": "11-beta-HSD2 guards the mineralocorticoid receptor; glycyrrhetinic acid blocks it",
+      "level": "step1"
+    },
+    {
+      "topicId": "primary-hyperaldosteronism",
+      "name": "Renin/aldosterone patterns: primary aldosteronism, renovascular disease, Liddle syndrome and licorice",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypokalemia",
+      "name": "Renal potassium wasting (urine potassium/creatinine) and ECG changes of low potassium",
+      "level": "step2"
+    },
+    {
+      "topicId": "pheochromocytoma",
+      "name": "Preparing for pheochromocytoma surgery: alpha-blockade first",
+      "level": "step2"
+    },
+    {
+      "topicId": "potassium-sparing-diuretics",
+      "name": "Spironolactone versus eplerenone: receptor selectivity and gynecomastia",
+      "level": "step1"
+    },
+    {
+      "topicId": "adrenal-insufficiency",
+      "name": "Adrenal insufficiency after removing a cortisol-secreting adenoma: perioperative glucocorticoid cover",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Stefan Ostrowski",
+    "age": 57,
+    "sex": "M",
+    "weightKg": 94,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "The kidney stone is long gone, but the emergency doctor said the scan found a lump on my adrenal gland. I'd like to know what it means.",
+    "afterEncounter": "Thank you. I'll come back for the yearly check, and I've given the licorice away."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Week 0",
+    "text": [
+      "A 57-year-old man is seen in the internal medicine clinic 3 weeks after an emergency department visit for left-sided renal colic. A CT of the abdomen and pelvis without contrast showed a 5-mm stone at the left ureterovesical junction with mild hydronephrosis; he passed the stone at home 2 days later. The radiologist also reported a 2.4-cm right adrenal mass that is round, smooth-edged and uniform, with an attenuation of 6 Hounsfield units (HU). The left adrenal gland is normal. There are no older scans to compare.",
+      "He runs a small picture-framing shop. He has had hypertension for 18 months, treated with amlodipine 10 mg daily, and type 2 diabetes for 3 years, treated with metformin; his A1c 2 months ago was 6.8%. His blood pressure was normal at a checkup 3 years ago. He has had no headaches, palpitations or sweating spells, no weight gain, easy bruising or muscle weakness. He stopped smoking 2 years ago after 25 pack-years, and a low-dose screening chest CT last year was normal. He has never had cancer. No one in his family had high blood pressure at a young age."
+    ],
+    "exam": {
+      "general": "Well-appearing man in no distress. BMI 29 kg/m2, with weight carried around the waist.",
+      "heent": "No facial rounding or plethora. No fat pads above the collarbones or at the back of the neck.",
+      "cardio": "Regular rhythm, no murmurs. No abdominal bruit.",
+      "abdomen": "Soft and nontender. No costovertebral angle tenderness.",
+      "skin": "No bruises, thin skin or purple striae.",
+      "msk": "Rises from a deep squat without using his arms.",
+      "extremities": "No edema."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 74,
+      "bp": "152/94",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 94
+    },
+    "labs": [
+      {
+        "title": "Emergency department, 3 weeks ago",
+        "values": {
+          "na": 143,
+          "k": 3.3,
+          "cl": 102,
+          "hco3": 30,
+          "bun": 15,
+          "cr": 1.0,
+          "glu": 142,
+          "ca": 9.5
+        },
+        "calc": ["ag"]
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-ct-attenuation",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "adrenal-adenoma",
+      "ask": "Which of the following is the most likely nature of the right adrenal mass?",
+      "options": [
+        {
+          "text": "Adrenocortical carcinoma",
+          "why": "Adrenal cancers are usually larger than 4 cm when found, with irregular edges, an uneven texture (bleeding, necrosis, calcification) and an unenhanced attenuation well above 10 HU. They often make several hormones at once. A uniform 2.4-cm mass at 6 HU is almost never cancer."
+        },
+        {
+          "text": "Lipid-rich adrenocortical adenoma",
+          "correct": true,
+          "why": "Adenoma cells are packed with the cholesterol and fat they use to make steroids, so they look dark (low density) on CT without contrast. A homogeneous mass with an unenhanced attenuation of 10 HU or less is a benign adenoma with very high specificity, and its small size and smooth edges fit too. No further imaging is needed. About a third of adenomas are lipid-poor (over 10 HU); those are called indeterminate and need more work-up (contrast washout CT, chemical-shift MRI, FDG-PET, a repeat scan in 6-12 months, or surgery)."
+        },
+        {
+          "text": "Pheochromocytoma",
+          "why": "Pheochromocytomas arise in the medulla, are very vascular and contain almost no fat, so they nearly always measure over 10 HU on unenhanced CT (often over 20) and may look uneven or cystic. A mass at 6 HU is very unlikely to be one, and he has no spells of headache, sweating and palpitations."
+        },
+        {
+          "text": "Metastasis from an occult primary cancer",
+          "why": "Adrenal metastases are mostly seen in people with a known cancer (lung, kidney, melanoma, breast), are often on both sides, have attenuation over 10 HU and grow on follow-up. He has no known cancer and a recent normal screening chest CT, and the mass is lipid-rich."
+        },
+        {
+          "text": "Adrenal myelolipoma",
+          "why": "Myelolipomas contain mature fat and bone marrow elements. Their fat measures well below zero on CT (under -20 HU, often -50 to -100). A mass at 6 HU contains fat inside the cells, not visible pockets of fat, which is the pattern of an adenoma."
+        }
+      ],
+      "keyPoint": "A homogeneous adrenal mass with an unenhanced CT attenuation of 10 HU or less is a benign lipid-rich adenoma and needs no more imaging. Size over 4 cm, uneven texture or edges, attenuation over 10 HU, or growth raise concern for cancer.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 0",
+        "text": [
+          "Dr. Hale agrees that the mass looks benign. She reminds you that every adrenal incidentaloma raises two questions: could it be cancer, and is it making hormones? The CT has answered the first one.",
+          "A repeat blood pressure is 150/92 mm Hg. His potassium was low in the emergency department, and he has taken no diuretics or potassium supplements."
+        ]
+      }
+    },
+    {
+      "id": "q2-hormone-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "adrenal-adenoma",
+      "ask": "In addition to repeat electrolytes, which of the following is the most appropriate hormonal evaluation of the adrenal mass?",
+      "options": [
+        {
+          "text": "Plasma free metanephrines alone",
+          "why": "Metanephrines screen for pheochromocytoma, which is almost never this lipid-rich; the 2023 European guideline allows them to be left out when the mass is clearly 10 HU or less. On their own they would also miss the most common hormone problem in adenomas (cortisol) and ignore his hypertension with low potassium."
+        },
+        {
+          "text": "Cosyntropin stimulation test",
+          "why": "This test looks for adrenal insufficiency, too little cortisol. The concern with an adenoma is too much hormone, and he has no symptoms of adrenal insufficiency."
+        },
+        {
+          "text": "No hormone testing, given the benign CT",
+          "why": "Imaging tells you whether a mass is benign, not whether it makes hormones. Most hormone-secreting adrenal tumors are benign adenomas that look exactly like this one, so a benign CT never ends the work-up."
+        },
+        {
+          "text": "1 mg overnight dexamethasone test, aldosterone and renin",
+          "correct": true,
+          "why": "Every incidentaloma needs a 1 mg overnight dexamethasone suppression test, whatever it looks like: 1 mg at 11 p.m., cortisol at 8 a.m. A cortisol above 1.8 ug/dL (50 nmol/L) means the adrenal is making cortisol on its own. Aldosterone and renin are added because he has hypertension and low potassium, to screen for primary aldosteronism; potassium should be corrected before the test, because low potassium lowers aldosterone and can hide the disease, and amlodipine barely affects the result. Plasma metanephrines can be skipped here because the mass is clearly lipid-rich (2023 ESE/ENSAT guidance); older AACE/AAES advice tested everyone, and they are needed whenever the mass is over 10 HU."
+        },
+        {
+          "text": "24-hour urine free cortisol and late-night salivary cortisol",
+          "why": "These tests look for the large cortisol excess of overt Cushing syndrome, and he has none of its features. They are often normal in the mild, steady cortisol excess an adenoma makes. The overnight dexamethasone test is the most sensitive screen for autonomous cortisol from an adrenal mass."
+        }
+      ],
+      "keyPoint": "Every adrenal incidentaloma gets a 1 mg overnight dexamethasone suppression test. Add aldosterone and renin if there is hypertension or low potassium, and metanephrines unless the mass is clearly lipid-rich, 10 HU or less (ESE/ENSAT 2023; many US centers still test all).",
+      "reveal": {
+        "time": "8 days later",
+        "at": "Week 1",
+        "text": [
+          "The results are back. Because his cortisol did not suppress, a morning ACTH and DHEA-S were drawn on a separate day without dexamethasone. The low ACTH and DHEA-S confirm that the cortisol is being made independently of ACTH. He has no features of overt Cushing syndrome, so the result fits mild autonomous cortisol secretion (MACS).",
+          "His spot urine potassium is 46 mEq/L with a urine creatinine of 110 mg/dL, about 42 mEq of potassium per gram of creatinine. Above about 13 means the kidneys are wasting potassium. An ECG is recorded in the clinic."
+        ],
+        "labs": [
+          {
+            "title": "1 mg overnight dexamethasone suppression test",
+            "values": {
+              "dst-cortisol": 2.9
+            }
+          },
+          {
+            "title": "Morning ACTH and DHEA-S (no dexamethasone)",
+            "values": {
+              "acth": 6,
+              "dheas": 30
+            }
+          },
+          {
+            "title": "Aldosterone and renin (morning, seated)",
+            "values": {
+              "aldo": 2,
+              "renin": 0.2
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 144,
+              "k": 3.1,
+              "cl": 102,
+              "hco3": 31,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 128,
+              "ca": 9.4
+            },
+            "calc": ["ag"]
+          },
+          {
+            "title": "Spot urine",
+            "values": {
+              "u-k": 46,
+              "u-cr": 110
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 72. Normal axis. Flattened T waves with small U waves in V2-V4. PR and QRS normal; QTc 436 ms."
+          }
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "q3-adrenal-zones",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hypothalamic-pituitary-adrenal-axis",
+      "ask": "His DHEA-S is low. Which of the following best explains this finding?",
+      "options": [
+        {
+          "text": "Adenoma cortisol suppresses ACTH, which drives the zona reticularis",
+          "correct": true,
+          "why": "The adenoma makes cortisol without ACTH, and that cortisol feeds back on the pituitary, so ACTH falls (his is 6 pg/mL). The zona fasciculata (cortisol) and zona reticularis (androgens such as DHEA-S) of both glands depend on ACTH, so the normal tissue makes less DHEA-S and slowly shrinks. The zona glomerulosa (aldosterone) runs on angiotensin II and potassium instead. The medulla makes catecholamines. A low DHEA-S for age supports true ACTH-independent cortisol secretion."
+        },
+        {
+          "text": "The adenoma has destroyed the zona reticularis of the right gland",
+          "why": "A 2.4-cm nodule in one gland cannot remove the androgen output of both glands, and the left gland is normal. The low level reflects a hormonal signal (low ACTH), not loss of tissue."
+        },
+        {
+          "text": "Dexamethasone from the overnight test is still suppressing the gland",
+          "why": "The ACTH and DHEA-S were drawn on a separate morning, without dexamethasone. A single 1 mg dose would not keep DHEA-S, which has a long half-life, low days later."
+        },
+        {
+          "text": "Low aldosterone has removed the stimulus for androgen production",
+          "why": "Aldosterone does not drive adrenal androgen production; ACTH does. The renin-angiotensin system controls the zona glomerulosa only."
+        },
+        {
+          "text": "The adenoma uses circulating DHEA-S to make its cortisol",
+          "why": "Cortisol is made from cholesterol through pregnenolone and progesterone, ending with 21- and 11-beta-hydroxylation. Androgens like DHEA-S branch off this pathway and are not turned back into cortisol."
+        }
+      ],
+      "keyPoint": "Zona glomerulosa makes aldosterone (controlled by angiotensin II and potassium); zona fasciculata makes cortisol and zona reticularis makes androgens such as DHEA-S (both controlled by ACTH). Autonomous adrenal cortisol suppresses ACTH, so DHEA-S falls.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 1",
+        "text": [
+          "You go over his low potassium with him. He takes no diuretics, laxatives or prescription drugs other than amlodipine and metformin, and has had no vomiting or diarrhea.",
+          "You ask about his diet and daily habits. He drinks 2 cups of coffee a day and 1 or 2 beers on weekends, and adds little salt to his food. He takes no supplements or herbal teas. Since quitting smoking 2 years ago he has chewed sugar-free gum and candy to keep his hands busy at the workbench, mostly strong black licorice from an imported-candy shop, about 150 g a day. He walks his dog most evenings."
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "q4-low-renin-low-aldo",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "apparent-mineralocorticoid-excess",
+      "ask": "Which of the following is the most likely cause of his low potassium with low renin and low aldosterone?",
+      "options": [
+        {
+          "text": "Aldosterone secretion by the adrenal adenoma",
+          "why": "Primary aldosteronism gives high aldosterone with suppressed renin (a high aldosterone/renin ratio). His aldosterone is low. Low potassium can lower aldosterone somewhat, which is why potassium is corrected before testing, but not to 2 ng/dL. And once he was off licorice with a normal potassium, his aldosterone and renin were normal."
+        },
+        {
+          "text": "Cortisol from the adenoma overwhelming renal enzymes",
+          "why": "Cortisol can act on the mineralocorticoid receptor when there is so much of it that the kidney cannot inactivate it all, as with ectopic ACTH from a lung cancer. MACS involves only a small excess of cortisol, far too little to cause this."
+        },
+        {
+          "text": "Liddle syndrome",
+          "why": "Liddle syndrome (a gain-of-function mutation in the collecting duct sodium channel) also gives low renin and low aldosterone, but it is inherited and usually causes hypertension from childhood or early adulthood, often with a family history. His blood pressure was normal 3 years ago."
+        },
+        {
+          "text": "Renovascular hypertension",
+          "why": "A narrowed renal artery makes the kidney release more renin, so both renin and aldosterone are high (secondary aldosteronism). His are both low."
+        },
+        {
+          "text": "Glycyrrhizin in black licorice",
+          "correct": true,
+          "why": "Hypertension, low potassium with renal potassium wasting and a metabolic alkalosis (bicarbonate 31) mean the mineralocorticoid receptor is being switched on. Low renin and low aldosterone mean the stimulus is not aldosterone. The timing points to the licorice: he started eating it 2 years ago, and his hypertension began 18 months ago. Daily licorice in these amounts is a well-known cause of apparent mineralocorticoid excess; licorice tea, herbal remedies and some chewing tobacco can do the same."
+        }
+      ],
+      "keyPoint": "Hypertension and low potassium with low renin and low aldosterone means a mineralocorticoid effect that is not aldosterone: licorice, Liddle syndrome, inherited apparent mineralocorticoid excess, very high cortisol, or other mineralocorticoids. Primary aldosteronism is high aldosterone with low renin; renovascular disease is high both.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 1",
+        "text": [
+          "He agrees to stop the licorice completely and to check food labels and herbal products for licorice root. He takes potassium chloride 20 mEq daily for 2 weeks. Repeat electrolytes, aldosterone and renin are planned after 6 weeks without licorice, because its effect can take weeks to wear off.",
+          "Dr. Hale asks you to explain to him how a candy can raise his blood pressure."
+        ]
+      }
+    },
+    {
+      "id": "q5-licorice-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "apparent-mineralocorticoid-excess",
+      "ask": "Which of the following best describes how the active compound in licorice produces his findings?",
+      "options": [
+        {
+          "text": "It stimulates aldosterone synthase in the zona glomerulosa",
+          "why": "Stimulating aldosterone production would raise aldosterone. His aldosterone is low, because the expanded blood volume has switched off renin."
+        },
+        {
+          "text": "It opens collecting duct sodium channels directly",
+          "why": "Sodium channels that stay open without any hormone signal describe Liddle syndrome. Licorice works through the mineralocorticoid receptor, so a receptor blocker such as spironolactone reverses its effect, while in Liddle syndrome it does not."
+        },
+        {
+          "text": "It blocks the enzyme that inactivates cortisol in the kidney",
+          "correct": true,
+          "why": "The mineralocorticoid receptor binds cortisol as tightly as aldosterone, and cortisol circulates at about 100-1000 times the concentration. In collecting duct principal cells, 11-beta-hydroxysteroid dehydrogenase type 2 (11-beta-HSD2) turns cortisol into inactive cortisone, which keeps the receptor for aldosterone. Glycyrrhetinic acid from licorice blocks this enzyme. Cortisol then activates the receptor: more sodium channels and sodium-potassium pumps, so sodium and water are kept (hypertension, low renin and aldosterone) while potassium and hydrogen ions are lost (low potassium, metabolic alkalosis). Inherited loss of the same enzyme causes the childhood form of the disease."
+        },
+        {
+          "text": "It inhibits 11-beta-hydroxylase in the adrenal cortex",
+          "why": "11-beta-hydroxylase deficiency is a form of congenital adrenal hyperplasia: cortisol synthesis is blocked, and the precursor 11-deoxycorticosterone builds up and acts as a mineralocorticoid, with virilization from extra androgens. Licorice acts on a kidney enzyme that breaks cortisol down, not on adrenal steroid synthesis."
+        },
+        {
+          "text": "It inhibits the sodium-chloride cotransporter in the distal tubule",
+          "why": "This is how thiazides work. Thiazides cause low potassium and alkalosis too, but they lower blood volume and raise renin and aldosterone, the opposite of his pattern."
+        }
+      ],
+      "keyPoint": "11-beta-HSD2 in the collecting duct converts cortisol to inactive cortisone, protecting the mineralocorticoid receptor. Licorice (glycyrrhetinic acid) blocks it, so cortisol acts like aldosterone: hypertension, low potassium, metabolic alkalosis, low renin and low aldosterone.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 7",
+        "text": [
+          "He has eaten no licorice for 6 weeks and stopped the potassium supplement 4 weeks ago. He feels well and is still taking amlodipine and metformin.",
+          "His aldosterone and renin are now normal, which makes primary aldosteronism very unlikely. A repeat 1 mg dexamethasone test, now off licorice, again shows a non-suppressed cortisol, confirming MACS. To look for conditions linked to cortisol excess, an A1c, a lipid panel and a bone density scan were done. He takes no statin."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "128/80"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 4.3,
+              "cl": 104,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 0.9,
+              "glu": 118,
+              "ca": 9.4
+            },
+            "calc": ["ag"]
+          },
+          {
+            "title": "Aldosterone and renin (morning, seated)",
+            "values": {
+              "aldo": 9,
+              "renin": 1.3
+            }
+          },
+          {
+            "title": "1 mg overnight dexamethasone suppression test (off licorice)",
+            "values": {
+              "dst-cortisol": 2.7
+            }
+          },
+          {
+            "title": "A1c and lipid panel",
+            "values": {
+              "a1c": 6.7,
+              "chol": 201,
+              "ldl": 121,
+              "hdl": 41,
+              "tg": 196
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "dexa",
+            "result": "Lumbar spine T-score -1.7, femoral neck T-score -1.3: low bone mass (osteopenia). Vertebral fracture assessment shows no vertebral fractures."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-macs-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "adrenal-adenoma",
+      "ask": "Which of the following is the most appropriate management of his adrenal adenoma with mild autonomous cortisol secretion?",
+      "options": [
+        {
+          "text": "Repeat adrenal CT at 6 and 12 months to check for growth",
+          "why": "Older advice repeated imaging for 1-2 years. Under the 2023 guidance, a homogeneous mass under 4 cm at 10 HU or less is so reliably benign that no follow-up imaging is needed; repeat scans add radiation and cost without benefit."
+        },
+        {
+          "text": "Manage linked conditions, review yearly, no repeat imaging",
+          "correct": true,
+          "why": "MACS (cortisol above 1.8 ug/dL after 1 mg dexamethasone, without Cushing features) is linked to hypertension, type 2 diabetes, high lipids, osteoporosis with vertebral fractures and cardiovascular events. First-line care is to treat each of these to usual targets: a statin (he has diabetes and is over 40), blood pressure under 130/80, glucose control, and calcium, vitamin D and exercise for his low bone mass. He is reviewed yearly for new or worsening conditions. Adrenalectomy is considered case by case when such conditions are significant or hard to control. His benign-looking mass needs no repeat imaging."
+        },
+        {
+          "text": "Laparoscopic right adrenalectomy at the next available date",
+          "why": "Surgery cures overt Cushing syndrome and may be considered in MACS when linked conditions are severe, worsening or hard to treat. His blood pressure (now that he has stopped licorice) and his diabetes are well controlled and he has no fractures, so the risks of surgery and of adrenal insufficiency afterward are not yet justified."
+        },
+        {
+          "text": "Mifepristone to block cortisol at the glucocorticoid receptor",
+          "why": "Mifepristone is used for overt Cushing syndrome with diabetes when surgery is not possible. It raises cortisol further, which can cause low potassium and hypertension through the mineralocorticoid receptor, and it cannot be monitored with cortisol levels. It has no role in mild cortisol excess."
+        },
+        {
+          "text": "CT-guided biopsy of the mass to exclude carcinoma",
+          "harmful": true,
+          "why": "Biopsy cannot tell an adenoma from a carcinoma reliably, adds bleeding and other risks, and can set off a hypertensive crisis if the mass is a pheochromocytoma. It is reserved for rare cases, such as a suspected metastasis in a patient with known cancer, after pheochromocytoma has been excluded. His CT already shows a benign adenoma."
+        }
+      ],
+      "keyPoint": "MACS: screen for and treat hypertension, diabetes, lipids and bone loss, review yearly, and consider adrenalectomy case by case. A homogeneous incidentaloma under 4 cm at 10 HU or less needs no repeat imaging.",
+      "reveal": {
+        "time": "1 year later",
+        "at": "Month 13",
+        "text": [
+          "At his yearly review he is taking atorvastatin, metformin and amlodipine, walks every evening and takes vitamin D with enough dietary calcium. He has not gone back to licorice and now keeps sugar-free gum on the workbench.",
+          "His blood pressure, A1c and LDL are at target, and he has had no fractures. No adrenal imaging was repeated. The plan is to keep reviewing his cortisol-linked conditions each year and to reconsider surgery only if they worsen despite treatment."
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "126/78"
+        },
+        "labs": [
+          {
+            "title": "Yearly review",
+            "values": {
+              "k": 4.4,
+              "a1c": 6.6,
+              "ldl": 62
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Ostrowski to Dr. Hale: a 57-year-old picture framer whose CT for a kidney stone found a benign-looking right adrenal adenoma that makes a small amount of cortisol on its own, and whose low potassium and hypertension came from eating black licorice every day.",
+    "questions": [
+      {
+        "id": "p1-pheo-preparation",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "pheochromocytoma",
+        "lead": "Not every incidentaloma is this quiet. Picture a different patient.",
+        "ask": "A 44-year-old woman has a 4.3-cm left adrenal mass found on CT after a car crash. It is uneven in texture, with an unenhanced attenuation of 38 HU. She has had episodes of pounding headache and sweating, and her blood pressure is 162/100 mm Hg. Plasma normetanephrine is 6 times the upper limit of normal. Laparoscopic adrenalectomy is planned. Which of the following is the most appropriate preparation for surgery?",
+        "options": [
+          {
+            "text": "Start propranolol now, then add an alpha-blocker",
+            "harmful": true,
+            "why": "Blocking beta-2 receptors first removes their vasodilating effect, leaving norepinephrine to act on alpha receptors unopposed. Blood pressure can surge into a hypertensive crisis. A beta-blocker is added only after alpha-blockade is established, and only for a fast heart rate."
+          },
+          {
+            "text": "Operate tomorrow without any drug preparation",
+            "harmful": true,
+            "why": "Handling the tumor releases large amounts of catecholamines. Without preparation she risks severe hypertension and arrhythmias during surgery, then profound hypotension once the tumor is out and her constricted, volume-depleted circulation relaxes."
+          },
+          {
+            "text": "Alpha-blocker for 1-2 weeks with high salt intake",
+            "correct": true,
+            "why": "An alpha-blocker (phenoxybenzamine, or a selective one such as doxazosin) for 7-14 days controls blood pressure and lets the shrunken blood volume expand, helped by a high-salt diet and plenty of fluid. A beta-blocker is added afterward if the heart races, and a calcium channel blocker if more control is needed. She should also be offered genetic testing, since many pheochromocytomas are inherited."
+          },
+          {
+            "text": "Biopsy the mass to confirm the diagnosis first",
+            "harmful": true,
+            "why": "The diagnosis is already made by the high normetanephrine and the imaging. A needle in a pheochromocytoma can trigger a catecholamine surge and bleeding, so biopsy is avoided."
+          },
+          {
+            "text": "Start hydrochlorothiazide to lower her blood pressure",
+            "why": "A diuretic shrinks blood volume further, which is already low from constant vasoconstriction, and worsens hypotension after the tumor is removed. It also does nothing to block the catecholamine surges during surgery."
+          }
+        ],
+        "keyPoint": "Before pheochromocytoma surgery: alpha-blockade for 1-2 weeks with high salt and fluid intake, then a beta-blocker only if needed. Never start a beta-blocker first."
+      },
+      {
+        "id": "p2-eplerenone",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "potassium-sparing-diuretics",
+        "lead": "Now the aldosterone side of the story.",
+        "ask": "Suppose his aldosterone had been high with suppressed renin, and testing had shown aldosterone excess from both adrenal glands. He is treated with spironolactone, and 5 months later he has tender breast enlargement and lower libido. He is switched to eplerenone. Which of the following best explains why eplerenone is less likely to cause these effects?",
+        "options": [
+          {
+            "text": "It blocks the collecting duct sodium channel instead",
+            "why": "Blocking the sodium channel directly is how amiloride and triamterene work. Eplerenone, like spironolactone, blocks the mineralocorticoid receptor."
+          },
+          {
+            "text": "It inhibits aldosterone synthase in the adrenal cortex",
+            "why": "Eplerenone does not lower aldosterone production; it blocks aldosterone at its receptor. Aldosterone levels actually rise a little during treatment."
+          },
+          {
+            "text": "It acts in the thick ascending limb, not the collecting duct",
+            "why": "The thick ascending limb is where loop diuretics act. Eplerenone works on mineralocorticoid receptors in the collecting duct principal cells."
+          },
+          {
+            "text": "It does not raise the serum potassium",
+            "why": "Eplerenone can cause high potassium just as spironolactone can, especially with kidney disease or ACE inhibitors, so potassium is still monitored. This has nothing to do with breast enlargement."
+          },
+          {
+            "text": "It binds androgen and progesterone receptors much less",
+            "correct": true,
+            "why": "Spironolactone is a steroid that also blocks androgen receptors and acts on progesterone receptors, which causes gynecomastia, lower libido and erectile problems in men and irregular periods in women. Eplerenone is far more selective for the mineralocorticoid receptor, so these effects are rare. It is less potent, so higher or twice-daily doses may be needed."
+          }
+        ],
+        "keyPoint": "Spironolactone and eplerenone block the mineralocorticoid receptor; spironolactone also blocks androgen receptors (gynecomastia), while eplerenone is selective. Both can cause high potassium."
+      },
+      {
+        "id": "p3-post-adrenalectomy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "adrenal-insufficiency",
+        "lead": "One more. Suppose things had gone differently with his cortisol.",
+        "ask": "Suppose Mr. Ostrowski's blood pressure and diabetes had become hard to control despite treatment, and he chose laparoscopic right adrenalectomy. Which of the following is the most appropriate glucocorticoid plan around the operation?",
+        "options": [
+          {
+            "text": "Stress-dose hydrocortisone, then a monitored taper",
+            "correct": true,
+            "why": "Years of autonomous cortisol have suppressed his ACTH (6 pg/mL) and with it the cortisol-making zone of the left gland. Once the adenoma is removed, his cortisol can fall sharply, causing adrenal insufficiency or crisis. He gets stress-dose hydrocortisone during surgery, then replacement doses that are tapered as the left gland recovers, checked with a morning cortisol (before the dose) or a cosyntropin test. Recovery takes weeks to many months. Another option is to check cortisol the morning after surgery and start hydrocortisone if it is low."
+          },
+          {
+            "text": "No glucocorticoids, since he never had overt Cushing syndrome",
+            "harmful": true,
+            "why": "Even mild autonomous cortisol secretion can suppress the other adrenal gland enough to cause adrenal insufficiency after surgery. His low ACTH and DHEA-S show that suppression is present."
+          },
+          {
+            "text": "Fludrocortisone alone, to replace lost aldosterone",
+            "why": "The zona glomerulosa of the left gland is controlled by angiotensin II and potassium, not ACTH, so it was never suppressed and aldosterone production continues. The missing hormone after surgery is cortisol."
+          },
+          {
+            "text": "Lifelong high-dose prednisone starting after surgery",
+            "why": "The left adrenal usually recovers, so replacement is temporary and at physiological doses. High doses for life would bring back the problems surgery was meant to fix: hypertension, diabetes and bone loss."
+          },
+          {
+            "text": "A single dose of dexamethasone the night before surgery",
+            "why": "One dose before the operation does not cover the days and months after surgery, when the suppressed left gland cannot yet make enough cortisol."
+          }
+        ],
+        "keyPoint": "After removing a cortisol-secreting adenoma, even with mild excess, the other adrenal is suppressed: give perioperative glucocorticoids and taper them as the gland recovers. Mineralocorticoid replacement is not needed."
+      }
+    ]
+  }
+}
