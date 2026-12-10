@@ -1,0 +1,797 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-aml-01",
+  "status": "draft",
+  "title": "Acute myeloid leukemia with leukostasis and tumor lysis during induction",
+  "rotation": "im",
+  "guideline": "NCCN Clinical Practice Guidelines in Oncology: Acute Myeloid Leukemia (2025), with ELN 2022 risk classification; Cairo-Bishop definition of tumor lysis syndrome",
+  "topics": [
+    {
+      "topicId": "acute-myeloid-leukemia",
+      "name": "AML: marrow failure, gum and skin infiltration (monocytic), smear, marrow with 20% or more blasts, flow cytometry, genetic risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-myeloid-leukemia",
+      "name": "Auer rods: fused primary granules with myeloperoxidase",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-myeloid-leukemia",
+      "name": "Hyperleukocytosis with leukostasis: urgent cytoreduction, avoid red cell transfusion",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-myeloid-leukemia",
+      "name": "Induction with 7+3 (cytarabine + daunorubicin) chosen by fitness and FLT3 status",
+      "level": "step2"
+    },
+    {
+      "topicId": "hydroxyurea",
+      "name": "Hydroxyurea for rapid cytoreduction",
+      "level": "step2"
+    },
+    {
+      "topicId": "tumor-lysis-syndrome",
+      "name": "TLS: risk groups, rasburicase prophylaxis, Cairo-Bishop criteria, no urine alkalinization, no calcium for asymptomatic hypocalcemia",
+      "level": "step2"
+    },
+    {
+      "topicId": "tumor-lysis-syndrome",
+      "name": "Hyperphosphatemia lowers calcium through calcium phosphate precipitation",
+      "level": "step1"
+    },
+    {
+      "topicId": "allopurinol",
+      "name": "Allopurinol and febuxostat (xanthine oxidase) vs rasburicase (urate oxidase)",
+      "level": "step1"
+    },
+    {
+      "topicId": "chronic-myeloid-leukemia",
+      "name": "CML, ALL, MDS and leukemoid reaction as lookalikes",
+      "level": "step1"
+    },
+    {
+      "topicId": "leukemoid-reaction",
+      "name": "Leukemoid reaction: mature cells, reactive cause",
+      "level": "step1"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "Acute promyelocytic leukemia with DIC: start tretinoin on suspicion, replace platelets and fibrinogen",
+      "level": "step2"
+    },
+    {
+      "topicId": "retinoids",
+      "name": "Differentiation syndrome with tretinoin and arsenic trioxide: dexamethasone",
+      "level": "step2"
+    },
+    {
+      "topicId": "cytotoxic-chemotherapy",
+      "name": "Cytarabine (pyrimidine analog, S phase) vs other antimetabolites",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Arjun Bhattacharya",
+    "age": 52,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My dentist sent me to my doctor, and my doctor sent me straight here. I thought I was just working too hard.",
+    "afterEncounter": "My gums look almost normal again. I keep asking when I can go back to climbing elevator shafts."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 52-year-old elevator mechanic is seen in the emergency department because a blood count drawn by his primary care doctor yesterday was abnormal. For 3 weeks he has felt worn out, and he now has to stop and rest halfway up the ladders inside the elevator shafts he services. He has found bruises on his shins and forearms that he cannot explain. At a routine cleaning 4 days ago his dentist noticed that his gums had swollen over the bottoms of his teeth and bled easily, and asked him to see his doctor.",
+      "He has had night sweats on a few nights but no weight loss. He takes no medications, has never had chemotherapy or radiation, does not smoke and drinks rarely."
+    ],
+    "exam": {
+      "general": "Tired-looking and pale.",
+      "heent": "Gums are swollen, spongy and purplish, covering the lower third of several teeth, and ooze blood when touched. No oral ulcers.",
+      "cardio": "Tachycardic, regular rhythm. Soft systolic flow murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Spleen tip felt 2 cm below the left costal margin.",
+      "skin": "Scattered petechiae on both lower legs. Several bruises of different ages on the forearms and shins. Two firm, painless, violet-red papules on the front of the chest.",
+      "lymph": "No enlarged lymph nodes.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 37.6,
+      "hr": 104,
+      "bp": "128/76",
+      "rr": 18,
+      "spo2": 97,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Complete blood count (clinic, yesterday)",
+        "values": {
+          "wbc": 96.4,
+          "hgb": 7.9,
+          "hct": 23.8,
+          "mcv": 94,
+          "plt": 24
+        }
+      }
+    ],
+    "findings": [
+      "pallor",
+      "gingival-hypertrophy",
+      "petechiae",
+      "ecchymoses",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-smear",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-myeloid-leukemia",
+      "ask": "Which of the following is the most appropriate initial test to evaluate his blood count abnormalities?",
+      "options": [
+        {
+          "text": "Leukocyte alkaline phosphatase score",
+          "why": "An older test that separates a leukemoid reaction (high score) from chronic myeloid leukemia (low score). It cannot show whether blasts are present, which is the first question when a very high white count comes with anemia and low platelets."
+        },
+        {
+          "text": "BCR-ABL1 testing of the peripheral blood",
+          "why": "This confirms chronic myeloid leukemia, but sending it first assumes the answer. The smear shows in minutes whether this is a mature-cell process like CML or a blast process like acute leukemia, and that decides which genetic tests follow."
+        },
+        {
+          "text": "Peripheral blood smear review",
+          "correct": true,
+          "why": "A white count near 100,000/uL with anemia and thrombocytopenia suggests a leukemia. The smear is fast, cheap and tells you which kind: blasts point to acute leukemia, a full range of maturing granulocytes with basophils points to CML, and small mature lymphocytes with smudge cells point to CLL. Bone marrow and flow cytometry come next to confirm and classify it."
+        },
+        {
+          "text": "Bone marrow aspirate and biopsy",
+          "why": "The marrow is needed to confirm and classify the leukemia, so it is coming soon. It is not the first test: the smear can be read within the hour and shows whether the problem is blasts, which sets the urgency and guides which marrow studies to send."
+        },
+        {
+          "text": "CT of the chest, abdomen and pelvis",
+          "why": "Imaging helps stage lymphomas and solid tumors. It does not diagnose a leukemia, and his only organ finding is a mildly enlarged spleen."
+        }
+      ],
+      "keyPoint": "A very high or very low white count with other cytopenias: look at the peripheral smear first. Blasts mean acute leukemia until proven otherwise; the marrow then confirms and classifies it.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The hematology technologist calls about the smear. The rest of the first results are back."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 101.2,
+              "hgb": 7.8,
+              "hct": 23.5,
+              "mcv": 94,
+              "plt": 22,
+              "neut": 6,
+              "lymph": 8,
+              "mono": 14,
+              "smear": "About 70% of white cells are blasts: large cells with fine, open chromatin, one or two nucleoli and a moderate amount of gray-blue cytoplasm. Many have folded or kidney-shaped nuclei. A few blasts contain thin, pink-red, needle-shaped inclusions. Very few mature neutrophils. No increase in myelocytes and no basophilia. Red cells normocytic, no schistocytes. Platelets markedly decreased."
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 137,
+              "k": 4.6,
+              "cl": 103,
+              "hco3": 23,
+              "bun": 22,
+              "cr": 1.2,
+              "glu": 104,
+              "ca": 9,
+              "alb": 3.8,
+              "phos": 4.3,
+              "uric": 9.1,
+              "ldh": 1340
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 14.1,
+              "inr": 1.2,
+              "ptt": 32,
+              "fibrinogen": 240,
+              "ddimer": 1450
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-myeloid-leukemia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Chronic myeloid leukemia in chronic phase",
+          "why": "CML fills the blood with granulocytes at every stage of maturation, often with basophilia, and blasts stay under 10% in chronic phase. His blood is about 70% blasts with very few maturing cells."
+        },
+        {
+          "text": "Leukemoid reaction",
+          "why": "A leukemoid reaction is a reactive rise in mature neutrophils and bands (from infection, steroids or a tumor) with a high leukocyte alkaline phosphatase score. It does not produce sheets of blasts, Auer rods or a falling platelet count."
+        },
+        {
+          "text": "Acute lymphoblastic leukemia",
+          "why": "ALL is mostly a disease of children. Lymphoblasts are smaller, with scant cytoplasm, never contain Auer rods and are TdT positive. Gum and skin infiltration point to a monocytic myeloid leukemia instead."
+        },
+        {
+          "text": "Acute myeloid leukemia",
+          "correct": true,
+          "why": "Marrow failure (fatigue from anemia, bruising and petechiae from thrombocytopenia), a high count made mostly of large blasts, and Auer rods, which are found only in myeloid blasts. Swollen gums and violet skin papules are leukemic infiltrates typical of AML with monocytic differentiation, which also explains the folded nuclei. The high uric acid and LDH reflect fast cell turnover. The diagnosis is confirmed when blasts make up at least 20% of marrow or blood cells (lower with certain defining genetic changes)."
+        },
+        {
+          "text": "Myelodysplastic syndrome",
+          "why": "MDS causes cytopenias with abnormal-looking cells, but blasts stay under 20%. It is a risk factor for AML, along with prior chemotherapy (alkylating agents, topoisomerase II inhibitors), radiation, benzene and Down syndrome. With 70% blasts this is already acute leukemia."
+        }
+      ],
+      "keyPoint": "AML: anemia, infection and bleeding from marrow failure, with 20% or more myeloblasts. Auer rods prove myeloid lineage. Gum hypertrophy and leukemia cutis suggest monocytic differentiation.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "He was admitted to the hematology service. A bone marrow aspirate and biopsy were done at the bedside, and IV fluids are running at 150 mL per hour. A G6PD activity level has been sent because his tumor lysis risk is high and rasburicase may be needed.",
+          "The pathologist calls with the early results."
+        ],
+        "tests": [
+          {
+            "id": "bone-marrow",
+            "result": "Hypercellular marrow (about 95%), replaced by blasts and promonocytes making up 78% of cells. Normal blood-forming cells markedly reduced. Myeloperoxidase positive in a subset of blasts; nonspecific esterase strongly positive in most. Flow cytometry: CD33, CD13, CD117 and HLA-DR positive; CD14, CD64 and CD11b positive on a large subset; CD34 negative; TdT, CD19 and CD3 negative. Interpretation: acute myeloid leukemia with monocytic differentiation (acute myelomonocytic leukemia). Karyotype and mutation testing (NPM1, FLT3, others) pending."
+          },
+          {
+            "id": "bone-marrow",
+            "name": "Rapid FISH for PML::RARA, t(15;17) (bone marrow)",
+            "result": "Negative. No PML::RARA fusion detected."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "gingival-hypertrophy",
+          "petechiae",
+          "ecchymoses",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-auer-rods",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "acute-myeloid-leukemia",
+      "ask": "The pathologist points out the thin, pink-red, needle-shaped inclusions in several blasts. Which of the following best describes what these structures are made of?",
+      "options": [
+        {
+          "text": "Remnants of rough endoplasmic reticulum",
+          "why": "These are Döhle bodies: pale blue patches in the cytoplasm of mature neutrophils during infection or inflammation. They are not found in blasts and are not rod-shaped."
+        },
+        {
+          "text": "Fused primary granules containing myeloperoxidase",
+          "correct": true,
+          "why": "Auer rods form when abnormal azurophilic (primary) granules fuse into crystal-like rods. Because they contain myeloperoxidase, they stain with the MPO stain and prove the blasts are myeloid. They are most plentiful in acute promyelocytic leukemia, where some cells carry bundles of them."
+        },
+        {
+          "text": "Precipitated denatured hemoglobin",
+          "why": "These are Heinz bodies, found inside red cells under oxidant stress, as in G6PD deficiency. They need a special supravital stain and are not seen in white cells."
+        },
+        {
+          "text": "Aggregates of ribosomal RNA",
+          "why": "Ribosome clumps in red cells give basophilic stippling, seen in lead poisoning and thalassemia. They look like fine blue dots, not rods, and are not in blasts."
+        },
+        {
+          "text": "Fragments of nuclear DNA",
+          "why": "These are Howell-Jolly bodies: small round dots inside red cells of people without a working spleen. They are not found in white cell cytoplasm."
+        }
+      ],
+      "keyPoint": "Auer rods are fused primary granules full of myeloperoxidase. They mean myeloid blasts (AML), never ALL, and are most abundant in acute promyelocytic leukemia.",
+      "reveal": {
+        "time": "That evening",
+        "at": "Day 2 PM",
+        "text": [
+          "His nurse calls you. Over the past 2 hours he has become confused and short of breath and says his vision is blurry. His oxygen saturation was 88% on room air, and oxygen has been started. The blood bank has 2 units of red cells cross-matched because his hemoglobin is now 7.3, and the night resident asks whether to hang them.",
+          "A CT of the head was done first because of his low platelets. Induction chemotherapy cannot start tonight: it is planned for the next few days, once his echocardiogram, central line and FLT3 result are done."
+        ],
+        "vitals": {
+          "temp": 37.5,
+          "hr": 116,
+          "bp": "136/82",
+          "rr": 26,
+          "spo2": 93,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "pulm": "Fine crackles at both bases.",
+          "neuro": "Drowsy, oriented to person only. Moves all limbs equally. No neck stiffness."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 152,
+              "hgb": 7.3,
+              "hct": 22,
+              "plt": 18
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 4.9,
+              "cr": 1.3,
+              "phos": 4.4,
+              "uric": 9.8,
+              "g6pd": "Normal"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-head",
+            "result": "No hemorrhage, mass or swelling."
+          },
+          {
+            "id": "cxr",
+            "result": "Diffuse, hazy interstitial opacities in both lungs. No focal consolidation, effusion or pneumothorax. Normal heart size."
+          },
+          {
+            "id": "fundoscopy",
+            "result": "Both eyes: dilated, tortuous retinal veins with scattered flame-shaped hemorrhages. No papilledema."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "gingival-hypertrophy",
+          "petechiae",
+          "ecchymoses",
+          "drowsy",
+          "nasal-cannula",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-leukostasis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-myeloid-leukemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of red cells to bring the hemoglobin above 10 g/dL",
+          "why": "Red cells add to blood viscosity, which is already dangerously high from the packed blasts, and can make leukostasis worse. Until the count comes down, red cells are given only for clear need and kept to a low target. Platelets, which add little viscosity, can be given to keep the count above about 20,000-30,000/uL.",
+          "harmful": true
+        },
+        {
+          "text": "Start broad-spectrum antibiotics and repeat the chest X-ray tomorrow",
+          "why": "Infection is always a concern in leukemia, but his confusion, hypoxemia, diffuse lung opacities and retinal hemorrhages with a blast count of 152,000 fit leukostasis. Antibiotics do not lower the count, and waiting a day risks stroke or respiratory failure."
+        },
+        {
+          "text": "Start a heparin infusion for a suspected pulmonary embolism",
+          "why": "Nothing points to an embolism, and the lung picture is diffuse. Full anticoagulation with a platelet count of 18,000 risks major bleeding, including in the brain.",
+          "harmful": true
+        },
+        {
+          "text": "Hold treatment until the genetic results guide the regimen",
+          "why": "Mutation results (such as FLT3) shape the induction regimen, but symptomatic leukostasis cannot wait days. The count must start coming down now.",
+          "harmful": true
+        },
+        {
+          "text": "Begin hydroxyurea for urgent cytoreduction",
+          "correct": true,
+          "why": "Blasts are large and stiff; at very high counts they plug small vessels in the brain, lungs and retina. Symptoms plus a high blast count make leukostasis an emergency. Hydroxyurea (a ribonucleotide reductase inhibitor) lowers the count within a day or two while the workup for induction is finished, and induction chemotherapy itself is the most effective cytoreduction once it can start. Leukapheresis is used in some centers but has no proven survival benefit and is avoided in acute promyelocytic leukemia. A count over 100,000/uL also puts him at high risk of tumor lysis, so fluids and rasburicase start now."
+        }
+      ],
+      "keyPoint": "Hyperleukocytosis with symptoms (confusion, hypoxemia, retinal hemorrhages) is leukostasis: cytoreduce at once with hydroxyurea and early induction, protect against tumor lysis, and avoid liberal red cell transfusion.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "He was moved to the intermediate care unit and started on hydroxyurea 2 g every 12 hours. He received a platelet transfusion and, because his G6PD activity was normal, one dose of IV rasburicase. A central venous catheter was placed in the right internal jugular vein. His thinking cleared within 24 hours and he is now on room air.",
+          "His rapid NPM1 and FLT3 results are back (the karyotype and full gene panel will follow), and the echocardiogram ordered before anthracycline chemotherapy has been read. He asks what the treatment will involve and says he has no other medical problems."
+        ],
+        "vitals": {
+          "temp": 37.1,
+          "hr": 92,
+          "bp": "126/78",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "exam": {
+          "pulm": "Clear on both sides.",
+          "neuro": "Alert and oriented. No focal deficits."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 48.6,
+              "hgb": 7.9,
+              "hct": 23.7,
+              "plt": 31
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 4.4,
+              "cr": 1,
+              "ca": 8.8,
+              "phos": 4,
+              "uric": 1.9,
+              "ldh": 1120
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bone-marrow",
+            "name": "Rapid NPM1 and FLT3 PCR (bone marrow)",
+            "result": "NPM1 mutation detected. FLT3-ITD and FLT3-TKD not detected."
+          },
+          {
+            "id": "tte",
+            "result": "Normal left and right ventricular size and function. Ejection fraction about 60%. No significant valve disease. No pericardial effusion."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "gingival-hypertrophy",
+          "petechiae",
+          "ecchymoses",
+          "central-line-right",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-induction",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-myeloid-leukemia",
+      "ask": "Which of the following is the most appropriate induction treatment for this patient?",
+      "options": [
+        {
+          "text": "Cytarabine for 7 days with daunorubicin for 3 days",
+          "correct": true,
+          "why": "A fit 52-year-old with NPM1-mutated, FLT3-negative AML gets intensive induction with \"7+3\": continuous-infusion cytarabine for 7 days and an anthracycline (daunorubicin or idarubicin) on the first 3 days. Anthracyclines damage the heart in a dose-related way, which is why his ejection fraction was checked first. For CD33-positive disease with favorable or intermediate risk, gemtuzumab ozogamicin (an anti-CD33 antibody-drug conjugate) may be added to 7+3. If he reaches remission, consolidation with cycles of higher-dose cytarabine follows; if his karyotype is normal, as is usual with an NPM1 mutation, his risk is favorable and a transplant is not needed in first remission unless leukemia is still detectable."
+        },
+        {
+          "text": "Cytarabine and daunorubicin with added midostaurin",
+          "why": "Midostaurin is a FLT3 inhibitor added to 7+3 only when a FLT3 mutation (ITD or TKD) is present. His FLT3 testing is negative, so it adds side effects without benefit."
+        },
+        {
+          "text": "Tretinoin with arsenic trioxide",
+          "why": "This chemotherapy-free regimen is for acute promyelocytic leukemia, which carries the PML::RARA fusion from t(15;17). His FISH for that fusion was negative and his blasts are monocytic."
+        },
+        {
+          "text": "Imatinib by mouth daily",
+          "why": "Imatinib blocks the BCR-ABL1 tyrosine kinase of CML and Philadelphia-positive ALL. His leukemia does not carry that fusion."
+        },
+        {
+          "text": "Azacitidine with venetoclax",
+          "why": "This lower-intensity regimen is for adults with AML who are 75 or older or are too frail for intensive chemotherapy. A fit 52-year-old with favorable-risk disease has the best chance of cure with intensive induction."
+        }
+      ],
+      "keyPoint": "Fit adult with non-APL AML: intensive \"7+3\" induction (cytarabine 7 days + anthracycline 3 days), with a FLT3 inhibitor only if FLT3 is mutated. Check ejection fraction before anthracyclines. Older or unfit: azacitidine + venetoclax.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "Before induction began, his karyotype came back normal (46,XY) and the full gene panel showed no adverse-risk mutations, placing him in the favorable-risk group (ELN 2022). Induction started yesterday morning: continuous-infusion cytarabine and daunorubicin. A second dose of rasburicase was given that morning, and hydroxyurea was stopped. This afternoon he feels nauseated and has had less urine; over the past 8 hours his output has fallen to about 60 mL per hour while fluids run at 150 mL per hour. He has no cramps, tingling or palpitations. His weight is up 1.5 kg.",
+          "Repeat labs are back."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "132/80",
+          "weight": 79.5
+        },
+        "exam": {
+          "cardio": "Regular rhythm. Jugular venous pressure not raised.",
+          "pulm": "Lungs clear on both sides.",
+          "neuro": "Alert and oriented. No tremor. Chvostek and Trousseau signs negative.",
+          "extremities": "No edema."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 136,
+              "k": 5.8,
+              "cl": 104,
+              "hco3": 19,
+              "bun": 34,
+              "cr": 2,
+              "glu": 118,
+              "ca": 6.9,
+              "alb": 3.7,
+              "ica": 3.9,
+              "phos": 7.9,
+              "uric": 1.4,
+              "ldh": 2100
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.8,
+              "hgb": 7.8,
+              "hct": 23.4,
+              "plt": 24
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 94. QTc 476 ms. T waves normal, not peaked. QRS narrow. No arrhythmia."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "gingival-hypertrophy",
+          "petechiae",
+          "ecchymoses",
+          "central-line-right",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q6-low-calcium",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "tumor-lysis-syndrome",
+      "ask": "His results now meet criteria for tumor lysis syndrome. Which of the following best explains his low serum calcium?",
+      "options": [
+        {
+          "text": "Low parathyroid hormone secretion from magnesium depletion",
+          "why": "Severe hypomagnesemia can block PTH release and cause hypocalcemia, but nothing suggests magnesium loss, and it would not produce this pattern of high phosphate, high potassium and falling calcium within a day of starting chemotherapy."
+        },
+        {
+          "text": "Binding of calcium by citrate in transfused blood products",
+          "why": "Citrate binds ionized calcium during massive or rapid transfusion. He received a single platelet transfusion days ago, and citrate is cleared by the liver within minutes to hours."
+        },
+        {
+          "text": "Precipitation with phosphate released from lysed blasts",
+          "correct": true,
+          "why": "Blasts hold several times more phosphate than normal cells. When chemotherapy kills them in large numbers, phosphate floods the blood faster than the kidneys can excrete it. Phosphate binds calcium, and calcium phosphate is deposited in the kidneys and other tissues, which lowers serum calcium and adds to the kidney injury. Potassium, phosphate and uric acid released from the cells rise; calcium falls."
+        },
+        {
+          "text": "Loss of renal 1-alpha-hydroxylase activity from kidney injury",
+          "why": "Low calcitriol contributes to hypocalcemia in chronic kidney disease over months. It does not explain a fall this fast, within 36 hours of starting chemotherapy."
+        },
+        {
+          "text": "Calcium binding to uric acid crystals in the renal tubules",
+          "why": "Uric acid crystals block tubules in urate nephropathy, but they do not trap calcium. His uric acid is low after rasburicase, so his kidney injury is driven by calcium phosphate, not urate."
+        }
+      ],
+      "keyPoint": "TLS = release of potassium, phosphate and nucleic acids (uric acid) from dying tumor cells; calcium falls because it precipitates with phosphate. Cairo-Bishop laboratory TLS: 2 or more of high uric acid, potassium or phosphate or low calcium within 3 days before to 7 days after therapy; clinical TLS adds kidney injury, arrhythmia or seizure.",
+      "reveal": {
+        "text": [
+          "This is clinical tumor lysis syndrome: high potassium, high phosphate and low calcium, plus a creatinine that has doubled. He has no symptoms of hypocalcemia, his ECG shows no arrhythmia, and his calcium-phosphate product is about 55.",
+          "The overnight resident suggests adding sodium bicarbonate to his fluids to protect his kidneys and giving IV calcium to correct the level. You are asked for the plan."
+        ]
+      }
+    },
+    {
+      "id": "q7-tls-management",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "tumor-lysis-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Add sodium bicarbonate to the IV fluids to keep the urine pH above 7",
+          "why": "Alkaline urine makes uric acid more soluble but makes calcium phosphate less soluble, so it worsens the phosphate crystal injury that is hurting his kidneys now. It can also lower ionized calcium further. Urine alkalinization is no longer recommended in TLS, and his uric acid is already low after rasburicase.",
+          "harmful": true
+        },
+        {
+          "text": "Give IV calcium gluconate until the serum calcium is normal",
+          "why": "With a phosphate of 7.9, extra calcium adds to calcium phosphate deposits in the kidneys and heart. Calcium is given only for symptomatic hypocalcemia (tetany, seizures, arrhythmia), in the smallest dose that relieves symptoms. He has none.",
+          "harmful": true
+        },
+        {
+          "text": "Give oral allopurinol in addition to the rasburicase",
+          "why": "Allopurinol (and febuxostat) block xanthine oxidase and prevent new uric acid from forming, while rasburicase converts existing uric acid into soluble allantoin. His uric acid is already 1.4. Allopurinol is not needed and raises xanthine, which can itself form crystals in the kidney."
+        },
+        {
+          "text": "Continue IV fluids, start a phosphate binder and recheck labs often",
+          "correct": true,
+          "why": "He is not volume overloaded (clear lungs, jugular venous pressure not raised), so generous IV fluids keep the urine flowing and wash out phosphate and potassium. A calcium-free oral phosphate binder (sevelamer or aluminum hydroxide), a low-potassium, low-phosphate diet, a potassium binder if his potassium of 5.8 keeps rising, cardiac monitoring and labs every 4-6 hours complete the plan. Induction continues. A loop diuretic can help if output stays low once he is clearly well filled."
+        },
+        {
+          "text": "Start hemodialysis today through a temporary catheter",
+          "why": "Dialysis is for TLS that does not respond to medical care: oliguria or volume overload that does not improve, potassium that keeps rising or causes ECG changes, symptomatic hypocalcemia, or a very high calcium-phosphate product (above about 70). He meets none of these yet, so dialysis would add risk without benefit now."
+        }
+      ],
+      "keyPoint": "Established TLS: IV fluids, phosphate binder, treat hyperkalemia, frequent labs, rasburicase if uric acid is high. Do not alkalinize the urine and do not give calcium for asymptomatic hypocalcemia. Dialysis for refractory cases.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Day 27",
+        "text": [
+          "Over 3 days his potassium and phosphate came back to normal and his creatinine returned to 1.0 without dialysis. Induction was completed as planned.",
+          "On day 11 he had a fever of 38.6 C with almost no neutrophils. Blood cultures were drawn and IV cefepime was started within the hour; the cultures grew nothing and the fever settled in 2 days. A marrow on day 14 was empty of blasts. His counts have now recovered, and a repeat marrow shows complete remission. His gums are back to normal and the skin papules have faded.",
+          "The plan is consolidation with cycles of higher-dose cytarabine and regular testing of his blood for the NPM1 mutation to watch for any remaining leukemia."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80,
+          "bp": "122/76",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 75
+        },
+        "exam": {
+          "general": "Comfortable, walking the hallway.",
+          "heent": "Gums pink and firm, no swelling or bleeding.",
+          "skin": "No petechiae. Old bruises fading. Chest papules gone.",
+          "abdomen": "Soft. Spleen not palpable."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 4.6,
+              "hgb": 9.8,
+              "hct": 29.5,
+              "plt": 148,
+              "neut": 58,
+              "lymph": 30,
+              "mono": 9
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 4.2,
+              "cr": 1,
+              "ca": 9.1,
+              "phos": 3.6,
+              "uric": 4.1
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bone-marrow",
+            "name": "Repeat bone marrow (count recovery)",
+            "result": "Normocellular marrow with normal maturation of all cell lines. Blasts 2%. No Auer rods. Complete remission."
+          }
+        ],
+        "findings": [
+          "central-line-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Bhattacharya to Dr. Hale: a 52-year-old elevator mechanic with acute myeloid leukemia with monocytic features, leukostasis treated with hydroxyurea, and tumor lysis during 7+3 induction, now in complete remission.",
+    "questions": [
+      {
+        "id": "p1-apl-tretinoin",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "disseminated-intravascular-coagulation",
+        "lead": "His rapid FISH for t(15;17) was negative. Here is the patient where that test matters most.",
+        "ask": "A 38-year-old woman has bleeding gums, heavy menstrual bleeding and new bruises. WBC is 1,600/uL, hemoglobin 8.4 g/dL and platelets 21,000/uL. PT is 19 seconds, fibrinogen 84 mg/dL and D-dimer is markedly elevated. The smear shows abnormal promyelocytes with dense granules and bilobed nuclei; some cells contain bundles of Auer rods. FISH for t(15;17) will result tomorrow. Platelets and cryoprecipitate are ordered. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Wait for the FISH result before starting leukemia treatment",
+            "why": "Bleeding from DIC causes most early deaths in acute promyelocytic leukemia, often within the first days. Treatment must not wait for genetic confirmation.",
+            "harmful": true
+          },
+          {
+            "text": "Start tretinoin (all-trans retinoic acid) today",
+            "correct": true,
+            "why": "Bleeding, DIC and abnormal promyelocytes with bundles of Auer rods point to APL. Tretinoin starts at first suspicion. The PML::RARA fusion from t(15;17) blocks maturation at the promyelocyte stage; tretinoin binds the retinoic acid receptor portion, releases the block and lets the cells mature into neutrophils, which quickly calms the coagulopathy. Arsenic trioxide is added to degrade the fusion protein (watch the QT interval). Meanwhile keep platelets above about 30,000-50,000/uL and fibrinogen above 150 mg/dL with platelets and cryoprecipitate, and give plasma if the INR is high."
+          },
+          {
+            "text": "Start cytarabine and daunorubicin today",
+            "why": "Starting cytotoxic chemotherapy alone in APL lyses granule-rich promyelocytes and can make the DIC worse. APL is treated with tretinoin plus arsenic trioxide, with an anthracycline added only for high-risk disease."
+          },
+          {
+            "text": "Start a heparin infusion to stop the DIC",
+            "why": "Heparin does not treat APL-related DIC and, with a platelet count of 21,000 and low fibrinogen, raises the risk of fatal bleeding. The fix is treating the leukemia and replacing what is consumed.",
+            "harmful": true
+          },
+          {
+            "text": "Start daily plasma exchange",
+            "why": "Plasma exchange treats thrombotic thrombocytopenic purpura, where PT and fibrinogen stay normal. Her prolonged PT and low fibrinogen show consumption of clotting factors, which points to DIC."
+          }
+        ],
+        "keyPoint": "Suspected APL (bleeding, DIC, abnormal promyelocytes with many Auer rods): start tretinoin immediately, before genetic confirmation, and replace platelets, fibrinogen and plasma. Tretinoin + arsenic trioxide is standard induction."
+      },
+      {
+        "id": "p2-differentiation-syndrome",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "retinoids",
+        "lead": "She starts tretinoin and arsenic trioxide. Now a complication.",
+        "ask": "On day 9 of treatment she develops a fever of 38.4 C, shortness of breath and a 4 kg weight gain with leg swelling. Oxygen saturation is 90% on room air. Chest X-ray shows patchy opacities in both lungs and small pleural effusions. Creatinine has risen from 0.8 to 1.5 mg/dL. Her WBC has risen to 14,000/uL, mostly maturing neutrophils. Blood cultures have been drawn. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Stop tretinoin and arsenic permanently and switch to 7+3",
+            "why": "In severe cases tretinoin and arsenic are paused, then restarted once symptoms resolve. Switching her permanently to cytotoxic chemotherapy is not needed and gives up the most effective treatment for APL."
+          },
+          {
+            "text": "Give IV furosemide with no other change",
+            "why": "A diuretic can help with fluid overload, but it does not treat the cytokine-driven capillary leak and lung infiltration. Without steroids, this syndrome can progress to respiratory and kidney failure."
+          },
+          {
+            "text": "Obtain CT pulmonary angiography before any treatment",
+            "why": "Fever, infiltrates, effusions, weight gain and rising creatinine during tretinoin treatment fit differentiation syndrome, not a pulmonary embolism. Treatment should not be delayed for imaging."
+          },
+          {
+            "text": "Start leukapheresis to lower the white count",
+            "why": "Leukapheresis is avoided in APL because it can worsen the coagulopathy, and the rise in white cells here reflects maturing neutrophils. A rising count on treatment is managed with hydroxyurea if needed.",
+            "harmful": true
+          },
+          {
+            "text": "Start dexamethasone 10 mg IV twice daily",
+            "correct": true,
+            "why": "This is differentiation syndrome: as tretinoin and arsenic make the leukemic cells mature, the maturing cells release cytokines and enter the tissues, causing fever, breathing trouble, weight gain, edema, lung infiltrates, effusions, low blood pressure and kidney injury. Dexamethasone 10 mg IV twice daily is started at the first sign. Because her case is severe, tretinoin and arsenic are paused until she improves. Antibiotics are reasonable while cultures are pending, but steroids are the key treatment."
+          }
+        ],
+        "keyPoint": "Differentiation syndrome (tretinoin or arsenic): fever, dyspnea, weight gain, edema, pulmonary infiltrates, effusions, kidney injury. Start dexamethasone 10 mg IV twice daily at once; pause the drugs only if severe."
+      },
+      {
+        "id": "p3-cytarabine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "cytotoxic-chemotherapy",
+        "lead": "Last, a pharmacology question about his induction.",
+        "ask": "Mr. Bhattacharya received cytarabine as a continuous infusion for 7 days during induction. Which of the following best describes the mechanism of cytarabine?",
+        "options": [
+          {
+            "text": "Inhibits ribonucleotide reductase, lowering deoxynucleotide supply",
+            "why": "This is hydroxyurea, the drug used to bring down his count before induction. It is also used in sickle cell disease and myeloproliferative neoplasms."
+          },
+          {
+            "text": "Inhibits thymidylate synthase, blocking thymidine production",
+            "why": "This is 5-fluorouracil (and capecitabine), used mainly for colorectal and other gastrointestinal cancers. Leucovorin strengthens its effect rather than rescuing it."
+          },
+          {
+            "text": "Is built into DNA and inhibits DNA polymerase",
+            "correct": true,
+            "why": "Cytarabine is a cytidine analog. Inside the cell it is converted to its triphosphate, which inhibits DNA polymerase and is built into DNA, stopping chain elongation. It acts only on cells making DNA (S phase), which is why it is given over 7 days. Main toxicity is myelosuppression; high doses can cause cerebellar ataxia and conjunctivitis."
+          },
+          {
+            "text": "Intercalates into DNA and traps topoisomerase II",
+            "why": "This describes daunorubicin, the anthracycline in 7+3. Its free radicals also cause dose-related cardiomyopathy, which dexrazoxane, an iron chelator, can reduce."
+          },
+          {
+            "text": "Inhibits dihydrofolate reductase, depleting reduced folate",
+            "why": "This is methotrexate, used in ALL, osteosarcoma and rheumatologic disease. Its toxicity is rescued with leucovorin."
+          }
+        ],
+        "keyPoint": "Cytarabine = pyrimidine (cytidine) analog that inhibits DNA polymerase, S-phase specific; myelosuppression, cerebellar toxicity at high dose. Compare hydroxyurea (ribonucleotide reductase), 5-FU (thymidylate synthase), methotrexate (DHFR), anthracyclines (topoisomerase II)."
+      }
+    ]
+  }
+}
