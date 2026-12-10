@@ -142,6 +142,7 @@ function tones(a: Appearance, f: ReadonlySet<string>): Tones {
     skin = blend(skin, '#e9e6de', 0.38);
     lips = blend(lips, '#d9c4bf', 0.6);
   }
+  if (f.has('skin-bronzing')) skin = blend(skin, '#8a6a52', 0.3); // grey-bronze tint all over (iron overload)
   if (f.has('jaundice')) {
     skin = blend(skin, '#e2c13a', 0.32);
     eyeWhite = '#ecd56a';
