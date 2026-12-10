@@ -194,7 +194,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-myotonic-01 | myotonic-dystrophy, duchenne-muscular-dystrophy | Grip that won't let go, cataracts, early balding; repeat expansion; heart conduction | Mr. Colin Vance, 38 M, #ffdbac, short #d8b45a | reviewed |
 | neuro-peroneal-01 | peroneal-mononeuropathy, sciatic-nerve-injury | Foot drop after rapid weight loss and leg crossing; peroneal nerve vs L5 root | Ms. Leilani Kahale, 34 F, #a8723f, long #141414 | reviewed |
 | neuro-syrinx-01 | syringomyelia, spinal-cord-lesion-localization | Cape-like loss of pain and temperature; painless burns on the hands; MRI | Mr. Andres Lucero, 31 M, #c68642, short #2b1a10 | reviewed |
-| neuro-acoustic-01 | vestibular-schwannoma, neurofibromatosis-type-2 | One-sided hearing loss and tinnitus; MRI; tumors on both sides mean NF2 | Mrs. Gwen Talbot, 55 F, #ffdbac, short #c9b28a | planned |
+| neuro-acoustic-01 | vestibular-schwannoma, neurofibromatosis-type-2 | One-sided hearing loss and tinnitus; MRI; tumors on both sides mean NF2 | Mrs. Gwen Talbot, 55 F, #ffdbac, short #c9b28a | reviewed |
 | neuro-dpn-01 | diabetic-neuropathy, charcot-marie-tooth-disease | Burning feet in long-standing diabetes; foot exam; nerve pain drugs; autonomic signs | Mr. Mohan Iyer, 64 M, #8d5524, short #9a9a9a | planned |
 | neuro-cord-01 | malignant-spinal-cord-compression, spinal-epidural-abscess | Back pain and new leg weakness in prostate cancer; dexamethasone and urgent MRI | Mr. Lionel Fontaine, 71 M, #5c3a21, short #9a9a9a | planned |
 

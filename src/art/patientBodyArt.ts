@@ -388,6 +388,15 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     rect(43, 63, 5, 5, '#b8bec4');
     rect(44, 64, 3, 3, '#3c4650');
   }
+  if (f.has('external-fixator-pelvis')) {
+    // anterior pelvic external fixator: pins into each hip bone joined by a metal bar across the front of the hips
+    const metal = '#9aa4ad';
+    const dark = '#4a5158';
+    for (const x of [34, 36, 55, 57]) rect(x, 63, 1, 6, dark);
+    rect(30, 65, 32, 2, metal);
+    rect(30, 66, 32, 1, dark);
+    for (const x of [33, 54]) rect(x, 64, 5, 4, '#5f6870');
+  }
   if (f.has('suprapubic-catheter')) {
     // suprapubic catheter: a small dressing low on the belly, the tube running to the bag on the bed frame
     rect(44, 63, 4, 3, WHITE);
