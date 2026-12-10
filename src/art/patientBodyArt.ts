@@ -432,6 +432,7 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
   if (f.has('erythema-migrans')) paintBullseye(p, t, legs[0].x, 73, 5, 6); // a ring just below the patient's right knee
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
+  else if (f.has('knee-effusion-right')) paintSwollenKnee(p, t, legs[0], false);
   if (f.has('ankle-swelling-left')) {
     // puffy left ankle without redness (arthritis): the ankle bulges out on both sides above the sock
     const { x, w } = legs[1];
@@ -622,11 +623,12 @@ function paintCellulitis({ rect, px }: Painter, t: Tones, leg: { x: number; w: n
 }
 
 /** knee-swelling-right: the patient's right knee swollen and red, pushing the gown hem up. */
-function paintSwollenKnee({ rect }: Painter, t: Tones, leg: { x: number; w: number }): void {
+function paintSwollenKnee({ rect }: Painter, t: Tones, leg: { x: number; w: number }, inflamed = true): void {
   const kx = leg.x - 2;
   const kw = leg.w + 4;
-  const red = blend(t.skin, '#d0453a', 0.25);
-  const redShade = blend(t.skinShade, '#b0302a', 0.25);
+  // knee-effusion-right uses the same shape in normal skin colour (swollen but not red)
+  const red = inflamed ? blend(t.skin, '#d0453a', 0.25) : t.skin;
+  const redShade = inflamed ? blend(t.skinShade, '#b0302a', 0.25) : t.skinShade;
   rect(kx + 1, 65, kw - 2, 1, GOWN_DARK); // gown hem riding up
   rect(kx + 2, 66, kw - 4, 1, red);
   rect(kx + 1, 67, kw - 2, 4, red);

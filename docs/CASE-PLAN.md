@@ -241,7 +241,7 @@ Hair styles: short, long, bun, buzz.
 | peds-lead-01 | lead-poisoning, iron-deficiency-anemia | Toddler in an old rented house with pica; screening level; microcytic anemia with basophilic stippling; chelation thresholds | Jayden Yazzie, 2 M, #a8723f, short #141414 | reviewed |
 | peds-jaundice-01 | physiologic-neonatal-jaundice | Day-3 jaundice in a breastfed newborn; bilirubin nomogram; phototherapy thresholds; when it is not physiologic | Baby girl Kaur, 3 d F, #c68642, short #141414 | planned |
 | peds-measles-01 | measles, vitamin-a-deficiency | Unvaccinated child with cough, coryza, conjunctivitis and a spreading rash; Koplik spots; isolation, vitamin A and public health | Ivan Szabo, 4 M, #f1c27d, short #c8a165 | reviewed |
-| peds-jia-01 | juvenile-idiopathic-arthritis, septic-arthritis | Morning-stiff swollen knee for 2 months in a young girl; ANA and uveitis screening; NSAIDs and joint injection | Hana Ishikawa, 4 F, #f1c27d, bob #141414 | planned |
+| peds-jia-01 | juvenile-idiopathic-arthritis, septic-arthritis | Morning-stiff swollen knee for 2 months in a young girl; ANA and uveitis screening; NSAIDs and joint injection | Hana Ishikawa, 4 F, #f1c27d, bob #141414 | reviewed |
 | peds-pku-01 | phenylketonuria | Positive newborn screen; diet for life; maternal PKU in pregnancy | Baby boy Bergstrom, 7 d M, #f1c27d, short #e8c07a | planned |
 
 ## Family Medicine (fm)
