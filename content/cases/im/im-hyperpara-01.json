@@ -1,0 +1,645 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-hyperpara-01",
+  "status": "draft",
+  "title": "Primary hyperparathyroidism found on routine labs, with a silent kidney stone, focused parathyroidectomy and hungry bone syndrome",
+  "rotation": "im",
+  "guideline": "Fifth International Workshop on Primary Hyperparathyroidism: evaluation and management guidelines (2022); AAES guidelines for the definitive management of primary hyperparathyroidism (2016)",
+  "topics": [
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Primary hyperparathyroidism: high calcium with a high or inappropriately normal PTH; how it differs from secondary HPT, PTHrP, vitamin D and granulomatous causes",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Workup after the diagnosis (24-hour urine, creatinine, DXA at three sites including the distal radius, kidney imaging, 25-OH vitamin D) and the 2022 criteria for parathyroidectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Localization imaging only after the decision to operate; intraoperative PTH drop over 50%; hungry bone syndrome after surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "familial-hypocalciuric-hypercalcemia",
+      "name": "FHH: inactivating CASR variant, low urine calcium (calcium/creatinine clearance ratio under 0.01), benign, no surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "renal-tubular-transport",
+      "name": "PTH raises distal calcium reabsorption, but the larger filtered load still raises urine calcium; CaSR in the thick ascending limb",
+      "level": "step1"
+    },
+    {
+      "topicId": "nephrolithiasis",
+      "name": "A stone found on imaging, even without symptoms, is an indication for parathyroidectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypoparathyroidism",
+      "name": "Hypocalcemia after parathyroidectomy: hungry bone syndrome (normal PTH, low phosphate and magnesium) vs hypoparathyroidism (low PTH, high phosphate)",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-endocrine-neoplasia-type-1",
+      "name": "MEN1: menin tumor suppressor; parathyroid hyperplasia, pituitary and pancreatic neuroendocrine tumors",
+      "level": "step1"
+    },
+    {
+      "topicId": "pharyngeal-arches",
+      "name": "Inferior parathyroids and thymus from the third pharyngeal pouch, superior parathyroids from the fourth",
+      "level": "step1"
+    },
+    {
+      "topicId": "recurrent-laryngeal-nerve-injury",
+      "name": "Recurrent laryngeal nerve injury after neck surgery: hoarse, breathy voice with a fixed vocal fold",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Adaeze Oyelaran",
+    "age": 58,
+    "sex": "F",
+    "weightKg": 70,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Good afternoon. My doctor said my calcium is high and sent me here. I feel mostly fine, just more tired than I used to be.",
+    "afterEncounter": "Thank you for explaining the results to me step by step."
+  },
+  "opening": {
+    "time": "Endocrinology clinic",
+    "at": "Clinic",
+    "text": [
+      "A 58-year-old woman is referred to the endocrinology clinic because her serum calcium was high on routine blood work at her yearly visit with her primary care physician. A repeat value a week later was also high. She translates contracts and court papers from French and Yoruba into English, working from home.",
+      "She feels well overall but has been more tired for about a year, finds it harder to stay focused on long documents, has had harder stools, and gets up once or twice a night to urinate. She has never passed a kidney stone and has never broken a bone. Her periods stopped at 51.",
+      "She takes amlodipine for high blood pressure and a daily multivitamin. She takes no calcium supplements, antacids, diuretics or lithium. She does not smoke and rarely drinks alcohol. She moved here 4 years ago and has no earlier calcium results on record. She knows of no one in her family with calcium problems, kidney stones or gland tumors."
+    ],
+    "exam": {
+      "general": "Well-appearing woman, comfortable, in no distress.",
+      "heent": "Moist mucous membranes. Thyroid normal in size, no nodules felt. No neck masses or enlarged lymph nodes.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. No masses.",
+      "msk": "No spinal tenderness. Normal posture with no loss of height reported.",
+      "neuro": "Alert and oriented. Strength and reflexes normal."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 72,
+      "bp": "134/82",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 70
+    },
+    "labs": [
+      {
+        "title": "Primary care, 3 weeks ago",
+        "values": {
+          "ca": 11,
+          "alb": 4.1,
+          "phos": 2.6,
+          "cr": 0.9,
+          "egfr": 74
+        }
+      },
+      {
+        "title": "Primary care repeat, 2 weeks ago",
+        "values": {
+          "ca": 10.9,
+          "alb": 4
+        }
+      },
+      {
+        "title": "Endocrine clinic, today",
+        "values": {
+          "ca": 11.1,
+          "alb": 4.2,
+          "ica": 5.9,
+          "phos": 2.6,
+          "mg": 2,
+          "cr": 0.9,
+          "alp": 168,
+          "pth": 112,
+          "vitd": 21
+        }
+      }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Secondary hyperparathyroidism from vitamin D deficiency",
+          "why": "Her 25-OH vitamin D is low and her PTH is high, which makes this tempting. But secondary hyperparathyroidism is the glands responding to a falling calcium, so calcium is low or normal. A truly high calcium (her ionized calcium is high too) with a high PTH means the glands are making PTH on their own."
+        },
+        {
+          "text": "Humoral hypercalcemia of malignancy",
+          "why": "Tumors that make PTH-related peptide raise calcium quickly and usually in someone who is clearly ill. The normal parathyroid glands then switch off, so PTH is low. Her PTH is high."
+        },
+        {
+          "text": "Primary hyperparathyroidism",
+          "correct": true,
+          "why": "High calcium on repeated tests (confirmed by a high ionized calcium) with a high PTH is PTH-dependent hypercalcemia, and in an outpatient who feels mostly well the usual cause is primary hyperparathyroidism. About 85% of cases come from a single adenoma; multigland hyperplasia (sometimes inherited, as in MEN1 or MEN2A) makes up most of the rest, and carcinoma is under 1%. The supporting clues fit: phosphate at the low end of normal (PTH makes the kidney lose phosphate), a mildly raised alkaline phosphatase from faster bone turnover, and low vitamin D, which is common in this disease. Fatigue, poor concentration, constipation and nocturia are the vague symptoms many patients have. The classic picture of severe disease (\"stones, bones, groans and moans\") is now rare: kidney stones, bone pain and fractures, osteitis fibrosa cystica (subperiosteal bone loss on the finger bones, brown tumors, a salt-and-pepper skull), constipation, ulcers or pancreatitis, and depression."
+        },
+        {
+          "text": "Vitamin D intoxication",
+          "why": "Too much vitamin D raises calcium and phosphate absorbed from the gut, and the high calcium suppresses PTH. Her 25-OH vitamin D is low, not high, and her PTH is high."
+        },
+        {
+          "text": "Milk-alkali syndrome",
+          "why": "This comes from large amounts of calcium carbonate (often for heartburn) and causes high calcium, metabolic alkalosis and kidney injury with a suppressed PTH. She takes no calcium or antacids, and her PTH is high."
+        }
+      ],
+      "keyPoint": "High calcium with a high or inappropriately normal PTH is PTH-dependent hypercalcemia; in a well outpatient it is usually primary hyperparathyroidism from a single adenoma. Almost every other cause (cancer, vitamin D, granulomas, milk-alkali) suppresses PTH.",
+      "reveal": {
+        "text": [
+          "The attending agrees that the hypercalcemia is PTH-dependent and points out that Mrs. Oyelaran has no old calcium values, so there is no way to know how long it has been high, and asks what you would order next."
+        ]
+      }
+    },
+    {
+      "id": "q2-urine-calcium",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "familial-hypocalciuric-hypercalcemia",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "24-hour urine calcium and creatinine",
+          "correct": true,
+          "why": "Familial hypocalciuric hypercalcemia (FHH) gives the same blood pattern: mildly high calcium with a normal or slightly high PTH. It is caused by an inactivating variant in the calcium-sensing receptor (CASR), so the parathyroids and kidneys act as if calcium were low: PTH is not switched off and the kidneys hold on to calcium. It is autosomal dominant and benign, and surgery does not help, so it must be excluded before anyone operates; relatives' calcium levels and CASR testing help confirm it. A 24-hour urine with serum values gives the calcium/creatinine clearance ratio: under 0.01 suggests FHH, over 0.02 supports primary hyperparathyroidism. The same collection shows whether urine calcium is high enough to count as a reason for surgery."
+        },
+        {
+          "text": "Technetium-99m sestamibi parathyroid scan",
+          "why": "Sestamibi imaging shows where an overactive gland is so a surgeon can plan the operation. It does not make or exclude the diagnosis: a negative scan does not rule out primary hyperparathyroidism, and a positive one does not exclude FHH. It comes only after the decision to operate."
+        },
+        {
+          "text": "Serum PTH-related peptide level",
+          "why": "PTHrP is checked when PTH is low and cancer is suspected. Her PTH is high, which already points to a parathyroid cause."
+        },
+        {
+          "text": "Serum 1,25-dihydroxyvitamin D level",
+          "why": "Calcitriol is measured when PTH is suppressed and a granulomatous disease or lymphoma is suspected. In primary hyperparathyroidism it is often high-normal or high because PTH stimulates 1-alpha-hydroxylase, so it would not change her diagnosis."
+        },
+        {
+          "text": "Sequencing of the CASR gene",
+          "why": "Genetic testing is useful when the urine ratio is low or borderline (about 0.01-0.02), when the patient is young, or when relatives have high calcium. The simple, cheaper urine test comes first."
+        }
+      ],
+      "keyPoint": "Before calling it primary hyperparathyroidism, get a 24-hour urine calcium and creatinine: a calcium/creatinine clearance ratio under 0.01 suggests FHH, which needs no surgery.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "Her 24-hour urine collection is complete (her urine creatinine shows the collection was adequate). With FHH unlikely, the attending orders the rest of the standard workup: a DXA scan of the spine, hip and distal third of the radius, and a renal ultrasound. She starts cholecalciferol 2000 units daily to bring her vitamin D above 30 ng/mL; modest doses like this rarely raise calcium in primary hyperparathyroidism."
+        ],
+        "labs": [
+          {
+            "title": "Serum, day of the urine collection",
+            "values": {
+              "ca": 11.1,
+              "cr": 0.9,
+              "egfr": 74
+            }
+          },
+          {
+            "title": "24-hour urine",
+            "values": {
+              "u-ca-24h": 244,
+              "u-cr-24h": 820,
+              "cccr": 0.024
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "dexa",
+            "result": "Lumbar spine (L1-L4) T-score -1.4. Femoral neck T-score -1.6. Total hip T-score -1.1. Distal one-third radius T-score -2.2. Low bone mass (osteopenia), lowest at the radius. No vertebral fractures on the lateral spine images."
+          },
+          {
+            "id": "us-renal",
+            "result": "Right kidney: 7-mm bright focus with posterior acoustic shadowing in the lower pole, consistent with a stone. No hydronephrosis. Left kidney normal. No nephrocalcinosis. Both kidneys normal in size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-surgery-criteria",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "She asks whether she needs an operation. Which of the following findings is an indication for parathyroidectomy in this patient?",
+      "options": [
+        {
+          "text": "Serum calcium 0.9 mg/dL above the upper limit of normal",
+          "why": "The threshold is a calcium more than 1 mg/dL above the upper limit of normal. Hers is 11.1 against a limit of 10.2, just under the cutoff."
+        },
+        {
+          "text": "T-score of -2.2 at the distal third of the radius",
+          "why": "Bone density counts when the T-score is -2.5 or lower at the spine, hip or distal radius, or when there is a vertebral fracture. Her radius is lowest because PTH thins cortical bone most, but -2.2 is osteopenia, not osteoporosis."
+        },
+        {
+          "text": "Urine calcium of 244 mg in 24 hours",
+          "why": "The 2022 cutoff for hypercalciuria as a surgical criterion is over 250 mg/day in women (over 300 in men). Hers is high-normal and below the cutoff. It was collected while she was low in vitamin D, which reduces calcium absorption, so it is often rechecked after repletion."
+        },
+        {
+          "text": "Kidney stone seen on ultrasound",
+          "correct": true,
+          "why": "Nephrolithiasis or nephrocalcinosis on imaging is an indication even if the stone has never caused symptoms. The full 2022 list: any symptomatic disease (stones, fractures); calcium over 1 mg/dL above normal; T-score -2.5 or lower at any site or a vertebral fracture; eGFR under 60; a stone or nephrocalcinosis on imaging; urine calcium over 250 (women) or 300 (men) mg/day; age under 50; or a patient who prefers surgery and has no contraindication. Surgery is the only cure, and it lowers the risk of new stones and improves bone density."
+        },
+        {
+          "text": "25-hydroxyvitamin D level of 21 ng/mL",
+          "why": "Low vitamin D is common in primary hyperparathyroidism and is replaced cautiously before deciding, but it is not by itself a reason to operate."
+        }
+      ],
+      "keyPoint": "Parathyroidectomy criteria (2022): symptoms; calcium over 1 mg/dL above normal; T-score -2.5 or lower at any site or vertebral fracture; eGFR under 60; stone or nephrocalcinosis on imaging; urine calcium over 250 (women) or 300 (men) mg/day; age under 50. A silent stone on imaging counts.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 9",
+        "text": [
+          "She chooses surgery and sees an endocrine surgeon. After 6 weeks of cholecalciferol her vitamin D is in range and her calcium has not risen. The surgeon agrees that she should have an operation."
+        ],
+        "labs": [
+          {
+            "title": "Before surgery",
+            "values": {
+              "ca": 11,
+              "phos": 2.6,
+              "pth": 118,
+              "vitd": 33
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-localization",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start cinacalcet and continue it until the operation",
+          "why": "Cinacalcet makes the calcium-sensing receptor on parathyroid cells more sensitive, which lowers PTH and calcium. It is for patients who cannot or will not have surgery. Her calcium is only mildly high and stable, so it adds side effects without benefit before a planned operation."
+        },
+        {
+          "text": "Fine-needle aspiration of the area behind the thyroid",
+          "why": "Parathyroid tissue is not biopsied to make this diagnosis. A needle can spill parathyroid cells into the neck and cause scarring that makes the operation harder.",
+          "harmful": true
+        },
+        {
+          "text": "Start alendronate and repeat the DXA scan in 2 years",
+          "why": "A bisphosphonate protects bone in patients who are not having surgery, but she has an indication and wants the operation. Removing the adenoma cures the disease and improves bone density on its own."
+        },
+        {
+          "text": "Repeat the 24-hour urine collection in 3 months",
+          "why": "Her ratio of 0.024 already makes FHH unlikely, and her diagnosis and surgical indication are settled. Repeating it would only delay treatment."
+        },
+        {
+          "text": "Sestamibi SPECT/CT scan with a neck ultrasound",
+          "correct": true,
+          "why": "Once the decision to operate is made, imaging is used to find the gland, not to make the diagnosis. If one adenoma is clearly seen, the surgeon can do a focused (minimally invasive) parathyroidectomy through a small incision instead of exploring all four glands. Sestamibi is taken up by the mitochondria-rich adenoma and stays after it washes out of the thyroid; ultrasound adds anatomy. 4D-CT is an alternative when these do not agree. A negative scan never rules out the disease and does not cancel surgery; it just means a bilateral exploration."
+        }
+      ],
+      "keyPoint": "Localization imaging (sestamibi, ultrasound, 4D-CT) is done only after the decision to operate, to plan a focused parathyroidectomy. It does not diagnose or exclude primary hyperparathyroidism.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 11",
+        "text": [
+          "Both studies point to the same gland."
+        ],
+        "tests": [
+          {
+            "id": "sestamibi",
+            "result": "On delayed images, a focus of retained tracer lies just below and behind the lower pole of the left thyroid lobe. SPECT/CT places it at a 1.6-cm soft-tissue nodule posterior to the lower pole of the left thyroid lobe. No other abnormal foci in the neck or mediastinum. Consistent with a left inferior parathyroid adenoma."
+          },
+          {
+            "id": "us-neck",
+            "result": "Normal thyroid without nodules. A 1.6 x 0.9 cm oval, hypoechoic nodule sits behind the lower pole of the left thyroid lobe, separate from the thyroid, with a single feeding artery entering one end. Findings consistent with a parathyroid adenoma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-urine-calcium-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "renal-tubular-transport",
+      "ask": "While preparing for the operation, you notice that her urine calcium is at the top of the normal range even though PTH acts on the kidney to hold on to calcium. Which of the following best explains this?",
+      "options": [
+        {
+          "text": "PTH closes calcium channels in the distal convoluted tubule",
+          "why": "The opposite: PTH increases the number of TRPV5 calcium channels in the distal convoluted tubule, so each nephron reabsorbs more calcium."
+        },
+        {
+          "text": "Filtered calcium load exceeds distal reabsorption",
+          "correct": true,
+          "why": "PTH raises serum calcium by pulling it from bone, absorbing more from the gut (through calcitriol) and reabsorbing more in the distal tubule. Because serum calcium is high, much more calcium is filtered at the glomerulus. Even with a higher fraction reabsorbed, the absolute amount left in the urine rises. The high calcium also activates the calcium-sensing receptor in the thick ascending limb, which reduces calcium reabsorption there. This is why stones are a feature of the disease."
+        },
+        {
+          "text": "High calcium switches off the CaSR in the thick ascending limb",
+          "why": "High calcium activates the CaSR there, which lowers calcium reabsorption and adds to urine calcium. An inactive CaSR is the defect in FHH, and it causes the opposite: very low urine calcium."
+        },
+        {
+          "text": "Low calcitriol reduces calcium transport in the distal tubule",
+          "why": "PTH stimulates 1-alpha-hydroxylase in the proximal tubule, so calcitriol is normal or high in primary hyperparathyroidism, not low."
+        },
+        {
+          "text": "PTH blocks the thiazide-sensitive NaCl cotransporter",
+          "why": "PTH does not act on this transporter. Blocking it (as thiazides do) actually increases distal calcium reabsorption and lowers urine calcium, which is why thiazides can raise serum calcium."
+        }
+      ],
+      "keyPoint": "In primary hyperparathyroidism, PTH increases the fraction of calcium reabsorbed distally, but the high serum calcium raises the filtered load so much that urine calcium still rises. FHH (inactive CaSR) gives low urine calcium.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Surgery",
+        "text": [
+          "She has a focused parathyroidectomy under general anesthesia through a 2.5-cm incision on the left side of the lower neck. A blood sample for PTH is taken before the gland is touched. A 1.7-cm reddish-brown gland is found behind the lower pole of the left thyroid lobe and removed. The surgeon waits for a second PTH drawn 10 minutes after the gland comes out."
+        ],
+        "labs": [
+          {
+            "title": "Intraoperative PTH, before excision",
+            "values": {
+              "pth": 156
+            }
+          },
+          {
+            "title": "Intraoperative PTH, 10 minutes after excision",
+            "values": {
+              "pth": 44
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q6-intraop-pth",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Explore the other three parathyroid glands before closing",
+          "why": "Bilateral exploration is needed when imaging is negative or when PTH does not fall enough, which suggests multigland disease. Her PTH has fallen by more than half, so more dissection only adds risk to the nerves and the healthy glands."
+        },
+        {
+          "text": "Draw another PTH at 20 minutes before deciding",
+          "why": "A later sample is drawn when the 10-minute fall is borderline. Hers already dropped about 72% and into the normal range."
+        },
+        {
+          "text": "End the operation",
+          "correct": true,
+          "why": "PTH has a half-life of only a few minutes, so if the removed gland was the only source, the level falls quickly. A fall of more than 50% from the highest pre-excision value 10 minutes after removal (the Miami criterion) predicts cure in about 97-98% of single adenomas. Hers fell from 156 to 44, about 72%, and is now normal. The operation is complete."
+        },
+        {
+          "text": "Remove the left thyroid lobe along with the gland",
+          "why": "Her thyroid is normal on ultrasound. Thyroid tissue is removed only with a suspected parathyroid cancer that is stuck to it, or with separate thyroid disease."
+        },
+        {
+          "text": "Remove three and a half of the parathyroid glands",
+          "why": "Subtotal parathyroidectomy is the operation for multigland hyperplasia, as in MEN1 or kidney disease. She has a single adenoma that has been removed; taking healthy glands would cause permanent hypoparathyroidism.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Intraoperative PTH: a fall of more than 50% from the highest pre-excision value at 10 minutes after removal means the overactive tissue is gone, and the operation can end.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Post-op day 3",
+        "text": [
+          "She went home the same evening. Her calcium the next morning was 9.0 mg/dL. Pathology later confirmed a parathyroid adenoma weighing 1.9 g.",
+          "On the third day after surgery she comes to the emergency department with tingling around her lips and in her fingertips and painful cramps in both hands since the morning. Her voice is normal. Tapping in front of her ear makes the corner of her mouth twitch, and inflating a blood pressure cuff on her arm for 3 minutes makes her wrist and fingers flex into a spasm."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 86,
+          "bp": "132/80",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Anxious, rubbing her hands. Speaks clearly.",
+          "heent": "Small dressed incision on the left lower neck, dry, no swelling or hematoma. Positive Chvostek sign.",
+          "extremities": "Positive Trousseau sign: carpal spasm after 3 minutes of cuff inflation.",
+          "neuro": "Alert. Tingling around the mouth and in the fingertips. Reflexes brisk."
+        },
+        "labs": [
+          {
+            "title": "Emergency department",
+            "values": {
+              "ca": 7.4,
+              "alb": 4,
+              "ica": 3.8,
+              "phos": 1.9,
+              "mg": 1.4,
+              "pth": 84,
+              "alp": 176,
+              "cr": 0.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 84. QTc 486 ms (prolonged) from a long ST segment. No arrhythmia."
+          }
+        ],
+        "findings": [
+          "neck-dressing-left",
+          "iv-line",
+          "ecg-leads",
+          "carpal-spasm"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-hungry-bone",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "Which of the following is the most likely cause of her low calcium?",
+      "options": [
+        {
+          "text": "Hungry bone syndrome",
+          "correct": true,
+          "why": "Years of high PTH drove bone breakdown. When PTH suddenly falls, bone formation continues and the skeleton takes up calcium, phosphate and magnesium from the blood. The pattern is low calcium with low phosphate and low magnesium, and a PTH that is normal or mildly high because the remaining glands are working. Hungry bone syndrome is uncommon after surgery for mild disease; her risk factors were a high alkaline phosphatase (fast bone turnover) and her earlier vitamin D deficiency. Her PTH of 84 shows the remaining glands are responding to the low calcium. Treat with IV calcium gluconate for symptoms or a long QT, replace magnesium, then high-dose oral calcium with calcitriol for weeks to months until the bone fills."
+        },
+        {
+          "text": "Hypoparathyroidism from stunned or injured remaining glands",
+          "why": "After an adenoma is removed, the other glands may be suppressed for a few days. That causes low calcium with a low PTH and a high phosphate, because PTH is no longer pushing phosphate into the urine. Her PTH is mildly high and her phosphate is low."
+        },
+        {
+          "text": "A second adenoma left behind in the neck",
+          "why": "Persistent hyperparathyroidism would keep calcium high, not drop it to 7.4. Her PTH fell appropriately during surgery."
+        },
+        {
+          "text": "Injury to the recurrent laryngeal nerve",
+          "why": "This nerve controls most of the muscles of the larynx; injury causes a hoarse or breathy voice, not low calcium. Her voice is normal."
+        },
+        {
+          "text": "Low magnesium blocking PTH release",
+          "why": "Severe hypomagnesemia (usually under 1.0 mg/dL) can blunt PTH release and cause PTH resistance. Her magnesium is only mildly low and her PTH is mildly high, so the glands are responding. The low magnesium is part of the bone uptake and needs replacing, but it is not the main cause."
+        }
+      ],
+      "keyPoint": "Low calcium after parathyroidectomy: low phosphate, low magnesium and a normal or high PTH = hungry bone syndrome; low PTH with high phosphate = hypoparathyroidism. Risk is highest with a high alkaline phosphatase and severe bone disease.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 6",
+        "text": [
+          "In the emergency department she received IV calcium gluconate followed by an infusion, and IV magnesium sulfate. Her tingling and cramps settled within hours and her QTc returned to normal. She went home on day 5 on oral calcium carbonate several times a day, calcitriol and her usual cholecalciferol.",
+          "Over the next months her calcium stayed in range while the calcium and calcitriol doses were tapered and then stopped. At 6 months she has more energy and says long translations are easier to get through. A repeat DXA is planned at 1 year, and she drinks plenty of fluid to help the small stone pass or stay quiet."
+        ],
+        "vitals": {
+          "hr": 70,
+          "bp": "128/78"
+        },
+        "exam": {
+          "general": "Well, comfortable.",
+          "heent": "Healed thin scar on the left lower neck.",
+          "extremities": "Trousseau sign negative.",
+          "neuro": "Chvostek sign negative. Normal sensation."
+        },
+        "labs": [
+          {
+            "title": "Month 6",
+            "values": {
+              "ca": 9.3,
+              "phos": 3.3,
+              "mg": 2,
+              "pth": 41,
+              "alp": 102,
+              "vitd": 38,
+              "cr": 0.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "result": "Left inferior parathyroid: 1.9-g encapsulated parathyroid adenoma made of chief cells, with a rim of compressed normal parathyroid tissue. No capsular or vascular invasion. No features of carcinoma."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Oyelaran to Dr. Hale: a 58-year-old translator whose high calcium on routine labs, with a high PTH and a calcium/creatinine clearance ratio that excluded FHH, proved to be primary hyperparathyroidism; a silent kidney stone on ultrasound made her a candidate for surgery, imaging found a left inferior adenoma, intraoperative PTH confirmed cure, and her recovery was complicated by hungry bone syndrome.",
+    "questions": [
+      {
+        "id": "p1-men1",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "multiple-endocrine-neoplasia-type-1",
+        "lead": "Good. Her disease came from one gland. Here is a patient whose did not.",
+        "ask": "A 31-year-old man has a calcium of 11.3 mg/dL with a high PTH. He has had two duodenal ulcers in the past year despite taking a proton pump inhibitor, and his fasting gastrin is very high. His mother was treated for a prolactin-secreting pituitary tumor. Which of the following best describes the gene most likely affected?",
+        "options": [
+          {
+            "text": "RET, a proto-oncogene with a gain-of-function variant",
+            "why": "RET gain-of-function variants cause MEN2. MEN2A includes parathyroid disease, but with medullary thyroid cancer and pheochromocytoma, not gastrin- or prolactin-secreting tumors."
+          },
+          {
+            "text": "MEN1, a tumor suppressor gene encoding menin",
+            "correct": true,
+            "why": "Parathyroid, pituitary and pancreatic (here a gastrinoma causing ulcers) tumors are MEN1. One faulty copy is inherited (autosomal dominant) and tumors grow when the second copy is lost in a cell, the two-hit pattern of a tumor suppressor. Hyperparathyroidism is usually the first and most common feature and involves all four glands, so the operation is a subtotal (three-and-a-half gland) or total parathyroidectomy with autotransplant, not a focused one."
+          },
+          {
+            "text": "CASR, with a loss-of-function variant",
+            "why": "An inactivating CASR variant causes FHH: mild high calcium, low urine calcium and no tumors elsewhere. It does not explain a gastrinoma or a pituitary tumor."
+          },
+          {
+            "text": "VHL, a tumor suppressor on chromosome 3",
+            "why": "Von Hippel-Lindau causes hemangioblastomas, clear cell kidney cancer and pheochromocytomas, with pancreatic cysts or neuroendocrine tumors, but not hyperparathyroidism or pituitary tumors."
+          },
+          {
+            "text": "CDC73, a tumor suppressor encoding parafibromin",
+            "why": "CDC73 variants cause hyperparathyroidism-jaw tumor syndrome: parathyroid adenomas or carcinoma with jaw fibromas and kidney or uterine tumors. It does not cause gastrinomas or pituitary tumors."
+          }
+        ],
+        "keyPoint": "MEN1 (menin, tumor suppressor): parathyroid hyperplasia, pituitary and pancreatic neuroendocrine tumors. MEN2A (RET, proto-oncogene): medullary thyroid cancer, pheochromocytoma, parathyroid. Multigland disease needs subtotal parathyroidectomy."
+      },
+      {
+        "id": "p2-ectopic-gland",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "pharyngeal-arches",
+        "lead": "Now some embryology.",
+        "ask": "Suppose her sestamibi scan had shown nothing in the neck, and instead a small focus of retained tracer within the thymus in the anterior mediastinum. This ectopic adenoma most likely arose from tissue that developed in which of the following structures?",
+        "options": [
+          {
+            "text": "First pharyngeal pouch",
+            "why": "The first pouch forms the middle ear cavity, the eustachian tube and the mastoid air cells. It does not form endocrine tissue."
+          },
+          {
+            "text": "Second pharyngeal pouch",
+            "why": "The second pouch forms the lining of the palatine tonsil."
+          },
+          {
+            "text": "Fourth pharyngeal pouch",
+            "why": "The fourth pouch forms the superior parathyroid glands. They travel a short distance and stay near the upper thyroid; when ectopic, they are usually behind the esophagus or in the tracheoesophageal groove, not in the anterior mediastinum."
+          },
+          {
+            "text": "Ultimobranchial body",
+            "why": "The ultimobranchial body, from the last pouch, gives rise to the parafollicular (C) cells of the thyroid, which make calcitonin and are the source of medullary thyroid cancer."
+          },
+          {
+            "text": "Third pharyngeal pouch",
+            "correct": true,
+            "why": "The third pouch forms both the thymus (ventral part) and the inferior parathyroid glands (dorsal part). The two descend together, so the inferior glands travel farther than the superior ones, even though they start higher. If a gland fails to separate from the thymus it can be carried into the anterior mediastinum. The thymus is one of the most common places for a missed ectopic adenoma, and the shared origin also explains why both thymus and parathyroids are missing in DiGeorge syndrome (third and fourth pouches)."
+          }
+        ],
+        "keyPoint": "Third pouch: thymus and inferior parathyroids (which descend farther and can end up in the thymus). Fourth pouch: superior parathyroids. Ultimobranchial body: thyroid C cells."
+      },
+      {
+        "id": "p3-recurrent-laryngeal",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "recurrent-laryngeal-nerve-injury",
+        "lead": "Last one. Her voice was fine, but this is the complication surgeons worry about most.",
+        "ask": "Suppose that after her operation her voice had been weak and breathy and she coughed when drinking water. Laryngoscopy shows that the left vocal fold does not move and rests near the midline. Injury to which of the following nerves best explains these findings?",
+        "options": [
+          {
+            "text": "External branch of the left superior laryngeal nerve",
+            "why": "This branch supplies only the cricothyroid muscle, which tenses the vocal fold. Injury causes a tired voice and loss of high notes, but the vocal fold still moves. It runs near the superior thyroid artery, close to the upper pole of the thyroid."
+          },
+          {
+            "text": "Internal branch of the left superior laryngeal nerve",
+            "why": "This branch carries sensation from the larynx above the vocal folds and supplies no muscles. Injury can cause choking on liquids, but the vocal fold moves normally."
+          },
+          {
+            "text": "Left recurrent laryngeal nerve",
+            "correct": true,
+            "why": "The recurrent laryngeal nerve supplies every intrinsic muscle of the larynx except the cricothyroid, including the posterior cricoarytenoid, the only muscle that opens the vocal folds. One-sided injury leaves the fold fixed near the midline, so the voice is weak and breathy and liquids may be aspirated; injury to both nerves can close the airway. The nerve runs in the tracheoesophageal groove right beside the inferior parathyroid glands and the inferior thyroid artery, which is why it is at risk in this operation."
+          },
+          {
+            "text": "Left hypoglossal nerve",
+            "why": "The hypoglossal nerve moves the tongue. Injury makes the tongue point toward the injured side when it is pushed out, without vocal fold paralysis."
+          },
+          {
+            "text": "Left glossopharyngeal nerve",
+            "why": "The glossopharyngeal nerve carries taste and sensation from the back third of the tongue and the pharynx and supplies the stylopharyngeus. It does not move the vocal folds."
+          }
+        ],
+        "keyPoint": "Recurrent laryngeal nerve: all intrinsic laryngeal muscles except the cricothyroid; injury gives a hoarse, breathy voice with a fixed fold. External superior laryngeal nerve: cricothyroid, loss of high pitch."
+      }
+    ]
+  }
+}
