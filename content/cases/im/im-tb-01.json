@@ -1,0 +1,663 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-tb-01",
+  "status": "draft",
+  "title": "Cavitary reactivation tuberculosis in a man with poorly controlled diabetes",
+  "rotation": "im",
+  "guideline": "ATS/CDC/IDSA clinical practice guideline on treatment of drug-susceptible tuberculosis (2016); CDC interim guidance on the 4-month rifapentine-moxifloxacin regimen (2022); ATS/IDSA/CDC guideline on diagnosis of tuberculosis in adults and children (2017); CDC guidelines for preventing transmission of M. tuberculosis in health-care settings (2005)",
+  "topics": [
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Active pulmonary TB: symptoms, risk factors, reactivation (upper-lobe cavity) vs primary TB (Ghon complex)",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Airborne isolation: negative-pressure room, N95 respirators for staff, surgical mask on the patient for transport",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Diagnosis: 3 sputum samples for AFB smear, culture and NAAT (Xpert MTB/RIF); IGRA and skin test cannot diagnose active TB",
+      "level": "step2"
+    },
+    {
+      "topicId": "hiv-infection",
+      "name": "HIV testing for everyone with TB; ART timing and IRIS",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "RIPE for 2 months then isoniazid + rifampin for 4 months, directly observed therapy, reporting and contact investigation; MDR-TB regimen as a contrast",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-tuberculosis",
+      "name": "Criteria for noninfectiousness: at least 2 weeks of therapy, clinical improvement, 3 negative smears",
+      "level": "step2"
+    },
+    {
+      "topicId": "ethambutol-toxicity",
+      "name": "Ethambutol optic neuropathy: baseline and monthly acuity and color checks; stop the drug",
+      "level": "step2"
+    },
+    {
+      "topicId": "reportable-diseases",
+      "name": "Tuberculosis is reported to the health department, which leads the contact investigation",
+      "level": "step2"
+    },
+    {
+      "topicId": "histoplasmosis",
+      "name": "Chronic cavitary histoplasmosis as a TB lookalike: yeasts in macrophages, itraconazole",
+      "level": "step2"
+    },
+    {
+      "topicId": "warfarin",
+      "name": "Rifampin as a CYP inducer: lowers warfarin effect and many other drugs",
+      "level": "step1"
+    },
+    {
+      "topicId": "gout",
+      "name": "Pyrazinamide reduces renal urate excretion and can trigger gout",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Arnel Bautista",
+    "age": 45,
+    "sex": "M",
+    "weightKg": 61,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Sorry, I keep coughing. This morning there was blood in it, and my wife said I could not ignore it anymore.",
+    "afterEncounter": "I take my pills on the video call every morning before I open the counter."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "ED",
+    "text": [
+      "A 45-year-old man comes to the emergency department because he coughed up streaks of blood three times this morning. He has had a cough for about 7 weeks. It began dry, but for the past month he has brought up yellow sputum, worst on waking. For 3 weeks he has woken most nights with his shirt and sheets soaked in sweat, and he feels feverish in the evenings. He has lost about 7 kg over 3 months without trying. An urgent care clinic gave him 5 days of azithromycin a month ago, which did not help.",
+      "He repairs watches at a small counter in a shopping mall, up to 10 hours a day, sitting close to customers as he explains each repair. He was born in the Philippines and moved to the United States 8 years ago. He lives in a two-bedroom apartment with his wife, their children (16 and 11) and his 74-year-old father. He has had type 2 diabetes for 6 years and takes metformin, but he has not checked his glucose in months. He has never smoked, drinks 1-2 beers on weekends and has never injected drugs. He has never been in prison or a shelter. He has never kept birds, explored caves or cleaned out old buildings, and he knows of no one with a long cough."
+    ],
+    "exam": {
+      "general": "Thin man with hollow cheeks who coughs every few minutes. Damp forehead.",
+      "heent": "Conjunctivae slightly pale. No oral thrush.",
+      "lymph": "No cervical, supraclavicular or axillary lymph nodes.",
+      "cardio": "Mildly tachycardic, regular rhythm. No murmurs.",
+      "pulm": "Crackles and bronchial breath sounds over the right upper chest, front and back, louder after a cough. The rest of the lungs are clear.",
+      "skin": "Small round scar on the left upper arm from a childhood vaccine.",
+      "extremities": "No clubbing or edema."
+    },
+    "vitals": {
+      "temp": 38.3,
+      "hr": 104,
+      "bp": "122/76",
+      "rr": 20,
+      "spo2": 95,
+      "weight": 61
+    },
+    "labs": [
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 9.6,
+          "hgb": 11.4,
+          "hct": 34.5,
+          "mcv": 84,
+          "plt": 438
+        }
+      },
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 134,
+          "k": 4.3,
+          "cl": 99,
+          "hco3": 24,
+          "bun": 14,
+          "cr": 0.9,
+          "glu": 238,
+          "ca": 9.2
+        },
+        "calc": ["ag"]
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Patchy consolidation in the apical and posterior segments of the right upper lobe containing a 3-cm thick-walled cavity without an air-fluid level. Several small nodular opacities in the left upper lobe. No hilar or mediastinal lymph node enlargement. No pleural effusion."
+      }
+    ],
+    "findings": ["thin-wasted", "diaphoresis", "iv-line"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Primary pulmonary tuberculosis",
+          "why": "A first infection usually settles in the middle or lower lung zones (the Ghon focus) with enlarged hilar lymph nodes, together called the Ghon complex, and most adults have few or no symptoms. Progressive primary disease is seen mainly in young children and people with HIV. An apical cavity after weeks of illness in an adult points to reactivation."
+        },
+        {
+          "text": "Chronic cavitary histoplasmosis",
+          "why": "Histoplasma lives in soil enriched by bird or bat droppings, mostly in the Ohio and Mississippi River valleys. Its chronic cavitary form can look like TB on film, but it occurs mainly in people with emphysema. He has normal lungs apart from the cavity and no exposure to droppings, caves or old buildings."
+        },
+        {
+          "text": "Reactivation pulmonary tuberculosis",
+          "correct": true,
+          "why": "Weeks of productive cough, blood-streaked sputum, evening fevers, drenching night sweats and weight loss, with a cavity in the apical-posterior right upper lobe, is the classic picture. He was most likely infected as a child in the Philippines, where TB is common, and his poorly controlled diabetes (which raises the risk of active TB about threefold) let the dormant infection reactivate. The small nodules in the other upper lobe suggest spread through the airways. Other major risk factors are HIV, TNF-alpha inhibitors and other immunosuppression, silicosis, kidney failure, homelessness, incarceration and heavy alcohol use."
+        },
+        {
+          "text": "Squamous cell carcinoma of the lung",
+          "why": "Squamous cancers are often central, can cavitate and can cause hemoptysis, but they occur mostly in smokers and rarely cause weeks of fevers with drenching sweats. He has never smoked. A cavity that fails to improve on TB treatment would still need follow-up for cancer."
+        },
+        {
+          "text": "Lung abscess",
+          "why": "Abscesses follow aspiration of mouth bacteria (heavy drinking, seizures, poor teeth) and usually show an air-fluid level with foul-smelling sputum. He has no reason to aspirate, his sputum is not foul, and the cavity has no fluid level."
+        }
+      ],
+      "keyPoint": "Weeks of cough, hemoptysis, fevers, night sweats and weight loss with an upper-lobe cavity, in someone from a high-incidence country = reactivation TB. Primary TB = middle or lower lobe Ghon focus with hilar nodes, usually with mild symptoms.",
+      "reveal": {
+        "text": [
+          "The resident agrees that tuberculosis is the leading diagnosis. Mr. Bautista is on a stretcher in the crowded emergency department hallway, between two other patients, coughing into his hand while he waits for a bed."
+        ]
+      }
+    },
+    {
+      "id": "q2-isolation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give him a surgical mask and keep him in the hallway",
+          "why": "A surgical mask on the patient cuts down the droplets he releases and is right for moving him between rooms, but it does not make hours in a shared hallway safe for others. He needs a single negative-pressure room now."
+        },
+        {
+          "text": "Move him to a single room with droplet precautions",
+          "why": "Droplet precautions (a surgical mask for anyone entering the room) are for large droplets that fall quickly, as with influenza or meningococcus. TB spreads in tiny droplet nuclei that stay in the air for hours and pass through surgical masks."
+        },
+        {
+          "text": "Place him in a shared room with contact precautions",
+          "why": "Gowns and gloves stop spread by touch, as with C. difficile or MRSA. They do nothing against airborne bacilli, and a shared room would expose another patient."
+        },
+        {
+          "text": "Start four-drug therapy and discharge him to clinic follow-up",
+          "harmful": true,
+          "why": "Treatment should start only after sputum samples are collected; starting first lowers the yield of culture, which is needed for drug-susceptibility testing. Sending him home without isolation, a treatment plan or health department involvement also keeps exposing his family and customers."
+        },
+        {
+          "text": "Move him to a negative-pressure room with N95 use",
+          "correct": true,
+          "why": "As soon as pulmonary TB is suspected, before any result, the patient goes into an airborne infection isolation room: a single room under negative pressure with frequent air changes, air exhausted outside or through HEPA filters, and the door kept closed. Everyone who enters wears a fit-tested N95 (or better) respirator. The patient wears a surgical mask whenever he has to leave the room. Isolation continues until TB is ruled out or he is no longer infectious."
+        }
+      ],
+      "keyPoint": "Suspected pulmonary TB: airborne isolation at once (single negative-pressure room, door closed, fit-tested N95 for staff, surgical mask on the patient for transport), without waiting for test results.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "He is moved to a negative-pressure room on the medicine floor, wearing a surgical mask for the trip. A sign on the door lists airborne precautions, and a box of N95 respirators sits on a cart outside. He asks how the doctors will know for sure what he has."
+        ]
+      }
+    },
+    {
+      "id": "q3-sputum",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Which of the following is the most appropriate next step to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Tuberculin skin test, read at 48 to 72 hours",
+          "why": "A skin test shows a T-cell response to TB antigens from current or past infection (or BCG) and cannot tell latent from active disease. It is negative in a sizable share of people with active TB, especially those who are ill or malnourished, so it neither confirms nor excludes the diagnosis."
+        },
+        {
+          "text": "Three sputum samples for AFB smear, culture, NAAT",
+          "correct": true,
+          "why": "Collect three sputum samples 8-24 hours apart, at least one early in the morning (induced with hypertonic saline if he cannot cough one up). Each gets an acid-fast smear and a mycobacterial culture, and at least one gets a nucleic acid amplification test (NAAT). The smear is quick and shows how infectious he is but cannot tell M. tuberculosis from nontuberculous mycobacteria. NAAT identifies M. tuberculosis within hours, and the Xpert MTB/RIF assay also detects rifampin resistance. Culture is the gold standard and is needed for full drug-susceptibility testing. A negative smear does not exclude TB: smears miss roughly half of culture-positive cases."
+        },
+        {
+          "text": "CT scan of the chest with intravenous contrast",
+          "why": "CT shows cavities, nodes and airway spread in more detail than the X-ray, but no image can prove TB or show drug resistance. The organism has to be found in his sputum."
+        },
+        {
+          "text": "Bronchoscopy with bronchoalveolar lavage today",
+          "why": "Bronchoscopy is for patients who cannot produce sputum even with induction, or whose sputum tests are negative while suspicion stays high. He is coughing up sputum, and bronchoscopy itself creates infectious aerosols."
+        },
+        {
+          "text": "Serum and urine Histoplasma antigen levels",
+          "why": "Antigen tests help diagnose histoplasmosis, mostly the disseminated and acute forms. He has no exposure and a picture typical of TB, and these tests cannot confirm TB."
+        }
+      ],
+      "keyPoint": "Suspected active pulmonary TB: 3 sputum samples 8-24 hours apart (one early morning) for AFB smear and culture, plus NAAT on at least one. Negative smears do not rule TB out; IGRA and skin tests cannot diagnose active disease.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "Three sputum samples were collected over 20 hours, one of them on waking. The NAAT on the first sample came back the same evening. Overnight he had another fever and soaked his gown."
+        ],
+        "vitals": {
+          "temp": 38.6,
+          "hr": 100
+        },
+        "labs": [
+          {
+            "title": "Sputum 1 (evening)",
+            "values": {
+              "afb": "Acid-fast bacilli seen, 3+. Culture pending."
+            }
+          },
+          {
+            "title": "Sputum 2 (early morning)",
+            "values": {
+              "afb": "Acid-fast bacilli seen, 3+. Culture pending."
+            }
+          },
+          {
+            "title": "Sputum 3",
+            "values": {
+              "afb": "Acid-fast bacilli seen, 2+. Culture pending."
+            }
+          },
+          {
+            "title": "Sputum NAAT (sample 1)",
+            "values": {
+              "mtb-naat": "M. tuberculosis complex DNA detected. Rifampin resistance not detected."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-hiv-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hiv-infection",
+      "ask": "The diagnosis is confirmed. Which of the following tests should be done in every patient with tuberculosis before treatment begins?",
+      "options": [
+        {
+          "text": "Interferon-gamma release assay",
+          "why": "His disease is already proven by smear and NAAT. A positive IGRA would not change treatment, and a negative one would not exclude TB, since it is falsely negative in a fair share of patients with active disease."
+        },
+        {
+          "text": "Serum angiotensin-converting enzyme level",
+          "why": "ACE is raised in some patients with sarcoidosis, another granulomatous disease, but it is neither sensitive nor specific. Sarcoidosis gives bilateral hilar nodes and non-caseating granulomas, not apical cavities full of acid-fast bacilli."
+        },
+        {
+          "text": "CT scan of the chest",
+          "why": "Not needed for routine care of pulmonary TB. His response will be followed with symptoms, sputum and chest X-rays."
+        },
+        {
+          "text": "HIV antigen/antibody test",
+          "correct": true,
+          "why": "Everyone diagnosed with TB is tested for HIV, whatever their apparent risk. HIV is the strongest risk factor for active TB, and it changes management: antiretroviral therapy is started within 2 weeks of TB treatment if the CD4 count is under 50 and within 8 weeks otherwise (later in TB meningitis), rifampin interactions with HIV drugs must be planned, and the team watches for immune reconstitution inflammatory syndrome (IRIS), a temporary worsening of TB as immunity returns. A positive test is followed by a CD4 count and viral load."
+        },
+        {
+          "text": "Sputum fungal culture",
+          "why": "Fungal cultures look for histoplasmosis and other endemic fungi, which are no longer a concern now that M. tuberculosis has been identified."
+        }
+      ],
+      "keyPoint": "Test every patient with TB for HIV. Other baseline tests: liver tests, CBC, creatinine, glucose or A1c, hepatitis B and C serologies when there are risk factors, and visual acuity with red-green color testing before ethambutol.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 2",
+        "text": [
+          "Because he was born in a country where hepatitis B is common, hepatitis B and C tests were sent with the HIV test. On the ward his visual acuity is 20/20 in each eye with his reading glasses, and he reads all the color-vision plates correctly."
+        ],
+        "labs": [
+          {
+            "title": "HIV",
+            "values": {
+              "hiv": "Nonreactive"
+            }
+          },
+          {
+            "title": "Hepatitis serologies",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbs": "Positive",
+              "anti-hbc": "Negative",
+              "hcv-ab": "Negative"
+            }
+          },
+          {
+            "title": "Liver panel",
+            "values": {
+              "alb": 3.3,
+              "ast": 30,
+              "alt": 26,
+              "alp": 88,
+              "tbili": 0.6
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "a1c": 9.6,
+              "uric": 6.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-regimen",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Which of the following is the most appropriate treatment regimen?",
+      "options": [
+        {
+          "text": "Four first-line drugs for 2 months, then isoniazid-rifampin for 4",
+          "correct": true,
+          "why": "This is standard therapy for drug-susceptible pulmonary TB: an intensive phase of isoniazid, rifampin, pyrazinamide and ethambutol for 2 months, then a continuation phase of isoniazid and rifampin for 4 months (6 months in all), given by directly observed therapy in person or by video. Ethambutol covers possible isoniazid resistance and is stopped once the isolate proves susceptible. Pyridoxine is added because isoniazid neuropathy is more likely with diabetes. Because he has a cavity, a positive 2-month culture would extend the continuation phase to 7 months (9 in all). A 4-month regimen of rifapentine, moxifloxacin, isoniazid and pyrazinamide (CDC 2022) is an alternative for eligible patients aged 12 or older, and he would qualify."
+        },
+        {
+          "text": "Isoniazid and rifampin daily for 6 months, with no other drugs",
+          "why": "Two drugs are too few for the huge number of bacilli in a cavity, which almost certainly includes some mutants resistant to one of them. Without pyrazinamide in the first 2 months, a course would also need to last 9 months."
+        },
+        {
+          "text": "Isoniazid alone for 9 months, with pyridoxine to prevent neuropathy",
+          "harmful": true,
+          "why": "This is a regimen for latent infection. One drug against a cavity full of bacilli selects resistant organisms, leading to treatment failure and isoniazid-resistant TB that he could pass on."
+        },
+        {
+          "text": "Four first-line drugs for 2 months, then stop if sputum is clear",
+          "why": "The intensive phase kills most bacilli but not the slowly dividing ones. Stopping at 2 months leads to relapse in many patients; the continuation phase is what prevents it."
+        },
+        {
+          "text": "Bedaquiline, pretomanid, linezolid and moxifloxacin for 6 months",
+          "why": "This all-oral regimen is for rifampin-resistant or multidrug-resistant TB (resistant to at least isoniazid and rifampin). His NAAT found no rifampin resistance, so first-line drugs are used."
+        }
+      ],
+      "keyPoint": "Drug-susceptible pulmonary TB: RIPE for 2 months, then isoniazid + rifampin for 4 months (6 months total), by directly observed therapy, with pyridoxine for people at risk of neuropathy. Every case is reported to the health department, which runs the contact investigation.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Day 18",
+        "text": [
+          "He started all four drugs at weight-based doses on day 2, each dose watched by a nurse, with pyridoxine 50 mg daily. He was warned that rifampin turns urine, sweat and tears orange. The hospital reported the case to the county health department.",
+          "A public health nurse began the contact investigation: his wife, children and father, and the man who runs the counter next to his, were checked for symptoms and tested with an IGRA, with a chest X-ray for anyone with symptoms or a positive test. His fevers stopped by day 4. Because his family had already been exposed and evaluated, no one at home is under 5 years old or immunocompromised, and video-observed therapy was arranged, he went home on day 5, with health department approval, under home isolation: no work, mall, church or visitors until cleared.",
+          "Today, day 18 of treatment, he comes to the TB clinic. He has had no fever for 2 weeks, coughs only a few times a day, has not missed a dose and has gained 1.5 kg. He arrives wearing a surgical mask, as he was told to. He asks when he can go back to his repair counter."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80,
+          "bp": "118/74",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 62.5
+        },
+        "labs": [
+          {
+            "title": "Sputum, days 15-17 of treatment",
+            "values": {
+              "afb": "No acid-fast bacilli seen on 3 consecutive smears. Cultures pending."
+            }
+          },
+          {
+            "title": "Admission sputum culture",
+            "values": {
+              "afb": "M. tuberculosis complex growing. Susceptibility testing pending."
+            }
+          }
+        ],
+        "exam": {
+          "general": "Thin but comfortable. Not coughing during the visit.",
+          "pulm": "A few crackles over the right upper chest. No bronchial breath sounds."
+        },
+        "findings": ["thin-wasted", "surgical-mask"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-return-to-work",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "pulmonary-tuberculosis",
+      "ask": "Which of the following is the most appropriate advice about returning to work?",
+      "options": [
+        {
+          "text": "He may return once his sputum cultures turn negative",
+          "why": "Cultures take weeks to turn negative. Some health departments require culture conversion before return to high-risk settings such as hospitals, shelters or prisons, but for his counter the standard criteria are already met."
+        },
+        {
+          "text": "He may return after the 2-month intensive phase is finished",
+          "why": "Infectiousness falls quickly once effective drugs start. It does not depend on finishing the intensive phase."
+        },
+        {
+          "text": "He may return only after all 6 months of treatment",
+          "why": "Patients on effective treatment who meet the criteria for noninfectiousness do not need to stay home for the full course, and keeping him off work for months would cost his income for no benefit."
+        },
+        {
+          "text": "He may return now and keep taking directly observed therapy",
+          "correct": true,
+          "why": "He meets all three criteria for being considered noninfectious: at least 2 weeks of effective therapy with no sign of drug resistance (the NAAT found no rifampin resistance), clear clinical improvement, and three consecutive negative sputum smears collected 8-24 hours apart. The same criteria are used to end airborne isolation in the hospital. He must take every dose: missed doses let the bacilli regrow and can breed resistance."
+        },
+        {
+          "text": "He may return when a chest X-ray shows the cavity has closed",
+          "why": "Cavities heal slowly over months, and some never close completely. The X-ray appearance does not decide whether he is infectious."
+        }
+      ],
+      "keyPoint": "A patient with drug-susceptible TB is considered noninfectious (isolation ends, work can resume) after at least 2 weeks of effective therapy, clinical improvement and 3 consecutive negative sputum smears. Drug-resistant TB and high-risk settings need stricter criteria.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 5",
+        "text": [
+          "He went back to work at the start of week 3. The contact investigation is complete: his wife's IGRA is positive with a normal chest X-ray, so she is being treated for latent infection; his children, his father and the neighboring counter owner tested negative and will be retested 8-10 weeks after their last exposure.",
+          "In week 5 he calls the TB clinic, worried. Over the past 10 days the small numbers on watch dials have become blurry even under his loupe, and he can no longer tell the red second hands from the green dials on a line of sports watches. His eyes do not hurt, even when he moves them. He has no numbness or tingling. Susceptibility results are expected this week. He is seen the same afternoon. He has no joint pain."
+        ],
+        "exam": {
+          "heent": "Visual acuity 20/60 in the right eye and 20/50 in the left (20/20 at baseline). He misses 9 of 14 color-vision plates. Pupils equal and reactive, no relative afferent defect. Eye movements full and painless.",
+          "neuro": "Normal strength, reflexes and sensation in the hands and feet."
+        },
+        "tests": [
+          {
+            "id": "fundoscopy",
+            "result": "Both optic discs pink with sharp margins. No swelling or pallor. Retinal vessels normal."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Liver panel",
+            "values": {
+              "ast": 29,
+              "alt": 31,
+              "alp": 92,
+              "tbili": 0.7
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "cr": 0.9,
+              "uric": 8.4
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 76,
+          "bp": "120/76",
+          "weight": 63.5
+        },
+        "findings": ["thin-wasted"]
+      }
+    },
+    {
+      "id": "q7-ethambutol-eyes",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ethambutol-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue all four drugs and recheck his vision in 1 month",
+          "harmful": true,
+          "why": "This optic nerve injury is related to dose and duration. Continuing the drug risks permanent loss of vision, while stopping it early usually allows partial or full recovery over months."
+        },
+        {
+          "text": "Stop ethambutol and refer to ophthalmology promptly",
+          "correct": true,
+          "why": "Ethambutol can cause an optic neuropathy, usually after 2 months or more but sometimes within weeks at doses near 20 mg/kg as here, that blurs central vision in both eyes and makes red and green hard to tell apart; the discs often look normal early on. The drug is stopped as soon as this is suspected and a formal eye exam is arranged. Isoniazid, rifampin and pyrazinamide continue. If the isolate turned out to be resistant to isoniazid, another drug (often a fluoroquinolone) would take ethambutol's place. Everyone on ethambutol needs baseline and monthly acuity and color checks and should report any change in vision; the risk is higher at high doses and with kidney disease, because the drug is cleared by the kidneys."
+        },
+        {
+          "text": "Stop isoniazid and increase the daily pyridoxine dose",
+          "why": "Isoniazid's usual nerve injury is a burning, numb peripheral neuropathy, prevented by pyridoxine; optic neuropathy from isoniazid is rare. Painless loss of acuity with red-green color loss in a patient taking ethambutol points to ethambutol."
+        },
+        {
+          "text": "Give high-dose intravenous methylprednisolone for 3 days",
+          "why": "Steroids speed recovery of demyelinating optic neuritis, which is usually one-sided and painful with eye movement. His loss is in both eyes, painless and began on a drug known to cause it."
+        },
+        {
+          "text": "Stop all four drugs until his vision has recovered",
+          "why": "Stopping isoniazid, rifampin and pyrazinamide would leave his TB untreated for weeks and invite relapse and resistance. Only the drug causing the problem is stopped."
+        }
+      ],
+      "keyPoint": "Ethambutol causes optic neuropathy: painless loss of acuity and red-green color vision, usually in both eyes. Check acuity and color at baseline and monthly, and stop ethambutol at the first sign of change.",
+      "reveal": {
+        "time": "Treatment complete",
+        "at": "Month 6",
+        "text": [
+          "Ethambutol was stopped that day, and an ophthalmologist confirmed toxic optic neuropathy in both eyes. A few days later susceptibility testing showed the isolate was sensitive to all first-line drugs, so nothing needed to replace it. He finished 2 months of isoniazid, rifampin and pyrazinamide; his 2-month sputum culture was negative, so he continued isoniazid and rifampin for 4 more months.",
+          "Today he takes his last dose of directly observed therapy. His vision has slowly improved to 20/25 in each eye and he can tell red from green again, though reds still look a little faded to him. He has regained 6 kg, and after his diabetes treatment was intensified his A1c is 7.2%."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 72,
+          "bp": "118/72",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 67
+        },
+        "labs": [
+          {
+            "title": "Diabetes follow-up",
+            "values": {
+              "a1c": 7.2
+            }
+          }
+        ],
+        "exam": {
+          "general": "Well-appearing.",
+          "heent": "Visual acuity 20/25 in each eye. Misses 2 of 14 color-vision plates.",
+          "pulm": "Clear to auscultation on both sides."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Bautista to Dr. Hale: a 45-year-old watch repairer born in the Philippines, with poorly controlled diabetes and smear-positive cavitary reactivation tuberculosis without rifampin resistance, isolated on arrival, treated with directly observed four-drug therapy, back at work after meeting the criteria for noninfectiousness, and taken off ethambutol when it injured his optic nerves.",
+    "questions": [
+      {
+        "id": "p1-histoplasmosis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "histoplasmosis",
+        "lead": "Let's start with a lookalike.",
+        "ask": "A 63-year-old man from southern Indiana with severe emphysema has had 4 months of productive cough, low-grade fevers and a 5-kg weight loss. For years he has cleared out old barns where pigeons roost. Chest CT shows a thick-walled cavity in the right upper lobe surrounded by emphysema. Three sputum smears for acid-fast bacilli and a sputum NAAT for M. tuberculosis are negative. A bronchoscopic biopsy shows granulomas, with small oval yeasts packed inside macrophages. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Four-drug tuberculosis therapy for 6 months",
+            "why": "TB was right to exclude first, and his smears and NAAT were negative. Small yeasts inside macrophages are not mycobacteria: this is Histoplasma capsulatum."
+          },
+          {
+            "text": "Intravenous caspofungin for 2 weeks",
+            "why": "Echinocandins attack the cell wall of Candida and Aspergillus but have no useful activity against Histoplasma or the other dimorphic fungi."
+          },
+          {
+            "text": "Oral fluconazole for at least 12 months",
+            "why": "Fluconazole is less active against Histoplasma than itraconazole and resistance can develop during treatment. It is a second-line choice."
+          },
+          {
+            "text": "Liposomal amphotericin B for 2 weeks",
+            "why": "Amphotericin is for severe acute pulmonary or disseminated histoplasmosis, for example in advanced HIV, followed by itraconazole. A stable outpatient with chronic cavitary disease is treated by mouth."
+          },
+          {
+            "text": "Oral itraconazole for 12-24 months",
+            "correct": true,
+            "why": "Chronic cavitary histoplasmosis develops mainly in people with emphysema and looks like reactivation TB on imaging. Histoplasma grows in soil enriched by bird or bat droppings (old barns, chicken coops, caves), especially in the Ohio and Mississippi River valleys, and is a small yeast that survives inside macrophages. Treatment is itraconazole for 1-2 years with drug levels checked, because relapse is common. Urine and serum antigen tests are most useful in acute and disseminated disease; in chronic cavitary disease, culture and antibody tests are more often positive."
+          }
+        ],
+        "keyPoint": "Upper-lobe cavity + emphysema + bird or bat droppings (Ohio and Mississippi River valleys), AFB-negative, small yeasts inside macrophages = chronic cavitary histoplasmosis: itraconazole for 1-2 years. Amphotericin B for severe or disseminated disease. Other TB lookalikes: nontuberculous mycobacteria, sarcoidosis, lung cancer."
+      },
+      {
+        "id": "p2-rifampin-warfarin",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "warfarin",
+        "lead": "Now a drug interaction.",
+        "ask": "Suppose that Mr. Bautista also took warfarin after an unprovoked pulmonary embolism, with his INR stable at 2.5 for a year. If his warfarin dose were not changed, which of the following would most likely happen during the first weeks of four-drug therapy?",
+        "options": [
+          {
+            "text": "INR falls, because rifampin induces the enzymes that clear warfarin",
+            "correct": true,
+            "why": "Rifampin is one of the strongest inducers of liver CYP enzymes (CYP2C9, which clears the more potent form of warfarin, and CYP3A4) and of P-glycoprotein. Over 1-2 weeks warfarin is cleared faster and the INR drops; the dose often has to be doubled or tripled with frequent INR checks, then lowered again when rifampin stops. Rifampin also lowers levels of hormonal contraceptives, DOACs, many HIV drugs, methadone, azole antifungals, sulfonylureas, calcineurin inhibitors and glucocorticoids."
+          },
+          {
+            "text": "INR rises, because isoniazid inhibits the enzymes that clear warfarin",
+            "why": "Isoniazid is a mild CYP inhibitor and can raise levels of drugs such as phenytoin. Given together with rifampin, rifampin's strong induction wins, and the net effect on warfarin is a falling INR."
+          },
+          {
+            "text": "INR rises, because rifampin displaces warfarin from albumin",
+            "why": "Protein-binding displacement raises free drug only briefly and is not how rifampin acts. Its effect on warfarin comes from enzyme induction and lowers the INR."
+          },
+          {
+            "text": "INR falls, because pyrazinamide speeds kidney excretion of warfarin",
+            "why": "Warfarin is cleared by the liver, not the kidneys, and pyrazinamide does not change its clearance. Pyrazinamide's main kidney effect is reduced excretion of uric acid."
+          },
+          {
+            "text": "INR stays the same, because none of the drugs affect warfarin",
+            "why": "Rifampin interacts with more drugs than almost any other medicine. Every regimen containing a rifamycin needs a full medication review before it starts."
+          }
+        ],
+        "keyPoint": "Rifampin strongly induces CYP enzymes and P-glycoprotein: it lowers levels of warfarin, hormonal contraceptives, DOACs, HIV protease inhibitors, methadone, azoles and many others. Rifabutin induces less and can replace it when interactions can't be managed. Isoniazid is a mild CYP inhibitor."
+      },
+      {
+        "id": "p3-pyrazinamide-gout",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "gout",
+        "lead": "Last one: a complication.",
+        "ask": "Suppose that in week 6 of treatment Mr. Bautista had developed sudden, severe pain and swelling of his left big toe. Joint fluid shows needle-shaped, negatively birefringent crystals, and his serum uric acid is 10.2 mg/dL. Which of the following drugs most likely contributed, and by what mechanism?",
+        "options": [
+          {
+            "text": "Isoniazid, by causing a drug-induced lupus arthritis",
+            "why": "Isoniazid can cause drug-induced lupus with joint pain, but that is a symmetric inflammatory arthritis without crystals and without a high uric acid."
+          },
+          {
+            "text": "Rifampin, by increasing purine breakdown in the liver",
+            "why": "Rifampin does not cause hyperuricemia. Given with pyrazinamide, it slightly increases urate excretion and partly offsets the rise."
+          },
+          {
+            "text": "Pyrazinamide, by reducing renal excretion of uric acid",
+            "correct": true,
+            "why": "Pyrazinamide's metabolite, pyrazinoic acid, is exchanged for urate in the proximal tubule, so more urate is reabsorbed and less is excreted. Uric acid rises in most patients taking it, and ethambutol can add to this. A high uric acid without symptoms needs no treatment and the drug continues; an acute flare is treated with an NSAID, colchicine or a glucocorticoid, and pyrazinamide is stopped only for severe or repeated gout. Pyrazinamide can also cause hepatitis and joint aches."
+          },
+          {
+            "text": "Pyridoxine, by increasing purine synthesis in the liver",
+            "why": "Pyridoxine is a cofactor in amino acid metabolism and does not raise uric acid."
+          },
+          {
+            "text": "Metformin, by raising lactate that blocks urate secretion",
+            "why": "Lactate does compete with urate for secretion in the kidney, but metformin at usual doses does not raise lactate enough to cause gout."
+          }
+        ],
+        "keyPoint": "Pyrazinamide raises uric acid by reducing its renal excretion and can trigger gout; a high uric acid without symptoms needs no change. Other first-line TB toxicities: isoniazid (hepatitis, neuropathy), rifampin (hepatitis, orange body fluids, drug interactions), ethambutol (optic neuropathy)."
+      }
+    ]
+  }
+}
