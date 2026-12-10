@@ -1,0 +1,644 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-cdiff-01",
+  "status": "draft",
+  "title": "Hospital-onset C. difficile infection that turns fulminant, then recurs",
+  "rotation": "im",
+  "guideline": "IDSA/SHEA clinical practice guideline for Clostridioides difficile infection in adults (2017) and focused update on management (2021); ACG clinical guideline on irritable bowel syndrome (2021)",
+  "topics": [
+    {
+      "topicId": "clostridioides-difficile-infection",
+      "name": "C. difficile testing: who to test, multistep GDH + toxin algorithm, no test of cure",
+      "level": "step2"
+    },
+    {
+      "topicId": "clostridioides-difficile-infection",
+      "name": "Severity (non-severe, severe, fulminant) and treatment: fidaxomicin or oral vancomycin, fulminant regimen, first recurrence",
+      "level": "step2"
+    },
+    {
+      "topicId": "clostridioides-difficile-infection",
+      "name": "Contact precautions, soap-and-water hand washing and sporicidal cleaning",
+      "level": "step2"
+    },
+    {
+      "topicId": "clostridioides-difficile-infection",
+      "name": "Toxins A and B glucosylate Rho GTPases; spore-forming gram-positive anaerobe; risk factors",
+      "level": "step1"
+    },
+    {
+      "topicId": "toxic-megacolon",
+      "name": "Toxic megacolon and when fulminant colitis needs a subtotal colectomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "irritable-bowel-syndrome",
+      "name": "Suspected post-infectious IBS: new bowel symptoms after age 45-50 are an alarm feature that calls for colonoscopy first",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypomagnesemia",
+      "name": "PPI-induced hypomagnesemia: low PTH release and renal potassium wasting keep calcium and potassium low until magnesium is replaced",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Gloria Saldana",
+    "age": 68,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "bun",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "I was finally breathing better, and now I can't stay off the toilet. Every time I go, the cramps come first.",
+    "afterEncounter": "Thank you for staying with me through all of it. I'll be washing with soap at home, the way you showed me."
+  },
+  "opening": {
+    "time": "Hospital day 6",
+    "at": "Day 6",
+    "text": [
+      "A 68-year-old woman, a retired hotel housekeeping supervisor, was admitted 6 days ago with pneumonia of the right lower lobe. Because of a past severe allergic reaction to penicillin, she has been treated with levofloxacin, first intravenously and then by mouth. Her fever settled on day 2, she came off oxygen on day 3, and she was expected to go home tomorrow.",
+      "Since last evening she has had 6 watery, unformed stools, the last 4 of them overnight, with crampy lower abdominal pain before each one. There is no blood in the stool. She has not vomited. Three weeks before admission her dentist treated a tooth abscess with 7 days of clindamycin.",
+      "She has hypertension treated with amlodipine. Pantoprazole 40 mg daily was started on admission as stomach protection; she has no history of ulcers, reflux or bleeding. She received docusate and senna on hospital days 1 and 2 and has had no laxatives since. She has never had a chronic bowel problem. Her creatinine was 0.9 mg/dL on admission and 0.8 mg/dL on day 3."
+    ],
+    "exam": {
+      "general": "Tired older woman resting in bed, uncomfortable with cramps.",
+      "heent": "Dry mucous membranes.",
+      "cardio": "Mildly tachycardic, regular rhythm. No murmurs.",
+      "pulm": "A few crackles at the right base, fewer than on admission. No wheezes.",
+      "abdomen": "Soft, not distended. Mild tenderness across the lower abdomen without guarding or rebound. Hyperactive bowel sounds.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 38.2,
+      "hr": 104,
+      "bp": "126/74",
+      "rr": 18,
+      "spo2": 95,
+      "weight": 64
+    },
+    "findings": [
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-stool-testing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "A liquid stool sample is collected. Which of the following is the most appropriate test to send?",
+      "options": [
+        {
+          "text": "Stool bacterial culture and ova and parasite exam",
+          "why": "Diarrhea that starts more than 3 days into a hospital stay is very rarely caused by the usual community bacteria or parasites, so routine cultures and parasite exams are low-yield here. In a patient on antibiotics, C. difficile is the organism to test for."
+        },
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "why": "CT can show colon wall thickening, but it cannot tell C. difficile from other colitis and is not how the diagnosis is made. It is used when severe or fulminant disease or a complication such as perforation is suspected. Her abdomen is soft and not distended."
+        },
+        {
+          "text": "Glutamate dehydrogenase antigen with toxin immunoassay",
+          "correct": true,
+          "why": "She meets the criteria for testing: 3 or more unformed stools in 24 hours, no laxatives in the past 48 hours, and risk factors (two recent antibiotics, age over 65, hospital stay, a proton pump inhibitor). A multistep approach is preferred: glutamate dehydrogenase (GDH) antigen is very sensitive for the organism, and the toxin immunoassay shows that toxin is actually being made. If the two disagree, a nucleic acid amplification test (PCR) settles it. PCR alone finds the toxin gene, so it cannot tell active disease from harmless colonization, which is common in hospitalized older adults."
+        },
+        {
+          "text": "Flexible sigmoidoscopy with biopsies",
+          "why": "Endoscopy can show pseudomembranes, but it is invasive, risks perforating an inflamed colon, and adds nothing when a stool test answers the question. It is reserved for unclear cases, such as a negative stool test with high suspicion."
+        },
+        {
+          "text": "Fecal calprotectin",
+          "why": "Calprotectin is a marker of neutrophils in the bowel wall. It is raised in any inflammatory colitis, including infection and inflammatory bowel disease, so it cannot name the cause of her diarrhea."
+        }
+      ],
+      "keyPoint": "Test for C. difficile only with 3 or more unformed stools in 24 hours and no laxatives in the prior 48 hours. Preferred: GDH antigen plus toxin immunoassay, with PCR to settle disagreements. PCR alone cannot separate infection from colonization.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Day 6",
+        "text": [
+          "Her results are back. She has had 2 more watery stools."
+        ],
+        "labs": [
+          {
+            "title": "Stool",
+            "values": {
+              "cdiff": "GDH antigen positive; toxin A/B immunoassay positive"
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 17.8,
+              "hgb": 12.1,
+              "hct": 36,
+              "plt": 284,
+              "neut": 82,
+              "bands": 6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 3.3,
+              "cl": 104,
+              "hco3": 20,
+              "bun": 32,
+              "cr": 1.7,
+              "glu": 118,
+              "ca": 8.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "alb": 2.9,
+              "lactate": 1.4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-severity",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "Which of the following best describes this patient's condition?",
+      "options": [
+        {
+          "text": "Non-severe C. difficile infection",
+          "why": "Non-severe disease needs both a white count under 15,000/uL and a creatinine of 1.5 mg/dL or less. Her white count is 17,800/uL and her creatinine has doubled to 1.7 mg/dL."
+        },
+        {
+          "text": "Severe C. difficile infection",
+          "correct": true,
+          "why": "Severe disease is defined by a white count of 15,000/uL or more or a creatinine above 1.5 mg/dL. She has both (17,800/uL and 1.7 mg/dL, up from 0.8). Her blood pressure is normal, her abdomen is soft and not distended, and she is still passing stool, so she has no features of fulminant disease. Her low albumin also fits a sicker colitis."
+        },
+        {
+          "text": "Fulminant C. difficile infection",
+          "why": "Fulminant disease means hypotension or shock, ileus, or megacolon. Her blood pressure is 126/74, her bowel sounds are active and her abdomen is not distended."
+        },
+        {
+          "text": "Asymptomatic C. difficile colonization",
+          "why": "Colonization means the organism is present without disease. She has 8 watery stools, fever, cramps and a positive toxin test, which together mean active infection, not colonization."
+        },
+        {
+          "text": "Antibiotic-associated diarrhea without C. difficile",
+          "why": "Many antibiotics cause mild loose stools by upsetting the normal flora, without infection. That diarrhea is usually mild, without fever or a high white count, and her toxin test is positive."
+        }
+      ],
+      "keyPoint": "C. difficile severity: non-severe = WBC under 15,000 and creatinine 1.5 or less; severe = WBC 15,000 or more or creatinine above 1.5; fulminant = hypotension or shock, ileus or megacolon.",
+      "reveal": {
+        "text": [
+          "The resident agrees: severe C. difficile infection. She asks you to write the treatment orders."
+        ]
+      }
+    },
+    {
+      "id": "q3-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "In addition to IV fluids and stopping levofloxacin, which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Oral metronidazole 500 mg three times daily for 10 days",
+          "why": "Metronidazole cures fewer patients than vancomycin or fidaxomicin, especially in severe disease. It is now used only for non-severe disease when neither of those drugs can be obtained, and repeated courses can cause nerve damage."
+        },
+        {
+          "text": "Intravenous vancomycin 1 g every 12 hours",
+          "why": "Intravenous vancomycin is cleared by the kidneys and very little reaches the inside of the colon, where C. difficile lives. Only oral (or rectal) vancomycin works for this infection."
+        },
+        {
+          "text": "Loperamide after each loose stool",
+          "harmful": true,
+          "why": "Slowing the bowel during active C. difficile infection keeps toxin in contact with the colon wall longer and can push her toward ileus and toxic megacolon. Antimotility drugs are avoided until the infection is treated."
+        },
+        {
+          "text": "Fecal microbiota transplantation by colonoscopy",
+          "why": "Restoring the stool flora is reserved for patients with multiple recurrences after antibiotic treatment. It is not used for a first episode, and colonoscopy carries risk in an inflamed colon."
+        },
+        {
+          "text": "Oral vancomycin 125 mg four times daily for 10 days",
+          "correct": true,
+          "why": "Oral vancomycin is barely absorbed, so it reaches very high levels in the colon. For a first episode, fidaxomicin 200 mg twice daily for 10 days is preferred when available because it lowers the recurrence rate; oral vancomycin is an accepted alternative and is the best choice offered here. The inciting antibiotic is stopped when possible: she has had 6 days of treatment for pneumonia and was stable for more than 48 hours, so her pneumonia course is complete."
+        }
+      ],
+      "keyPoint": "First episode of C. difficile (non-severe or severe): fidaxomicin 200 mg twice daily or oral vancomycin 125 mg four times daily, each for 10 days. Stop the inciting antibiotic, avoid antimotility drugs. Metronidazole only for non-severe disease when neither drug is available.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 6",
+        "text": [
+          "Oral vancomycin has been started. Levofloxacin is stopped. She has received 1 L of lactated Ringer's solution and is on maintenance fluids with added potassium chloride. The team also stops her pantoprazole, which had no clear indication.",
+          "A nurse asks you what isolation she needs. Mrs. Saldana mentions that at her hotel the staff wiped down rooms with bleach whenever a guest had been sick, and asks whether that matters here."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "128/76"
+        },
+        "findings": [
+          "dry-mucosa",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-infection-control",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "Which of the following is the most appropriate measure to prevent spread of this infection to other patients?",
+      "options": [
+        {
+          "text": "Contact precautions and soap-and-water hand washing",
+          "correct": true,
+          "why": "C. difficile spreads as spores carried on hands, equipment and surfaces. Staff wear a gown and gloves in her room, she gets a private room with her own toilet or commode, and equipment stays in the room. Spores resist alcohol, so after contact hands are washed with soap and running water, which removes the spores mechanically. Her room is cleaned with a sporicidal agent such as a bleach (chlorine) solution, just as she did at the hotel."
+        },
+        {
+          "text": "Airborne precautions in a negative-pressure room",
+          "why": "Airborne precautions are for organisms carried on tiny particles that float in the air, such as tuberculosis, measles and varicella. C. difficile is not spread through the air."
+        },
+        {
+          "text": "Droplet precautions with a surgical mask within 6 feet",
+          "why": "Droplet precautions are for organisms spread by large respiratory droplets, such as influenza and Neisseria meningitidis. C. difficile spreads by the fecal-oral route from contaminated hands and surfaces."
+        },
+        {
+          "text": "Standard precautions with alcohol-based hand rub",
+          "why": "Alcohol hand rub kills most vegetative bacteria but does not kill C. difficile spores, which survive and are carried to the next patient. Standard precautions alone are not enough."
+        },
+        {
+          "text": "No isolation once she has had 48 hours of treatment",
+          "why": "She keeps shedding spores while she has diarrhea, and spores persist on skin and surfaces even after the diarrhea stops. Precautions continue at least until 48 hours after the diarrhea resolves, and many hospitals keep them for the rest of the stay."
+        }
+      ],
+      "keyPoint": "C. difficile: contact precautions (gown, gloves, private room), soap-and-water hand washing because alcohol does not kill spores, and sporicidal (bleach) cleaning of the room and equipment.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 7",
+        "text": [
+          "She had 4 watery stools overnight. The cramps are about the same. Her creatinine this morning is 1.5 mg/dL. She asks you how a germ she has never seen could make her colon so sick."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 98,
+          "bp": "124/72"
+        },
+        "exam": {
+          "heent": "Mucous membranes moist."
+        },
+        "findings": [
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-toxin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "The organism causing her illness is a spore-forming, gram-positive anaerobic rod whose two main toxins damage the colonic epithelium. Which of the following best describes how these toxins act?",
+      "options": [
+        {
+          "text": "ADP-ribosylation of a G protein, raising cyclic AMP in enterocytes",
+          "why": "This is how cholera toxin and the heat-labile toxin of enterotoxigenic E. coli work. They cause massive secretory diarrhea without damaging the cells, so there is no colitis or fever."
+        },
+        {
+          "text": "Removal of an adenine from 28S ribosomal RNA, stopping protein synthesis",
+          "why": "This describes Shiga toxin and Shiga-like toxin (enterohemorrhagic E. coli), which act on the 60S ribosomal subunit and cause bloody diarrhea and hemolytic uremic syndrome."
+        },
+        {
+          "text": "Phospholipase activity that breaks down cell membranes",
+          "why": "This is the alpha toxin (lecithinase) of Clostridium perfringens, which causes gas gangrene and myonecrosis."
+        },
+        {
+          "text": "Glucosylation of Rho family GTPases, collapsing the actin cytoskeleton",
+          "correct": true,
+          "why": "Toxin A (an enterotoxin) and toxin B (a cytotoxin) enter colonic cells and add a glucose to Rho, Rac and Cdc42, switching them off. The actin cytoskeleton collapses, tight junctions open, cells die and a strong neutrophil response follows. Fibrin, mucus and dead cells form the yellow-white plaques of pseudomembranous colitis. The organism takes hold when antibiotics wipe out the normal colonic flora that usually resist it."
+        },
+        {
+          "text": "Superantigen binding that links MHC class II to T-cell receptors",
+          "why": "Superantigens such as toxic shock syndrome toxin and staphylococcal enterotoxins activate huge numbers of T cells at once, causing a cytokine storm. They do not glucosylate cell proteins."
+        }
+      ],
+      "keyPoint": "C. difficile toxins A and B glucosylate (inactivate) Rho GTPases, disrupting the actin cytoskeleton and tight junctions and killing colonocytes. Result: inflammation and pseudomembranes. Antibiotics that disrupt the normal flora let it grow.",
+      "reveal": {
+        "time": "20 hours later",
+        "at": "Day 8",
+        "text": [
+          "At 4 a.m. the nurse calls a rapid response. Mrs. Saldana feels much worse and her belly has swollen. She has passed only one small stool in the past 14 hours, and she vomited once. After 2 L of lactated Ringer's solution her blood pressure is still low. A nasogastric tube is placed to decompress her stomach, and a urinary catheter is placed to follow her urine output."
+        ],
+        "vitals": {
+          "temp": 38.9,
+          "hr": 126,
+          "bp": "88/52",
+          "rr": 24
+        },
+        "exam": {
+          "general": "Ill-appearing, sweaty and in pain.",
+          "heent": "Mucous membranes dry.",
+          "cardio": "Tachycardic, regular. Cool hands and feet.",
+          "abdomen": "Distended and tympanic. Diffuse tenderness without rebound or rigidity. Bowel sounds faint."
+        },
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 31.6,
+              "hgb": 11.4,
+              "hct": 34,
+              "plt": 262,
+              "neut": 80,
+              "bands": 14
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 3.6,
+              "cl": 104,
+              "hco3": 16,
+              "bun": 44,
+              "cr": 2.4,
+              "glu": 132,
+              "ca": 8.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "alb": 2.4,
+              "lactate": 3.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "result": "The transverse colon is dilated to 7.5 cm, with thickened haustral folds and thumbprinting of its wall. No free air under the diaphragm. A few mildly dilated small bowel loops."
+          }
+        ],
+        "findings": [
+          "distended-abdomen",
+          "dry-mucosa",
+          "ng-tube",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q6-fulminant",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "She is transferred to the intensive care unit and a surgical consultation is requested. Which of the following changes to her C. difficile treatment is most appropriate?",
+      "options": [
+        {
+          "text": "Continue oral vancomycin 125 mg four times daily unchanged",
+          "harmful": true,
+          "why": "She now has fulminant disease (hypotension, ileus and megacolon). With an ileus, little of a low oral dose reaches the colon, so she needs a higher dose, a rectal route and an intravenous drug that reaches the colon through the blood."
+        },
+        {
+          "text": "Switch to intravenous vancomycin with intravenous metronidazole",
+          "why": "Intravenous metronidazole is part of the regimen, but intravenous vancomycin does not reach the colon lumen. Stopping enteral vancomycin removes the most effective drug.",
+          "harmful": true
+        },
+        {
+          "text": "Vancomycin by NG tube and enema plus IV metronidazole",
+          "correct": true,
+          "why": "Fulminant disease: vancomycin 500 mg four times daily by mouth or nasogastric tube, plus intravenous metronidazole 500 mg every 8 hours, which is excreted into the bile and inflamed colon and still reaches it when the bowel is not moving. Because she has an ileus, vancomycin is also given as a retention enema (500 mg in 100 mL saline every 6 hours). Add fluids and vasopressors as needed, avoid antimotility drugs and opioids where possible, and involve surgery early."
+        },
+        {
+          "text": "Switch to oral fidaxomicin 200 mg twice daily",
+          "why": "Fidaxomicin is a good choice for a first episode or a recurrence, but there are too few data on it in fulminant disease, and an oral drug alone will not reliably reach the colon through an ileus."
+        },
+        {
+          "text": "Fecal microbiota transplantation by colonoscopy today",
+          "harmful": true,
+          "why": "Colonoscopy and air insufflation in a dilated, inflamed colon can cause perforation. Fecal transplant is mainly for multiple recurrences, not for a patient in shock with toxic megacolon."
+        }
+      ],
+      "keyPoint": "Fulminant C. difficile (hypotension or shock, ileus, megacolon): vancomycin 500 mg four times daily by mouth or nasogastric tube plus IV metronidazole; add rectal vancomycin if there is ileus; get an early surgical consultation.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 6",
+        "text": [
+          "She needed a low dose of norepinephrine for about 18 hours. The surgeons examined her every few hours, and she did not need an operation. By hospital day 10 her lactate was 1.2 mmol/L, her white count 13,800/uL and her creatinine 1.1 mg/dL; she was passing stool again and her colon measured 4.8 cm on X-ray. The nasogastric tube came out, the metronidazole was stopped, and once she had improved her vancomycin was lowered to 125 mg four times daily by mouth to finish 14 days of treatment. She went home on hospital day 13.",
+          "Three weeks after her last vancomycin dose she comes to the clinic with 2 days of 5 or 6 watery stools a day and mild cramps. She has taken no antibiotics or acid-suppressing drugs since discharge. No fever, no blood in the stool."
+        ],
+        "vitals": {
+          "temp": 37.3,
+          "hr": 88,
+          "bp": "134/80",
+          "rr": 16,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Tired but comfortable.",
+          "heent": "Mucous membranes moist.",
+          "cardio": "Regular rate and rhythm.",
+          "pulm": "Clear to auscultation.",
+          "abdomen": "Soft, not distended. Mild lower abdominal tenderness. Active bowel sounds."
+        },
+        "labs": [
+          {
+            "title": "Stool",
+            "values": {
+              "cdiff": "GDH antigen positive; toxin A/B immunoassay positive"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 10.4,
+              "hgb": 12.4,
+              "hct": 37,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 3.8,
+              "cl": 103,
+              "hco3": 23,
+              "bun": 18,
+              "cr": 0.9,
+              "glu": 104,
+              "ca": 9.0
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-recurrence",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "clostridioides-difficile-infection",
+      "ask": "This is her first recurrence. Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Repeat oral vancomycin 125 mg four times daily for 10 days",
+          "why": "A second standard vancomycin course after vancomycin failed to prevent recurrence leads to frequent further relapses. For a first recurrence after vancomycin, fidaxomicin or a tapered and pulsed vancomycin course are preferred."
+        },
+        {
+          "text": "Oral fidaxomicin 200 mg twice daily for 10 days",
+          "correct": true,
+          "why": "Fidaxomicin is a narrow-spectrum macrocyclic antibiotic that inhibits bacterial RNA polymerase. It spares much of the normal colonic flora and suppresses spore formation, so recurrence rates are lower than with vancomycin. It can be given as a standard 10-day course or an extended pulsed course. A tapered and pulsed oral vancomycin course is an accepted alternative."
+        },
+        {
+          "text": "Oral metronidazole 500 mg three times daily for 14 days",
+          "why": "Metronidazole is not recommended for recurrent C. difficile infection. It is less effective than vancomycin or fidaxomicin, and long or repeated courses cause peripheral neuropathy."
+        },
+        {
+          "text": "Fecal microbiota transplantation as the first treatment",
+          "why": "Fecal transplant and the newer licensed microbiome products are for patients with 2 or more recurrences, given after a course of antibiotics. This is her first recurrence."
+        },
+        {
+          "text": "Saccharomyces boulardii probiotic alone",
+          "why": "Probiotics do not treat active C. difficile infection, and current guidelines do not recommend them for treatment or for preventing recurrence because the evidence is weak. They also carry a small risk of fungemia in very ill patients. She needs an antibiotic that kills the organism."
+        }
+      ],
+      "keyPoint": "First recurrence of C. difficile: fidaxomicin (standard or extended pulsed), or a vancomycin taper and pulse. Two or more recurrences: antibiotics followed by fecal microbiota transplantation or a licensed microbiome product. No test of cure.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 10",
+        "text": [
+          "Her stools were formed again within 4 days of starting fidaxomicin, and she finished the 10-day course. No repeat stool test was sent, because testing after treatment cannot prove cure and many patients stay colonized without disease. At her follow-up visit she has had no further diarrhea.",
+          "Her doctor explains that if diarrhea returns again, she should call early. A second recurrence could be treated with antibiotics followed by fecal microbiota transplantation or a licensed microbiome product. Bezlotoxumab, a monoclonal antibody against toxin B once given to lower the chance of recurrence, was discontinued in 2025 and is no longer an option. Her chart now lists C. difficile infection so that future antibiotics are chosen carefully, and she has not restarted pantoprazole."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "132/78"
+        },
+        "exam": {
+          "general": "Well-appearing.",
+          "abdomen": "Soft, not tender. Normal bowel sounds."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Saldana to Dr. Hale: a 68-year-old retired hotel housekeeping supervisor whose pneumonia treatment was followed by severe, then fulminant C. difficile infection, and a first recurrence treated with fidaxomicin.",
+    "questions": [
+      {
+        "id": "p1-colectomy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "toxic-megacolon",
+        "lead": "She turned around on medical treatment. Suppose she had not.",
+        "ask": "Suppose that 12 hours after the new regimen started she needed rising doses of norepinephrine, her lactate was 5.4 mmol/L, her white count 48,000/uL, and her abdomen had become rigid with rebound tenderness. CT showed thickening of the entire colon without free air. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Colonoscopic decompression with a rectal tube",
+            "why": "Inflating and instrumenting a toxic, dilated colon risks perforation, and decompression does nothing about the toxin-driven inflammation of the whole colon."
+          },
+          {
+            "text": "Continue medical treatment and reassess in 48 hours",
+            "why": "She is getting worse on full medical therapy, with peritonitis and a lactate over 5. Mortality rises sharply when surgery is delayed past this point.",
+            "harmful": true
+          },
+          {
+            "text": "Fecal microbiota transplantation by nasogastric tube",
+            "why": "Fecal transplant has been tried in selected severe cases, but it is not a rescue for a patient in worsening shock with peritonitis. She needs source control now."
+          },
+          {
+            "text": "Subtotal colectomy with end ileostomy",
+            "correct": true,
+            "why": "Fulminant C. difficile colitis that worsens despite maximal medical therapy, with shock, peritonitis, a lactate rising toward 5 or a white count near 50,000, needs urgent surgery. The standard operation removes the whole colon and leaves the rectum, with an end ileostomy. Some centers instead do a diverting loop ileostomy with washout of the colon and vancomycin flushes. Toxic megacolon is a colon over 6 cm (often the transverse colon) with systemic toxicity; it also complicates ulcerative colitis."
+          },
+          {
+            "text": "Transverse colon resection with primary anastomosis",
+            "why": "The colitis involves the whole colon, so removing one segment leaves diseased bowel behind, and joining inflamed bowel in a patient in shock is likely to leak."
+          }
+        ],
+        "keyPoint": "Fulminant C. difficile worsening on medical therapy (shock, peritonitis, perforation, lactate near 5, very high white count): subtotal colectomy with end ileostomy, keeping the rectum. Toxic megacolon = colon over 6 cm with systemic toxicity."
+      },
+      {
+        "id": "p2-post-infectious-ibs",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "irritable-bowel-syndrome",
+        "lead": "Now let's jump ahead a year.",
+        "ask": "A year after her hospital stay she has had crampy lower abdominal pain 2 or 3 days a week for 8 months, starting a few weeks after she finished fidaxomicin. The pain eases after a bowel movement, and on pain days she has 1 or 2 loose stools; on other days her stools are normal. She has no nocturnal symptoms, bleeding or weight loss. CBC, CRP, tTG-IgA with total IgA and fecal calprotectin are normal. She had a normal colonoscopy 11 years ago. She has read about irritable bowel syndrome after infections and asks to start treatment for it. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Start soluble fiber and a low-FODMAP diet",
+            "why": "Her pattern fits post-infectious IBS with diarrhea, and this would be a reasonable first treatment once IBS is the diagnosis. But IBS is a diagnosis made after alarm features are dealt with, and new bowel symptoms at 69 are an alarm feature. Treating first could delay finding a cancer or microscopic colitis."
+          },
+          {
+            "text": "Colonoscopy with random biopsies",
+            "correct": true,
+            "why": "New bowel symptoms that begin after about age 45-50 are an alarm feature, so the colon must be examined before IBS can be diagnosed, and she is overdue for screening anyway. Random biopsies are taken even if the lining looks normal, because microscopic colitis, common in older women and linked to proton pump inhibitors and NSAIDs, is seen only under the microscope and can come with a normal calprotectin. If the colonoscopy is normal, post-infectious IBS with diarrhea is the likely diagnosis: Rome IV pain at least 1 day a week for 3 months, related to defecation and stool change, starting at least 6 months ago, after an infectious gastroenteritis or colitis."
+          },
+          {
+            "text": "CT of the abdomen and pelvis with contrast",
+            "why": "CT can find masses and wall thickening, but it can miss small colon cancers and polyps and cannot detect microscopic colitis. It does not replace a colonoscopy for a change in bowel habit."
+          },
+          {
+            "text": "Repeat C. difficile stool testing",
+            "why": "Testing is only for 3 or more unformed stools in 24 hours, and she has 1 or 2 loose stools on some days with normal days in between. The pattern also does not fit: recurrences usually come within 8 weeks of finishing treatment as steady watery diarrhea, while hers has come and gone for 8 months. A positive result here would more likely mean colonization than infection."
+          },
+          {
+            "text": "Lactose hydrogen breath test",
+            "why": "A breath test can show lactose intolerance, which can mimic IBS. It is not the priority while an alarm feature remains unexplained, and her symptoms are not tied to dairy."
+          }
+        ],
+        "keyPoint": "Suspected IBS with an alarm feature (onset after about age 45-50, bleeding, weight loss, nocturnal symptoms, iron deficiency, family history of colon cancer or IBD): colonoscopy with random biopsies before diagnosing or treating IBS. Post-infectious IBS (usually IBS-D) can follow an infectious gastroenteritis or colitis."
+      },
+      {
+        "id": "p3-ppi-hypomagnesemia",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hypomagnesemia",
+        "lead": "Last one. We stopped her pantoprazole. Here is another reason that matters.",
+        "ask": "Suppose she had stayed on pantoprazole for 3 more years. She then has muscle cramps and a fine tremor. Calcium is 7.2 mg/dL with albumin 4.0 g/dL, potassium 3.0 mEq/L, phosphate 4.0 mg/dL and 25-hydroxyvitamin D 34 ng/mL. PTH is 14 pg/mL (normal 15-65). Magnesium has not been measured. After 3 days of oral potassium chloride and calcium carbonate, her calcium and potassium are unchanged. Which of the following best explains why they have not corrected?",
+        "options": [
+          {
+            "text": "Vitamin D deficiency from poor fat absorption",
+            "why": "Acid suppression does not cause fat malabsorption, and her 25-hydroxyvitamin D is normal. Vitamin D deficiency would also bring a low phosphate and a high PTH."
+          },
+          {
+            "text": "Poor absorption of calcium carbonate without stomach acid",
+            "why": "Calcium carbonate does need acid to dissolve, so citrate is the better salt for patients on acid suppression. But this would not explain her low potassium, and true hypocalcemia should push PTH high, not leave it at 14."
+          },
+          {
+            "text": "Low magnesium blunting PTH and wasting potassium",
+            "correct": true,
+            "why": "Long-term proton pump inhibitors can reduce magnesium absorption through gut channels (TRPM6 and TRPM7). Severe hypomagnesemia blunts PTH release and makes bone and kidney resist PTH, so calcium stays low while PTH is low or inappropriately normal. Intracellular magnesium normally blocks the ROMK potassium channels in the distal nephron; without it, potassium leaks into the urine. Neither problem corrects until magnesium is replaced: check a magnesium level (it will be low), replace it first and stop the proton pump inhibitor."
+          },
+          {
+            "text": "Autoimmune destruction of the parathyroid glands",
+            "why": "Primary hypoparathyroidism gives low calcium, high phosphate and low PTH, but it does not explain potassium wasting. In a patient on a long-term proton pump inhibitor, low magnesium is the likely reversible cause of the low PTH, and PTH recovers once magnesium is replaced."
+          },
+          {
+            "text": "Excess aldosterone driving potassium into the urine",
+            "why": "Hyperaldosteronism causes potassium wasting with hypertension and metabolic alkalosis. It does not lower calcium or PTH, and nothing suggests it here."
+          }
+        ],
+        "keyPoint": "Long-term PPIs can cause hypomagnesemia, which blunts PTH release (and causes PTH resistance), so calcium stays low with a low or normal PTH, and lets ROMK channels waste potassium. Neither corrects until magnesium is replaced."
+      }
+    ]
+  }
+}
