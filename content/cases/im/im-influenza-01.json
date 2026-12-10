@@ -1,0 +1,653 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-influenza-01",
+  "status": "draft",
+  "title": "Influenza in an older adult, then post-influenza MRSA pneumonia",
+  "rotation": "im",
+  "guideline": "IDSA clinical practice guideline on seasonal influenza (2018) with CDC antiviral guidance; ATS/IDSA community-acquired pneumonia guideline (2019); ACIP seasonal influenza vaccine recommendations",
+  "topics": [
+    {
+      "topicId": "influenza",
+      "name": "Influenza: abrupt presentation, high-risk groups, molecular testing, oseltamivir for high-risk patients even after 48 hours",
+      "level": "step2"
+    },
+    {
+      "topicId": "influenza",
+      "name": "Post-exposure chemoprophylaxis for high-risk household contacts; zanamivir and live vaccine avoided in chronic lung disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "influenza",
+      "name": "Neuraminidase inhibitors block virion release; M2 inhibitors and cap-dependent endonuclease inhibitors; antigenic drift vs shift",
+      "level": "step1"
+    },
+    {
+      "topicId": "community-acquired-pneumonia",
+      "name": "Secondary bacterial pneumonia after influenza: S. aureus (including MRSA) necrotizing pneumonia; when to add vancomycin or linezolid; no corticosteroids in influenza",
+      "level": "step2"
+    },
+    {
+      "topicId": "influenza-associated-myositis",
+      "name": "Benign acute childhood myositis after influenza: calf pain, toe-walking, raised creatine kinase, supportive care",
+      "level": "step2"
+    },
+    {
+      "topicId": "adult-immunizations",
+      "name": "Influenza vaccine for adults 65 and older: high-dose, adjuvanted or recombinant preferred; no live vaccine",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-myocarditis",
+      "name": "Viral myocarditis after a respiratory illness: new heart failure, troponin rise, normal coronaries",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Hana Iwasaki",
+    "age": 68,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "bun",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Thank you for seeing me. Every muscle aches, my head is pounding, and I can't stop shivering.",
+    "afterEncounter": "Thank you. Please make sure my husband is looked after too."
+  },
+  "opening": {
+    "time": "Day 3 of illness, emergency department",
+    "at": "Day 3",
+    "text": [
+      "A 68-year-old woman comes to the emergency department in January with 3 days of fever and body aches. She works as a crossing guard outside an elementary school, where many children have been home sick over the past two weeks. Her illness started suddenly, about 70 hours ago, while she was on duty: shaking chills, then a temperature of 39.4 C at home, a pounding frontal headache, aching in her back and thighs, and a dry cough. She has eaten little but is drinking tea and water. She has no shortness of breath, chest pain, vomiting or diarrhea.",
+      "She has type 2 diabetes treated with metformin (last hemoglobin A1c 7.4%) and hypertension treated with lisinopril. She has never smoked. She meant to get this season's influenza vaccine but had not done so yet. At triage she was given a surgical mask and placed in a single room."
+    ],
+    "exam": {
+      "general": "Flushed, sweaty and tired. Moves slowly because of muscle aches. Speaks in full sentences.",
+      "heent": "Mild redness of the posterior pharynx without exudate. Clear nasal discharge. Neck supple.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear to auscultation on both sides. No increased work of breathing.",
+      "msk": "Diffuse tenderness of the thigh and calf muscles without swelling. Full strength.",
+      "neuro": "Alert and oriented. No focal deficits."
+    },
+    "vitals": {
+      "temp": 39.2,
+      "hr": 106,
+      "bp": "134/78",
+      "rr": 20,
+      "spo2": 95,
+      "weight": 64
+    },
+    "findings": [
+      "surgical-mask",
+      "flushing",
+      "diaphoresis"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "influenza",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Rapid influenza antigen test of a nasal swab",
+          "why": "Antigen tests are fast but miss a large share of true infections, so a negative result would not rule influenza out. IDSA prefers molecular tests whenever they are available."
+        },
+        {
+          "text": "Rapid molecular test of a nasopharyngeal swab",
+          "correct": true,
+          "why": "Molecular tests (nucleic acid amplification, such as RT-PCR) are far more sensitive and specific than antigen tests, and rapid versions return within an hour. Ordering it as a combined influenza and SARS-CoV-2 panel also checks for COVID-19, which causes the same picture in winter. In a high-risk patient, treatment should not wait for the result."
+        },
+        {
+          "text": "Viral culture of a nasopharyngeal swab",
+          "why": "Culture takes days and is used for public-health surveillance and resistance testing, not for decisions about an individual patient."
+        },
+        {
+          "text": "Paired acute and convalescent influenza antibody titers",
+          "why": "Serology needs a second sample 2-4 weeks later, so it can only confirm infection after the illness is over. It has no role in acute care."
+        },
+        {
+          "text": "Sputum Gram stain and culture",
+          "why": "Gram stain and culture look for bacteria, not viruses, so they cannot confirm influenza. She has a dry cough and clear lungs, so she has no sputum to send and nothing yet suggests bacterial pneumonia."
+        }
+      ],
+      "keyPoint": "Test for influenza with a molecular assay (NAAT/RT-PCR) of a nasopharyngeal swab. Rapid antigen tests have low sensitivity: a negative result does not rule influenza out.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Day 3",
+        "text": [
+          "The swab and blood results are back. She was given acetaminophen and is drinking fluids. On a short walk her oxygen saturation stays at 95%."
+        ],
+        "labs": [
+          {
+            "title": "Respiratory swab",
+            "values": {
+              "flu-covid": "Influenza A RNA detected. SARS-CoV-2 RNA not detected."
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 136,
+              "k": 4.1,
+              "cl": 101,
+              "hco3": 24,
+              "bun": 18,
+              "cr": 0.8,
+              "glu": 182,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 5.1,
+              "hgb": 13.2,
+              "hct": 39,
+              "plt": 168
+            }
+          },
+          {
+            "title": "Creatine kinase",
+            "values": {
+              "ck": 260
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No consolidation, effusion or edema. Normal heart size."
+          }
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 98
+        }
+      }
+    },
+    {
+      "id": "q2-antiviral",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "influenza",
+      "ask": "Her symptoms began about 70 hours ago. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Supportive care only, because more than 48 hours have passed",
+          "why": "The 48-hour window applies to otherwise healthy outpatients. For people at high risk of complications, such as anyone 65 or older or with diabetes, antiviral treatment still lowers the risk of complications and is recommended whenever they are seen."
+        },
+        {
+          "text": "Oral amantadine for 5 days",
+          "why": "Amantadine and rimantadine block the M2 ion channel of influenza A only. Nearly all circulating influenza A strains are resistant, so these drugs are no longer recommended."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate for 7 days",
+          "why": "Antibiotics do nothing against the virus. Her lungs are clear, her chest X-ray is normal and her white count is low-normal, so there is no sign of bacterial infection right now."
+        },
+        {
+          "text": "Oral oseltamivir 75 mg twice daily for 5 days",
+          "correct": true,
+          "why": "She is at high risk because of her age (65 or older) and her diabetes. High-risk outpatients, and anyone hospitalized or severely ill, should get an antiviral as soon as possible, even beyond 48 hours. Her creatinine clearance is about 68 mL/min, so she needs the full dose; it is lowered when clearance falls to 60 or below."
+        },
+        {
+          "text": "Hospital admission for intravenous peramivir",
+          "why": "She has normal oxygen, a clear chest X-ray and can swallow pills, so she can be treated at home. Intravenous peramivir is an option for patients who cannot take or absorb oral medicine."
+        }
+      ],
+      "keyPoint": "Treat influenza with an antiviral as soon as possible, regardless of symptom duration, in anyone hospitalized, severely ill or at high risk (age 65 or older, pregnancy, chronic heart, lung, kidney or liver disease, diabetes, immunosuppression, nursing home residence, BMI 40 or more). Otherwise healthy outpatients benefit mainly within 48 hours.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 3",
+        "text": [
+          "She took her first dose of oseltamivir in the emergency department and will go home to finish the course, with acetaminophen and plenty of fluids. She is told to return if she becomes short of breath, has chest pain, or if her fever comes back after she has started to feel better.",
+          "Before she leaves, she asks how the new pill works against the virus."
+        ],
+        "findings": [
+          "surgical-mask",
+          "flushing"
+        ]
+      }
+    },
+    {
+      "id": "q3-oseltamivir-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "influenza",
+      "ask": "Oseltamivir is converted by liver enzymes into its active form. Which step of the influenza virus life cycle does the active drug block?",
+      "options": [
+        {
+          "text": "Binding of hemagglutinin to sialic acid on airway cells",
+          "why": "Hemagglutinin attaches the virus to sialic acid on respiratory epithelium. This is the step blocked by neutralizing antibodies made after vaccination, not by oseltamivir."
+        },
+        {
+          "text": "Acidification of the virion interior through the M2 channel",
+          "why": "The M2 proton channel lets the virus uncoat inside the endosome. Amantadine and rimantadine block it, and most current strains are resistant to them."
+        },
+        {
+          "text": "Cap-snatching from host messenger RNA by the viral endonuclease",
+          "why": "The viral polymerase steals capped primers from host mRNA to start its own transcription. Baloxavir blocks this cap-dependent endonuclease."
+        },
+        {
+          "text": "Reverse transcription of the viral RNA genome into DNA",
+          "why": "Influenza does not use reverse transcriptase. Its RNA-dependent RNA polymerase copies the genome directly in the host cell nucleus. Reverse transcription is a step in retroviruses such as HIV."
+        },
+        {
+          "text": "Release of newly formed virions from the infected cell",
+          "correct": true,
+          "why": "New virions bud from the cell but stay stuck to it, because their hemagglutinin binds sialic acid on the cell surface. Neuraminidase cuts these sialic acid residues, freeing the virions and helping them move through mucus. Oseltamivir, zanamivir and peramivir block neuraminidase, so new virions clump on the cell surface and spread less."
+        }
+      ],
+      "keyPoint": "Neuraminidase inhibitors (oseltamivir, zanamivir, peramivir) block the release of new virions. M2 inhibitors (amantadine, rimantadine) block uncoating. Baloxavir blocks the cap-dependent endonuclease. Hemagglutinin mediates attachment to sialic acid.",
+      "reveal": {
+        "text": [
+          "As she gathers her things, she mentions her husband, Tomio, who is 73. He has COPD and uses a tiotropium inhaler every day. He feels well, with no fever or cough. He has not had this season's influenza vaccine either, and they share a bedroom."
+        ]
+      }
+    },
+    {
+      "id": "q4-household-contact",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "influenza",
+      "ask": "Which of the following is the most appropriate recommendation for her husband?",
+      "options": [
+        {
+          "text": "Oral oseltamivir once daily until 7 days after the last exposure, plus an inactivated vaccine",
+          "correct": true,
+          "why": "He is an unvaccinated household contact at high risk (age 73 and COPD). Post-exposure chemoprophylaxis can be offered when started within 48 hours of exposure, which is still the case because he is exposed every day. It is the once-daily prophylaxis dose, continued until 7 days after his last exposure; because he shares a bedroom with her while she is contagious, that runs longer than 7 days from today. An inactivated vaccine can be given the same day: antivirals interfere only with the live nasal vaccine."
+        },
+        {
+          "text": "Oral oseltamivir twice daily for 5 days starting today, plus an inactivated influenza vaccine",
+          "why": "The vaccine is right, but twice-daily dosing for 5 days is the treatment course for someone who is already sick. He has no symptoms, so he needs the once-daily prophylaxis dose, which lasts until 7 days after his last exposure. A 5-day course would also stop while he is still being exposed."
+        },
+        {
+          "text": "Inhaled zanamivir once daily until 7 days after the last exposure, plus an inactivated vaccine",
+          "why": "The timing and the vaccine are right, but the drug is wrong for him. Zanamivir is a dry powder inhaled into the airways. It can cause serious bronchospasm and is not recommended for people with asthma or COPD.",
+          "harmful": true
+        },
+        {
+          "text": "Live attenuated nasal influenza vaccine today, with oseltamivir only if symptoms begin",
+          "why": "The live nasal vaccine is approved only up to age 49 and is avoided in chronic lung disease. It also takes about 2 weeks to protect, far too slow for an exposure that has already happened, and waiting for symptoms leaves a high-risk man unprotected."
+        },
+        {
+          "text": "Observation only, with oseltamivir if his temperature rises above 39 C, and a vaccine next fall",
+          "why": "Watching closely and treating at the first symptom is an option for some contacts, but not with a delay until high fever. In an unvaccinated man with COPD, influenza can quickly trigger a severe COPD flare or pneumonia, and the vaccine should be given now, not next season."
+        }
+      ],
+      "keyPoint": "Household post-exposure chemoprophylaxis for high-risk contacts: oseltamivir once daily, started within 48 hours and continued until 7 days after the last exposure, plus vaccination if not yet vaccinated. Nursing home outbreaks: prophylaxis for all residents for at least 2 weeks and at least 7 days after the last case. Avoid zanamivir in asthma or COPD.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 7",
+        "text": [
+          "Mr. Iwasaki is taking his oseltamivir, received a high-dose influenza vaccine and remains well. Mrs. Iwasaki's fever had gone by Day 5 and she was eating again. Last night she suddenly developed shaking chills and a new fever, followed by a cough with blood-streaked sputum, sharp right-sided chest pain when she breathes in, and worsening shortness of breath. Her husband brought her back to the emergency department.",
+          "She is still within a week of her influenza, so she was masked at triage and placed in a single room on droplet precautions. On room air her saturation was 85%. She is now on oxygen. Blood cultures were drawn and the first results are back."
+        ],
+        "vitals": {
+          "temp": 39.6,
+          "hr": 122,
+          "bp": "94/56",
+          "rr": 30,
+          "spo2": 91,
+          "o2": "5 L nasal cannula"
+        },
+        "exam": {
+          "general": "Ill-appearing, breathing fast, speaking in short phrases. Alert and oriented.",
+          "cardio": "Tachycardic, regular rhythm. Capillary refill 3 seconds.",
+          "pulm": "Bronchial breath sounds and coarse crackles over the right upper and lower lung fields. Crackles at the left base.",
+          "msk": "Muscle tenderness has resolved."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 18.6,
+              "hgb": 12.6,
+              "hct": 38,
+              "plt": 142,
+              "neut": 80,
+              "bands": 12,
+              "lymph": 6
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 134,
+              "k": 4.4,
+              "cl": 99,
+              "hco3": 19,
+              "bun": 26,
+              "cr": 1.3,
+              "glu": 264,
+              "ca": 8.7
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 3.4,
+              "procal": 9.4
+            }
+          },
+          {
+            "title": "Blood cultures",
+            "values": {
+              "bcx": "Drawn; pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Dense consolidation of the right upper and right lower lobes containing several small round lucencies, consistent with early cavitation. Patchy opacity in the left lower lobe. Small right pleural effusion. Normal heart size."
+          }
+        ],
+        "findings": [
+          "nasal-cannula",
+          "iv-line",
+          "tachypnea",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-secondary-pneumonia",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "community-acquired-pneumonia",
+      "ask": "Which of the following is the most likely cause of her worsening?",
+      "options": [
+        {
+          "text": "Progression of primary influenza viral pneumonia",
+          "why": "Primary viral pneumonia worsens steadily from the start of the illness and usually gives diffuse, bilateral interstitial opacities without cavities. She improved first and then became sick again with lobar consolidation and cavitation."
+        },
+        {
+          "text": "Oseltamivir-resistant influenza A infection",
+          "why": "Resistance is uncommon in circulating strains and would cause a prolonged viral illness, not a new lobar, cavitating pneumonia with a high procalcitonin and many band forms."
+        },
+        {
+          "text": "Secondary bacterial pneumonia due to Staphylococcus aureus",
+          "correct": true,
+          "why": "The pattern is classic: improvement from influenza, then a sudden return of high fever days later, with productive, bloody sputum and a new lobar infiltrate. Influenza damages the ciliated airway lining and weakens neutrophil and macrophage function, letting bacteria invade. S. pneumoniae is the most common cause overall, but rapid multilobar spread with cavitation and hemoptysis points to S. aureus, including MRSA strains that make Panton-Valentine leukocidin."
+        },
+        {
+          "text": "Pneumonia due to Legionella pneumophila",
+          "why": "Legionella comes from contaminated water systems and often causes diarrhea, confusion, hyponatremia and raised liver enzymes. It is not tied to recent influenza and rarely cavitates in people with a normal immune system."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "why": "Pneumocystis affects people with weakened cell-mediated immunity, such as advanced HIV or long-term steroids. It causes a slow, dry cough with diffuse bilateral ground-glass opacities, not lobar cavitating consolidation."
+        }
+      ],
+      "keyPoint": "Influenza that improves and then relapses with new fever and productive cough (often days 4-14) suggests secondary bacterial pneumonia: S. pneumoniae, S. aureus (including MRSA), H. influenzae or S. pyogenes. Necrotizing, cavitating, multilobar disease after influenza suggests S. aureus.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 7",
+        "text": [
+          "She has received 2 liters of lactated Ringer's solution, intravenous ceftriaxone and azithromycin, and her oseltamivir continues, with the dose adjusted to her kidney function. Metformin and lisinopril are on hold, and her glucose is managed with insulin. She meets criteria for severe pneumonia and is being moved to the intensive care unit.",
+          "The sputum Gram stain is back."
+        ],
+        "labs": [
+          {
+            "title": "Sputum",
+            "values": {
+              "sputum-cx": "Gram stain: many neutrophils, few epithelial cells, many gram-positive cocci in clusters. Culture pending."
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 112,
+          "bp": "102/60",
+          "rr": 28,
+          "spo2": 92
+        },
+        "findings": [
+          "nasal-cannula",
+          "iv-bag",
+          "tachypnea",
+          "diaphoresis"
+        ]
+      }
+    },
+    {
+      "id": "q6-mrsa-coverage",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "community-acquired-pneumonia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue ceftriaxone and azithromycin without changes",
+          "why": "This regimen covers pneumococcus, methicillin-sensitive S. aureus and atypical organisms, but not MRSA. With severe necrotizing pneumonia after influenza and gram-positive cocci in clusters, missing MRSA could be fatal."
+        },
+        {
+          "text": "Add intravenous vancomycin to the current regimen",
+          "correct": true,
+          "why": "In severe pneumonia, ATS/IDSA advise adding MRSA coverage when there is a strong reason to suspect it. Necrotizing, cavitating pneumonia after influenza and gram-positive cocci in clusters on Gram stain qualify. Vancomycin, dosed by levels, or linezolid are the choices. Keep ceftriaxone and azithromycin until cultures return. Send sputum and blood cultures and an MRSA nasal swab PCR: a negative nasal PCR strongly suggests MRSA is absent and supports stopping anti-MRSA therapy. In necrotizing pneumonia from toxin-producing strains, some experts prefer linezolid or add clindamycin, because both suppress bacterial toxin production."
+        },
+        {
+          "text": "Replace both antibiotics with piperacillin-tazobactam",
+          "why": "Piperacillin-tazobactam adds Pseudomonas coverage, which she has no particular risk for. It still does not cover MRSA, and stopping azithromycin leaves atypical organisms uncovered."
+        },
+        {
+          "text": "Stop oseltamivir now that a bacterial cause has been found",
+          "why": "Hospitalized patients with influenza should complete antiviral treatment even when a bacterial infection is added. Ongoing viral damage to the airway helps the bacteria spread."
+        },
+        {
+          "text": "Add intravenous methylprednisolone",
+          "why": "Corticosteroids are not recommended in influenza pneumonia: they are linked to higher mortality, longer viral shedding and more secondary infections. Trials showing benefit of steroids in severe pneumonia did not include patients with influenza."
+        }
+      ],
+      "keyPoint": "Severe community-acquired pneumonia with a strong reason to suspect MRSA (necrotizing or cavitary pneumonia after influenza, gram-positive cocci in clusters, prior MRSA): add vancomycin or linezolid to the standard regimen, culture first, and narrow once results return.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 9",
+        "text": [
+          "Vancomycin was started that evening, with doses adjusted by blood levels. The sputum culture grew methicillin-resistant S. aureus, and ceftriaxone and azithromycin were stopped. Blood cultures show no growth. She has finished a 5-day oseltamivir course; longer courses are considered for patients who stay severely ill or keep shedding virus, but she is improving.",
+          "She is breathing more easily and eating a little. While you examine her, she says she had flu shots in some past years and asks why a new one is needed every year."
+        ],
+        "labs": [
+          {
+            "title": "Microbiology",
+            "values": {
+              "sputum-cx": "Staphylococcus aureus, heavy growth. Resistant to oxacillin (MRSA). Susceptible to vancomycin (MIC 1 mcg/mL), linezolid, trimethoprim-sulfamethoxazole and doxycycline.",
+              "bcx": "No growth at 48 hours"
+            }
+          },
+          {
+            "title": "Morning labs",
+            "values": {
+              "wbc": 13.2,
+              "cr": 1,
+              "lactate": 1.3
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 38.2,
+          "hr": 96,
+          "bp": "122/70",
+          "rr": 22,
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Tired but comfortable at rest. Speaks in full sentences.",
+          "pulm": "Crackles over the right upper and lower lung fields, fewer than before."
+        },
+        "findings": [
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-antigenic-drift",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "influenza",
+      "ask": "Which of the following best explains why the influenza vaccine must be updated every year?",
+      "options": [
+        {
+          "text": "Reassortment of genome segments between human and animal strains",
+          "why": "This is antigenic shift. When two influenza A strains infect the same cell, their 8 RNA segments can mix and produce a new hemagglutinin or neuraminidase subtype. Shift is rare and unpredictable and causes pandemics, not the yearly change in strains."
+        },
+        {
+          "text": "Loss of all memory B cells within a year of vaccination",
+          "why": "Antibody levels do fall over months, especially in older adults, but memory B cells persist. Falling antibody levels do not explain why the strains in the vaccine change."
+        },
+        {
+          "text": "Programmed switching among many surface protein genes",
+          "why": "This is antigenic variation by gene switching, used by Trypanosoma brucei (variant surface glycoprotein), Borrelia recurrentis and the pili of Neisseria gonorrhoeae. Influenza changes by random mutation, not by switching genes."
+        },
+        {
+          "text": "Point mutations in the hemagglutinin and neuraminidase genes",
+          "correct": true,
+          "why": "This is antigenic drift. The influenza RNA polymerase makes copying errors and cannot proofread, so small changes build up in the surface proteins every season. Antibodies from last year's strain bind less well, which causes yearly epidemics and is why the vaccine strains are chosen again each year. Influenza A and B both drift."
+        },
+        {
+          "text": "Viral blocking of MHC class I antigen presentation",
+          "why": "Some DNA viruses, such as cytomegalovirus and adenovirus, hide from T cells this way. It does not explain the yearly change in influenza strains, and vaccine protection depends mainly on antibodies to hemagglutinin."
+        }
+      ],
+      "keyPoint": "Antigenic drift: point mutations in hemagglutinin and neuraminidase (error-prone RNA polymerase) cause yearly epidemics and yearly vaccine updates. Antigenic shift: reassortment of genome segments (influenza A only, often with animal strains) creates a new subtype and can cause a pandemic.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 14",
+        "text": [
+          "Her fever settled on Day 10 and she came off oxygen on Day 12. A repeat chest X-ray shows the right-sided consolidation beginning to clear, with stable small cavities. She was switched to oral linezolid to complete her antibiotic course at home, with a weekly blood count while she takes it. Her glucose is back in her usual range and metformin and lisinopril have been restarted.",
+          "Before discharge the team gives her a pneumococcal conjugate vaccine and plans this season's influenza vaccine with her. A follow-up chest X-ray is booked for 6-8 weeks. She plans to return to the crosswalk once she can walk a block without getting short of breath."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 82,
+          "bp": "128/76",
+          "rr": 16,
+          "spo2": 95,
+          "o2": "room air"
+        },
+        "exam": {
+          "pulm": "A few crackles at the right base. Breathing comfortably."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Iwasaki to Dr. Hale: a 68-year-old school crossing guard with diabetes and hypertension who had influenza A, was treated with oseltamivir on Day 3, and returned on Day 7 with necrotizing MRSA pneumonia that responded to vancomycin.",
+    "questions": [
+      {
+        "id": "p1-childhood-myositis",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "influenza-associated-myositis",
+        "lead": "Influenza can cause other complications in children.",
+        "ask": "A 7-year-old boy had influenza B confirmed 4 days ago, and his fever went away yesterday. This morning he refused to walk, and when he does, he walks on his toes with stiff legs. Both calves are tender when squeezed but not swollen. With encouragement, strength is full at the hips and knees, and knee and ankle reflexes are normal. He has no rash. Creatine kinase is 4,800 U/L, and the urine dipstick is negative for blood. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Guillain-Barre syndrome",
+            "why": "Guillain-Barre can follow a viral illness, but it causes ascending weakness with lost reflexes, and creatine kinase is normal because the problem is in the nerves, not the muscle. His reflexes are normal and his strength is full; he walks badly because his calves hurt."
+          },
+          {
+            "text": "Benign acute childhood myositis",
+            "correct": true,
+            "why": "This follows influenza (A or B, with B especially common in children), usually in school-age boys, as the fever is ending. Inflamed calf muscles cause bilateral calf pain and tenderness, a refusal to walk or toe-walking, and a moderately raised creatine kinase, while strength and reflexes stay normal. Treatment is supportive: fluids, rest and acetaminophen or ibuprofen (never aspirin, because of Reye syndrome). It resolves within about a week; dark urine, true weakness or a rising creatine kinase would suggest rhabdomyolysis and need further care."
+          },
+          {
+            "text": "Juvenile dermatomyositis",
+            "why": "Dermatomyositis develops over weeks with symmetric weakness of the hips and shoulders, often with mild aching, and skin signs such as a violet rash on the eyelids and red papules over the knuckles. It is not an acute calf pain after influenza, and he has no rash."
+          },
+          {
+            "text": "Duchenne muscular dystrophy",
+            "why": "Duchenne causes slowly progressive weakness from early childhood, with enlarged calves, a Gowers sign and a very high creatine kinase at all times. It does not appear suddenly after a viral illness, and the calves are not acutely tender."
+          },
+          {
+            "text": "Acute osteomyelitis of the tibia",
+            "why": "Osteomyelitis is usually one-sided, with focal bone tenderness, ongoing fever and raised inflammatory markers. Creatine kinase is not raised, and a problem in both calves at once points to the muscles."
+          }
+        ],
+        "keyPoint": "Benign acute childhood myositis: a school-age child with bilateral calf pain and toe-walking as influenza fever ends, moderately raised creatine kinase, normal strength and reflexes. Supportive care; check the urine for myoglobin, and avoid aspirin."
+      },
+      {
+        "id": "p2-vaccine-65",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "adult-immunizations",
+        "lead": "Let's talk prevention. She had not been vaccinated this season.",
+        "ask": "Which of the following is the preferred influenza vaccine for Mrs. Iwasaki?",
+        "options": [
+          {
+            "text": "Live attenuated nasal vaccine, one dose",
+            "why": "The live nasal vaccine is approved only for ages 2-49 and is avoided in people with chronic conditions. She is 68."
+          },
+          {
+            "text": "Standard-dose inactivated vaccine, two doses 4 weeks apart",
+            "why": "Two doses in one season are only for children aged 6 months to 8 years who have not had at least 2 doses before. Adults need one dose a year."
+          },
+          {
+            "text": "High-dose inactivated vaccine, one dose",
+            "correct": true,
+            "why": "Older adults respond less strongly to vaccines. For everyone 65 or older, ACIP prefers one of three vaccines that give better protection: high-dose inactivated, adjuvanted inactivated or recombinant. Having had influenza A this season does not replace the vaccine, which also protects against the other strains in circulation."
+          },
+          {
+            "text": "Standard-dose inactivated vaccine, one dose",
+            "why": "This is acceptable at her age only when none of the preferred vaccines is available. A vaccine should never be delayed to wait for one, but a preferred product is the best choice."
+          },
+          {
+            "text": "No vaccine, since natural infection protects for several years",
+            "why": "Infection protects mainly against that one strain, and antigenic drift changes the strains from season to season. Yearly vaccination is recommended for everyone 6 months and older, including people who just had influenza."
+          }
+        ],
+        "keyPoint": "Influenza vaccine every year for everyone 6 months or older. At 65 or older, prefer high-dose, adjuvanted or recombinant vaccine. The live nasal vaccine is only for healthy, nonpregnant people aged 2-49."
+      },
+      {
+        "id": "p3-myocarditis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-myocarditis",
+        "lead": "Last one. Viruses can reach the heart as well.",
+        "ask": "A 29-year-old man had fever, sore throat and body aches 10 days ago. Over the past 4 days he has become short of breath on exertion and cannot lie flat. He has no other medical problems, drinks 2 or 3 beers a month and uses no drugs. He has jugular venous distension, an S3 gallop and crackles at both bases. Troponin I is 3.6 ng/mL. ECG and telemetry show only sinus tachycardia, with diffuse nonspecific ST-T changes. Echocardiography shows a mildly dilated left ventricle with global hypokinesis, ejection fraction 30%, normal wall thickness, normal valves and no pericardial effusion. Coronary angiography is normal. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Stress-induced (takotsubo) cardiomyopathy",
+            "why": "Takotsubo usually affects older women after intense emotional or physical stress, and the echo shows ballooning of the apex with a working base, not global hypokinesis after a viral illness."
+          },
+          {
+            "text": "Acute pericarditis",
+            "why": "Pericarditis causes sharp chest pain that is better leaning forward, a friction rub, diffuse ST elevation with PR depression, and a normal ejection fraction. His problem is a weak heart muscle."
+          },
+          {
+            "text": "Alcohol-related dilated cardiomyopathy",
+            "why": "Heavy drinking over many years can cause a dilated, weak left ventricle, but it develops gradually, and troponin is usually only mildly raised. He drinks very little, and his heart failure began days after a viral illness with a marked troponin rise."
+          },
+          {
+            "text": "Giant cell myocarditis",
+            "why": "This rare autoimmune myocarditis causes rapidly worsening heart failure with ventricular tachycardia or heart block, often in people with other autoimmune diseases or a thymoma, and it does not respond to standard care. It is diagnosed by endomyocardial biopsy and treated with immunosuppression. He has sinus tachycardia only and a clear viral trigger, so ordinary viral myocarditis is far more likely; giant cell myocarditis would be suspected if he deteriorated or developed new arrhythmias despite treatment."
+          },
+          {
+            "text": "Acute viral myocarditis",
+            "correct": true,
+            "why": "New heart failure with a troponin rise and global hypokinesis days after a viral illness, with normal coronary arteries, points to myocarditis. Causes include coxsackie B, adenovirus, parvovirus B19, HHV-6, influenza and SARS-CoV-2. Cardiac MRI is the main noninvasive test to confirm it (edema and patchy late gadolinium enhancement that spares the subendocardium). Treatment is standard heart failure care and support; endomyocardial biopsy is kept for severe or unexplained cases."
+          }
+        ],
+        "keyPoint": "Myocarditis: new heart failure or arrhythmia with troponin rise after a viral illness and normal coronaries. Confirm with cardiac MRI (biopsy if severe or not improving); treat with supportive heart failure care."
+      }
+    ]
+  }
+}
