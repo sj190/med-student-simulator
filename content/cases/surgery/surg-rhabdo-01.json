@@ -1,0 +1,757 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-rhabdo-01",
+  "status": "draft",
+  "title": "A night on the floor: displaced femoral neck fracture with rhabdomyolysis and pigment kidney injury",
+  "rotation": "surgery",
+  "guideline": "AAOS Clinical Practice Guideline: Management of Hip Fractures in Older Adults (2021); ACCP guideline on VTE prevention in orthopedic surgery (2012)",
+  "topics": [
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Rhabdomyolysis after a long time on the floor: CK, heme-positive urine without red cells, electrolyte pattern",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "High-volume isotonic fluids to a urine output target; no routine bicarbonate, mannitol or diuretics",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Early hypocalcemia is left alone unless symptomatic or with hyperkalemic ECG changes; rebound hypercalcemia in recovery",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "Myoglobin vs hemoglobin: size, haptoglobin binding, plasma color and filtration",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-tubular-necrosis",
+      "name": "Pigment-induced tubular injury: casts, heme toxicity, vasoconstriction; muddy brown casts",
+      "level": "step2"
+    },
+    {
+      "topicId": "prerenal-acute-kidney-injury",
+      "name": "Volume depletion as a contributor, not the whole explanation",
+      "level": "step2"
+    },
+    {
+      "topicId": "hyperkalemia",
+      "name": "Potassium release from injured muscle: ECG and telemetry",
+      "level": "step2"
+    },
+    {
+      "topicId": "hip-fracture",
+      "name": "Hip fracture: shortened, externally rotated leg; AP pelvis and lateral hip X-rays, MRI if occult",
+      "level": "step2"
+    },
+    {
+      "topicId": "hip-fracture",
+      "name": "Surgery within 24-48 hours once medically optimized; don't wait for labs to normalize",
+      "level": "step2"
+    },
+    {
+      "topicId": "hip-fracture",
+      "name": "Displaced femoral neck fracture in an older adult: arthroplasty; intertrochanteric: nail or sliding hip screw",
+      "level": "step2"
+    },
+    {
+      "topicId": "avascular-necrosis",
+      "name": "Femoral head blood supply from the medial circumflex femoral artery",
+      "level": "step1"
+    },
+    {
+      "topicId": "pressure-injury",
+      "name": "Pressure injury after a long lie: staging (1-4), offloading, repositioning and moist dressings",
+      "level": "step2"
+    },
+    {
+      "topicId": "deep-vein-thrombosis",
+      "name": "VTE prophylaxis after hip fracture surgery: LMWH up to 35 days",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "Fragility hip fracture means osteoporosis: treat without waiting for DEXA; zoledronic acid",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Pearl Jefferson",
+    "age": 81,
+    "sex": "F",
+    "weightKg": 56,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "bun",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "I've been lying on that kitchen floor since last night. Please don't move my right leg.",
+    "afterEncounter": "Thank you for checking on me. Could someone let my neighbor know I'm all right?"
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "An 81-year-old woman is brought to the emergency department at 8 in the morning after her neighbor found her on her kitchen floor. She got up a little after 10 last night for a glass of water, caught her slipper on the edge of a rug and landed on her right side. She could not stand or reach the telephone, and she lay there for about 10 hours until the neighbor let herself in with a spare key.",
+      "She did not hit her head or lose consciousness, and she had no chest pain, palpitations or lightheadedness before the fall. She has severe right groin pain and cannot move her right leg. She has had nothing to eat or drink since yesterday evening.",
+      "She has hypertension and high cholesterol and takes amlodipine, hydrochlorothiazide and atorvastatin. Most nights she also takes an over-the-counter sleep tablet that contains diphenhydramine and acetaminophen. She lives alone, walks without an aid, and worked the telephone switchboard at the county hospital for 38 years."
+    ],
+    "exam": {
+      "general": "Thin, alert and oriented. Skin cool to the touch. Winces with any movement of the right leg.",
+      "heent": "Dry mucous membranes. No scalp swelling or tenderness.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender.",
+      "msk": "Right leg shortened and externally rotated. Gentle log-rolling of the right leg causes severe groin pain, and she cannot lift her heel off the bed. The right buttock and outer thigh are tender and firm but compressible. Foot pulses present, sensation in the foot normal.",
+      "skin": "Bruising over the right side of the hip and the right elbow. A 4 cm patch of red, intact skin over the right greater trochanter does not blanch with pressure.",
+      "neuro": "Oriented to person, place and time. Follows commands. No focal deficits."
+    },
+    "vitals": {
+      "temp": 35.9,
+      "hr": 108,
+      "bp": "104/62",
+      "rr": 18,
+      "spo2": 96,
+      "weight": 56
+    },
+    "findings": [
+      "leg-rotated-right",
+      "ecchymoses",
+      "dry-mucosa",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-hip-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hip-fracture",
+      "ask": "Which of the following is the most appropriate initial imaging study for her hip?",
+      "options": [
+        {
+          "text": "MRI of the right hip without contrast",
+          "why": "MRI is the best test for an occult hip fracture: when X-rays are normal but the patient still cannot bear weight or has pain with hip movement. It is not the first study, and her deformity already points to a fracture that plain films will show."
+        },
+        {
+          "text": "CT of the pelvis without contrast",
+          "why": "CT is a second choice for an occult fracture when MRI cannot be done, or for planning repair of complex pelvic and acetabular fractures. It is not the first study for a suspected hip fracture."
+        },
+        {
+          "text": "AP pelvis and lateral right hip X-rays",
+          "correct": true,
+          "why": "A shortened, externally rotated leg with groin pain after a fall is a hip fracture until proven otherwise. Plain films come first: an AP view of the whole pelvis (which also shows the other hip and the pubic rami) and a lateral view of the injured hip. A cross-table lateral is used rather than a frog-leg view, which would mean rotating a broken hip. If both are normal and suspicion remains, MRI follows."
+        },
+        {
+          "text": "Ultrasound of the right hip joint",
+          "why": "Hip ultrasound looks for a joint effusion and can guide aspiration when septic arthritis is suspected. It does not reliably show a fracture."
+        },
+        {
+          "text": "DEXA scan of the hip and lumbar spine",
+          "why": "Bone density testing is part of outpatient osteoporosis care. It does not diagnose an acute fracture and has no role in the emergency workup."
+        }
+      ],
+      "keyPoint": "Suspected hip fracture: AP pelvis and lateral hip X-rays first. If they are normal but pain or inability to bear weight persists, get an MRI (CT if MRI is not possible).",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The emergency physician places a fascia iliaca nerve block. Her pain falls from 9 to 3 out of 10, and she needs no further opioid. One liter of 0.9% saline has run in.",
+          "While she was in radiology, blood and urine were sent. A bladder scan was done before she voided. Her creatinine at a clinic visit 3 months ago was 0.8 mg/dL."
+        ],
+        "tests": [
+          {
+            "id": "xr-hip",
+            "name": "Pelvis and right hip X-rays (AP pelvis and cross-table lateral of the right hip)",
+            "result": "Displaced subcapital fracture of the right femoral neck. The head is completely separated from the neck, and the femoral shaft is pulled upward and rotated outward. The intertrochanteric region, pelvis and left hip are intact. Diffuse thinning of the bones."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 104. PR, QRS and QT intervals normal. T waves normal in shape, not peaked. No ST changes."
+          },
+          {
+            "id": "bladder-scan",
+            "name": "Bedside bladder scan",
+            "result": "About 120 mL of urine in the bladder."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 5.7,
+              "cl": 105,
+              "hco3": 19,
+              "bun": 42,
+              "cr": 2.1,
+              "glu": 124,
+              "ca": 7.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 6.4,
+              "mg": 2.2,
+              "uric": 8.9,
+              "ck": 38600,
+              "ast": 386,
+              "alt": 74,
+              "ldh": 1240,
+              "alb": 3.7,
+              "trop": 0.02
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.8,
+              "hgb": 13.1,
+              "hct": 40,
+              "plt": 228
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-color": "Dark brown (tea-colored), cloudy",
+              "ua-sg": 1.022,
+              "ua-ph": 5.5,
+              "ua-protein": "Trace",
+              "ua-blood": "Large (3+)",
+              "ua-rbc": "0-2 /hpf",
+              "ua-casts": "Many pigmented (muddy brown) granular casts",
+              "ua-le": "Negative",
+              "ua-nitrite": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-aki-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "rhabdomyolysis",
+      "ask": "Which of the following is the most likely cause of her acute kidney injury?",
+      "options": [
+        {
+          "text": "Pigment-induced tubular injury from muscle breakdown",
+          "correct": true,
+          "why": "Ten hours of lying on her right side crushed the muscles of her buttock and thigh. Her CK of 38,600 U/L is far above 5 times normal, the dipstick shows large blood with only 0-2 red cells (heme pigment without red cells, which here is myoglobin), and the muddy brown casts show tubular injury. Injured muscle also releases potassium, phosphate and uric acid, raises AST and LDH more than ALT, and adds organic acids that open the anion gap (16 here). Calcium falls because it is deposited in the damaged muscle. Myoglobin harms the kidney in three ways: it forms casts that block the tubules, especially in acidic urine; its heme iron injures tubular cells through oxidation; and it soaks up nitric oxide, so the renal vessels constrict. Dehydration and her diuretic make it worse, and her statin adds risk."
+        },
+        {
+          "text": "Volume depletion alone (prerenal azotemia)",
+          "why": "She is dry, and that contributes, but pure prerenal injury leaves a bland urine sediment. It does not explain a CK of 38,600, a dipstick strongly positive for blood without red cells, or pigmented granular casts."
+        },
+        {
+          "text": "Acute interstitial nephritis from hydrochlorothiazide",
+          "why": "Interstitial nephritis brings white cells and white cell casts in the urine, sometimes with fever, rash or eosinophilia, usually after starting a drug. She has taken this diuretic for years, and her urine shows pigment casts, not white cells."
+        },
+        {
+          "text": "Acute glomerulonephritis",
+          "why": "Glomerular disease puts blood in the urine with many red cells, often misshapen, and red cell casts. Her dipstick is positive for heme, but microscopy shows almost no red cells."
+        },
+        {
+          "text": "Obstruction from urinary retention",
+          "why": "Her nightly diphenhydramine could cause retention, but the bladder scan shows only about 120 mL. Postrenal injury needs obstruction of both kidneys' outflow, usually at the bladder neck, with a large bladder volume."
+        }
+      ],
+      "keyPoint": "Rhabdomyolysis: CK above 5 times normal (often over 10,000), urine dipstick positive for blood with few or no red cells, high potassium, phosphate and uric acid, and low calcium. Myoglobin injures the kidney by tubular casts, direct heme toxicity and vasoconstriction.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "A urinary catheter is placed so output can be measured each hour; 60 mL of dark brown urine drains. She is put on a cardiac monitor. Her atorvastatin and hydrochlorothiazide are held, and the team avoids NSAIDs and contrast.",
+          "The muscles of her right buttock and thigh remain soft enough to compress, and her pain is controlled by the block, so there is no sign of compartment syndrome; they will be rechecked every few hours. She is turned onto her left side on a pressure-redistributing mattress to keep weight off the red skin over her right hip.",
+          "The laboratory adds a comment to her blood sample: serum clear, not hemolyzed."
+        ],
+        "labs": [
+          {
+            "title": "Hemolysis check",
+            "values": {
+              "haptoglobin": 152
+            }
+          }
+        ],
+        "findings": [
+          "leg-rotated-right",
+          "ecchymoses",
+          "dry-mucosa",
+          "iv-bag",
+          "foley-catheter",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q3-myoglobin-vs-hemoglobin",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "rhabdomyolysis",
+      "ask": "Her urine dipstick is strongly positive for blood with almost no red cells, yet her separated serum is clear rather than pink. Which of the following properties of the pigment best explains why her serum is not discolored?",
+      "options": [
+        {
+          "text": "Haptoglobin binds it and carries it to the liver",
+          "why": "Haptoglobin binds free hemoglobin, not myoglobin. Macrophages in the liver and spleen clear the hemoglobin-haptoglobin complex quickly. In hemolysis, haptoglobin is used up and falls; hers is normal. Only when it runs out does free hemoglobin stay in the plasma, turning it pink, and spill into the urine."
+        },
+        {
+          "text": "It is turned into bilirubin before reaching the blood",
+          "why": "Heme proteins are broken down to bilirubin in macrophages over hours to days. Myoglobin leaks from damaged muscle straight into the blood; it is not converted first."
+        },
+        {
+          "text": "It is a large tetramer that cannot cross the capillaries",
+          "why": "This describes hemoglobin, a four-chain protein of about 64 kDa. Myoglobin is a single chain of about 17 kDa."
+        },
+        {
+          "text": "It lacks the heme group that gives hemoglobin its color",
+          "why": "Myoglobin contains heme. That is why the dipstick, which detects the peroxidase activity of heme, is positive even though there are no red cells."
+        },
+        {
+          "text": "It is small and loosely bound, so the kidneys filter it fast",
+          "correct": true,
+          "why": "Myoglobin is a single 17 kDa chain that binds plasma proteins only weakly. It passes freely through the glomerulus and is cleared within hours, so its plasma level rarely gets high enough to color the serum, while the urine turns tea-colored. In hemolysis, hemoglobin is first bound by haptoglobin and the complex is cleared by macrophages; once haptoglobin is used up, free hemoglobin builds up and turns the plasma pink. Clear serum with heme-positive urine points to myoglobin; pink serum with low haptoglobin points to hemoglobin. The CK rise comes mostly from the MM isoform found in skeletal muscle (MB is the heart form, BB the brain form)."
+        }
+      ],
+      "keyPoint": "Myoglobinuria: heme-positive urine, no red cells, clear plasma, normal haptoglobin. Hemoglobinuria: heme-positive urine, no red cells, pink plasma, low haptoglobin.",
+      "reveal": {
+        "text": [
+          "She has had 1.5 liters of 0.9% saline. Her urine output over the last hour was 45 mL. Her lungs are clear, her neck veins are flat, and her oxygen saturation is 96% on room air."
+        ]
+      }
+    },
+    {
+      "id": "q4-fluid-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "rhabdomyolysis",
+      "ask": "Which of the following is the most appropriate fluid plan?",
+      "options": [
+        {
+          "text": "Isotonic fluid at a maintenance rate of 75 mL/h",
+          "why": "A maintenance rate replaces only normal daily losses. She is already depleted and needs enough flow through the kidneys to dilute myoglobin and wash out casts; 75 mL/h will not reach a urine output anywhere near the target."
+        },
+        {
+          "text": "Isotonic fluid titrated to a urine output of 200-300 mL/h",
+          "correct": true,
+          "why": "Early, generous isotonic fluid is the main treatment. It restores volume, dilutes myoglobin and washes casts through the tubules. Give further boluses, then run 0.9% saline or lactated Ringer's fast enough to keep urine output at about 200-300 mL/h, and continue until CK is clearly falling and the urine clears. Because she is 81, check lungs, neck veins, oxygen and weight every few hours and slow down if she shows signs of overload. Sodium bicarbonate, mannitol and loop diuretics are not routine: none has been shown to prevent kidney failure, bicarbonate lowers ionized calcium, and diuretics deplete volume. Keep her on the monitor and recheck potassium often. Dialysis is needed for hyperkalemia, acidosis or volume overload that do not respond to treatment, or for persistent oliguria with rising uremia."
+        },
+        {
+          "text": "5% dextrose in water titrated to a high urine output",
+          "harmful": true,
+          "why": "Dextrose in water is free water once the sugar is used: most of it moves into cells instead of staying in the circulation, so it does little to restore volume. Several liters a day would drop her sodium quickly and could cause brain swelling. Resuscitation uses isotonic fluid."
+        },
+        {
+          "text": "Hold fluids until a central line can measure her venous pressure",
+          "why": "Central venous pressure is a poor guide to fluid needs, and placing a line delays the treatment that protects her kidneys. Bedside checks (urine output, lungs, neck veins, oxygen, weight) are enough to guide fluids in a patient without heart failure.",
+          "harmful": true
+        },
+        {
+          "text": "Isotonic fluid limited to 1 liter per day to protect her heart",
+          "harmful": true,
+          "why": "She is volume depleted and has pigment kidney injury. Holding back fluid lets myoglobin concentrate in the tubules and greatly raises the risk of kidney failure. Age calls for closer monitoring, not fluid restriction; she has no heart failure."
+        }
+      ],
+      "keyPoint": "Rhabdomyolysis: early high-volume isotonic fluid titrated to a urine output of about 200-300 mL/h, with checks for overload every few hours in older patients. Bicarbonate, mannitol and loop diuretics are not routine.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 7",
+        "text": [
+          "After another liter as a bolus, saline is running at 250 mL/h. Her urine output has been 210-260 mL/h for the last 3 hours, and the urine is now red-brown rather than dark brown. Her lungs are clear, and she has no tingling, cramps or twitching. Her right thigh compartments remain soft.",
+          "The new results are back, along with a repeat ECG."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 90,
+          "bp": "126/72"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 5.1,
+              "cl": 109,
+              "hco3": 20,
+              "bun": 36,
+              "cr": 1.8,
+              "glu": 108,
+              "ca": 7.4
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ica": 3.9,
+              "phos": 5.9,
+              "alb": 3.4,
+              "ck": 52300
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 90. QTc 452 ms. T waves normal, not peaked. No ST changes."
+          }
+        ],
+        "exam": {
+          "heent": "Mucous membranes moist.",
+          "neuro": "Alert and oriented. Tapping in front of the ear causes no twitching of the face, and a blood pressure cuff inflated on the arm for 3 minutes causes no hand spasm."
+        },
+        "findings": [
+          "leg-rotated-right",
+          "ecchymoses",
+          "iv-bag",
+          "foley-catheter",
+          "ecg-leads"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-low-calcium",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "rhabdomyolysis",
+      "ask": "Her total calcium has fallen to 7.4 mg/dL and her ionized calcium is 3.9 mg/dL. Which of the following is the most appropriate management of her calcium?",
+      "options": [
+        {
+          "text": "Intravenous calcium gluconate to normalize her calcium",
+          "why": "Early in rhabdomyolysis, calcium moves into injured muscle and binds phosphate there. Giving calcium adds to these deposits and to the high calcium that often follows in the recovery phase. IV calcium is given only for symptoms (tetany, seizures), for hyperkalemia with ECG changes, or for arrhythmia. She has none of these."
+        },
+        {
+          "text": "Oral calcium carbonate with each meal",
+          "why": "She has no symptoms, and the low calcium corrects as the muscle heals. Extra calcium now adds to deposits in the muscle and to later hypercalcemia."
+        },
+        {
+          "text": "Oral calcitriol to raise intestinal calcium absorption",
+          "why": "Calcitriol raises both calcium and phosphate absorption. Her phosphate is high, and calcitriol levels often rise on their own during recovery, which is one cause of the rebound hypercalcemia."
+        },
+        {
+          "text": "No calcium now; recheck it with each set of electrolytes",
+          "correct": true,
+          "why": "Low calcium is expected early in rhabdomyolysis: calcium enters damaged muscle cells and precipitates with the phosphate released from them, and high phosphate also lowers calcitriol. If she has no symptoms and a normal ECG, leave it alone and follow it. During recovery the deposited calcium is released and calcitriol rises, so calcium can overshoot into hypercalcemia, especially as the kidneys recover. Treat only for symptoms or for hyperkalemia with ECG changes."
+        },
+        {
+          "text": "Sodium bicarbonate to correct her mild acidosis",
+          "why": "Raising the pH makes more calcium bind to albumin and lowers ionized calcium further, which could bring on tetany. Her acidosis is mild and improving with fluid."
+        }
+      ],
+      "keyPoint": "Early hypocalcemia in rhabdomyolysis is not treated unless there are symptoms or hyperkalemic ECG changes: extra calcium deposits in injured muscle and adds to rebound hypercalcemia during recovery.",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Hour 13",
+        "text": [
+          "It is evening. Her urine output remains 220-280 mL/h and the urine is lighter. She is comfortable, with no shortness of breath. The orthopedic surgeon has reviewed her X-rays and recommends an operation.",
+          "Before planning the anesthetic, the anesthesiologist reviews her chart and asks about the creatine kinase, which is still rising."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 86,
+          "bp": "130/72"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.8,
+              "cl": 109,
+              "hco3": 21,
+              "bun": 31,
+              "cr": 1.6,
+              "glu": 112,
+              "ca": 7.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 5.4,
+              "ck": 61800
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-surgery-timing",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hip-fracture",
+      "ask": "The anesthesiologist asks whether the operation should wait until her creatine kinase is normal. Which of the following is the most appropriate plan?",
+      "options": [
+        {
+          "text": "Postpone surgery until her creatine kinase is normal",
+          "why": "CK usually peaks 1-3 days after the injury and can take a week or more to normalize. Waiting that long for a number exposes her to the harms of lying in bed with a broken hip, while the dangers that matter today (potassium, volume, kidney function) are already under control."
+        },
+        {
+          "text": "Postpone surgery until her creatinine is back to baseline",
+          "why": "Her creatinine is falling and her potassium is normal, so she is safe for anesthesia. Kidney recovery after pigment injury can take days to weeks; full recovery is not a condition for surgery."
+        },
+        {
+          "text": "Proceed tomorrow morning, continuing fluids and monitoring",
+          "correct": true,
+          "why": "Hip fracture surgery within 24-48 hours of arrival lowers death, pneumonia, pressure injury, delirium and blood clots. Delay is justified only to correct problems that make anesthesia unsafe, such as hyperkalemia, severe volume depletion or uncontrolled heart failure. Her potassium is now normal, she is well filled and her urine output is good. She can go to the operating room in the morning with fluids running, potassium checked beforehand and succinylcholine avoided, because it releases potassium from muscle."
+        },
+        {
+          "text": "Obtain a transthoracic echocardiogram before surgery",
+          "why": "Routine echocardiography before hip fracture surgery delays the operation without improving outcomes. It is reserved for new signs of heart disease, such as an unexplained murmur or heart failure. Her exam and ECG are normal."
+        },
+        {
+          "text": "Treat the fracture without surgery to protect her kidneys",
+          "harmful": true,
+          "why": "A displaced femoral neck fracture will not heal without surgery. Treating it in bed leaves her in pain and unable to walk, with high rates of pneumonia, clots, pressure injury and death. Nonoperative care is for patients who could not survive anesthesia or who were not walking before."
+        }
+      ],
+      "keyPoint": "Hip fracture surgery within 24-48 hours improves outcomes. Correct what makes anesthesia unsafe (hyperkalemia, volume depletion), then operate; do not wait for CK or creatinine to normalize.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Her CK peaked overnight at 62,400 U/L and is now falling. Fluids continue at 200 mL/h; her lungs are clear and her weight is up 1.5 kg. The red patch over her right hip is unchanged, with intact skin.",
+          "Anesthesia plans a spinal anesthetic. Before going to the operating room, the surgeon reviews the X-rays with you."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 84,
+          "bp": "132/74",
+          "weight": 57.5
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.5,
+              "cl": 108,
+              "hco3": 22,
+              "bun": 26,
+              "cr": 1.3,
+              "glu": 104,
+              "ca": 7.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 4.6,
+              "ck": 47200
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7-operation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hip-fracture",
+      "ask": "Before the fall she lived alone and walked without an aid. Which of the following is the most appropriate operation for her fracture?",
+      "options": [
+        {
+          "text": "Hip arthroplasty replacing the femoral head",
+          "correct": true,
+          "why": "Most of the femoral head's blood comes from branches of the medial circumflex femoral artery that run up along the femoral neck. A displaced femoral neck fracture tears them, so in an older adult a fixed head often dies (avascular necrosis) or fails to heal, and many need a second operation. Replacing the head avoids this and lets her bear full weight right away. Hemiarthroplasty replaces only the femoral head; total hip arthroplasty also replaces the socket and suits active, independent patients without dementia. A cemented stem is preferred."
+        },
+        {
+          "text": "Cannulated screw fixation of the femoral neck",
+          "why": "Screws are used for nondisplaced femoral neck fractures, where the blood supply is more likely to be intact, and for displaced fractures in young adults, where saving the native head is worth the risk. In an 81-year-old with a displaced fracture, the rates of avascular necrosis, nonunion and reoperation are too high."
+        },
+        {
+          "text": "Cephalomedullary (intramedullary) nail",
+          "why": "A nail through the femoral canal is used for intertrochanteric, especially unstable ones, and subtrochanteric fractures. These lie outside the hip capsule in well-supplied bone, so the head survives and fixation heals. Her fracture is within the capsule at the neck."
+        },
+        {
+          "text": "Sliding hip screw with a side plate",
+          "why": "A sliding hip screw is used for stable intertrochanteric fractures, which heal well because the head's blood supply is spared. It does not address the loss of blood supply in a displaced femoral neck fracture."
+        },
+        {
+          "text": "Bed rest and skin traction for 8 weeks",
+          "harmful": true,
+          "why": "Weeks in bed would bring pneumonia, clots, pressure injuries, delirium and loss of muscle, and the fracture would still not heal well. Nonoperative care is reserved for patients too ill for anesthesia or who did not walk before the fracture."
+        }
+      ],
+      "keyPoint": "Displaced femoral neck fracture in an older adult: arthroplasty (hemi or total), because the medial circumflex femoral supply to the head is torn. Nondisplaced neck fractures: screws. Intertrochanteric: sliding hip screw or cephalomedullary nail.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "The surgeon discussed both total hip arthroplasty and hemiarthroplasty with her. Given her age, and the shorter operation with a lower risk of dislocation, she chose a hemiarthroplasty, which was done with a cemented stem under spinal anesthesia on the morning of day 2. She stood with physical therapy the next day and is now walking the hallway with a walker. Her urine cleared on day 3, the catheter was removed, and IV fluids were stopped once she was drinking well and her CK was falling steadily.",
+          "She has had no confusion. The team kept her glasses and hearing within reach, got her out of bed each day and kept her nights quiet. The patch over her right hip has faded with regular turning. Her calcium will be rechecked at the rehabilitation unit, because it can rise above normal as the muscle heals. She is ready for transfer to inpatient rehabilitation."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 78,
+          "bp": "138/76",
+          "rr": 16,
+          "spo2": 97,
+          "weight": 56
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 16,
+              "cr": 0.9,
+              "glu": 98,
+              "ca": 9.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "phos": 3.5,
+              "ck": 8900
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.2,
+              "hgb": 10.4,
+              "hct": 32,
+              "plt": 246
+            }
+          }
+        ],
+        "exam": {
+          "msk": "Right hip incision clean and dry. Both legs equal in length. Calf soft and not tender.",
+          "skin": "Bruising fading. Skin over the right greater trochanter intact, pink, now blanches."
+        },
+        "findings": [
+          "ecchymoses",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Jefferson to Dr. Okoye: a retired switchboard operator who tripped at night and lay on the floor for 10 hours, a displaced right femoral neck fracture, rhabdomyolysis with pigment kidney injury treated with high-volume fluids, low calcium left alone, surgery the next morning and a hemiarthroplasty.",
+    "questions": [
+      {
+        "id": "p1-vte-prophylaxis",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "deep-vein-thrombosis",
+        "lead": "Her kidneys have recovered. Now think about what she needs for the next few weeks.",
+        "ask": "Her creatinine is 0.9 mg/dL, her hemoglobin is stable and she has no bleeding. Which of the following is the most appropriate plan to prevent venous thromboembolism?",
+        "options": [
+          {
+            "text": "Compression devices alone while she is in the hospital",
+            "why": "Mechanical compression helps while she is in bed, but used alone it is for patients who cannot take an anticoagulant because of bleeding risk. Her clot risk also continues for weeks after she leaves the hospital."
+          },
+          {
+            "text": "Aspirin 81 mg daily for 1 week after surgery",
+            "why": "One week is far too short after hip fracture surgery, when the risk lasts at least a month. Low-molecular-weight heparin is the preferred agent after hip fracture."
+          },
+          {
+            "text": "No prophylaxis once she is walking with therapy",
+            "why": "Walking a short distance with a walker does not remove the risk. Hip fracture surgery is one of the highest-risk settings for deep vein thrombosis and pulmonary embolism."
+          },
+          {
+            "text": "Low-molecular-weight heparin for up to 35 days",
+            "correct": true,
+            "why": "After hip fracture surgery, give prophylaxis for at least 10-14 days and preferably up to 35 days, through rehabilitation and home. Low-molecular-weight heparin (for example, enoxaparin 40 mg once daily, started at least 12 hours after surgery) is preferred. Her creatinine clearance is about 43 mL/min, so the usual dose is fine; it is reduced below 30 mL/min. Compression devices can be added while she is in bed."
+          },
+          {
+            "text": "Full-dose apixaban for 3 months",
+            "why": "That is a treatment course for an established clot. She has no clot, and full-dose anticoagulation right after surgery raises bleeding risk without added benefit."
+          }
+        ],
+        "keyPoint": "After hip fracture surgery, give pharmacologic VTE prophylaxis, preferably low-molecular-weight heparin, for at least 10-14 days and ideally up to 35 days."
+      },
+      {
+        "id": "p2-bone-health",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "osteoporosis",
+        "lead": "She broke her hip falling from standing height.",
+        "ask": "Her 25-hydroxyvitamin D level is 17 ng/mL. She has never had a bone density scan. Which of the following is the most appropriate plan for her bone health?",
+        "options": [
+          {
+            "text": "Order a DEXA scan and treat only if her T-score is -2.5 or lower",
+            "why": "A hip fracture from a fall from standing height makes the diagnosis of osteoporosis whatever the T-score. A scan can serve as a baseline, but treatment should not wait for it or depend on it."
+          },
+          {
+            "text": "Plan zoledronic acid without waiting for a bone density scan",
+            "correct": true,
+            "why": "A fragility hip fracture means osteoporosis and a high risk of another fracture, so she needs drug treatment. In a large trial of patients after hip fracture repair, yearly IV zoledronic acid lowered new fractures and deaths. A bisphosphonate given to someone with low vitamin D can cause hypocalcemia, so start vitamin D and calcium first, but only once her calcium has settled after the rhabdomyolysis, because calcium can overshoot above normal during recovery. Check her calcium again just before the infusion. The infusion is usually given at least 2 weeks after surgery, once creatinine clearance is stable and 35 mL/min or more. Oral alendronate is an alternative if she can take it correctly."
+          },
+          {
+            "text": "Give calcium and vitamin D alone because of her age",
+            "why": "Calcium and vitamin D are needed but do not prevent fractures enough by themselves. Older age raises fracture risk and the benefit of treatment; it is not a reason to withhold it."
+          },
+          {
+            "text": "Start raloxifene to reduce further bone loss",
+            "why": "Raloxifene lowers spine fractures but has not been shown to reduce hip fractures. It also raises the risk of blood clots, which is already high after hip surgery."
+          },
+          {
+            "text": "Start estrogen therapy to prevent further fractures",
+            "why": "Starting estrogen at 81 raises the risk of stroke, blood clots and breast cancer. It is not used to treat osteoporosis in older women when safer drugs work."
+          }
+        ],
+        "keyPoint": "A hip fracture from a fall from standing height is osteoporosis: treat without waiting for DEXA. Replace vitamin D first, then a bisphosphonate (zoledronic acid after hip fracture lowers new fractures and mortality)."
+      },
+      {
+        "id": "p3-pressure-injury",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "pressure-injury",
+        "lead": "Last, her skin. The red patch over her right hip on arrival was a stage 1 pressure injury: intact skin with redness that does not blanch.",
+        "ask": "Suppose that on day 4 her nurse had found a new 2 cm shallow open wound over her sacrum, with a moist pink-red base, no slough, no visible fat and no surrounding redness or drainage. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Surgical debridement of the wound in the operating room",
+            "why": "Debridement removes dead tissue (slough or eschar) or treats infection, usually in stage 3 or 4 injuries. This wound bed is clean, pink and viable, and cutting it would only make it deeper."
+          },
+          {
+            "text": "Oral antibiotics to cover skin flora",
+            "why": "Every open wound carries bacteria. Antibiotics are for signs of infection, such as spreading redness, warmth, pus, odor or fever. This wound shows none of them."
+          },
+          {
+            "text": "Offloading, repositioning and a moist dressing",
+            "correct": true,
+            "why": "A shallow, open wound with a moist pink-red base and no slough or visible fat is a stage 2 pressure injury: partial-thickness loss of skin with dermis exposed. It heals if the pressure is removed and the wound is kept moist. Keep her off the sacrum by turning her at least every 2 hours, or as often as her skin needs (side-lying at 30 degrees, head of bed at 30 degrees or lower), keep her on a pressure-redistributing mattress, and cover the wound with a hydrocolloid or foam dressing. Keep the skin dry of urine and stool, check her nutrition and get her out of bed each day."
+          },
+          {
+            "text": "Wet-to-dry gauze dressings changed three times daily",
+            "why": "Wet-to-dry gauze pulls off healthy new tissue along with debris each time it is removed, and it is painful. A clean stage 2 wound heals better under a dressing that keeps it moist."
+          },
+          {
+            "text": "MRI of the pelvis to look for osteomyelitis",
+            "why": "Osteomyelitis is a concern in deep stage 4 wounds that reach or expose bone, or that fail to heal. A shallow wound limited to the skin cannot reach bone."
+          }
+        ],
+        "keyPoint": "Pressure injury stages: 1 = intact skin, redness that does not blanch; 2 = shallow open wound, dermis exposed, no slough; 3 = full thickness, fat visible; 4 = bone, tendon or muscle exposed. Treatment starts with offloading and repositioning, plus a moist dressing for clean wounds. Unstageable means the base is hidden by slough or eschar; deep tissue injury is intact purple or maroon skin that does not blanch."
+      }
+    ]
+  }
+}

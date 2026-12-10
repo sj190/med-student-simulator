@@ -90,7 +90,7 @@ Hair styles: short, long, bun, buzz.
 | surg-pituitary-01 | pituitary-adenoma, craniopharyngioma, hypopituitarism | Headaches and bitemporal field loss; hormone screen; transsphenoidal surgery | Ms. Ayesha Qureshi, 44 F, #a8723f, long #141414 | reviewed |
 | surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | planned |
 | surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | reviewed |
-| surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | planned |
+| surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | reviewed |
 
 ## OB/GYN (obgyn)
 
@@ -232,6 +232,17 @@ Hair styles: short, long, bun, buzz.
 | peds-pertussis-01 | pertussis, vaccination-in-pregnancy | Coughing fits and apnea in a young infant; azithromycin; treating contacts; maternal Tdap | Rosa Villanueva, 6 weeks (age 0), F, #c68642, short #141414 | reviewed |
 | peds-cmv-01 | congenital-cytomegalovirus, rubella, hearing-loss-in-children | Small head and a failed newborn hearing screen; brain calcifications; valganciclovir | Kaito Fujimoto, 5 days (age 0), M, #f1c27d, short #141414 | reviewed |
 | peds-aom-01 | acute-otitis-media, otitis-externa | Fever and ear tugging in a toddler; bulging drum; amoxicillin or watchful waiting | Nora Begay, 1 F, #c68642, short #141414 | reviewed |
+| peds-wilms-01 | wilms-tumor, neuroblastoma | Toddler with a smooth flank mass found at bath time; does not cross the midline; hematuria and hypertension; staging and nephrectomy | Amara Okonkwo, 3 F, #5c3a21, puffs #141414 | planned |
+| peds-febrile-seizure-01 | febrile-seizure, roseola-infantum | First generalized seizure during a fever in a well-appearing toddler; simple vs complex; no routine EEG or imaging; recurrence counseling | Mateo Valdivia, 18 mo M, #c68642, short #2b1a10 | planned |
+| peds-hirschsprung-01 | hirschsprung-disease, cystic-fibrosis | Newborn with no meconium by 48 hours and a distended belly; squirt sign; rectal suction biopsy; enterocolitis | Baby Lindgren, 3 d M, #f1c27d, short #e8c07a | planned |
+| peds-dmd-01 | duchenne-muscular-dystrophy | Boy who climbs up his legs to stand and has big calves; CK; dystrophin genetic testing; steroids and cardiac follow-up | Ethan Abernathy, 5 M, #f1c27d, short #8b5a2b | planned |
+| peds-tof-01 | tetralogy-of-fallot, transposition-of-great-arteries | Infant with cyanotic spells during crying, relieved by knee-chest position; boot-shaped heart; surgical repair | Noah Delacroix, 4 mo M, #a8723f, short #141414 | planned |
+| peds-hsp-01 | iga-vasculitis, intussusception | Palpable purpura on the legs and buttocks with joint and belly pain after a cold; kidney follow-up | Lerato Mbatha, 6 F, #5c3a21, braids #141414 | planned |
+| peds-lead-01 | lead-poisoning, iron-deficiency-anemia | Toddler in an old rented house with pica; screening level; microcytic anemia with basophilic stippling; chelation thresholds | Jayden Yazzie, 2 M, #a8723f, short #141414 | planned |
+| peds-jaundice-01 | physiologic-neonatal-jaundice | Day-3 jaundice in a breastfed newborn; bilirubin nomogram; phototherapy thresholds; when it is not physiologic | Baby girl Kaur, 3 d F, #c68642, short #141414 | planned |
+| peds-measles-01 | measles, vitamin-a-deficiency | Unvaccinated child with cough, coryza, conjunctivitis and a spreading rash; Koplik spots; isolation, vitamin A and public health | Ivan Szabo, 4 M, #f1c27d, short #c8a165 | planned |
+| peds-jia-01 | juvenile-idiopathic-arthritis, septic-arthritis | Morning-stiff swollen knee for 2 months in a young girl; ANA and uveitis screening; NSAIDs and joint injection | Hana Ishikawa, 4 F, #f1c27d, bob #141414 | planned |
+| peds-pku-01 | phenylketonuria | Positive newborn screen; diet for life; maternal PKU in pregnancy | Baby boy Bergstrom, 7 d M, #f1c27d, short #e8c07a | planned |
 
 ## Family Medicine (fm)
 
