@@ -1,0 +1,703 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-sarcoid-01",
+  "status": "draft",
+  "title": "Sarcoidosis with hilar nodes, red shins and calcitriol-driven hypercalcemia",
+  "rotation": "im",
+  "guideline": "ATS clinical practice guideline on the diagnosis and detection of sarcoidosis (2020), with the ERS clinical practice guidelines on treatment of sarcoidosis (2021)",
+  "topics": [
+    {
+      "topicId": "sarcoidosis",
+      "name": "Sarcoidosis: who gets it, bilateral hilar adenopathy, erythema nodosum, Scadding stages",
+      "level": "step2"
+    },
+    {
+      "topicId": "sarcoidosis",
+      "name": "Tissue diagnosis: EBUS needle sampling of nodes showing noncaseating granulomas, with TB, fungi and lymphoma excluded; ACE level is not diagnostic",
+      "level": "step2"
+    },
+    {
+      "topicId": "sarcoidosis",
+      "name": "Treatment: glucocorticoids for symptomatic lung disease or organ-threatening disease such as hypercalcemia; methotrexate and infliximab as later steps",
+      "level": "step2"
+    },
+    {
+      "topicId": "sarcoidosis",
+      "name": "Avoid vitamin D and calcium supplements in sarcoidosis with hypercalcemia or hypercalciuria",
+      "level": "step2"
+    },
+    {
+      "topicId": "vitamin-d-metabolism",
+      "name": "Macrophage 1-alpha-hydroxylase in granulomas makes calcitriol outside PTH feedback",
+      "level": "step1"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "First step in hypercalcemia: intact PTH separates PTH-mediated from non-PTH-mediated causes",
+      "level": "step2"
+    },
+    {
+      "topicId": "familial-hypocalciuric-hypercalcemia",
+      "name": "FHH: calcium-sensing receptor defect, low urine calcium",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypercalcemia-of-malignancy",
+      "name": "Low-PTH hypercalcemia workup (PTHrP, 25-OH and 1,25-(OH)2 vitamin D, SPEP/free light chains); calcitriol-producing lymphoma",
+      "level": "step2"
+    },
+    {
+      "topicId": "third-degree-av-block",
+      "name": "Cardiac sarcoidosis: unexplained AV block in a younger adult",
+      "level": "step2"
+    },
+    {
+      "topicId": "histoplasmosis",
+      "name": "Histoplasmosis and primary TB as lookalikes for hilar adenopathy with erythema nodosum",
+      "level": "step2"
+    },
+    {
+      "topicId": "silicosis",
+      "name": "Silicosis: eggshell hilar calcification, impaired macrophages and higher TB risk; berylliosis as a sarcoid mimic",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Priya Iyer",
+    "age": 33,
+    "sex": "F",
+    "weightKg": 61,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Hi. The urgent care called me about my chest X-ray and said to come straight here. And these bumps on my legs really hurt.",
+    "afterEncounter": "Thank you for explaining all of it. I have a wedding to shoot next month, so I'll keep track of every dose."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 33-year-old woman comes to the emergency department with a dry cough for 10 weeks and painful red lumps on both shins for 2 weeks. She is a wedding photographer, and for the past month she has had to stop halfway up stairs with her camera bags to catch her breath. An urgent care clinic treated her for bronchitis with azithromycin 6 weeks ago without improvement. A chest X-ray taken there 3 days ago was read as abnormal, and she was told to come in.",
+      "She has also felt more tired and thirsty than usual, gets up twice a night to urinate and has been constipated. She has lost 3 kg. She has no fever, night sweats, joint pain or eye symptoms. She has never smoked, takes no medicines or supplements and has no birds or other pets. She was born in the United States, visited family in India 3 years ago and has no known contact with tuberculosis. She has not been in caves or near bird or bat droppings."
+    ],
+    "exam": {
+      "general": "Well-appearing woman with an occasional dry cough. Speaks in full sentences.",
+      "heent": "Eyes white and clear. No swelling in front of the ears.",
+      "lymph": "No enlarged neck, armpit or groin nodes.",
+      "cardio": "Regular rhythm, no murmur.",
+      "pulm": "Clear to auscultation on both sides. No crackles or wheeze.",
+      "abdomen": "Soft, not tender. Liver and spleen not enlarged.",
+      "skin": "Five tender, warm, raised red-violet nodules 1-4 cm across on the front of both shins. No ulceration. No plaques on the nose or cheeks.",
+      "msk": "Ankles and other joints normal, without swelling or tenderness.",
+      "neuro": "Facial movement symmetric. No focal deficits."
+    },
+    "vitals": {
+      "temp": 37.2,
+      "hr": 92,
+      "bp": "112/70",
+      "rr": 18,
+      "spo2": 96,
+      "weight": 61
+    },
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Taken at urgent care 3 days ago. Enlarged lymph nodes at both lung hila, about equal on the two sides, with a widened right paratracheal stripe. Faint small nodular and reticular opacities in both mid and upper zones. No effusion, cavity or mass. Normal heart size."
+      }
+    ],
+    "findings": [
+      "erythema-nodosum"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "sarcoidosis",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Primary pulmonary tuberculosis",
+          "why": "Primary TB can cause hilar nodes and erythema nodosum, but the nodes are usually on one side, often with an infiltrate in the same lung, and fever is common. She has symmetric nodes on both sides, no fever and only a remote travel risk. TB still has to be excluded with stains and cultures of any tissue taken."
+        },
+        {
+          "text": "Hodgkin lymphoma",
+          "why": "Lymphoma is the main lookalike to exclude, which is one reason tissue is needed. It tends to cause a bulky anterior mediastinal mass, often with neck nodes, fevers and drenching sweats. Symmetric hilar nodes with erythema nodosum and fine lung opacities fit lymphoma much less well."
+        },
+        {
+          "text": "Sarcoidosis",
+          "correct": true,
+          "why": "A young woman with weeks of dry cough and breathlessness, symmetric enlarged hilar and right paratracheal nodes, small nodular opacities in the upper and mid lungs, and erythema nodosum on the shins is the classic picture. Sarcoidosis is most common in adults aged 20-40, more often in women and in people of African American or Northern European descent, but it occurs in every group. With nodes plus lung opacities her chest X-ray is Scadding stage II. Erythema nodosum more often marks a sudden onset with a good outlook, but it can appear at any point in the illness."
+        },
+        {
+          "text": "Acute pulmonary histoplasmosis",
+          "why": "Histoplasmosis can also cause hilar nodes and erythema nodosum, usually after a flu-like illness following heavy exposure to bird or bat droppings, as in caves or old buildings in the Ohio and Mississippi River valleys. She has no such exposure, and her illness has lasted 10 weeks without fever."
+        },
+        {
+          "text": "Hypersensitivity pneumonitis",
+          "why": "This follows repeated inhaled exposure to an antigen such as bird proteins or mold, and symptoms improve away from the exposure. Large hilar nodes and erythema nodosum are not typical. She has no birds and no relevant exposure."
+        }
+      ],
+      "keyPoint": "Young adult with dry cough, symmetric bilateral hilar adenopathy and erythema nodosum: think sarcoidosis first, but TB, fungal infection and lymphoma must still be excluded.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "ED",
+        "text": [
+          "The first results are back. Her creatinine was 0.8 mg/dL at a work physical last year. Because her calcium is high, her kidney function has dropped and she has symptoms, she is given 1 L of 0.9% saline followed by 200 mL per hour, and she is admitted to the medicine floor."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4,
+              "cl": 104,
+              "hco3": 25,
+              "bun": 24,
+              "cr": 1.3,
+              "egfr": 56,
+              "glu": 92,
+              "ca": 12.4,
+              "tp": 8,
+              "alb": 4.1,
+              "ast": 26,
+              "alt": 22,
+              "alp": 98,
+              "tbili": 0.5
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Phosphate and magnesium",
+            "values": {
+              "phos": 3.9,
+              "mg": 2
+            }
+          },
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 4.4,
+              "hgb": 12.6,
+              "hct": 38,
+              "mcv": 86,
+              "plt": 241,
+              "neut": 74,
+              "bands": 0,
+              "lymph": 15,
+              "mono": 8,
+              "eos": 3
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-sg": 1.007,
+              "ua-protein": "Negative",
+              "ua-blood": "Negative",
+              "ua-glucose": "Negative",
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 90. Normal axis. PR 156 ms, QRS 88 ms, QTc 390 ms (short-normal). No AV block, bundle branch block or ST changes."
+          }
+        ],
+        "findings": [
+          "erythema-nodosum",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q2-pth-first",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "primary-hyperparathyroidism",
+      "ask": "Her albumin is normal, so her calcium of 12.4 mg/dL is truly high. Which of the following is the most appropriate next step in evaluating her hypercalcemia?",
+      "options": [
+        {
+          "text": "Serum 1,25-dihydroxyvitamin D level",
+          "why": "This is a useful later test when PTH is low and a granulomatous disease is suspected. On its own it cannot tell a PTH-driven cause from the others, so it is not the first step."
+        },
+        {
+          "text": "Serum intact parathyroid hormone level",
+          "correct": true,
+          "why": "PTH is the first test in any confirmed hypercalcemia because it splits the causes in two. A high or inappropriately normal PTH points to a parathyroid cause (primary hyperparathyroidism, or rarely FHH or lithium). A low PTH means the parathyroids are responding normally and something else is raising the calcium: PTHrP, excess calcitriol, bone destruction, vitamin D or calcium excess, or drugs. The next tests depend on that answer."
+        },
+        {
+          "text": "Serum PTH-related peptide level",
+          "why": "PTHrP is checked once PTH is low and a solid tumor is a concern. Ordered first, it may be unneeded, and a normal result would not narrow the list much."
+        },
+        {
+          "text": "24-hour urine calcium measurement",
+          "why": "Urine calcium mainly helps separate familial hypocalciuric hypercalcemia from primary hyperparathyroidism once PTH is known to be normal or high. It is not the first step."
+        },
+        {
+          "text": "Technetium-99m sestamibi parathyroid scan",
+          "why": "Sestamibi imaging locates an adenoma before surgery once primary hyperparathyroidism has already been diagnosed with blood tests. It is never used to make the diagnosis."
+        }
+      ],
+      "keyPoint": "Confirmed hypercalcemia: check intact PTH first. High or normal PTH means a parathyroid cause; low PTH means a non-PTH cause (PTHrP, calcitriol, bone lysis, vitamin D or calcium excess, drugs).",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "She has had 3.5 L of saline overnight and is urinating well. Her PTH came back low, so the team added the next calcium tests, a serum ACE level and infection screening. Her spot urine calcium-to-creatinine ratio is 0.36 mg/mg (normal under about 0.2), so her urine calcium is high."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "116/72",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 3.9,
+              "cl": 108,
+              "hco3": 24,
+              "bun": 14,
+              "cr": 1.1,
+              "egfr": 68,
+              "glu": 88,
+              "ca": 11.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Calcium studies",
+            "values": {
+              "pth": 9,
+              "pthrp": 0.4,
+              "vitd": 33,
+              "vitd-125": 94,
+              "phos": 3.8
+            }
+          },
+          {
+            "title": "Other tests",
+            "values": {
+              "ace": 96,
+              "quantiferon": "Negative",
+              "hiv": "Nonreactive"
+            }
+          }
+        ],
+        "findings": [
+          "erythema-nodosum",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q3-calcitriol-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "vitamin-d-metabolism",
+      "ask": "Her PTH is suppressed, yet her 1,25-dihydroxyvitamin D level is high and her 25-hydroxyvitamin D is low-normal. Which of the following best explains this combination?",
+      "options": [
+        {
+          "text": "PTH-related peptide stimulating the renal 1-alpha-hydroxylase",
+          "why": "PTHrP acts on the PTH receptor in bone and kidney, but in tumor-related hypercalcemia calcitriol is usually low or normal, not high. Her PTHrP is normal."
+        },
+        {
+          "text": "Excess activity of the hepatic 25-hydroxylase",
+          "why": "The liver step is loosely regulated, and extra activity would raise 25-hydroxyvitamin D. Hers is low-normal because it is being used up as substrate."
+        },
+        {
+          "text": "Excess intake of vitamin D from the diet or supplements",
+          "why": "Vitamin D excess raises 25-hydroxyvitamin D, often above 150 ng/mL. She takes no supplements and her 25-hydroxyvitamin D is 33 ng/mL."
+        },
+        {
+          "text": "Unregulated 1-alpha-hydroxylase in activated granuloma macrophages",
+          "correct": true,
+          "why": "Normally 25-hydroxyvitamin D is made in the liver, and the final 1-alpha step in the proximal tubule is switched on by PTH and low phosphate and switched off by high calcium and FGF23. Macrophages in sarcoid granulomas, activated by interferon-gamma from Th1 cells, make their own 1-alpha-hydroxylase that ignores these signals. The extra calcitriol increases calcium absorption from the gut and release from bone, so serum and urine calcium rise and PTH is suppressed. The same mechanism occurs in TB, fungal granulomas and some lymphomas."
+        },
+        {
+          "text": "Loss-of-function mutation in the calcium-sensing receptor",
+          "why": "This causes familial hypocalciuric hypercalcemia: PTH is normal or slightly high and urine calcium is very low. Her PTH is suppressed and her urine calcium is high."
+        }
+      ],
+      "keyPoint": "Granulomatous hypercalcemia: macrophages convert 25-OH vitamin D to calcitriol without feedback, giving high 1,25-(OH)2 vitamin D, low PTH, and high serum and urine calcium.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 2",
+        "text": [
+          "A CT scan of the chest is done to plan how to confirm the diagnosis."
+        ],
+        "tests": [
+          {
+            "id": "ct-chest",
+            "result": "Symmetric enlarged hilar lymph nodes on both sides, with enlarged subcarinal and right lower paratracheal nodes up to 2.4 cm. Small nodules along the bronchovascular bundles, fissures and under the pleura in both upper lobes, in a perilymphatic pattern. No mass, cavity, effusion or fibrosis."
+          }
+        ],
+        "findings": [
+          "erythema-nodosum",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q4-tissue",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "sarcoidosis",
+      "ask": "Which of the following is the most appropriate next step to establish the diagnosis?",
+      "options": [
+        {
+          "text": "Punch biopsy of one of the shin nodules",
+          "why": "Erythema nodosum is a septal panniculitis, a reaction pattern that also occurs with streptococcal infection, TB, fungal infection, inflammatory bowel disease, pregnancy and drugs. Biopsy shows inflamed fat septa, not granulomas, so it cannot confirm sarcoidosis."
+        },
+        {
+          "text": "No biopsy, because her raised ACE level confirms it",
+          "why": "ACE is raised in only about 60% of people with sarcoidosis and is also raised in TB, histoplasmosis, lymphoma, berylliosis and hyperthyroidism. It neither confirms nor rules out the disease."
+        },
+        {
+          "text": "No biopsy, because this is Löfgren syndrome",
+          "why": "Classic Löfgren syndrome (sudden erythema nodosum, hilar nodes, ankle periarthritis and fever) is specific enough to skip tissue. Her illness began slowly, 8 weeks before the rash, with lung opacities (stage II), weight loss and hypercalcemia, which does not fit that picture. She is also about to start immunosuppression, so TB, fungal infection and lymphoma must be excluded with tissue first."
+        },
+        {
+          "text": "Mediastinoscopy with excision of a lymph node",
+          "why": "This gives large samples but needs general anesthesia and a neck incision. It is kept for cases where needle sampling is not diagnostic."
+        },
+        {
+          "text": "EBUS-guided needle aspiration of the nodes",
+          "correct": true,
+          "why": "Biopsy the safest site that is likely to show granulomas. Her enlarged subcarinal and paratracheal nodes can be reached with a needle through the airway wall under ultrasound guidance, under moderate sedation, with low risk and high yield. Samples go for pathology, AFB and fungal stains and cultures, and flow cytometry to exclude lymphoma."
+        }
+      ],
+      "keyPoint": "Suspected sarcoidosis needs tissue from the most accessible site showing noncaseating granulomas, with infection and lymphoma excluded. Enlarged mediastinal nodes: EBUS needle sampling. ACE is not diagnostic; erythema nodosum biopsy shows no granulomas.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "Endobronchial ultrasound with needle sampling is done under moderate sedation without complications. Baseline screening for other organ involvement is completed. Her IV fluids were stopped yesterday because she is drinking well, but her calcium remains high. She still gets breathless walking the length of the hallway."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4,
+              "cl": 106,
+              "hco3": 25,
+              "bun": 13,
+              "cr": 1,
+              "egfr": 76,
+              "glu": 90,
+              "ca": 11.2
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "bronchoscopy",
+            "name": "Bronchoscopy with endobronchial ultrasound (EBUS)",
+            "result": "Normal airways. Enlarged subcarinal and right lower paratracheal nodes seen by ultrasound; several needle passes taken from each."
+          },
+          {
+            "id": "pathology",
+            "name": "Lymph node needle aspirates (cell block)",
+            "result": "Tight, well-formed granulomas of epithelioid histiocytes with scattered multinucleated giant cells, some containing star-shaped asteroid bodies. No caseous necrosis. AFB and fungal (GMS) stains negative. Flow cytometry shows no monoclonal B- or T-cell population. Mycobacterial and fungal cultures pending."
+          },
+          {
+            "id": "pfts",
+            "name": "Pulmonary function tests (spirometry, lung volumes, DLCO)",
+            "result": "FEV1/FVC 0.84. FVC 76% predicted, FEV1 78% predicted. Total lung capacity 77% predicted. DLCO 62% predicted. Mild restriction with reduced gas transfer."
+          },
+          {
+            "id": "slit-lamp",
+            "result": "Clear corneas. Anterior chambers quiet, with no cells or flare. No iris nodules. Normal fundi. No uveitis."
+          }
+        ],
+        "findings": [
+          "erythema-nodosum",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "sarcoidosis",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Oral prednisone 30 mg daily, tapered over months",
+          "correct": true,
+          "why": "She has two reasons to treat: symptomatic lung disease with restriction and a low DLCO, and persistent hypercalcemia that has already injured her kidneys. Glucocorticoids are first line; ERS guidance suggests a starting dose of about 20-40 mg of prednisone daily, then a slow taper to the lowest dose that controls the disease, usually over 6-12 months. Steroids shut down granuloma activity, including the macrophage 1-alpha-hydroxylase, so calcium usually normalizes within days to weeks. Her stains, IGRA and flow cytometry are negative, so treatment need not wait for final cultures."
+        },
+        {
+          "text": "Observation with a repeat chest X-ray in 6 months",
+          "why": "Watching is right for many patients: those with Löfgren syndrome or without symptoms and with normal lung function, because many remit on their own. She has symptomatic restriction and hypercalcemia with kidney injury, which are clear reasons to treat."
+        },
+        {
+          "text": "Oral methotrexate once weekly, with no prednisone",
+          "why": "Methotrexate is the main steroid-sparing drug, added when steroids are needed long term or cause side effects. It takes 3-6 months to work, too slow for her calcium and kidneys."
+        },
+        {
+          "text": "Intravenous zoledronic acid as a single dose",
+          "why": "Bisphosphonates block bone resorption, but in sarcoidosis much of the extra calcium comes from gut absorption driven by calcitriol. Zoledronic acid does nothing for the granulomas or her lungs, while glucocorticoids treat the cause."
+        },
+        {
+          "text": "Intravenous infliximab infusions every 4-8 weeks",
+          "why": "A TNF inhibitor is a third-line option for disease that does not respond to steroids and methotrexate, and it needs latent TB screening first. It is not used before glucocorticoids."
+        }
+      ],
+      "keyPoint": "Treat sarcoidosis with glucocorticoids (prednisone about 20-40 mg/day) for symptomatic or progressive lung disease or organ-threatening disease (hypercalcemia, heart, eye, nerve). Methotrexate is the steroid-sparing drug; infliximab is for refractory disease. Löfgren syndrome and asymptomatic stage I disease are usually just observed.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "text": [
+          "She took prednisone 30 mg daily for 4 weeks and is now on 20 mg. Two weeks after starting, her calcium was 9.7 mg/dL and her creatinine 0.9 mg/dL. Mycobacterial and fungal cultures are final and negative. Her cough has nearly gone, she climbs stairs with her camera bags again, and the shin nodules faded over 3 weeks, leaving faint bruise-like marks.",
+          "Today she says she feels thirsty again. A friend told her that steroids thin the bones, so 3 weeks ago she started calcium carbonate 1200 mg plus vitamin D3 2000 units daily and has been taking long midday walks in the sun."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "122/78",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 63
+        },
+        "exam": {
+          "general": "Comfortable. Face slightly fuller than at her first visit. No cough during the visit.",
+          "pulm": "Clear to auscultation on both sides.",
+          "skin": "Faint brown-violet marks on both shins where the nodules were. No new nodules."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.1,
+              "cl": 105,
+              "hco3": 26,
+              "bun": 15,
+              "cr": 1,
+              "egfr": 76,
+              "glu": 104,
+              "ca": 10.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Calcium studies",
+            "values": {
+              "phos": 3.9,
+              "vitd": 41,
+              "vitd-125": 81
+            }
+          }
+        ],
+        "findings": [
+          "moon-face"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-supplements",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "sarcoidosis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Increase the prednisone back to 40 mg daily",
+          "why": "Her lungs and symptoms are improving on the current dose. The new rise in calcium has a clear, removable cause, so a higher steroid dose would add side effects without treating it."
+        },
+        {
+          "text": "Add weekly methotrexate as a steroid-sparing drug",
+          "why": "Methotrexate is added when the disease cannot be controlled on an acceptable steroid dose. Her disease is responding, and the calcium rise comes from the supplements."
+        },
+        {
+          "text": "Stop the calcium and vitamin D supplements",
+          "correct": true,
+          "why": "Her calcium went back up after she started vitamin D and calcium and more sun. Her granulomas turn the extra 25-hydroxyvitamin D into calcitriol without any brake, so supplements and strong sun exposure can bring back hypercalcemia and hypercalciuria, with a risk of kidney stones and nephrocalcinosis. Stop them, keep dietary calcium at the usual amount, use sun protection, and recheck calcium in a few weeks. In sarcoidosis, give vitamin D only for a proven deficiency with close calcium monitoring. Bone protection on steroids relies on the lowest effective dose, exercise and, if her risk calls for it, bone density testing and a bisphosphonate."
+        },
+        {
+          "text": "Start hydrochlorothiazide to lower her urine calcium",
+          "harmful": true,
+          "why": "Thiazides raise serum calcium by increasing reabsorption in the distal tubule. Her calcium is already high."
+        },
+        {
+          "text": "Start oral furosemide to increase calcium excretion",
+          "why": "Loop diuretics are used in hypercalcemia only for volume overload after rehydration. In a euvolemic patient they cause volume loss, which makes the kidneys hold on to calcium. Removing the cause is simpler and safer."
+        },
+        {
+          "text": "Continue all medicines and recheck calcium in 3 months",
+          "why": "Leaving the supplements in place lets the hypercalcemia and hypercalciuria continue, with a risk of kidney stones and further kidney injury."
+        }
+      ],
+      "keyPoint": "In sarcoidosis, vitamin D and calcium supplements and heavy sun exposure can bring back hypercalcemia, because granuloma macrophages turn any extra 25-OH vitamin D into calcitriol. Stop them and recheck calcium.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 10",
+        "text": [
+          "She stopped the supplements and now wears a hat outdoors. Her calcium is 9.5 mg/dL, her 1,25-dihydroxyvitamin D has fallen to 58 pg/mL and her creatinine is 0.9 mg/dL. Her prednisone is now 15 mg daily, with a plan to reach the lowest effective dose over the next several months.",
+          "A follow-up chest X-ray shows smaller hilar nodes and fainter lung opacities, and her FVC has risen to 88% predicted. She will have calcium and kidney function checked at each visit, and pulmonary function tests, an ECG and an eye exam every year. She is back at work full time."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "118/74",
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.2,
+              "cl": 104,
+              "hco3": 26,
+              "bun": 14,
+              "cr": 0.9,
+              "egfr": 86,
+              "glu": 98,
+              "ca": 9.5
+            }
+          },
+          {
+            "title": "Vitamin D",
+            "values": {
+              "vitd-125": 58
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Hilar and right paratracheal nodes smaller than before. Mid and upper zone opacities fainter. No new findings."
+          }
+        ],
+        "findings": [
+          "moon-face"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Iyer to Dr. Hale: a 33-year-old wedding photographer with stage II pulmonary sarcoidosis confirmed by EBUS needle sampling, whose calcitriol-driven hypercalcemia and kidney injury resolved on prednisone and came back briefly when she started vitamin D supplements.",
+    "questions": [
+      {
+        "id": "p1-lymphoma-calcitriol",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "hypercalcemia-of-malignancy",
+        "lead": "Dr. Hale turns to a different patient whose PTH is also low.",
+        "ask": "A 58-year-old man has had night sweats, a 7 kg weight loss and early fullness after meals for 2 months. He has firm, painless nodes in the neck and both armpits, and his spleen is palpable 6 cm below the left costal margin. His calcium is 12.8 mg/dL with albumin 3.9 g/dL, creatinine 1.2 mg/dL, PTH 7 pg/mL, PTHrP 0.6 pmol/L and 25-hydroxyvitamin D 31 ng/mL. Serum protein electrophoresis shows no monoclonal protein, and the free light chain ratio is normal. Which of the following is the most appropriate next test to explain his hypercalcemia?",
+        "options": [
+          {
+            "text": "Whole-body technetium bone scan",
+            "why": "A bone scan shows bone formation around metastases and can miss purely lytic lesions. It looks for bone spread, but his enlarged nodes and spleen point to a cause it cannot measure."
+          },
+          {
+            "text": "Serum TSH level",
+            "why": "Hyperthyroidism can cause weight loss and mild hypercalcemia from faster bone turnover, but it does not explain his widespread nodes and large spleen, and his calcium is higher than thyroid disease usually causes."
+          },
+          {
+            "text": "Serum 1,25-dihydroxyvitamin D level",
+            "correct": true,
+            "why": "With a low PTH, the usual tests are PTHrP (solid tumors), 25-hydroxyvitamin D (vitamin D excess), 1,25-dihydroxyvitamin D (granulomatous disease and lymphoma) and protein electrophoresis with free light chains (myeloma), plus imaging for bone lesions. His PTHrP, 25-hydroxyvitamin D and myeloma tests are normal, so calcitriol is the remaining test. Night sweats, weight loss, widespread nodes and a large spleen suggest lymphoma, which can make calcitriol and raise calcium. A high level supports this; an excisional node biopsy makes the diagnosis. Calcitriol-driven hypercalcemia responds to glucocorticoids along with lymphoma treatment."
+          },
+          {
+            "text": "Serum ACE level",
+            "why": "ACE is made by granulomas and is raised in many conditions, including sarcoidosis, TB and some lymphomas. It is nonspecific and does not measure the hormone that is raising his calcium."
+          },
+          {
+            "text": "Technetium-99m sestamibi parathyroid scan",
+            "why": "Sestamibi imaging locates a parathyroid adenoma before surgery once primary hyperparathyroidism is diagnosed. His PTH is suppressed, so the parathyroids are not the cause."
+          }
+        ],
+        "keyPoint": "Hypercalcemia with low PTH: check PTHrP, 25-OH vitamin D, 1,25-(OH)2 vitamin D and SPEP with free light chains. High 1,25-(OH)2 D with normal 25-OH D points to granulomatous disease or lymphoma; treat with glucocorticoids plus therapy for the cause."
+      },
+      {
+        "id": "p2-cardiac-sarcoid",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "third-degree-av-block",
+        "lead": "The most dangerous organ in sarcoidosis is the one that often gives no warning.",
+        "ask": "A 45-year-old woman with pulmonary sarcoidosis diagnosed 4 years ago has nearly fainted twice this week. Her pulse is 40/min and blood pressure 116/72 mm Hg. An ECG shows P waves at 84/min with no relationship to wide QRS complexes at 40/min. She takes no medicines. Troponin, potassium and TSH are normal, and Lyme serology is negative. Which of the following is the most likely cause of her rhythm?",
+        "options": [
+          {
+            "text": "Lyme carditis involving the AV node",
+            "why": "Lyme disease is a classic cause of heart block in a young person, but her serology is negative, and with known sarcoidosis, infiltration of the conduction system is the far more likely explanation."
+          },
+          {
+            "text": "Inferior myocardial infarction affecting the AV node",
+            "why": "An inferior infarct can cause AV block, but her troponin is normal and nothing suggests ischemia."
+          },
+          {
+            "text": "Increased vagal tone acting on the AV node",
+            "why": "High vagal tone slows the sinus node and can cause type I second-degree block, mostly at rest or during sleep. It does not cause complete heart block with a wide escape rhythm and near-fainting."
+          },
+          {
+            "text": "Granulomas infiltrating the conduction system",
+            "correct": true,
+            "why": "Cardiac sarcoidosis often involves the basal septum, where the AV node and bundle branches run, causing heart block, ventricular tachycardia and sudden death, sometimes as the first sign. Unexplained AV block in an adult under 60 should raise the question. Every patient with sarcoidosis gets a baseline ECG and symptom review, with cardiac MRI or FDG-PET if anything is abnormal. She needs a permanent device (usually an ICD rather than a pacemaker alone, given the risk of ventricular arrhythmias) and immunosuppression."
+          },
+          {
+            "text": "Age-related fibrosis of the conduction system",
+            "why": "Degenerative fibrosis is the most common cause of heart block in older adults. At 45, with known sarcoidosis, infiltration of the conduction system is far more likely."
+          }
+        ],
+        "keyPoint": "Cardiac sarcoidosis causes AV block, ventricular tachycardia and sudden death. Screen every patient with an ECG; image with cardiac MRI or FDG-PET; consider it in any adult under 60 with unexplained AV block."
+      },
+      {
+        "id": "p3-silicosis",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "silicosis",
+        "lead": "Last one: other diseases that enlarge the hilar nodes.",
+        "ask": "A 61-year-old man who has cut granite countertops for 30 years has slowly worsening breathlessness. His chest X-ray shows many small nodules in both upper lobes and enlarged hilar lymph nodes with thin rims of calcium around their edges. His condition most increases his risk of infection with which of the following organisms?",
+        "options": [
+          {
+            "text": "Mycobacterium tuberculosis",
+            "correct": true,
+            "why": "This is silicosis: upper-lobe nodules and eggshell calcification of hilar nodes after years of inhaling crystalline silica. Macrophages engulf the silica particles, which damage the phagolysosome and impair the cell's ability to kill engulfed bacteria. Mycobacteria, which live inside macrophages, can then grow, so silicosis raises the risk of active TB several-fold. Patients with silicosis should be screened and treated for latent TB."
+          },
+          {
+            "text": "Pneumocystis jirovecii",
+            "why": "Pneumocystis pneumonia occurs with T-cell deficiency, such as HIV with a CD4 count under 200 or long-term high-dose steroids. Silicosis does not cause this."
+          },
+          {
+            "text": "Pseudomonas aeruginosa",
+            "why": "Pseudomonas affects people with cystic fibrosis, bronchiectasis, neutropenia, burns or mechanical ventilation. It is not linked to silica exposure."
+          },
+          {
+            "text": "Legionella pneumophila",
+            "why": "Legionella is spread from contaminated water systems and mainly affects older smokers and immunocompromised people. Silicosis does not raise this risk."
+          },
+          {
+            "text": "Coccidioides immitis",
+            "why": "Coccidioidomycosis depends on geography (dust in the desert Southwest), not on silica damage to macrophages."
+          }
+        ],
+        "keyPoint": "Silicosis (upper-lobe nodules, eggshell hilar calcification) impairs macrophages and raises TB risk. Berylliosis (aerospace and electronics work) mimics sarcoidosis with noncaseating granulomas and is diagnosed with a beryllium lymphocyte proliferation test."
+      }
+    ]
+  }
+}

@@ -52,7 +52,7 @@ Hair styles: short, long, bun, buzz.
 | im-hemochromatosis-01 | hereditary-hemochromatosis, wilson-disease | Fatigue, joint pain and high ferritin; transferrin saturation; HFE testing; phlebotomy | Mr. Declan Achterberg, 52 M, #ffdbac, short #6b4a2f | reviewed |
 | im-adrenal-01 | adrenal-insufficiency, cushing-syndrome | Weight loss, salt craving and darker skin; low sodium, high potassium; cosyntropin test; adrenal crisis | Ms. Thandiwe Mbeki, 38 F, #5c3a21, long #141414 | reviewed |
 | im-ra-01 | rheumatoid-arthritis, osteoarthritis | Morning stiffness in both hands; anti-CCP; methotrexate first; TB screening before biologics | Mrs. Lucia Castellano, 47 F, #e0ac69, long #2b1a10 | reviewed |
-| im-sarcoid-01 | sarcoidosis, hypercalcemia-of-malignancy | Dry cough, bilateral hilar nodes and red shins; noncaseating granulomas; high calcium | Ms. Priya Iyer, 33 F, #c68642, long #141414 | planned |
+| im-sarcoid-01 | sarcoidosis, hypercalcemia-of-malignancy | Dry cough, bilateral hilar nodes and red shins; noncaseating granulomas; high calcium | Ms. Priya Iyer, 33 F, #c68642, long #141414 | reviewed |
 | im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | reviewed |
 | im-cdiff-01 | clostridioides-difficile-infection, irritable-bowel-syndrome | Watery diarrhea after antibiotics in a hospitalized patient; toxin testing; oral vancomycin or fidaxomicin | Mrs. Gloria Saldana, 68 F, #c68642, bun #9a9a9a | planned |
 | im-hyperpara-01 | primary-hyperparathyroidism, familial-hypocalciuric-hypercalcemia | High calcium on routine labs; PTH; kidney stones and bones; parathyroidectomy criteria | Mrs. Adaeze Oyelaran, 58 F, #8d5524, short #141414 | planned |
@@ -195,7 +195,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-peroneal-01 | peroneal-mononeuropathy, sciatic-nerve-injury | Foot drop after rapid weight loss and leg crossing; peroneal nerve vs L5 root | Ms. Leilani Kahale, 34 F, #a8723f, long #141414 | reviewed |
 | neuro-syrinx-01 | syringomyelia, spinal-cord-lesion-localization | Cape-like loss of pain and temperature; painless burns on the hands; MRI | Mr. Andres Lucero, 31 M, #c68642, short #2b1a10 | reviewed |
 | neuro-acoustic-01 | vestibular-schwannoma, neurofibromatosis-type-2 | One-sided hearing loss and tinnitus; MRI; tumors on both sides mean NF2 | Mrs. Gwen Talbot, 55 F, #ffdbac, short #c9b28a | reviewed |
-| neuro-dpn-01 | diabetic-neuropathy, charcot-marie-tooth-disease | Burning feet in long-standing diabetes; foot exam; nerve pain drugs; autonomic signs | Mr. Mohan Iyer, 64 M, #8d5524, short #9a9a9a | planned |
+| neuro-dpn-01 | diabetic-neuropathy, charcot-marie-tooth-disease | Burning feet in long-standing diabetes; foot exam; nerve pain drugs; autonomic signs | Mr. Mohan Raghavan, 64 M, #8d5524, short #9a9a9a | planned |
 | neuro-cord-01 | malignant-spinal-cord-compression, spinal-epidural-abscess | Back pain and new leg weakness in prostate cancer; dexamethasone and urgent MRI | Mr. Lionel Fontaine, 71 M, #5c3a21, short #9a9a9a | planned |
 
 ## Pediatrics (peds)
