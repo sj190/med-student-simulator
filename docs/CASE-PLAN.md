@@ -91,6 +91,7 @@ Hair styles: short, long, bun, buzz.
 | surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | reviewed |
 | surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | reviewed |
 | surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | reviewed |
+| surg-larynx-01 | laryngeal-cancer, head-and-neck-squamous-cell-carcinoma, suppurative-parotitis, branchial-cleft-cyst | Months of hoarseness and a firm neck node in a smoker; laryngoscopy and biopsy; HPV vs tobacco head and neck cancer | Mr. Desmond Brannigan, 64 M, #e0ac69, short #9a9a9a | planned |
 
 ## OB/GYN (obgyn)
 
@@ -196,7 +197,7 @@ Hair styles: short, long, bun, buzz.
 | neuro-syrinx-01 | syringomyelia, spinal-cord-lesion-localization | Cape-like loss of pain and temperature; painless burns on the hands; MRI | Mr. Andres Lucero, 31 M, #c68642, short #2b1a10 | reviewed |
 | neuro-acoustic-01 | vestibular-schwannoma, neurofibromatosis-type-2 | One-sided hearing loss and tinnitus; MRI; tumors on both sides mean NF2 | Mrs. Gwen Talbot, 55 F, #ffdbac, short #c9b28a | reviewed |
 | neuro-dpn-01 | diabetic-neuropathy, charcot-marie-tooth-disease | Burning feet in long-standing diabetes; foot exam; nerve pain drugs; autonomic signs | Mr. Mohan Raghavan, 64 M, #8d5524, short #9a9a9a | reviewed |
-| neuro-cord-01 | malignant-spinal-cord-compression, spinal-epidural-abscess | Back pain and new leg weakness in prostate cancer; dexamethasone and urgent MRI | Mr. Lionel Fontaine, 71 M, #5c3a21, short #9a9a9a | planned |
+| neuro-cord-01 | malignant-spinal-cord-compression, spinal-epidural-abscess | Back pain and new leg weakness in prostate cancer; dexamethasone and urgent MRI | Mr. Lionel Fontaine, 71 M, #5c3a21, short #9a9a9a | reviewed |
 
 ## Pediatrics (peds)
 

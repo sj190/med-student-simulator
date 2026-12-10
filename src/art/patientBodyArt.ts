@@ -1857,6 +1857,10 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       paintLimpHand(p, t, x);
       continue;
     }
+    if (f.has('carpal-spasm')) {
+      paintSpasmHand(p, t, x);
+      continue;
+    }
     p.rect(x, 58, 6, 3, t.skin);
     p.rect(x, 61, 6, 1, t.fingertips);
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
@@ -1956,6 +1960,21 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 4, 59, shade(t.skin, -0.35));
     }
   }
+}
+
+/** carpal-spasm (low calcium): wrist and knuckles bent, fingers held straight and pressed together into a point, thumb folded in. */
+function paintSpasmHand(p: Painter, t: Tones, x: number): void {
+  const { rect, px } = p;
+  rect(x, 57, 6, 3, t.skin); // back of the hand, raised by the bent wrist
+  rect(x, 57, 6, 1, t.skinLight);
+  rect(x + 1, 60, 4, 2, t.skin); // straight fingers drawn together
+  rect(x + 2, 62, 2, 1, t.fingertips); // fingertips meeting in a point
+  px(x + 2, 60, t.skinShade); // creases between the pressed fingers
+  px(x + 3, 61, t.skinShade);
+  const thumb = x === 26 ? x + 4 : x + 1; // thumb folded across the palm, toward the body
+  px(thumb, 59, t.skinShade);
+  px(thumb, 60, t.fingertips);
+  rect(x === 26 ? x : x + 5, 57, 1, 3, t.skinShade);
 }
 
 /** arm-weakness: an open hand hanging limp below the mattress edge, fingers down. */

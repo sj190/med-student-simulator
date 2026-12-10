@@ -1,0 +1,552 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-cord-01",
+  "status": "draft",
+  "title": "Metastatic spinal cord compression from prostate cancer in a retired harbor pilot",
+  "rotation": "neuro",
+  "guideline": "NCCN Guidelines: Central Nervous System Cancers (metastatic spine tumors) and Prostate Cancer (2025); NICE NG234 Spinal metastases and metastatic spinal cord compression (2023)",
+  "topics": [
+    {
+      "topicId": "malignant-spinal-cord-compression",
+      "name": "Metastatic spinal cord compression: red flags, dexamethasone before imaging, whole-spine MRI",
+      "level": "step2"
+    },
+    {
+      "topicId": "malignant-spinal-cord-compression",
+      "name": "Radiation alone vs surgery plus radiation; outcome depends on walking ability at diagnosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "spinal-cord-lesion-localization",
+      "name": "Upper motor neuron signs and a sensory level point to the cord, not the cauda equina",
+      "level": "step1"
+    },
+    {
+      "topicId": "cauda-equina-syndrome",
+      "name": "Cauda equina syndrome as a lookalike (lower motor neuron signs, saddle anesthesia)",
+      "level": "step2"
+    },
+    {
+      "topicId": "gnrh-agonists",
+      "name": "Testosterone flare with GnRH agonists; GnRH antagonist (degarelix) when the cord is at risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "prostate-cancer",
+      "name": "Spread to the spine through the valveless vertebral venous plexus; osteoblastic metastases with high alkaline phosphatase",
+      "level": "step1"
+    },
+    {
+      "topicId": "spinal-epidural-abscess",
+      "name": "Spinal epidural abscess: risk factors, empiric antibiotics and surgical drainage",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypothalamic-pituitary-adrenal-axis",
+      "name": "Abiraterone blocks CYP17A1; prednisone prevents ACTH-driven mineralocorticoid excess (vs androgen receptor blockers)",
+      "level": "step1"
+    },
+    {
+      "topicId": "transverse-myelitis",
+      "name": "Transverse myelitis as a non-compressive cause of a sensory level",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Lionel Fontaine",
+    "age": 71,
+    "sex": "M",
+    "weightKg": 79,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "My back has been bothering me for weeks. Now my legs won't do what I tell them, and that scares me.",
+    "afterEncounter": "Thank you. I want to walk down to the harbor on my own again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 71-year-old man comes to the emergency department because his legs have felt heavy and stiff for 4 days. Yesterday he could not climb the stairs to his apartment without stopping on every step, and this morning he borrowed his wife's cane. For about 7 weeks he has had a deep ache between his shoulder blades. It is worst at night when he lies flat, so he has been sleeping in his recliner, and it shoots around his chest when he coughs. Ibuprofen no longer helps.",
+      "Since yesterday he has had to strain to start his urine, and he has not had a bowel movement in 3 days. He has lost about 4 kg over 3 months. He has had no fever, injury, injections or recent procedures.",
+      "He is a retired harbor pilot who spent 40 years guiding cargo ships into port. Five years ago he was found to have prostate cancer (Gleason 3+4, PSA 6.8 ng/mL) and chose active surveillance. He stopped going to his follow-up visits about 18 months ago while caring for his wife after her hip surgery. His last PSA, 2 years ago, was 9.1 ng/mL. He also takes amlodipine for hypertension."
+    ],
+    "exam": {
+      "general": "Sitting upright on the stretcher; lying back makes the pain worse. Alert and talking in full sentences.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Slight fullness above the pubic bone.",
+      "msk": "Tender to percussion over the T4 spinous process. No tenderness over the lumbar spine.",
+      "neuro": "Arms: strength 5/5, reflexes 2+. Legs: hip flexion 4/5, knee extension 4+/5 and ankle dorsiflexion 4/5 on both sides, with increased tone. Knee and ankle reflexes 3+, with 3 beats of clonus at each ankle. Both great toes upgoing. Pinprick reduced below a band at the level of the xiphoid process (T6) on both sides. Vibration reduced at both great toes. Walks slowly on a wide base and only with the cane.",
+      "rectal": "Normal anal tone. Perianal sensation intact. Prostate firm with a hard, irregular nodule in the left lobe."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 86,
+      "bp": "148/86",
+      "rr": 16,
+      "spo2": 97,
+      "weight": 79
+    },
+    "findings": [
+      "cane",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "malignant-spinal-cord-compression",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Lumbar spinal stenosis",
+          "why": "Stenosis causes leg pain and heaviness with walking or standing that eases with sitting or bending forward. It narrows the canal below the end of the cord, so it does not cause brisk reflexes, upgoing toes or a sensory level on the chest."
+        },
+        {
+          "text": "Cauda equina syndrome",
+          "why": "The cauda equina is a bundle of nerve roots below the end of the cord (about L1-L2). Damage there gives lower motor neuron signs: floppy weakness, absent ankle reflexes, saddle numbness and a slack anal sphincter. He has the opposite: spasticity, clonus, upgoing toes and a sensory level at T6."
+        },
+        {
+          "text": "Metastatic epidural spinal cord compression",
+          "correct": true,
+          "why": "A man with known prostate cancer and a rising PSA has weeks of thoracic back pain that is worse lying flat and with coughing, then new leg weakness, a sensory level and trouble passing urine. Upper motor neuron signs below a sensory level place the lesion in the thoracic cord. Back pain comes first in almost every patient, often for weeks; weakness, sensory loss and bladder or bowel trouble come later. The thoracic spine is the most common site, and prostate, breast, lung, kidney, myeloma and lymphoma are the usual cancers."
+        },
+        {
+          "text": "Spinal epidural abscess",
+          "why": "An abscess also causes back pain and cord signs, but it usually comes with fever and a risk factor such as injection drug use, diabetes, a recent spinal procedure, hemodialysis or bacteremia. He is afebrile with none of these, and his cancer history fits a tumor much better."
+        },
+        {
+          "text": "Osteoporotic vertebral compression fracture",
+          "why": "These start suddenly, often after a minor strain, and rarely press on the cord. Pain that has built up over weeks, is worse at night and lying flat, in a man with cancer and new neurologic deficits, points to a tumor."
+        }
+      ],
+      "keyPoint": "Cancer + back pain (worse at night, lying flat or with coughing) + leg weakness, a sensory level or bladder trouble = metastatic spinal cord compression until proven otherwise. Upper motor neuron signs and a sensory level mean the cord, not the cauda equina.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first blood results are back. He passed a small amount of urine, and a bladder scan was done right after."
+        ],
+        "labs": [
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.3,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 19,
+              "cr": 0.9,
+              "glu": 108,
+              "ca": 9.7,
+              "tp": 7.1,
+              "alb": 3.9,
+              "ast": 26,
+              "alt": 21,
+              "alp": 341,
+              "tbili": 0.6
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.4,
+              "hgb": 11.9,
+              "hct": 36,
+              "mcv": 89,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "psa": 164,
+              "crp": 0.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Post-void residual 260 mL."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-dexamethasone",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "malignant-spinal-cord-compression",
+      "ask": "The MRI scanner will be free in about 2 hours. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Wait for the MRI result before giving any steroid",
+          "why": "When there are neurologic deficits, the steroid should not wait for the scan. His story and exam already make cord compression very likely, and swelling of the cord can keep worsening during the delay."
+        },
+        {
+          "text": "Dexamethasone 10 mg IV now, then 4 mg every 6 hours",
+          "correct": true,
+          "why": "Dexamethasone reduces the swelling (vasogenic edema) of the compressed cord, eases pain and helps preserve function until radiation or surgery relieves the pressure. With deficits, give it right away, before imaging. Add a proton pump inhibitor, check glucose, and taper the steroid once definitive treatment is under way. One exception: when lymphoma is suspected and there is no tissue diagnosis yet, steroids may be held if possible, because they can shrink the tumor and spoil the biopsy. His cancer is already known."
+        },
+        {
+          "text": "Dexamethasone 96 mg IV now, then a high-dose taper",
+          "why": "Very high doses have not clearly improved walking compared with moderate doses, and they cause more serious side effects such as gastrointestinal bleeding or perforation, infection and psychosis. A 10 mg load followed by 4 mg every 6 hours is the usual choice."
+        },
+        {
+          "text": "Methylprednisolone 30 mg/kg IV, as for acute cord trauma",
+          "why": "This very high-dose regimen was studied for acute traumatic spinal cord injury. It is no longer recommended even there, because the benefit was doubtful and it raised the rates of infection and gastrointestinal bleeding. It has no role in tumor compression, where the goal is to reduce edema around the tumor with a moderate dose of dexamethasone."
+        },
+        {
+          "text": "Radiation to the thoracic spine before the MRI",
+          "why": "Radiation is a definitive treatment, but it has to be planned on an MRI that shows exactly which levels are involved. Treating blind could miss other sites of compression."
+        }
+      ],
+      "keyPoint": "Suspected cord compression with neurologic deficits: give dexamethasone (10 mg IV, then 4 mg every 6 hours) right away, before the MRI.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Dexamethasone 10 mg was given through his IV, with pantoprazole to protect his stomach. Small doses of IV morphine have eased his back pain enough that he can lie back at 30 degrees. The neurology resident asks you which scan to order."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "142/84"
+        },
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-whole-spine-mri",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "malignant-spinal-cord-compression",
+      "ask": "Which of the following is the most appropriate imaging study?",
+      "options": [
+        {
+          "text": "Plain X-rays of the thoracic spine",
+          "why": "X-rays show only bone, and a large part of a vertebra must be destroyed before a lesion shows. They cannot show the cord or tumor in the epidural space, so a normal film does not rule out compression."
+        },
+        {
+          "text": "MRI of the thoracic spine only",
+          "why": "This would show the level that explains his signs but could miss other sites. Spinal metastases are often at several levels, and a second area of compression changes the radiation plan."
+        },
+        {
+          "text": "Whole-body bone scan",
+          "why": "A bone scan shows where cancer has spread in the skeleton and is useful for staging prostate cancer. It does not show the cord, the epidural space or how tightly the cord is squeezed."
+        },
+        {
+          "text": "CT myelogram of the thoracic spine",
+          "why": "CT myelography (dye injected into the spinal fluid, then CT) is the backup when MRI cannot be done, for example with some pacemakers. It is invasive, and he has no reason he cannot have an MRI."
+        },
+        {
+          "text": "MRI of the whole spine",
+          "correct": true,
+          "why": "MRI shows the cord, the epidural tumor and how much the canal is narrowed. The whole spine is imaged because spinal metastases are often at more than one level, sometimes with silent compression far from the painful area. With neurologic deficits, it is done as an emergency, and in any case within 24 hours. Gadolinium can help outline epidural tumor, but it is not required to diagnose compression."
+        }
+      ],
+      "keyPoint": "Suspected metastatic cord compression: MRI of the WHOLE spine, emergently when deficits are present. CT myelography if MRI is not possible; plain X-rays are not enough.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Hour 4",
+        "text": [
+          "The MRI is read while he is still in the scanner. The spine surgeon and the radiation oncologist both come to see him. The surgeon reviews the images and finds no vertebral collapse, normal alignment, no fracture and intact posterior elements. His Spinal Instability Neoplastic Score (SINS) is 3, which means the spine is mechanically stable. His legs feel slightly less stiff since the dexamethasone, but his strength is unchanged."
+        ],
+        "tests": [
+          {
+            "id": "mri-spine",
+            "result": "MRI of the whole spine with and without gadolinium. Many dark (sclerotic) bone lesions throughout the spine and pelvis, consistent with osteoblastic metastases. At T4, tumor fills the vertebral body and grows backward into the epidural space, compressing and deforming the spinal cord; no fluid is visible around the cord at this level, and the cord is swollen with bright T2 signal from T3 to T5. At C6, a second epidural deposit presses on the front of the cord, with some fluid still visible around it. Bone lesions at T9, L2, L5 and the sacrum without epidural spread. No vertebral collapse. Posterior elements (pedicles, facets, laminae) spared. Alignment normal. No fluid collection or disc infection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-radiation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "malignant-spinal-cord-compression",
+      "ask": "His prostate cancer has never been treated with hormone therapy. Which of the following is the most appropriate definitive treatment for his spinal cord compression?",
+      "options": [
+        {
+          "text": "External beam radiation therapy to the involved levels",
+          "correct": true,
+          "why": "Treatment is chosen by how the tumor responds to radiation and whether the spine is stable (the NOMS framework: neurologic, oncologic, mechanical, systemic). Prostate cancer that has never had hormone therapy is radiosensitive, and it also responds quickly to androgen deprivation. His spine is mechanically stable (SINS 3, no collapse, posterior elements spared), and he can still walk. With a radiosensitive tumor and a stable spine, conventional radiation relieves even high-grade compression, so radiation to T4 and C6, started within 24 hours along with dexamethasone, is the best choice. Surgery would be reconsidered if he got worse during treatment."
+        },
+        {
+          "text": "Posterior decompression and fixation at T4, then radiation",
+          "why": "Surgery first is chosen when the spine is unstable (collapse, deformity or pain with movement), when the tumor resists radiation (such as kidney cancer, melanoma or sarcoma), when the cancer type is unknown, or when the patient worsens during radiation, provided he is fit for surgery and expected to live more than 3 months. His tumor is radiosensitive and his spine is stable, so radiation alone is enough. His second level of compression at C6 is a further point against an operation at one level."
+        },
+        {
+          "text": "Continued dexamethasone alone until the PSA falls",
+          "why": "Dexamethasone only reduces swelling for a time. It does not shrink the tumor that is pressing on the cord, and without radiation or surgery he would likely lose the ability to walk."
+        },
+        {
+          "text": "Docetaxel chemotherapy started this week",
+          "why": "Chemotherapy works too slowly to relieve a compressed cord. Docetaxel may be added to hormone therapy later for widespread disease, but it does not replace radiation now."
+        },
+        {
+          "text": "Radium-223 injections every 4 weeks",
+          "why": "Radium-223 is an alpha-emitting drug that treats bone metastases in prostate cancer that has become resistant to castration. It is not used for cancer that has never had hormone therapy and does not treat the soft tissue tumor in the epidural space."
+        }
+      ],
+      "keyPoint": "After dexamethasone, choose by tumor and spine: a radiosensitive tumor with a stable spine gets radiation alone. Surgery plus radiation is for an unstable spine, a radioresistant or unknown tumor, or worsening during radiation, in a patient fit for surgery with a prognosis over 3 months.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "His first radiation treatment was given last evening, to T4 and C6; he will have 5 in total. Overnight he could not pass urine, so a urinary catheter was placed. Dexamethasone continues at 4 mg every 6 hours, with correction insulin for his higher glucose readings. He is on enoxaparin to prevent blood clots, and senna and polyethylene glycol for his bowels. Staging CT scans and a testosterone level are back."
+        ],
+        "vitals": {
+          "hr": 78,
+          "bp": "138/82"
+        },
+        "labs": [
+          {
+            "title": "Morning labs",
+            "values": {
+              "glu": 196,
+              "testosterone": 452
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "640 mL in the bladder after he was unable to void for 8 hours."
+          },
+          {
+            "id": "ct-chest",
+            "result": "No lung nodules and no enlarged lymph nodes in the chest. Sclerotic lesions in several ribs and thoracic vertebrae."
+          },
+          {
+            "id": "ct-abd-contrast",
+            "result": "Enlarged prostate with an irregular left lobe. A few enlarged pelvic lymph nodes, up to 1.6 cm. Liver normal, with no lesions. Sclerotic lesions in the lumbar spine, sacrum and pelvic bones."
+          }
+        ],
+        "exam": {
+          "neuro": "Hip flexion 4/5, knee extension 4+/5, ankle dorsiflexion 4/5 on both sides. Reflexes 3+ with ankle clonus; toes upgoing. Sensory level at T6 unchanged."
+        },
+        "findings": [
+          "cane",
+          "iv-line",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q5-degarelix",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "gnrh-agonists",
+      "ask": "The oncologist plans to start androgen deprivation today. Which of the following is the most appropriate choice for this patient?",
+      "options": [
+        {
+          "text": "Leuprolide depot injection alone",
+          "why": "Leuprolide is a GnRH agonist. In the first 1-2 weeks it stimulates the pituitary, so LH and testosterone rise before they fall. In a man whose cord is already compressed, that flare can cause paraplegia. If an agonist is used, an androgen receptor blocker must be started first or alongside it.",
+          "harmful": true
+        },
+        {
+          "text": "Bicalutamide tablets alone",
+          "why": "An androgen receptor blocker alone controls metastatic prostate cancer less well than castration. It is used for about a week or more alongside a GnRH agonist to block the flare, not as the only treatment."
+        },
+        {
+          "text": "Finasteride tablets daily",
+          "why": "Finasteride blocks 5-alpha-reductase and shrinks a benign enlarged prostate. It does not lower testosterone to castrate levels and is not a treatment for prostate cancer."
+        },
+        {
+          "text": "Degarelix subcutaneous injection",
+          "correct": true,
+          "why": "Degarelix is a GnRH receptor antagonist. It blocks the receptor on pituitary cells right away, so LH and testosterone fall within days with no flare. That makes it the preferred choice when a testosterone surge could worsen cord compression. Surgical castration (bilateral orchiectomy) or the oral antagonist relugolix would also avoid a flare."
+        },
+        {
+          "text": "Hormone therapy delayed until radiation is complete",
+          "why": "Androgen deprivation is the backbone of treatment for metastatic prostate cancer and works together with radiation. Lowering testosterone now helps shrink the tumor at every site, including the second level at C6; there is no reason to wait."
+        }
+      ],
+      "keyPoint": "Never start a GnRH agonist alone in a man with prostate cancer pressing on the cord: the early testosterone flare can cause paraplegia. Use a GnRH antagonist (degarelix, relugolix) or orchiectomy, or start an androgen receptor blocker before the agonist.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 2",
+        "text": [
+          "Degarelix 240 mg is given as two injections under the skin of his abdomen. The oncologist explains that his cancer has spread to bone and lymph nodes but that it is very likely to respond to hormone therapy. Mr. Fontaine asks how the cancer got from his prostate into his upper spine."
+        ]
+      }
+    },
+    {
+      "id": "q6-batson-plexus",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "prostate-cancer",
+      "ask": "His staging scans show no tumor in his lungs or liver, but many metastases in his spine. Which of the following best explains how his cancer reached his vertebrae?",
+      "options": [
+        {
+          "text": "Lymphatic spread through the thoracic duct",
+          "why": "Prostate cancer does spread to pelvic and then para-aortic lymph nodes, but lymph from the thoracic duct empties into the left subclavian vein. That route would not carry cells straight to the vertebrae."
+        },
+        {
+          "text": "Backward flow through the valveless vertebral venous plexus",
+          "correct": true,
+          "why": "The prostatic venous plexus connects with the vertebral venous plexus (Batson plexus), a network of veins without valves around the spine. When pressure in the abdomen rises, with coughing or straining, blood can flow backward into it, carrying tumor cells straight to the vertebrae without passing the lungs or liver. Once there, prostate cancer cells make bone-building signals, so the lesions are osteoblastic (sclerotic) and the alkaline phosphatase is high."
+        },
+        {
+          "text": "Arterial seeding after the cells pass through the lungs",
+          "why": "Cells that enter the systemic veins usually reach the lungs first, and many would lodge there. His lungs are clear while his spine is heavily involved, which points to a route that bypasses the lungs."
+        },
+        {
+          "text": "Spread through the portal venous system",
+          "why": "The portal vein drains the bowel to the liver; this is how colorectal cancer reaches the liver. The prostate does not drain into the portal system, and his liver is normal."
+        },
+        {
+          "text": "Seeding of tumor cells through the cerebrospinal fluid",
+          "why": "Spread through the spinal fluid (leptomeningeal or drop metastases) coats the cord and nerve roots. His tumor is in the bone and the epidural space, outside the dura."
+        }
+      ],
+      "keyPoint": "Prostate cancer reaches the spine through the valveless vertebral venous plexus (Batson plexus). Its bone metastases are osteoblastic, with a high alkaline phosphatase.",
+      "reveal": {
+        "time": "About 2 weeks later",
+        "at": "Day 15",
+        "text": [
+          "Mr. Fontaine finished his 5 radiation treatments on day 6 and moved to the inpatient rehabilitation unit on day 8. The catheter came out on day 9 and he now passes urine on his own. Dexamethasone was tapered and stopped. He walks the length of the hallway with the cane, and he has begun physical therapy on the stairs.",
+          "Because he could still walk when he was diagnosed, his chances of staying on his feet are good: walking ability at the time of diagnosis is the strongest predictor of walking afterward. His oncologist has added abiraterone with low-dose prednisone to the degarelix, since adding a second hormone drug prolongs survival in metastatic prostate cancer that has not yet been treated with hormones. He will have PSA and testosterone checked regularly, and he and his wife now know to come back the same day for new back pain, weakness, numbness or trouble passing urine."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "134/80"
+        },
+        "labs": [
+          {
+            "title": "Follow-up labs",
+            "values": {
+              "psa": 61,
+              "testosterone": 14,
+              "glu": 104
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Post-void residual 70 mL."
+          }
+        ],
+        "exam": {
+          "neuro": "Hip flexion 5-/5, knee extension 5/5, ankle dorsiflexion 5-/5 on both sides. Knee reflexes 3+, no ankle clonus; toes still upgoing. Patchy reduced pinprick on the lower trunk, no clear sensory level. Walks with the cane on a narrower base."
+        },
+        "findings": [
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Fontaine to Dr. Hale: his weeks of back pain, the new leg weakness, the whole-spine MRI, and how he was treated.",
+    "questions": [
+      {
+        "id": "p1-epidural-abscess",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "spinal-epidural-abscess",
+        "lead": "Good. Here is a patient with the same kind of cord signs but a different cause.",
+        "ask": "A 36-year-old man who injects heroin has had 9 days of pain in his mid-back and 2 days of fever and chills. This morning both legs became numb and weak. Temperature is 38.9 C and pulse 112/min. He has needle marks on both forearms and is tender over T9 and T10. Hip flexion is 3/5 on both sides, and pinprick is reduced below the lower ribs. White cell count is 17,800/uL and CRP is 18 mg/dL. Blood cultures have been drawn. MRI with gadolinium shows a rim-enhancing collection behind the cord from T8 to T11 that compresses it. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "IV vancomycin alone, with a repeat MRI in 2 weeks",
+            "why": "Antibiotics alone are reserved for patients without neurologic deficits who are watched very closely. He already has weakness and a sensory level, and vancomycin alone leaves gram-negative organisms uncovered."
+          },
+          {
+            "text": "Urgent surgical drainage with IV vancomycin and cefepime",
+            "correct": true,
+            "why": "An epidural abscess pressing on the cord with new deficits needs urgent surgical decompression and drainage. Empiric antibiotics start right after blood cultures: vancomycin covers Staphylococcus aureus including MRSA, the most common cause, and a cephalosporin such as cefepime (or ceftriaxone) covers gram-negative rods, including Pseudomonas in people who inject drugs. The pus is sent for culture to narrow treatment, which usually lasts 6-8 weeks."
+          },
+          {
+            "text": "CT-guided needle aspiration, then oral antibiotics",
+            "why": "Needle drainage is an option only for selected patients who cannot have surgery. With cord compression and weakness, open decompression is needed, and the first weeks of treatment are intravenous."
+          },
+          {
+            "text": "IV dexamethasone and ceftriaxone, then reassess",
+            "why": "Steroids are not part of treatment for an epidural abscess; they weaken the immune response to the infection. Ceftriaxone alone also misses MRSA."
+          },
+          {
+            "text": "Hold antibiotics until blood cultures identify the organism",
+            "why": "Cultures take 1-2 days. Once they are drawn, antibiotics should start right away in a septic patient whose cord is being compressed; waiting risks permanent paralysis.",
+            "harmful": true
+          }
+        ],
+        "keyPoint": "Spinal epidural abscess: fever + back pain + neurologic deficit (all three in only a minority), with risks such as injection drug use, diabetes, a spinal procedure or hemodialysis. MRI with gadolinium; vancomycin plus cefepime or ceftriaxone; surgical drainage when there are deficits."
+      },
+      {
+        "id": "p2-abiraterone",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "hypothalamic-pituitary-adrenal-axis",
+        "lead": "Now a pharmacology question about the drug his oncologist added.",
+        "ask": "Two weeks into treatment, Mr. Fontaine's oncologist added abiraterone and low-dose prednisone to his degarelix. Which of the following best describes how abiraterone works?",
+        "options": [
+          {
+            "text": "Blocks androgen binding to the receptor in tumor cells",
+            "why": "This is how enzalutamide, apalutamide and darolutamide work (and, more weakly, bicalutamide). They are the other choice of second drug in metastatic prostate cancer, but they leave androgen production untouched and do not need prednisone."
+          },
+          {
+            "text": "Inhibits 5-alpha-reductase, lowering dihydrotestosterone",
+            "why": "This is finasteride or dutasteride, used to shrink a benign enlarged prostate. They lower DHT in the prostate but do not lower testosterone to castrate levels or treat metastatic cancer."
+          },
+          {
+            "text": "Blocks GnRH receptors on pituitary gonadotroph cells",
+            "why": "This is degarelix, which he already receives. It stops the testes from making testosterone, but the adrenal glands and the tumor itself still make small amounts of androgen, which is what abiraterone targets."
+          },
+          {
+            "text": "Inhibits CYP17A1, lowering adrenal and testicular androgens",
+            "correct": true,
+            "why": "CYP17A1 has two activities, 17-alpha-hydroxylase and 17,20-lyase, and both are needed to make androgens in the testes, the adrenal glands and the tumor. Blocking it removes the androgen that remains after castration. It also blocks cortisol production, so ACTH rises and drives production of steroids upstream of the block that do not need CYP17A1, such as 11-deoxycorticosterone, which acts as a mineralocorticoid. Without prednisone this causes hypertension, low potassium and fluid retention; low-dose prednisone replaces cortisol and suppresses ACTH. Ketoconazole blocks the same pathway less selectively and is now rarely used."
+          },
+          {
+            "text": "Inhibits 11-beta-hydroxylase, blocking cortisol synthesis",
+            "why": "This is metyrapone, used to test or treat cortisol excess. It also lowers cortisol and lets 11-deoxycorticosterone build up, but it acts after the androgen branch of the pathway, so it does not lower androgens and has no role in prostate cancer."
+          }
+        ],
+        "keyPoint": "Abiraterone blocks CYP17A1 (androgen synthesis in the adrenals, testes and tumor). It is given with prednisone because the loss of cortisol raises ACTH and causes mineralocorticoid excess. Enzalutamide and apalutamide block the androgen receptor instead."
+      },
+      {
+        "id": "p3-transverse-myelitis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "transverse-myelitis",
+        "lead": "Last one: a sensory level without anything pressing on the cord.",
+        "ask": "A 27-year-old woman had a cold 2 weeks ago. Over the past 3 days, tingling has climbed from her feet to her mid-chest, her legs have become weak, and she cannot empty her bladder. Hip flexion is 3/5 on both sides, knee reflexes are brisk and both toes are upgoing. Pinprick and vibration are lost below T6. MRI of the spine shows no compressing lesion; the cord is swollen with bright T2 signal across most of its width at T5 and T6, with patchy enhancement. MRI of the brain is normal. Spinal fluid has 24 white cells/uL, mostly lymphocytes, and protein 58 mg/dL. Aquaporin-4 and MOG antibodies are negative, and vitamin B12 is normal. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Idiopathic transverse myelitis",
+            "correct": true,
+            "why": "Transverse myelitis is inflammation across a segment of the cord, often after a viral illness. It causes weakness, a sensory level and bladder trouble over hours to days. MRI shows a swollen, bright, enhancing cord with nothing pressing on it, and the spinal fluid shows inflammation. MS, aquaporin-4 and MOG disease, and B12 deficiency have been looked for and not found. Treatment is high-dose IV methylprednisolone, with plasma exchange if she does not improve."
+          },
+          {
+            "text": "Guillain-Barre syndrome",
+            "why": "Guillain-Barre affects peripheral nerves: weakness rising from the legs with reflexes that are reduced or absent, and no sensory level. Spinal fluid has high protein with few cells. She has brisk reflexes, upgoing toes, a sensory level and an abnormal cord on MRI."
+          },
+          {
+            "text": "Anterior spinal artery infarction",
+            "why": "A cord infarct comes on within minutes to hours, often with sudden back pain, for example after aortic surgery. It spares the dorsal columns, which have their own blood supply, so vibration and position sense are kept. Her onset took days and vibration is lost."
+          },
+          {
+            "text": "Subacute combined degeneration",
+            "why": "B12 deficiency damages the dorsal columns and corticospinal tracts slowly, over weeks to months, usually without a sharp sensory level, inflammatory spinal fluid or enhancement. Her B12 is normal."
+          },
+          {
+            "text": "Neuromyelitis optica spectrum disorder",
+            "why": "This usually causes a long cord lesion covering 3 or more vertebral segments, often with optic neuritis, and aquaporin-4 antibodies are positive in most cases. Her lesion covers 2 segments and the antibody test is negative."
+          }
+        ],
+        "keyPoint": "A sensory level with no compression on MRI: think transverse myelitis (inflamed, enhancing cord; inflammatory spinal fluid). Look for MS, aquaporin-4 and MOG disease, infection and B12 deficiency; treat with high-dose IV steroids."
+      }
+    ]
+  }
+}
