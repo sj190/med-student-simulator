@@ -1,0 +1,764 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-ards-01",
+  "status": "draft",
+  "title": "Aspiration pneumonia with septic shock progressing to ARDS on the ventilator",
+  "rotation": "im",
+  "guideline": "ATS/ESICM/SCCM guideline on mechanical ventilation in adult ARDS (2017) with the ATS update (2024); global definition of ARDS (2023 update of the Berlin definition)",
+  "topics": [
+    {
+      "topicId": "acute-respiratory-distress-syndrome",
+      "name": "ARDS definition (Berlin 2012 and 2023 global update), severity by PaO2/FiO2, echocardiogram to exclude a cardiac cause",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-respiratory-distress-syndrome",
+      "name": "Lung-protective ventilation (6 mL/kg predicted body weight, plateau 30 or less, higher PEEP, permissive hypercapnia), prone positioning, ECMO as rescue, conservative fluids after shock",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-respiratory-distress-syndrome",
+      "name": "Diffuse alveolar damage: neutrophil-mediated injury, leaky capillaries, hyaline membranes, surfactant loss",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypoxemia-mechanisms",
+      "name": "Shunt vs V/Q mismatch vs diffusion limitation vs hypoventilation: response to 100% oxygen",
+      "level": "step1"
+    },
+    {
+      "topicId": "alveolar-gas-equation",
+      "name": "Alveolar gas equation and the A-a gradient",
+      "level": "step1"
+    },
+    {
+      "topicId": "prolonged-mechanical-ventilation",
+      "name": "Liberation from the ventilator: daily awakening and breathing trials, RSBI, timing of tracheostomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "post-extubation-respiratory-insufficiency",
+      "name": "After extubation: cuff-leak test, preventive high-flow oxygen for high-risk patients, atelectasis and positioning, stridor",
+      "level": "step2"
+    },
+    {
+      "topicId": "aspiration-pneumonia",
+      "name": "Aspiration pneumonia as a direct cause of ARDS",
+      "level": "step2"
+    },
+    {
+      "topicId": "septic-shock",
+      "name": "Sepsis as the most common cause of ARDS",
+      "level": "step2"
+    },
+    {
+      "topicId": "congestive-heart-failure",
+      "name": "Cardiogenic (hydrostatic) pulmonary edema as the main lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "positive-pressure-ventilation",
+      "name": "Peak vs plateau pressure on the ventilator: resistance vs compliance problems",
+      "level": "step2"
+    },
+    {
+      "topicId": "respiratory-compliance",
+      "name": "Static compliance and driving pressure; low compliance in ARDS",
+      "level": "step1"
+    },
+    {
+      "topicId": "nondepolarizing-neuromuscular-blockers",
+      "name": "Cisatracurium: Hofmann elimination, no sedation, selected use in ARDS",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Renata Quaresma",
+    "age": 46,
+    "sex": "F",
+    "weightKg": 88,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "long",
+        "color": "#3b2a1a"
+      }
+    },
+    "greeting": "I can't... get a full breath. They keep turning... the oxygen up. Is the pneumonia... getting worse?",
+    "afterEncounter": "Thank you. The nurses say I should be back at my workbench in a few months, once my hands are steady again."
+  },
+  "opening": {
+    "time": "Hospital day 2, 6 a.m.",
+    "at": "Day 2",
+    "text": [
+      "A 46-year-old woman who restores stained-glass windows for old churches and houses was admitted to the intensive care unit yesterday with pneumonia and septic shock. Three nights ago, after drinking much more wine than usual at a family wedding, she vomited in her sleep. Her husband found her coughing and short of breath. By the next day she had a fever and a cough with yellow sputum.",
+      "In the emergency department yesterday her temperature was 39.4 C, pulse 128/min, blood pressure 78/44 mm Hg and lactate 4.1 mmol/L. A chest X-ray showed consolidation in the right lower lobe. After blood cultures she received 2.6 L (30 mL/kg) of lactated Ringer's solution, ceftriaxone and azithromycin, and norepinephrine through a right internal jugular central line.",
+      "Overnight she has needed more and more oxygen and was moved to high-flow nasal cannula. Since arrival her fluid balance is 4.1 L positive. She has no history of heart or lung disease, takes no medicines, does not smoke and rarely drinks alcohol. She is 163 cm tall."
+    ],
+    "exam": {
+      "general": "Sitting up, breathing fast and using her neck muscles. Speaks 3-4 words at a time. Sweaty.",
+      "cardio": "Tachycardic, regular. No S3 and no murmur. Neck veins not visible with the head of the bed at 45 degrees. Norepinephrine running at 0.1 mcg/kg per minute.",
+      "pulm": "Crackles over both lungs, loudest at the bases. Bronchial breath sounds at the right base.",
+      "extremities": "Warm. No leg edema.",
+      "mental": "Alert, oriented and anxious."
+    },
+    "vitals": {
+      "temp": 38.4,
+      "hr": 116,
+      "bp": "98/56",
+      "rr": 34,
+      "spo2": 89,
+      "o2": "High-flow nasal cannula 60 L/min, FiO2 70%",
+      "weight": 88
+    },
+    "labs": [
+      {
+        "title": "Arterial blood gas (high-flow nasal cannula, FiO2 70%)",
+        "values": {
+          "abg-ph": 7.45,
+          "abg-pco2": 32,
+          "abg-po2": 59,
+          "abg-hco3": 22,
+          "abg-sao2": 90
+        }
+      },
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 138,
+          "k": 4.0,
+          "cl": 106,
+          "hco3": 22,
+          "bun": 24,
+          "cr": 1.3,
+          "glu": 142
+        },
+        "calc": ["ag"]
+      },
+      {
+        "title": "Complete blood count and lactate",
+        "values": {
+          "wbc": 17.9,
+          "hgb": 11.8,
+          "plt": 142,
+          "lactate": 2.2
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "cxr",
+        "result": "Portable chest X-ray: new patchy airspace opacities throughout both lungs, densest at the bases, on top of yesterday's right lower lobe consolidation. Heart size normal. No pleural effusions, no lobar collapse and no pneumothorax. No Kerley B lines. Central line tip in the superior vena cava."
+      }
+    ],
+    "findings": [
+      "tachypnea",
+      "diaphoresis",
+      "nasal-cannula",
+      "central-line-right",
+      "iv-bag",
+      "ecg-leads",
+      "foley-catheter"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-exclude-cardiac",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-respiratory-distress-syndrome",
+      "ask": "The resident wonders whether the new opacities in both lungs could come from the 4 liters of fluid she has received. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Pulmonary artery catheter to measure the wedge pressure",
+          "why": "A wedge pressure of 18 mm Hg or less was part of the old (1994) definition, but the Berlin definition dropped it, and routine pulmonary artery catheters in lung injury did not improve outcomes while adding risks (arrhythmias, infection, arterial rupture). A high wedge pressure can also coexist with ARDS."
+        },
+        {
+          "text": "CT angiogram of the chest",
+          "why": "Pulmonary embolism lowers oxygen but does not fill both lungs with airspace opacities. Moving a patient this hypoxemic to the scanner is risky, and the scan would not tell you how well her heart is working."
+        },
+        {
+          "text": "Transthoracic echocardiogram",
+          "correct": true,
+          "why": "ARDS requires that the edema is not fully explained by heart failure or fluid overload. A bedside echocardiogram shows left ventricular function, the valves, left atrial size and Doppler estimates of left-sided filling pressure, quickly and without risk, and it is done at the bedside while the team prepares to intubate her if she keeps tiring. Her pneumonia and sepsis are clear triggers, but she has also received over 4 liters of fluid, so an objective look at the heart is the right next step."
+        },
+        {
+          "text": "Bronchoscopy with bronchoalveolar lavage",
+          "harmful": true,
+          "why": "Lavage helps when alveolar hemorrhage, eosinophilic pneumonia or an opportunistic infection is suspected. In a patient who is not intubated and needs 70% oxygen it can make hypoxemia much worse, and it does not answer the question about her heart."
+        },
+        {
+          "text": "Serum BNP level",
+          "why": "A low BNP argues against heart failure, but BNP is often raised in sepsis, kidney injury and critical illness. A middle value cannot separate the two causes, and BNP does not show how the heart is pumping or filling."
+        }
+      ],
+      "keyPoint": "ARDS edema must not be fully explained by heart failure or fluid overload. An echocardiogram is the best first way to check; a wedge pressure from a pulmonary artery catheter is no longer required.",
+      "reveal": {
+        "time": "2 hours later",
+        "at": "Day 2",
+        "text": [
+          "The echocardiogram shows a normal heart. Over the next hour she tires: her breathing rate reaches 40, her saturation falls to 84% on 100% oxygen and she becomes drowsy. The ICU team intubates her with rapid sequence intubation, and she is sedated with propofol and fentanyl.",
+          "The ventilator is set to volume assist-control with a tidal volume of 500 mL, a rate of 20, PEEP 8 cm H2O and FiO2 60%. An arterial blood gas is drawn 30 minutes later."
+        ],
+        "vitals": {
+          "hr": 110,
+          "bp": "96/56",
+          "rr": 20,
+          "spo2": 96,
+          "o2": "Ventilator, FiO2 60%"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (ventilator, FiO2 60%, PEEP 8)",
+            "values": {
+              "abg-ph": 7.34,
+              "abg-pco2": 42,
+              "abg-po2": 94,
+              "abg-hco3": 22,
+              "abg-sao2": 97
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal left ventricular size and wall motion, ejection fraction 60-65%. Left atrium not enlarged. Doppler shows normal left-sided filling pressure (E/e' 7). Normal valves. Right ventricle normal in size and function. No pericardial effusion."
+          },
+          {
+            "id": "cxr",
+            "result": "After intubation: endotracheal tube tip 4 cm above the carina. Opacities in both lungs unchanged. No pneumothorax."
+          }
+        ],
+        "exam": {
+          "general": "Sedated, does not open her eyes to voice. Breathing in time with the ventilator.",
+          "pulm": "Crackles over both lungs. Breath sounds equal on both sides.",
+          "mental": "Sedated (Richmond Agitation-Sedation Scale -3)."
+        },
+        "findings": [
+          "endotracheal-tube",
+          "drowsy",
+          "central-line-right",
+          "iv-bag",
+          "ecg-leads",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q2-berlin-severity",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "acute-respiratory-distress-syndrome",
+      "ask": "Which of the following best describes her current condition?",
+      "options": [
+        {
+          "text": "Acute respiratory distress syndrome, mild",
+          "why": "Mild ARDS is a PaO2/FiO2 ratio of 201-300 with PEEP of at least 5. Hers is 94 / 0.60, about 157."
+        },
+        {
+          "text": "Acute respiratory distress syndrome, moderate",
+          "correct": true,
+          "why": "She meets every criterion. Timing: within 1 week of a known insult (aspiration 3 days ago, followed by pneumonia and septic shock). Imaging: opacities in both lungs not explained by effusions, collapse or nodules. Origin: not fully explained by heart failure or fluid overload (normal echocardiogram). Oxygenation: PaO2/FiO2 = 94 / 0.60 = 157 on PEEP 8, which is moderate (101-200). Pneumonia injures the lung directly; sepsis injures it from the blood and is the most common cause overall. Under the microscope this is diffuse alveolar damage: activated neutrophils and cytokines damage the capillary lining and the alveolar cells, protein-rich fluid floods the alveoli, and the protein lines them as pink hyaline membranes."
+        },
+        {
+          "text": "Acute respiratory distress syndrome, severe",
+          "why": "Severe ARDS is a PaO2/FiO2 of 100 or less. Before intubation her ratio on high-flow oxygen was about 84 (59 / 0.70). The 2023 global definition lets ARDS be diagnosed on high-flow oxygen of at least 30 L/min (PaO2/FiO2 300 or less, or SpO2/FiO2 315 or less), but the mild, moderate and severe grades are used for intubated patients. On the ventilator her ratio is 157."
+        },
+        {
+          "text": "Hydrostatic pulmonary edema from fluid overload",
+          "why": "She has received a lot of fluid, but her echocardiogram shows normal pumping and normal filling pressures, her neck veins are flat, and there is no S3, leg edema or Kerley lines. Fluid may add to the edema, but it does not explain it."
+        },
+        {
+          "text": "Diffuse alveolar hemorrhage",
+          "why": "This causes bilateral opacities with a falling hemoglobin, often with coughed-up blood and bloodier fluid on each lavage sample, usually from vasculitis, anti-GBM disease or lupus. Her hemoglobin is steady and she has a clear infectious trigger."
+        }
+      ],
+      "keyPoint": "ARDS: within 1 week of an insult, bilateral opacities, not fully explained by the heart or fluids, and PaO2/FiO2 300 or less with PEEP 5 or more. Mild 201-300, moderate 101-200, severe 100 or less.",
+      "reveal": {
+        "text": [
+          "The resident points out that the tidal volume of 500 mL was chosen from her weight of 88 kg. She is 163 cm (5 ft 4 in) tall. During an inspiratory hold, her plateau pressure is 33 cm H2O with a PEEP of 8."
+        ]
+      }
+    },
+    {
+      "id": "q3-low-tidal-volume",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "acute-respiratory-distress-syndrome",
+      "ask": "Which of the following changes to her ventilator settings is most appropriate?",
+      "options": [
+        {
+          "text": "Keep 500 mL, which is under 6 mL/kg of her actual weight",
+          "why": "Tidal volume is set from predicted body weight, which depends on height and sex, not from actual weight. Lungs do not grow with body fat. For her, 500 mL is about 9 mL/kg of predicted weight, and her plateau pressure of 33 is above the limit of 30."
+        },
+        {
+          "text": "Switch to pressure support ventilation for comfort",
+          "why": "Pressure support lets her set her own breaths, so tidal volumes in a patient with strong drive can become large and injurious. In early moderate ARDS a controlled mode with a set low tidal volume is used."
+        },
+        {
+          "text": "Lower PEEP to 5 cm H2O to bring the plateau pressure down",
+          "why": "This lowers the plateau a little, but the tidal volume stays too large, and lower PEEP lets alveoli collapse and reopen with each breath, which injures them and worsens hypoxemia. Moderate and severe ARDS are managed with higher, not lower, PEEP."
+        },
+        {
+          "text": "Raise the rate to 28 and keep the tidal volume at 500 mL",
+          "why": "Her PaCO2 is normal, so there is no reason to raise the minute ventilation, and the tidal volume and plateau pressure would stay injurious. Rate is raised only after the tidal volume is lowered, to limit the rise in carbon dioxide."
+        },
+        {
+          "text": "Lower the tidal volume to about 330 mL and raise the rate",
+          "correct": true,
+          "why": "Her predicted body weight is 45.5 + 0.91 x (163 - 152.4), about 55 kg, so 6 mL/kg is about 330 mL. Low tidal volumes (4-8 mL/kg predicted weight, starting at 6) with a plateau pressure of 30 cm H2O or less lowered mortality in ARDS by limiting overstretching of the healthy parts of the lung. The rate is raised (up to about 35) to limit the rise in carbon dioxide. A lower driving pressure (plateau minus PEEP) is also linked to better survival."
+        }
+      ],
+      "keyPoint": "Lung-protective ventilation: 6 mL/kg of predicted body weight (from height and sex), plateau pressure 30 cm H2O or less. Women: 45.5 + 0.91 x (height in cm - 152.4); men: 50 + 0.91 x (height in cm - 152.4).",
+      "reveal": {
+        "time": "6 hours later",
+        "at": "Day 2 PM",
+        "text": [
+          "The tidal volume is now 330 mL and the rate 34. As her oxygenation keeps falling, PEEP has been raised stepwise to 12 cm H2O and FiO2 to 70%, keeping the plateau pressure at 30 or less. Plateau pressure is 28 cm H2O.",
+          "Her carbon dioxide has risen with the smaller breaths. The team accepts this (permissive hypercapnia) as long as the pH stays above about 7.20, since raising the tidal volume to correct it would injure the lung.",
+          "To see how much extra oxygen helps, the team raises the FiO2 to 100% for 15 minutes as a deliberate trial and draws a second gas."
+        ],
+        "vitals": {
+          "temp": 38.1,
+          "hr": 112,
+          "bp": "100/58",
+          "rr": 34,
+          "spo2": 91,
+          "o2": "Ventilator, FiO2 70%"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (FiO2 70%, PEEP 12)",
+            "values": {
+              "abg-ph": 7.27,
+              "abg-pco2": 52,
+              "abg-po2": 68,
+              "abg-hco3": 23,
+              "abg-sao2": 91
+            }
+          },
+          {
+            "title": "Arterial blood gas (after 15 minutes on FiO2 100%)",
+            "values": {
+              "abg-ph": 7.27,
+              "abg-pco2": 52,
+              "abg-po2": 74,
+              "abg-hco3": 23,
+              "abg-sao2": 93
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-shunt",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hypoxemia-mechanisms",
+      "ask": "Breathing 100% oxygen raised her PaO2 only from 68 to 74 mm Hg. Which of the following best explains why her hypoxemia responds so poorly to supplemental oxygen?",
+      "options": [
+        {
+          "text": "Blood flowing past alveoli that are flooded or collapsed",
+          "correct": true,
+          "why": "This is intrapulmonary shunt. Blood passing alveoli that hold no gas at all never meets the extra oxygen, so it returns to the left heart deoxygenated and mixes with the oxygenated blood. Blood leaving the open alveoli is already almost fully saturated and cannot carry much more, so raising FiO2 barely helps. On 100% oxygen her alveolar PO2 is about 713 - 52/0.8, or about 650 mm Hg; with a PaO2 of 74 her A-a gradient is about 575. Treatment is to reopen alveoli (PEEP, prone positioning), not to add more oxygen."
+        },
+        {
+          "text": "Thickened alveolar walls that slow oxygen diffusion",
+          "why": "Diffusion limitation (as in fibrosis) mainly shows during exercise and corrects easily with extra oxygen, which raises the pressure pushing oxygen across the membrane."
+        },
+        {
+          "text": "Alveolar hypoventilation from the smaller tidal volumes",
+          "why": "Hypoventilation lowers PaO2 only as much as the PaCO2 rises, with a normal A-a gradient, and it corrects easily with oxygen. Her PaCO2 of 52 explains very little of a PaO2 this low on 70-100% oxygen."
+        },
+        {
+          "text": "Lung regions with low ventilation relative to their perfusion",
+          "why": "Low V/Q units receive some fresh gas, so their PO2 rises a lot when FiO2 is raised. V/Q mismatch is the most common cause of hypoxemia overall and responds well to oxygen."
+        },
+        {
+          "text": "Vasoconstriction that sends blood toward poorly ventilated alveoli",
+          "why": "Hypoxic vasoconstriction does the opposite: it narrows vessels in poorly ventilated areas and sends blood to better-ventilated ones, limiting shunt. Sepsis and some vasodilators blunt it, which can make shunt worse."
+        }
+      ],
+      "keyPoint": "Hypoxemia that barely improves on 100% oxygen means shunt. V/Q mismatch, diffusion limitation and hypoventilation all correct with oxygen. The A-a gradient is normal only in hypoventilation and low inspired oxygen.",
+      "reveal": {
+        "time": "12 hours later",
+        "at": "Day 3",
+        "text": [
+          "She has been on lung-protective settings for 18 hours: tidal volume 330 mL, rate 34, PEEP now 14 cm H2O, FiO2 80%. Plateau pressure is 29 cm H2O. She still needs norepinephrine, now at 0.08 mcg/kg per minute."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 106,
+          "bp": "104/60",
+          "spo2": 90
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (FiO2 80%, PEEP 14)",
+            "values": {
+              "abg-ph": 7.28,
+              "abg-pco2": 50,
+              "abg-po2": 66,
+              "abg-hco3": 23,
+              "abg-sao2": 90
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 4.4,
+              "cl": 108,
+              "hco3": 23,
+              "bun": 34,
+              "cr": 1.8,
+              "glu": 156
+            },
+            "calc": ["ag"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-prone",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acute-respiratory-distress-syndrome",
+      "ask": "Her PaO2/FiO2 ratio is now about 83. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Raise the tidal volume to 8 mL/kg to open more alveoli",
+          "harmful": true,
+          "why": "Up to 8 mL/kg is allowed when the plateau pressure stays at 30 or less, but her lungs are so stiff (compliance about 22 mL/cm H2O) that about 110 mL more per breath would push her plateau to about 34. That overstretches the open lung (volutrauma), the injury that lung-protective ventilation prevents, and plateau pressures above 30 are linked to higher mortality. Higher tidal volumes do not reopen flooded alveoli."
+        },
+        {
+          "text": "Start inhaled nitric oxide",
+          "why": "Inhaled nitric oxide widens vessels only in ventilated areas, so oxygenation often improves for a day or two, but it does not improve survival and can harm the kidneys. It is at most a short rescue measure."
+        },
+        {
+          "text": "Start venovenous ECMO",
+          "why": "ECMO is a rescue for severe ARDS that stays refractory after optimal ventilation and proning (for example PaO2/FiO2 under 80 for more than 6 hours, under 50 for more than 3 hours, or pH under 7.25 with PaCO2 of 60 or more for more than 6 hours). She has not been proned yet, and proning is simpler, safer and proven to save lives."
+        },
+        {
+          "text": "Prone positioning for at least 16 hours a day",
+          "correct": true,
+          "why": "For ARDS with PaO2/FiO2 under 150 on FiO2 of 60% or more despite lung-protective ventilation, prone positioning for 12-16 hours or more a day lowers mortality (in the main trial, 28-day mortality fell by about half with sessions of about 17 hours). On her back, the heart and the heavy, wet lung compress the dorsal alveoli, which receive most of the blood flow. Turning her prone reopens these regions, spreads ventilation more evenly, reduces shunt and lessens overstretching. It should start early and be done by a trained team."
+        },
+        {
+          "text": "Give intravenous furosemide to remove lung water",
+          "why": "A conservative fluid strategy shortens time on the ventilator, but it starts once shock has resolved. She still needs norepinephrine, so diuresis now could worsen her blood pressure and organ perfusion."
+        }
+      ],
+      "keyPoint": "PaO2/FiO2 under 150 despite low tidal volumes and adequate PEEP: prone positioning for at least 12-16 hours a day. ECMO is for refractory cases after proning; inhaled nitric oxide and high-frequency oscillation do not improve survival.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 8",
+        "text": [
+          "She was turned prone within 2 hours. She kept breathing against the ventilator despite deep sedation, so a cisatracurium infusion was given for the first 36 hours. The team also started intravenous methylprednisolone, which the 2024 guideline suggests (a conditional recommendation). After the first 17-hour session her PaO2 was 104 mm Hg on FiO2 60% (ratio 173). After the third session she kept a ratio above 150 lying on her back with PEEP 10 and FiO2 50%, so proning was stopped on day 5.",
+          "Norepinephrine was stopped on day 4. Once she was off vasopressors, the team switched to a conservative fluid strategy with furosemide, and she is now 1.5 L negative over the past 4 days. Her sputum grew Streptococcus pneumoniae sensitive to ceftriaxone, blood cultures had no growth, and she finished 7 days of ceftriaxone yesterday. Aspiration pneumonitis (chemical injury from stomach acid, starting within hours and often settling in a day or two without antibiotics) is different from aspiration pneumonia (a bacterial infection developing over days, as in her case); aspiration pneumonia is treated with the usual pneumonia antibiotics, and anaerobic cover is added only for a lung abscess or empyema. Her head is kept raised 30-45 degrees and her sedation is paused every morning.",
+          "This morning, during her daily sedation pause, she opens her eyes to voice, squeezes hands on request, nods yes and no, and is calm. She coughs strongly when suctioned, and her secretions are thin and modest. The ventilator is set at PEEP 5 cm H2O and FiO2 35%."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 88,
+          "bp": "124/72",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "Ventilator, FiO2 35%"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (FiO2 35%, PEEP 5)",
+            "values": {
+              "abg-ph": 7.41,
+              "abg-pco2": 41,
+              "abg-po2": 84,
+              "abg-hco3": 25,
+              "abg-sao2": 96
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 3.9,
+              "cl": 102,
+              "hco3": 26,
+              "bun": 22,
+              "cr": 0.8,
+              "glu": 134
+            },
+            "calc": ["ag"]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 10.9,
+              "plt": 248
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Opacities in both lungs much less dense, with some residual haziness at the bases. Endotracheal tube and central line in good position. No pneumothorax or effusion."
+          }
+        ],
+        "exam": {
+          "general": "Awake and calm during the sedation pause. Follows commands.",
+          "pulm": "Scattered crackles at both bases. Good air entry.",
+          "mental": "Alert (Richmond Agitation-Sedation Scale 0). No delirium on screening."
+        },
+        "findings": [
+          "endotracheal-tube",
+          "central-line-right",
+          "iv-line",
+          "ecg-leads",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q6-breathing-trial",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "prolonged-mechanical-ventilation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Tracheostomy before any further weaning",
+          "why": "Tracheostomy is for patients expected to need ventilation for a long time, usually after repeated failed weaning. She is improving quickly and may be ready to come off today; early tracheostomy has not been shown to improve survival."
+        },
+        {
+          "text": "Restart sedation and wait until the chest X-ray is clear",
+          "why": "The X-ray lags behind the patient. Readiness is judged at the bedside, and every extra day on the ventilator adds risk of ventilator-associated pneumonia, weakness and delirium."
+        },
+        {
+          "text": "Spontaneous breathing trial on minimal ventilator support",
+          "correct": true,
+          "why": "She meets readiness criteria: the cause is improving, FiO2 is 40% or less with PEEP of 5-8, she is off vasopressors, awake, and can cough and clear secretions. Pairing a daily sedation pause with a breathing trial shortens time on the ventilator and in the ICU and improved survival. The trial lasts 30-120 minutes on low pressure support (5-8 cm H2O) or a T-piece. She passes if she stays comfortable with a stable heart rate, blood pressure and saturation; a rapid shallow breathing index (rate divided by tidal volume in liters) under 105 predicts successful extubation."
+        },
+        {
+          "text": "Extubate now without a breathing trial",
+          "why": "Some patients who look ready still cannot breathe on their own for long. The trial is a short, safe test that finds them before extubation, and a failed extubation that needs reintubation is linked to higher mortality."
+        },
+        {
+          "text": "Lower the set ventilator rate a little each day",
+          "why": "Gradual rate reduction (SIMV weaning) prolongs weaning compared with daily breathing trials and is no longer recommended."
+        }
+      ],
+      "keyPoint": "When the cause is improving, FiO2 is 40% or less with low PEEP, and the patient is stable and awake: pause sedation daily and do a spontaneous breathing trial. Rapid shallow breathing index under 105 predicts success.",
+      "reveal": {
+        "time": "Same day, afternoon",
+        "at": "Day 8 PM",
+        "text": [
+          "During a 30-minute trial on pressure support 5 cm H2O with PEEP 5, her rate is 24 and her tidal volume 380 mL (rapid shallow breathing index 24 / 0.38, about 63). Heart rate, blood pressure and saturation stay steady, and she is comfortable.",
+          "Because she has been intubated for 6 days, a cuff-leak test is done first: with the cuff deflated, 190 mL of each breath escapes around the tube, so a leak is present and there is no sign of a swollen larynx. (Without a leak, intravenous steroids at least 4 hours before extubation would lower the risk of stridor.) She is at high risk of failing extubation because of obesity (her BMI is 33). For such patients, preventive noninvasive ventilation right after extubation is preferred, with high-flow nasal cannula as the accepted alternative. She cannot tolerate the tight noninvasive mask, so she is extubated to high-flow nasal cannula.",
+          "Six hours later the nurse calls. Her saturation has drifted down to 89%. After a bath she slid down the bed and is lying almost flat. She has received enoxaparin prophylaxis since admission."
+        ],
+        "vitals": {
+          "temp": 37.1,
+          "hr": 98,
+          "bp": "128/76",
+          "rr": 24,
+          "spo2": 89,
+          "o2": "High-flow nasal cannula 50 L/min, FiO2 40%"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (high-flow nasal cannula, FiO2 40%)",
+            "values": {
+              "abg-ph": 7.43,
+              "abg-pco2": 38,
+              "abg-po2": 58,
+              "abg-hco3": 25,
+              "abg-sao2": 89
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Low lung volumes. Band-like atelectasis at both bases, more on the left. The haziness from her lung injury continues to clear. No new consolidation, effusion or pneumothorax. Heart size normal."
+          }
+        ],
+        "exam": {
+          "general": "Awake, talking in full sentences, no distress. Lying nearly flat.",
+          "heent": "Hoarse voice. No stridor.",
+          "cardio": "Regular rhythm, no S3. Neck veins flat.",
+          "pulm": "Reduced breath sounds and fine crackles at both bases. No wheezing. Coughs effectively.",
+          "extremities": "No leg swelling or calf tenderness."
+        },
+        "findings": [
+          "tachypnea",
+          "nasal-cannula",
+          "central-line-right",
+          "iv-line",
+          "ecg-leads",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q7-post-extubation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "post-extubation-respiratory-insufficiency",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Reintubation and mechanical ventilation",
+          "harmful": true,
+          "why": "Reintubation is for worsening distress, a rising PaCO2, falling alertness or secretions she cannot clear. She is alert, talking, coughing well and her PaCO2 is normal. An unneeded reintubation would expose her again to sedation, ventilator-associated pneumonia, delirium and more muscle weakness."
+        },
+        {
+          "text": "Sit her upright and start incentive spirometry and early mobilization",
+          "correct": true,
+          "why": "After a week on the ventilator her breathing muscles are weak and deconditioned. Lying flat lets the abdomen push the diaphragm up, shrinks the lung volume and lets the bases collapse (atelectasis), which lowers oxygen through shunt and V/Q mismatch. The band-like atelectasis at both bases on her X-ray fits this, and sitting up reverses it. Raise the head of the bed to at least 45 degrees or sit her in a chair, and add deep breathing with an incentive spirometer, help with coughing, chest physiotherapy and early mobilization with physical therapy. Keep the high-flow oxygen running. Avoid flat or head-down positions."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "Her fluid balance is already negative, her neck veins are flat and the X-ray shows atelectasis, not new edema. More diuresis would not fix collapsed bases."
+        },
+        {
+          "text": "Nebulized racemic epinephrine and intravenous dexamethasone",
+          "why": "This treats stridor from laryngeal swelling after extubation, a high-pitched noise on breathing in. A hoarse voice is common after intubation; she has no stridor and had a good cuff leak."
+        },
+        {
+          "text": "CT angiogram of the chest",
+          "why": "Pulmonary embolism is always worth considering in the ICU, but she is on prophylaxis, has no leg findings, and the atelectasis on her X-ray, after she has been lying flat, explains her low oxygen."
+        }
+      ],
+      "keyPoint": "Low oxygen after extubation that improves when the patient sits up points to atelectasis and weak breathing muscles: upright positioning, deep breathing (incentive spirometry), coughing and early mobilization. Avoid lying flat.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 12",
+        "text": [
+          "Sitting upright and working with physical therapy, her saturation stayed above 92%, and she was weaned to nasal cannula the next day and to room air on day 11. She moved to the medicine ward on day 10.",
+          "She has weakness in both arms and legs, worse near the shoulders and hips, from ICU-acquired weakness (made more likely by sepsis, steroids and the paralytic infusion). She walks the hallway with a walker and will continue physical therapy at home. She is booked for clinic and lung function tests in 3 months, since some ARDS survivors have lasting breathlessness, a low diffusing capacity, weakness, or low mood and anxiety after intensive care."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80,
+          "bp": "122/74",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, sitting in a chair.",
+          "heent": "Voice back to normal.",
+          "pulm": "Few crackles at the bases. Good air entry.",
+          "msk": "Symmetric weakness of the shoulders and hips (4/5). Reflexes present."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Quaresma to Dr. Hale: a 46-year-old stained-glass restorer whose aspiration pneumonia and septic shock progressed to severe ARDS, treated with lung-protective ventilation and prone positioning, then extubated after a successful breathing trial.",
+    "questions": [
+      {
+        "id": "p1-peak-plateau",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "positive-pressure-ventilation",
+        "lead": "Let's talk about the ventilator alarms you will hear in the unit.",
+        "ask": "Suppose that on day 3, while she was prone, the ventilator had alarmed. Her peak inspiratory pressure rose suddenly from 32 to 48 cm H2O, while the plateau pressure stayed at 29 cm H2O. Her saturation fell from 92% to 86%. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Tension pneumothorax",
+            "why": "Air in the pleural space stiffens the whole system, so both peak and plateau pressures rise, usually with falling blood pressure and absent breath sounds on one side."
+          },
+          {
+            "text": "Worsening alveolar edema",
+            "why": "More fluid in the alveoli lowers compliance, which raises the plateau pressure along with the peak. Her plateau did not change."
+          },
+          {
+            "text": "Intubation of the right mainstem bronchus",
+            "why": "If the tube slips into one bronchus, the whole breath goes into one lung, which behaves like a stiffer system: the plateau usually rises along with the peak, and breath sounds are lost on the left."
+          },
+          {
+            "text": "Obstruction of the endotracheal tube",
+            "correct": true,
+            "why": "Peak pressure reflects both airway resistance and compliance; plateau pressure, measured with no flow, reflects compliance only. A rising peak with an unchanged plateau means resistance has gone up: secretions plugging the tube, a kink (common when a patient is turned prone), the patient biting the tube, or bronchospasm. Pass a suction catheter, check the tube and its position, and treat bronchospasm if present."
+          },
+          {
+            "text": "Tense abdominal distension",
+            "why": "A tight abdomen stiffens the chest wall and pushes up the diaphragm, which raises the plateau pressure as well as the peak."
+          }
+        ],
+        "keyPoint": "High peak with a normal plateau = a resistance problem (secretions, kinked or bitten tube, bronchospasm). High peak and high plateau = a compliance problem (pneumothorax, mainstem intubation, edema, worsening ARDS, abdominal distension)."
+      },
+      {
+        "id": "p2-compliance",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "respiratory-compliance",
+        "lead": "Now some physiology.",
+        "ask": "On day 2, with a tidal volume of 330 mL, her plateau pressure was 28 cm H2O and her PEEP 12 cm H2O. Her static compliance was therefore about 21 mL/cm H2O, far below the usual 50-100 mL/cm H2O of a ventilated adult. Which of the following best explains her low compliance?",
+        "options": [
+          {
+            "text": "Loss of surfactant, with flooded and collapsed alveoli",
+            "correct": true,
+            "why": "Compliance is the change in volume for a change in pressure: tidal volume / (plateau - PEEP) = 330 / 16. In ARDS, injured type II pneumocytes make less surfactant, and protein leaking into the alveoli inactivates what remains, so surface tension rises and alveoli collapse. Others are filled with fluid. Each breath goes into a much smaller aerated lung (a 'baby lung'), which behaves as a stiff lung. The denominator here is also the driving pressure (16), which is why tidal volume is kept small."
+          },
+          {
+            "text": "Destruction of alveolar walls with loss of elastic recoil",
+            "why": "This describes emphysema, in which compliance rises: the lungs inflate easily but do not recoil well."
+          },
+          {
+            "text": "Narrowing of the airways by bronchospasm and secretions",
+            "why": "Airway narrowing raises resistance, which shows in the peak pressure while air is flowing. Static compliance is measured with no flow, from the plateau pressure."
+          },
+          {
+            "text": "Collagen deposition in the alveolar walls",
+            "why": "Fibrosis lowers compliance, but in ARDS the fibroproliferative phase begins after about a week. On day 2 she is in the exudative phase: edema, neutrophils and hyaline membranes."
+          },
+          {
+            "text": "Loss of type I pneumocytes, the cells that make surfactant",
+            "why": "Type I pneumocytes are thin cells covering about 95% of the alveolar surface for gas exchange; they do not make surfactant and cannot divide. Their injury, together with injury to the capillary endothelium, is what makes the barrier leak in ARDS. Surfactant comes from type II pneumocytes, which later multiply to repair the lining and turn into new type I cells."
+          }
+        ],
+        "keyPoint": "Static compliance = tidal volume / (plateau - PEEP). ARDS and fibrosis lower it; emphysema raises it. In ARDS, surfactant loss and flooded alveoli leave a small, stiff 'baby lung'."
+      },
+      {
+        "id": "p3-cisatracurium",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "nondepolarizing-neuromuscular-blockers",
+        "lead": "Last one: a drug she received.",
+        "ask": "During her first prone sessions she received a cisatracurium infusion, at a time when her creatinine had risen to 1.8 mg/dL. Which of the following properties made cisatracurium a suitable choice?",
+        "options": [
+          {
+            "text": "It is broken down by plasma pseudocholinesterase",
+            "why": "That is how succinylcholine (and mivacurium) is cleared. People with an inherited pseudocholinesterase deficiency stay paralyzed for hours after succinylcholine."
+          },
+          {
+            "text": "Its effect can be reversed quickly by sugammadex",
+            "why": "Sugammadex binds steroid-type blockers (rocuronium, vecuronium). It does not reverse cisatracurium, whose effect is reversed with a cholinesterase inhibitor such as neostigmine."
+          },
+          {
+            "text": "It breaks down by itself at body pH and temperature",
+            "correct": true,
+            "why": "Cisatracurium undergoes Hofmann elimination, a spontaneous chemical breakdown that does not depend on the liver or kidneys, so its effect does not build up in organ failure. Like other nondepolarizing blockers, it competes with acetylcholine at the nicotinic receptor of the motor end plate. In ARDS it is not routine; it is used selectively, for example for severe ventilator dyssynchrony despite deep sedation."
+          },
+          {
+            "text": "It also provides sedation and pain relief",
+            "why": "Neuromuscular blockers have no sedative or pain-relieving effect. A paralyzed patient who is not deeply sedated can be fully aware, so sedation is confirmed before the infusion starts."
+          },
+          {
+            "text": "It briefly depolarizes the end plate before paralysis",
+            "why": "That is succinylcholine, the only depolarizing blocker: it causes fasciculations and can raise potassium. Cisatracurium blocks the receptor without opening it."
+          }
+        ],
+        "keyPoint": "Cisatracurium and atracurium are cleared by Hofmann elimination (no liver or kidney needed). Sugammadex reverses rocuronium and vecuronium. Paralytics give no sedation."
+      }
+    ]
+  }
+}

@@ -1239,6 +1239,17 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
       px(a.x + 2, 51, '#f6e6bd'); // blister
     }
   }
+  if (f.has('psoriasis-plaques')) {
+    // thick, sharply outlined salmon-red plaques with silvery scale on the outer forearms below the elbows
+    const plaque = blend(t.skin, '#d0505a', 0.6);
+    const scale = '#e6e4de';
+    for (const a of FOREARMS) {
+      rect(a.x, 46, 4, 3, plaque);
+      px(a.x + 1, 46, scale); px(a.x + 2, 47, scale); px(a.outer, 47, scale);
+      rect(a.x + 1, 52, 2, 2, plaque);
+      px(a.x + 1, 52, scale);
+    }
+  }
   if (f.has('excoriations')) {
     // short red scratch lines with tiny scabs on both forearms (scratching an itch)
     const red = blend(t.skin, '#c0403c', 0.6);
@@ -1868,6 +1879,17 @@ function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     p.rect(50, 25, 1, 2, red);
     const paint = '#3f6fc4';
     dots(p, [[45, 23], [48, 24], [43, 27], [49, 27], [46, 28]], paint);
+  }
+  if (f.has('scalp-psoriasis')) {
+    // silvery-white scale over pink skin along the front hairline, just reaching onto the forehead
+    const pink = blend(t.skin, '#d0606a', 0.5);
+    const scale = '#e8e6e0';
+    p.rect(41, 13, 4, 1, pink);
+    p.rect(47, 13, 4, 1, pink);
+    p.rect(41, 14, 3, 1, scale);
+    p.rect(48, 14, 3, 1, scale);
+    p.px(42, 13, scale); p.px(49, 13, scale);
+    p.px(39, 15, pink); p.px(52, 15, pink);
   }
   if (f.has('rash-face-confluent')) {
     // blotchy red rash that runs together along the hairline, in front of the ears and over the cheeks
