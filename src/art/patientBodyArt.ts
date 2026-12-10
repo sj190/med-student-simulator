@@ -590,6 +590,17 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     px(sx + 2, 87, WHITE);
     px(sx + 5, 87, WHITE);
   });
+  if (f.has('leg-cast-right')) {
+    // below-knee cast on the patient's right leg (total contact cast): blue fiberglass from below the knee over the foot, toes peeking out
+    const { x, w } = legs[0];
+    const cast = '#4f7fb8';
+    const castShade = '#3d6596';
+    rect(x - 1, 73, w + 2, 16, cast);
+    rect(x + w - 1, 73, 2, 16, castShade);
+    rect(x - 1, 73, w + 2, 1, '#e8e2d4'); // padding at the top edge
+    for (let y = 76; y < 88; y += 3) rect(x - 1, y, w + 2, 1, castShade);
+    rect(x, 89, w, 1, t.skin); // toes
+  }
   if (f.has('leg-rotated-right')) {
     // hip fracture: the patient's right leg lies shorter and turned outward, the foot pointing to the side
     const { x, w } = legs[0];
