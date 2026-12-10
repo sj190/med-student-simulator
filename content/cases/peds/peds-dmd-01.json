@@ -1,0 +1,585 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-dmd-01",
+  "status": "draft",
+  "title": "Duchenne muscular dystrophy in a 5-year-old referred for 'hepatitis'",
+  "rotation": "peds",
+  "guideline": "DMD Care Considerations Working Group, Diagnosis and management of Duchenne muscular dystrophy (Lancet Neurology 2018, parts 1-3), with the AHA scientific statement on cardiac care in Duchenne (2017)",
+  "topics": [
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Raised AST and ALT from muscle, not liver: check CK in a weak child before a hepatitis work-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Duchenne presentation: proximal weakness by age 2-5, Gowers sign, calf pseudohypertrophy, very high CK, speech delay",
+      "level": "step2"
+    },
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Confirming Duchenne: DMD deletion/duplication analysis first, then sequencing; muscle biopsy only if genetics are not diagnostic",
+      "level": "step2"
+    },
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Dystrophin links actin to the dystroglycan complex and matrix; out-of-frame deletions (Duchenne) vs in-frame (Becker); fibrofatty replacement",
+      "level": "step1"
+    },
+    {
+      "topicId": "genetic-inheritance-principles",
+      "name": "X-linked recessive inheritance, new mutations and germline mosaicism in Duchenne",
+      "level": "step1"
+    },
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Cardiac surveillance from diagnosis (ECG and echo or cardiac MRI yearly); ACE inhibitor or ARB by age 10",
+      "level": "step2"
+    },
+    {
+      "topicId": "duchenne-muscular-dystrophy",
+      "name": "Daily glucocorticoids: vaccines before starting, side effects, never stop suddenly; PT, night splints, exon skipping",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteoporosis",
+      "name": "Glucocorticoid-induced osteoporosis in Duchenne: a vertebral fracture means IV bisphosphonate",
+      "level": "step2"
+    },
+    {
+      "topicId": "dermatomyositis",
+      "name": "Juvenile dermatomyositis and limb-girdle dystrophy as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "spinal-muscular-atrophy",
+      "name": "Spinal muscular atrophy: SMN1 deletion, lower motor neuron signs, near-normal CK, SMN2-directed treatment",
+      "level": "step1"
+    },
+    {
+      "topicId": "depolarizing-neuromuscular-blockers",
+      "name": "Succinylcholine in Duchenne: hyperkalemic rhabdomyolysis; contrast with receptor upregulation and malignant hyperthermia",
+      "level": "step1"
+    },
+    {
+      "topicId": "dilated-cardiomyopathy",
+      "name": "Dilated cardiomyopathy in female carriers of a DMD mutation",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ethan Abernathy",
+    "age": 5,
+    "sex": "M",
+    "weightKg": 18.5,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#8b5a2b"
+      }
+    },
+    "greeting": "His father: The letter says we're here about his liver. To be honest, what worries me more is how often he falls. He's the only one in his class who can't jump.",
+    "afterEncounter": "His father: His back is better. I mark his height on the workshop door each month, and the heart check-ups are written on the calendar right next to it."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 5-year-old boy is referred to the pediatric clinic for 'persistently raised liver enzymes.' Six weeks ago, during a 3-day illness with fever and vomiting, his pediatrician found an AST of 288 U/L and an ALT of 241 U/L. He recovered fully, but repeat tests last week were no better. Viral hepatitis tests were negative. He has never been jaundiced or had dark urine or pale stools, takes no medicines and has never had a transfusion.",
+      "His father, a luthier who builds and repairs violins in a workshop behind the house, brings him. Ethan walked at 18 months and has always been the slowest runner among his cousins. Over the past year he has fallen several times a week, cannot jump with both feet off the ground, and climbs stairs one step at a time while gripping the rail. He sees a speech therapist for unclear speech. His mother and her one brother are healthy, there is no family history of muscle disease, and he has a 2-year-old sister."
+    ],
+    "exam": {
+      "general": "Cheerful, cooperative boy. Height at the 20th percentile, weight at the 45th.",
+      "heent": "No eyelid discoloration or swelling. No tongue fasciculations.",
+      "abdomen": "Soft, not tender. Liver edge not felt below the costal margin; spleen not felt.",
+      "skin": "No rash. Skin over the knuckles and elbows is normal.",
+      "msk": "Both calves are large and firm, with a rubbery feel. Increased lumbar lordosis. Ankle dorsiflexion reaches only neutral on both sides (tight heel cords). Spine straight on forward bending.",
+      "neuro": "To get up from the floor he rolls onto his hands and knees, straightens his legs, then walks his hands up his thighs to stand. Wide-based, waddling gait; walks on his toes at times. Hip and shoulder muscles weaker than the muscles of the hands and feet. Knee reflexes trace, ankle reflexes 2+. Sensation normal.",
+      "mental": "Speaks in short sentences with some articulation errors. Follows two-step commands."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 98,
+      "bp": "98/58",
+      "rr": 22,
+      "spo2": 99,
+      "weight": 18.5
+    },
+    "labs": [
+      {
+        "title": "Repeat liver tests (last week)",
+        "values": {
+          "ast": 276,
+          "alt": 238,
+          "alp": 245,
+          "ggt": 14,
+          "tbili": 0.4,
+          "alb": 4.4,
+          "inr": 1
+        }
+      },
+      {
+        "title": "Hepatitis serologies (6 weeks ago)",
+        "values": {
+          "hav-igm": "Negative",
+          "hbsag": "Negative",
+          "hcv-ab": "Negative"
+        }
+      }
+    ],
+    "findings": [
+      "enlarged-calves"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-ck-not-liver",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "duchenne-muscular-dystrophy",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Abdominal ultrasound with liver Doppler",
+          "why": "Ultrasound looks for structural liver or biliary disease. His bilirubin, GGT, albumin and INR are normal and his liver is not enlarged, and an ultrasound would not explain why a 5-year-old cannot jump or get up from the floor normally."
+        },
+        {
+          "text": "Serum ceruloplasmin and 24-hour urine copper",
+          "why": "Wilson disease can raise aminotransferases in school-age children, but it does not cause proximal weakness, large calves or the way he rises from the floor. It is worth considering only if a muscle cause is excluded."
+        },
+        {
+          "text": "Serum creatine kinase",
+          "correct": true,
+          "why": "AST and ALT are not specific to the liver: skeletal muscle contains both. A normal GGT, bilirubin and liver function, together with proximal weakness, a hands-on-thighs rise from the floor and enlarged calves, point to muscle. CK is cheap, quick and very sensitive for a muscular dystrophy, where it is typically 10 to 100 times normal or more from birth. Checking CK in any boy with unexplained raised aminotransferases or motor delay avoids needless liver work-ups."
+        },
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Invasive and not indicated with normal liver synthetic function and no structural disease. In a young child it usually needs sedation or anesthesia, which carries extra risk in an undiagnosed muscular dystrophy, and it would show a normal liver.",
+          "harmful": true
+        },
+        {
+          "text": "Electromyography and nerve conduction studies",
+          "why": "EMG would show a myopathic pattern, but it is uncomfortable for a young child, does not name the disease, and is not needed when a blood test points the way. It is no longer part of the routine work-up for suspected Duchenne."
+        }
+      ],
+      "keyPoint": "Raised AST and ALT with a normal GGT and bilirubin in a weak or motor-delayed boy: check creatine kinase. Muscle contains AST and ALT, and a muscular dystrophy is often first mistaken for hepatitis.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Blood drawn before Ethan left the clinic is back."
+        ],
+        "labs": [
+          {
+            "title": "Muscle and thyroid studies",
+            "values": {
+              "ck": 19800,
+              "ldh": 1180,
+              "tsh": 2.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "duchenne-muscular-dystrophy",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Becker muscular dystrophy",
+          "why": "Becker involves the same gene and can also cause large calves and a very high CK, but it is milder and starts later, usually after age 7 and often in adolescence, and boys keep walking past age 16. Clear weakness by age 2-3 and a Gowers maneuver at age 5 fit Duchenne. Genetic testing separates the two."
+        },
+        {
+          "text": "Spinal muscular atrophy type 3",
+          "why": "A loss of anterior horn cells causes lower motor neuron signs: absent reflexes, tongue fasciculations and a fine finger tremor, with a CK that is normal or only mildly raised. Ethan's tongue is still, his ankle reflexes are present, and his CK is about 100 times normal."
+        },
+        {
+          "text": "Juvenile dermatomyositis",
+          "why": "This inflammatory myopathy causes proximal weakness with a rash: violet discoloration of the eyelids, scaly red papules over the knuckles, and often muscle pain, fever and calcium deposits in the skin. He has no rash, and the calves are not enlarged in myositis. CK is usually raised far less than this."
+        },
+        {
+          "text": "Limb-girdle muscular dystrophy",
+          "why": "These autosomal recessive or dominant dystrophies affect girls and boys equally and usually start in later childhood or adulthood. Some recessive forms can look like Duchenne in a young child, so they are considered if testing of the dystrophin gene is normal, but in a boy with this picture Duchenne is far more likely."
+        },
+        {
+          "text": "Duchenne muscular dystrophy",
+          "correct": true,
+          "why": "A boy with delayed walking, frequent falls, trouble with stairs and jumping by age 2-5, a waddling gait, toe walking and lumbar lordosis, who rises from the floor by walking his hands up his thighs (Gowers sign, from weak hip extensors), with large firm calves and a CK near 20,000 U/L. Knee reflexes fade early while ankle reflexes remain. Mild speech or learning delay is common because dystrophin isoforms are also made in the brain. A negative family history does not argue against it: about one third of cases are new mutations."
+        }
+      ],
+      "keyPoint": "Boy aged 2-5 with proximal weakness, Gowers sign, calf pseudohypertrophy and a CK 10-100 times normal: Duchenne muscular dystrophy until proven otherwise. A negative family history is common.",
+      "reveal": {
+        "time": "Day 2",
+        "at": "Day 2",
+        "text": [
+          "You call Mr. Abernathy to explain that the raised AST and ALT come from injured muscle, not the liver, and that the pattern strongly suggests a muscular dystrophy. He asks what test will tell them for certain."
+        ]
+      }
+    },
+    {
+      "id": "q3-genetic-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "duchenne-muscular-dystrophy",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Deletion and duplication analysis of the DMD gene",
+          "correct": true,
+          "why": "After a high CK, genetic testing of the dystrophin (DMD) gene is the confirmatory test. A method that counts copies of every exon, such as MLPA, comes first because deletions or duplications of one or more exons cause about 70-80% of cases. If none is found, the gene is sequenced to look for small changes such as nonsense mutations. The exact variant also predicts Duchenne versus Becker, guides eligibility for mutation-specific drugs, and allows testing of the mother."
+        },
+        {
+          "text": "Muscle biopsy with dystrophin immunostaining",
+          "why": "A biopsy showing absent dystrophin confirms Duchenne, but it is invasive and in a young child needs anesthesia. It is now reserved for boys whose genetic testing finds no variant despite a strong clinical picture."
+        },
+        {
+          "text": "Electromyography of the thigh muscles",
+          "why": "EMG shows short, small, polyphasic motor unit potentials in any myopathy. It cannot tell Duchenne from other muscle diseases and adds nothing once the CK is this high."
+        },
+        {
+          "text": "MRI of the pelvis and thigh muscles",
+          "why": "MRI can show fatty replacement of muscle and is used in research and some clinics to follow progression, but the pattern is not specific and it does not confirm the diagnosis."
+        },
+        {
+          "text": "Peripheral blood karyotype",
+          "why": "A karyotype sees only large chromosomal changes. Duchenne is caused by exon-level deletions, duplications or point mutations within one gene, far too small for a karyotype to detect."
+        }
+      ],
+      "keyPoint": "Suspected Duchenne: CK, then DMD gene deletion/duplication analysis (MLPA); if negative, sequence the gene. Muscle biopsy with dystrophin staining only if genetic testing is not diagnostic.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "The genetic result is back. Both parents come to the visit. His mother asks what, exactly, is missing in his muscles."
+        ],
+        "labs": [
+          {
+            "title": "DMD genetic test (Ethan)",
+            "values": {
+              "dmd-deldup": "Hemizygous deletion of exons 45-50 of the DMD gene. The deletion shifts the reading frame (out-of-frame), predicting absent dystrophin. Consistent with Duchenne muscular dystrophy."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-dystrophin-function",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "duchenne-muscular-dystrophy",
+      "ask": "Which of the following best describes the normal function of the protein missing from Ethan's muscle?",
+      "options": [
+        {
+          "text": "It anchors thick filaments to the Z disk and gives the sarcomere elasticity",
+          "why": "This is titin, a giant sarcomere protein. Titin variants cause some cardiomyopathies and distal myopathies, not Duchenne."
+        },
+        {
+          "text": "It releases calcium from the sarcoplasmic reticulum during contraction",
+          "why": "This is the ryanodine receptor (RYR1). Its variants cause malignant hyperthermia susceptibility and central core disease."
+        },
+        {
+          "text": "It clusters acetylcholine receptors at the motor endplate",
+          "why": "Receptor clustering depends on agrin, MuSK and rapsyn. Defects there cause myasthenic syndromes, with fatigable weakness and a normal CK."
+        },
+        {
+          "text": "It links the actin cytoskeleton to the extracellular matrix",
+          "correct": true,
+          "why": "Dystrophin lies just under the muscle cell membrane. One end binds actin; the other binds the dystroglycan complex, which binds laminin in the basement membrane, so it spreads the force of each contraction. Without it the membrane tears, calcium floods in and fibers die, and muscle is replaced by fat and scar: the calves look large but are weak (pseudohypertrophy). Heart muscle scars the same way. An out-of-frame deletion like Ethan's gives no dystrophin; an in-frame deletion leaves a shorter, partly working protein (Becker)."
+        },
+        {
+          "text": "It binds calcium and moves tropomyosin off the myosin-binding sites on actin",
+          "why": "This is troponin C. It is part of the contraction switch in the thin filament, not a link between the cytoskeleton and the membrane."
+        }
+      ],
+      "keyPoint": "Dystrophin (DMD gene at Xp21, the largest human gene) connects actin to the dystroglycan complex and, through laminin, to the extracellular matrix. Without it the sarcolemma tears and muscle is replaced by fat and fibrous tissue (pseudohypertrophy).",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 7",
+        "text": [
+          "A genetic counselor met with the family. Because about two thirds of mothers of a boy with Duchenne carry the variant, his mother was tested for the same deletion. Her result and her CK are back.",
+          "The parents had hoped to have a third child and ask about the chance that a future son would be affected."
+        ],
+        "labs": [
+          {
+            "title": "Mother's tests",
+            "values": {
+              "dmd-deldup": "No deletion of DMD exons 45-50 detected. No other deletion or duplication found.",
+              "ck": 96
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-recurrence-risk",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "genetic-inheritance-principles",
+      "ask": "Which of the following best describes the risk that a future son of this couple would have Duchenne muscular dystrophy?",
+      "options": [
+        {
+          "text": "No higher than in the general population, since the mutation is new",
+          "why": "A negative blood test in the mother does not prove the change arose only in the single egg that became Ethan. Some of her egg-producing cells may carry it, so the risk is not back to baseline."
+        },
+        {
+          "text": "Low but real, because some of her egg cells may carry the deletion",
+          "correct": true,
+          "why": "Her blood cells lack the deletion, so either it arose new in the egg that became Ethan, or she has germline (gonadal) mosaicism: the deletion is present in a fraction of her ovarian germ cells but not in her blood. Germline mosaicism is well described in Duchenne, so the recurrence risk for a mother who tests negative is a few percent, high enough that prenatal or preimplantation testing is offered in future pregnancies. The same applies to Ethan's sister: she could carry the deletion despite her mother's negative test. Her normal CK does not change this: CK is raised in only some carriers, so a normal CK never rules out carrier status; DNA testing does."
+        },
+        {
+          "text": "25 percent, as with an autosomal recessive disease",
+          "why": "Duchenne is X-linked recessive, not autosomal recessive. For a mother who truly carries the deletion in all her cells, the risk to each son would be 50 percent; that does not apply here."
+        },
+        {
+          "text": "50 percent, because a mother of an affected boy is an obligate carrier",
+          "why": "A mother is an obligate carrier only if she has two affected sons, or an affected son and another affected male relative on her side. With one affected boy and a negative test, she is most likely not a full carrier."
+        },
+        {
+          "text": "Up to 50 percent, depending on whether the father also carries it",
+          "why": "A father gives his Y chromosome, not his X, to his sons, so X-linked diseases are never passed from father to son and his genes do not change a son's risk. He would pass an X-linked variant to all of his daughters."
+        }
+      ],
+      "keyPoint": "X-linked recessive: no male-to-male transmission; carrier mother gives each son a 50% risk. If the mother tests negative, germline mosaicism still leaves a small recurrence risk, so prenatal testing is offered.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 7",
+        "text": [
+          "The counselor explains this and adds that carrier testing for Ethan's sister is usually offered when she is old enough to share in the decision, or sooner if she develops weakness.",
+          "The neuromuscular specialist plans to start daily prednisone while Ethan can still walk and climb stairs. He has no shortness of breath, chest pain, palpitations or fainting, and his heart has not yet been evaluated."
+        ]
+      }
+    },
+    {
+      "id": "q6-cardiac-surveillance",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "duchenne-muscular-dystrophy",
+      "ask": "Which of the following is the most appropriate plan for his heart?",
+      "options": [
+        {
+          "text": "Cardiac testing only if symptoms of heart failure appear",
+          "why": "Boys with Duchenne are so inactive that heart failure symptoms appear late, often after much of the muscle is scarred. Surveillance must start before symptoms."
+        },
+        {
+          "text": "Digoxin and furosemide now to protect the heart",
+          "why": "Neither drug prevents or slows cardiomyopathy, and both have side effects. Diuretics are used only for congestion once heart failure is present."
+        },
+        {
+          "text": "ECG and echocardiogram now, then both every year",
+          "correct": true,
+          "why": "Cardiomyopathy affects nearly all boys with Duchenne by adulthood and, with breathing failure, is the main cause of death. Get a baseline ECG and heart imaging at diagnosis, then repeat both at least yearly. Cardiac MRI finds early scarring sooner and is preferred once it can be done without sedation; in a young child echocardiography is used. An ACE inhibitor or ARB is started by about age 10 even with normal function, and earlier if function declines, with further heart failure drugs as needed."
+        },
+        {
+          "text": "Exercise treadmill stress test to measure cardiac reserve",
+          "why": "A young boy with proximal weakness cannot complete a treadmill protocol, and the test looks for ischemia, which is not the problem. Imaging of heart structure and function is what is needed."
+        },
+        {
+          "text": "Endomyocardial biopsy to look for early fibrosis",
+          "why": "Invasive, risky and unnecessary. Cardiac MRI with late gadolinium enhancement shows myocardial fibrosis without a biopsy."
+        }
+      ],
+      "keyPoint": "Duchenne: ECG and echocardiogram (or cardiac MRI) at diagnosis and at least yearly after; start an ACE inhibitor or ARB by about age 10, earlier if function falls.",
+      "reveal": {
+        "time": "14 months later",
+        "at": "Month 15",
+        "text": [
+          "His ECG at diagnosis showed sinus rhythm with tall R waves in V1 and narrow Q waves in the lateral leads, a pattern common in Duchenne; his echocardiogram was normal. After confirming that his routine vaccines, including two doses of varicella vaccine, were complete, the team started prednisone 0.75 mg/kg every morning with vitamin D and calcium. He also began daily stretching with a physical therapist and wears ankle splints at night. His parents carry a card that lists his steroid dose, the need for stress-dose steroids during serious illness or surgery, and a warning against succinylcholine and inhaled anesthetics.",
+          "Ethan, now 6, has kept walking and climbs stairs a little more easily than before treatment. His father brings him in because for 10 days he has had pain in the middle of his back, worse when he bends or is lifted, since he fell onto his bottom from a low step. He has gained 4 kg, his face is rounder, and his height has barely changed. This month's yearly echocardiogram was done 2 days ago."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "102/62",
+          "weight": 22.5
+        },
+        "exam": {
+          "general": "Round face. Moves stiffly and guards his back when he changes position.",
+          "msk": "Point tenderness over the mid-thoracic spinous processes. No step-off. Calves still large and firm. Heel cords slightly looser than last year.",
+          "neuro": "Gowers maneuver unchanged. Leg strength, reflexes and sensation unchanged. Normal bladder and bowel control."
+        },
+        "labs": [
+          {
+            "title": "Bone studies",
+            "values": {
+              "ca": 9.5,
+              "phos": 4.6,
+              "alp": 210,
+              "vitd": 36
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-spine",
+            "name": "Lateral thoracolumbar spine X-ray",
+            "result": "Anterior wedge compression fracture of T8 with about 30% loss of vertebral height (moderate). Mild anterior wedging of T9. No retropulsion. Bones diffusely osteopenic."
+          },
+          {
+            "id": "tte",
+            "result": "Yearly study: normal left ventricular size and wall motion, ejection fraction 62%. No valve disease. No pericardial effusion."
+          }
+        ],
+        "findings": [
+          "enlarged-calves",
+          "moon-face"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-vertebral-fracture",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "osteoporosis",
+      "ask": "Which of the following is the most appropriate next step in management of his bone health?",
+      "options": [
+        {
+          "text": "Stop prednisone today to remove the cause of bone loss",
+          "why": "After more than a few weeks of daily prednisone his own adrenal glands are suppressed, so stopping suddenly risks an adrenal crisis. It would also throw away the strength and walking he has gained. Any change in steroid dose is planned with the neuromuscular team and tapered.",
+          "harmful": true
+        },
+        {
+          "text": "Bed rest in a rigid back brace for 6 weeks",
+          "why": "Immobilization speeds bone loss, and in Duchenne even a few weeks off his feet can cost him the ability to walk for good. Treat the pain and keep him moving."
+        },
+        {
+          "text": "Daily subcutaneous teriparatide injections",
+          "why": "Teriparatide, a parathyroid hormone analog, is avoided in children whose growth plates are open because of concern about osteosarcoma, and it has not been established in Duchenne."
+        },
+        {
+          "text": "Intravenous bisphosphonate (zoledronic acid)",
+          "correct": true,
+          "why": "A vertebral compression fracture after minimal trauma in a boy on long-term glucocorticoids means osteoporosis, and in Duchenne the care guidelines call for an intravenous bisphosphonate, given with a pediatric bone specialist. Calcium and vitamin D must be adequate first (his are), because the infusion can lower calcium. The first dose often brings a day or two of fever and aches. Glucocorticoids continue, and spine X-rays are repeated to watch for new fractures, which are often painless."
+        },
+        {
+          "text": "Double the vitamin D dose and repeat the X-ray in a year",
+          "why": "His vitamin D is already in range. Supplements support bone health but do not treat a fragility fracture that has already happened, and a year without treatment leaves him at risk of more fractures."
+        }
+      ],
+      "keyPoint": "Duchenne on glucocorticoids: a vertebral compression fracture, even a painless or low-trauma one, means osteoporosis. Give an IV bisphosphonate with adequate calcium and vitamin D, keep the steroids, and never stop them suddenly.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Month 15",
+        "text": [
+          "Ethan receives his first zoledronic acid infusion in the day hospital. That night he has a temperature of 38.3 C and aching legs, which settle with acetaminophen by morning. His back pain eases over the next 2 weeks.",
+          "The long-term plan is reviewed with his parents: yearly echocardiography with an ACE inhibitor started by age 10, yearly pulmonary function tests and later sleep studies to catch the restrictive lung disease and night-time hypoventilation that can need noninvasive ventilation and cough assistance, spine X-rays and bone density scans, scoliosis checks, and yearly inactivated influenza vaccine with up-to-date pneumococcal vaccines. Because his deletion (exons 45-50) is one that an exon 51-skipping drug is designed for, the neuromuscular team discusses that option and its limited evidence. A one-time gene therapy is also approved in the US for some boys who can still walk; it carries serious liver-injury warnings, and the neuromuscular team decides who is eligible."
+        ],
+        "vitals": {
+          "temp": 37
+        },
+        "findings": [
+          "enlarged-calves",
+          "moon-face",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ethan to Dr. Nwosu: a 5-year-old referred for 'hepatitis' whose CK was nearly 20,000 U/L, confirmed to have an out-of-frame deletion of DMD exons 45-50, whose mother tested negative, with normal heart studies, daily prednisone, and a steroid-related vertebral fracture treated with zoledronic acid.",
+    "questions": [
+      {
+        "id": "p1-sma",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "spinal-muscular-atrophy",
+        "lead": "Good. Here is another boy who falls a lot.",
+        "ask": "A 3-year-old boy sat at 7 months and walked at 20 months, and now falls often and cannot climb stairs. His outstretched fingers have a fine tremor, his tongue shows small twitching movements at rest, and his knee and ankle reflexes are absent. His calves are normal in size. CK is 240 U/L. Which of the following is the most likely underlying cause?",
+        "options": [
+          {
+            "text": "An out-of-frame deletion in the dystrophin gene",
+            "why": "Duchenne raises the CK into the thousands from birth, enlarges the calves, and keeps ankle reflexes early on. Tongue fasciculations point to a motor neuron disease, not a myopathy."
+          },
+          {
+            "text": "Loss of both copies of the SMN1 gene",
+            "correct": true,
+            "why": "Spinal muscular atrophy is autosomal recessive, usually from a homozygous deletion of SMN1 on chromosome 5q. Without SMN protein, anterior horn cells die, giving lower motor neuron signs: proximal weakness worse in the legs, absent reflexes, tongue fasciculations and a fine finger tremor, with a normal or mildly raised CK. Type 3 children learn to walk, then lose ground. The number of SMN2 copies sets severity, and treatments target this: nusinersen (intrathecal antisense oligonucleotide) and risdiplam (oral) make SMN2 include exon 7, and onasemnogene abeparvovec delivers a working SMN1 gene."
+          },
+          {
+            "text": "Autoantibodies against the acetylcholine receptor",
+            "why": "Myasthenia gravis causes fatigable weakness, often with drooping eyelids and double vision, and reflexes are normal. Fasciculations and areflexia do not fit."
+          },
+          {
+            "text": "An expanded CTG repeat in the DMPK gene",
+            "why": "Myotonic dystrophy type 1 causes slow muscle relaxation, facial and distal weakness, and in its congenital form a floppy newborn. It does not cause tongue fasciculations with absent reflexes."
+          },
+          {
+            "text": "Complement-mediated injury to muscle capillaries",
+            "why": "This is the mechanism of juvenile dermatomyositis, which brings a rash on the eyelids and knuckles and usually a raised CK. Reflexes are kept and there are no fasciculations."
+          }
+        ],
+        "keyPoint": "Proximal weakness with tongue fasciculations, areflexia and a near-normal CK: spinal muscular atrophy (SMN1 deletion, anterior horn cell loss). Duchenne: very high CK, big calves, no fasciculations."
+      },
+      {
+        "id": "p2-succinylcholine",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "depolarizing-neuromuscular-blockers",
+        "lead": "Now something the anesthesia team will ask about.",
+        "ask": "Suppose Ethan had needed emergency surgery at age 3, before anyone knew his diagnosis. Minutes after succinylcholine was given for intubation, his ECG showed peaked T waves and then a widening QRS, his potassium was 8.1 mEq/L, and his urine later turned dark brown. Which of the following best explains his hyperkalemia?",
+        "options": [
+          {
+            "text": "Spread of immature acetylcholine receptors across the muscle membrane",
+            "why": "Receptor upregulation beyond the endplate is the main cause of succinylcholine hyperkalemia days to weeks after burns, denervation, crush injury or long immobilization. Immature receptors may add a little in dystrophic muscle, but they do not explain the sudden muscle breakdown and dark urine; rhabdomyolysis is the main mechanism here."
+          },
+          {
+            "text": "Uncontrolled calcium release through a mutant ryanodine receptor",
+            "why": "This is malignant hyperthermia, which brings rising end-tidal CO2, rigidity and fever and is treated with dantrolene. Duchenne is not caused by RYR1 variants, although its reactions to anesthesia can look similar."
+          },
+          {
+            "text": "Inhibition of the sodium-potassium pump in muscle cells",
+            "why": "This is how digoxin toxicity raises potassium. Succinylcholine does not block the pump."
+          },
+          {
+            "text": "Rupture of dystrophin-deficient muscle membranes during depolarization",
+            "correct": true,
+            "why": "Succinylcholine depolarizes and briefly contracts every muscle fiber at once. Without dystrophin the membrane cannot withstand this, so fibers break down (acute rhabdomyolysis) and release potassium and myoglobin, which can cause cardiac arrest. Because a young boy may have an undiagnosed myopathy, succinylcholine carries a boxed warning against routine use in children. Inhaled anesthetic gases can also trigger rhabdomyolysis in Duchenne, so total intravenous anesthesia with a nondepolarizing blocker is preferred."
+          },
+          {
+            "text": "Reduced potassium secretion from low aldosterone",
+            "why": "Low aldosterone causes a slow, mild rise in potassium over days. It cannot explain a jump to 8.1 within minutes of a drug, or dark urine."
+          }
+        ],
+        "keyPoint": "In Duchenne, succinylcholine and inhaled anesthetics can cause acute rhabdomyolysis with hyperkalemic cardiac arrest. Avoid both; use total intravenous anesthesia and a nondepolarizing blocker."
+      },
+      {
+        "id": "p3-carrier-cardiomyopathy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "dilated-cardiomyopathy",
+        "lead": "Ethan's mother tested negative, but many mothers don't. Last question.",
+        "ask": "A 43-year-old woman whose son has Duchenne muscular dystrophy carries his DMD deletion. She has never noticed weakness. For 2 months she has been short of breath on stairs and now sleeps on two pillows. She does not drink alcohol, has never received chemotherapy, and her last pregnancy was 11 years ago. An echocardiogram shows a dilated left ventricle with an ejection fraction of 35%. Coronary angiography is normal. Which of the following is the most likely cause of her cardiomyopathy?",
+        "options": [
+          {
+            "text": "Loss of dystrophin in part of her heart muscle",
+            "correct": true,
+            "why": "In a female carrier, random X inactivation leaves a patchwork of heart and skeletal muscle cells that make no dystrophin. Over years these areas scar, and some carriers develop dilated cardiomyopathy, often without any limb weakness. Carriers should have an ECG and an echocardiogram or cardiac MRI starting in early adulthood and every few years after, and are treated with standard heart failure therapy."
+          },
+          {
+            "text": "Peripartum cardiomyopathy",
+            "why": "This develops in the last month of pregnancy or the first months after delivery. Her last pregnancy was 11 years ago."
+          },
+          {
+            "text": "Stress-induced (takotsubo) cardiomyopathy",
+            "why": "Takotsubo follows a sudden emotional or physical stress, presents like a heart attack with apical ballooning, and usually recovers in weeks. Her illness has built up over 2 months with a globally dilated ventricle."
+          },
+          {
+            "text": "Iron overload from hereditary hemochromatosis",
+            "why": "Possible in principle, but nothing suggests it (no diabetes, skin darkening, liver disease or joint pain), and women are often protected by menstrual blood loss until menopause. Her carrier status is a much stronger lead."
+          },
+          {
+            "text": "Thiamine deficiency (wet beriberi)",
+            "why": "Wet beriberi causes high-output heart failure in people with heavy alcohol use or severe malnutrition. She does not drink and has no reason to be deficient."
+          }
+        ],
+        "keyPoint": "Female carriers of a DMD variant can develop dilated cardiomyopathy without skeletal weakness: screen them with ECG and echocardiogram or cardiac MRI from early adulthood."
+      }
+    ]
+  }
+}
