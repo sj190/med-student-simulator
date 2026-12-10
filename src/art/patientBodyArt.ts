@@ -617,6 +617,13 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     rect(42, 34, 8, 2, blend(t.skinShade, '#d9534f', 0.4));
     rect(43, 36, 6, 1, blend(t.skinShade, '#d9534f', 0.4));
   }
+  if (f.has('hypopigmented-macules-trunk')) {
+    // pale, slightly scaly patches on the upper chest at the neckline (the neck patches are painted with the neck)
+    const pale = blend(t.skin, '#f4e9dc', 0.45);
+    rect(42, 34, 3, 2, pale);
+    rect(47, 35, 2, 1, pale);
+    px(45, 36, pale);
+  }
   if (f.has('unkempt')) paintUnevenGown(p);
   if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
   if (f.has('abdominal-dressing')) paintAbdominalDressing(p, t);
@@ -780,6 +787,12 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
 
   paintFace(face, t, look, hairDark);
 
+  if (f.has('hypopigmented-macules-trunk')) {
+    const pale = blend(t.skin, '#f4e9dc', 0.45);
+    rect(43, 30, 2, 2, pale);
+    rect(47, 32, 2, 2, pale);
+    px(46, 29, pale);
+  }
   if (f.has('neck-lymph-nodes')) {
     // lumps under the jaw along both sides of the neck
     for (const [x, y] of [[41, 29], [41, 32]]) {
@@ -861,6 +874,18 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     face.line([[47, 23], [49, 24], [51, 26], [53, 29], [56, 33], [58, 35]], '#e3dcb2');
   }
   if (f.has('face-mask')) paintFaceMask(face, p);
+  if (f.has('surgical-mask')) {
+    // pale blue pleated mask over the nose and mouth, loops running back to the ears
+    const blue = '#b9d6ea';
+    const pleat = '#93b6cf';
+    face.rect(41, 21, 10, 6, blue);
+    face.rect(42, 27, 8, 1, blue);
+    face.rect(41, 21, 10, 1, '#e8f1f7'); // wire edge over the nose
+    face.rect(41, 23, 10, 1, pleat);
+    face.rect(41, 25, 10, 1, pleat);
+    face.line([[41, 22], [38, 20]], '#e8f1f7');
+    face.line([[50, 22], [53, 20]], '#e8f1f7');
+  }
   if (f.has('nippv-mask')) paintNippvMask(face, p);
   if (f.has('psg-sensors')) {
     // sleep-study sensors: small electrodes on the forehead, beside the eyes and on the chin, wires gathered over the head
