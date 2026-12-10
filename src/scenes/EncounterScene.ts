@@ -10,6 +10,20 @@ import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
 import { EncounterView } from '../ui/encounter/EncounterView';
 
+/**
+ * Study sessions: what the "case complete" screen offers instead of "Back to the floor". Picking a button
+ * sets `picked` to its id and closes the screen; leaving another way (Esc, Leave) leaves it unset.
+ */
+export interface EncounterFinish {
+  /** Replaces the "Next: walk back to the workroom..." line. */
+  nextLine: string;
+  /** Buttons, first = the one Enter presses. */
+  actions: { id: string; label: string }[];
+  /** Replaces the key hint on the finished screen. */
+  keyHint?: string;
+  picked?: string;
+}
+
 export interface EncounterSceneData {
   patient: PatientInfo;
   caseFile: CaseFile;
@@ -19,6 +33,8 @@ export interface EncounterSceneData {
   attending: AttendingInfo;
   /** 'battle' the first time (flash + wipe), 'fade' when reopening. */
   transition: 'battle' | 'fade';
+  /** Study sessions: the buttons on the finished screen (see EncounterFinish). */
+  finish?: EncounterFinish;
   /** Called once the screen has closed again. */
   onClose: () => void;
 }
@@ -62,10 +78,18 @@ export class EncounterScene extends Phaser.Scene {
 
     data.state.open(data.track);
     this.overlay = new DomOverlay(this.game, 'encounter-overlay');
-    this.view = new EncounterView(data.caseFile, data.state, data.patient, data.track, data.attending, {
-      onLeave: () => void this.close(),
-      onStep: () => (data.track === 'case' ? this.refreshPatient() : undefined),
-    });
+    this.view = new EncounterView(
+      data.caseFile,
+      data.state,
+      data.patient,
+      data.track,
+      data.attending,
+      {
+        onLeave: () => void this.close(),
+        onStep: () => (data.track === 'case' ? this.refreshPatient() : undefined),
+      },
+      data.finish,
+    );
     this.overlay.stage.append(this.view.el);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

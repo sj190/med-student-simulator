@@ -1,6 +1,41 @@
 # Handoff
 
-## Last session (2026-12-10): case pools filled (M7)
+## Last session (2026-12-10): Study Space (floor 8)
+A new top floor for custom study sessions. Committed, **not pushed**.
+
+**What it is**
+- Floor 8 in the elevator: the Commons hallway, a Study Hall with 8 computer carrels and a VR Sim Lab
+  with 3 simulator pods (own tiles in `study-props.png`, map by `scripts/floors/study.mjs`). A sim tech,
+  a student and a resident stand around; four things to look at (`content/dialogue/study-world.json`).
+- Sit at a carrel or step up to a pod (Space) -> the **session menu** (`StudyMenuScene`, a DOM overlay
+  like the elevator): shelf / organ system / subject buttons (any number; none = all), live match counts,
+  number of cases (5/10/20/all), unseen first, random order, attending's follow-up questions. The menu
+  reopens with the last choices.
+- The session (`runStudySession` in `src/systems/study.ts`) opens the cases one after another on the
+  encounter screen (place = "Case 3 of 10"). The finished screens get study buttons ("Continue: Dr. X's
+  questions" / "Next case" / "End session"; `EncounterFinish` in `EncounterScene.ts`). Leaving a case
+  early asks: back to the case / skip / end. Then the shift summary screen with study words
+  (`SummarySceneData.text`). It reuses `ShiftState` for scoring.
+- **Counting (decided here, see DESIGN 6b):** sessions are kept in `progress.study`, never in a floor's
+  shift results. Cases opened in a session count as "seen" (`progress.history`).
+- **Data:** `content/study/study.json` (systems list, subjects = question kinds, sizes, defaults);
+  `content/study/case-systems.json` (each case -> systems). The systems were suggested by the new
+  `npm run case-systems` (topic votes from the local topic index) and 5 were hand-fixed (PE, Kawasaki,
+  lithium, amebic abscess, burns). Not every suggestion has been checked by a person.
+- **Shared code changed:** floor kit (`kind: 'study'`, `f.station()`), map check (study maps need an
+  elevator and a station; stations only on study maps), `validate.ts` (Study Space section, study floor
+  checks), `ShiftInfo.attending` is now optional, elevator list spacing tightened so 9 floors fit,
+  `music.json` has a `study` variant.
+- Checked: `npm run validate` 0 errors, `npm run build` passes, every other map rebuilt unchanged, and a
+  session played in the browser (menu, filters, keyboard, case -> follow-up -> next case -> pause ->
+  end -> summary, objective line, elevator).
+
+**Known gaps**
+- Systems per case are machine suggestions; the designer should skim `content/study/case-systems.json`.
+- No "Biostatistics" or "Multisystem" case yet, so those buttons are hidden (they appear once a case has them).
+- A session can't be left mid-way and resumed later: it always ends with "End session" or the summary.
+
+## Earlier session (2026-12-10): case pools filled (M7)
 Every floor now has its full case pool: IM 60, Peds 40, OB/GYN 30, Surgery 30, Psychiatry 30,
 Neurology 30, Family Medicine 30 (250 cases). Commits `Case pools batch 1` to `batch 186`, plus an
 attending-name fix. Committed, **not pushed**.
@@ -39,6 +74,8 @@ attending-name fix. Committed, **not pushed**.
   im-sarcoid q6, neuro-alzheimer q3, ob-torsion q3, psych-aspd q2, surg-clabsi q1.
 
 ## Next
+- **Designer:** try the Study Space (floor 8) and skim the organ systems in
+  `content/study/case-systems.json`.
 - **Designer:**
   - Spot-check cases (start with one per floor) and write the humor.
   - Then mark checked cases ready.

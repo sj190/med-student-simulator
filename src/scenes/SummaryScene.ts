@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { countText, fill, summaryText as t, ui, type ShiftInfo } from '../content';
+import { countText, fill, summaryText, ui, type ShiftInfo } from '../content';
 import { scoring } from '../systems/scoring';
 import type { ShiftResult } from '../systems/ShiftState';
 import { ScreenTransition } from '../systems/transitions';
@@ -10,6 +10,8 @@ import '../ui/encounter/encounter.css';
 export interface SummarySceneData {
   shift: ShiftInfo;
   result: ShiftResult;
+  /** Replaces some of the words (the study-session summary uses its own: content/dialogue/study.json). */
+  text?: Partial<typeof summaryText>;
   /** Called once the screen has closed again. */
   onClose: () => void;
 }
@@ -60,6 +62,7 @@ export class SummaryScene extends Phaser.Scene {
 
   private build(): HTMLElement {
     const { shift, result } = this.data_;
+    const t = { ...summaryText, ...this.data_.text };
     const rows = result.patients.map((p) =>
       h(
         'tr',
@@ -94,7 +97,7 @@ export class SummaryScene extends Phaser.Scene {
         'div',
         { class: 'head' },
         h('div', { class: 'title' }, t.title),
-        h('div', { class: 'muted' }, fill(t.subtitle, { title: shift.title, attending: shift.attending.name })),
+        h('div', { class: 'muted' }, fill(t.subtitle, { title: shift.title, attending: shift.attending?.name ?? '' })),
       ),
       h(
         'div',

@@ -49,6 +49,10 @@ The designer keeps a study topic database in a separate local project (its path 
 - `content/coverage.csv` maps topics -> cases so gaps are visible without opening every case. It is built
   by `npm run coverage` (run it after adding or changing a case; `validate` warns when it is out of date).
   Like `topic-index.csv`, it holds counts from the private topic database, so it stays local (git-ignored).
+- `content/study/case-systems.json` lists each case's organ systems for the Study Space. After adding
+  cases, run `npm run case-systems`: it suggests systems for new cases from their topics (needs the local
+  topic index) and never changes cases already listed; edit the suggestions by hand if needed.
+  `validate` warns about cases with no systems.
 - `content/topic-index.csv` is built by `npm run topic-index -- "<topic database folder>"` (path in
   `CLAUDE.local.md`). It copies only id, name, shelf, systems and how often each topic is tested.
 

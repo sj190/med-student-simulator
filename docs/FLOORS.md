@@ -14,6 +14,7 @@ just **a map + a floor config + the attending's lines**. No code is copied per f
 | `psych` | Psychiatry | 7 | `content/cases/psych/` |
 | `lobby` | Lobby (public area) | L (0) | none |
 | `campus` | Campus (public area, outdoors) | not in the elevator: through the lobby doors | none |
+| `study` | Study Space (study floor) | 8 | every pool (study sessions) |
 
 Every place also has **people** who work there or visit, and **things to look at**:
 `content/dialogue/<id>-world.json` (see "People and things to look at" below).
@@ -154,6 +155,15 @@ entries that aren't placed. Keep pacing routes clear of props and of people who 
   `scripts/lib/outdoor-art.mjs`: add the names to TILES, spread `OUTDOOR_ART` into ART, and use
   `tree(f, x, y)` for a 2x3 tree. Used by the campus and the Psych Quiet Garden (an outdoor courtyard
   inside a ward map: grass floor, wall faces with ivy, a doorway cut through the end wall).
+
+## The study floor (Study Space)
+
+`createFloor({ ..., kind: 'study' })` makes a map like a public one (no attending, no beds) that needs an
+elevator and at least one **study station**: `f.station(x, y, 'computer', { w: 2 })` or
+`f.station(x, y, 'vr', { h: 2 })` on solid tiles (a carrel desk, a VR pod) next to floor you can stand on.
+Facing one and pressing Space opens the study-session menu. The floor config has `"kind": "study"`; the
+station prompts are in `content/dialogue/study.json` "stations". The menu's choices live in
+`content/study/study.json` and each case's organ systems in `content/study/case-systems.json`.
 
 ## Cases
 

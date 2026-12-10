@@ -33,7 +33,8 @@ const P_INDEX = index(PROPS);
  * @param {number} o.H       height in tiles
  * @param {Array}  [o.tiles] this floor's own tiles: [[name, blocks], ...] (append only once a map uses them)
  * @param {object} [o.art]   drawing functions for o.tiles (see scripts/lib/pixels.mjs)
- * @param {string} [o.kind]  'ward' (attending, 10 beds, shifts) or 'public' (lobby, campus: no beds)
+ * @param {string} [o.kind]  'ward' (attending, 10 beds, shifts), 'public' (lobby, campus: no beds) or
+ *                           'study' (Study Space: no beds, study stations that open the session menu)
  */
 export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
   const own = index(tiles);
@@ -162,6 +163,14 @@ export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
      */
     look(x, y, lookId, { w = 1, h = 1, prompt } = {}) {
       obj(lookId, 'look', x, y, w, h, prompt ? { lookId, prompt } : { lookId });
+    },
+    /**
+     * A study station (study computer, VR simulator): face it and press Space to open the study-session
+     * menu. `stationId` picks the prompt in content/dialogue/study.json "stations". Put it on solid tiles
+     * (the desk, the pod) next to a walkable one. Study maps only (createFloor kind: 'study').
+     */
+    station(x, y, stationId, { w = 1, h = 1 } = {}) {
+      obj(stationId, 'station', x, y, w, h, { stationId });
     },
     /** A doorway to another map: stepping on it opens floor `to` at its player spawn named `arrival`. */
     exit(x, y, { to, arrival, w = 1, h = 1 }) {

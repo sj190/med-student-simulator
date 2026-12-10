@@ -9,6 +9,8 @@
 //   - exactly BEDS `bed` objects, numbered 1..BEDS (`bed` property) with a `place` label
 // A PUBLIC map (map property kind = "public": lobby, campus) needs only a player spawn; beds and an
 // attending are not allowed there.
+// A STUDY map (kind = "study": the Study Space) is like a public map, but it needs an elevator and at
+// least one `station` object (a study computer or VR simulator that opens the study-session menu).
 // Every map may also have `person` spawns (people who work there), `look` objects (things to look at)
 // and `exit` objects (doorways to other maps). Everything must be reachable on foot from where you
 // arrive (the elevator, or the first player spawn on maps without one).
@@ -64,6 +66,11 @@ export function checkFloorMap(map) {
   const people = objs.filter((o) => o.type === 'person');
   const looks = objs.filter((o) => o.type === 'look');
   const exits = objs.filter((o) => o.type === 'exit');
+  const stations = objs.filter((o) => o.type === 'station');
+  if (kind === 'study') {
+    if (!elevatorSpawn || elevator.length !== 1) errors.push('a study map needs 1 elevator and a player spawn named "elevator"');
+    if (!stations.length) errors.push('a study map needs at least one study station (f.station)');
+  } else if (stations.length) errors.push(`study stations are only for study maps (createFloor kind: 'study'); found ${stations.length}`);
   if (ward) {
     if (!start) errors.push('no player spawn named "start"');
     if (!elevatorSpawn) errors.push('no player spawn named "elevator" (where you step out of the elevator)');
@@ -83,6 +90,7 @@ export function checkFloorMap(map) {
   }
   for (const o of people) if (!o.props.personId) errors.push(`person at (${o.x},${o.y}) has no personId`);
   for (const o of looks) if (!o.props.lookId) errors.push(`look object at (${o.x},${o.y}) has no lookId`);
+  for (const o of stations) if (!o.props.stationId) errors.push(`station at (${o.x},${o.y}) has no stationId`);
   for (const o of exits) if (!o.props.to || !o.props.arrival) errors.push(`exit at (${o.x},${o.y}) needs "to" and "arrival"`);
   const numbers = beds.map((b) => Number(b.props.bed)).sort((a, b) => a - b);
   const expected = Array.from({ length: BEDS }, (_, i) => i + 1);
@@ -117,6 +125,7 @@ export function checkFloorMap(map) {
       else if (!reachableNextTo(o)) errors.push(`can't walk up to person "${o.props.personId}" (${o.x},${o.y})`);
     }
     for (const o of looks) if (!reachableNextTo(o)) errors.push(`can't walk up to "${o.props.lookId}" (${o.x},${o.y})`);
+    for (const o of stations) if (!reachableNextTo(o)) errors.push(`can't walk up to study station "${o.props.stationId}" (${o.x},${o.y})`);
     for (const o of exits) if (!tilesOf(o).some(([x, y]) => seen.has(`${x},${y}`))) errors.push(`can't walk onto the exit to "${o.props.to}" (${o.x},${o.y})`);
     for (const e of elevator) {
       if (!tilesOf(e).every(([x, y]) => blocked(x, y))) warnings.push('the elevator object should sit on the (solid) elevator door tiles');

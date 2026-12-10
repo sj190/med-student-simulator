@@ -5,6 +5,8 @@
 //  3. Floors (content/floors/*.json): required fields, attending dialogue, people and things to look at
 //     (content/dialogue/<id>-world.json), doors between maps, the map (10 beds, elevator,
 //     everything reachable on foot: scripts/lib/map-check.mjs), its tileset images, the elevator list.
+//     Study Space: the study floor's map has study stations; content/study/*.json (systems, subjects,
+//     every case's organ systems) are consistent.
 //  4. Topics: topic ids exist in content/topic-index.csv and appear in content/coverage.csv.
 // Errors make the command fail (and the build, which runs this first). Warnings are advice.
 // Runs on Node 23.6+ directly (Node strips the TypeScript types itself).
@@ -138,6 +140,7 @@ const prop = (o: MapObject, k: string) => o.properties?.find((p) => p.name === k
 const floorMaps = new Map<string, MapObject[]>(); // floor id -> its map's spawn objects
 const floorFiles = new Map<string, string>();
 const floorLevels = new Map<string, unknown>();
+const studyStations: Record<string, string> = readJson(path.join(contentDir, 'dialogue', 'study.json')).stations ?? {};
 const exitsToCheck: { from: string; file: string; to: string; arrival: string }[] = [];
 for (const file of jsonFiles(floorDir)) {
   if (path.basename(file) === 'elevator.json') continue;
@@ -197,6 +200,8 @@ for (const file of jsonFiles(floorDir)) {
       const kind = (map.properties ?? []).find((p: { name: string }) => p.name === 'kind')?.value ?? 'ward';
       if (ward && kind !== 'ward') errors.push(`this floor has an attending but its map is a "${kind}" map`);
       if (!ward && kind === 'ward') errors.push('this is a public area (no attending) but its map is a ward map (createFloor kind: "public")');
+      if (f.kind === 'study' && kind !== 'study') errors.push('a "kind": "study" floor needs a study map (createFloor kind: "study")');
+      if (f.kind !== 'study' && kind === 'study') errors.push('this map is a study map (createFloor kind: "study") but the floor has no "kind": "study"');
       for (const ts of map.tilesets ?? []) {
         const img = path.join(root, 'public', 'assets', 'tiles', `${ts.name}.png`);
         if (!fs.existsSync(img)) errors.push(`map tileset image "public/assets/tiles/${ts.name}.png" not found`);
@@ -217,6 +222,9 @@ for (const file of jsonFiles(floorDir)) {
           const id = String(prop(o, 'lookId'));
           used.things.add(id);
           if (!things[id]) errors.push(`map has thing "${id}" to look at but content/dialogue/${f.id}-world.json has no such thing`);
+        }
+        if (o.type === 'station' && !studyStations[String(prop(o, 'stationId'))]) {
+          errors.push(`map has study station "${prop(o, 'stationId')}" but content/dialogue/study.json "stations" has no prompt for it`);
         }
         if (o.type === 'exit') exitsToCheck.push({ from: f.id, file: rel(file), to: String(prop(o, 'to')), arrival: String(prop(o, 'arrival')) });
       }
@@ -258,6 +266,38 @@ for (const file of jsonFiles(floorDir)) {
   const settings = readJson(path.join(contentDir, 'settings.json'));
   if (!floorIds.has(settings.startFloor)) errors.push(`settings.json startFloor "${settings.startFloor}" is not a floor`);
   report('content/floors/elevator.json', errors, warnings);
+}
+
+// ---------------- Study Space: systems, subjects and each case's organ systems
+{
+  console.log('Study Space');
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const study = readJson(path.join(contentDir, 'study', 'study.json'));
+  const KINDS = ['diagnosis', 'test', 'management', 'synthesis', 'mechanism', 'complication', 'lookalike', 'pharmacology'];
+  const systemIds = new Set<string>();
+  for (const sys of study.systems ?? []) {
+    if (!sys.id || !sys.name) errors.push('study.json: every system needs "id" and "name"');
+    if (systemIds.has(sys.id)) errors.push(`study.json: system id "${sys.id}" is used twice`);
+    systemIds.add(sys.id);
+  }
+  for (const sub of study.subjects ?? []) {
+    if (!sub.id || !sub.name) errors.push('study.json: every subject needs "id" and "name"');
+    for (const k of sub.kinds ?? []) if (!KINDS.includes(k)) errors.push(`study.json: subject "${sub.id}": "${k}" is not a question kind (${KINDS.join(', ')})`);
+    if (!Array.isArray(sub.kinds) || !sub.kinds.length) errors.push(`study.json: subject "${sub.id}" needs "kinds"`);
+    if (typeof sub.minQuestions !== 'number' || sub.minQuestions < 1) errors.push(`study.json: subject "${sub.id}": "minQuestions" must be 1 or more`);
+  }
+  if (!Array.isArray(study.sizes) || !study.sizes.every((n: unknown) => typeof n === 'number' && n >= 0)) errors.push('study.json: "sizes" must be a list of numbers (0 = all)');
+  else if (!study.sizes.includes(study.defaults?.size)) errors.push(`study.json: defaults.size ${study.defaults?.size} is not one of the sizes`);
+  const tagged = readJson(path.join(contentDir, 'study', 'case-systems.json')).cases ?? {};
+  for (const [id, list] of Object.entries(tagged) as [string, unknown][]) {
+    if (!cases.has(id)) errors.push(`case-systems.json: case "${id}" not found`);
+    if (!Array.isArray(list) || !list.length) errors.push(`case-systems.json: "${id}" needs at least one system`);
+    else for (const sys of list) if (!systemIds.has(sys)) errors.push(`case-systems.json: "${id}": "${sys}" is not a system id in study.json`);
+  }
+  const missing = [...cases.keys()].filter((id) => !tagged[id]);
+  if (missing.length) warnings.push(`case-systems.json: ${missing.length} case(s) have no organ systems yet (run npm run case-systems): ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' ...' : ''}`);
+  report('content/study', errors, warnings);
 }
 
 // ---------------- coverage

@@ -7,6 +7,7 @@ import playerDefaultJson from '../../content/characters/player-default.json';
 import encounterTextJson from '../../content/dialogue/encounter.json';
 import summaryTextJson from '../../content/dialogue/summary.json';
 import elevatorTextJson from '../../content/dialogue/elevator.json';
+import studyTextJson from '../../content/dialogue/study.json';
 import elevatorJson from '../../content/floors/elevator.json';
 import placeholderJson from '../../content/characters/placeholder-patients.json';
 import { cases } from './catalogs';
@@ -85,6 +86,8 @@ export interface FloorInfo {
   attending?: AttendingInfo;
   /** Public areas: the line shown in the objective panel. */
   objective?: string;
+  /** "study" = the Study Space: its study stations open the study-session menu (no attending, no shifts). */
+  kind?: 'study';
 }
 
 /** A floor with an attending and a case pool: shifts happen here. */
@@ -118,7 +121,8 @@ export interface ShiftInfo {
   floorId: string;
   /** Shown on the shift summary, e.g. "Internal Medicine, shift 1". */
   title: string;
-  attending: AttendingInfo;
+  /** The floor's attending (study sessions have none: each case uses its own floor's attending). */
+  attending?: AttendingInfo;
   /** One per bed, in bed order: patients with a case and "case coming soon" placeholders. */
   patients: PatientInfo[];
 }
@@ -217,6 +221,7 @@ export const ui = uiJson;
 export const encounterText = encounterTextJson;
 export const summaryText = summaryTextJson;
 export const elevatorText = elevatorTextJson;
+export const studyText = studyTextJson;
 
 /** "1 patient", "3 patients" */
 export function countText(n: number, one: string, many: string): string {

@@ -9,6 +9,7 @@ import {
   levelText,
   playerAppearance,
   settings,
+  studyText,
   toAppearance,
   ui,
   worldText,
@@ -30,6 +31,8 @@ import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
 import { floorProgress, progress, type FloorProgress } from '../systems/progress';
 import { ShiftState } from '../systems/ShiftState';
+import { runStudySession } from '../systems/study';
+import type { StudyMenuSceneData } from './StudyMenuScene';
 import type { ElevatorSceneData } from './ElevatorScene';
 import type { HudScene } from './HudScene';
 import type { SummarySceneData } from './SummaryScene';
@@ -189,6 +192,7 @@ export class FloorScene extends Phaser.Scene {
       if (s.type === 'elevator') this.addElevator(s);
       if (s.type === 'person') this.addPerson(s);
       if (s.type === 'look') this.addThing(s);
+      if (s.type === 'station' && this.floor.kind === 'study') this.addStation(s);
       if (s.type === 'exit') this.exits.push({ tiles: this.tilesOf(s), to: String(s.props.to), arrival: String(s.props.arrival ?? 'start') });
     }
     if (this.ward) this.fillBeds();
@@ -377,6 +381,24 @@ export class FloorScene extends Phaser.Scene {
       prompt: String(s.props.prompt ?? ui.lookPrompt),
       wantsVisit: () => false,
       use: () => this.hud.dialogue.show(toLines(texts, '', this.values({ floors: floorList }))),
+    });
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Study stations (the Study Space): open the session menu, then play the chosen cases back to back
+  // ---------------------------------------------------------------------------------------------
+
+  private addStation(s: SpawnObject): void {
+    const stations = studyText.stations as Record<string, string>;
+    this.interactables.push({
+      at: onTiles(this.tilesOf(s)),
+      prompt: stations[String(s.props.stationId)] ?? stations.computer,
+      wantsVisit: () => false,
+      use: async () => {
+        const result: StudyMenuSceneData['result'] = {};
+        await runOverScene(this, 'StudyMenu', { result } satisfies Omit<StudyMenuSceneData, 'onClose'>);
+        if (result.setup) await runStudySession(this, this.hud.dialogue, result.setup);
+      },
     });
   }
 
@@ -626,7 +648,10 @@ export class FloorScene extends Phaser.Scene {
     const header = this.placeText(ui.floorHeader, ui.areaHeader);
     const ward = this.ward;
     if (!ward) {
-      this.hud.setObjective(this.floor.objective ? `${header}\n${this.floor.objective}` : header);
+      let objective = this.floor.objective ?? '';
+      const last = this.floor.kind === 'study' ? progress.study.last?.result : undefined;
+      if (last?.patients.length) objective += `${objective ? '\n' : ''}${fill(studyText.objectiveLast, { ces: last.ces, grade: last.grade })}`;
+      this.hud.setObjective(objective ? `${header}\n${objective}` : header);
       return;
     }
     const attending = ward.attending.shortName;

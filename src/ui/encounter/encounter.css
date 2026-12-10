@@ -250,8 +250,8 @@
 .enc.elevator-screen .elevator { left: 260px; top: 24px; width: 760px; height: 672px; display: flex; flex-direction: column; overflow: hidden; }
 .enc.elevator-screen .head { flex-direction: column; align-items: flex-start; gap: 2px; }
 .enc.elevator-screen .head .title { font-size: 24px; }
-.enc .floors { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; padding-bottom: 8px; }
-.enc .floor-btn { display: flex; align-items: center; gap: 14px; padding: 4px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel-2); }
+.enc .floors { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; padding-bottom: 4px; }
+.enc .floor-btn { display: flex; align-items: center; gap: 14px; padding: 1px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel-2); }
 .enc .floor-btn.selected { border-color: var(--gold); }
 .enc .floor-btn.here { opacity: 0.75; }
 .enc .floor-btn .level { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; color: var(--cream); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
@@ -261,3 +261,30 @@
 .enc .floor-btn .fstatus { font-size: 14px; color: var(--gold); text-align: right; max-width: 250px; }
 .enc .floor-btn.here .fstatus { color: var(--muted); }
 .enc.elevator-screen { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(16, 20, 31, 0.55); }
+
+/* ---------- buttons side by side in a footer (study sessions' finished screens, study menu) ---------- */
+.enc .foot-buttons { display: flex; align-items: center; gap: 12px; }
+
+/* ---------- Study Space session menu ---------- */
+.enc.study-screen { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(16, 20, 31, 0.6); }
+.enc.study-screen .study { left: 110px; top: 20px; width: 1060px; height: 680px; display: flex; flex-direction: column; overflow: hidden; }
+.enc.study-screen .head { flex-direction: column; align-items: flex-start; gap: 2px; }
+.enc.study-screen .head .title { font-size: 24px; }
+.enc.study-screen .keyhint { padding: 0 18px 8px; font-size: 13px; color: var(--muted); }
+.enc .study-group { margin-bottom: 12px; }
+.enc .study-group .glabel { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.enc .study-group .glabel b { color: var(--gold); }
+.enc .study-group .glabel .muted { font-size: 13px; }
+.enc .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; align-items: center; }
+.enc .picks .inline { font-size: 15px; margin-right: 4px; }
+.enc .pick { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel-2); font-size: 15px; }
+.enc .pick:hover { border-color: var(--teal-2); }
+.enc .pick.on { background: var(--teal); border-color: var(--cream); }
+.enc .pick.empty { opacity: 0.45; }
+.enc .pick .count { font-size: 12px; color: var(--muted); }
+.enc .pick.on .count { color: var(--cream); }
+.enc .pick:focus-visible { outline: 3px solid var(--gold); outline-offset: 0; }
+.enc .pick .box-mark { display: inline-flex; width: 16px; height: 16px; border: 2px solid var(--muted); border-radius: 3px; align-items: center; justify-content: center; font-size: 12px; }
+.enc .pick.on .box-mark { border-color: var(--cream); }
+.enc .match { color: var(--gold); font-size: 16px; }
+.enc .match.none { color: var(--no); }

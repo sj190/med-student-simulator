@@ -6,6 +6,7 @@ import type { EncounterState } from '../../systems/EncounterState';
 import { caseScore, pointsFor, questionsFor, type Track } from '../../systems/scoring';
 import { h } from '../dom';
 import { chartPanel, finishedPanel, presentFinishedPanel, questionPanel, type PanelContext } from './panels';
+import type { EncounterFinish } from '../../scenes/EncounterScene';
 
 export interface EncounterViewEvents {
   onLeave: () => void;
@@ -34,6 +35,7 @@ export class EncounterView {
     private track: Track,
     private attending: AttendingInfo,
     private events: EncounterViewEvents,
+    private finish?: EncounterFinish,
   ) {
     this.el = h('div', { class: `enc track-${track}` });
     this.render();
@@ -138,6 +140,11 @@ export class EncounterView {
       submit: () => this.submit(),
       next: () => this.next(),
       leave: () => this.events.onLeave(),
+      finish: this.finish,
+      finishWith: (id) => {
+        if (this.finish) this.finish.picked = id;
+        this.events.onLeave();
+      },
     };
   }
 
@@ -193,7 +200,7 @@ export class EncounterView {
     if (view === 'chart') panel = chartPanel(ctx);
     else if (this.finished) panel = present ? presentFinishedPanel(ctx) : finishedPanel(ctx);
     else panel = questionPanel(ctx, q);
-    const hint = view === 'chart' ? t.chartKeyHint : this.finished ? t.doneKeyHint : present ? t.presentKeyHint : t.keyHint;
+    const hint = view === 'chart' ? t.chartKeyHint : this.finished ? (this.finish?.keyHint ?? t.doneKeyHint) : present ? t.presentKeyHint : t.keyHint;
     const main = h('div', { class: 'box main' }, head, panel, h('div', { class: 'keyhint' }, hint));
     this.el.replaceChildren(present ? this.presentInfoBox() : this.infoBox(), main);
 

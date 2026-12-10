@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { elevatorFloors, elevatorText as t, fill, isWard, levelText, type FloorInfo } from '../content';
 import { poolFor } from '../systems/casePool';
+import { defaultSetup, matchingCases } from '../systems/study';
 import { floorProgress } from '../systems/progress';
 import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
@@ -56,6 +57,7 @@ export class ElevatorScene extends Phaser.Scene {
 
   private status(f: FloorInfo): string {
     if (f.id === this.data_.currentFloorId) return t.here;
+    if (f.kind === 'study') return fill(t.studyCases, { n: matchingCases(defaultSetup()).length });
     if (!isWard(f)) return '';
     const shift = floorProgress(f.id).shift;
     if (shift && !shift.over) {

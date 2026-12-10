@@ -163,6 +163,26 @@ CES per patient, shift CES and grade.
 - **Pool targets** (filled in batches later; `docs/ROADMAP.md` M7): IM 60, Peds 40, OB/GYN 30,
   Surgery 30, Psych 30, Neuro 30, FM 30. **Launch goal: 20 per floor.**
 
+### 6b. Study Space (floor 8, 2026-12-10)
+- A top floor for **custom study sessions**: a Study Hall with computer carrels and a VR Sim Lab with
+  simulator pods. Sitting at any of them opens the **session menu**.
+- The menu filters cases by **shelf** (the floors' case pools), **organ system** and **subject**
+  (pharmacology, pathophysiology & mechanisms, diagnosis & lookalikes, tests & workup, management,
+  complications). Any number of buttons per group; none = all. A case must match every group, and any
+  button within a group. Each button shows how many cases it would give; the total is shown live.
+- Options: number of cases (5 / 10 / 20 / all), unseen cases first, random order, and the attending's
+  follow-up (presentation) questions after each case (asked by the case's own floor attending).
+- Cases open **back to back** on the encounter screen: no walking, no bedside greeting. After each case:
+  "Next case" (or "Continue: the attending's questions") or "End session". Leaving a case early pauses
+  it: back to the case, skip it, or end the session. The session ends with a **summary** (CES per case,
+  session CES and grade), scored exactly like shift patients.
+- **Counting:** study sessions do **not** count toward any floor's shifts or shift grades (they are kept
+  separately). Cases opened in a session **do** count as "seen", so shifts and "unseen first" both move
+  on to cases the student hasn't done yet.
+- Organ systems come from `content/study/case-systems.json` (each case's systems, suggested from its
+  topics by `npm run case-systems`, hand-editable); subjects come from the kinds of questions a case
+  has (`content/study/study.json`).
+
 ## 7. Player character
 
 Customizable **skin tone, hair (style + color) and clothes**. Built from layered sprites so options

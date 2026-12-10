@@ -1,0 +1,33 @@
+{
+  "_help": "The Study Space's session menu. 'systems' = the organ-system buttons, in menu order; each case's systems are listed in content/study/case-systems.json (by system id). 'indexName' = the matching name in the topic index (used only by `npm run case-systems` to suggest systems for new cases). 'subjects' = the subject buttons: a case matches a subject when at least 'minQuestions' of its questions (case + presentation) are of one of those question kinds (diagnosis, test, management, synthesis, mechanism, complication, lookalike, pharmacology). Shelf buttons are the floors that have a case pool. 'sizes' = how many cases a session can have (0 = all that match). 'defaults' = what the menu starts with.",
+  "systems": [
+    { "id": "cardio", "name": "Cardiovascular", "indexName": "Cardiovascular" },
+    { "id": "resp", "name": "Respiratory", "indexName": "Respiratory" },
+    { "id": "gi", "name": "Gastrointestinal", "indexName": "Gastrointestinal" },
+    { "id": "renal", "name": "Renal & urinary", "indexName": "Renal & Urinary" },
+    { "id": "endo", "name": "Endocrine", "indexName": "Endocrine" },
+    { "id": "heme", "name": "Blood & lymph (heme/onc)", "indexName": "Blood & Lymphoreticular" },
+    { "id": "immune", "name": "Immune & infectious", "indexName": "Immune" },
+    { "id": "msk", "name": "Musculoskeletal", "indexName": "Musculoskeletal" },
+    { "id": "skin", "name": "Skin", "indexName": "Skin & Subcutaneous" },
+    { "id": "neuro", "name": "Nervous system & senses", "indexName": "Nervous System & Special Senses" },
+    { "id": "behavior", "name": "Behavioral health", "indexName": "Behavioral Health" },
+    { "id": "female", "name": "Female reproductive & breast", "indexName": "Female Reproductive & Breast" },
+    { "id": "pregnancy", "name": "Pregnancy & childbirth", "indexName": "Pregnancy & Childbirth" },
+    { "id": "male", "name": "Male reproductive", "indexName": "Male Reproductive" },
+    { "id": "development", "name": "Human development", "indexName": "Human Development" },
+    { "id": "multi", "name": "Multisystem", "indexName": "Multisystem" },
+    { "id": "ethics", "name": "Ethics, law & safety", "indexName": "Social Sciences (Ethics/Legal/Patient Safety)" },
+    { "id": "biostats", "name": "Biostatistics & epidemiology", "indexName": "Biostatistics & Epidemiology" }
+  ],
+  "subjects": [
+    { "id": "pharm", "name": "Pharmacology", "kinds": ["pharmacology"], "minQuestions": 1 },
+    { "id": "patho", "name": "Pathophysiology & mechanisms", "kinds": ["mechanism"], "minQuestions": 1 },
+    { "id": "diagnosis", "name": "Diagnosis & lookalikes", "kinds": ["diagnosis", "lookalike"], "minQuestions": 2 },
+    { "id": "workup", "name": "Tests & workup", "kinds": ["test"], "minQuestions": 1 },
+    { "id": "management", "name": "Management", "kinds": ["management"], "minQuestions": 2 },
+    { "id": "complications", "name": "Complications", "kinds": ["complication"], "minQuestions": 1 }
+  ],
+  "sizes": [5, 10, 20, 0],
+  "defaults": { "size": 10, "unseenFirst": true, "random": true, "presentation": true }
+}

@@ -18,6 +18,7 @@ import {
   type LabValue,
 } from '../../systems/caseEngine';
 import type { EncounterState } from '../../systems/EncounterState';
+import type { EncounterFinish } from '../../scenes/EncounterScene';
 import { caseScore, questionsFor, signed, type Track } from '../../systems/scoring';
 import { h } from '../dom';
 
@@ -34,6 +35,24 @@ export interface PanelContext {
   submit: () => void;
   next: () => void;
   leave: () => void;
+  /** Study sessions: own buttons (and next-step line) on the finished screens. */
+  finish?: EncounterFinish;
+  finishWith: (id: string) => void;
+}
+
+/** The finished screen's footer: "Back to the floor", or a study session's buttons. */
+function finishFooter(ctx: PanelContext, backLabel: string): HTMLElement {
+  const buttons = ctx.finish
+    ? ctx.finish.actions.map((a, i) =>
+        h(
+          'button',
+          { class: i === 0 ? 'primary' : 'leave', 'data-nav': true, 'data-key': i === 0 ? 'done' : `done-${i}`, onclick: () => ctx.finishWith(a.id) },
+          a.label,
+        ),
+      )
+    : [h('button', { class: 'primary', 'data-nav': true, 'data-key': 'done', onclick: () => ctx.leave() }, backLabel)];
+  // the first button sits on the right, as "Back to the floor" does
+  return h('div', { class: 'qfoot' }, h('span', {}), h('div', { class: 'foot-buttons' }, ...buttons.slice(1), buttons[0]));
 }
 
 // ---------------------------------------------------------------- shared pieces
@@ -230,15 +249,9 @@ export function finishedPanel(ctx: PanelContext): HTMLElement {
     h('p', { class: 'score' }, fill(t.doneScore, { right: state.correctCount('case'), total: c.questions.length })),
     h('p', {}, fill(t.donePoints, { earned, possible: possibleFor(ctx, 'case') })),
     keyPointList(ctx, 'case'),
-    h('p', { class: 'next-step' }, fill(presented ? t.doneNextPresented : t.doneNext, values)),
+    h('p', { class: 'next-step' }, ctx.finish?.nextLine ?? fill(presented ? t.doneNextPresented : t.doneNext, values)),
   );
-  const footer = h(
-    'div',
-    { class: 'qfoot' },
-    h('span', {}),
-    h('button', { class: 'primary', 'data-nav': true, 'data-key': 'done', onclick: () => ctx.leave() }, t.doneLeave),
-  );
-  return h('div', { class: 'qpanel' }, body, footer);
+  return h('div', { class: 'qpanel' }, body, finishFooter(ctx, t.doneLeave));
 }
 
 /** Points possible for one track's questions (all of them). */
@@ -267,13 +280,8 @@ export function presentFinishedPanel(ctx: PanelContext): HTMLElement {
     h('div', { class: 'ces-big' }, fill(t.presentDoneCes, { ...values, ces: score.ces })),
     keyPointList(ctx, 'present'),
   );
-  const footer = h(
-    'div',
-    { class: 'qfoot' },
-    h('span', {}),
-    h('button', { class: 'primary', 'data-nav': true, 'data-key': 'done', onclick: () => ctx.leave() }, t.presentDoneBack),
-  );
-  return h('div', { class: 'qpanel' }, body, footer);
+  if (ctx.finish) body.append(h('p', { class: 'next-step' }, ctx.finish.nextLine));
+  return h('div', { class: 'qpanel' }, body, finishFooter(ctx, t.presentDoneBack));
 }
 
 function keyPointList(ctx: PanelContext, track: Track = 'case'): HTMLElement {
