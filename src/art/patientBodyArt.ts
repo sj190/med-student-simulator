@@ -1706,6 +1706,15 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     px(49, 24, shade(t.skin, 0.12)); // cheek pushed out from inside
     px(49, 25, t.skinShade);
   }
+  if (f.has('gingival-hypertrophy')) {
+    // lips parted over swollen, dusky red gums that bulge down over the teeth
+    rect(43, 24, 6, 1, t.lips);
+    rect(43, 25, 6, 2, '#b8505e');
+    rect(44, 25, 4, 1, '#9c3d4c');
+    px(45, 26, '#f1ece2'); // tips of teeth showing under the swollen gum
+    px(47, 26, '#f1ece2');
+    rect(43, 27, 6, 1, t.lips);
+  }
   if (f.has('drooling')) {
     // saliva running from the corner of the mouth down the chin
     const spit = blend(t.skin, '#e8f2f8', 0.6);
@@ -1939,6 +1948,13 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 2, 59, t.skinLight);
       p.px(x + 3, 60, t.skinLight);
       p.px(x + 1, 61, '#d9c9c0'); // small pitted scar on a fingertip
+    }
+    if (f.has('digital-ulcers')) {
+      // small painful ulcers on the fingertips: a dark scab ringed with red
+      const tip = x === 26 ? x + 2 : x + 3;
+      p.rect(tip - 1, 61, 3, 1, '#b0484a');
+      p.px(tip, 61, '#4a1c1c');
+      p.px(x === 26 ? x + 5 : x, 61, '#b0484a');
     }
     if (f.has('raw-hands')) {
       // red, chapped backs of the hands with dark cracks over the knuckles (from constant washing)

@@ -56,7 +56,7 @@ Hair styles: short, long, bun, buzz.
 | im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | reviewed |
 | im-cdiff-01 | clostridioides-difficile-infection, irritable-bowel-syndrome | Watery diarrhea after antibiotics in a hospitalized patient; toxin testing; oral vancomycin or fidaxomicin | Mrs. Gloria Saldana, 68 F, #c68642, bun #9a9a9a | reviewed |
 | im-hyperpara-01 | primary-hyperparathyroidism, familial-hypocalciuric-hypercalcemia | High calcium on routine labs; PTH; kidney stones and bones; parathyroidectomy criteria | Mrs. Adaeze Oyelaran, 58 F, #8d5524, short #141414 | reviewed |
-| im-ipf-01 | idiopathic-pulmonary-fibrosis, hypersensitivity-pneumonitis, asbestosis | Slow breathlessness and dry crackles in an older man; clubbing; HRCT usual interstitial pneumonia; antifibrotics | Mr. Walter Szymanski, 71 M, #ffdbac, short #9a9a9a | planned |
+| im-ipf-01 | idiopathic-pulmonary-fibrosis, hypersensitivity-pneumonitis, asbestosis | Slow breathlessness and dry crackles in an older man; clubbing; HRCT usual interstitial pneumonia; antifibrotics | Mr. Walter Szymanski, 71 M, #ffdbac, short #9a9a9a | reviewed |
 | im-ards-01 | acute-respiratory-distress-syndrome, post-extubation-respiratory-insufficiency | Sepsis that turns into worsening hypoxemia on the ventilator; Berlin criteria; low tidal volume and proning | Ms. Renata Quaresma, 46 F, #e0ac69, long #3b2a1a | planned |
 | im-aml-01 | acute-myeloid-leukemia, tumor-lysis-syndrome | Fatigue, bruising and gum swelling; blasts with Auer rods; APL emergency and tumor lysis | Mr. Arjun Bhattacharya, 52 M, #c68642, short #141414 | planned |
 | im-bronchiectasis-01 | bronchiectasis, common-variable-immunodeficiency, aspergilloma | Years of daily sputum and repeated pneumonias; CT signet rings; airway clearance; check immunoglobulins | Mrs. Ingrid Haugland, 59 F, #ffdbac, bun #d8b45a | planned |
@@ -64,6 +64,19 @@ Hair styles: short, long, bun, buzz.
 | im-scleroderma-01 | systemic-sclerosis, raynaud-phenomenon, sjogren-syndrome | Color changes in the fingers, tight skin and heartburn; antibodies; scleroderma renal crisis | Ms. Funmilayo Oduya, 44 F, #8d5524, bun #141414 | planned |
 | im-gpa-01 | granulomatosis-with-polyangiitis, cryoglobulinemia | Bloody nasal crusts, cough and blood in the urine; c-ANCA; rapidly progressive glomerulonephritis | Mr. Henrik Eskildsen, 55 M, #ffdbac, short #b5651d | planned |
 | im-pv-01 | polycythemia-vera, renal-cell-carcinoma | Itching after hot showers, headaches and a high hematocrit; JAK2; phlebotomy and aspirin; secondary causes | Mr. Kenji Nakamura-Reyes, 63 M, #f1c27d, short #555555 | planned |
+| im-hae-01 | hereditary-angioedema, ace-inhibitor-cough, acute-urticaria | Repeated swelling of the face and belly without hives; low C4; C1 inhibitor; avoid ACE inhibitors | Ms. Leticia Castellanos, 29 F, #e0ac69, long #3b2a1a | planned |
+| im-psoriasis-01 | psoriasis | Thick silvery plaques on elbows and scalp with pitted nails; severity and joint screening; topical to biologic steps | Mr. Gareth Whitcombe, 47 M, #ffdbac, short #6b4a2f | planned |
+| im-paget-01 | paget-disease-of-bone | Isolated high alkaline phosphatase, a bowed shin and growing hat size; bisphosphonate | Mr. Desmond Fairweather, 74 M, #ffdbac, short #e8e8e8 | planned |
+| im-influenza-01 | influenza | Sudden fever and aches in flu season in a high-risk adult; test, oseltamivir timing, secondary bacterial pneumonia | Mrs. Hana Iwasaki, 68 F, #f1c27d, bun #9a9a9a | planned |
+| im-cocci-01 | coccidioidomycosis, blastomycosis | Cough, fever and tender red shin nodules after a desert trip; serology; when to treat with fluconazole | Mr. Pavel Zelenko, 41 M, #ffdbac, short #3b2a1a | planned |
+| im-alcohol-liver-01 | alcohol-related-liver-disease, scurvy | Jaundice and fever after heavy drinking; Maddrey score; steroids; poor diet with gum bleeding and corkscrew hairs | Mr. Liam Halloran, 49 M, #ffdbac, short #b5651d | planned |
+| im-subclavian-01 | subclavian-artery-stenosis, vasospastic-angina | Arm pain and dizziness when using the left arm; unequal arm pressures; subclavian steal | Mrs. Dorothy Brightwater, 66 F, #ffdbac, bun #e8e8e8 | planned |
+| im-salmonella-01 | nontyphoidal-salmonella-enteritis, cryptosporidiosis | Fever and bloody diarrhea after a backyard poultry visit; who needs antibiotics; bacteremia risk | Mr. Obinna Achebe, 35 M, #5c3a21, short #141414 | planned |
+| im-toxic-adenoma-01 | toxic-adenoma, amiodarone-induced-thyrotoxicosis | Weight loss and palpitations with a single hot nodule; uptake scan; radioiodine or surgery | Mrs. Rosa Rinaldi, 61 F, #f1c27d, bun #6b4a2f | planned |
+| im-incidentaloma-01 | adrenal-adenoma, apparent-mineralocorticoid-excess | Adrenal mass found on CT for kidney stones; workup for hormone excess and cancer features | Mr. Stefan Ostrowski, 57 M, #ffdbac, short #9a9a9a | planned |
+| im-pemphigoid-01 | bullous-pemphigoid | Itchy tense blisters on the thighs of an older adult; biopsy with immunofluorescence; topical steroids | Mr. Albert Tremblay, 82 M, #ffdbac, short #e8e8e8 | planned |
+| im-glaucoma-01 | acute-angle-closure-glaucoma, age-related-macular-degeneration | Sudden painful red eye with halos and vomiting; mid-dilated pupil; lower pressure and laser iridotomy | Mrs. Yetunde Adeyemi-Clarke, 63 F, #8d5524, bun #555555 | planned |
+| im-vipoma-01 | vipoma | Weeks of large-volume watery diarrhea, low potassium and no stomach acid; VIP level; octreotide | Mr. Marko Vukovic, 52 M, #ffdbac, short #3b2a1a | planned |
 
 ## Surgery (surgery)
 
