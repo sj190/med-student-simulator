@@ -1,0 +1,611 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "neuro-dpn-01",
+  "status": "draft",
+  "title": "Painful diabetic neuropathy in a shoe repairer, with autonomic signs and a Charcot foot",
+  "rotation": "neuro",
+  "guideline": "ADA Standards of Care in Diabetes 2025 (sections 12 and 6); AAN practice guideline on painful diabetic polyneuropathy (2022)",
+  "topics": [
+    {
+      "topicId": "diabetic-neuropathy",
+      "name": "Distal symmetric diabetic polyneuropathy: stocking-glove pattern, small- vs large-fiber signs, screening, workup of mimics",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-neuropathy",
+      "name": "Painful diabetic neuropathy: gabapentinoids, SNRIs, TCAs, sodium channel blockers, capsaicin; avoid opioids and tramadol",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-neuropathy",
+      "name": "Gabapentinoid mechanism (alpha-2-delta subunit), nerve fiber types, polyol pathway and AGEs",
+      "level": "step1"
+    },
+    {
+      "topicId": "vitamin-b12-deficiency",
+      "name": "Check B12 in long-term metformin users with neuropathy",
+      "level": "step2"
+    },
+    {
+      "topicId": "diabetic-foot-infection",
+      "name": "Loss of protective sensation: foot inspection at every visit, podiatry, therapeutic footwear",
+      "level": "step2"
+    },
+    {
+      "topicId": "orthostatic-hypotension",
+      "name": "Neurogenic orthostatic hypotension from diabetic autonomic neuropathy; blunted heart rate rise; treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "charcot-arthropathy",
+      "name": "Acute Charcot foot vs cellulitis, osteomyelitis and gout; offloading in a total contact cast",
+      "level": "step2"
+    },
+    {
+      "topicId": "charcot-marie-tooth-disease",
+      "name": "CMT1A: PMP22 duplication, pes cavus, distal atrophy, uniform conduction slowing",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypoglycemia-in-diabetes",
+      "name": "Hypoglycemia unawareness: relax targets, CGM, strict avoidance of lows",
+      "level": "step2"
+    },
+    {
+      "topicId": "erectile-dysfunction",
+      "name": "Erectile dysfunction from diabetic autonomic and vascular disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "pde5-inhibitors",
+      "name": "PDE5 inhibitors and nitrates: both raise cGMP, severe hypotension",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Mohan Raghavan",
+    "age": 64,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Good morning. My feet burn all night, and in the day they feel like they belong to someone else.",
+    "afterEncounter": "I will check my feet every night, like you showed me. Thank you."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 64-year-old man is referred to the neurology clinic for 10 months of burning and prickling in both feet. It began in his toes and now reaches just above his ankles. It is worst at night, when even the bedsheet resting on his feet hurts. During the day his soles feel numb, \"like walking on folded cloth.\" For the past 2 months his fingertips have tingled too. He has run a shoe-repair shop for 35 years. Last month he worked a full day without noticing a tack that had come through the sole of his own shoe; he found it only when he saw blood on his sock. The wound healed in a week.",
+      "He feels unsteady when he walks to the bathroom in the dark and has to hold the wall when he closes his eyes to rinse his hair in the shower. He has no back pain, his legs do not get weaker when he walks, and the symptoms are the same on both sides.",
+      "He has had type 2 diabetes for 17 years. He takes metformin 1000 mg twice daily (for 17 years), insulin glargine 28 units at night, lisinopril, atorvastatin and aspirin. He had a heart attack with a coronary stent 4 years ago and keeps sublingual nitroglycerin, which he has not needed since. He has taken duloxetine 60 mg daily for depression for 2 years; his mood is good. His last hemoglobin A1c, a month ago, was 8.4%. He drinks one or two beers a month and has never had chemotherapy. No one in his family has had foot deformities or nerve disease."
+    ],
+    "exam": {
+      "general": "Well-appearing. Walks carefully, looking down at his feet.",
+      "cardio": "Regular rhythm, no murmurs. Dorsalis pedis and posterior tibial pulses easily felt on both sides. Capillary refill under 2 seconds in the toes.",
+      "neuro": "Strength full except mild weakness of toe extension on both sides. Pinprick and cold sensation reduced in both feet and lower legs up to about 10 cm below the knees, and in the fingertips. The 10-g monofilament is not felt at most sites tested on either sole. Vibration (128-Hz tuning fork) absent at both big toes and reduced at the ankles. Joint position sense reduced at both big toes. Lightly brushing the tops of his feet is painful. Ankle reflexes absent; knee and arm reflexes 2+. Romberg sign present. Cranial nerves normal.",
+      "skin": "Both feet dry with cracked heels. Thick callus under the right first metatarsal head. No ulcers. A small healed scar on the left sole.",
+      "msk": "Normal arches, no hammer toes, no foot deformity or warmth. No wasting of the lower legs."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 92,
+      "bp": "136/80",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 84
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "diabetic-neuropathy",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Lumbar spinal stenosis",
+          "why": "Stenosis causes leg pain and numbness brought on by standing and walking and relieved by sitting or bending forward, usually with back pain. It does not cause a symmetric, length-dependent loss in the feet that has reached the fingertips."
+        },
+        {
+          "text": "Peripheral artery disease",
+          "why": "Arterial disease causes calf cramping with walking that eases with rest, and pain at rest only when severe. His foot pulses are strong and his capillary refill is normal, and arterial disease does not remove reflexes or vibration sense."
+        },
+        {
+          "text": "Diabetic distal symmetric polyneuropathy",
+          "correct": true,
+          "why": "The longest nerve fibers fail first, so symptoms start in the toes, climb the legs and reach the fingertips once the leg symptoms are at about knee level: a stocking-glove pattern. He has small-fiber symptoms (burning, pain from light touch, lost pinprick and cold) and large-fiber signs (lost vibration and position sense, absent ankle reflexes, Romberg sign). Seventeen years of diabetes with an A1c of 8.4% is the most common cause in the US. High glucose injures nerves in two main ways: aldose reductase turns excess glucose into sorbitol, which draws water into Schwann cells and depletes their defenses against oxidative stress, and glucose binds proteins to form advanced glycation end products that thicken the small vessels feeding the nerves."
+        },
+        {
+          "text": "Bilateral tarsal tunnel syndrome",
+          "why": "Compression of the tibial nerve behind the inner ankle causes burning on the sole only, sparing the top of the foot and the leg, often with a positive tap sign at the ankle. It would not explain numb fingertips or absent ankle reflexes."
+        },
+        {
+          "text": "Diabetic lumbosacral radiculoplexus neuropathy",
+          "why": "Also called diabetic amyotrophy: sudden, severe pain in one hip or thigh followed by weakness and wasting of the thigh muscles, often with weight loss. It is asymmetric and proximal; his problem is symmetric, distal and slowly progressive."
+        }
+      ],
+      "keyPoint": "Diabetic polyneuropathy is length-dependent and symmetric (stocking-glove). Small fibers: burning, allodynia, lost pinprick and temperature. Large fibers: lost vibration and position sense, absent ankle reflexes, Romberg sign.",
+      "reveal": {
+        "text": [
+          "The neurologist agrees with your diagnosis but reminds you that diabetes is common enough to be blamed for neuropathies it did not cause. She asks what else you would look for before settling on it."
+        ]
+      }
+    },
+    {
+      "id": "q2-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "diabetic-neuropathy",
+      "ask": "In addition to the recent hemoglobin A1c, which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Nerve conduction studies of both legs with needle electromyography",
+          "why": "Electrodiagnostic testing is not needed when the picture is typical: symmetric, distal, sensory-predominant and slowly progressive in someone with long-standing diabetes. It is used when the neuropathy is asymmetric, motor-predominant, rapidly progressive or starts in the arms."
+        },
+        {
+          "text": "MRI of the lumbar spine without contrast to look for root compression",
+          "why": "He has no back pain, no symptoms with walking and no single-root pattern. Spine imaging does not explain a length-dependent loss in both feet and both hands."
+        },
+        {
+          "text": "Sural nerve biopsy with staining for amyloid and vasculitis",
+          "why": "Nerve biopsy is invasive and reserved for suspected vasculitis, amyloid or other unusual causes when less invasive tests point that way. Nothing here suggests them."
+        },
+        {
+          "text": "Skin punch biopsy from the lower leg for nerve fiber density",
+          "why": "Skin biopsy confirms a pure small-fiber neuropathy when the exam and nerve studies are normal. He already has clear small- and large-fiber findings on exam."
+        },
+        {
+          "text": "Serum B12, TSH and protein electrophoresis",
+          "correct": true,
+          "why": "A short blood screen looks for treatable causes that look the same: vitamin B12 deficiency (more likely after years of metformin, which reduces B12 absorption), hypothyroidism and a monoclonal protein (paraprotein-related neuropathy, amyloid, myeloma). Immunofixation is added to the electrophoresis because it finds small monoclonal proteins, and kidney function is checked as well. A low-normal B12 (about 200-400 pg/mL) needs a methylmalonic acid level. Add HIV and syphilis testing if there are risk factors, and ask about alcohol and chemotherapy."
+        }
+      ],
+      "keyPoint": "Typical diabetic polyneuropathy needs no nerve study. Screen for mimics with B12 (especially on metformin), TSH, serum protein electrophoresis with immunofixation and kidney function; nerve studies only if the picture is atypical.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 3",
+        "text": [
+          "The results are back. Immunofixation shows no monoclonal protein. The neurologist confirms diabetic polyneuropathy and sends a letter to his primary care doctor asking to intensify his glucose control (better control slows progression, though the effect is smaller in type 2 than in type 1 diabetes).",
+          "Mr. Raghavan rates his pain 7 out of 10 and is sleeping 4 hours a night. He asks for something stronger for the pain."
+        ],
+        "labs": [
+          {
+            "title": "Neuropathy screen",
+            "values": {
+              "b12": 512,
+              "tsh": 2.1,
+              "spep": "Normal pattern, no monoclonal spike",
+              "a1c": 8.4
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.5,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 18,
+              "cr": 1.1,
+              "egfr": 75,
+              "glu": 182
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.9,
+              "hgb": 13.9,
+              "mcv": 88,
+              "plt": 241
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "uacr": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-pain-drug",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "diabetic-neuropathy",
+      "ask": "He has taken duloxetine 60 mg daily for depression for 2 years, so his neuropathic pain began during a full trial of the drug; it has dulled the burning only partly. When his dose was once raised to 90 mg, nausea and drenching sweats made him go back to 60 mg. Which of the following is the most appropriate next step in managing his neuropathic pain?",
+      "options": [
+        {
+          "text": "Raise duloxetine to 120 mg once daily",
+          "why": "For painful diabetic neuropathy, 120 mg relieves pain no better than 60 mg and causes more nausea, sweating and sleep trouble. He has had a full trial of the effective dose and could not tolerate even a smaller increase."
+        },
+        {
+          "text": "Add amitriptyline at bedtime",
+          "why": "Tricyclics help neuropathic pain but are poorly suited to him: he is in his 60s with coronary disease (TCAs slow conduction and can cause arrhythmias), they cause anticholinergic effects, sedation and orthostatic drops, and adding one to duloxetine raises the risk of serotonin toxicity."
+        },
+        {
+          "text": "Add tramadol as needed for flares",
+          "why": "Tramadol and tapentadol are not recommended for diabetic neuropathy because of dependence and other harms. Tramadol also blocks serotonin reuptake, so with duloxetine it can cause serotonin syndrome, and it lowers the seizure threshold.",
+          "harmful": true
+        },
+        {
+          "text": "Add pregabalin twice daily",
+          "correct": true,
+          "why": "First-line drugs for painful diabetic neuropathy are gabapentinoids (pregabalin, gabapentin), SNRIs (duloxetine, venlafaxine), tricyclics and sodium channel blockers. When one class gives only partial relief at a full dose, adding a drug from another class works better than pushing the dose. Start low to limit dizziness and sleepiness; watch for leg swelling and weight gain, and lower the dose if kidney function falls. A capsaicin 8% patch is another option, especially when pills are poorly tolerated."
+        },
+        {
+          "text": "Switch duloxetine to long-acting oxycodone",
+          "why": "Opioids are not recommended for neuropathic pain from diabetes: benefit is small and the risks (dependence, overdose, falls, constipation) are large. Stopping duloxetine abruptly would also cause withdrawal symptoms and risk a return of his depression.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Painful diabetic neuropathy: start a gabapentinoid, an SNRI, a tricyclic or a sodium channel blocker; if one gives partial relief, add another class. Avoid opioids, tramadol and tapentadol; avoid tricyclics in older or cardiac patients.",
+      "reveal": {
+        "text": [
+          "Pregabalin is started at 75 mg twice a day. His kidney function is good enough that no dose adjustment is needed. He asks how a drug that was first used for seizures can help his feet."
+        ]
+      }
+    },
+    {
+      "id": "q4-pregabalin-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "diabetic-neuropathy",
+      "ask": "Which of the following best describes how pregabalin reduces his pain?",
+      "options": [
+        {
+          "text": "Binds the alpha-2-delta subunit of calcium channels",
+          "correct": true,
+          "why": "Pregabalin and gabapentin bind the alpha-2-delta subunit of presynaptic voltage-gated calcium channels in the dorsal horn. Less calcium enters the nerve ending, so less glutamate, substance P and CGRP are released, and overexcited pain pathways quiet down. Despite their names, they do not act on GABA receptors."
+        },
+        {
+          "text": "Activates GABA-A receptors to open chloride channels",
+          "why": "That describes benzodiazepines and barbiturates (which make GABA-A receptors open more often or longer). Pregabalin is built to resemble GABA but does not bind GABA receptors."
+        },
+        {
+          "text": "Blocks reuptake of serotonin and norepinephrine",
+          "why": "That is how duloxetine works. More serotonin and norepinephrine in the descending pathways from the brainstem damps pain signals entering the spinal cord."
+        },
+        {
+          "text": "Blocks voltage-gated sodium channels in the inactive state",
+          "why": "That is the mechanism of carbamazepine, oxcarbazepine, lamotrigine and lidocaine. Sodium channel blockers are another first-line class for neuropathic pain, but not pregabalin's mechanism."
+        },
+        {
+          "text": "Depletes substance P from nociceptor endings",
+          "why": "That is capsaicin: it activates TRPV1 channels on pain fibers, which at first burns and then leaves the endings unable to fire and depleted of substance P. A high-strength (8%) patch is approved for painful diabetic neuropathy of the feet."
+        }
+      ],
+      "keyPoint": "Gabapentin and pregabalin bind the alpha-2-delta subunit of presynaptic voltage-gated calcium channels and reduce release of excitatory transmitters; they do not act on GABA receptors.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Week 8",
+        "text": [
+          "Pregabalin is now 150 mg twice a day. His pain is down to 3 out of 10 and he sleeps through most nights. His primary care doctor added a weekly GLP-1 receptor agonist, and his A1c is now 7.6%.",
+          "He asks what he should do to protect his feet. He stands at his workbench in old leather slippers and trims his own calluses with a shoe knife."
+        ],
+        "labs": [
+          {
+            "title": "Glucose control",
+            "values": {
+              "a1c": 7.6
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 94,
+          "bp": "134/80",
+          "weight": 82
+        }
+      }
+    },
+    {
+      "id": "q5-foot-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "diabetic-foot-infection",
+      "ask": "Which of the following is the most appropriate foot-care plan for him?",
+      "options": [
+        {
+          "text": "A yearly foot exam only, since his foot pulses are normal",
+          "why": "Normal pulses mean he has no arterial disease, but his main risk is neuropathy, not ischemia. A yearly comprehensive exam is the minimum for every person with diabetes; once protective sensation is lost, his feet should be looked at every visit and he needs specialist foot care."
+        },
+        {
+          "text": "Foot checks every visit, podiatry and therapeutic shoes",
+          "correct": true,
+          "why": "He has lost protective sensation (monofilament not felt) and has a callus and a past injury he did not feel, so his risk of ulcer and amputation is high. Guidelines advise inspecting his feet at every visit, referral to a foot care specialist (podiatry) for ongoing care including callus removal, and therapeutic footwear with cushioned insoles. He should check his feet daily (with a mirror if needed), never walk barefoot, check bath water with a thermometer or elbow, and moisturize dry skin but not between the toes."
+        },
+        {
+          "text": "Soak his feet in hot water nightly to soften calluses",
+          "why": "Without feeling in his feet he cannot judge the water temperature and can burn himself. Long soaks also soften and crack the skin, letting bacteria in.",
+          "harmful": true
+        },
+        {
+          "text": "Urea cream for the heels and a recheck at his yearly visit",
+          "why": "Moisturizing cream for dry, cracked heels is a sensible part of his care, but on its own it misses his main risks. With loss of protective sensation, a callus and an injury he did not feel, he needs a foot check at every visit, podiatry and protective footwear, not a wait of a year."
+        },
+        {
+          "text": "Nerve conduction studies each year to track progression",
+          "why": "Nerve studies do not change foot-care decisions. Risk is judged clinically, with the monofilament and the foot exam, at every visit."
+        }
+      ],
+      "keyPoint": "Screen for neuropathy at type 2 diagnosis, 5 years after type 1 diagnosis, then yearly: a 10-g monofilament plus pinprick, temperature, vibration or ankle reflexes. With loss of protective sensation, inspect the feet every visit and refer to podiatry for care and therapeutic footwear.",
+      "reveal": {
+        "time": "5 months later",
+        "at": "Month 7",
+        "text": [
+          "He wears his new protective shoes at work and a podiatrist pares his callus every 2 months. A physical therapist started balance exercises and suggested a cane for walking at night.",
+          "Today he says that for 6 weeks he has felt faint and his vision dims when he stands up from his workbench or gets out of bed, worst in the morning and after meals. Last week he had to sit back down to avoid falling. He has no chest pain or palpitations, drinks plenty of fluid and has had no vomiting or diarrhea. He also mentions that he has had trouble getting and keeping an erection for about a year.",
+          "Lying down for 5 minutes, his blood pressure is 142/84 mm Hg with a pulse of 94/min. After 3 minutes standing it is 108/70 mm Hg with a pulse of 98/min, and he feels lightheaded."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "138/82"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.4,
+              "cl": 102,
+              "hco3": 26,
+              "bun": 16,
+              "cr": 1.1,
+              "glu": 146
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 13.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus rhythm, rate 96. Normal intervals. Q waves in leads II, III and aVF, unchanged from 4 years ago. No new ST or T changes."
+          }
+        ],
+        "findings": [
+          "cane"
+        ]
+      }
+    },
+    {
+      "id": "q6-orthostatic",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "orthostatic-hypotension",
+      "ask": "Which of the following best explains his lightheadedness on standing?",
+      "options": [
+        {
+          "text": "Volume depletion from glucose in the urine",
+          "why": "When the body is low on volume, the reflexes still work, so the heart rate climbs sharply on standing (often by 20-30 beats). His pulse rose by 4, his glucose is better controlled, and his BUN, creatinine and hemoglobin are steady."
+        },
+        {
+          "text": "Dizziness as an adverse effect of pregabalin",
+          "why": "Pregabalin commonly causes dizziness and sleepiness, but it does not produce a measured 34 mm Hg fall in blood pressure on standing with almost no rise in heart rate."
+        },
+        {
+          "text": "Cardiovascular autonomic neuropathy",
+          "correct": true,
+          "why": "His systolic pressure fell by 34 mm Hg within 3 minutes (orthostatic hypotension is a fall of 20 systolic or 10 diastolic or more), while his heart rate rose by only 4. A heart rate rise of under half the systolic fall (here 4 / 34, about 0.1) means the baroreflex is not working: damaged sympathetic nerves cannot tighten the blood vessels or speed the heart. A fast resting pulse (vagal damage) and erectile dysfunction point to the same autonomic neuropathy."
+        },
+        {
+          "text": "Vasodilation from long-term lisinopril",
+          "why": "Drugs that lower blood pressure can cause orthostatic drops, but the reflexes stay intact, so the heart rate rises normally. He has taken the same dose for years without symptoms."
+        },
+        {
+          "text": "Primary adrenal insufficiency",
+          "why": "Adrenal failure causes orthostatic hypotension with a rising pulse, fatigue, weight loss, darkened skin, a low sodium and a high potassium. His electrolytes are normal."
+        }
+      ],
+      "keyPoint": "Orthostatic hypotension with little heart rate rise (under 0.5 beats per mm Hg of systolic fall) is neurogenic. In diabetes it signals cardiovascular autonomic neuropathy, which travels with resting tachycardia, gastroparesis, erectile and bladder dysfunction and hypoglycemia unawareness.",
+      "reveal": {
+        "text": [
+          "The plan starts without new drugs: stand up in stages, sit on the bed edge before rising, drink about 2 liters a day with a modest amount of extra salt (kept small because of his albuminuria and higher pressures lying down), eat smaller meals, raise the head of the bed, and wear waist-high compression stockings or an abdominal binder. His lisinopril is moved to bedtime because his pressure is higher lying down and he still needs it for his kidneys. If symptoms persist, midodrine (an alpha-1 agonist) or droxidopa (a norepinephrine precursor) can be added; fludrocortisone is a second choice because of low potassium and swelling. If he later develops early fullness, nausea or vomiting of old food, gastroparesis would be confirmed with a gastric emptying study, but only after his GLP-1 receptor agonist has been held, since that drug slows gastric emptying itself and should be avoided if gastroparesis is confirmed.",
+          "Three months later he returns because his right foot has been swollen and warm for 10 days. Two weeks ago he twisted it stepping off a curb but kept working because it barely hurt. He has no fever or chills. His lightheaded spells have nearly stopped.",
+          "The right midfoot is swollen and red, with the arch beginning to flatten. A skin thermometer reads 4 C warmer than the same spot on the left foot. The redness fades when the leg is raised for a minute. The skin is intact, with no ulcer, blister or drainage, and pulses are strong. The calf is soft and not tender."
+        ],
+        "time": "3 months later",
+        "at": "Month 10",
+        "vitals": {
+          "temp": 36.8,
+          "hr": 92,
+          "bp": "132/78"
+        },
+        "exam": {
+          "skin": "Right midfoot red and warm, skin intact; no ulcer, blister or drainage. Left foot dry, unchanged.",
+          "msk": "Right midfoot swollen with early flattening of the arch. Moving the foot causes only a mild ache.",
+          "cardio": "Dorsalis pedis and posterior tibial pulses strong on both sides. Right calf soft and not tender."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 7.4,
+              "hgb": 13.6,
+              "plt": 252
+            }
+          },
+          {
+            "title": "Inflammatory markers",
+            "values": {
+              "esr": 24,
+              "crp": 1.3
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-extremity",
+            "name": "X-ray, right foot (weight-bearing)",
+            "result": "Fragmentation and slight dorsal displacement at the second and third tarsometatarsal joints with small bone fragments and soft tissue swelling. No soft tissue gas, no foreign body, no periosteal reaction. Bone density otherwise normal."
+          }
+        ],
+        "findings": [
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-charcot",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "charcot-arthropathy",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous vancomycin and piperacillin-tazobactam",
+          "why": "Infection of the diabetic foot almost always enters through a break in the skin. His skin is intact, he has no fever, his white count is normal and the redness fades with elevation. Antibiotics would not help and would delay the treatment that protects the foot."
+        },
+        {
+          "text": "Offload the foot in a total contact cast",
+          "correct": true,
+          "why": "A warm, red, swollen foot with intact skin in someone with neuropathy is acute Charcot neuroarthropathy until proven otherwise; his X-ray already shows fragmentation at the midfoot. Without pain to protect them, the bones and joints keep breaking down with every step, and more blood flow from autonomic damage softens the bone. Immediate offloading in a total contact cast (changed weekly, with a walker or knee scooter) stops the collapse into a rocker-bottom foot. Casting continues until the temperature difference between feet stays under 2 C and the X-ray shows healing; if the X-ray had been normal, an MRI would show the early marrow edema."
+        },
+        {
+          "text": "Colchicine and an anti-inflammatory drug for gout",
+          "why": "Gout is very painful and usually strikes the big toe, ankle or knee; it does not fragment the midfoot joints. An NSAID would also be a poor choice with his albuminuria, lisinopril and coronary disease."
+        },
+        {
+          "text": "Bone biopsy of the midfoot for culture",
+          "why": "Bone biopsy is for suspected osteomyelitis, which in diabetes nearly always starts under an ulcer (a probe that reaches bone makes it likely). With intact skin, a biopsy is not needed and creates a wound in a foot that cannot feel it."
+        },
+        {
+          "text": "An ankle brace and a daily walking program",
+          "why": "Walking on an acute Charcot foot keeps fracturing the softened bones and leads to collapse, deformity, ulcers over the bony prominences and amputation. A brace that allows full weight-bearing does not protect the midfoot.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Warm, red, swollen foot with intact skin and neuropathy = acute Charcot foot until proven otherwise. Offload right away in a total contact cast; get an X-ray, and an MRI if the X-ray is normal. Infection usually needs a wound to get in.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Month 10",
+        "text": [
+          "A total contact cast is applied to his right leg and he is fitted with a knee scooter and a walker so he can keep weight off the foot safely despite his poor balance. His nephew will run the shop's counter for now.",
+          "The plan: a new cast every week with skin and temperature checks, and a repeat X-ray in 4 to 6 weeks. When the warmth has settled and the bones have healed, usually after about 3 months, he will move to a removable walking boot shaped to his leg, then to custom-molded shoes for life, with podiatry visits every few months. He keeps checking both feet every night."
+        ],
+        "findings": [
+          "leg-cast-right",
+          "cane"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Raghavan to Dr. Liu: a 64-year-old shoe repairer with 17 years of type 2 diabetes and a length-dependent painful neuropathy, the normal screen for mimics, pregabalin added to his duloxetine, foot protection after loss of protective sensation, neurogenic orthostatic hypotension, and an acute Charcot foot treated with a total contact cast.",
+    "questions": [
+      {
+        "id": "p1-cmt",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "charcot-marie-tooth-disease",
+        "lead": "Not every neuropathy with foot problems comes from diabetes.",
+        "ask": "A 23-year-old man has tripped often and sprained his ankles since his teens, and he cannot find boots that fit his high arches. His father has the same feet. He has high arches, curled toes, thin lower legs with normal thighs, weak ankle dorsiflexion on both sides with a high-stepping gait, absent ankle reflexes and mildly reduced vibration at the toes. He has no pain. Nerve conduction velocities are slowed to about 20 m/s, evenly in every nerve tested, with no conduction block. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Deletion of the PMP22 gene",
+            "why": "Losing one copy of PMP22 causes hereditary neuropathy with liability to pressure palsies: repeated, painless episodes of a single nerve failing (foot drop after crossing the legs, wrist drop after leaning on the arm), not a steadily progressive neuropathy from childhood."
+          },
+          {
+            "text": "Duplication of the PMP22 gene",
+            "correct": true,
+            "why": "This is Charcot-Marie-Tooth disease type 1A, the most common inherited neuropathy. An extra copy of the gene for peripheral myelin protein 22 (chromosome 17) disrupts Schwann cell myelin, causing demyelination with uniform slowing in all nerves. It is autosomal dominant: high arches, hammer toes, wasting of the lower legs ('inverted champagne bottle'), foot drop and areflexia, with mild sensory loss and little pain. Mutations in myelin protein zero (MPZ) cause CMT1B. Care is supportive: ankle-foot orthoses, physical therapy and foot surgery for deformity. Vincristine should be avoided."
+          },
+          {
+            "text": "GAA repeat expansion in the frataxin gene",
+            "why": "Friedreich ataxia can also cause high arches and absent reflexes, but it is autosomal recessive and brings progressive limb and gait ataxia, slurred speech, upgoing toes, hypertrophic cardiomyopathy and diabetes. Its neuropathy is sensory and axonal, with near-normal motor conduction velocities."
+          },
+          {
+            "text": "Autoimmune attack on peripheral myelin",
+            "why": "Chronic inflammatory demyelinating polyneuropathy is acquired, causes weakness of both proximal and distal muscles over more than 8 weeks, and shows patchy slowing with conduction block and a high CSF protein. It responds to IVIG, steroids or plasma exchange. Uniform slowing, foot deformity and an affected parent point to an inherited cause."
+          },
+          {
+            "text": "Deletion in the dystrophin gene",
+            "why": "Dystrophin defects cause a muscle disease (Duchenne or Becker) with proximal weakness, a high CK and no sensory loss or nerve slowing. They are X-linked, so they are not passed from father to son."
+          }
+        ],
+        "keyPoint": "Charcot-Marie-Tooth 1A: autosomal dominant PMP22 duplication; pes cavus, hammer toes, distal leg wasting, foot drop and areflexia with mild sensory loss; uniformly slowed conduction. PMP22 deletion causes pressure palsies."
+      },
+      {
+        "id": "p2-hypoglycemia-unawareness",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "hypoglycemia-in-diabetes",
+        "lead": "Autonomic neuropathy can also hide low blood sugars.",
+        "ask": "Suppose that a year from now his A1c is 6.3% and twice in one month his wife finds him sweating and confused, with meter readings of 46 and 52 mg/dL; he needed her help to drink juice. He felt no shakiness or pounding heart beforehand. He takes insulin glargine 28 units nightly, metformin and the GLP-1 receptor agonist. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Raise his glargine dose to bring his fasting glucose lower",
+            "why": "More basal insulin would make the lows more frequent and deeper. His A1c of 6.3% is already below the target for him."
+          },
+          {
+            "text": "Start propranolol to slow his fast resting pulse",
+            "why": "Nonselective beta-blockers blunt the remaining adrenergic warning signs of hypoglycemia and slow recovery from it.",
+            "harmful": true
+          },
+          {
+            "text": "Add glipizide so that he can use less glargine",
+            "why": "Sulfonylureas cause hypoglycemia themselves, especially in older adults and with reduced kidney function."
+          },
+          {
+            "text": "Lower his glargine and add a glucose monitor with alarms",
+            "correct": true,
+            "why": "He has hypoglycemia unawareness: autonomic neuropathy and repeated lows lower the glucose level at which warning symptoms appear, so confusion comes before any warning. Needing someone else's help makes these severe (level 3) events. Lowering the insulin dose and loosening his glucose target, so that he has no lows at all for several weeks, can partly restore his warning symptoms. A continuous glucose monitor with low-glucose alerts warns him in time, and he should have glucagon at home and check his glucose before driving."
+          },
+          {
+            "text": "Keep the same doses and check his glucose before he drives",
+            "why": "Checking before driving is sensible, but leaving the doses unchanged after two severe lows accepts a high risk of seizures, falls, arrhythmias and death."
+          }
+        ],
+        "keyPoint": "Hypoglycemia unawareness or a severe (level 3) low: reduce insulin, raise the glucose target to avoid all hypoglycemia for several weeks, use a continuous glucose monitor with alerts and prescribe glucagon."
+      },
+      {
+        "id": "p3-pde5-nitrate",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "pde5-inhibitors",
+        "lead": "Last one. He also told you about his erectile dysfunction.",
+        "ask": "He asks his primary care doctor for sildenafil. He still carries sublingual nitroglycerin from his heart attack, though he has not used it in years. Which of the following best explains why the two drugs must not be taken close together?",
+        "options": [
+          {
+            "text": "Both raise cGMP in vascular smooth muscle",
+            "correct": true,
+            "why": "Nitroglycerin releases nitric oxide, which activates guanylyl cyclase and raises cGMP. Sildenafil blocks phosphodiesterase 5, the enzyme that breaks cGMP down. Together they relax vascular smooth muscle far more than either alone and can drop the blood pressure dangerously, which can cause a heart attack or stroke. Nitrates are not given within 24 hours of sildenafil or 48 hours of tadalafil. His erectile dysfunction is likely from both autonomic neuropathy and vascular disease. Even without nitrates, a PDE5 inhibitor can worsen his neurogenic orthostatic hypotension, so it is started at a low dose with care."
+          },
+          {
+            "text": "Sildenafil inhibits CYP3A4, raising nitroglycerin levels",
+            "why": "Sildenafil is broken down by CYP3A4 rather than strongly inhibiting it, and nitroglycerin is cleared mainly by other enzymes. The danger is a shared effect on cGMP, not a change in drug levels."
+          },
+          {
+            "text": "Both block alpha-1 receptors on arteries and veins",
+            "why": "Neither drug blocks alpha-1 receptors. Alpha-blockers such as tamsulosin can add to the blood pressure drop with sildenafil, which is why they are combined with caution, but that is a separate interaction."
+          },
+          {
+            "text": "Both inhibit phosphodiesterase 3 in heart muscle",
+            "why": "Phosphodiesterase 3 inhibitors such as milrinone raise cAMP in heart muscle and are used in heart failure. Sildenafil acts on phosphodiesterase 5 (and a little on phosphodiesterase 6 in the retina, causing a blue tint to vision)."
+          },
+          {
+            "text": "Sildenafil blocks guanylyl cyclase, so nitroglycerin fails",
+            "why": "Sildenafil does the opposite of making nitroglycerin fail: by slowing cGMP breakdown it strengthens the effect of the nitric oxide that nitroglycerin releases."
+          }
+        ],
+        "keyPoint": "Nitrates raise cGMP (via nitric oxide and guanylyl cyclase); PDE5 inhibitors slow its breakdown. Together they cause dangerous hypotension: no nitrates within 24 h of sildenafil or 48 h of tadalafil."
+      }
+    ]
+  }
+}
