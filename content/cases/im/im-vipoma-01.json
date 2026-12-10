@@ -1,0 +1,684 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-vipoma-01",
+  "status": "draft",
+  "title": "VIPoma with MEN1: weeks of high-volume watery diarrhea",
+  "rotation": "im",
+  "guideline": "NCCN Guidelines: Neuroendocrine and Adrenal Tumors (2025); AGA guideline on laboratory evaluation of chronic watery diarrhea (2019); Endocrine Society clinical practice guidelines for MEN1 (2012)",
+  "topics": [
+    {
+      "topicId": "vipoma",
+      "name": "VIPoma (WDHA): secretory diarrhea over 3 L/day that persists when fasting, hypokalemia, hypochlorhydria, hyperglycemia, hypercalcemia, flushing",
+      "level": "step2"
+    },
+    {
+      "topicId": "vipoma",
+      "name": "Chronic diarrhea work-up: stool osmotic gap = 290 - 2(Na + K); under 50 secretory, over 100 osmotic; fasting trial",
+      "level": "step2"
+    },
+    {
+      "topicId": "vipoma",
+      "name": "Diagnosis (fasting VIP, CT, Ga-68 DOTATATE PET) and treatment (fluids, potassium, octreotide or lanreotide, resection)",
+      "level": "step2"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "Normal anion gap metabolic acidosis from stool bicarbonate loss; urine anion gap; Winter formula",
+      "level": "step1"
+    },
+    {
+      "topicId": "hypokalemia",
+      "name": "Severe hypokalemia from stool potassium loss",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-endocrine-neoplasia-type-1",
+      "name": "MEN1: parathyroid, pancreatic neuroendocrine and pituitary tumors; screening with calcium/PTH, prolactin, IGF-1 and genetic testing",
+      "level": "step2"
+    },
+    {
+      "topicId": "gastrinoma",
+      "name": "Gastrinoma, carcinoid, microscopic colitis and laxatives as secretory-diarrhea lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "carcinoid-syndrome",
+      "name": "Carcinoid syndrome: flushing and diarrhea; 24-hour urine 5-HIAA",
+      "level": "step2"
+    },
+    {
+      "topicId": "gastrointestinal-hormones",
+      "name": "VIP and cholera toxin: Gs, cAMP and CFTR chloride secretion",
+      "level": "step1"
+    },
+    {
+      "topicId": "biliary-colic",
+      "name": "Somatostatin analogs cause gallstones by blocking CCK release and gallbladder emptying",
+      "level": "step1"
+    },
+    {
+      "topicId": "glucagonoma",
+      "name": "Islet cell types; glucagonoma (alpha cells) vs somatostatinoma (delta cells)",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Marko Vukovic",
+    "age": 52,
+    "sex": "M",
+    "weightKg": 74,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#3b2a1a"
+      }
+    },
+    "greeting": "I operate a tower crane. Forty meters up, and for two months I can't stay in the cab an hour without running for a toilet. Today my legs nearly gave out on the stairs.",
+    "afterEncounter": "The diarrhea is finally slowing down. I never thought I'd be glad to sit still for an hour."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 52-year-old man who operates a tower crane on high-rise building sites comes to the emergency department with his wife because of weakness and muscle cramps. For 8 weeks he has had watery diarrhea that started gradually and is now 10-12 large, watery, pale brown stools a day, including several at night. There is no blood, no oily film and little odor. He has had no fever, vomiting or abdominal pain beyond mild cramping. Over the last month he has noticed spells of warmth and redness of the face and neck that last several minutes.",
+      "He has been off work for 3 weeks because climbing down from the cab takes too long. He tried living on broth and toast for several days, and the diarrhea did not change. Over-the-counter loperamide did not help. He has lost 9 kg. He has not traveled, taken antibiotics or started any new medicine, and takes no regular medicines, laxatives or supplements. He drinks 2-3 beers on weekends and does not smoke.",
+      "The emergency team has placed an IV line and a cardiac monitor, which shows occasional premature ventricular beats. The first results are back."
+    ],
+    "exam": {
+      "general": "Thin, tired man who looks dry. Answers clearly.",
+      "heent": "Dry mucous membranes. Thyroid normal in size with no nodules. No neck lymph nodes.",
+      "cardio": "Tachycardic, regular apart from occasional extra beats. Capillary refill 3 seconds. Pulse rises from 106 to 128/min on standing, with lightheadedness.",
+      "pulm": "Clear to auscultation. No wheezing.",
+      "abdomen": "Soft and mildly distended, with active bowel sounds. Mild diffuse tenderness, no guarding or masses. No enlarged liver felt.",
+      "skin": "During the interview his face and neck turn red for about 5 minutes, then fade. No rash.",
+      "neuro": "Alert and oriented. Hip and shoulder strength 4/5 on both sides. Reflexes reduced but present."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 112,
+      "bp": "94/58",
+      "rr": 20,
+      "spo2": 98,
+      "weight": 74
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 136,
+          "k": 2.3,
+          "cl": 114,
+          "hco3": 14,
+          "bun": 34,
+          "cr": 1.7,
+          "glu": 168,
+          "ca": 10.9
+        },
+        "calc": ["ag"]
+      },
+      {
+        "title": "Arterial blood gas (room air)",
+        "values": {
+          "abg-ph": 7.29,
+          "abg-pco2": 30,
+          "abg-po2": 92,
+          "abg-hco3": 14,
+          "abg-sao2": 97
+        }
+      },
+      {
+        "title": "Other chemistry",
+        "values": {
+          "mg": 1.4,
+          "alb": 4.1
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 9.6,
+          "hgb": 16.2,
+          "hct": 48,
+          "plt": 296
+        }
+      },
+      {
+        "title": "Urine electrolytes",
+        "values": {
+          "u-na": 28,
+          "u-k": 12,
+          "u-cl": 75,
+          "u-cr": 140
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus tachycardia, rate 110, with occasional premature ventricular complexes. Flattened T waves with prominent U waves in the precordial leads. QU interval prolonged. No ST changes."
+      }
+    ],
+    "findings": ["thin-wasted", "dry-mucosa", "flushing", "iv-line", "ecg-leads"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-acid-base",
+      "kind": "diagnosis",
+      "level": "step1",
+      "topicId": "acid-base-disorders",
+      "ask": "Which of the following best explains his acid-base disorder?",
+      "options": [
+        {
+          "text": "Distal (type 1) renal tubular acidosis",
+          "why": "Distal RTA also gives a normal-gap acidosis with low potassium, but the kidney cannot excrete acid as ammonium, so the urine anion gap is positive. His urine anion gap is 28 + 12 - 75 = -35, which shows the kidneys are excreting plenty of ammonium: they are responding correctly to an acid load from somewhere else."
+        },
+        {
+          "text": "Loss of bicarbonate-rich fluid in the stool",
+          "correct": true,
+          "why": "His anion gap is 136 - (114 + 14) = 8, so this is a normal-gap (hyperchloremic) metabolic acidosis. Small-bowel and colonic fluid is rich in bicarbonate, and liters of watery stool a day carry it away. The negative urine anion gap confirms the kidneys are excreting acid normally, which points to a gut source. His arterial pCO2 of 30 fits the expected compensation (Winter formula: 1.5 x 14 + 8 = 29, plus or minus 2); use an arterial value for this, since venous pCO2 runs about 4-6 mmHg higher. While the cause is sorted out, replace potassium in saline without dextrose (dextrose triggers insulin release, which pushes potassium into cells and lowers it further) and replace magnesium as well, because low magnesium keeps the kidney wasting potassium."
+        },
+        {
+          "text": "Lactic acidosis from low blood pressure",
+          "why": "Lactate is an unmeasured anion and would open the anion gap. His gap is 8, which is normal."
+        },
+        {
+          "text": "Primary respiratory alkalosis with renal compensation",
+          "why": "His pCO2 and bicarbonate are both low, but the pH of 7.29 is acidemic. The primary problem is the metabolic acidosis; the low pCO2 is the expected respiratory response."
+        },
+        {
+          "text": "Starvation ketoacidosis from poor intake",
+          "why": "Ketoacids are unmeasured anions that open the anion gap, and fasting alone rarely drops bicarbonate below 18. His gap is normal and his bicarbonate is 14."
+        }
+      ],
+      "keyPoint": "Diarrhea causes a normal anion gap metabolic acidosis with a negative urine anion gap (kidneys excreting ammonium). A positive urine anion gap points to renal tubular acidosis instead.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 4",
+        "text": [
+          "Two liters of 0.9% saline with potassium chloride have run in through peripheral IV lines at 10 mEq of potassium per hour, plus oral potassium chloride and 2 g of IV magnesium sulfate. He has filled a collection container in the toilet with 750 mL of watery stool since arrival.",
+          "Repeat potassium is 2.7 mEq/L. Stool studies sent on arrival are back, including stool sodium and potassium."
+        ],
+        "vitals": {
+          "hr": 100,
+          "bp": "106/64",
+          "rr": 18
+        },
+        "labs": [
+          {
+            "title": "Repeat potassium",
+            "values": {
+              "k": 2.7
+            }
+          },
+          {
+            "title": "Stool studies",
+            "values": {
+              "stool-na": 106,
+              "stool-k": 38,
+              "cdiff": "Negative",
+              "gipcr": "Not detected",
+              "stool-op": "None seen",
+              "fecal-calprotectin": 26
+            }
+          }
+        ],
+        "findings": ["thin-wasted", "dry-mucosa", "iv-bag", "ecg-leads"]
+      }
+    },
+    {
+      "id": "q2-diarrhea-type",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "vipoma",
+      "ask": "Which of the following best describes the type of his diarrhea?",
+      "options": [
+        {
+          "text": "Osmotic diarrhea from a poorly absorbed solute",
+          "why": "Osmotic diarrhea (lactose, magnesium, sorbitol, polyethylene glycol) has a stool osmotic gap over 100 because an unmeasured solute holds water in the gut, and it stops when the patient fasts. His gap is about 2, and eating less did not change his stool."
+        },
+        {
+          "text": "Inflammatory diarrhea from mucosal injury",
+          "why": "Inflammatory diarrhea brings blood, pus, fever or a high fecal calprotectin. His calprotectin is 26, with no blood and no fever."
+        },
+        {
+          "text": "Fatty diarrhea from fat malabsorption",
+          "why": "Steatorrhea gives pale, greasy, foul-smelling stools that float, usually with a smaller daily volume. His stools are watery with no oily film."
+        },
+        {
+          "text": "Secretory diarrhea from active electrolyte secretion",
+          "correct": true,
+          "why": "Stool osmotic gap = 290 - 2 x (stool Na + stool K) = 290 - 2 x (106 + 38) = 2 mOsm/kg. A gap under 50 means sodium, potassium and their anions account for nearly all of the stool's osmolality: the gut is actively secreting salt and water. Large volume, night-time stools and no change with eating less also fit. (A measured stool osmolality well under 290 would instead suggest the sample was diluted with water or urine.)"
+        },
+        {
+          "text": "Functional diarrhea from rapid colonic transit",
+          "why": "Functional diarrhea is a diagnosis of exclusion with normal electrolytes and no weight loss or night-time stools. Stool output this high (750 mL in 4 hours) with severe hypokalemia and a 9 kg weight loss is never functional."
+        }
+      ],
+      "keyPoint": "Stool osmotic gap = 290 - 2(Na + K). Under 50: secretory (persists with fasting). Over 100: osmotic (stops with fasting).",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "He is admitted and kept fasting on IV fluids for 48 hours as a supervised fasting trial. His stool output is 3.8 L on the first day and 3.6 L on the second, with no change from fasting. A stool and urine laxative screen is negative.",
+          "He needs about 200 mEq of potassium chloride a day to keep up. On rounds his face and neck flush red again for several minutes. His fasting glucose stays in the 140s, and his calcium is still high now that he is rehydrated."
+        ],
+        "vitals": {
+          "hr": 92,
+          "bp": "112/70",
+          "weight": 76
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel (fasting)",
+            "values": {
+              "na": 139,
+              "k": 3.1,
+              "cl": 112,
+              "hco3": 18,
+              "bun": 16,
+              "cr": 1,
+              "glu": 148,
+              "ca": 10.8
+            },
+            "calc": ["ag"]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "mg": 1.8,
+              "alb": 3.9,
+              "laxative-screen": "Negative"
+            }
+          }
+        ],
+        "exam": {
+          "heent": "Mucous membranes moist.",
+          "neuro": "Hip and shoulder strength 5-/5."
+        },
+        "findings": ["thin-wasted", "flushing", "iv-bag", "ecg-leads"]
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "vipoma",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "VIPoma",
+          "correct": true,
+          "why": "A pancreatic neuroendocrine tumor that releases vasoactive intestinal peptide causes WDHA syndrome: watery diarrhea, hypokalemia and achlorhydria (or hypochlorhydria). Stool volume is usually over 3 L a day and does not stop with fasting, and the stool is secretory with a tiny osmotic gap. VIP also dilates vessels (flushing), breaks down liver glycogen (high glucose) and is linked to high calcium. Losing bicarbonate in the stool gives the normal-gap acidosis."
+        },
+        {
+          "text": "Gastrinoma (Zollinger-Ellison syndrome)",
+          "why": "Gastrinoma causes diarrhea too, but from excess acid that damages the bowel lining and inactivates pancreatic lipase. Most patients have peptic ulcers or reflux, and the diarrhea improves on a proton pump inhibitor. He has no ulcer symptoms, and gastrinoma does not explain flushing or 4 L of stool a day during a fast."
+        },
+        {
+          "text": "Carcinoid syndrome",
+          "why": "Carcinoid syndrome from a small-bowel tumor with liver metastases causes flushing and secretory diarrhea, often with wheezing and right-sided heart valve disease. The diarrhea is rarely this large, and severe hypokalemia, high glucose and high calcium are not typical."
+        },
+        {
+          "text": "Microscopic colitis",
+          "why": "Microscopic colitis causes chronic watery diarrhea, mostly in older women and often linked to NSAIDs, proton pump inhibitors or SSRIs. Volumes are usually under 1-2 L a day, and it does not cause flushing, high glucose or high calcium."
+        },
+        {
+          "text": "Surreptitious stimulant laxative use",
+          "why": "Stimulant laxatives (bisacodyl, senna) can cause secretory diarrhea with hypokalemia, and should always be considered. His diarrhea continued during a supervised fast in hospital, the laxative screen is negative, and laxatives do not cause flushing."
+        }
+      ],
+      "keyPoint": "Secretory diarrhea over 3 L/day that continues during a fast, with severe hypokalemia, flushing, high glucose and high calcium: think VIPoma (WDHA syndrome).",
+      "reveal": {
+        "text": [
+          "The resident agrees that a hormone-secreting tumor is the leading concern and asks which test should come next to confirm it."
+        ]
+      }
+    },
+    {
+      "id": "q4-confirm-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "vipoma",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "24-hour urine 5-hydroxyindoleacetic acid (5-HIAA)",
+          "why": "5-HIAA is the breakdown product of serotonin and is the test for carcinoid syndrome. It is not the hormone driving this picture."
+        },
+        {
+          "text": "Fasting serum gastrin",
+          "why": "Fasting gastrin, together with gastric pH, screens for gastrinoma. Gastrin can even be mildly high in VIPoma because low stomach acid removes the normal brake on gastrin release, so it would not confirm his diagnosis."
+        },
+        {
+          "text": "Fasting serum vasoactive intestinal peptide level",
+          "correct": true,
+          "why": "A fasting VIP level well above the reference range (under 75 pg/mL; usually several hundred in VIPoma), drawn while the patient has diarrhea, confirms the diagnosis. Once the hormone is confirmed, cross-sectional imaging finds the tumor."
+        },
+        {
+          "text": "Colonoscopy with random colon biopsies",
+          "why": "Random biopsies diagnose microscopic colitis, in which the colon looks normal but the tissue shows lymphocytes or a thick collagen band. It does not fit fasting diarrhea of 4 L a day with flushing."
+        },
+        {
+          "text": "Serum calcitonin",
+          "why": "Medullary thyroid carcinoma can cause secretory diarrhea through calcitonin and other peptides, but it usually presents with a thyroid nodule or neck nodes. His thyroid and neck are normal."
+        }
+      ],
+      "keyPoint": "Suspected VIPoma: confirm with a fasting serum VIP level (over 75 pg/mL), then image the pancreas.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "His fasting VIP level is markedly high, and a pancreas-protocol CT is done. He has started eating again; his stool output is still about 4 L a day, and he still needs about 200 mEq of potassium a day."
+        ],
+        "labs": [
+          {
+            "title": "Hormone level",
+            "values": {
+              "vip": 640
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ct-pancreas",
+            "result": "4.2 cm well-defined mass in the tail of the pancreas that enhances brightly in the arterial phase. Pancreatic duct and bile duct not dilated. Splenic vein open. Two arterially enhancing lesions in the right lobe of the liver, 2.3 cm and 1.5 cm, consistent with metastases. No ascites. Small bowel and colon are fluid-filled without wall thickening."
+          }
+        ],
+        "findings": ["thin-wasted", "flushing", "iv-bag", "ecg-leads"]
+      }
+    },
+    {
+      "id": "q5-symptom-control",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "vipoma",
+      "ask": "In addition to fluid and potassium replacement, which of the following is the most appropriate treatment to control his diarrhea now?",
+      "options": [
+        {
+          "text": "Scheduled high-dose loperamide",
+          "why": "Loperamide slows transit through opioid receptors in the gut wall. It may add a little benefit, but it cannot stop hormone-driven secretion of 4 L a day, and it already failed at home."
+        },
+        {
+          "text": "Oral omeprazole twice daily",
+          "why": "High-dose proton pump inhibitors control acid hypersecretion in gastrinoma. VIP lowers stomach acid rather than raising it, and acid is not driving his diarrhea."
+        },
+        {
+          "text": "Oral cholestyramine",
+          "why": "Bile acid binders treat bile acid diarrhea, which follows ileal disease or resection or gallbladder removal. He has none of these, and it would not block VIP."
+        },
+        {
+          "text": "Oral budesonide",
+          "why": "Budesonide is the first-line treatment for microscopic colitis. It does not reduce VIP secretion."
+        },
+        {
+          "text": "Subcutaneous octreotide",
+          "correct": true,
+          "why": "Somatostatin analogs (octreotide, lanreotide) bind somatostatin receptors, mainly subtype 2, on the tumor and on the bowel. They reduce VIP release and gut secretion and control the diarrhea in most patients within days. Short-acting octreotide (for example 100-150 mcg under the skin three times a day) is started right away, then switched to a monthly long-acting form once it works. Fluids and potassium continue until the output falls."
+        }
+      ],
+      "keyPoint": "Symptom control in VIPoma: replace fluid and potassium, and start a somatostatin analog (octreotide or lanreotide) as soon as the diagnosis is made.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 6",
+        "text": [
+          "Octreotide 100 mcg under the skin three times a day was started. Stool output fell to 1.5 L the next day and is now about 600 mL a day of loose stool. The flushing has stopped. The IV fluids are stopped, and he takes oral potassium chloride 40 mEq twice a day."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "122/76",
+          "rr": 14,
+          "weight": 76
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 3.9,
+              "cl": 106,
+              "hco3": 23,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 124,
+              "ca": 10.7
+            },
+            "calc": ["ag"]
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, sitting up and eating.",
+          "skin": "No flushing.",
+          "neuro": "Strength 5/5 throughout."
+        },
+        "findings": ["thin-wasted", "iv-line"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-staging",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "vipoma",
+      "ask": "The surgical team will plan treatment based on the full extent of the tumor. Which of the following is the most appropriate imaging study to complete his staging?",
+      "options": [
+        {
+          "text": "FDG PET-CT",
+          "why": "FDG shows tissue that burns a lot of glucose. Well-differentiated neuroendocrine tumors grow slowly and often take up little FDG, so it misses lesions. FDG PET is used for high-grade tumors."
+        },
+        {
+          "text": "Gallium-68 DOTATATE PET-CT",
+          "correct": true,
+          "why": "Most well-differentiated pancreatic neuroendocrine tumors express somatostatin receptors. DOTATATE is a somatostatin analog carrying a positron emitter, so the scan shows the primary tumor and metastases in liver, nodes and bone with high sensitivity. Strong uptake also predicts that somatostatin analogs will keep working and that he could later receive receptor-targeted radionuclide therapy (lutetium-177 DOTATATE)."
+        },
+        {
+          "text": "Iodine-123 MIBG scintigraphy",
+          "why": "MIBG is taken up by catecholamine-storing cells and is used for pheochromocytoma, paraganglioma and neuroblastoma. It is much less sensitive for pancreatic neuroendocrine tumors."
+        },
+        {
+          "text": "Whole-body bone scan",
+          "why": "A bone scan looks only at the skeleton and misses many neuroendocrine bone lesions. Somatostatin receptor PET images bone, liver and nodes together."
+        },
+        {
+          "text": "MRI of the brain with contrast",
+          "why": "Brain metastases are rare in well-differentiated pancreatic neuroendocrine tumors, and he has no neurologic symptoms. Routine brain imaging is not part of staging; the sites that matter are liver, lymph nodes and bone."
+        }
+      ],
+      "keyPoint": "Stage well-differentiated neuroendocrine tumors with somatostatin receptor PET (Ga-68 DOTATATE). Uptake also predicts response to somatostatin analogs and eligibility for Lu-177 DOTATATE.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 8",
+        "text": [
+          "The PET-CT and an endoscopic ultrasound with biopsy of the pancreatic mass are done. Fluid drawn from his stomach during the endoscopy has a pH of 6.8 (normally under 3 when fasting), showing almost no stomach acid.",
+          "His calcium is still high now that he is well hydrated. When asked about his family, he says his older sister had an operation on 'glands in her neck' for high calcium when she was 39."
+        ],
+        "labs": [
+          {
+            "title": "Calcium studies",
+            "values": {
+              "ca": 10.7,
+              "alb": 4,
+              "phos": 2.4,
+              "pth": 98
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "dotatate-pet",
+            "result": "Intense somatostatin receptor uptake in the 4.2 cm pancreatic tail mass and in both right liver lesions. No uptake in lymph nodes, bone or elsewhere. Normal pituitary uptake."
+          },
+          {
+            "id": "eus-fna",
+            "result": "4.3 cm round, well-defined, hypoechoic mass in the pancreatic tail. No enlarged nodes nearby. Fine-needle aspiration: well-differentiated neuroendocrine tumor, grade 2 (Ki-67 index 6%). Tumor cells stain for synaptophysin, chromogranin A and VIP."
+          }
+        ],
+        "findings": ["thin-wasted", "iv-line"]
+      }
+    },
+    {
+      "id": "q7-men1",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "multiple-endocrine-neoplasia-type-1",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "No further testing, as VIP explains the high calcium",
+          "why": "VIP can raise calcium, but hypercalcemia caused by a tumor product suppresses PTH. His PTH is 98 with a low phosphate: this is primary hyperparathyroidism, and together with a pancreatic neuroendocrine tumor and a sister with the same parathyroid problem, it needs an explanation."
+        },
+        {
+          "text": "Serum PTH-related peptide and a bone scan",
+          "why": "PTHrP drives humoral hypercalcemia of malignancy, which also suppresses PTH. A high PTH means the parathyroid glands themselves are overactive."
+        },
+        {
+          "text": "Plasma metanephrines and serum calcitonin",
+          "why": "These screen for pheochromocytoma and medullary thyroid carcinoma in MEN2. MEN2A also includes hyperparathyroidism, but pancreatic neuroendocrine tumors belong to MEN1, not MEN2."
+        },
+        {
+          "text": "Serum prolactin and IGF-1, plus germline MEN1 testing",
+          "correct": true,
+          "why": "Primary hyperparathyroidism plus a pancreatic neuroendocrine tumor is two of the three main MEN1 tumors, so he meets the clinical definition of MEN1, and his sister's history suggests inheritance (autosomal dominant). The third gland to check is the pituitary: prolactin (prolactinoma is the most common MEN1 pituitary tumor) and IGF-1 for growth hormone excess, with a pituitary MRI. Germline MEN1 testing confirms it and allows testing of his relatives."
+        },
+        {
+          "text": "Ionized calcium and vitamin D, then recheck in 6 months",
+          "why": "Measuring vitamin D is reasonable in hyperparathyroidism, but waiting misses the larger picture: a PTH-driven hypercalcemia with a pancreatic neuroendocrine tumor points to MEN1, which needs work-up now because it changes his surgery and his family's screening."
+        }
+      ],
+      "keyPoint": "Pancreatic neuroendocrine tumor plus primary hyperparathyroidism (or pituitary adenoma) = MEN1: check calcium/PTH, prolactin and IGF-1 (pituitary MRI), offer germline MEN1 testing and screen first-degree relatives.",
+      "reveal": {
+        "time": "4 weeks later",
+        "at": "Week 5",
+        "text": [
+          "His prolactin and IGF-1 were normal and a pituitary MRI showed no adenoma. Germline testing found a pathogenic MEN1 variant. His sister and his two adult children have been referred for genetic counseling and testing.",
+          "He went home on day 9 with monthly lanreotide injections and oral potassium. At clinic today he has 2-3 soft stools a day, has gained 3 kg since discharge and his potassium is 4.2. The tumor board has recommended removing the pancreatic tail and spleen together with both liver metastases, since all visible disease can be resected; his gallbladder will be removed at the same operation because he will stay on lanreotide long term. He has received pneumococcal, meningococcal and Haemophilus influenzae type b vaccines at least 2 weeks before the planned splenectomy. Parathyroid surgery will be planned with the endocrine surgeon. He hopes to be back in the crane cab by spring."
+        ],
+        "vitals": {
+          "hr": 74,
+          "bp": "124/78",
+          "weight": 79
+        },
+        "labs": [
+          {
+            "title": "Pituitary screen",
+            "values": {
+              "prolactin": 11,
+              "igf1": 172
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-brain",
+            "name": "MRI pituitary with contrast",
+            "result": "Normal pituitary gland size and enhancement. No adenoma. Optic chiasm normal."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Vukovic to Dr. Hale: a crane operator with 8 weeks of fasting secretory diarrhea, severe hypokalemia and a normal-gap acidosis, a metastatic VIPoma controlled with octreotide, and MEN1.",
+    "questions": [
+      {
+        "id": "p1-vip-cholera",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "gastrointestinal-hormones",
+        "lead": "VIPoma used to be called pancreatic cholera. Let's see why.",
+        "ask": "VIP binds receptors on intestinal crypt cells and causes chloride and water secretion. Which of the following bacterial toxins causes watery diarrhea by raising the same second messenger in enterocytes?",
+        "options": [
+          {
+            "text": "Shiga toxin",
+            "why": "Shiga toxin removes an adenine from the 28S rRNA of the 60S ribosomal subunit and stops protein synthesis. It kills cells, causing bloody diarrhea and sometimes hemolytic uremic syndrome."
+          },
+          {
+            "text": "Heat-stable enterotoxin of E. coli",
+            "why": "Heat-stable toxin activates guanylyl cyclase C and raises cGMP. It also ends up opening CFTR, but through a different second messenger than VIP."
+          },
+          {
+            "text": "Cholera toxin",
+            "correct": true,
+            "why": "VIP acts on Gs-coupled VPAC receptors, which raise cAMP. Protein kinase A then opens CFTR chloride channels on the luminal side of crypt cells; chloride flows out, sodium and water follow, and salt absorption is also reduced. Cholera toxin reaches the same point by ADP-ribosylating Gs-alpha so it cannot turn itself off, keeping adenylyl cyclase on. In both, sodium-glucose cotransport (SGLT1) still works, which is why oral rehydration solution helps."
+          },
+          {
+            "text": "Clostridioides difficile toxin B",
+            "why": "C. difficile toxins glucosylate Rho family GTPases, collapse the cytoskeleton and kill colonocytes. This is an inflammatory colitis, not cAMP-driven secretion."
+          },
+          {
+            "text": "Staphylococcus aureus enterotoxin B",
+            "why": "This preformed toxin causes sudden vomiting within hours by acting on gut nerves and the vomiting center, and it is a superantigen. It does not work through cAMP in enterocytes."
+          }
+        ],
+        "keyPoint": "VIP and cholera toxin share one pathway: Gs, more cAMP, protein kinase A, open CFTR, chloride secretion with water following. Heat-stable E. coli toxin uses cGMP instead."
+      },
+      {
+        "id": "p2-somatostatin-gallstones",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "biliary-colic",
+        "lead": "He'll be on lanreotide for years. One thing to watch for.",
+        "ask": "Long-term somatostatin analog therapy raises the risk of gallstones. Which of the following best explains this?",
+        "options": [
+          {
+            "text": "It inhibits cholecystokinin release and gallbladder emptying",
+            "correct": true,
+            "why": "Somatostatin receptors are Gi-coupled: they lower cAMP and block hormone release throughout the gut. Less cholecystokinin and weaker gallbladder contraction leave bile sitting in the gallbladder, where sludge and cholesterol stones form. Many patients develop stones, most of them silent. For this reason, patients with neuroendocrine tumors who will stay on somatostatin analogs long term often have the gallbladder removed during their tumor operation, as planned for Mr. Vukovic."
+          },
+          {
+            "text": "It increases hepatic cholesterol synthesis",
+            "why": "Somatostatin analogs do not raise cholesterol production. Higher biliary cholesterol is how estrogen and obesity promote stones."
+          },
+          {
+            "text": "It causes hemolysis that forms pigment stones",
+            "why": "Black pigment stones follow chronic hemolysis, as in sickle cell disease or hereditary spherocytosis. These drugs do not destroy red cells."
+          },
+          {
+            "text": "It blocks bile acid reabsorption in the ileum",
+            "why": "Losing bile acids, as after ileal resection or with bile acid binders, does raise stone risk, but somatostatin analogs do not act on ileal bile acid transport."
+          },
+          {
+            "text": "It promotes bacterial infection of the bile ducts",
+            "why": "Brown pigment stones form in infected ducts, often with strictures or parasites. Somatostatin analogs do not cause biliary infection."
+          }
+        ],
+        "keyPoint": "Somatostatin analogs (octreotide, lanreotide) act on Gi-coupled receptors to block gut hormone release, including CCK: the gallbladder empties poorly, and sludge and gallstones follow. Patients on long-term therapy often have a cholecystectomy during their tumor operation. Other effects: mild hyperglycemia or hypoglycemia, steatorrhea, bradycardia."
+      },
+      {
+        "id": "p3-islet-cells",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "glucagonoma",
+        "lead": "Last one: another pancreatic neuroendocrine tumor.",
+        "ask": "A 61-year-old woman has had 4 months of a painful red rash with blisters and crusts that spreads in rings across her groin and buttocks and leaves brown marks as it heals. She has a sore, smooth red tongue, new diabetes and a 9 kg weight loss. CT shows a 5 cm mass in the body of the pancreas. Which of the following cell types does her tumor most likely come from?",
+        "options": [
+          {
+            "text": "Beta cells",
+            "why": "Beta cells, in the center of the islet, make insulin. An insulinoma causes fasting hypoglycemia with high insulin and C-peptide, not diabetes and a rash."
+          },
+          {
+            "text": "Delta cells",
+            "why": "Delta cells make somatostatin. A somatostatinoma causes diabetes too, along with gallstones and steatorrhea, but not this migrating blistering rash."
+          },
+          {
+            "text": "G cells",
+            "why": "G cells, normally in the gastric antrum and duodenum, make gastrin. A gastrinoma causes ulcers and diarrhea, not diabetes and a rash."
+          },
+          {
+            "text": "PP cells",
+            "why": "PP cells make pancreatic polypeptide. Tumors secreting it usually cause no hormone syndrome and present as a mass."
+          },
+          {
+            "text": "Alpha cells",
+            "correct": true,
+            "why": "This is a glucagonoma, from the alpha cells at the edge of the islet. Excess glucagon causes diabetes and a catabolic state with weight loss and low amino acids, which produces necrolytic migratory erythema and glossitis. Deep vein thrombosis is also common."
+          }
+        ],
+        "keyPoint": "Islet cells: alpha = glucagon (glucagonoma: necrolytic migratory erythema, diabetes, weight loss, clots), beta = insulin, delta = somatostatin (somatostatinoma: diabetes, gallstones, steatorrhea). VIPomas are also pancreatic neuroendocrine tumors."
+      }
+    ]
+  }
+}

@@ -76,7 +76,7 @@ Hair styles: short, long, bun, buzz.
 | im-incidentaloma-01 | adrenal-adenoma, apparent-mineralocorticoid-excess | Adrenal mass found on CT for kidney stones; workup for hormone excess and cancer features | Mr. Stefan Ostrowski, 57 M, #ffdbac, short #9a9a9a | reviewed |
 | im-pemphigoid-01 | bullous-pemphigoid | Itchy tense blisters on the thighs of an older adult; biopsy with immunofluorescence; topical steroids | Mr. Albert Tremblay, 82 M, #ffdbac, short #e8e8e8 | reviewed |
 | im-glaucoma-01 | acute-angle-closure-glaucoma, age-related-macular-degeneration | Sudden painful red eye with halos and vomiting; mid-dilated pupil; lower pressure and laser iridotomy | Mrs. Yetunde Adeyemi-Clarke, 63 F, #8d5524, bun #555555 | reviewed |
-| im-vipoma-01 | vipoma | Weeks of large-volume watery diarrhea, low potassium and no stomach acid; VIP level; octreotide | Mr. Marko Vukovic, 52 M, #ffdbac, short #3b2a1a | planned |
+| im-vipoma-01 | vipoma | Weeks of large-volume watery diarrhea, low potassium and no stomach acid; VIP level; octreotide | Mr. Marko Vukovic, 52 M, #ffdbac, short #3b2a1a | reviewed |
 
 ## Surgery (surgery)
 
