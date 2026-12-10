@@ -432,6 +432,14 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   if (f.has('cellulitis-leg-left')) paintCellulitis(p, t, legs[1]);
   if (f.has('erythema-migrans')) paintBullseye(p, t, legs[0].x, 73, 5, 6); // a ring just below the patient's right knee
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
+  if (f.has('ankle-swelling-left')) {
+    // puffy left ankle without redness (arthritis): the ankle bulges out on both sides above the sock
+    const { x, w } = legs[1];
+    rect(x - 1, 80, w + 2, 5, t.skin);
+    rect(x + w - 1, 80, 2, 5, t.skinShade);
+    rect(x, 81, 1, 3, t.skinLight);
+    rect(x - 1, 79, 1, 1, t.skinShade);
+  }
   if (f.has('thigh-mass-right')) {
     // firm bulge above the patient's right knee, lifting the gown, with normal-coloured skin
     const lit = blend(GOWN, '#ffffff', 0.3);
@@ -527,6 +535,19 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     const { x, w } = legs[0];
     rect(x - 1, 73, w + 2, 9, WHITE);
     for (let y = 75; y < 82; y += 2) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
+  }
+  if (f.has('erythema-nodosum')) {
+    // tender red bumps with soft edges on the front of both shins
+    const red = blend(t.skin, '#c8504a', 0.45);
+    const core = blend(t.skin, '#b03a3a', 0.6);
+    const halo = blend(t.skin, '#c8504a', 0.22);
+    for (const { x, w } of legs) {
+      for (const [dx, y] of [[1, 73], [w - 4, 77], [2, 80]]) {
+        rect(x + dx - 1, y - 1, 5, 4, halo);
+        rect(x + dx, y, 3, 2, red);
+        px(x + dx + 1, y, core);
+      }
+    }
   }
   if (f.has('purpura-legs')) {
     // palpable purpura: raised red-purple spots of different sizes on both shins and around the ankles
