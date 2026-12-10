@@ -1239,6 +1239,15 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
       px(a.x + 2, 51, '#f6e6bd'); // blister
     }
   }
+  if (f.has('excoriations')) {
+    // short red scratch lines with tiny scabs on both forearms (scratching an itch)
+    const red = blend(t.skin, '#c0403c', 0.6);
+    for (const a of FOREARMS) {
+      px(a.x + 1, 47, red); px(a.x + 2, 48, red);
+      px(a.x, 51, red); px(a.x + 1, 52, red); px(a.x + 2, 53, '#6e2a24');
+      px(a.x + 2, 55, red); px(a.x + 3, 56, red);
+    }
+  }
   if (f.has('track-marks')) {
     // dark marks and scabs along the vein on the inside of each forearm
     for (const a of FOREARMS) {
