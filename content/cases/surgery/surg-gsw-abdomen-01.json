@@ -1,0 +1,713 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-gsw-abdomen-01",
+  "status": "draft",
+  "title": "Thoracoabdominal gunshot wound in shock: laparotomy, damage control and a left diaphragm injury",
+  "rotation": "surgery",
+  "guideline": "ATLS 11th edition (American College of Surgeons, 2025); ACS TQIP massive transfusion in trauma guidelines (2014); EAST practice management guidelines on selective nonoperative management of penetrating abdominal trauma (2010), prophylactic antibiotics in penetrating abdominal trauma (2012), penetrating intraperitoneal colon injuries (1998) and traumatic diaphragmatic injuries (2018); WSACS (Abdominal Compartment Society) guidelines (2013); CDC/ACIP tetanus wound management",
+  "topics": [
+    {
+      "topicId": "penetrating-abdominal-trauma",
+      "name": "Unstable gunshot wound to the abdomen: straight to laparotomy, no CT. Indications for immediate laparotomy; stable patients get CT and selective management; stab wounds differ",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Finding the bleeding cavity in penetrating torso trauma: eFAST, chest tube output, the pericardium; neurogenic shock as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Damage control resuscitation (balanced 1:1:1 transfusion, TXA within 3 hours, permissive hypotension, little crystalloid, calcium) and damage control laparotomy for the lethal triad",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Why hypothermia and acidosis cause coagulopathy; lab clotting tests run at 37 C underestimate it",
+      "level": "step1"
+    },
+    {
+      "topicId": "penetrating-abdominal-trauma",
+      "name": "Abdominal compartment syndrome after damage control: bladder pressure over 20 mm Hg with new organ failure means decompression",
+      "level": "step2"
+    },
+    {
+      "topicId": "traumatic-diaphragmatic-rupture",
+      "name": "Thoracoabdominal wounds and diaphragm injury: left side herniates, CT misses small tears, laparoscopy in stable patients; left-sided tears and any tear seen at operation are repaired, selected right-sided ones can be watched",
+      "level": "step2"
+    },
+    {
+      "topicId": "traumatic-diaphragmatic-rupture",
+      "name": "Blunt diaphragm rupture: nasogastric tube coiled in the left chest, bowel in the chest, lost hemidiaphragm outline",
+      "level": "step2"
+    },
+    {
+      "topicId": "tetanus-prophylaxis",
+      "name": "Gunshot wound as a tetanus-prone wound: Tdap if the last dose was more than 5 years ago",
+      "level": "step2"
+    },
+    {
+      "topicId": "congenital-diaphragmatic-hernia",
+      "name": "Diaphragm embryology; Bochdalek hernia from failed closure of the pleuroperitoneal membrane; Morgagni hernia",
+      "level": "step1"
+    },
+    {
+      "topicId": "trauma-airway-management",
+      "name": "xABCDE primary survey: control exsanguinating external bleeding before the airway",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemothorax",
+      "name": "Chest tube output that would mean massive hemothorax (more than 1500 mL at insertion or more than 200 mL/h): thoracotomy",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Marquis Bellamy",
+    "age": 22,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My left side... it's on fire. I can't get a full breath in. And my left shoulder aches for no reason. Am I going to be okay?",
+    "afterEncounter": "My crew chief called. He says my spot on the load-in crew is waiting once the surgeon clears me to lift again."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 22-year-old man is brought to the trauma bay by ambulance 25 minutes after being shot once in the left lower chest. He works as a stagehand and was walking to the bus after taking down the stage at a late concert when he was struck by a stray bullet from a shooting across the street. Paramedics found a single wound, covered it and placed two large-bore IV lines. He has had no fluids. He has no medical problems, takes no medicines and has no allergies. He finished his childhood vaccines; his last tetanus shot was at age 11.",
+      "Primary survey: no external bleeding. He is talking in short sentences, so his airway is open. Breathing is fast, with decreased breath sounds and dullness at the left base; the trachea is midline. His skin is cool, pale and sweaty, and his radial pulses are weak. Glasgow Coma Scale score is 14 (confused). He is fully exposed and logrolled: there is a 1-cm round entry wound in the left 7th intercostal space at the anterior axillary line and no exit wound.",
+      "A left chest tube placed during the primary survey returned 250 mL of blood at insertion and 20 mL in the 15 minutes since. The eFAST and a portable chest X-ray are done in the bay."
+    ],
+    "exam": {
+      "general": "Restless and pale, sweating, breathing quickly. Answers questions but is slow and confused about the time.",
+      "heent": "Pupils equal and reactive. Neck veins flat.",
+      "cardio": "Tachycardic, regular rhythm. Heart sounds not muffled. Weak radial pulses, capillary refill 4 seconds.",
+      "pulm": "Decreased breath sounds at the left base. Chest tube in the left 5th intercostal space, draining dark red blood with no air leak.",
+      "abdomen": "Mildly distended. Tender throughout, most of all in the left upper quadrant, with guarding.",
+      "skin": "1-cm round wound in the left 7th intercostal space, anterior axillary line, with a dark rim. No exit wound on the back or flank.",
+      "neuro": "Moves all four limbs on command. Sensation present in both legs."
+    },
+    "vitals": {
+      "temp": 35.9,
+      "hr": 132,
+      "bp": "82/56",
+      "rr": 26,
+      "spo2": 95,
+      "o2": "15 L non-rebreather mask",
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Trauma bay blood tests",
+        "values": {
+          "hgb": 12.6,
+          "plt": 238,
+          "inr": 1.3,
+          "lactate": 6.2,
+          "etoh": "Not detected"
+        }
+      },
+      {
+        "title": "Venous blood gas",
+        "values": {
+          "vbg-ph": 7.22,
+          "vbg-pco2": 38,
+          "vbg-hco3": 15
+        }
+      }
+    ],
+    "tests": [
+      {
+        "id": "us-fast",
+        "name": "Extended FAST (eFAST)",
+        "result": "Free fluid around the spleen, in the space between the liver and right kidney and in the pelvis. No pericardial fluid. Small left pleural fluid collection around the chest tube. Lung sliding present on both sides."
+      },
+      {
+        "id": "cxr",
+        "result": "Portable film: blunted left costophrenic angle with a chest tube in place. No pneumothorax. Normal mediastinum. A bullet lies below the left hemidiaphragm, projecting over the upper abdomen just left of the spine."
+      }
+    ],
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "tachypnea",
+      "face-mask",
+      "chest-dressing",
+      "chest-tube",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-source-of-shock",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Which of the following best accounts for his shock?",
+      "options": [
+        {
+          "text": "Bleeding from an intercostal artery into the chest",
+          "why": "A bullet passing between two ribs can tear an intercostal artery, and that is a common source of ongoing hemothorax. But everything that bleeds into his left chest drains out through the tube: 250 mL at insertion and about 80 mL/hour since. That is far too little to explain his shock; massive chest bleeding means more than 1500 mL at insertion or more than 200 mL/hour."
+        },
+        {
+          "text": "Retroperitoneal bleeding from the left kidney",
+          "why": "The bullet ends beside the spine, so the left kidney lies near its path, and the retroperitoneum is a blind spot for FAST. But the eFAST already shows free blood inside the peritoneal cavity in three places, and his abdomen is distended and tender. That is enough to explain his shock; the kidney will be checked at operation."
+        },
+        {
+          "text": "Bleeding into the peritoneal cavity",
+          "correct": true,
+          "why": "The eFAST shows free fluid around the spleen, beside the liver and in the pelvis, his abdomen is distended and tender, and the bullet lies below the diaphragm. A bullet entering below the nipple line can cross the diaphragm into the abdomen. With the chest tube output small and the pericardium clear, the abdomen is where he is losing blood."
+        },
+        {
+          "text": "External blood loss from the entry wound",
+          "why": "A 1-cm bullet entry wound bleeds little on the outside, and the primary survey found no external bleeding. Torso gunshot wounds lose their blood inside the body cavities, which is why each cavity has to be checked."
+        },
+        {
+          "text": "Neurogenic shock from a spinal cord injury",
+          "why": "The bullet is near the spine, but neurogenic shock causes low blood pressure with a slow or normal heart rate and warm, pink skin from lost sympathetic tone, plus a neurologic deficit. He is tachycardic, cold and clammy, and moves and feels all four limbs."
+        }
+      ],
+      "keyPoint": "In penetrating trauma, hypotension is bleeding until proven otherwise. Check each space: chest (chest tube output), pericardium and peritoneal cavity (eFAST), retroperitoneum (a FAST blind spot, seen on CT or at operation), pelvis, long bones and the outside.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Min 10",
+        "text": [
+          "The massive transfusion protocol is activated. He receives uncrossmatched type O red cells and plasma through a rapid infuser with a warmer, with platelets to follow, aiming for a 1:1:1 ratio. The team accepts a systolic pressure of about 80-90 mm Hg until the bleeding is controlled, since he has no head injury, and gives no further crystalloid. Tranexamic acid 1 g is given over 10 minutes, 35 minutes after the injury.",
+          "He also gets Tdap for the tetanus-prone wound (his last dose was 11 years ago) and one dose of cefazolin and metronidazole before surgery. After 2 units of red cells and 2 of plasma, he is no better. His abdomen is now more distended, with rigidity and rebound tenderness."
+        ],
+        "exam": {
+          "abdomen": "More distended than on arrival. Rigid, with rebound tenderness in all four quadrants.",
+          "general": "Pale and drowsy, answering only with single words."
+        },
+        "vitals": {
+          "hr": 128,
+          "bp": "84/58"
+        },
+        "labs": [
+          {
+            "title": "Blood bank",
+            "values": {
+              "abo-rh": "O, Rh(D) positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "tachypnea",
+          "distended-abdomen",
+          "face-mask",
+          "chest-dressing",
+          "chest-tube",
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-laparotomy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "penetrating-abdominal-trauma",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Exploratory laparotomy in the operating room now",
+          "correct": true,
+          "why": "A gunshot wound to the abdomen with shock that does not respond to blood, plus peritonitis, needs surgery now. Gunshot wounds that enter the abdomen injure organs in about 80% of cases, so the operating room both finds and controls the bleeding and the injured bowel. Other reasons to go straight to laparotomy are evisceration, an impaled object, and blood from the nasogastric tube or rectum."
+        },
+        {
+          "text": "CT of the chest, abdomen and pelvis with IV contrast",
+          "harmful": true,
+          "why": "CT is how a stable patient with a possible tangential, flank or back wound is assessed. An unstable patient should never go to the scanner: it delays bleeding control, and the answer would not change the plan."
+        },
+        {
+          "text": "Diagnostic laparoscopy to inspect the diaphragm",
+          "harmful": true,
+          "why": "Laparoscopy is used to look for a diaphragm tear in stable patients with left thoracoabdominal wounds. In shock, gas in the abdomen lowers venous return, and with a hole in the diaphragm the gas can enter the chest under pressure. It also cannot control major bleeding quickly."
+        },
+        {
+          "text": "Local exploration of the wound under local anesthesia",
+          "why": "Local wound exploration is used for stable patients with anterior abdominal stab wounds, to see whether the blade went through the fascia. It has no role in a gunshot wound, where the bullet's path is unpredictable, and it only delays surgery in a patient in shock with peritonitis."
+        },
+        {
+          "text": "Left anterolateral thoracotomy in the operating room",
+          "why": "Thoracotomy is for chest bleeding: more than 1500 mL from the chest tube at insertion or more than 200 mL/hour. His chest output is small, and the eFAST shows the blood is in his abdomen. Opening the chest would add a second wound without stopping the bleeding."
+        }
+      ],
+      "keyPoint": "Penetrating abdominal trauma plus hemodynamic instability, peritonitis, evisceration, impalement or blood from the NG tube or rectum: immediate laparotomy. Stable gunshot wounds with possible tangential, flank or back tracks get CT; stab wounds can start with local wound exploration and serial exams.",
+      "reveal": {
+        "time": "75 minutes into the operation",
+        "at": "OR",
+        "text": [
+          "He was in the operating room 20 minutes after arrival. The abdomen held about 2.2 L of blood and clot. The bullet had crossed the left hemidiaphragm, leaving a 3-cm tear, passed through the splenic flexure of the colon with stool spilling out, and shattered the spleen at its hilum before lodging in the muscles beside the spine. A splenectomy stopped the major bleeding. The stomach, left kidney and pancreas are not injured, and there is no hematoma around the kidney.",
+          "Despite this, blood keeps oozing from raw surfaces and needle holes. So far he has had 10 units of red cells, 10 of plasma, 2 apheresis units of platelets and calcium chloride for a low ionized calcium. The anesthesiologist reads out his latest results and, seeing the low fibrinogen, asks the blood bank for 10 units of cryoprecipitate."
+        ],
+        "vitals": {
+          "temp": 34.6,
+          "hr": 124,
+          "bp": "88/52",
+          "rr": 16,
+          "spo2": 97,
+          "o2": "Ventilator, FiO2 60%"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas",
+            "values": {
+              "abg-ph": 7.15,
+              "abg-pco2": 30,
+              "abg-hco3": 10
+            }
+          },
+          {
+            "title": "Blood count, clotting and lactate",
+            "values": {
+              "hgb": 7.9,
+              "plt": 82,
+              "inr": 2,
+              "ptt": 52,
+              "fibrinogen": 118,
+              "lactate": 7.6,
+              "ica": 4.1
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "endotracheal-tube",
+          "ng-tube",
+          "chest-tube",
+          "central-line-right",
+          "iv-line",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-damage-control",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Which of the following is the most appropriate way to complete this operation?",
+      "options": [
+        {
+          "text": "Resect the injured colon, join the ends and close the fascia",
+          "why": "This is a sound plan for a warm, stable patient. In a cold, acidotic, coagulopathic patient it lengthens the operation, and an anastomosis made in shock with swollen bowel is more likely to leak."
+        },
+        {
+          "text": "Bring out an end colostomy, repair the diaphragm and close",
+          "why": "A colostomy avoids an anastomosis, but finishing every repair now still keeps him on the table while hypothermia, acidosis and coagulopathy worsen. Definitive repairs wait until his physiology is restored."
+        },
+        {
+          "text": "Control each oozing surface with sutures before closing",
+          "harmful": true,
+          "why": "The oozing comes from coagulopathy, not from a vessel a stitch can fix. Every extra minute open in the operating room cools him further and deepens the acidosis, which makes the bleeding worse."
+        },
+        {
+          "text": "Staple off the colon, pack and place a temporary closure",
+          "correct": true,
+          "why": "This is damage control: stop major bleeding, control contamination quickly (stapling off the injured bowel and leaving it in discontinuity), pack raw surfaces, and leave the fascia open under a temporary dressing. He then goes to the ICU for rewarming, balanced blood products and correction of acidosis, with a planned return to the operating room in 24-48 hours."
+        },
+        {
+          "text": "Suture the colon wound and close the fascia over the packs",
+          "harmful": true,
+          "why": "Closing the fascia over packs and swollen bowel after massive transfusion raises abdominal pressure sharply and invites abdominal compartment syndrome. The abdomen is left open under a temporary dressing instead."
+        }
+      ],
+      "keyPoint": "The lethal triad (hypothermia, acidosis, coagulopathy) means an abbreviated operation: control bleeding and contamination, pack, temporary abdominal closure, ICU resuscitation, and return in 24-48 hours for definitive repair.",
+      "reveal": {
+        "time": "2 hours after arrival in the ICU",
+        "at": "ICU hr 2",
+        "text": [
+          "The injured segment of colon was stapled off at both ends, the left upper quadrant was packed, and the abdomen was covered with a negative-pressure temporary dressing. The diaphragm tear was left for the return operation. The cryoprecipitate was given before he left the operating room, and he reached the ICU 40 minutes later, still intubated.",
+          "He is under a forced-air warming blanket in a warmed room, and all fluids and blood products run through a warmer. His temperature on arrival in the ICU was 34.8 C. He is still oozing: blood seeps from his line sites, and about 150 mL of blood collected in the dressing canister in the first hour. Repeat tests are back."
+        ],
+        "vitals": {
+          "temp": 35.3,
+          "hr": 112,
+          "bp": "102/62",
+          "spo2": 98,
+          "o2": "Ventilator, FiO2 40%"
+        },
+        "exam": {
+          "abdomen": "Open abdomen under a negative-pressure dressing. About 150 mL of blood in the canister in the first hour.",
+          "general": "Intubated and sedated."
+        },
+        "labs": [
+          {
+            "title": "ICU arrival tests",
+            "values": {
+              "abg-ph": 7.26,
+              "abg-pco2": 32,
+              "abg-hco3": 14,
+              "hgb": 8.6,
+              "plt": 104,
+              "inr": 1.7,
+              "fibrinogen": 165,
+              "lactate": 5.1,
+              "ica": 4.8
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "endotracheal-tube",
+          "ng-tube",
+          "chest-tube",
+          "central-line-right",
+          "iv-bag",
+          "abdominal-dressing",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-hypothermia-coagulopathy",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hemorrhagic-shock",
+      "ask": "His lab INR is 1.7, but he oozes more than this suggests. Which of the following best explains the difference?",
+      "options": [
+        {
+          "text": "Citrate in stored blood binds his ionized calcium",
+          "why": "Citrate does bind calcium during massive transfusion, which is why calcium is replaced. But his ionized calcium is now normal (4.8 mg/dL), and the lab adds calcium back to the sample when it runs the PT, so citrate cannot explain a gap between the INR and the bleeding."
+        },
+        {
+          "text": "Clotting enzymes and platelets work more slowly when cold",
+          "correct": true,
+          "why": "Clotting factors are enzymes, and their reactions slow as temperature falls; platelets also adhere and activate poorly in the cold. The lab warms every sample to 37 C before running the PT/INR and aPTT, so the results show how he would clot if he were warm, not at 35 C. Acidosis slows the factor complexes further and is also hidden by the test. Viscoelastic tests (TEG or ROTEM) can be run at the patient's own temperature."
+        },
+        {
+          "text": "Transfused red cells and fluids dilute his clotting factors",
+          "why": "Dilution does lower factor levels after large transfusions, which is why plasma and platelets are given in a balanced ratio. But lower factor levels show up in the lab INR, so dilution does not explain why he bleeds more than the INR predicts."
+        },
+        {
+          "text": "Widespread small clots use up platelets and fibrinogen",
+          "why": "This describes disseminated intravascular coagulation. Consumption would show in the lab results as a falling platelet count and fibrinogen, but both of his are rising with treatment."
+        },
+        {
+          "text": "Cold stops the liver from making vitamin K-dependent factors",
+          "why": "Low vitamin K-dependent factors would raise the lab INR, so this cannot explain a gap. Factor levels also take many hours to fall after synthesis slows, while cold impairs clotting within minutes."
+        }
+      ],
+      "keyPoint": "Hypothermia (and acidosis) slows the clotting enzymes and platelet function. Standard clotting tests are run at 37 C and underestimate this; TEG/ROTEM can be run at the patient's temperature. Rewarm actively: warm room, forced-air blankets, warmed fluids and blood.",
+      "reveal": {
+        "time": "16 hours after surgery",
+        "at": "Post-op hr 16",
+        "text": [
+          "By hour 8 he was warm (36.9 C), his pH was 7.33, lactate 2.2 mmol/L and INR 1.3, and he needed no more blood. Over the last 6 hours, however, his peak airway pressure on the ventilator has risen from 24 to 38 cm H2O, his urine output has fallen to under 10 mL/hour for 3 hours, and he now needs norepinephrine 0.1 mcg/kg/min. His abdomen bulges, and the negative-pressure dressing is tense and domed, with the foam pulled tight.",
+          "His hemoglobin is stable and the dressing canister holds little blood. The nurse measures his bladder pressure through the urinary catheter."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 124,
+          "bp": "88/54",
+          "spo2": 94
+        },
+        "exam": {
+          "abdomen": "Tense and bulging. The negative-pressure dressing is domed and tight across the abdomen. Small amount of serous fluid in the canister.",
+          "pulm": "Breath sounds decreased at both bases. Peak airway pressure 38 cm H2O."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "na": 139,
+              "k": 5.1,
+              "cl": 106,
+              "hco3": 20,
+              "bun": 24,
+              "cr": 1.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Blood count and lactate",
+            "values": {
+              "hgb": 8.9,
+              "plt": 118,
+              "lactate": 3.6
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "foley",
+            "name": "Bladder pressure through the urinary catheter",
+            "result": "27 mm Hg, measured supine at end-expiration with the transducer zeroed at the midaxillary line. Urine output 6-9 mL/hour for the last 3 hours (his creatinine was 1.0 mg/dL at the end of surgery)."
+          }
+        ],
+        "findings": [
+          "endotracheal-tube",
+          "ng-tube",
+          "chest-tube",
+          "central-line-right",
+          "iv-bag",
+          "distended-abdomen",
+          "abdominal-dressing",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-compartment-syndrome",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "penetrating-abdominal-trauma",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous furosemide to restore urine output",
+          "why": "His kidneys are failing because high abdominal pressure squeezes the renal veins and lowers renal perfusion, not because he is fluid overloaded. A diuretic does not lower that pressure and can drop his blood pressure further."
+        },
+        {
+          "text": "A 2-liter bolus of lactated Ringer's solution",
+          "harmful": true,
+          "why": "More crystalloid swells the bowel and abdominal wall further and raises the pressure even more. Excess crystalloid is one of the main causes of abdominal compartment syndrome after trauma."
+        },
+        {
+          "text": "CT of the abdomen with IV contrast",
+          "why": "The diagnosis is already made at the bedside, and his hemoglobin is stable, so there is no sign of new bleeding. Moving a patient on a vasopressor to the scanner delays treatment, and contrast adds to the kidney injury."
+        },
+        {
+          "text": "Repeat the bladder pressure in 4 hours",
+          "why": "Watching is reasonable for raised pressure without organ failure. He already has failing kidneys, rising airway pressures and falling blood pressure, so waiting lets the damage progress."
+        },
+        {
+          "text": "Open the temporary closure to decompress the abdomen",
+          "correct": true,
+          "why": "Bladder pressure above 20 mm Hg with new organ dysfunction is abdominal compartment syndrome, and the treatment is decompression. An open abdomen does not rule it out: packs, swollen bowel and a tight temporary dressing can still raise the pressure. Releasing it restores venous return, ventilation and kidney blood flow."
+        }
+      ],
+      "keyPoint": "Abdominal compartment syndrome: sustained intra-abdominal (bladder) pressure above 20 mm Hg with new organ dysfunction (oliguria, high airway pressures, hypotension). Treat by decompression, even in a patient whose abdomen was left open.",
+      "reveal": {
+        "time": "Day 2, 40 hours after the first operation",
+        "at": "Post-op hr 40",
+        "text": [
+          "The temporary dressing was taken down at the bedside and replaced with a looser one. Within minutes his peak airway pressure fell to 25 cm H2O, his bladder pressure to 12 mm Hg and his blood pressure rose; urine output was 90 mL in the next hour, and norepinephrine was stopped 4 hours later.",
+          "Now warm, well perfused and not acidotic, he is back in the operating room for the planned second look. The packs come out with no further bleeding. With normal physiology and no other organ injuries, the injured segment of colon is resected and the ends are joined with a stapled anastomosis. The surgeon then turns to the tear in the left hemidiaphragm, about 3 cm long, which has clean edges."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 92,
+          "bp": "122/74",
+          "spo2": 98,
+          "o2": "Ventilator, FiO2 35%"
+        },
+        "exam": {
+          "abdomen": "Open abdomen in the operating room. Bowel less swollen than yesterday, pink and healthy."
+        },
+        "labs": [
+          {
+            "title": "Morning tests",
+            "values": {
+              "abg-ph": 7.39,
+              "abg-pco2": 40,
+              "abg-hco3": 23,
+              "cr": 1.1,
+              "hgb": 9.1,
+              "plt": 142,
+              "inr": 1.2,
+              "lactate": 1.2
+            }
+          }
+        ],
+        "findings": [
+          "endotracheal-tube",
+          "ng-tube",
+          "chest-tube",
+          "central-line-right",
+          "iv-bag",
+          "abdominal-dressing",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-diaphragm-repair",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "traumatic-diaphragmatic-rupture",
+      "ask": "Which of the following is the most appropriate management of the diaphragm injury?",
+      "options": [
+        {
+          "text": "Leave it alone, since small tears heal with scar",
+          "why": "Diaphragm tears do not close on their own. The diaphragm moves with every breath and the pressure is lower in the chest than in the abdomen, so the edges are pulled apart and abdominal contents are drawn toward the hole."
+        },
+        {
+          "text": "Repair it only if bowel later herniates into the chest",
+          "why": "Waiting turns a simple repair into an emergency. Herniated stomach, colon or omentum can become trapped and strangulate, sometimes months or years later, with a high risk of death."
+        },
+        {
+          "text": "Close it now with nonabsorbable sutures",
+          "correct": true,
+          "why": "Left-sided tears, and any tear found at operation, are repaired, and this one is fully visible through the open abdomen. Left-sided tears matter most: on the left the stomach, colon and spleen bed sit right under the hole, while the liver covers much of the right side. For that reason, selected stable patients with a right-sided penetrating injury and no other reason to operate can be watched (EAST 2018). An acute tear of this size usually closes primarily with interrupted or running nonabsorbable sutures."
+        },
+        {
+          "text": "Bridge it with a permanent synthetic mesh patch",
+          "why": "Mesh is kept for large defects that cannot be closed without tension, often long-standing hernias. This is a small fresh tear in a field contaminated by stool from the colon injury, where permanent mesh carries a high infection risk."
+        },
+        {
+          "text": "Repair it later through the chest by thoracoscopy",
+          "why": "Thoracoscopy is useful for right-sided or delayed diaphragm injuries. He already has an open abdomen with the tear in view, so a separate operation later adds risk and delay for no benefit."
+        }
+      ],
+      "keyPoint": "Penetrating wounds between the nipple line (tip of the scapula behind) and the costal margin can injure the diaphragm. Left-sided tears herniate and are easily missed on CT, so stable patients get diagnostic laparoscopy. Left-sided tears and any tear seen at operation are repaired; selected right-sided penetrating injuries in stable patients can be watched.",
+      "reveal": {
+        "time": "Day 9",
+        "at": "Day 9",
+        "text": [
+          "The diaphragm was closed with nonabsorbable sutures and the fascia was closed primarily at the same operation. Antibiotics were stopped 24 hours after the colon repair. He was extubated the next morning, the chest tube came out on day 4 after its output fell below 150 mL/day with a clear lung on X-ray, and the nasogastric tube came out on day 5. He is eating, walking the halls and passing stool.",
+          "He goes home today. Because his spleen was removed, his pneumococcal, meningococcal and Haemophilus influenzae type b vaccines are booked for his clinic visit 14 days after the operation. He is told not to lift more than 10 pounds for 6 weeks, which means time off from moving stage equipment."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 84,
+          "bp": "124/76",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable, walking without help.",
+          "pulm": "Clear breath sounds on both sides. Chest tube site healing.",
+          "abdomen": "Midline incision clean and dry under the dressing. Soft, mildly tender near the incision, not distended."
+        },
+        "labs": [
+          {
+            "title": "Discharge blood count",
+            "values": {
+              "wbc": 11.8,
+              "hgb": 10.4,
+              "plt": 486
+            }
+          }
+        ],
+        "findings": [
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Bellamy to Dr. Okoye: a stagehand hit by a stray bullet in the left thoracoabdominal zone, shock from intra-abdominal bleeding, immediate laparotomy with splenectomy, damage control for the lethal triad, abdominal compartment syndrome treated by decompression, and the second look with colon anastomosis and diaphragm repair.",
+    "questions": [
+      {
+        "id": "p1-bochdalek",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "congenital-diaphragmatic-hernia",
+        "lead": "His diaphragm hole was made by a bullet. Some babies are born with one.",
+        "ask": "A newborn boy has severe breathing difficulty minutes after birth. His abdomen is sunken, breath sounds are absent on the left, and heart sounds are loudest on the right side of his chest. A chest X-ray shows gas-filled bowel loops in the left chest. Failure of which of the following structures to close is the most likely cause?",
+        "options": [
+          {
+            "text": "Septum transversum",
+            "why": "The septum transversum forms the central tendon of the diaphragm. Defects in the front part of the diaphragm, behind the sternum (Morgagni hernias), are less common, usually on the right, and often found later in life."
+          },
+          {
+            "text": "Pleuroperitoneal membrane",
+            "correct": true,
+            "why": "The pleuroperitoneal membranes close the posterolateral openings between the chest and abdomen. The left one closes later, so a defect there (Bochdalek hernia) is the most common type. Bowel in the chest during fetal life compresses the lung, and the resulting pulmonary hypoplasia and pulmonary hypertension decide the outcome."
+          },
+          {
+            "text": "Dorsal mesentery of the esophagus",
+            "why": "This tissue forms the crura of the diaphragm around the esophagus. Weakness at the esophageal hiatus gives a hiatal hernia, which does not usually present with severe distress at birth."
+          },
+          {
+            "text": "Muscle from the lateral body wall",
+            "why": "Body wall muscle adds the outer rim of the diaphragm. It is not the part whose failed closure leaves the classic posterolateral defect."
+          },
+          {
+            "text": "Pleuropericardial fold",
+            "why": "The pleuropericardial folds separate the pericardial cavity from the pleural cavities and form the fibrous pericardium. They do not separate the chest from the abdomen."
+          }
+        ],
+        "keyPoint": "The diaphragm forms from the septum transversum, pleuroperitoneal membranes, dorsal mesentery of the esophagus and body wall muscle. Bochdalek hernia is posterolateral, usually left, from failed pleuroperitoneal closure; treat by intubating at once (no bag-mask ventilation) and decompressing the stomach."
+      },
+      {
+        "id": "p2-xabcde",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "trauma-airway-management",
+        "lead": "The primary survey order matters. Try this one.",
+        "ask": "A 30-year-old man arrives after a gunshot wound to the right thigh. Bright red blood is spurting from the wound and has soaked through the dressing the paramedics applied. He is shouting for help and breathing fast. His pulse is 128/min and blood pressure is 92/60 mm Hg. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Rapid sequence intubation to secure the airway",
+            "why": "He is shouting, so his airway is open and he is breathing. Intubation is not urgent, and the drugs used for it can drop the blood pressure of a bleeding patient sharply."
+          },
+          {
+            "text": "Two large-bore IV lines with a 1-liter crystalloid bolus",
+            "why": "Access and blood products come in the C step. Nothing given through a vein keeps up with arterial bleeding from an open wound, and crystalloid worsens coagulopathy."
+          },
+          {
+            "text": "CT angiography of the right leg",
+            "why": "Imaging can wait until the bleeding is controlled. Sending him to the scanner while blood spurts from his leg risks death on the way."
+          },
+          {
+            "text": "Cervical collar and spine immobilization",
+            "why": "A gunshot wound to the thigh puts the neck at no risk, and spine protection in isolated limb trauma only delays the steps that save his life."
+          },
+          {
+            "text": "Tourniquet placed high on the right thigh",
+            "correct": true,
+            "why": "In the xABCDE order, exsanguinating external bleeding (x) is controlled before the airway. A tourniquet placed high and tight on the thigh stops arterial bleeding within seconds; note the time it was applied. Direct pressure or wound packing are alternatives where a tourniquet cannot be used."
+          }
+        ],
+        "keyPoint": "xABCDE: stop catastrophic external bleeding first (tourniquet, packing, pressure), then airway with cervical spine protection when indicated, breathing, circulation, disability and exposure."
+      },
+      {
+        "id": "p3-blunt-diaphragm",
+        "kind": "diagnosis",
+        "level": "step2",
+        "topicId": "traumatic-diaphragmatic-rupture",
+        "lead": "His injury was from a bullet. This patient was in a car crash.",
+        "ask": "A 46-year-old woman is brought in 1 hour after a pickup truck struck the driver's side of her car. She is short of breath and has pain in the left lower chest. Her pulse is 106/min, blood pressure 122/76 mm Hg, respirations 26/min and oxygen saturation 92% on 4 L by nasal cannula. Breath sounds are decreased at the left base. The FAST shows no free fluid. A nasogastric tube is placed; on the chest X-ray that follows, the tip of the tube curls upward into the left lower chest, the outline of the left hemidiaphragm cannot be seen, and the mediastinum is pushed slightly to the right. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Esophageal perforation by the nasogastric tube",
+            "why": "A tube that breaks through the esophagus ends up in the mediastinum or pleura and causes chest pain, fever, crepitus in the neck and air around the mediastinum. Here the tube followed its normal path into the stomach; the stomach itself is in the chest."
+          },
+          {
+            "text": "Large left hemothorax from fractured ribs",
+            "why": "Blood in the left chest would dull the base and could blur the hemidiaphragm, but it cannot carry the nasogastric tube upward into the chest. A hemothorax pushes the stomach down, not up."
+          },
+          {
+            "text": "Traumatic rupture of the thoracic aorta",
+            "why": "Blunt aortic injury follows sudden deceleration and shows a widened mediastinum with a blurred aortic knob, often with hypotension. Her mediastinum is shifted, not widened, her blood pressure is normal, and the aorta does not explain a tube or bowel in the chest."
+          },
+          {
+            "text": "Rupture of the left hemidiaphragm",
+            "correct": true,
+            "why": "A blow to the side or a lap belt suddenly raises pressure inside the abdomen and can split the diaphragm. The left side tears and herniates far more often, since the liver shields the right. The stomach has moved into the chest, so the nasogastric tube coils there and the hemidiaphragm outline is lost. Avoid placing a chest tube blindly, which can puncture the herniated stomach; the tear is repaired, usually through the abdomen in the acute setting."
+          },
+          {
+            "text": "Splenic laceration with blood under the diaphragm",
+            "why": "A splenic injury causes left upper quadrant pain, sometimes left shoulder pain, and free fluid on the FAST, which she does not have. Blood under the diaphragm does not lift the stomach and the nasogastric tube into the chest."
+          }
+        ],
+        "keyPoint": "Blunt diaphragm rupture is usually left-sided. Clues on the chest X-ray: a nasogastric tube coiled in the left chest, bowel gas above the diaphragm, and a raised or lost hemidiaphragm outline. Treat with surgical repair, and do not place a chest tube blindly."
+      }
+    ]
+  }
+}

@@ -891,6 +891,14 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
 
   paintFace(face, t, look, hairDark);
+  if (f.has('phototherapy-eye-shields')) {
+    // soft eye shields for phototherapy: a padded band over both eyes held by a strap around the head
+    face.rect(39, 16, 14, 4, '#3d4f7a');
+    face.rect(40, 17, 4, 2, '#4f6496');
+    face.rect(48, 17, 4, 2, '#4f6496');
+    face.rect(37, 17, 2, 2, '#e8eef4');
+    face.rect(53, 17, 2, 2, '#e8eef4');
+  }
   if (f.has('hearing-aid-left')) {
     // behind-the-ear hearing aid on the patient's left ear (viewer's right): a beige case with a clear tube into the ear
     face.rect(55, 16, 2, 5, '#cbb8a0');
