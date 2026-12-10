@@ -590,6 +590,18 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     px(sx + 2, 87, WHITE);
     px(sx + 5, 87, WHITE);
   });
+  if (f.has('tibia-bowed-right')) {
+    // Paget disease: the patient's right shin thickened and curved outward in a smooth arc, the skin over it a little pink and warm
+    const { x, w } = legs[0];
+    const warm = blend(t.skin, '#d86a6a', 0.25);
+    rect(x, 74, w, 12, warm);
+    rect(x - 1, 75, 1, 10, warm); // outward bulge, widest at mid-shin
+    rect(x - 2, 78, 1, 4, warm);
+    rect(x - 3, 78, 1, 4, t.skinShade);
+    px(x - 2, 77, t.skinShade); px(x - 2, 82, t.skinShade);
+    px(x - 2, 75, t.skinShade); px(x - 2, 84, t.skinShade);
+    rect(x - 2, 76, 1, 1, t.skinShade); rect(x - 2, 83, 1, 1, t.skinShade);
+  }
   if (f.has('leg-cast-right')) {
     // below-knee cast on the patient's right leg (total contact cast): blue fiberglass from below the knee over the foot, toes peeking out
     const { x, w } = legs[0];
@@ -909,6 +921,15 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     face.rect(48, 17, 4, 2, '#4f6496');
     face.rect(37, 17, 2, 2, '#e8eef4');
     face.rect(53, 17, 2, 2, '#e8eef4');
+  }
+  if (f.has('hearing-aid-right')) {
+    // behind-the-ear hearing aid on the patient's right ear (viewer's left), mirror of hearing-aid-left
+    face.rect(36, 16, 2, 5, '#cbb8a0');
+    face.rect(36, 16, 1, 5, '#a8957e');
+    face.px(37, 16, '#e3d4bf');
+    face.px(38, 16, '#dfe7ea');
+    face.px(38, 17, '#dfe7ea');
+    face.px(38, 19, '#5a4a3c');
   }
   if (f.has('hearing-aid-left')) {
     // behind-the-ear hearing aid on the patient's left ear (viewer's right): a beige case with a clear tube into the ear

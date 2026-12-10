@@ -1,0 +1,595 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-paget-01",
+  "status": "draft",
+  "title": "Paget disease of bone in a carillonneur: a high alkaline phosphatase, a bowed shin and a cap that no longer fits",
+  "rotation": "im",
+  "guideline": "Endocrine Society clinical practice guideline on Paget's disease of bone (2014); Paget's Association / international clinical guideline for the diagnosis and management of Paget's disease of bone (2019)",
+  "topics": [
+    {
+      "topicId": "paget-disease-of-bone",
+      "name": "Paget disease: isolated high bone ALP, X-ray signs, bone scan for extent, who to treat",
+      "level": "step2"
+    },
+    {
+      "topicId": "paget-disease-of-bone",
+      "name": "Paget pathogenesis (overactive osteoclasts, SQSTM1/p62) and mosaic lamellar bone",
+      "level": "step1"
+    },
+    {
+      "topicId": "bisphosphonates",
+      "name": "Zoledronic acid: replete vitamin D first, check kidney function, acute-phase reaction",
+      "level": "step2"
+    },
+    {
+      "topicId": "bisphosphonates",
+      "name": "Nitrogen-containing bisphosphonates block farnesyl pyrophosphate synthase in osteoclasts",
+      "level": "step1"
+    },
+    {
+      "topicId": "osteomalacia",
+      "name": "Osteomalacia as a cause of high bone ALP (low vitamin D, low phosphate, high PTH)",
+      "level": "step2"
+    },
+    {
+      "topicId": "primary-hyperparathyroidism",
+      "name": "Hyperparathyroid bone disease as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "osteosarcoma",
+      "name": "Secondary osteosarcoma arising in pagetic bone",
+      "level": "step2"
+    },
+    {
+      "topicId": "presbycusis",
+      "name": "Age- and noise-related sensorineural hearing loss: hearing aids",
+      "level": "step2"
+    },
+    {
+      "topicId": "prostate-cancer",
+      "name": "Osteoblastic metastases from prostate cancer as a lookalike: check PSA",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Desmond Fairweather",
+    "age": 74,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#e8e8e8"
+      }
+    },
+    "greeting": "Good morning. My doctor says one of my blood tests is too high. I'd also like someone to look at this right shin of mine.",
+    "afterEncounter": "Thank you. I would like to keep climbing that tower for the Sunday recital as long as my legs allow."
+  },
+  "opening": {
+    "time": "Medicine clinic",
+    "at": "Clinic",
+    "text": [
+      "A 74-year-old man is referred to the medicine clinic because a routine blood panel at his yearly visit showed an alkaline phosphatase of 412 U/L. He is a retired carillonneur: for 40 years he played the bells in a university bell tower, and he still plays the Sunday recital, which means climbing 180 steps.",
+      "For about a year he has had a deep, aching pain in his right shin. It is worse at night and after the climb, and is not related to any injury. His wife thinks his right leg has started to curve. The wool cap he has worn in the cold tower for twenty years stopped fitting last winter, and he had to buy one a size larger. His hearing has slowly worsened over several years, more on the left; he has always blamed the bells.",
+      "He has osteoarthritis of both knees and high blood pressure treated with amlodipine. He stopped smoking 30 years ago and rarely drinks alcohol. He has had no fevers, night sweats or weight loss and no trouble passing urine. His father was told he had a bone disease late in life and became hard of hearing."
+    ],
+    "exam": {
+      "general": "Well-appearing older man, walking with a cane and a slight limp on the right.",
+      "heent": "The skull looks broad, with prominent frontal bones. He misses whispered words on both sides, more on the left. Weber test lateralizes to the left. On the left, bone conduction is louder than air conduction; on the right, air conduction is louder. Ear canals and eardrums look normal.",
+      "cardio": "Regular rate and rhythm. No murmurs. No leg edema.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Liver edge not felt.",
+      "msk": "The right tibia is bowed forward. The skin over the upper and middle right shin is warmer than on the left, and the bone there is mildly tender. Both knees have crepitus without effusion. Spine not tender.",
+      "neuro": "Strength, sensation and reflexes normal in the legs. Other cranial nerves normal."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "138/78",
+      "rr": 14,
+      "spo2": 97,
+      "weight": 82
+    },
+    "labs": [
+      {
+        "title": "Referral labs (last week)",
+        "values": {
+          "na": 139,
+          "k": 4.2,
+          "cl": 103,
+          "hco3": 26,
+          "bun": 16,
+          "cr": 0.9,
+          "glu": 96,
+          "ca": 9.3,
+          "tp": 7,
+          "alb": 4.1,
+          "ast": 22,
+          "alt": 19,
+          "alp": 412,
+          "tbili": 0.6
+        }
+      }
+    ],
+    "findings": [
+      "cane",
+      "tibia-bowed-right"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-alp-source",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "paget-disease-of-bone",
+      "ask": "Which of the following laboratory studies is most appropriate to determine the source of his elevated alkaline phosphatase?",
+      "options": [
+        {
+          "text": "Serum parathyroid hormone",
+          "why": "PTH helps when calcium or phosphate is abnormal. His calcium is normal, and a PTH level does not tell you whether the alkaline phosphatase comes from bone or from the liver."
+        },
+        {
+          "text": "Serum protein electrophoresis",
+          "why": "Electrophoresis looks for myeloma. Myeloma bone lesions are purely lytic, and alkaline phosphatase is usually normal, so it would not explain this result."
+        },
+        {
+          "text": "Serum gamma-glutamyl transferase",
+          "correct": true,
+          "why": "Alkaline phosphatase comes mainly from bone and liver. GGT rises with liver and bile duct disease but not with bone disease, so a normal GGT points to bone. A bone-specific alkaline phosphatase (or a formation marker such as P1NP) confirms it directly. His AST, ALT and bilirubin are already normal, which fits a bone source. Resorption markers (serum CTX, urine N-telopeptide, urine hydroxyproline) are also high in Paget disease but are not needed for the diagnosis."
+        },
+        {
+          "text": "Serum prostate-specific antigen",
+          "why": "Osteoblastic prostate cancer metastases can raise bone alkaline phosphatase, so PSA may be worth checking, but it looks for one cause and does not tell you whether the enzyme comes from bone or liver."
+        },
+        {
+          "text": "Ultrasound of the liver and gallbladder",
+          "why": "Imaging the liver makes sense once the alkaline phosphatase is shown to come from the liver (high GGT). His other liver tests are normal and his symptoms point to bone."
+        }
+      ],
+      "keyPoint": "Isolated high alkaline phosphatase: check GGT (or bone-specific ALP) to tell liver from bone. Normal GGT means bone.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 4",
+        "text": [
+          "The attending sent the GGT with a few other studies and ordered X-rays of the painful shin and the skull. The results are back."
+        ],
+        "labs": [
+          {
+            "title": "Bone and liver studies",
+            "values": {
+              "ggt": 24,
+              "bsap": 64.5,
+              "p1np": 286,
+              "phos": 3.4,
+              "pth": 46,
+              "psa": 1.4
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-extremity",
+            "result": "Right tibia and fibula: the upper two-thirds of the tibia is enlarged and bowed forward. The cortex is thickened and the trabeculae are coarse and disorganized. At the lower edge of the abnormal bone, a V-shaped lucent front cuts into the normal shaft (a 'blade of grass' lytic edge). No fracture, cortical break or soft-tissue mass. Right knee: mild narrowing of the medial joint space."
+          },
+          {
+            "id": "xr-skull",
+            "result": "The skull vault is thickened, with patchy, fluffy areas of sclerosis scattered through it ('cotton-wool' appearance). A broad, sharply outlined lucent area in the frontal bone (osteoporosis circumscripta). No fracture."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "paget-disease-of-bone",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Osteoblastic metastases from prostate cancer",
+          "why": "Prostate metastases cause sclerotic spots, mainly in the spine and pelvis, and raise bone alkaline phosphatase. They do not enlarge and bow a whole bone or thicken its cortex, and his PSA is 1.4 ng/mL."
+        },
+        {
+          "text": "Primary hyperparathyroidism",
+          "why": "Hyperparathyroidism raises calcium and PTH. Its bone disease shows resorption under the periosteum of the finger bones and a 'salt-and-pepper' skull, not an enlarged, bowed tibia. His calcium and PTH are normal."
+        },
+        {
+          "text": "Osteomalacia",
+          "why": "Osteomalacia also raises bone alkaline phosphatase, but it comes with low or low-normal calcium and phosphate, a high PTH, diffuse bone aches, proximal weakness and Looser zones on X-ray. His phosphate and PTH are normal, and his changes are confined to a few bones."
+        },
+        {
+          "text": "Polyostotic fibrous dysplasia",
+          "why": "Fibrous dysplasia starts in childhood or adolescence and gives 'ground-glass' lesions that expand bone (the femur can bend into a 'shepherd's crook'). New bone changes beginning in the 70s with a cotton-wool skull do not fit."
+        },
+        {
+          "text": "Paget disease of bone",
+          "correct": true,
+          "why": "An older man with a high bone alkaline phosphatase (normal GGT, high bone-specific ALP and P1NP) and normal calcium, phosphate and PTH, with a warm, painful, bowed tibia, a growing head and hearing loss. The X-rays are typical: enlarged bone, thick cortex, coarse trabeculae, a 'blade of grass' lytic front in the tibia, and a cotton-wool skull with osteoporosis circumscripta. Calcium stays normal because resorption and formation rise together."
+        }
+      ],
+      "keyPoint": "Paget disease: older adult, high bone ALP with normal calcium, phosphate and PTH, and an enlarged bone with thick cortex and coarse trabeculae on X-ray.",
+      "reveal": {
+        "text": [
+          "The attending agrees. Before planning treatment, she wants to know which bones are involved and how his hearing is affected."
+        ]
+      }
+    },
+    {
+      "id": "q3-extent",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "paget-disease-of-bone",
+      "ask": "Which of the following is the most appropriate next step to determine the extent of his disease?",
+      "options": [
+        {
+          "text": "Whole-body radionuclide bone scan",
+          "correct": true,
+          "why": "Pagetic bone takes up tracer intensely because turnover is so high, so a technetium bone scan shows every affected bone in one study. Bones that light up and were not already imaged are then X-rayed to confirm Paget changes and look for problems such as fissure fractures."
+        },
+        {
+          "text": "DEXA scan of the hip and spine",
+          "why": "DEXA measures bone density to diagnose osteoporosis. Pagetic bone can look falsely dense, and DEXA does not show which bones are involved."
+        },
+        {
+          "text": "MRI of the right tibia with contrast",
+          "why": "MRI looks at one area in detail and is used when a tumor or other complication is suspected. It does not map the whole skeleton."
+        },
+        {
+          "text": "Core needle biopsy of the right tibia",
+          "why": "Biopsy is not needed when the X-rays and markers are typical. It is kept for unclear lesions or suspected sarcoma."
+        },
+        {
+          "text": "FDG PET-CT from skull base to mid-thigh",
+          "why": "PET-CT stages cancers. It is not the standard way to map Paget disease and would miss part of the legs."
+        }
+      ],
+      "keyPoint": "Once Paget disease is diagnosed, a whole-body bone scan shows its extent; X-ray any newly found sites.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 2",
+        "text": [
+          "The bone scan and hearing tests are back. An X-ray of the lumbar spine confirms Paget changes in the third lumbar vertebra. His heart exam stays normal: high-output heart failure only occurs when a large part of the skeleton is involved.",
+          "The attending explains his hearing: pagetic temporal bone can stiffen or fix the ossicles (conductive loss) and invade the bony capsule of the cochlea (sensorineural loss). Compression of the eighth cranial nerve in its bony canal is the classic textbook cause but is rare. Skull-base disease can also, rarely, compress other cranial nerves or push the skull base upward (basilar invagination), and vertebral disease can narrow the spinal canal. His neurologic exam shows none of these."
+        ],
+        "tests": [
+          {
+            "id": "bone-scan",
+            "result": "Intense, even uptake through the upper two-thirds of the right tibia, which looks bowed; most of the skull vault; and the whole third lumbar vertebra, including its body and posterior elements. The rest of the skeleton is normal. No scattered spots in the ribs or pelvis."
+          },
+          {
+            "id": "audiometry",
+            "result": "Both ears: symmetric moderate sensorineural loss above 2 kHz. Left ear: an additional 25 dB gap between air and bone conduction across low and middle frequencies, giving a mixed loss on the left. Speech understanding fits the tone thresholds."
+          },
+          {
+            "id": "xr-spine",
+            "result": "L3 vertebral body enlarged, with thick, sclerotic end plates and edges ('picture-frame' vertebra). No fracture. Disc spaces normal for age."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-histology",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "paget-disease-of-bone",
+      "ask": "If a biopsy of his right tibia were examined, which of the following would most likely be seen?",
+      "options": [
+        {
+          "text": "Wide seams of unmineralized osteoid covering the trabeculae",
+          "why": "This is osteomalacia: osteoid is laid down but not mineralized because of a lack of vitamin D or phosphate."
+        },
+        {
+          "text": "Curved trabeculae of woven bone in fibrous tissue, without osteoblast rims",
+          "why": "This is fibrous dysplasia, caused by an activating GNAS mutation in bone-forming cells; the curved trabeculae look like letters of an alphabet."
+        },
+        {
+          "text": "Tunneling resorption of trabeculae with marrow fibrosis and hemosiderin",
+          "why": "This is the bone disease of severe hyperparathyroidism (osteitis fibrosa cystica), where bleeding into fibrous areas forms 'brown tumors'."
+        },
+        {
+          "text": "Lamellar bone in a mosaic pattern with irregular cement lines",
+          "correct": true,
+          "why": "Paget disease starts with too many large, overactive osteoclasts (some with up to 100 nuclei). Osteoblasts then lay new bone down quickly and in disorder, so active (lytic and mixed) lesions are full of woven rather than lamellar bone, with fibrous, vascular marrow. Over years of repeated resorption and formation, the bone is remodeled into pieces of lamellar bone joined by irregular cement lines, like a jigsaw puzzle. This mosaic pattern is the hallmark of established, later-phase disease, which is what a long-standing, thickened tibia like his would show. The disease runs from a lytic phase through a mixed phase to a sclerotic phase. Mutations in SQSTM1 (p62), a protein in the RANK-NF-kB pathway of osteoclasts, are found in many families; a past paramyxovirus infection of osteoclasts has also been proposed. The bone is bigger but weaker."
+        },
+        {
+          "text": "Atypical cells laying down lace-like malignant osteoid",
+          "why": "This is osteosarcoma. It can arise in pagetic bone, but it is rare and presents with new, severe pain or swelling."
+        }
+      ],
+      "keyPoint": "Paget disease: overactive osteoclasts (SQSTM1/p62), then rapid, disorganized formation of woven bone in active lesions; established disease shows mosaic lamellar bone with irregular cement lines. Phases: lytic, mixed, sclerotic.",
+      "reveal": {
+        "text": [
+          "No biopsy is needed: the imaging and bone markers are typical. Mr. Fairweather asks whether anything can be done for the shin pain, and whether treatment will bring his hearing back."
+        ]
+      }
+    },
+    {
+      "id": "q5-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "paget-disease-of-bone",
+      "ask": "Which of the following is the most appropriate treatment?",
+      "options": [
+        {
+          "text": "Observation with alkaline phosphatase checks every 6 months",
+          "why": "Guidelines differ on disease that causes no symptoms. The Endocrine Society (2014) suggests treating it at high-risk sites such as the skull, spine and weight-bearing bones near joints. The 2019 international guideline, based on the PRISM trial, found no benefit from treating to keep alkaline phosphatase normal and advises treatment for bone pain. That debate does not apply here: he has pain and warmth in his tibia, so every guideline supports treatment."
+        },
+        {
+          "text": "Zoledronic acid 5 mg intravenously, as a single infusion",
+          "correct": true,
+          "why": "Bone pain from active Paget disease is the main reason to treat; skull, spine and weight-bearing bones near joints are also high-risk sites. One infusion of zoledronic acid brings alkaline phosphatase to normal in most patients and keeps it there for years, more often than oral bisphosphonates. Nitrogen-containing bisphosphonates bind bone mineral, are taken up by osteoclasts, and block farnesyl pyrophosphate synthase, which stops the osteoclasts from resorbing bone. Treatment eases pain but does not reverse deformity or hearing loss already present."
+        },
+        {
+          "text": "Alendronate 70 mg by mouth once a week",
+          "why": "That is the osteoporosis dose. Paget disease needs alendronate 40 mg daily for 6 months, and oral drugs work less well and less durably than a single zoledronic acid infusion."
+        },
+        {
+          "text": "Salmon calcitonin injections every day",
+          "why": "Calcitonin is weaker and shorter-acting than bisphosphonates, causes nausea and flushing, and long-term use has been linked to a small cancer risk. It is kept for people who cannot take bisphosphonates."
+        },
+        {
+          "text": "Denosumab injections every 6 months",
+          "why": "Denosumab is not approved for Paget disease, and stopping it causes a rebound in bone resorption with a risk of vertebral fractures."
+        }
+      ],
+      "keyPoint": "Bone pain from Paget disease is the clear reason to treat (also before surgery on pagetic bone): a single IV infusion of zoledronic acid 5 mg. Treating symptom-free disease at high-risk sites is debated (Endocrine Society 2014 suggests it; the 2019 guideline does not).",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 3",
+        "text": [
+          "The infusion is booked. As part of the routine checks before a zoledronic acid infusion, the attending sent kidney function, calcium and vitamin D."
+        ],
+        "labs": [
+          {
+            "title": "Pre-infusion labs",
+            "values": {
+              "cr": 0.9,
+              "egfr": 88,
+              "ca": 9.2,
+              "alb": 4.1,
+              "phos": 3.3,
+              "vitd": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-vitamin-d",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "paget-disease-of-bone",
+      "ask": "His pagetic bone is turning over many times faster than normal bone. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Give the zoledronic acid infusion as scheduled",
+          "why": "In active Paget disease, large amounts of bone are being resorbed and re-formed. A potent bisphosphonate shuts resorption off within days, but the osteoblasts keep laying down and mineralizing new bone, pulling calcium out of the blood (a 'hungry bone' effect). This makes hypocalcemia after zoledronic acid more likely and more severe in Paget disease than in osteoporosis, where turnover is much lower. With a 25-hydroxyvitamin D of 16 ng/mL he cannot absorb enough calcium from the gut to keep up.",
+          "harmful": true
+        },
+        {
+          "text": "Measure 1,25-dihydroxyvitamin D before deciding",
+          "why": "Vitamin D stores are judged by 25-hydroxyvitamin D. The active form is often normal or even high in deficiency because PTH stimulates its production, so it would not change the plan."
+        },
+        {
+          "text": "Switch to daily calcitonin injections instead",
+          "why": "Calcitonin also lowers calcium, it is a weaker drug, and low vitamin D is easily corrected. There is no reason to give up the most effective treatment."
+        },
+        {
+          "text": "Reconsider the diagnosis as osteomalacia and cancel treatment",
+          "why": "Low vitamin D is common in older adults. His normal phosphate and PTH, the focal enlarged bones, the cotton-wool skull and the bone scan all fit Paget disease, not osteomalacia."
+        },
+        {
+          "text": "Replete vitamin D and calcium, then give the infusion",
+          "correct": true,
+          "why": "Because his high-turnover bone will keep taking up calcium once resorption stops, he needs full vitamin D stores and a steady calcium supply before the infusion; the higher the alkaline phosphatase, the greater the risk. Give cholecalciferol (for example 50,000 units weekly for 8 weeks, then a daily dose) with about 1,000-1,200 mg of calcium a day, recheck 25-hydroxyvitamin D, then infuse, and continue calcium and vitamin D for at least 2 weeks afterward, when the risk is highest. His kidney function is fine; zoledronic acid is avoided when creatinine clearance is under 35 mL/min."
+        }
+      ],
+      "keyPoint": "Hypocalcemia after zoledronic acid is a bigger risk in Paget disease than in osteoporosis: high-turnover bone keeps mineralizing after resorption stops (hungry bone). Replete vitamin D and calcium first, and continue them for at least 2 weeks after the infusion.",
+      "reveal": {
+        "time": "9 weeks later",
+        "at": "Week 12",
+        "text": [
+          "After 8 weeks of cholecalciferol and a calcium-rich diet, his 25-hydroxyvitamin D is 38 ng/mL and calcium 9.4 mg/dL. Yesterday he drank two glasses of water and received zoledronic acid 5 mg over 30 minutes without problems.",
+          "This afternoon he comes back to the clinic. Since last night he has had a fever, aching in his muscles and joints, and a flare of the shin pain, and he feels as though he has the flu. He has no cough, sore throat or sick contacts, and no tingling around the mouth or in the fingers."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 94,
+          "bp": "132/76"
+        },
+        "exam": {
+          "general": "Tired and achy, flushed and sweaty.",
+          "heent": "Throat not red. Chvostek sign negative.",
+          "pulm": "Clear to auscultation on both sides.",
+          "skin": "The infusion site on the left forearm is clean, with no redness or swelling. No rash.",
+          "msk": "Mild diffuse muscle tenderness. Right shin warm and tender, as before. No joint swelling."
+        },
+        "labs": [
+          {
+            "title": "Clinic labs",
+            "values": {
+              "ca": 9,
+              "alb": 4,
+              "cr": 0.9,
+              "wbc": 8.9
+            }
+          }
+        ],
+        "findings": [
+          "cane",
+          "tibia-bowed-right",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-after-infusion",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "bisphosphonates",
+      "ask": "Which of the following is the most likely explanation for his symptoms?",
+      "options": [
+        {
+          "text": "Bacteremia from the infusion cannula",
+          "why": "A line infection would usually show redness or pus at the site and would be unlikely within a day of a short peripheral infusion. His site is clean and his white count is normal."
+        },
+        {
+          "text": "Hypocalcemia after the infusion",
+          "why": "Hypocalcemia causes tingling, cramps or spasm, usually days to weeks after the infusion, not fever. His calcium is 9.0 mg/dL and his vitamin D was repleted."
+        },
+        {
+          "text": "Acute-phase reaction to zoledronic acid",
+          "correct": true,
+          "why": "Up to a quarter of people have fever, muscle and joint aches, headache and a flare of bone pain within 1-3 days of a first intravenous bisphosphonate dose. Blocking farnesyl pyrophosphate synthase makes its substrate (isopentenyl pyrophosphate) build up; this activates gamma-delta T cells, which release cytokines. It settles within a few days with acetaminophen and fluids, and is much less common with later doses. It is not a reason to avoid future treatment."
+        },
+        {
+          "text": "Influenza virus infection",
+          "why": "Flu can look similar, but he has no respiratory symptoms or sick contacts, and the timing right after his first infusion points to the drug."
+        },
+        {
+          "text": "Drug-induced acute interstitial nephritis",
+          "why": "Interstitial nephritis causes rising creatinine, sometimes with rash and eosinophils. His creatinine is unchanged. Zoledronic acid can harm the kidneys, mainly as tubular injury when given too fast or with poor kidney function."
+        }
+      ],
+      "keyPoint": "Fever, aches and bone pain 1-3 days after a first zoledronic acid infusion = acute-phase reaction: acetaminophen and reassurance; it rarely recurs.",
+      "reveal": {
+        "time": "6 months after the infusion",
+        "at": "Month 9",
+        "text": [
+          "The fever and aches settled within 2 days with acetaminophen. Six months after the infusion his shin pain is gone, the skin over the tibia is no longer warm, and he no longer needs the cane. His alkaline phosphatase is 104 U/L and P1NP 38 mcg/L. The bowing of the tibia and the size of his skull are unchanged, as expected.",
+          "His hearing has not improved, but it has not worsened. Because he has loss in both ears, an audiologist fitted hearing aids on both sides, with the left set for its larger mixed loss, and he is back to playing the Sunday recital. He will have alkaline phosphatase checked every 6-12 months. Another infusion is given if his bone pain returns; a rising level alone is a reason to look more closely, not to treat."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 70,
+          "bp": "134/78"
+        },
+        "exam": {
+          "general": "Well-appearing, walking without a limp.",
+          "msk": "Right tibia still bowed forward but no longer warm or tender."
+        },
+        "labs": [
+          {
+            "title": "Bone markers",
+            "values": {
+              "alp": 104,
+              "p1np": 38,
+              "ca": 9.4
+            }
+          }
+        ],
+        "findings": [
+          "tibia-bowed-right",
+          "hearing-aid-left",
+          "hearing-aid-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Fairweather to the attending: a 74-year-old retired carillonneur with a high alkaline phosphatase, a bowed, warm right tibia, a growing skull and mixed hearing loss, diagnosed with Paget disease of the tibia, skull and L3 and treated with zoledronic acid after vitamin D repletion.",
+    "questions": [
+      {
+        "id": "p1-paget-sarcoma",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "osteosarcoma",
+        "lead": "Good. Let's look further ahead.",
+        "ask": "Suppose that 8 years from now he develops 6 weeks of constant, deep pain in the upper right tibia that wakes him at night, with a firm, growing swelling below the knee. His alkaline phosphatase, normal for years, is now 690 U/L. An X-ray shows a destructive lytic area breaking through the cortex with a soft-tissue mass. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Reactivation of Paget disease",
+            "why": "Relapse can bring back pain and a rising alkaline phosphatase, but it does not destroy the cortex or form a soft-tissue mass."
+          },
+          {
+            "text": "Osteosarcoma arising in pagetic bone",
+            "correct": true,
+            "why": "Sarcoma develops in under 1% of people with Paget disease, most often osteosarcoma in the femur, pelvis, humerus or skull. New, severe, constant pain, a growing mass and cortical destruction are the warning signs. It needs urgent MRI and biopsy, and the outlook is poor."
+          },
+          {
+            "text": "Fissure fracture of the bowed tibia",
+            "why": "Small cracks on the outer (convex) side of a bowed pagetic bone can cause pain, but they appear as thin lucent lines, not a destructive lesion with a mass."
+          },
+          {
+            "text": "Hematogenous osteomyelitis",
+            "why": "Osteomyelitis usually brings fever and raised inflammatory markers. A growing mass breaking out of the bone in pagetic bone suggests a tumor."
+          },
+          {
+            "text": "Stress reaction from the tower climb",
+            "why": "Overuse can make the shin ache, but it does not destroy cortex or cause a sharp rise in alkaline phosphatase years into remission."
+          }
+        ],
+        "keyPoint": "New severe pain, swelling or a sharp rise in ALP in pagetic bone suggests secondary osteosarcoma (rare, under 1%): image and biopsy urgently."
+      },
+      {
+        "id": "p2-presbycusis",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "presbycusis",
+        "lead": "Part of his hearing loss was from age and noise. Here is a patient with only that.",
+        "ask": "A 69-year-old retired printing-press operator has had slowly worsening hearing in both ears for years. He hears people talking but cannot make out words in a busy restaurant. Otoscopy is normal. The Weber test is midline and air conduction is louder than bone conduction on both sides. Audiometry shows a symmetric loss that is worst at high frequencies, with a dip at 4 kHz. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "MRI of the internal auditory canals",
+            "why": "MRI looks for a vestibular schwannoma when the loss is one-sided or clearly asymmetric. His loss is symmetric."
+          },
+          {
+            "text": "A course of high-dose oral prednisone",
+            "why": "Steroids are used for sudden sensorineural hearing loss that develops over 3 days or less. His loss has come on over years."
+          },
+          {
+            "text": "Referral for a cochlear implant",
+            "why": "Cochlear implants are for severe to profound loss that hearing aids can no longer help. He has not tried hearing aids."
+          },
+          {
+            "text": "Fitting of hearing aids in both ears",
+            "correct": true,
+            "why": "Symmetric high-frequency sensorineural loss in an older adult, with a 4 kHz dip from years of noise, is presbycusis with noise-induced loss. It cannot be reversed; hearing aids improve communication, and hearing protection prevents more damage. Treating hearing loss may also lower the risk of cognitive decline."
+          },
+          {
+            "text": "Stapedectomy with a prosthesis",
+            "why": "Stapes surgery treats otosclerosis, a conductive loss in which bone conduction is louder than air conduction. His tests show a sensorineural loss."
+          }
+        ],
+        "keyPoint": "Bilateral, symmetric, high-frequency sensorineural loss in older adults (4 kHz dip with noise exposure): presbycusis and noise injury, treated with hearing aids and hearing protection."
+      },
+      {
+        "id": "p3-prostate-blastic",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "prostate-cancer",
+        "lead": "Last one: a different cause of a high bone alkaline phosphatase.",
+        "ask": "A 72-year-old man has had 3 months of low back and hip pain and has lost 6 kg. Calcium is 9.6 mg/dL, phosphate is normal, alkaline phosphatase is 520 U/L and GGT is normal. X-rays show many rounded sclerotic spots in the pelvis and lumbar vertebrae, without enlargement of the bones or cortical thickening. Which of the following is the most appropriate next step in evaluation?",
+        "options": [
+          {
+            "text": "Serum prostate-specific antigen",
+            "correct": true,
+            "why": "Many scattered sclerotic lesions in the spine and pelvis of an older man with weight loss suggest osteoblastic metastases, most often from prostate cancer (they reach the spine through the vertebral venous plexus). A high PSA supports it, and a biopsy confirms it. Unlike Paget disease, the bones are not enlarged and the cortex is not thickened."
+          },
+          {
+            "text": "Serum protein electrophoresis with free light chains",
+            "why": "Myeloma causes punched-out lytic lesions with a normal alkaline phosphatase. These lesions are sclerotic and the alkaline phosphatase is high."
+          },
+          {
+            "text": "Serum parathyroid hormone",
+            "why": "His calcium is normal, and hyperparathyroidism does not cause scattered sclerotic spots."
+          },
+          {
+            "text": "Serum carcinoembryonic antigen",
+            "why": "CEA is used to follow colorectal cancer, which rarely causes sclerotic bone metastases. It is not a good test for the most likely cancer here."
+          },
+          {
+            "text": "Bone-specific alkaline phosphatase",
+            "why": "A normal GGT already shows the enzyme comes from bone. Confirming it again does not find the cause."
+          }
+        ],
+        "keyPoint": "Many sclerotic bone lesions in an older man with a high bone ALP: think osteoblastic prostate metastases and check PSA. Paget disease enlarges bones and thickens the cortex instead."
+      }
+    ]
+  }
+}
