@@ -1,0 +1,668 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "surg-urethral-injury-01",
+  "status": "draft",
+  "title": "Open-book pelvic fracture with posterior urethral disruption after a crush injury",
+  "rotation": "surgery",
+  "guideline": "ATLS 10th edition (American College of Surgeons, 2018); AUA Urotrauma Guideline (2020 amendment); WSES-AAST guidelines on pelvic trauma (2017); EAU Guidelines on Urological Trauma",
+  "topics": [
+    {
+      "topicId": "pelvic-fracture",
+      "name": "Unstable pelvic ring fracture: pelvic binder over the greater trochanters during the primary survey",
+      "level": "step2"
+    },
+    {
+      "topicId": "trauma-airway-management",
+      "name": "Primary survey adjuncts: FAST, chest and pelvic X-rays; no CT while unstable",
+      "level": "step2"
+    },
+    {
+      "topicId": "urethral-injury",
+      "name": "Posterior urethral injury: blood at the meatus, inability to void, full bladder; anterior vs posterior urethra",
+      "level": "step2"
+    },
+    {
+      "topicId": "urethral-injury",
+      "name": "Retrograde urethrogram before any catheter; suprapubic drainage; delayed urethroplasty at about 3 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "urethral-injury",
+      "name": "Anatomy: why the membranous urethra tears with pelvic fractures",
+      "level": "step1"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Pelvic arterial bleeding: angioembolization vs preperitoneal packing; laparotomy only for intraperitoneal blood",
+      "level": "step2"
+    },
+    {
+      "topicId": "bladder-rupture",
+      "name": "Bladder rupture: CT cystogram; intraperitoneal (operative repair) vs extraperitoneal (catheter drainage)",
+      "level": "step2"
+    },
+    {
+      "topicId": "erectile-dysfunction",
+      "name": "Erectile dysfunction after pelvic fracture urethral injury: cavernous (parasympathetic) nerves",
+      "level": "step1"
+    },
+    {
+      "topicId": "spermatic-cord-and-scrotal-layers",
+      "name": "Colles fascia vs Buck fascia: straddle injury and penile fracture",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Austin Mercado",
+    "age": 27,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "buzz",
+        "color": "#141414"
+      }
+    },
+    "greeting": "The log pinned me right across the hips. I need to pee so badly, but nothing comes out.",
+    "afterEncounter": "So the tube in my belly stays until the repair. At least now I know why nobody pushed a catheter in."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 27-year-old man is brought to the trauma bay 45 minutes after a crush injury at work. He is a climbing arborist for a tree-care company. Today he was on the ground crew, lowering cut sections of a large oak by rope. A heavy section slipped out of its rigging, swung down and pinned him at hip level against the trunk. His coworkers freed him within a few minutes. Paramedics gave him 50 mcg of fentanyl and placed a cervical collar.",
+      "He has severe pain across the front of his pelvis and lower back. He last urinated before lunch, about 4 hours ago. He has no medical problems, takes no medications and has no allergies.",
+      "Airway: he is talking in full sentences. Breathing: equal breath sounds. Circulation: he is pale, cool and tachycardic. Two large-bore IV lines are in place. The massive transfusion protocol has been activated, and the first 2 units of uncrossmatched red cells are running. The secondary survey has not started."
+    ],
+    "exam": {
+      "general": "Awake, pale and sweaty. Groaning with pain. Glasgow Coma Scale score 15.",
+      "heent": "No head or facial wounds. Pupils equal and reactive. Cervical collar in place; no midline neck tenderness reported, but his pelvic pain is severe.",
+      "cardio": "Tachycardic, regular rhythm. Weak radial pulses. Capillary refill 4 seconds.",
+      "pulm": "Breath sounds equal on both sides. No chest wall tenderness.",
+      "abdomen": "Soft, not distended. Tender just above the pubis. No guarding of the upper abdomen.",
+      "msk": "Marked tenderness over the pubic symphysis and the right sacroiliac joint. One gentle compression of the iliac wings shows abnormal movement of the pelvis; it is not repeated. Legs equal in length.",
+      "neuro": "Moves all four limbs. Sensation intact in both legs."
+    },
+    "vitals": {
+      "temp": 36.2,
+      "hr": 128,
+      "bp": "84/56",
+      "rr": 24,
+      "spo2": 97,
+      "weight": 78
+    },
+    "tests": [
+      {
+        "id": "us-fast",
+        "result": "No free fluid in the right upper quadrant, left upper quadrant, pelvis or pericardium. Lung sliding present on both sides."
+      },
+      {
+        "id": "cxr",
+        "result": "Portable film: lungs clear. No pneumothorax or hemothorax. No rib fractures. Normal mediastinum."
+      },
+      {
+        "id": "xr-hip",
+        "name": "AP pelvis X-ray (trauma bay)",
+        "result": "The pubic symphysis is widened to 4.5 cm. The front of the right sacroiliac joint is widened. No acetabular fracture. Pattern of an anteroposterior compression (open-book) pelvic ring injury."
+      }
+    ],
+    "findings": [
+      "pallor",
+      "diaphoresis",
+      "cervical-collar",
+      "iv-bag"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-pelvic-binder",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pelvic-fracture",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Exploratory laparotomy",
+          "why": "The FAST shows no blood in the abdomen. His bleeding is in the pelvis, behind the peritoneum, from torn veins, bone edges and sometimes arteries. Opening the abdomen does not reach this bleeding and can release the pressure that is helping to contain it.",
+          "harmful": true
+        },
+        {
+          "text": "CT of the abdomen and pelvis with IV contrast",
+          "why": "CT is for patients whose blood pressure is stable or who respond to resuscitation. A patient in shock should not leave the trauma bay for the scanner before the bleeding is being controlled."
+        },
+        {
+          "text": "Pelvic binder centered over the greater trochanters",
+          "correct": true,
+          "why": "He is in shock with a negative FAST and an open-book pelvic fracture, so the pelvis is the likely source. A binder (or a sheet tied tightly) closes the widened ring, reduces the pelvic volume and holds the bone ends still so clots can form. It goes around the greater trochanters, not the iliac crests, with the knees and ankles brought together. Blood products and tranexamic acid continue at the same time."
+        },
+        {
+          "text": "Urethral catheter to monitor urine output",
+          "why": "Urine output matters, but a catheter is never placed in a man with a pelvic fracture before the meatus, scrotum and perineum have been examined. A blind catheter can turn a partial urethral tear into a complete one. It also does nothing to stop the bleeding.",
+          "harmful": true
+        },
+        {
+          "text": "Two liters of crystalloid before any more blood",
+          "why": "Large volumes of crystalloid dilute clotting factors, cool the patient and worsen acidosis. ATLS limits crystalloid to about 1 liter in adults; a patient in hemorrhagic shock gets blood products early, in a balanced ratio of red cells, plasma and platelets."
+        }
+      ],
+      "keyPoint": "Hypotension, negative FAST and an unstable pelvic ring: put on a pelvic binder over the greater trochanters right away, with blood products and tranexamic acid.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Bay 15 min",
+        "text": [
+          "A pelvic binder is tightened over his greater trochanters with his knees and ankles strapped together. A repeat pelvic X-ray shows the symphysis gap closed to 1.5 cm. He has received 2 units of red cells, 2 units of plasma and 1 g of tranexamic acid. His blood pressure has come up.",
+          "During the secondary survey you examine his genitals and perineum. There is a drop of blood at the urethral meatus. He says he has a strong urge to urinate but cannot pass anything. A tender, rounded fullness rises above the pubis and is dull to percussion. On rectal exam, tone is normal and there is no blood; the prostate cannot be clearly felt within a soft, boggy swelling."
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "104/66",
+          "rr": 20
+        },
+        "exam": {
+          "abdomen": "Soft. Tender, dull fullness in the suprapubic area, consistent with a distended bladder.",
+          "gu": "Blood at the urethral meatus. Mild swelling and bruising at the base of the scrotum. No perineal bruising. Testes normal.",
+          "rectal": "Normal tone. No blood. Prostate not clearly palpable; boggy swelling above it.",
+          "msk": "Pelvic binder in place over the greater trochanters."
+        },
+        "labs": [
+          {
+            "title": "Arrival blood count and coagulation",
+            "values": {
+              "hgb": 11.6,
+              "hct": 35,
+              "plt": 228,
+              "pt": 14.1,
+              "inr": 1.3,
+              "ptt": 31,
+              "fibrinogen": 210
+            }
+          },
+          {
+            "title": "Arrival chemistry",
+            "values": {
+              "na": 140,
+              "k": 4.2,
+              "cl": 106,
+              "hco3": 18,
+              "bun": 16,
+              "cr": 1.1,
+              "glu": 148,
+              "lactate": 4.6,
+              "etoh": "Not detected"
+            }
+          },
+          {
+            "title": "Type and screen",
+            "values": {
+              "abo-rh": "O positive",
+              "ab-screen": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "pallor",
+          "cervical-collar",
+          "pelvic-binder",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-urethral-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "urethral-injury",
+      "ask": "Which of the following is the most likely cause of his urinary findings?",
+      "options": [
+        {
+          "text": "Disruption of the posterior (membranous) urethra",
+          "correct": true,
+          "why": "The classic findings after a pelvic ring fracture: blood at the meatus, inability to void and a full bladder that can be felt above the pubis. The posterior urethra is tethered at the pelvic floor, so it tears when the ring is forced apart. A prostate that is high-riding or cannot be felt fits too, but a rectal exam is unreliable in a pelvic hematoma and is not needed to make the diagnosis."
+        },
+        {
+          "text": "Tear of the anterior (bulbar) urethra",
+          "why": "The bulbar urethra is crushed against the pubic arch in a straddle injury, such as landing astride a beam. It causes blood at the meatus with a butterfly-shaped bruise across the perineum, usually without a pelvic fracture. His perineum is not bruised and his injury is a pelvic ring disruption."
+        },
+        {
+          "text": "Extraperitoneal bladder rupture",
+          "why": "This is the most common bladder injury with pelvic fractures, but its main sign is gross hematuria, and the bladder leaks rather than filling up. It does not explain blood at the meatus with a tense, palpable bladder. It can coexist with a urethral tear, which is why the bladder is assessed later."
+        },
+        {
+          "text": "Intraperitoneal bladder rupture",
+          "why": "A blow to a full bladder can split the dome into the peritoneal cavity. Urine leaks into the abdomen, so the bladder does not stay distended, and the FAST would show free fluid. His FAST was negative and his bladder is full."
+        },
+        {
+          "text": "Urinary retention from opioid analgesia",
+          "why": "Opioids can make it hard to void, but they do not cause blood at the meatus. With a pelvic fracture, blood at the meatus means a urethral injury until proven otherwise."
+        }
+      ],
+      "keyPoint": "Pelvic fracture + blood at the meatus + inability to void + palpable full bladder = posterior (membranous) urethral injury. Straddle injury with a perineal butterfly bruise = anterior (bulbar) urethral injury.",
+      "reveal": {
+        "text": [
+          "The resident agrees. Behind you, the nurse has opened a catheter kit to start hourly urine output measurements."
+        ]
+      }
+    },
+    {
+      "id": "q3-retrograde-urethrogram",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "urethral-injury",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "One gentle catheter attempt with lidocaine gel",
+          "why": "Even a gentle blind attempt can push the catheter out through the tear into the pelvic hematoma, turn a partial tear into a complete one, and introduce infection into the hematoma. The urethra must be imaged first.",
+          "harmful": true
+        },
+        {
+          "text": "CT cystogram after the trauma CT",
+          "why": "A CT cystogram looks for bladder rupture and is indicated for gross hematuria with a pelvic fracture. It needs the bladder filled through a catheter, which cannot be placed until the urethra has been shown to be intact."
+        },
+        {
+          "text": "Rectal exam to locate the prostate",
+          "why": "It has already been done, and it was unreliable here, as it often is: a pelvic hematoma hides the prostate. A high-riding prostate is a classic sign, but its absence does not rule out a tear. Imaging decides."
+        },
+        {
+          "text": "Retrograde urethrogram",
+          "correct": true,
+          "why": "Contrast is injected gently through a small catheter seated just inside the meatus while X-rays are taken. A leak of contrast shows where the urethra is torn, and whether contrast still reaches the bladder separates a partial tear from a complete one. It takes only minutes and is done before any catheter is passed. In a patient who is going to CT anyway, it is usually done right after the scan, on the CT table, so leaked contrast does not hide or mimic bleeding on the CT images."
+        },
+        {
+          "text": "Wait for spontaneous voiding, then a urinalysis",
+          "why": "His bladder is already full and he cannot void. Straining to void through a torn urethra can push urine into the pelvic hematoma. Hematuria testing does not locate a urethral injury."
+        }
+      ],
+      "keyPoint": "Blood at the meatus (or any sign of urethral injury) after pelvic trauma: retrograde urethrogram before any urethral catheter.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Bay 35 min",
+        "text": [
+          "Because he is responding to transfusion, the catheter kit is put away and he goes to CT with the trauma team. Right after the scan, a retrograde urethrogram is done on the CT table.",
+          "Back in the trauma bay his blood pressure starts to fall again. Two more units of red cells bring it up to 92/60, but over the next 10 minutes it drifts back down. In total he has received 4 units of red cells, 4 units of plasma and 1 unit of platelets. A repeat FAST is still negative. The interventional radiology suite is staffed and can take him within 15 minutes."
+        ],
+        "vitals": {
+          "temp": 35.9,
+          "hr": 122,
+          "bp": "86/56",
+          "rr": 24
+        },
+        "tests": [
+          {
+            "id": "ct-spine",
+            "result": "No fracture or malalignment of the cervical spine."
+          },
+          {
+            "id": "ct-abd-contrast",
+            "result": "Open-book pelvic fracture: symphysis gap 1.5 cm in the binder, widened front of the right sacroiliac joint. Large pelvic hematoma extending into the lower retroperitoneum, with a focus of active arterial contrast leak (blush) from a branch of the right internal iliac artery. The bladder is distended and pushed upward by the hematoma, with no contrast leak around it on delayed images. Liver, spleen, kidneys and bowel normal. No free intraperitoneal fluid or air."
+          },
+          {
+            "id": "rug",
+            "result": "Done on the CT table after the scan. Contrast fills the penile and bulbar urethra normally, then leaks out at the membranous urethra, just below the prostate, into the pelvis and perineum. No contrast reaches the bladder. Complete disruption of the posterior (membranous) urethra."
+          },
+          {
+            "id": "us-fast",
+            "result": "Repeat: no free fluid in the abdomen or pericardium."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "diaphoresis",
+          "pelvic-binder",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-pelvic-hemorrhage",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Exploratory laparotomy",
+          "why": "The FAST and CT show no blood in the abdomen. His bleeding is in the pelvis, outside the peritoneum. A laparotomy would not control it and can release its tamponade.",
+          "harmful": true
+        },
+        {
+          "text": "Pelvic angiography with embolization",
+          "correct": true,
+          "why": "He is a transient responder: his blood pressure rises with blood, then drifts down again despite the binder. CT shows an arterial blush in the pelvis, and the interventional suite is ready. Angiography finds the bleeding branch of the internal iliac artery and blocks it with gelatin sponge or coils. It is the best choice when an interventional suite is ready quickly. Transfusion continues during the procedure."
+        },
+        {
+          "text": "Preperitoneal pelvic packing",
+          "why": "Packing through a small incision above the pubis, outside the peritoneum, presses on bleeding veins and bone surfaces. It is favored, with an external fixator, for a patient who does not respond to blood at all or when angiography is not quickly available. He still responds briefly to transfusion, the source is arterial and the suite is ready within minutes, so embolization is the better first choice."
+        },
+        {
+          "text": "Norepinephrine infusion to raise the blood pressure",
+          "why": "Hemorrhagic shock is treated by stopping the bleeding and replacing blood. Vasopressors squeeze an already empty circulation, reduce blood flow to organs and hide ongoing blood loss.",
+          "harmful": true
+        },
+        {
+          "text": "Loosen the binder to re-examine the pelvis",
+          "why": "The binder is helping to hold the clot in place. It stays on until the pelvis is stabilized with an external fixator or internal fixation. Repeated pelvic examination also breaks up clot.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Pelvic fracture bleeding with a negative FAST, a transient response to blood and an arterial blush: angioembolization. Preperitoneal packing (with external fixation) for a non-responder or when angiography is not quickly available. Laparotomy only for blood in the abdomen.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Angiography shows active bleeding from the right superior gluteal artery, which is embolized with coils. He is moved to the surgical intensive care unit with the binder still on.",
+          "He is now complaining of pressure low in his belly. A bedside bladder scan shows about 800 mL in his bladder. Urology has come to see him. Orthopedics plans to stabilize the pelvis in the operating room tomorrow morning with an anterior external fixator and a percutaneous right sacroiliac screw."
+        ],
+        "vitals": {
+          "temp": 36.6,
+          "hr": 102,
+          "bp": "114/70",
+          "rr": 18
+        },
+        "exam": {
+          "general": "Awake and more comfortable at rest. Color improving.",
+          "cardio": "Mildly tachycardic. Radial pulses strong. Capillary refill 2 seconds.",
+          "abdomen": "Tender, tense suprapubic fullness, dull to percussion."
+        },
+        "labs": [
+          {
+            "title": "After embolization",
+            "values": {
+              "hgb": 9.4,
+              "hct": 28,
+              "plt": 118,
+              "inr": 1.4,
+              "fibrinogen": 165,
+              "lactate": 2.6,
+              "cr": 1.0
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "bladder-scan",
+            "result": "Estimated bladder volume 810 mL."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "pelvic-binder",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-bladder-drainage",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "urethral-injury",
+      "ask": "Which of the following is the most appropriate way to drain his bladder?",
+      "options": [
+        {
+          "text": "Urethral catheter passed by the urologist with firm pressure",
+          "why": "The urethrogram showed a complete disruption. Forcing a catheter blindly will not find the far end of the torn urethra; it pushes the tip into the pelvic hematoma, which can infect it and enlarge the gap.",
+          "harmful": true
+        },
+        {
+          "text": "Open repair of the urethra today",
+          "why": "Repairing the urethra in the first days means operating through a fresh pelvic hematoma with swollen, bleeding tissue. It has higher rates of bleeding, incontinence and erectile dysfunction than a delayed repair."
+        },
+        {
+          "text": "Percutaneous nephrostomy tubes in both kidneys",
+          "why": "Nephrostomy tubes drain kidneys that are blocked above the bladder. His kidneys and ureters are fine; the block is below a full bladder, which can be drained directly and more simply."
+        },
+        {
+          "text": "Intermittent straight catheterization every 6 hours",
+          "why": "Each pass of a catheter would meet the same complete tear. Intermittent catheterization is for patients with an intact urethra who cannot empty, such as with a neurogenic bladder.",
+          "harmful": true
+        },
+        {
+          "text": "Suprapubic catheter",
+          "correct": true,
+          "why": "A tube placed through the lower abdominal wall into the bladder, here under ultrasound guidance into the distended bladder, drains urine without touching the torn urethra. It goes in high in the midline, away from the planned fixator pins and any later plating incision. Prompt urinary drainage is needed for every patient with a pelvic fracture urethral injury. A urologist may instead attempt endoscopic realignment over a guidewire if the patient is stable, but blind catheter passage is never the answer."
+        }
+      ],
+      "keyPoint": "Complete posterior urethral disruption: drain the bladder with a suprapubic catheter (or urologic endoscopic realignment), never a blind urethral catheter.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 1",
+        "text": [
+          "Within the hour, the urologist placed a suprapubic catheter at the bedside under ultrasound guidance, high in the midline. It drained 850 mL of clear yellow urine, and his pressure pain eased right away. His urine has stayed clear, with no blood, and output is 70-100 mL per hour.",
+          "This morning orthopedics placed an anterior external fixator and a right sacroiliac screw, and the binder was removed. He has needed no more blood since the embolization."
+        ],
+        "vitals": {
+          "temp": 37.1,
+          "hr": 92,
+          "bp": "120/74",
+          "rr": 16
+        },
+        "exam": {
+          "general": "Alert and comfortable at rest.",
+          "abdomen": "Soft. Suprapubic catheter site clean and dry. No suprapubic fullness.",
+          "msk": "Anterior external fixator in place across the pelvis. Pin sites clean."
+        },
+        "findings": [
+          "suprapubic-catheter",
+          "external-fixator-pelvis",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-membranous-urethra",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "urethral-injury",
+      "ask": "He asks why the tear happened deep in the pelvis and not along the penis. Which of the following best explains why this part of the urethra tears when the pelvic ring is disrupted?",
+      "options": [
+        {
+          "text": "It lies within the corpus spongiosum, which splits easily",
+          "why": "The corpus spongiosum surrounds the bulbar and penile urethra, below the perineal membrane. The membranous urethra lies above it, within the external sphincter, and has no spongy tissue around it."
+        },
+        {
+          "text": "It is the widest and most distensible part of the urethra",
+          "why": "That describes the prostatic urethra. The membranous urethra is the narrowest and least distensible part apart from the external meatus."
+        },
+        {
+          "text": "It is held between two fixed points that are pulled apart",
+          "correct": true,
+          "why": "The membranous urethra is a short, thin segment that crosses the perineal membrane (urogenital diaphragm), surrounded by the external urethral sphincter. Above it, the prostate is anchored to the pubis by the puboprostatic ligaments; below it, the urethra is fixed by the perineal membrane. When the pelvic ring is forced apart, the segment between these two anchors is stretched and torn, usually where it meets the bulbar urethra."
+        },
+        {
+          "text": "It is crushed against the pubic arch by a blow from below",
+          "why": "That is the mechanism of a straddle injury, and it tears the bulbar urethra, which lies within the corpus spongiosum below the perineal membrane."
+        },
+        {
+          "text": "It is supplied by end arteries that thrombose easily",
+          "why": "The tear is a mechanical shearing injury, not an ischemic one, and it happens at the moment of impact. Its location is decided by where the urethra is anchored. The segment is surrounded by the external urethral sphincter, a skeletal muscle supplied by the pudendal nerve, which is one reason incontinence can follow these injuries."
+        }
+      ],
+      "keyPoint": "Urethra, top to bottom: prostatic, membranous (through the perineal membrane, with the external sphincter; tears with pelvic fractures), bulbar (straddle injuries), penile. Only the bladder dome is covered by peritoneum.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 5",
+        "text": [
+          "He is out of the intensive care unit and sitting in a chair with physical therapy. His hemoglobin has been stable for 3 days. The suprapubic catheter drains clear urine. He asks the urology team what happens next with his urethra and when he can go back to work."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 80,
+          "bp": "124/76",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Day 5",
+            "values": {
+              "hgb": 9.8,
+              "hct": 30,
+              "plt": 236,
+              "cr": 0.9,
+              "bun": 12
+            }
+          }
+        ],
+        "findings": [
+          "suprapubic-catheter",
+          "external-fixator-pelvis",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-delayed-urethroplasty",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "urethral-injury",
+      "ask": "Which of the following is the most appropriate plan for his urethral injury?",
+      "options": [
+        {
+          "text": "Remove the suprapubic catheter at 2 weeks and try voiding",
+          "why": "A complete disruption does not heal back into a working channel. The gap fills with scar, so he would be unable to void and would need the tube replaced."
+        },
+        {
+          "text": "Open urethral repair before discharge this week",
+          "why": "The pelvic hematoma is still being absorbed and the tissue planes are swollen. Early open repair carries more bleeding, incontinence and erectile dysfunction than waiting for the area to settle."
+        },
+        {
+          "text": "A permanent suprapubic catheter",
+          "why": "A lifelong catheter brings infections, stones and a reduced quality of life. A 27-year-old with a short gap is an excellent candidate for repair."
+        },
+        {
+          "text": "Keep the catheter, then urethroplasty in about 3 months",
+          "correct": true,
+          "why": "The suprapubic catheter stays while the hematoma resolves and the scar matures, usually about 3 months. Imaging of the urethra from above (through the suprapubic tube) and below (a urethrogram) then measures the gap, and a urologist removes the scar and joins the healthy ends (anastomotic urethroplasty) through the perineum. He should be told about the long-term risks of this injury: stricture, erectile dysfunction and, less often, incontinence."
+        },
+        {
+          "text": "Repeated urethral dilation starting now",
+          "why": "Dilation is sometimes used for short strictures in a urethra that is still continuous. His urethra is completely separated, and passing dilators now would tear into the hematoma."
+        }
+      ],
+      "keyPoint": "Pelvic fracture urethral disruption: suprapubic drainage now, delayed anastomotic urethroplasty at about 3 months. Long-term risks: stricture, erectile dysfunction, incontinence.",
+      "reveal": {
+        "time": "4 months later",
+        "at": "Month 4",
+        "text": [
+          "He went home on day 10 with the suprapubic catheter and a walker. The external fixator was removed at 8 weeks.",
+          "At 3 months, combined imaging through the suprapubic tube and the meatus showed a 1.5 cm gap at the membranous urethra. He had a perineal anastomotic urethroplasty, and the catheters were removed 3 weeks later. He now voids with a strong stream and stays dry. His erections are weaker than before the injury, and he has started treatment with a urologist who specializes in sexual health. He is back at work with the tree-care company, on the ground crew for now."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "122/78",
+          "rr": 14
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Mercado to Dr. Okoye: the crush injury, the open-book fracture, the blood at the meatus, the urethrogram before any catheter, the embolization and the plan for delayed repair.",
+    "questions": [
+      {
+        "id": "p1-intraperitoneal-bladder",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "bladder-rupture",
+        "lead": "His bladder turned out to be intact. Here is one that was not.",
+        "ask": "A 33-year-old man is brought in after a car crash in which he was the restrained driver. He had been drinking beer for several hours before driving. He has lower abdominal pain and has not voided. There is no blood at the meatus, and a urethral catheter passes easily but drains only 60 mL of bloody urine. By the next morning his creatinine has risen from 0.9 to 2.6 mg/dL and his abdomen is distended. A CT cystogram, done after filling the bladder with 350 mL of dilute contrast through the catheter, shows contrast outlining loops of bowel and filling the paracolic gutters. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Catheter drainage for 10-14 days, then a repeat cystogram",
+            "why": "This is the treatment for an extraperitoneal rupture, the more common type with pelvic fractures, where contrast leaks in flame-shaped streaks into the tissue around the bladder. Catheter drainage alone is not used there either if the bladder neck is torn, bone fragments are in the bladder, the rectum or vagina is also injured, or open pelvic surgery is already planned. An intraperitoneal tear does not heal with drainage alone."
+          },
+          {
+            "text": "Operative repair of the bladder",
+            "correct": true,
+            "why": "Contrast around bowel loops means an intraperitoneal rupture. The dome, the only part of the bladder covered by peritoneum, splits when a full bladder is struck, as with a seat belt after drinking. Urine keeps leaking into the abdomen, causing ascites and peritonitis, so the tear is closed surgically, followed by catheter drainage."
+          },
+          {
+            "text": "Hemodialysis for acute kidney injury",
+            "why": "His kidneys are working. Urea and creatinine in the urine leaking into the peritoneum are absorbed back into the blood across the peritoneal lining, so the levels rise even though the kidneys are fine. They fall once the leak is repaired."
+          },
+          {
+            "text": "IV fluids and a repeat creatinine in 12 hours",
+            "why": "The rising creatinine is not from low volume; it comes from urine being reabsorbed from the peritoneum. Fluids will not close the hole, and waiting allows peritonitis to develop."
+          },
+          {
+            "text": "Replace the urethral catheter with a suprapubic catheter",
+            "why": "His urethra is intact, as shown by the easy catheter passage. Changing the type of drainage does not stop urine from leaking through the dome into the abdomen."
+          }
+        ],
+        "keyPoint": "Gross hematuria with a pelvic fracture: CT cystogram with retrograde filling of at least 300-350 mL (a routine CT with a clamped catheter is not enough). Intraperitoneal rupture (dome, contrast around bowel, rising creatinine from urine reabsorption) = operative repair. Extraperitoneal (flame-shaped leak) = catheter drainage 10-14 days unless the bladder neck is involved, bone is in the bladder, there is an associated rectal or vaginal injury, or open pelvic surgery is planned."
+      },
+      {
+        "id": "p2-erectile-dysfunction",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "erectile-dysfunction",
+        "lead": "He worried about his erections. Let's see why.",
+        "ask": "Erectile dysfunction is common after a pelvic fracture with a posterior urethral injury. Damage to which of the following, which run close to the prostate and membranous urethra, most directly explains it?",
+        "options": [
+          {
+            "text": "Pudendal nerves",
+            "why": "The pudendal nerve is somatic. It carries sensation from the penis (dorsal nerve) and supplies the external sphincter and the bulbospongiosus and ischiocavernosus muscles, which drive ejaculation. It runs in the pudendal (Alcock) canal in the lateral wall of the ischioanal fossa, farther from the tear. Injury causes numbness and weak ejaculation more than loss of erection."
+          },
+          {
+            "text": "Hypogastric nerves",
+            "why": "These carry sympathetic fibers (T10-L2) that cause emission of semen into the urethra and close the bladder neck. They do not produce erection."
+          },
+          {
+            "text": "Genitofemoral nerves",
+            "why": "The genital branch supplies the cremaster muscle and the skin of the front of the scrotum. It plays no part in erection."
+          },
+          {
+            "text": "Obturator nerves",
+            "why": "The obturator nerve can be injured with pelvic fractures, but it supplies the thigh adductors and skin of the inner thigh."
+          },
+          {
+            "text": "Cavernous nerves",
+            "correct": true,
+            "why": "The cavernous nerves carry parasympathetic fibers from S2-S4 (pelvic splanchnic nerves). They run beside the prostate and through the pelvic floor next to the membranous urethra, so the same shearing force can tear them. Their nitric oxide release relaxes the smooth muscle of the corpora so they fill with blood. Injury to the internal pudendal arteries can add a vascular cause."
+          }
+        ],
+        "keyPoint": "Erection = parasympathetic (pelvic splanchnic S2-S4 via the cavernous nerves); emission = sympathetic (hypogastric); ejaculation = somatic (pudendal). Remember point, squeeze, shoot."
+      },
+      {
+        "id": "p3-colles-fascia",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "spermatic-cord-and-scrotal-layers",
+        "lead": "Last one, on the other half of the urethra.",
+        "ask": "A 36-year-old man slips on a ladder and lands astride one of its steel rungs. He has blood at the meatus and a butterfly-shaped bruise across the perineum. Over the next day, blood spreads into the scrotum, the penis and the lower abdominal wall, but not into the thighs. Which of the following layers limits the spread to this pattern?",
+        "options": [
+          {
+            "text": "Colles fascia",
+            "correct": true,
+            "why": "His bulbar urethra tore and the bleeding broke through Buck fascia. Colles fascia then contains it: it is fixed behind to the perineal membrane and at the sides to the ischiopubic rami, and it continues as the dartos of the scrotum and penis and as Scarpa fascia of the abdominal wall. Scarpa fascia in turn fuses with the fascia lata just below the inguinal ligament. So blood and urine spread to the perineum, scrotum, penis and up the abdominal wall, but not into the thighs or back toward the anus."
+          },
+          {
+            "text": "Buck fascia",
+            "why": "If Buck fascia stays intact, blood is held to the penile shaft in a sleeve. That is the usual picture of a penile fracture, a tear of the tunica albuginea during an erection with a crack, sudden loss of the erection and a swollen, bruised, bent penis. The butterfly perineal pattern means the bleeding has passed through Buck fascia."
+          },
+          {
+            "text": "Camper fascia",
+            "why": "Camper fascia is loose fat with no firm attachments, so it does not set boundaries for fluid. The membranous layer (Scarpa, continuous with Colles) does."
+          },
+          {
+            "text": "Transversalis fascia",
+            "why": "This lies deep to the abdominal muscles, lining the abdominal cavity. Blood from a bulbar urethral tear stays superficial to the abdominal muscles."
+          },
+          {
+            "text": "Tunica albuginea",
+            "why": "It is the tough coat around the erectile bodies; its rupture is a penile fracture, which needs urgent surgical repair. It does not limit bleeding in the perineum or abdominal wall."
+          }
+        ],
+        "keyPoint": "Bulbar urethral tear with Buck fascia broken: blood and urine are held by Colles fascia (perineum, scrotum, penis, lower abdominal wall, not the thighs). Buck fascia intact: confined to the penile shaft. Penile fracture = tunica albuginea tear, needs urgent repair."
+      }
+    ]
+  }
+}
