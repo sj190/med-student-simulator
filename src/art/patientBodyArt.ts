@@ -1707,6 +1707,21 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + 4, 60, white);
       p.px(x + (x === 26 ? 4 : 1), 61, blend(t.fingertips, '#fbf4ec', 0.7));
     }
+    if (f.has('hand-synovitis')) {
+      // puffy, reddened knuckles: the hand widens at the joints
+      const puff = blend(t.skin, '#d0453a', 0.18);
+      p.rect(x - 1, 58, 1, 2, puff);
+      p.rect(x + 6, 58, 1, 2, puff);
+      p.rect(x, 58, 6, 1, puff);
+      for (const dx of [1, 3, 5]) p.px(x + dx - (x === 26 ? 0 : 1), 58, t.skinLight); // shine on each swollen knuckle
+      p.rect(x, 60, 6, 1, puff); // swollen middle finger joints
+    }
+    if (f.has('hyperpigmentation')) {
+      // darker skin over the knuckles and in the finger creases
+      const dark = shade(t.skin, -0.4);
+      for (const dx of [0, 2, 4]) p.px(x + dx + (x === 26 ? 1 : 0), 59, dark);
+      p.px(x + (x === 26 ? 2 : 3), 61, shade(t.fingertips, -0.35));
+    }
     if (x === 60 && f.has('thumb-spica-left')) {
       // thumb spica: the cast wraps the wrist and the thumb (inner side of the patient's left hand); fingers free
       p.rect(x, 57, 3, 4, '#f3f1ea');
