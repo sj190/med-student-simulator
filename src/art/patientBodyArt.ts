@@ -526,6 +526,17 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     px(sx + 2, 87, WHITE);
     px(sx + 5, 87, WHITE);
   });
+  if (f.has('leg-rotated-right')) {
+    // hip fracture: the patient's right leg lies shorter and turned outward, the foot pointing to the side
+    const { x, w } = legs[0];
+    const sx = x - 1;
+    rect(sx, 83, w + 2, 2, SOCK);
+    rect(sx, 83, w + 2, 1, SOCK_DARK);
+    rect(sx - 3, 85, 3, 3, SOCK); // toes turned out
+    rect(sx - 3, 87, 3, 1, SOCK_DARK);
+    rect(sx - 3, 85, 1, 1, SOCK_DARK);
+    rect(x + w - 2, 74, 2, 9, t.skinShade); // the shin rolls outward
+  }
   if (f.has('foley-catheter')) {
     // catheter tubing from under the gown to the bag on the bed frame
     p.line([[59, 68], [62, 71], [66, 72]], URINE_TUBE);
@@ -1439,6 +1450,13 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     rect(41, 17, 3, 1, t.skinShade);
     rect(48, 17, 3, 1, t.skinShade);
   }
+  if (f.has('ptosis-right') && !f.has('drowsy') && !f.has('endotracheal-tube') && !f.has('ptosis')) {
+    // Horner syndrome on the patient's right (viewer's left): the upper lid droops and the pupil is small
+    rect(41, 17, 3, 1, t.skinShade);
+    rect(41, 18, 3, 1, blend(t.skinShade, OUT, 0.35));
+    rect(41, 19, 3, 1, t.eyeWhite);
+    px(42, 19, OUT);
+  }
   if (f.has('mydriasis') && !f.has('drowsy') && !f.has('endotracheal-tube') && !f.has('flat-affect') && !f.has('ptosis')) {
     // dilated pupils: the dark centre fills most of each eye, with a small catchlight
     for (const x of [41, 48]) {
@@ -1708,8 +1726,8 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.px(x + (x === 26 ? 4 : 1), 61, blend(t.fingertips, '#fbf4ec', 0.7));
     }
     if (f.has('hand-synovitis')) {
-      // puffy, reddened knuckles: the hand widens at the joints
-      const puff = blend(t.skin, '#d0453a', 0.18);
+      // puffy knuckles without redness: the hand widens at the joints
+      const puff = shade(t.skin, 0.08);
       p.rect(x - 1, 58, 1, 2, puff);
       p.rect(x + 6, 58, 1, 2, puff);
       p.rect(x, 58, 6, 1, puff);
@@ -1721,6 +1739,12 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       const dark = shade(t.skin, -0.4);
       for (const dx of [0, 2, 4]) p.px(x + dx + (x === 26 ? 1 : 0), 59, dark);
       p.px(x + (x === 26 ? 2 : 3), 61, shade(t.fingertips, -0.35));
+    }
+    if (x === 60 && f.has('hand-dressing-left')) {
+      // gauze dressing over the back of the patient's left hand, taped at the wrist; fingertips free
+      p.rect(x, 57, 6, 3, WHITE);
+      p.rect(x, 59, 6, 1, GAUZE_SHADE);
+      p.rect(x, 57, 6, 1, TAPE);
     }
     if (x === 60 && f.has('thumb-spica-left')) {
       // thumb spica: the cast wraps the wrist and the thumb (inner side of the patient's left hand); fingers free
