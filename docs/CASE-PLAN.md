@@ -159,7 +159,7 @@ Hair styles: short, long, bun, buzz.
 | psych-inhalant-01 | inhalant-intoxication, cannabis-intoxication | Teen with a rash around the mouth, slurred speech and paint on his hands | Cody Harrington, 15 M, #ffdbac, short #b5651d | planned |
 | psych-aspd-01 | antisocial-personality-disorder, conduct-disorder, malingering | Court-ordered evaluation; childhood conduct problems; lying without remorse | Mr. Shane Corbett, 29 M, #ffdbac, buzz #6b4a2f | reviewed |
 | psych-valproate-01 | valproate-adverse-effects, carbamazepine-toxicity | Bipolar disorder on valproate: confusion with high ammonia; liver tests; pregnancy planning | Ms. Daniela Acosta, 28 F, #c68642, long #141414 | reviewed |
-| psych-autism-01 | autism-spectrum-disorder, fragile-x-syndrome | Toddler with no words and repetitive play; parent worried; screening and genetic testing | Lucas Mwangi, 2 M, #5c3a21, short #141414 | planned |
+| psych-autism-01 | autism-spectrum-disorder, fragile-x-syndrome | Toddler with no words and repetitive play; parent worried; screening and genetic testing | Lucas Mwangi, 2 M, #5c3a21, short #141414 | reviewed |
 | psych-postpartum-01 | postpartum-depression, postpartum-blues | Low mood six weeks after delivery; blues vs depression; screening; SSRI while breastfeeding | Mrs. Jia Lim, 30 F, #f1c27d, long #141414 | reviewed |
 
 ## Neurology (neuro)
