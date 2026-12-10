@@ -277,4 +277,4 @@ Hair styles: short, long, bun, buzz.
 | fm-tinea-versicolor-01 | tinea-versicolor, pityriasis-rosea, tinea-corporis | Light patches after a humid summer; KOH prep; topical antifungal; rash lookalikes | Mr. Malcolm Toure, 24 M, #8d5524, buzz #141414 | reviewed |
 | fm-plantar-01 | plantar-fasciitis, achilles-tendinopathy | Heel pain worst on the first steps of the morning; stretching; when to image | Ms. Gina Marchetti, 45 F, #f1c27d, long #2b1a10 | reviewed |
 | fm-hpylori-01 | helicobacter-pylori-infection, functional-dyspepsia, gastroesophageal-reflux-disease | Upper abdominal burning; alarm features; test-and-treat; confirming cure | Mr. Bilal Chaudhry, 36 M, #a8723f, short #141414 | reviewed |
-| fm-mono-01 | infectious-mononucleosis, peritonsillar-abscess | Sore throat and fatigue in a college student; heterophile test; rash after amoxicillin; no contact sports | Mr. Caleb Sorensen, 19 M, #ffdbac, short #d8b45a | planned |
+| fm-mono-01 | infectious-mononucleosis, peritonsillar-abscess | Sore throat and fatigue in a college student; heterophile test; rash after amoxicillin; no contact sports | Mr. Caleb Sorensen, 19 M, #ffdbac, short #d8b45a | reviewed |

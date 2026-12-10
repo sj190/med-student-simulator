@@ -1,0 +1,596 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-mono-01",
+  "status": "draft",
+  "title": "Infectious mononucleosis with an amoxicillin rash, then a peritonsillar abscess",
+  "rotation": "fm",
+  "guideline": "CDC clinical overview of Epstein-Barr virus and infectious mononucleosis; IDSA guideline for group A streptococcal pharyngitis (2012); AAAAI/ACAAI drug allergy practice parameter (2022)",
+  "topics": [
+    {
+      "topicId": "infectious-mononucleosis",
+      "name": "EBV mononucleosis: who gets it, exam findings, and the lookalikes (strep, acute HIV, CMV, toxoplasmosis)",
+      "level": "step2"
+    },
+    {
+      "topicId": "infectious-mononucleosis",
+      "name": "Heterophile (monospot) test, its early false negatives, and EBV-specific antibodies (VCA IgM, VCA IgG, EBNA)",
+      "level": "step2"
+    },
+    {
+      "topicId": "infectious-mononucleosis",
+      "name": "EBV enters B cells through CD21; atypical lymphocytes are reactive CD8+ T cells; heterophile antibodies agglutinate sheep or horse red cells",
+      "level": "step1"
+    },
+    {
+      "topicId": "infectious-mononucleosis",
+      "name": "Supportive care, when steroids are used, why antivirals are not, and no contact sports for at least 3-4 weeks from symptom onset, and only once symptoms and any enlarged spleen have resolved (splenic rupture)",
+      "level": "step2"
+    },
+    {
+      "topicId": "morbilliform-drug-eruption",
+      "name": "Aminopenicillin rash during EBV infection is not a true penicillin allergy",
+      "level": "step2"
+    },
+    {
+      "topicId": "peritonsillar-abscess",
+      "name": "Peritonsillar abscess: trismus, muffled voice, uvula deviation; drainage plus antibiotics; when to image",
+      "level": "step2"
+    },
+    {
+      "topicId": "autoimmune-hemolytic-anemia",
+      "name": "Cold agglutinin hemolysis after EBV (IgM anti-i, complement on the DAT)",
+      "level": "step1"
+    },
+    {
+      "topicId": "hiv-infection",
+      "name": "Acute HIV as a mononucleosis lookalike: mucocutaneous ulcers, rash, recent exposure; test with HIV-1 RNA",
+      "level": "step2"
+    },
+    {
+      "topicId": "ebv-associated-lymphoma",
+      "name": "EBV-linked cancers: Burkitt lymphoma with t(8;14) and MYC; Hodgkin lymphoma, PTLD",
+      "level": "step1"
+    },
+    {
+      "topicId": "nasopharyngeal-carcinoma",
+      "name": "Nasopharyngeal carcinoma and oral hairy leukoplakia as other EBV associations",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Caleb Sorensen",
+    "age": 19,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#d8b45a"
+      }
+    },
+    "greeting": "Hi. My throat has been raw for almost a week, and this morning I woke up with this rash. I've never been this tired.",
+    "afterEncounter": "Thanks. I'll let my rugby coach know I'm sitting out for a while."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 1",
+    "text": [
+      "A 19-year-old man comes to the family medicine clinic near his university with 6 days of sore throat, fever and exhaustion. He is a second-year geology major and works evenings running the star projector at the campus planetarium. This week he slept through two of his shifts and skipped a geology field trip because he could not stay awake.",
+      "The day after the sore throat began, he had a video visit and sent a photo of white patches on his tonsils. No throat test was done, and he was prescribed amoxicillin, which he has taken for 5 days. This morning he woke with an itchy pink rash on his chest, back and arms that has spread to his face.",
+      "He plays on the university club rugby team, where players often share water bottles at practice, and has a preseason match in 10 days. He has not been sexually active in the past year and does not use drugs. His vaccinations are up to date. At triage, a rapid strep test was negative and a backup throat culture was sent."
+    ],
+    "exam": {
+      "general": "Tired-looking young man who answers questions clearly. Voice is normal. Swallowing his saliva without trouble.",
+      "heent": "Both tonsils are enlarged and covered with gray-white exudate. Small petechiae where the hard and soft palate meet. Uvula midline. Opens his mouth fully. Puffy upper eyelids on both sides.",
+      "lymph": "Enlarged, tender lymph nodes along the back of the neck on both sides, larger than the nodes in front. Small, mobile nodes in both armpits.",
+      "cardio": "Mildly tachycardic, regular rhythm, no murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft. Spleen tip felt 2 cm below the left costal margin, mildly tender. Liver edge 1 cm below the right costal margin.",
+      "skin": "Blanching pink macules and papules, some merging, on the trunk, arms and face. No blisters, peeling or hives. Lips, mouth and eyes are not involved."
+    },
+    "vitals": {
+      "temp": 38.3,
+      "hr": 102,
+      "bp": "122/74",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Triage",
+        "values": {
+          "strep-rapid": "Negative"
+        }
+      }
+    ],
+    "findings": [
+      "rash-maculopapular",
+      "neck-lymph-nodes",
+      "periorbital-edema"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "infectious-mononucleosis",
+      "ask": "Which of the following is the most likely cause of his illness?",
+      "options": [
+        {
+          "text": "Group A streptococcal pharyngitis",
+          "why": "Fever and tonsillar exudate fit, but his rapid strep test is negative, and strep does not explain posterior neck nodes, a large spleen, puffy eyelids or a week of overwhelming tiredness. The rash of scarlet fever is rough like sandpaper and appears with the sore throat, not after days of an antibiotic."
+        },
+        {
+          "text": "Acute HIV infection",
+          "why": "Acute HIV can look like mononucleosis, but it needs a recent exposure, and he has had no sexual contact or drug use in a year. Screening for HIV is still recommended for everyone aged 15-65, so he should be offered a test anyway."
+        },
+        {
+          "text": "Infectious mononucleosis from Epstein-Barr virus",
+          "correct": true,
+          "why": "EBV is spread in saliva (shared drinks, kissing) and is most common at ages 15-24. Classic findings are fever, exudative tonsillitis, tender posterior more than anterior neck nodes, marked fatigue, a palpable spleen (about half of patients), petechiae on the palate and puffy eyelids. A rash after amoxicillin is a classic clue."
+        },
+        {
+          "text": "Cytomegalovirus mononucleosis",
+          "why": "CMV can cause fever, fatigue, atypical lymphocytes and mild hepatitis, but sore throat and swollen nodes are usually mild or absent, and the heterophile test is negative. Tonsillar exudate with large posterior nodes points to EBV."
+        },
+        {
+          "text": "Acute toxoplasmosis",
+          "why": "Toxoplasmosis in a healthy adult usually causes painless swollen neck nodes with little fever and no sore throat. It follows contact with cat feces or eating undercooked meat. It does not cause exudative tonsillitis."
+        }
+      ],
+      "keyPoint": "Teen or young adult with fever, exudative pharyngitis, posterior cervical nodes, fatigue and a palpable spleen: think EBV mononucleosis. A rash after amoxicillin strengthens the suspicion.",
+      "reveal": {
+        "text": [
+          "You tell him that mononucleosis is the most likely cause. He scratches his arm and asks whether the rash means he is allergic to penicillin, and whether he should keep taking the amoxicillin."
+        ]
+      }
+    },
+    {
+      "id": "q2-amoxicillin-rash",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "morbilliform-drug-eruption",
+      "ask": "Which of the following is the most appropriate next step regarding his rash and the amoxicillin?",
+      "options": [
+        {
+          "text": "Continue the amoxicillin and add oral cetirizine for itching",
+          "why": "His rapid strep test is negative, so there is no reason for an antibiotic, and continuing the drug keeps the rash going. Cetirizine for the itch is fine once the amoxicillin is stopped."
+        },
+        {
+          "text": "Switch to azithromycin to complete a 10-day course",
+          "why": "Switching only makes sense if he had strep pharyngitis that still needed treatment. His rapid test is negative and his illness is viral, so any antibiotic adds side effects without benefit."
+        },
+        {
+          "text": "Give intramuscular epinephrine and observe for 4 hours",
+          "why": "Epinephrine treats anaphylaxis: hives or swelling with wheezing, low blood pressure or vomiting within minutes to hours of a dose. He has a delayed, flat-and-raised rash with normal breathing and blood pressure."
+        },
+        {
+          "text": "Stop the amoxicillin and record a lifelong penicillin allergy",
+          "why": "Stopping is right, but the label is wrong. A penicillin allergy label pushes doctors toward broader, costlier antibiotics for the rest of his life, with more C. difficile infection and more resistant bacteria. Most people with this rash take amoxicillin later without trouble."
+        },
+        {
+          "text": "Stop the amoxicillin without recording a penicillin allergy",
+          "correct": true,
+          "why": "An itchy morbilliform rash appears in many people with active EBV who are given amoxicillin or ampicillin (older reports described it in most). It is thought to be a short-lived, delayed T-cell reaction during the viral illness, not an IgE allergy, and it usually does not come back once the infection has passed. Stop the drug (he does not need an antibiotic), treat the itch with an antihistamine or a mild topical steroid, and write in his chart that the rash occurred during mononucleosis and is not a penicillin allergy."
+        }
+      ],
+      "keyPoint": "Rash after amoxicillin or ampicillin during EBV mononucleosis is a predictable, non-allergic reaction. Stop the drug and do not label the patient penicillin-allergic.",
+      "reveal": {
+        "text": [
+          "The amoxicillin is stopped. His chart notes: rash with amoxicillin during suspected mononucleosis, not a penicillin allergy. He takes cetirizine for the itch. Blood is drawn before he leaves."
+        ]
+      }
+    },
+    {
+      "id": "q3-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "infectious-mononucleosis",
+      "ask": "Along with a complete blood count and smear, which of the following is the most appropriate initial test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Heterophile antibody (monospot) test",
+          "correct": true,
+          "why": "The monospot is quick, cheap and highly specific, so most clinics start with it (the CDC prefers EBV-specific antibodies when they are available). A blood count showing a lymphocytosis with atypical lymphocytes supports the diagnosis. Its weakness is sensitivity early on: it misses about a quarter of cases in the first week of illness, and many infections in children under 4."
+        },
+        {
+          "text": "Epstein-Barr virus DNA PCR of the blood",
+          "why": "Blood EBV PCR is used to follow EBV in transplant recipients (post-transplant lymphoproliferative disorder) and for EBV in the nervous system. It is not the routine test for mononucleosis in a healthy young adult."
+        },
+        {
+          "text": "Antistreptolysin O titer",
+          "why": "ASO shows a strep infection in the past weeks and is used when rheumatic fever or post-streptococcal glomerulonephritis is suspected. It does not diagnose acute pharyngitis, and his strep testing is already under way."
+        },
+        {
+          "text": "Ultrasound of the abdomen to measure the spleen",
+          "why": "A large spleen supports the diagnosis but does not confirm it, and his spleen can already be felt. Imaging is not part of the routine workup of mononucleosis."
+        },
+        {
+          "text": "Excisional biopsy of a posterior cervical node",
+          "why": "Node biopsy is for nodes that keep growing or last more than about 4-6 weeks without explanation, to look for lymphoma. Tender nodes in a young adult with fever and tonsillitis for 6 days need blood tests, not surgery."
+        }
+      ],
+      "keyPoint": "Suspected mononucleosis: start with a heterophile antibody (monospot) test and a CBC with smear looking for atypical lymphocytes.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 1",
+        "text": [
+          "The blood count, smear, liver tests and monospot are back. With his agreement, a routine HIV screen was also sent."
+        ],
+        "labs": [
+          {
+            "title": "CBC with differential",
+            "values": {
+              "wbc": 14.2,
+              "hgb": 14.6,
+              "hct": 43,
+              "plt": 138,
+              "neut": 24,
+              "bands": 2,
+              "lymph": 64,
+              "mono": 9,
+              "eos": 1,
+              "alc": 9.1
+            }
+          },
+          {
+            "title": "Peripheral smear",
+            "values": {
+              "smear": "Lymphocytosis. About 20% of white cells are large atypical (reactive) lymphocytes with plentiful pale blue cytoplasm that wraps around neighboring red cells. No blasts. Platelets mildly reduced. Red cells normal."
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.1,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.9,
+              "glu": 94,
+              "ca": 9.4,
+              "tp": 7.2,
+              "alb": 4.2,
+              "ast": 96,
+              "alt": 124,
+              "alp": 128,
+              "tbili": 1
+            }
+          },
+          {
+            "title": "Heterophile antibody",
+            "values": {
+              "monospot": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-negative-monospot",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "infectious-mononucleosis",
+      "ask": "His monospot is negative. Which of the following is the most appropriate next step to establish the diagnosis?",
+      "options": [
+        {
+          "text": "Treat for strep pharyngitis with a different antibiotic",
+          "why": "A negative monospot does not make strep more likely. His rapid strep test is negative, the culture is pending, and his smear and liver tests point to a viral illness."
+        },
+        {
+          "text": "Serum cytomegalovirus IgM antibody",
+          "why": "CMV is the next consideration if EBV testing is negative. Exudative tonsillitis with large posterior nodes and a palpable spleen is far more typical of EBV, so EBV is confirmed or excluded first."
+        },
+        {
+          "text": "Bone marrow aspiration and biopsy",
+          "why": "Marrow examination is for blasts on the smear or falling counts in several cell lines. His atypical lymphocytes are reactive cells with no blasts, and his platelets are only mildly low, as is common in mononucleosis."
+        },
+        {
+          "text": "EBV-specific antibodies (VCA IgM, VCA IgG, EBNA)",
+          "correct": true,
+          "why": "The heterophile test is often negative in the first week, so a negative result does not rule out EBV when suspicion is high. EBV-specific antibodies answer the question now: IgM against the viral capsid antigen (VCA) means a current infection, VCA IgG appears early and lasts for life, and antibody to the EBV nuclear antigen (EBNA) appears only weeks to months later. Positive VCA IgM with negative EBNA means a new infection. Repeating the monospot in a week or so is the other option when results are not needed right away."
+        },
+        {
+          "text": "CT of the neck with contrast",
+          "why": "Neck CT looks for an abscess or deep neck infection. He opens his mouth fully, his uvula is midline and his voice is normal, so nothing suggests a collection."
+        }
+      ],
+      "keyPoint": "Negative monospot early in the illness with a typical picture: send EBV-specific antibodies (or repeat the monospot later). VCA IgM positive with EBNA negative means acute infection; EBNA positive means a past infection.",
+      "reveal": {
+        "time": "Next afternoon",
+        "at": "Day 2",
+        "text": [
+          "The remaining results are back. You call him to explain them; he is resting at his parents' home off campus."
+        ],
+        "labs": [
+          {
+            "title": "EBV-specific antibodies",
+            "values": {
+              "ebv-vca-igm": "Positive",
+              "ebv-vca-igg": "Positive",
+              "ebv-ebna": "Negative"
+            }
+          },
+          {
+            "title": "Throat culture",
+            "values": {
+              "resp-cx": "Normal throat flora. No group A Streptococcus."
+            }
+          },
+          {
+            "title": "HIV screen",
+            "values": {
+              "hiv": "Nonreactive"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-atypical-cells",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "infectious-mononucleosis",
+      "ask": "Which of the following cell types are the large atypical lymphocytes seen on his blood smear?",
+      "options": [
+        {
+          "text": "EBV-infected B lymphocytes",
+          "why": "EBV infects B cells by binding its envelope protein gp350 to CD21 (complement receptor 2), and it stays latent in memory B cells for life. The infected B cells make the heterophile antibodies, but they are not the large atypical cells on the smear."
+        },
+        {
+          "text": "Activated CD8+ cytotoxic T lymphocytes",
+          "correct": true,
+          "why": "The atypical lymphocytes are reactive cytotoxic CD8+ T cells that have expanded to kill EBV-infected B cells. They are large, with plenty of cytoplasm that scallops around nearby red cells. This T-cell response, not the virus itself, causes most of the symptoms, including the swollen nodes, tonsils and spleen."
+        },
+        {
+          "text": "Activated CD4+ helper T lymphocytes",
+          "why": "Helper T cells support the immune response but are not the cells that expand and look atypical in mononucleosis."
+        },
+        {
+          "text": "Natural killer cells",
+          "why": "NK cells help control EBV early but are not the atypical cells. When T cells and NK cells cannot control EBV, as in X-linked lymphoproliferative disease (SAP deficiency) in boys, mononucleosis can be fatal."
+        },
+        {
+          "text": "Lymphoblasts released from the marrow",
+          "why": "Blasts on a smear suggest acute leukemia. Reactive lymphocytes are mature cells responding to infection, and his other counts do not suggest marrow failure."
+        }
+      ],
+      "keyPoint": "EBV enters B cells through CD21 and stays latent in memory B cells. The atypical lymphocytes are reactive CD8+ T cells. Heterophile antibodies are IgM made by infected B cells that clump sheep or horse red cells.",
+      "reveal": {
+        "text": [
+          "He asks what he can take to get better faster, and when he can play rugby again. His preseason match is now 9 days away."
+        ]
+      }
+    },
+    {
+      "id": "q6-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "infectious-mononucleosis",
+      "ask": "Which of the following is the most appropriate plan?",
+      "options": [
+        {
+          "text": "Oral prednisone for 5 days; return to rugby once the fever is gone",
+          "why": "Steroids are not given for routine mononucleosis. They are kept for complications: tonsils swollen enough to threaten the airway, severe hemolytic anemia or severe thrombocytopenia. Fever ending does not mean the spleen is safe."
+        },
+        {
+          "text": "Oral valacyclovir for 10 days; return to rugby once the rash fades",
+          "why": "Acyclovir and valacyclovir reduce EBV shedding in the mouth but do not shorten the illness or prevent complications, so they are not recommended. The rash fading says nothing about the spleen."
+        },
+        {
+          "text": "Supportive care; return to rugby once he feels well enough to play",
+          "harmful": true,
+          "why": "Feeling well is not enough. The spleen can rupture with little or no trauma, most often in the first 3 weeks, and a tackle in a contact sport is the classic trigger."
+        },
+        {
+          "text": "Supportive care; no rugby or heavy lifting for at least 3-4 weeks",
+          "correct": true,
+          "why": "Treatment is supportive: acetaminophen or an NSAID for fever and throat pain, plenty of fluids, salt-water gargles or lozenges, and rest as energy allows (strict bed rest is not needed). Avoid alcohol until his liver tests are normal. Splenic rupture is rare but most likely in the first 3 weeks, so contact sports, heavy lifting and strenuous exercise are avoided for at least 3-4 weeks from symptom onset, and only once symptoms and any enlarged spleen have resolved. He does not need isolation, but he should not share drinks or kiss while unwell; he may shed virus in saliva for months. Fatigue can last weeks."
+        },
+        {
+          "text": "Supportive care; abdominal ultrasound every week to time his return",
+          "why": "Ultrasound is not routinely needed. Normal spleen size varies with height and build, and no imaging cutoff has been shown to predict safe return. Return is allowed at least 3-4 weeks from symptom onset, and only once symptoms and any enlarged spleen have resolved on exam. Palpation misses many enlarged spleens, which is why the minimum waiting time applies to everyone."
+        }
+      ],
+      "keyPoint": "Mononucleosis is treated supportively; steroids only for airway obstruction, severe hemolysis or severe thrombocytopenia, and antivirals do not help. No contact sports or strenuous activity for at least 3-4 weeks from symptom onset, and only once symptoms and any enlarged spleen have resolved, because of the risk of splenic rupture.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 5",
+        "text": [
+          "He returns to the clinic with his mother. For 2 days the pain on the left side of his throat has become much worse and now spreads to his left ear. He can barely swallow, can barely fit one finger-width between his teeth, and his voice sounds thick and muffled. He is dribbling saliva into a tissue.",
+          "The left soft palate bulges forward, the left tonsil is pushed toward the midline and the uvula is pushed to the right. He has no stridor and is speaking in full sentences. His neck moves fully. The rash has faded.",
+          "You send him to the emergency department next door, where an IV line is placed, fluids are started and the otolaryngology resident is called."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 112,
+          "bp": "126/78",
+          "rr": 18,
+          "spo2": 98
+        },
+        "exam": {
+          "general": "Uncomfortable and anxious. Muffled voice. Holds saliva in his mouth and drools rather than swallow.",
+          "heent": "Trismus: opens his mouth about 2 cm. Left peritonsillar area swollen and fluctuant, pushing the left tonsil toward the midline and the uvula to the right. Right tonsil enlarged with exudate. Eyelid swelling has resolved.",
+          "lymph": "Tender posterior and anterior neck nodes on both sides, larger on the left. No swelling or redness of the neck itself.",
+          "skin": "Rash fading, a few faint pink patches on the trunk."
+        },
+        "findings": [
+          "drooling",
+          "neck-lymph-nodes",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q7-peritonsillar",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "peritonsillar-abscess",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "CT of the neck with contrast before any drainage",
+          "why": "CT is used when the diagnosis is unclear (trismus too severe to see the throat, or abscess versus cellulitis is uncertain), or when spread into the deep neck is suspected: neck swelling, stiff neck, chest pain, or Lemierre syndrome (Fusobacterium necrophorum causing septic clotting of the internal jugular vein with septic lung emboli). His exam shows a classic peritonsillar abscess and his airway is stable, so drainage should not wait."
+        },
+        {
+          "text": "Needle aspiration of the left peritonsillar space and IV clindamycin",
+          "correct": true,
+          "why": "Severe one-sided throat pain, muffled voice, trismus, drooling and a uvula pushed away from a bulging soft palate make this a peritonsillar abscess, a known complication of tonsillitis, including mononucleosis. Treatment is drainage (needle aspiration or incision and drainage) plus antibiotics covering streptococci and mouth anaerobes. Ampicillin-sulbactam or clindamycin are usual choices; an aminopenicillin during active EBV is likely to bring the rash back, so clindamycin is a sensible choice now. He is not penicillin-allergic and can take penicillins after he recovers."
+        },
+        {
+          "text": "IV dexamethasone alone, with reassessment in 24 hours",
+          "why": "Steroids help airway narrowing from swollen tonsils in mononucleosis and may ease pain and trismus as an add-on here, but they do not treat pus. An abscess needs drainage and antibiotics."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate at home with a recheck in 2 days",
+          "harmful": true,
+          "why": "An undrained abscess in a febrile man who is drooling and cannot swallow can spread into the deep neck or narrow the airway. Oral antibiotics alone are not enough, he could not take them reliably, and an aminopenicillin during active EBV is likely to bring back the rash."
+        },
+        {
+          "text": "Tonsillectomy in the operating room tonight",
+          "why": "Most peritonsillar abscesses resolve with aspiration or incision and drainage. Tonsillectomy is kept for recurrent abscesses, frequent past tonsillitis, failed drainage or airway compromise."
+        }
+      ],
+      "keyPoint": "Peritonsillar abscess (unilateral pain, hot-potato voice, trismus, uvula deviated away, drooling): drain it by needle aspiration or incision and drainage and give antibiotics for strep and anaerobes. Image only if the diagnosis is unclear or deep neck spread is suspected.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 6",
+        "text": [
+          "The otolaryngology resident numbed the area and aspirated 6 mL of thick pus from the left peritonsillar space; his pain eased within minutes. He received IV clindamycin overnight and by morning could drink fluids and open his mouth further.",
+          "The culture shows the streptococcus is sensitive to clindamycin (about 1 in 5 group A strep isolates in the US are now resistant, so susceptibility is checked). He goes home on oral clindamycin to finish 14 days of treatment, with an ear, nose and throat follow-up in 1 week. He was told that a second abscess could mean removing his tonsils. The no-rugby rule stands: at least 3-4 weeks from symptom onset, and only once his symptoms and his enlarged spleen have resolved. His chart still lists no penicillin allergy."
+        ],
+        "vitals": {
+          "temp": 37.3,
+          "hr": 84,
+          "bp": "120/72",
+          "rr": 14,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Peritonsillar aspirate",
+            "values": {
+              "wound-cx": "Gram stain: gram-positive cocci in chains and gram-negative rods. Culture: Streptococcus pyogenes and mixed mouth anaerobes."
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, voice clearer, swallowing his saliva.",
+          "heent": "Opens his mouth about 3.5 cm. Left peritonsillar swelling much smaller; uvula nearly midline."
+        },
+        "findings": [
+          "neck-lymph-nodes",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Sorensen to Dr. Hale: EBV mononucleosis with a negative early monospot confirmed by EBV-specific antibodies, the amoxicillin rash that is not an allergy, the advice on rugby and his spleen, and the peritonsillar abscess that was aspirated.",
+    "questions": [
+      {
+        "id": "p1-cold-agglutinin",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "autoimmune-hemolytic-anemia",
+        "lead": "Mononucleosis can affect the blood as well as the throat.",
+        "ask": "Suppose 2 weeks into his illness he had turned pale and yellow with dark urine. Hemoglobin 8.9 g/dL, reticulocytes 9%, haptoglobin undetectable, red cells clumped on a smear made at room temperature, and the direct antiglobulin test positive for complement (C3d) only. Which of the following best describes the antibody responsible?",
+        "options": [
+          {
+            "text": "IgG against Rh-type antigens, active at body temperature",
+            "why": "That is warm autoimmune hemolytic anemia: the DAT shows IgG, the spleen removes coated cells and spherocytes form. Red cells do not clump at room temperature."
+          },
+          {
+            "text": "IgM against the i antigen, active in the cold",
+            "correct": true,
+            "why": "These are cold agglutinins. IgM binds red cells in the cooler skin and fingers, fixes complement and then falls off as the blood warms, so the DAT shows only C3. EBV is linked to anti-i, Mycoplasma pneumoniae to anti-I. After infection the hemolysis is usually mild and passes in weeks; keeping warm helps. Severe hemolysis is one of the few reasons to give steroids in mononucleosis."
+          },
+          {
+            "text": "IgG against platelet glycoprotein IIb/IIIa",
+            "why": "That antibody causes immune thrombocytopenia, which can also follow EBV, but it lowers platelets, not red cells."
+          },
+          {
+            "text": "IgG that binds the P antigen in the cold and lyses cells on warming",
+            "why": "That is the Donath-Landsteiner antibody of paroxysmal cold hemoglobinuria, seen mostly in young children after a viral illness. It is IgG, not IgM, and red cells do not clump on the smear."
+          },
+          {
+            "text": "IgG against penicillin bound to the red cell membrane",
+            "why": "High-dose penicillin can act as a hapten on red cells and cause an IgG-positive DAT. This type needs high-dose penicillin, usually intravenous, still being given. He stopped oral amoxicillin about a week earlier, and his DAT shows only complement."
+          }
+        ],
+        "keyPoint": "EBV and Mycoplasma can trigger cold agglutinin hemolysis: IgM (anti-i with EBV, anti-I with Mycoplasma), complement-only DAT, clumping at room temperature."
+      },
+      {
+        "id": "p2-acute-hiv",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hiv-infection",
+        "lead": "Now a lookalike you must not miss.",
+        "ask": "A 23-year-old man has 6 days of fever, sore throat, muscle aches, painful shallow ulcers on his tongue and gums, and a pink rash on his trunk that began before he took any medicine. Three weeks ago he had condomless sex with a new partner. He has tender nodes in the neck and armpits, no tonsillar exudate and no palpable spleen. A monospot is negative. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "EBV mononucleosis with an early false-negative monospot",
+            "why": "Possible in theory, but EBV rarely causes painful mouth ulcers, usually causes tonsillar exudate, and its rash is classically brought on by an aminopenicillin. The recent exposure points elsewhere."
+          },
+          {
+            "text": "Secondary syphilis",
+            "why": "Secondary syphilis brings a rash that often involves the palms and soles, painless mucous patches and widespread nodes, usually 4-10 weeks after a painless chancre. Three weeks after exposure is too early, and his ulcers are painful."
+          },
+          {
+            "text": "Primary herpes simplex gingivostomatitis",
+            "why": "Primary HSV causes painful mouth ulcers and fever, but not a body rash with nodes in the armpits. It is most common in young children."
+          },
+          {
+            "text": "Acute HIV infection",
+            "correct": true,
+            "why": "Acute retroviral syndrome appears 2-4 weeks after exposure with a mononucleosis-like illness: fever, sore throat, swollen nodes, muscle aches and a rash, plus painful mucocutaneous ulcers, a strong clue. Antibodies may not have formed yet, so test with an HIV-1 RNA (viral load) test along with the 4th-generation antigen/antibody test. Starting antiretroviral therapy right away is recommended."
+          },
+          {
+            "text": "Cytomegalovirus mononucleosis",
+            "why": "CMV causes fever, fatigue and a negative monospot, but sore throat and mouth ulcers are not typical. His exposure and ulcers make acute HIV the diagnosis to test for first."
+          }
+        ],
+        "keyPoint": "Mononucleosis-like illness with painful mucocutaneous ulcers and a rash weeks after a sexual exposure: suspect acute HIV and send an HIV-1 RNA test with the antigen/antibody test."
+      },
+      {
+        "id": "p3-burkitt",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "ebv-associated-lymphoma",
+        "lead": "Last one: EBV and cancer.",
+        "ask": "An 8-year-old boy in equatorial Africa has a jaw mass that has grown quickly over 3 weeks. Biopsy shows sheets of medium-sized B cells with many mitoses and scattered pale macrophages, and EBV is found in nearly all the tumor cells. Which of the following genetic changes is most likely present?",
+        "options": [
+          {
+            "text": "t(8;14) placing MYC next to the immunoglobulin heavy chain gene",
+            "correct": true,
+            "why": "This is endemic Burkitt lymphoma: a 'starry sky' pattern (macrophages among tumor cells), very fast growth, and EBV in almost every case. The translocation puts MYC under the control of the heavy chain promoter, which is very active in B cells. In Burkitt, MYC drives the growth; the tumor cells carry EBV but express only EBNA1 (LMP-1 is expressed in Hodgkin lymphoma, nasopharyngeal carcinoma and PTLD, not Burkitt). Other EBV links include Hodgkin lymphoma (especially mixed cellularity), nasopharyngeal carcinoma, post-transplant lymphoproliferative disorder, primary CNS lymphoma in AIDS and oral hairy leukoplakia."
+          },
+          {
+            "text": "t(14;18) placing BCL2 next to the immunoglobulin heavy chain gene",
+            "why": "That is follicular lymphoma: BCL2 blocks apoptosis, and the nodes grow slowly in older adults."
+          },
+          {
+            "text": "t(11;14) placing cyclin D1 next to the immunoglobulin heavy chain gene",
+            "why": "That is mantle cell lymphoma, a disease of older men, usually with widespread nodes and CD5-positive cells."
+          },
+          {
+            "text": "t(9;22) fusing BCR with ABL1",
+            "why": "The Philadelphia chromosome defines chronic myeloid leukemia and some acute lymphoblastic leukemias, not a jaw tumor of mature B cells."
+          },
+          {
+            "text": "t(15;17) fusing PML with RARA",
+            "why": "That is acute promyelocytic leukemia, treated with all-trans retinoic acid. It is a myeloid leukemia, not a B-cell lymphoma."
+          }
+        ],
+        "keyPoint": "Burkitt lymphoma: t(8;14) with MYC, starry-sky pattern, jaw mass in the endemic (EBV-linked) form. EBV is also linked to Hodgkin lymphoma, nasopharyngeal carcinoma, PTLD and oral hairy leukoplakia."
+      }
+    ]
+  }
+}
