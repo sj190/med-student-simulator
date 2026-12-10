@@ -1271,6 +1271,18 @@ function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
       px(a.x + 1, 52, scale);
     }
   }
+  if (f.has('bullae-forearms')) {
+    // tense, dome-shaped blisters on red patches on the inner forearms (bullous pemphigoid)
+    const base = blend(t.skin, '#d0505a', 0.45);
+    const fluid = '#f1e2a6';
+    const shine = '#fffbe6';
+    for (const a of FOREARMS) {
+      rect(a.inner - (a.inner > a.outer ? 2 : 0), 47, 3, 4, base);
+      rect(a.x + 1, 48, 2, 2, fluid); px(a.x + 1, 48, shine);
+      rect(a.x, 53, 3, 3, base);
+      px(a.x + 1, 54, fluid); px(a.x + 2, 54, fluid); px(a.x + 1, 55, '#c79a6a');
+    }
+  }
   if (f.has('excoriations')) {
     // short red scratch lines with tiny scabs on both forearms (scratching an itch)
     const red = blend(t.skin, '#c0403c', 0.6);
@@ -1368,6 +1380,13 @@ function paintNeckFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
     rect(47, 29, 1, 4, t.skinShade);
     rect(42, 35, 2, 1, t.skin); // collarbones showing
     rect(48, 35, 2, 1, t.skin);
+  }
+  if (f.has('thyroid-nodule-right')) {
+    // a single round lump on the right side of the lower neck (patient's right = viewer's left)
+    rect(41, 30, 4, 3, t.skin);
+    px(42, 29, t.skin); px(43, 29, t.skin);
+    px(42, 30, t.skinLight); px(43, 30, t.skinLight);
+    px(40, 31, t.skinShade); px(41, 33, t.skinShade); px(42, 33, t.skinShade); px(43, 33, t.skinShade); px(44, 32, t.skinShade);
   }
   if (f.has('goiter')) {
     // smooth swelling across the front of the lower neck
@@ -1639,6 +1658,13 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
       rect(x + 1, 18, 2, 2, OUT);
       px(x + 1, 18, '#3a4250');
     }
+  }
+  if (f.has('angle-closure-left') && !f.has('drowsy') && !f.has('endotracheal-tube')) {
+    // acute angle closure in the patient's left eye (viewer's right): red white of the eye, hazy cornea, mid-dilated pupil
+    rect(48, 18, 3, 2, '#e3a0a0');
+    rect(49, 18, 2, 2, '#4a5260');
+    px(49, 18, '#8a96a6'); // cloudy cornea dulls the catchlight
+    px(48, 19, '#c86a6a');
   }
   if (f.has('cataracts') && !f.has('drowsy') && !f.has('endotracheal-tube') && !f.has('mydriasis')) {
     // cloudy grey-white pupils

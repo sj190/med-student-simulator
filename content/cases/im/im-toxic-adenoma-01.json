@@ -1,0 +1,607 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-toxic-adenoma-01",
+  "status": "draft",
+  "title": "Toxic thyroid adenoma presenting with atrial fibrillation",
+  "rotation": "im",
+  "guideline": "American Thyroid Association guidelines for hyperthyroidism and other causes of thyrotoxicosis (2016); ACC/AHA/ACCP/HRS atrial fibrillation guideline (2023)",
+  "topics": [
+    {
+      "topicId": "toxic-adenoma",
+      "name": "Toxic adenoma: single hot nodule with suppression of the rest of the gland; definitive therapy with radioactive iodine or lobectomy, methimazole pretreatment in older or cardiac patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "toxic-adenoma",
+      "name": "Somatic activating TSH-receptor mutations (Gs, adenylyl cyclase, cAMP) make the nodule autonomous",
+      "level": "step1"
+    },
+    {
+      "topicId": "hyperthyroidism",
+      "name": "Finding the cause of thyrotoxicosis: TSH, free T4 and T3, then uptake scan patterns (diffuse, patchy, focal, low); T3 toxicosis",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroid-nodule",
+      "name": "A hyperfunctioning (hot) nodule needs no fine-needle aspiration",
+      "level": "step2"
+    },
+    {
+      "topicId": "atrial-fibrillation",
+      "name": "Atrial fibrillation from thyrotoxicosis: beta-blocker rate control, avoid amiodarone when possible (iodine load), anticoagulation by CHA2DS2-VASc score",
+      "level": "step2"
+    },
+    {
+      "topicId": "graves-disease",
+      "name": "Graves disease and toxic multinodular goiter as scan lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "amiodarone-induced-thyrotoxicosis",
+      "name": "Amiodarone-induced thyrotoxicosis type 1 (iodine-driven synthesis) vs type 2 (destructive thyroiditis) and their treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "thyroid-hormone-synthesis-and-transport",
+      "name": "Wolff-Chaikoff effect and amiodarone-induced hypothyroidism; amiodarone blocks T4-to-T3 conversion",
+      "level": "step1"
+    },
+    {
+      "topicId": "toxic-multinodular-goiter",
+      "name": "Jod-Basedow: iodine load (contrast, amiodarone) unmasking autonomous nodules",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Rosa Rinaldi",
+    "age": 61,
+    "sex": "F",
+    "weightKg": 58,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "bun",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "My heart has been racing for three days. And my hands shake so much I can't set a hairspring anymore.",
+    "afterEncounter": "Thank you. I want steady hands back at my workbench."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 61-year-old woman comes to the emergency department with 3 days of a fast, fluttering heartbeat. She repairs antique clocks in the workshop she took over from her father, and over the last 4 months her hands have shaken so much that she has had to pass the finest work to her son. She has lost 6 kg without trying, feels hot when others are comfortable, sleeps poorly and has 2 or 3 loose stools a day.",
+      "She has hypertension treated with lisinopril and type 2 diabetes treated with metformin. She has never had heart disease or a stroke. She takes no supplements, has had no recent scans with contrast, and has never taken amiodarone. She does not smoke and drinks a glass of wine on Sundays.",
+      "Her ECG in triage shows atrial fibrillation with a ventricular rate of 128. Because of the new atrial fibrillation, thyroid tests were sent with her first blood work."
+    ],
+    "exam": {
+      "general": "Thin, restless woman who cannot sit still. Warm, moist skin.",
+      "heent": "No lid lag, proptosis or periorbital swelling. A firm, smooth, non-tender nodule about 3 cm across in the right lobe of the thyroid, moving up with swallowing. The left lobe cannot be felt. No thyroid bruit.",
+      "lymph": "No enlarged cervical or supraclavicular lymph nodes.",
+      "cardio": "Irregularly irregular rhythm, rate about 130. No murmurs. No jugular venous distention.",
+      "pulm": "Clear on both sides.",
+      "extremities": "No edema. No pretibial skin thickening.",
+      "neuro": "Fine tremor of both outstretched hands. Brisk reflexes. Proximal leg strength mildly reduced when rising from a chair."
+    },
+    "vitals": {
+      "temp": 37.4,
+      "hr": 128,
+      "bp": "146/68",
+      "rr": 18,
+      "spo2": 98,
+      "weight": 58
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 139,
+          "k": 4.1,
+          "cl": 103,
+          "hco3": 24,
+          "bun": 16,
+          "cr": 0.7,
+          "glu": 168,
+          "ca": 10.1
+        },
+        "calc": [
+          "ag"
+        ]
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 6.8,
+          "hgb": 13.2,
+          "hct": 39.5,
+          "mcv": 86,
+          "plt": 242
+        }
+      },
+      {
+        "title": "Thyroid tests",
+        "values": {
+          "tsh": 0.01,
+          "ft4": 2.4,
+          "t3": 268
+        }
+      }
+    ],
+    "findings": [
+      "thin-wasted",
+      "tremor",
+      "thyroid-nodule-right",
+      "ecg-leads",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-find-the-cause",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hyperthyroidism",
+      "ask": "Her TSH is suppressed and her free T4 and T3 are high. Which of the following is the most appropriate next step to find the cause of her thyrotoxicosis?",
+      "options": [
+        {
+          "text": "Repeat thyroid tests in 6 weeks",
+          "why": "Waiting can help when mild thyrotoxicosis may be a passing thyroiditis, but her 4 months of symptoms and atrial fibrillation need a cause and a plan now. A repeat blood test would also not show which part of the gland is overactive."
+        },
+        {
+          "text": "CT scan of the neck with intravenous contrast",
+          "harmful": true,
+          "why": "Iodinated contrast is a large iodine load. In a gland with autonomous tissue it can make the thyrotoxicosis worse, and it saturates the gland so that an uptake scan or radioactive iodine treatment cannot be done for weeks to months. CT adds nothing here that the scan and an ultrasound cannot show."
+        },
+        {
+          "text": "Radioactive iodine uptake and thyroid scan",
+          "correct": true,
+          "why": "When the cause of thyrotoxicosis is not clear from the exam, the uptake scan shows how much iodine the gland takes up and where it goes, which separates the main causes. With a palpable nodule it also tells you whether that nodule is the source of the hormone."
+        },
+        {
+          "text": "Anti-thyroid peroxidase antibody level",
+          "why": "These antibodies are common in Hashimoto thyroiditis and in many people with Graves disease, and also in a good number of healthy older women. A positive or negative result would not tell you whether this nodule is making the hormone."
+        },
+        {
+          "text": "Serum thyroglobulin level",
+          "why": "Thyroglobulin helps in one narrow setting: a low value with low uptake points to thyroid hormone taken by mouth rather than thyroiditis. It is also a tumor marker after thyroid cancer surgery. It does not show which part of the gland is overactive."
+        }
+      ],
+      "keyPoint": "Low TSH: check free T4 and T3 (T3 alone can be high in early Graves or a toxic nodule). If the cause is not obvious, get a radioactive iodine uptake scan; avoid iodine loads such as contrast first.",
+      "reveal": {
+        "time": "The next day",
+        "at": "Day 2",
+        "text": [
+          "Mrs. Rinaldi was admitted on telemetry. Oral metoprolol slowed her heart rate, and she now feels less shaky. Her echocardiogram shows normal heart function with a mildly enlarged left atrium.",
+          "Her CHA2DS2-VASc score is 3 (female sex, hypertension, diabetes), so apixaban was started to lower her stroke risk.",
+          "Her thyroid-stimulating immunoglobulin is negative. The uptake scan and a thyroid ultrasound were done this morning."
+        ],
+        "vitals": {
+          "hr": 94,
+          "bp": "134/70"
+        },
+        "exam": {
+          "cardio": "Irregularly irregular rhythm, rate about 95. No murmurs."
+        },
+        "labs": [
+          {
+            "title": "Thyroid antibodies",
+            "values": {
+              "tsi": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Normal left ventricular size and function, ejection fraction about 60%. Left atrium mildly enlarged. No significant valve disease. No pericardial effusion."
+          },
+          {
+            "id": "thyroid-scan",
+            "result": "24-hour iodine uptake 26%. Intense tracer uptake in a round area about 3 cm across in the right lobe, matching the palpable nodule. The rest of the right lobe and the whole left lobe take up almost no tracer."
+          },
+          {
+            "id": "us-neck",
+            "result": "Solid, smooth-edged nodule in the right lobe measuring 3.2 x 2.8 x 2.6 cm, the same brightness as normal thyroid, with increased blood flow inside. No microcalcifications. The left lobe is small with normal texture. No other nodules and no abnormal lymph nodes."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "tremor",
+          "thyroid-nodule-right",
+          "ecg-leads",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "toxic-adenoma",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Graves disease",
+          "why": "Graves disease is driven by antibodies that stimulate the whole gland, so the scan shows diffuse, even uptake. Here her immunoglobulin test is negative, she has no eye disease, and the tissue outside the nodule is switched off."
+        },
+        {
+          "text": "Toxic multinodular goiter",
+          "why": "A toxic multinodular goiter has several nodules, some hot and some cold, giving a patchy scan in an enlarged gland. Her ultrasound shows one nodule and a small, normal left lobe."
+        },
+        {
+          "text": "Painless (silent) thyroiditis",
+          "why": "In thyroiditis the damaged gland leaks stored hormone but takes up almost no iodine, so uptake is very low across the gland. Her uptake is normal to high and focused in one spot."
+        },
+        {
+          "text": "Toxic thyroid adenoma",
+          "correct": true,
+          "why": "One autonomous nodule makes hormone on its own. The hormone suppresses TSH, so the rest of the gland goes quiet and takes up little tracer. A single hot nodule with a suppressed background is the classic scan of a toxic adenoma."
+        },
+        {
+          "text": "Follicular thyroid carcinoma",
+          "why": "Thyroid cancers usually trap iodine poorly and show up as cold nodules. Hyperthyroidism from a thyroid cancer is very rare. Her nodule is hot, smooth-edged and without suspicious ultrasound features."
+        }
+      ],
+      "keyPoint": "Uptake scan patterns: diffuse = Graves, patchy = toxic multinodular goiter, one hot nodule with the rest suppressed = toxic adenoma, low everywhere = thyroiditis, iodine excess or exogenous hormone.",
+      "reveal": {
+        "time": "That afternoon",
+        "at": "Day 2",
+        "text": [
+          "You explain to Mrs. Rinaldi that one lump in her thyroid is working on its own and making too much hormone. She asks why it does not listen to the signal from her brain the way the rest of her thyroid does."
+        ]
+      }
+    },
+    {
+      "id": "q3-tsh-receptor",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "toxic-adenoma",
+      "ask": "Most toxic adenomas carry a somatic mutation that keeps the TSH receptor switched on without TSH. Which of the following intracellular changes most directly drives hormone production and growth in her nodule?",
+      "options": [
+        {
+          "text": "Gq activation of phospholipase C, raising IP3 and calcium",
+          "why": "Gq, phospholipase C, IP3 and calcium are the main pathway of receptors such as alpha-1 adrenergic, M1 and M3 muscarinic, and V1 vasopressin receptors. The TSH receptor can engage Gq at very high TSH levels, but its main signal, and the one the adenoma mutations turn on, runs through Gs and cAMP."
+        },
+        {
+          "text": "Gs activation of adenylyl cyclase, raising cAMP",
+          "correct": true,
+          "why": "The TSH receptor is coupled to Gs. When it is switched on, Gs activates adenylyl cyclase, cAMP rises and protein kinase A drives iodide uptake, thyroglobulin and hormone synthesis, and cell growth. A mutant receptor stays on without TSH, so the clone grows into a nodule and keeps making hormone while TSH is suppressed. A smaller group of adenomas carry an activating mutation in the Gs alpha subunit itself, with the same result. A mosaic activating mutation of Gs-alpha itself (GNAS) causes McCune-Albright syndrome, which can include toxic thyroid nodules."
+        },
+        {
+          "text": "Receptor tyrosine kinase activation of the RAS-MAPK pathway",
+          "why": "Tyrosine kinase receptors such as the insulin, IGF-1 and growth factor receptors signal through RAS and MAPK. In the thyroid this pathway is the one altered in papillary cancer (RET fusions, BRAF and RAS mutations), which causes cold nodules, not hyperfunction."
+        },
+        {
+          "text": "JAK-STAT activation by a cytokine-type receptor",
+          "why": "JAK-STAT carries the signal for receptors without their own kinase activity, such as those for growth hormone, prolactin, erythropoietin and many cytokines. The TSH receptor is a G protein-coupled receptor and does not use this pathway."
+        },
+        {
+          "text": "Gi inhibition of adenylyl cyclase, lowering cAMP",
+          "why": "Gi lowers cAMP and is used by receptors such as alpha-2 adrenergic, M2 muscarinic and D2 dopamine receptors. Lower cAMP would reduce thyroid hormone production, the opposite of what her nodule does."
+        }
+      ],
+      "keyPoint": "The TSH receptor is a Gs-coupled receptor: Gs activates adenylyl cyclase, raising cAMP and protein kinase A activity, which drives thyroid growth and hormone synthesis. Activating TSH-receptor (or Gs alpha) mutations keep this pathway on in a toxic adenoma.",
+      "reveal": {
+        "time": "Later that afternoon",
+        "at": "Day 2",
+        "text": [
+          "Mrs. Rinaldi says a friend from her church had thyroid cancer last year and needed a needle biopsy and an operation. She asks whether her lump has to be checked for cancer the same way."
+        ]
+      }
+    },
+    {
+      "id": "q4-no-biopsy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "thyroid-nodule",
+      "ask": "Which of the following is the most appropriate next step regarding her nodule?",
+      "options": [
+        {
+          "text": "No biopsy; plan definitive treatment of the nodule",
+          "correct": true,
+          "why": "A nodule that is hot on the scan is very rarely malignant, so guidelines advise against a needle biopsy. Her ultrasound also has no suspicious features. The task now is to treat the hyperthyroidism for good. Biopsy is for nodules that are not hyperfunctioning and meet size and ultrasound criteria."
+        },
+        {
+          "text": "Ultrasound-guided fine-needle aspiration of the nodule",
+          "why": "This is the right step for a cold or indeterminate nodule with a normal TSH and suspicious or large size on ultrasound. For a hot nodule the yield is very low, and its active follicular cells often look indeterminate, leading to needless surgery."
+        },
+        {
+          "text": "Core-needle biopsy of the nodule",
+          "why": "Core biopsy takes a larger sample and is sometimes used after nondiagnostic aspirates. It carries more risk than a fine needle and is not needed for a hot nodule that is almost always benign."
+        },
+        {
+          "text": "Serum calcitonin level to screen for medullary cancer",
+          "why": "Medullary cancer arises from C cells, which do not trap iodine, so it would appear as a cold nodule with normal thyroid function. Routine calcitonin testing of nodules is not recommended in the US, and this hot nodule gives no reason to look for it."
+        },
+        {
+          "text": "Repeat ultrasound in 6 months before any treatment",
+          "why": "The nodule does not need to be watched for cancer, and waiting would leave her thyrotoxic with atrial fibrillation for months. Her hyperthyroidism needs definitive treatment now."
+        }
+      ],
+      "keyPoint": "A hyperfunctioning (hot) thyroid nodule is almost never cancer and does not need fine-needle aspiration. Treat the hyperthyroidism.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 3",
+        "text": [
+          "Her rate is controlled on metoprolol and she is still in atrial fibrillation. The endocrinologist reviews long-term options with Mrs. Rinaldi and her husband. She would rather avoid an operation if there is a good alternative, because she does not want time away from the workshop for surgery."
+        ],
+        "vitals": {
+          "hr": 88,
+          "bp": "130/72"
+        },
+        "findings": [
+          "thin-wasted",
+          "tremor",
+          "thyroid-nodule-right",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q5-definitive-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "toxic-adenoma",
+      "ask": "Which of the following is the most appropriate treatment plan?",
+      "options": [
+        {
+          "text": "Radioactive iodine this week, without other drug treatment",
+          "why": "Radioactive iodine is a good choice for her, but it can briefly release stored hormone and takes weeks to work. In an older patient whose thyrotoxicosis has already caused atrial fibrillation, guidelines advise making her euthyroid with methimazole first to lower the risk of a cardiac complication."
+        },
+        {
+          "text": "Methimazole for 12 to 18 months, then stop it",
+          "why": "A fixed course followed by stopping can lead to remission in Graves disease, where the stimulus is an antibody that can fade. A toxic adenoma is a fixed mutation, so hyperthyroidism almost always returns when the drug stops."
+        },
+        {
+          "text": "Total thyroidectomy after methimazole pretreatment",
+          "why": "When surgery is chosen for a single toxic nodule, removing only that lobe is enough and spares her normal tissue. Total thyroidectomy commits her to lifelong levothyroxine and adds risk to the parathyroid glands and both recurrent laryngeal nerves. She also prefers to avoid an operation."
+        },
+        {
+          "text": "Ethanol injection into the nodule",
+          "why": "Ethanol injection works best for cystic nodules. For a solid toxic nodule it often needs repeated sessions, can leak and cause pain or nerve injury, and is not a first-line treatment in the US."
+        },
+        {
+          "text": "Methimazole until euthyroid, then radioactive iodine",
+          "correct": true,
+          "why": "Definitive treatment for a toxic adenoma is radioactive iodine or lobectomy, and she prefers to avoid surgery. Because of her age and atrial fibrillation, methimazole first brings her hormone levels down safely. It is stopped a few days before the radioactive iodine, and the beta-blocker continues until she is euthyroid. Lobectomy would be an equally good choice if she preferred surgery or if the nodule were large or pressing on her airway."
+        }
+      ],
+      "keyPoint": "Toxic adenoma: definitive treatment is radioactive iodine or lobectomy (long-term antithyroid drugs rarely lead to remission). Pretreat with methimazole before radioactive iodine in older patients or those with heart disease.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 12",
+        "text": [
+          "Mrs. Rinaldi went home on day 3 taking methimazole 10 mg daily, metoprolol succinate 100 mg daily and apixaban 5 mg twice daily, with radioactive iodine planned once she is euthyroid. Her baseline blood count and liver tests were normal, and she was told to stop methimazole and call at once if she gets a fever or sore throat.",
+          "Today she returns to the emergency department with 6 hours of pounding palpitations. She has taken every dose of her medicines. She has no chest pain or shortness of breath. Her ECG shows atrial fibrillation at a rate of 126 with no ST changes.",
+          "The emergency physician calls you for advice on how to manage her heart rhythm."
+        ],
+        "vitals": {
+          "hr": 126,
+          "bp": "138/76",
+          "temp": 37.2,
+          "spo2": 97
+        },
+        "exam": {
+          "general": "Anxious but comfortable at rest. Warm, moist skin.",
+          "cardio": "Irregularly irregular rhythm, rate about 125. No murmurs. No jugular venous distention.",
+          "pulm": "Clear on both sides. No crackles.",
+          "neuro": "Fine tremor of both hands, a little less than before."
+        },
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 0.01,
+              "ft4": 1.9,
+              "t3": 214
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 15,
+              "cr": 0.7,
+              "glu": 142,
+              "ca": 9.8
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Atrial fibrillation, ventricular rate 126. Normal axis. Narrow QRS. No ST-segment or T-wave changes."
+          }
+        ],
+        "findings": [
+          "thin-wasted",
+          "tremor",
+          "thyroid-nodule-right",
+          "ecg-leads",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-rate-not-amiodarone",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "atrial-fibrillation",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous amiodarone to restore sinus rhythm",
+          "harmful": true,
+          "why": "Converting her with a drug carries the same stroke risk as an electrical shock: her atrial fibrillation has lasted well over 48 hours and she has had only 10 days of anticoagulation. Amiodarone is also about one-third iodine by weight. Her autonomous nodule would use that iodine to make even more hormone, and the iodine would block her planned radioactive iodine treatment for months. Rhythm control is unlikely to hold while she is still thyrotoxic."
+        },
+        {
+          "text": "Synchronized electrical cardioversion now",
+          "why": "She is stable, so urgent cardioversion is not needed. She has been on apixaban for only 10 days, and her atrial fibrillation has lasted well over 48 hours, so cardioversion now would risk a stroke without a transesophageal echo. Atrial fibrillation also tends to come back until she is euthyroid."
+        },
+        {
+          "text": "Stop metoprolol and start digoxin",
+          "why": "Digoxin controls rate poorly in thyrotoxicosis, where high sympathetic tone and faster drug clearance work against it. Stopping the beta-blocker would also remove the drug that eases her tremor, anxiety and palpitations."
+        },
+        {
+          "text": "Intravenous metoprolol, then more by mouth",
+          "correct": true,
+          "why": "She is stable, so the goal is rate control while methimazole lowers her hormone levels over the coming weeks. Beta-blockers are the preferred rate-control drugs in thyrotoxic atrial fibrillation because they also blunt the adrenergic symptoms. Most patients return to sinus rhythm on their own within a few months of becoming euthyroid."
+        },
+        {
+          "text": "Switch methimazole to propylthiouracil",
+          "why": "Propylthiouracil also blocks conversion of T4 to T3, which matters mainly in thyroid storm. It carries a risk of severe liver injury, so methimazole is preferred outside storm and the first trimester. Changing drugs would not fix her heart rate today."
+        }
+      ],
+      "keyPoint": "Atrial fibrillation from thyrotoxicosis: control the rate with a beta-blocker, treat the thyroid, and anticoagulate by CHA2DS2-VASc score. Avoid amiodarone when possible: its iodine load can worsen hyperthyroidism and delay radioactive iodine.",
+      "reveal": {
+        "time": "5 months later",
+        "at": "Month 5",
+        "text": [
+          "In the emergency department, 5 mg of intravenous metoprolol brought her rate down to the 80s, and her metoprolol succinate was raised to 200 mg daily. Five weeks later her free T4 and T3 were normal, though her TSH was still suppressed, as it often is for weeks after hormone levels fall. Her methimazole was stopped 4 days before she received radioactive iodine.",
+          "Three weeks after becoming euthyroid she went back into sinus rhythm on her own, and her metoprolol has since been tapered off. Her cardiologist has continued apixaban for now and will use an ambulatory monitor to guide the long-term decision.",
+          "Today, 4 months after the radioactive iodine, the nodule is smaller and her left lobe is working again now that TSH has returned. Because that tissue was switched off during treatment and took up little radioactive iodine, her risk of hypothyroidism is lower than after treatment for Graves disease, but she will still have her TSH checked every year. She has regained 4 kg and is back to setting hairsprings in her workshop."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "128/74",
+          "temp": 36.8,
+          "weight": 62
+        },
+        "exam": {
+          "general": "Calm and well. Skin normal temperature.",
+          "heent": "A firm, non-tender nodule about 2 cm across in the right lobe. The left lobe is now just palpable and normal.",
+          "cardio": "Regular rhythm, rate 72. No murmurs.",
+          "neuro": "No tremor. Normal reflexes. Normal strength rising from a chair."
+        },
+        "labs": [
+          {
+            "title": "Thyroid tests",
+            "values": {
+              "tsh": 1.9,
+              "ft4": 1.1,
+              "t3": 112
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 72. Normal axis. PR, QRS and QT intervals normal. No ST-segment or T-wave changes."
+          }
+        ],
+        "findings": [
+          "thyroid-nodule-right"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Rinaldi to Dr. Okafor: a clock repairer with weight loss, tremor and new atrial fibrillation from a single hot thyroid nodule, made euthyroid with methimazole and treated with radioactive iodine.",
+    "questions": [
+      {
+        "id": "p1-ait-type",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "amiodarone-induced-thyrotoxicosis",
+        "lead": "You were right to keep amiodarone away from her. Now take a patient who is already on it.",
+        "ask": "A 72-year-old man has taken amiodarone for 3 years for recurrent ventricular tachycardia and has an implanted defibrillator. He has lost 4 kg and feels shaky. His TSH is below 0.01 mIU/L, free T4 3.2 ng/dL and T3 210 ng/dL. His thyroid is normal in size with no nodules, and ultrasound shows almost no blood flow in the gland. Thyroid-stimulating immunoglobulin is negative, and the 24-hour iodine uptake is 1%. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Methimazole alone",
+            "why": "Methimazole blocks new hormone synthesis, which is the problem in type 1 thyrotoxicosis, where an abnormal gland (nodules or latent Graves) uses amiodarone's iodine to make too much hormone. His gland is normal and is leaking stored hormone, so blocking synthesis does little."
+          },
+          {
+            "text": "Radioactive iodine ablation",
+            "why": "With an uptake of 1% and a gland flooded with iodine from amiodarone, the radioactive iodine would not be taken up and would not work."
+          },
+          {
+            "text": "Oral prednisone",
+            "correct": true,
+            "why": "A normal gland, absent blood flow on Doppler and a very low uptake point to type 2 amiodarone-induced thyrotoxicosis, a destructive thyroiditis caused by the drug itself. Glucocorticoids calm the inflammation and usually bring hormone levels down within weeks. If the type is unclear, methimazole and a glucocorticoid are given together."
+          },
+          {
+            "text": "Urgent total thyroidectomy",
+            "why": "Thyroidectomy is kept for patients who do not respond to medical treatment or are getting worse quickly. He is stable and has not yet received first-line treatment."
+          },
+          {
+            "text": "Levothyroxine replacement",
+            "why": "Levothyroxine treats amiodarone-induced hypothyroidism, the more common thyroid effect of the drug in iodine-sufficient areas. Adding thyroid hormone to a thyrotoxic patient would make him worse."
+          }
+        ],
+        "keyPoint": "Amiodarone-induced thyrotoxicosis: type 1 is iodine-driven synthesis in an abnormal gland (treat with methimazole, plus perchlorate where available); type 2 is a destructive thyroiditis with low Doppler flow (treat with glucocorticoids). Uptake is often low in both in iodine-sufficient areas."
+      },
+      {
+        "id": "p2-wolff-chaikoff",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "thyroid-hormone-synthesis-and-transport",
+        "lead": "Amiodarone can push the thyroid the other way as well.",
+        "ask": "A 66-year-old woman with positive anti-thyroid peroxidase antibodies and a normal TSH starts amiodarone for atrial fibrillation. Four months later she is tired and cold. Her TSH is 14 mIU/L and free T4 0.6 ng/dL. Which of the following best explains her thyroid function?",
+        "options": [
+          {
+            "text": "Destruction of follicles with leak of stored hormone",
+            "why": "Destructive thyroiditis is the mechanism of type 2 amiodarone-induced thyrotoxicosis. It raises hormone levels at first rather than lowering them."
+          },
+          {
+            "text": "Amiodarone blocking the sodium-iodide symporter",
+            "why": "The symporter is blocked by perchlorate and thiocyanate, not by amiodarone. Amiodarone supplies a large amount of iodide that the symporter carries into the gland."
+          },
+          {
+            "text": "Amiodarone blocking conversion of T4 to T3",
+            "why": "Amiodarone does inhibit the deiodinase, which raises T4 and reverse T3 and lowers T3, with a brief rise in TSH. That gives a high or normal free T4, not the low free T4 and persistently high TSH she has."
+          },
+          {
+            "text": "Antibodies that block the TSH receptor",
+            "why": "Blocking antibodies are an uncommon cause of hypothyroidism and would not explain the timing after starting amiodarone."
+          },
+          {
+            "text": "Iodide excess blocking organification without escape",
+            "correct": true,
+            "why": "A large iodide load inhibits thyroid peroxidase from organifying iodide (the Wolff-Chaikoff effect). A normal gland escapes within days by lowering symporter activity. A gland already damaged by autoimmune thyroiditis fails to escape, so hormone output stays low. She can take levothyroxine and usually stay on amiodarone."
+          }
+        ],
+        "keyPoint": "Wolff-Chaikoff effect: excess iodide transiently blocks organification; a diseased gland (Hashimoto) may fail to escape, causing amiodarone-induced hypothyroidism. Treat with levothyroxine; amiodarone can usually continue."
+      },
+      {
+        "id": "p3-jod-basedow",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "toxic-multinodular-goiter",
+        "lead": "One more thyroid patient.",
+        "ask": "A 79-year-old woman has had a large, lumpy goiter for 20 years with a normal TSH at every check. Five weeks ago she had a CT angiogram of the chest with iodinated contrast for suspected pulmonary embolism, which was negative. She now has palpitations, weight loss and a TSH below 0.01 mIU/L with a high free T4. The goiter is not tender, and she has no eye findings. Which of the following is the most likely cause of her thyrotoxicosis?",
+        "options": [
+          {
+            "text": "Iodine-induced hyperthyroidism in autonomous nodules",
+            "correct": true,
+            "why": "Autonomous nodules in a long-standing goiter make hormone without TSH but are limited by how much iodine they get. A sudden iodine load from contrast lets them make far more hormone (the Jod-Basedow effect). Older people with nodular goiters in areas of low iodine intake are most at risk."
+          },
+          {
+            "text": "Wolff-Chaikoff effect from the contrast iodine",
+            "why": "The Wolff-Chaikoff effect is the opposite response: excess iodide briefly shuts down hormone synthesis. When it persists it causes hypothyroidism, not thyrotoxicosis."
+          },
+          {
+            "text": "New-onset Graves disease",
+            "why": "Graves disease can occur at any age, but the timing after a contrast load in a known nodular goiter points elsewhere. Graves disease would cause a diffusely enlarged gland and often eye findings."
+          },
+          {
+            "text": "Subacute granulomatous thyroiditis",
+            "why": "Subacute thyroiditis follows a viral illness and causes a painful, tender gland with a high sedimentation rate. Her goiter is not tender, and the trigger here is the iodine."
+          },
+          {
+            "text": "Papillary carcinoma in one of the nodules",
+            "why": "Thyroid cancers rarely make enough hormone to cause thyrotoxicosis. A new or growing nodule would raise concern, but cancer does not explain hyperthyroidism appearing weeks after contrast."
+          }
+        ],
+        "keyPoint": "Jod-Basedow: an iodine load (contrast, amiodarone, supplements) can trigger hyperthyroidism in autonomous thyroid tissue, especially an old multinodular goiter. Wolff-Chaikoff is the opposite, iodine-induced suppression."
+      }
+    ]
+  }
+}
