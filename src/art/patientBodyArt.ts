@@ -408,6 +408,15 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   for (const { x, w, edema } of legs) {
     rect(x, 71, w, 14, t.skin);
     rect(x + w - 2, 71, 2, 14, t.skinShade); // shade on the right
+    if (f.has('enlarged-calves')) {
+      // big, firm calves (pseudohypertrophy): the upper shin bulges out on both sides, then narrows to the ankle
+      rect(x - 1, 72, 1, 8, t.skin);
+      rect(x - 2, 74, 1, 4, t.skin);
+      rect(x + w, 72, 1, 8, t.skinShade);
+      rect(x + w + 1, 74, 1, 4, t.skinShade);
+      rect(x - 1, 74, 1, 4, t.skinLight);
+      rect(x + 1, 81, w - 2, 1, t.skinShade); // narrow ankle under the bulge
+    }
     rect(x, 71, w, 1, t.skinShade); // under the gown hem
     if (edema) {
       rect(x + 2, 74, 1, 9, t.skinLight); // shiny, tight skin
@@ -517,6 +526,15 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
     const { x, w } = legs[0];
     rect(x - 1, 73, w + 2, 9, WHITE);
     for (let y = 75; y < 82; y += 2) rect(x - 1, y, w + 2, 1, GAUZE_SHADE);
+  }
+  if (f.has('purpura-legs')) {
+    // palpable purpura: raised red-purple spots of different sizes on both shins and around the ankles
+    const spot = blend(t.skin, '#8e1f4a', 0.75);
+    const dark = blend(t.skin, '#5e1236', 0.8);
+    for (const [x, y, s] of [[37, 73, 2], [40, 76, 1], [38, 79, 2], [41, 81, 1], [37, 83, 1], [39, 72, 1], [50, 74, 2], [53, 77, 1], [51, 80, 2], [54, 82, 1], [49, 83, 1], [52, 72, 1]]) {
+      rect(x, y, s, s, spot);
+      px(x + s - 1, y + s - 1, dark);
+    }
   }
   if (f.has('petechiae')) {
     for (const [x, y] of [[37, 74], [40, 77], [38, 80], [41, 73], [50, 75], [53, 78], [51, 81], [54, 73], [52, 76]]) {
@@ -836,6 +854,17 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   head.rect(37, 18, 1, 4, t.skinShade); // ears
   head.rect(54, 18, 1, 4, t.skinShade);
   head.rect(40, 13, 4, 2, t.skinLight); // forehead highlight
+  if (f.has('moon-face')) {
+    // round, full face from long-term steroids: cheeks bulge past the ears and the jaw line fills out
+    head.rect(36, 20, 2, 6, t.skin);
+    head.rect(54, 20, 2, 6, t.skinShade);
+    head.rect(37, 26, 2, 1, t.skin);
+    head.rect(53, 26, 2, 1, t.skinShade);
+    head.rect(39, 28, 14, 1, t.skin);
+    head.rect(40, 29, 12, 1, t.skinShade);
+    head.rect(36, 19, 1, 1, t.skinShade);
+    head.rect(55, 19, 1, 1, t.skinShade);
+  }
 
   paintFace(face, t, look, hairDark);
   if (f.has('hearing-aid-left')) {

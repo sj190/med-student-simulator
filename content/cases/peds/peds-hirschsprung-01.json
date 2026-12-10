@@ -1,0 +1,695 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-hirschsprung-01",
+  "status": "draft",
+  "title": "Hirschsprung disease in a newborn with no meconium by 48 hours, later complicated by enterocolitis",
+  "rotation": "peds",
+  "guideline": "American Pediatric Surgical Association Hirschsprung Disease Interest Group guidelines (Hirschsprung-associated enterocolitis, 2017; diagnosis and surgical management); NASPGHAN/ESPGHAN guideline on functional constipation in children (2014)",
+  "topics": [
+    {
+      "topicId": "hirschsprung-disease",
+      "name": "Hirschsprung disease in the newborn: no meconium by 48 hours, distension, squirt sign; plain film, contrast enema with transition zone, rectal suction biopsy",
+      "level": "step2"
+    },
+    {
+      "topicId": "hirschsprung-disease",
+      "name": "Biopsy findings: absent submucosal (Meissner) and myenteric (Auerbach) ganglion cells, hypertrophied nerve trunks, increased acetylcholinesterase, absent calretinin",
+      "level": "step1"
+    },
+    {
+      "topicId": "hirschsprung-disease",
+      "name": "Hirschsprung-associated enterocolitis: recognition and treatment (bowel rest, decompression, fluids, rectal irrigation, broad-spectrum antibiotics); warning signs for parents",
+      "level": "step2"
+    },
+    {
+      "topicId": "hirschsprung-disease",
+      "name": "Definitive treatment: resection of the aganglionic segment with pull-through (Soave, Swenson, Duhamel); staged colostomy when too sick",
+      "level": "step2"
+    },
+    {
+      "topicId": "germ-layer-derivatives",
+      "name": "Failed neural crest migration; neural crest derivatives (enteric ganglia, adrenal medulla, autonomic and dorsal root ganglia, Schwann cells, melanocytes)",
+      "level": "step1"
+    },
+    {
+      "topicId": "malrotation-with-midgut-volvulus",
+      "name": "Bilious vomiting in a newborn: plain film decides proximal (upper GI series) versus distal (contrast enema) obstruction",
+      "level": "step2"
+    },
+    {
+      "topicId": "cystic-fibrosis",
+      "name": "Meconium ileus: soap-bubble pattern, microcolon, hyperosmolar water-soluble enema; sweat chloride even if the newborn screen is normal",
+      "level": "step2"
+    },
+    {
+      "topicId": "pregestational-diabetes-in-pregnancy",
+      "name": "Small left colon syndrome and meconium plug in infants of diabetic mothers as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "functional-constipation",
+      "name": "Functional constipation versus Hirschsprung disease in an older child; disimpaction and maintenance with polyethylene glycol",
+      "level": "step2"
+    },
+    {
+      "topicId": "multiple-endocrine-neoplasia-type-2",
+      "name": "RET: loss of function in Hirschsprung disease, gain of function in MEN2 (medullary thyroid carcinoma, pheochromocytoma)",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Baby Lindgren",
+    "age": 0,
+    "ageLabel": "3 days",
+    "sex": "M",
+    "weightKg": 3.32,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#e8c07a"
+      }
+    },
+    "greeting": "His father: Three days and not one dirty diaper. I've written down every feed and every diaper since he was born. His belly has been getting bigger all day, he won't latch, and what comes back up has turned green.",
+    "afterEncounter": "His father: He's feeding and filling his diapers. We have the list on the fridge: fever, a swollen belly, bad-smelling watery stool, green vomit. Any of those and we come straight in."
+  },
+  "opening": {
+    "time": "Day 3 of life",
+    "at": "Hour 70",
+    "text": [
+      "You are called to the newborn nursery to see a 70-hour-old boy who has still not passed meconium. He was born at 39 weeks by an uncomplicated vaginal delivery, weighing 3.48 kg, with Apgar scores of 8 and 9. He breastfed well on his first day. His discharge was held at 48 hours because he had not stooled, and over the day since then his belly has slowly grown rounder and firmer. Since last night he turns away from the breast after a few sucks. The nurse has noticed yellow-green staining on his last three spit-ups, and an hour ago he brought up a larger amount of bile-colored fluid.",
+      "His mother's pregnancy was uncomplicated. Her glucose screening at 26 weeks was normal, the anatomy ultrasound was normal, and there was no excess amniotic fluid. She received no magnesium sulfate or opioids during labor. His father, a luthier who builds and repairs violins in a small workshop, has kept a handwritten log of every feed and diaper: wet diapers, but no stool. This is their first child. His mother's younger brother had an operation on his bowel as a newborn; the family does not know what it was for."
+    ],
+    "exam": {
+      "general": "Term newborn, fussy with handling, settles when held. Weak suck when offered the breast.",
+      "heent": "Anterior fontanelle soft and flat. Mucous membranes moist. No dysmorphic facial features.",
+      "cardio": "Regular rhythm, no murmur. Femoral pulses normal. Capillary refill 2 seconds.",
+      "pulm": "Clear to auscultation. Breathing comfortably.",
+      "abdomen": "Distended and tympanic, with loops of bowel visible through the abdominal wall. Soft, not tender, no masses. Umbilical stump dry.",
+      "gu": "Normal male genitalia; both testes descended.",
+      "rectal": "Anus in the normal position and of normal size. No rectal examination yet."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 162,
+      "bp": "74/46",
+      "rr": 50,
+      "spo2": 98,
+      "weight": 3.32
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 74
+        }
+      }
+    ],
+    "findings": [
+      "distended-abdomen",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-plain-film",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hirschsprung-disease",
+      "ask": "Feeds are stopped, a nasogastric tube is placed and drains green fluid, and an IV line is started. Which of the following is the most appropriate initial study?",
+      "options": [
+        {
+          "text": "Upper GI contrast series",
+          "why": "This is the urgent study for malrotation when bilious vomiting comes with a flat abdomen or a proximal gas pattern. His belly is distended with loops visible across it, which suggests a distal blockage. A plain film first shows the level of obstruction and decides which contrast study is needed."
+        },
+        {
+          "text": "Abdominal X-ray, supine and decubitus",
+          "correct": true,
+          "why": "Plain films come first for any newborn with bilious vomiting or a distended abdomen. A few dilated loops high in the abdomen (a single or double bubble) mean a proximal block; many dilated loops mean a distal block in the ileum or colon. The decubitus or cross-table view looks for free air, and the films also show whether there is gas in the rectum, gas in the bowel wall, or calcifications from a prenatal perforation."
+        },
+        {
+          "text": "Contrast enema",
+          "why": "Often the right second study when the plain film shows a distal obstruction, but not the first. Free air must be excluded before contrast is pushed into the colon, and the plain film tells you whether an enema or an upper GI series is the right next study."
+        },
+        {
+          "text": "Rectal suction biopsy",
+          "why": "This confirms Hirschsprung disease, but it is not the first step for a vomiting, distended newborn. You first need to know the level of the obstruction and whether the bowel has perforated."
+        },
+        {
+          "text": "CT of the abdomen with IV contrast",
+          "why": "CT adds radiation and gives little extra information here. Newborn bowel obstruction is worked up with plain films and fluoroscopic contrast studies."
+        }
+      ],
+      "keyPoint": "A newborn with bilious vomiting or a distended abdomen gets plain abdominal films first: a few dilated loops point to a proximal block (upper GI series next), many dilated loops to a distal block (contrast enema next).",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 71",
+        "text": [
+          "The films are back. The pediatric surgery resident then examines him and gently inserts a gloved little finger into the rectum."
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "name": "Abdominal X-ray (supine and left lateral decubitus)",
+            "result": "Many dilated loops of bowel fill the abdomen, several with air-fluid levels on the decubitus view. The dilated loops reach the left lower quadrant. No gas is seen in the rectum. No free air, no gas in the bowel wall, no calcifications, and no bubbly pattern in the right lower quadrant. Nasogastric tube tip in the stomach."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.9,
+              "cl": 105,
+              "hco3": 21,
+              "bun": 9,
+              "cr": 0.4,
+              "glu": 76,
+              "ca": 9.1
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "exam": {
+          "rectal": "Strong resistance at the anal canal; no stool is felt in the rectum. When the finger comes out, meconium and air spray out under pressure across the bedding.",
+          "abdomen": "Less distended and softer after the rectal examination. Not tender."
+        },
+        "vitals": {
+          "hr": 150
+        },
+        "findings": [
+          "distended-abdomen",
+          "ng-tube",
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hirschsprung-disease",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Meconium ileus",
+          "why": "In cystic fibrosis, thick, sticky meconium blocks the terminal ileum and causes a distal obstruction in the first days. The film often shows a bubbly, ground-glass pattern in the right lower quadrant with few air-fluid levels, and a rectal examination does not release a burst of stool. His film shows neither, and the stool sprayed out after the rectal examination points to a narrowed segment at the very end of the bowel."
+        },
+        {
+          "text": "Ileal atresia",
+          "why": "Jejunal and ileal atresias follow a vascular accident in the fetal bowel and usually cause bilious vomiting on the first day. A rectal examination brings out only gray mucus, not a burst of meconium and gas. (Duodenal atresia is different: failed recanalization, a double bubble on the film, and a link with Down syndrome.)"
+        },
+        {
+          "text": "Malrotation with midgut volvulus",
+          "why": "Bilious vomiting always raises this emergency, but volvulus usually strikes suddenly in a baby who has been stooling, with few dilated loops on the film and sometimes signs of bowel ischemia. Never passing meconium, many distended loops and a blast of stool after a rectal examination point lower. If the picture were unclear, an urgent upper GI series would be needed."
+        },
+        {
+          "text": "Hirschsprung disease",
+          "correct": true,
+          "why": "Most term newborns pass meconium within 24-48 hours. Failure to pass it by 48 hours, a distended abdomen, bilious vomiting, many dilated loops with no gas in the rectum, a tight canal with an empty rectum and an explosive release of gas and stool after the examination (the squirt or blast sign) is the typical picture. It affects boys about 4 times as often as girls and is linked with Down syndrome and RET gene variants; his uncle's newborn bowel operation may be a family clue. His normally placed anus rules out an anorectal malformation such as imperforate anus, which is often part of the VACTERL association."
+        },
+        {
+          "text": "Small left colon syndrome",
+          "why": "Mostly seen in infants of mothers with diabetes, and sometimes after maternal magnesium sulfate. It causes a meconium plug with a narrow left colon up to the splenic flexure and usually clears after a contrast enema. His mother's glucose screen was normal and she received no magnesium. Even when a plug is found, Hirschsprung disease and cystic fibrosis still need to be considered."
+        }
+      ],
+      "keyPoint": "No meconium by 48 hours, abdominal distension and an explosive release of gas and stool after a rectal examination (with an empty rectum) suggest Hirschsprung disease.",
+      "reveal": {
+        "text": [
+          "The pediatric surgeon agrees that Hirschsprung disease is most likely. He is moved to the neonatal intensive care unit, kept nil by mouth with the nasogastric tube on suction, and given IV fluids with dextrose. Over the next few hours he passes two more small amounts of meconium."
+        ]
+      }
+    },
+    {
+      "id": "q3-enema",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hirschsprung-disease",
+      "ask": "He remains stable, and his abdomen is softer than on arrival. Which of the following is the most appropriate next imaging study?",
+      "options": [
+        {
+          "text": "Contrast enema",
+          "correct": true,
+          "why": "A distal obstruction in a newborn is studied next with a contrast enema, usually with water-soluble contrast. In Hirschsprung disease it shows a small-caliber distal segment that widens into dilated colon above (the transition zone), and it helps the surgeon plan. It also separates the lookalikes: a tiny unused colon (microcolon) in meconium ileus or ileal atresia, and a narrow left colon with plugs in small left colon syndrome. It cannot confirm Hirschsprung disease, it can look normal in a newborn, and it must not be done while a child has enterocolitis. Ideally it is done before rectal irrigations start, because a recent rectal examination or washout can decompress the colon and hide the transition zone."
+        },
+        {
+          "text": "Upper GI contrast series",
+          "why": "This looks for malrotation and proximal blockages. His film shows a distal obstruction and his rectal examination points to the rectum, so the colon is the part to study."
+        },
+        {
+          "text": "Abdominal ultrasound",
+          "why": "Ultrasound is the test for pyloric stenosis and intussusception and can suggest malrotation, but it cannot map the narrow and dilated parts of the colon."
+        },
+        {
+          "text": "CT of the abdomen with IV contrast",
+          "why": "CT gives radiation and adds nothing a contrast enema cannot show for a newborn with a distal obstruction."
+        },
+        {
+          "text": "Repeat abdominal X-ray in 12 hours",
+          "why": "A repeat plain film would only show the same gas pattern. It delays the study that separates the causes of a distal obstruction."
+        }
+      ],
+      "keyPoint": "Distal bowel obstruction in a newborn: contrast enema next. Hirschsprung disease shows a narrow distal segment that widens into dilated colon above (transition zone); meconium ileus and ileal atresia show a microcolon.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 4",
+        "text": [
+          "The enema is done in the fluoroscopy suite. His newborn screen, collected at 24 hours, has come back normal, including the screens for congenital hypothyroidism (TSH) and cystic fibrosis (immunoreactive trypsinogen).",
+          "The surgeon starts rectal irrigations twice a day: a soft tube is passed into the rectum and warm saline is run in and let out until the return is clear. His abdomen flattens, the nasogastric tube is removed and breastfeeding is restarted. At the bedside, without anesthesia, a rectal suction biopsy is taken from 2 cm and 3 cm above the dentate line."
+        ],
+        "tests": [
+          {
+            "id": "contrast-enema",
+            "name": "Contrast enema (water-soluble)",
+            "result": "The rectum and lower sigmoid are of small caliber and contract irregularly. In the mid-sigmoid the bowel widens over about 2 cm into a wide upper sigmoid and descending colon, giving a transition zone at that level; the rectum is narrower than the sigmoid above it. The colon above is of normal length, with no microcolon, filling defects or meconium pellets. A film the next day shows much of the contrast still in the colon."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Newborn screen",
+            "values": {
+              "nbs": "Normal"
+            }
+          }
+        ],
+        "vitals": {
+          "hr": 142,
+          "rr": 44
+        },
+        "exam": {
+          "general": "Alert, feeding at the breast for 10-15 minutes at a time.",
+          "abdomen": "Mildly full, soft, not tender."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-biopsy",
+      "kind": "test",
+      "level": "step1",
+      "topicId": "hirschsprung-disease",
+      "ask": "Which of the following findings on the rectal suction biopsy would confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Ganglion cells present, with calretinin-positive nerve fibers",
+          "why": "This is a normal rectum. Ganglion cells in an adequate sample taken above the dentate line rule Hirschsprung disease out at that level."
+        },
+        {
+          "text": "Dilated crypts filled with thick, dehydrated mucus",
+          "why": "This reflects defective CFTR chloride secretion in cystic fibrosis. Rectal biopsies are not used to diagnose it, and the newborn screen was normal."
+        },
+        {
+          "text": "Absent ganglion cells with hypertrophied nerve trunks",
+          "correct": true,
+          "why": "A suction biopsy takes mucosa and submucosa, so it samples the submucosal (Meissner) plexus; the myenteric (Auerbach) plexus between the muscle layers is also absent but needs a full-thickness sample to see. The pathologist must search many serial sections of a sample deep enough to include submucosa and find no ganglion cells anywhere. Two supporting features: enlarged nerve trunks, made of extrinsic cholinergic fibers that grow in where the intrinsic neurons are missing, and a dense network of acetylcholinesterase-positive fibers in the mucosa. Calretinin, which normally marks the fine nerve fibers of the lamina propria, does not stain. A sample taken too low can mislead, because the last 1-2 cm above the dentate line normally has few ganglion cells, so biopsies are taken above that zone."
+        },
+        {
+          "text": "Crypt abscesses with branching, distorted crypts",
+          "why": "These show chronic colitis such as ulcerative colitis, a disease of older children and adults, not a newborn obstruction."
+        },
+        {
+          "text": "Ganglion cells surrounded and destroyed by lymphocytes",
+          "why": "Inflammatory destruction of enteric neurons is acquired, as in achalasia or Chagas disease. In Hirschsprung disease the neurons never arrived, so there are none to inflame."
+        }
+      ],
+      "keyPoint": "Suction biopsy samples the submucosal plexus; taken above the normal low-ganglion zone near the dentate line, an aganglionic sample with enlarged nerve trunks, heavy acetylcholinesterase activity and no calretinin staining makes the diagnosis.",
+      "reveal": {
+        "time": "1 day later",
+        "at": "Day 5",
+        "text": [
+          "The pathology report is back. The surgeon explains it to his parents. His mother asks why the nerve cells never formed in that part of his bowel."
+        ],
+        "tests": [
+          {
+            "id": "pathology",
+            "name": "Rectal suction biopsy (2 cm and 3 cm above the dentate line)",
+            "result": "Both samples contain adequate submucosa. No ganglion cells are found in serial sections. Submucosal nerve trunks are hypertrophied (up to 60 micrometers). Acetylcholinesterase stain: increased, coarse nerve fibers in the lamina propria and muscularis mucosae. Calretinin: no staining of mucosal nerve fibers. Findings consistent with Hirschsprung disease."
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ]
+      }
+    },
+    {
+      "id": "q5-neural-crest",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "germ-layer-derivatives",
+      "ask": "The cells missing from his rectum arise from the same embryonic cell population as which of the following?",
+      "options": [
+        {
+          "text": "Hepatocytes",
+          "why": "Hepatocytes come from endoderm: the liver bud grows out of the foregut into the septum transversum."
+        },
+        {
+          "text": "Smooth muscle cells of the colon wall",
+          "why": "Gut smooth muscle comes from splanchnic mesoderm, and it is present and normal in Hirschsprung disease. Without inhibitory nerves to relax it, that muscle stays contracted."
+        },
+        {
+          "text": "Thyroid follicular cells",
+          "why": "Follicular cells come from endoderm of the floor of the primitive pharynx, which descends from the foramen cecum."
+        },
+        {
+          "text": "Motor neurons of the spinal cord anterior horn",
+          "why": "These come from the neural tube itself (neuroectoderm), not from the neural crest cells that leave the edges of the tube and migrate through the body."
+        },
+        {
+          "text": "Chromaffin cells of the adrenal medulla",
+          "correct": true,
+          "why": "Enteric neurons and glia come from neural crest cells, mainly from the hindbrain (vagal) level, that enter the foregut early and migrate down the gut, reaching the rectum by about week 12. RET signaling drives this migration. In Hirschsprung disease the cells stop short, so a continuous segment from the anus upward has no ganglion cells in either plexus; in about 75-80% of cases only the rectum and sigmoid are affected. Without inhibitory (nitric oxide and VIP) neurons, that segment stays tonically contracted and blocks the colon above it. The neural crest also forms the adrenal medulla, sympathetic and dorsal root ganglia, Schwann cells, melanocytes and much of the facial skeleton."
+        }
+      ],
+      "keyPoint": "Hirschsprung disease: neural crest cells stop migrating before they reach the distal bowel, so a continuous segment from the anus upward lacks both enteric plexuses and stays contracted. Neural crest also forms the adrenal medulla, autonomic and dorsal root ganglia, Schwann cells and melanocytes.",
+      "reveal": {
+        "time": "4 days later",
+        "at": "Day 9",
+        "text": [
+          "He went home on day 6, breastfeeding well, with his parents doing his rectal irrigations twice a day. His pull-through operation was planned for about 3 weeks of age.",
+          "Tonight his father brings him back to the emergency department. Since the afternoon he has been hot, his abdomen has swollen again, and he has had four explosive, foul-smelling, watery green stools. He vomited green fluid once and has barely fed. His father's log shows only two wet diapers today."
+        ],
+        "vitals": {
+          "temp": 38.7,
+          "hr": 188,
+          "bp": "72/40",
+          "rr": 58,
+          "spo2": 97,
+          "weight": 3.4
+        },
+        "exam": {
+          "general": "Lethargic, with a weak cry. Rouses to handling but does not stay awake.",
+          "heent": "Anterior fontanelle slightly sunken. Mucous membranes dry.",
+          "cardio": "Tachycardic, regular. Capillary refill 3 seconds.",
+          "abdomen": "Tense and distended, tender all over. No redness of the abdominal wall.",
+          "rectal": "A small rectal tube releases a rush of foul-smelling liquid stool and gas."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 132,
+              "k": 3.3,
+              "cl": 101,
+              "hco3": 16,
+              "bun": 18,
+              "cr": 0.5,
+              "glu": 68,
+              "ca": 8.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 21.6,
+              "neut": 58,
+              "bands": 18,
+              "lymph": 20,
+              "plt": 182
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "crp": 6.4,
+              "lactate": 2.8,
+              "bcx": "Pending"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "name": "Abdominal X-ray (supine and left lateral decubitus)",
+            "result": "Dilated colon with air-fluid levels; the gas stops abruptly at the pelvic brim with no gas in the rectum. Thickened, irregular colonic walls. No free air, no gas in the bowel wall and no portal venous gas."
+          }
+        ],
+        "findings": [
+          "distended-abdomen",
+          "drowsy",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-enterocolitis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hirschsprung-disease",
+      "ask": "Blood cultures have been drawn. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Contrast enema to look for a perforation or a stricture",
+          "harmful": true,
+          "why": "A contrast enema is avoided during enterocolitis: the inflamed, distended colon can perforate. The plain film already excludes free air."
+        },
+        {
+          "text": "Bowel rest, IV fluids, rectal irrigations and IV antibiotics",
+          "correct": true,
+          "why": "Fever, distension, explosive foul watery stools, lethargy, a left shift and a dilated colon with an abrupt cutoff mean Hirschsprung-associated enterocolitis, the leading cause of death in this disease. Stasis lets bacteria overgrow and break down the mucosal barrier. Treatment: stop feeds, decompress the stomach with a nasogastric tube, give an isotonic fluid bolus (10-20 mL/kg) and correct electrolytes, empty the colon with warm saline rectal irrigations, and start broad-spectrum IV antibiotics that cover gut gram-negative bacteria and anaerobes, such as ampicillin, gentamicin and metronidazole, or piperacillin-tazobactam. If he does not improve, a diverting stoma may be needed. Mild enterocolitis in a well-appearing child can be treated at home with oral metronidazole and irrigations, but his fever, poor perfusion and lethargy make this a severe episode that needs admission."
+        },
+        {
+          "text": "Pull-through operation today to remove the aganglionic bowel",
+          "why": "Definitive surgery waits until the enterocolitis has settled. Operating on a septic infant with an inflamed colon raises the risk of leaks and death; the urgent need is resuscitation and decompression."
+        },
+        {
+          "text": "Oral vancomycin for presumed Clostridioides difficile colitis",
+          "why": "Healthy infants often carry C. difficile without disease, and testing is not recommended in the first year. Oral vancomycin alone would leave him without IV resuscitation or broad coverage for a life-threatening enterocolitis."
+        },
+        {
+          "text": "Loperamide to slow the diarrhea while breastfeeding continues",
+          "harmful": true,
+          "why": "Antimotility drugs make stasis worse and can lead to toxic megacolon and perforation. They are not given to infants, and feeding a distended, septic baby makes things worse."
+        }
+      ],
+      "keyPoint": "Hirschsprung-associated enterocolitis (fever, distension, explosive foul diarrhea, lethargy) can kill: bowel rest, gastric decompression, IV fluids, rectal irrigations and broad-spectrum IV antibiotics with anaerobic coverage. No contrast enema and no antimotility drugs.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 12",
+        "text": [
+          "He was given two 10 mL/kg saline boluses and admitted. Feeds were stopped, a nasogastric tube was placed, and he received IV ampicillin, gentamicin and metronidazole with rectal irrigations every 6 hours. His fever broke after 36 hours, his stools stopped smelling foul, and his abdomen softened. The nasogastric tube came out yesterday and he is breastfeeding again. The antibiotics will run for 10 days."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 144,
+          "bp": "78/48",
+          "rr": 42,
+          "spo2": 99,
+          "weight": 3.42
+        },
+        "exam": {
+          "general": "Alert and feeding eagerly.",
+          "heent": "Fontanelle flat. Mucous membranes moist.",
+          "cardio": "Regular, no murmur. Capillary refill under 2 seconds.",
+          "abdomen": "Soft, mildly full, not tender.",
+          "rectal": "Irrigations return soft, yellow stool."
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 137,
+              "k": 4.3,
+              "cl": 104,
+              "hco3": 22,
+              "bun": 7,
+              "cr": 0.3,
+              "glu": 84,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.2,
+              "neut": 34,
+              "bands": 2,
+              "lymph": 56,
+              "plt": 264
+            }
+          },
+          {
+            "title": "Other",
+            "values": {
+              "crp": 1.1,
+              "bcx": "No growth at 48 hours"
+            }
+          }
+        ],
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-pull-through",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hirschsprung-disease",
+      "ask": "His enterocolitis has resolved. Which of the following is the definitive treatment for his condition?",
+      "options": [
+        {
+          "text": "Daily rectal irrigations until the bowel matures",
+          "why": "Irrigations decompress the colon while waiting for surgery, but the missing nerve cells never develop later. The aganglionic segment stays a permanent obstruction."
+        },
+        {
+          "text": "Botulinum toxin injected into the internal anal sphincter",
+          "why": "Botulinum toxin is used after a pull-through when a tight internal sphincter causes ongoing obstructive symptoms or enterocolitis. It does not treat the aganglionic segment itself."
+        },
+        {
+          "text": "Total colectomy with a permanent end ileostomy",
+          "why": "Far more than needed. His disease involves only the rectum and sigmoid, and normal colon can be brought down to the anus. Even when the whole colon is aganglionic, a pull-through of ganglionated bowel is the usual aim."
+        },
+        {
+          "text": "Resection of the aganglionic bowel with a pull-through",
+          "correct": true,
+          "why": "Surgery removes the aganglionic segment and brings normally innervated bowel down to just above the anal canal: the transanal endorectal (Soave), Swenson or Duhamel operations. Biopsies examined during surgery (frozen sections) confirm ganglion cells at the upper margin, and the poorly innervated bowel just above the transition zone is removed too. Most rectosigmoid cases have a single operation in the first weeks or months of life, with irrigations at home while waiting. A colostomy first and a pull-through later is used when enterocolitis does not settle, the colon is massively dilated, the infant is very sick, or the disease is long-segment."
+        },
+        {
+          "text": "Lifelong stool softeners and stimulant laxatives",
+          "why": "Laxatives cannot make an aganglionic segment relax. They suit functional constipation, not a fixed absence of nerve cells."
+        }
+      ],
+      "keyPoint": "Definitive treatment of Hirschsprung disease is resection of the aganglionic segment with a pull-through of ganglionated bowel (Soave, Swenson or Duhamel), with frozen-section biopsies confirming ganglion cells at the margin; a staged colostomy is used when the child is too sick.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Day 25",
+        "text": [
+          "He finished his antibiotics and, at 3 weeks of age, had a laparoscopic-assisted transanal endorectal pull-through. Because his enterocolitis settled quickly and his disease is short-segment, the surgeon chose a single operation rather than a colostomy first. Biopsies taken through the laparoscope placed the transition zone in the mid-sigmoid. Frozen sections confirmed ganglion cells at the upper margin, and 14 cm of rectum and sigmoid were removed. Final pathology confirmed no ganglion cells in the removed segment and normal ganglion cells at the margin.",
+          "He breastfed by the second day after surgery and is passing frequent soft stools. Before discharge, the nurse goes over the warning signs with his parents: enterocolitis can still happen after the operation, most often in the first 2 years. Fever, a swollen belly, explosive or foul-smelling stools, green vomiting or unusual sleepiness mean coming in the same day. His father adds the list to the front of his log. A clinic visit with the surgeon is booked for 2 weeks."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 140,
+          "bp": "80/50",
+          "rr": 40,
+          "spo2": 99,
+          "weight": 3.7
+        },
+        "exam": {
+          "general": "Alert, content, feeding well.",
+          "abdomen": "Soft, not distended. Small laparoscopic port sites covered with dressings, clean and dry.",
+          "rectal": "Anastomosis not examined. Mild diaper rash around the anus."
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Baby Lindgren to Dr. Nwosu: a term boy with no meconium by 48 hours, distension and bilious vomiting, a distal obstruction on plain films, an explosive release of stool after the rectal examination, a transition zone on contrast enema and a suction biopsy without ganglion cells, who had enterocolitis at home on day 9 and then a transanal pull-through at 3 weeks.",
+    "questions": [
+      {
+        "id": "p1-meconium-ileus",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "cystic-fibrosis",
+        "lead": "Good. Let's go through the lookalike you ruled out on his first film.",
+        "ask": "Suppose a different term newborn had the same symptoms, but his plain film showed dilated small-bowel loops of varying size with few air-fluid levels and a bubbly, ground-glass pattern in the right lower quadrant. A diagnostic contrast enema showed a tiny, unused colon with pellets of meconium in the terminal ileum. He is stable, with no free air and no calcifications. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Rectal suction biopsy before any other treatment",
+            "why": "The picture is meconium ileus, a blockage of the ileum, not a problem with the rectal nerves. A biopsy would delay treatment of the obstruction."
+          },
+          {
+            "text": "Immediate laparotomy to open the bowel and wash it out",
+            "why": "Surgery is for complicated meconium ileus (perforation, volvulus, peritonitis, calcifications from a prenatal perforation) or when enemas fail. Uncomplicated cases are tried with enemas first."
+          },
+          {
+            "text": "Hyperosmolar water-soluble contrast enema, with IV fluids",
+            "correct": true,
+            "why": "In uncomplicated meconium ileus, a hyperosmolar water-soluble contrast enema run up into the ileum under fluoroscopy draws water into the bowel and loosens the meconium, so it can be both diagnostic and therapeutic. It pulls fluid out of the circulation, so IV fluids are given alongside it. Meconium ileus means cystic fibrosis until proven otherwise: confirm with a sweat chloride test when the infant is big enough to make enough sweat (at least 2 kg and 36 weeks corrected age, usually done at about 2 weeks) and with CFTR genetic testing, even if the newborn screen was normal, because immunoreactive trypsinogen can be falsely normal in meconium ileus."
+          },
+          {
+            "text": "Pancreatic enzymes given through the gastric tube",
+            "why": "Enzymes are started once cystic fibrosis is confirmed and the bowel is open. They cannot clear meconium that is already blocking the ileum."
+          },
+          {
+            "text": "Gastric suction and observation until the meconium passes",
+            "why": "Inspissated meconium in cystic fibrosis rarely clears on its own, and waiting risks volvulus or perforation of the distended ileum."
+          }
+        ],
+        "keyPoint": "Meconium ileus (soap-bubble pattern in the right lower quadrant, microcolon with ileal pellets) means cystic fibrosis until proven otherwise. Uncomplicated cases: hyperosmolar water-soluble enema with IV fluids; then sweat chloride and CFTR genetics even if the newborn screen was normal."
+      },
+      {
+        "id": "p2-functional-constipation",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "functional-constipation",
+        "lead": "Hirschsprung disease can also present later in childhood. Here is the child you will see far more often.",
+        "ask": "A 4-year-old girl has had hard, painful stools every 4-5 days since she began toilet training at 2½ years. She hides behind the sofa and crosses her legs when she needs to go, and her underwear is stained with stool most days. She passed meconium on her first day and has grown along the 50th percentile. A firm mass is felt in the left lower abdomen, and rectal examination finds a wide rectum filled with hard stool and normal anal tone. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Rectal suction biopsy to look for ganglion cells",
+            "why": "Nothing here suggests Hirschsprung disease, which in an older child means constipation since birth or delayed meconium, poor growth, a swollen abdomen, no soiling and an empty rectum with a tight canal. In that case anorectal manometry (absent rectoanal inhibitory reflex) and then biopsy are the tests."
+          },
+          {
+            "text": "Abdominal X-ray to measure the amount of stool",
+            "why": "The rectal examination has already found the stool. Guidelines advise against using an abdominal film to diagnose functional constipation."
+          },
+          {
+            "text": "Contrast enema to look for a transition zone",
+            "why": "Her history and the wide, stool-filled rectum fit functional constipation. A contrast enema adds radiation and would not change treatment."
+          },
+          {
+            "text": "Thyroid function tests and a celiac antibody screen",
+            "why": "These are checked when constipation does not respond to good treatment or comes with poor growth or other symptoms. She has typical functional constipation and normal growth."
+          },
+          {
+            "text": "Oral polyethylene glycol to clear the stool, then daily",
+            "correct": true,
+            "why": "Onset at toilet training, withholding, painful hard stools, soiling from overflow around a large stool mass, a wide rectum full of stool and normal growth are functional constipation, and no tests are needed. Treatment: clear the impaction with high-dose oral polyethylene glycol for 3-6 days, then a daily maintenance dose for at least 2 months and until she has been symptom-free for a month, with toilet sitting after meals, a stool diary and praise. Her soiling should stop once the rectum is kept empty."
+          }
+        ],
+        "keyPoint": "Functional constipation (onset at toilet training, withholding, soiling, a rectum full of stool, normal growth) needs no tests: disimpact and maintain with polyethylene glycol plus toilet routines. Constipation since birth with poor growth, no soiling and an empty rectum points to Hirschsprung disease."
+      },
+      {
+        "id": "p3-ret-men2",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "multiple-endocrine-neoplasia-type-2",
+        "lead": "Last one. His parents will ask about genetics.",
+        "ask": "Suppose genetic testing found a germline RET variant at a cysteine codon in exon 10, a type known to cause both Hirschsprung disease and multiple endocrine neoplasia type 2A. Which of the following tumors is he at greatest risk of developing?",
+        "options": [
+          {
+            "text": "Medullary thyroid carcinoma",
+            "correct": true,
+            "why": "RET encodes a receptor tyrosine kinase. Loss of its function impairs the migration and survival of enteric neural crest cells, and RET is the gene most often involved in Hirschsprung disease. Gain-of-function variants cause MEN2A (medullary thyroid carcinoma, pheochromocytoma and primary hyperparathyroidism) and MEN2B (medullary thyroid carcinoma, pheochromocytoma, mucosal neuromas and a marfanoid build). A few cysteine variants in exon 10 do both. Medullary carcinoma of the calcitonin-producing C cells develops in nearly all carriers, so children with these variants have calcitonin and ultrasound surveillance and a prophylactic thyroidectomy timed by the specific codon. Before any thyroidectomy in MEN2, pheochromocytoma is excluded with plasma or urine metanephrines, because operating on an unrecognized pheochromocytoma can cause a hypertensive crisis."
+          },
+          {
+            "text": "Papillary thyroid carcinoma",
+            "why": "Papillary carcinoma arises from follicular cells and is linked to radiation exposure and BRAF or RET/PTC rearrangements in the tumor, not to germline RET variants."
+          },
+          {
+            "text": "Pancreatic gastrinoma",
+            "why": "Gastrinomas are part of MEN1 (menin gene), along with parathyroid and pituitary tumors."
+          },
+          {
+            "text": "Pituitary prolactinoma",
+            "why": "Pituitary adenomas belong to MEN1, not MEN2."
+          },
+          {
+            "text": "Renal cell carcinoma",
+            "why": "Hereditary clear cell renal carcinoma is linked to von Hippel-Lindau disease, which also causes pheochromocytoma but not medullary thyroid carcinoma."
+          }
+        ],
+        "keyPoint": "RET loss of function causes Hirschsprung disease; RET gain of function causes MEN2 (medullary thyroid carcinoma in nearly all carriers, pheochromocytoma, and hyperparathyroidism in 2A or mucosal neuromas in 2B). Some exon 10 variants cause both."
+      }
+    ]
+  }
+}
