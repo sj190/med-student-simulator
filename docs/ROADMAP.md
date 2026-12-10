@@ -67,7 +67,8 @@ fix, designer spot-checks, `npm run coverage`. Targets: IM 60, Peds 40, OB/GYN 3
 Psych 30, Neuro 30, FM 30; launch goal 20 per floor. New findings/catalog entries as cases need them.
 - [x] Batch 1: 10 per floor
 - [x] Batch 2: 20 per floor (launch goal; all reviewed, still status "draft" awaiting designer spot-checks)
-- [ ] Batch 3+: up to the targets (IM and Peds first)
+- [x] Batch 3+: up to the targets: IM 60, Peds 40, the others 30 (250 cases, all reviewed, still "draft")
+- [ ] Designer spot-checks (cases stay `"status": "draft"` until checked)
 
 ## Later
 - A wider campus (more buildings, a way between them)

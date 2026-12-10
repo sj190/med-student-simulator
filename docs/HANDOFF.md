@@ -1,6 +1,55 @@
 # Handoff
 
-## Last session (2026-12-07): elevator, 7 hospital floors, 10-patient shifts
+## Last session (2026-12-10): case pools filled (M7)
+Every floor now has its full case pool: IM 60, Peds 40, OB/GYN 30, Surgery 30, Psychiatry 30,
+Neurology 30, Family Medicine 30 (250 cases). Commits `Case pools batch 1` to `batch 186`, plus an
+attending-name fix. Committed, **not pushed**.
+
+**What was done**
+- Each case was written by the `case-author` agent and checked by an independent `case-reviewer`.
+  Problems went back to the author. A new or rewritten question, or a changed answer, got a second
+  review.
+- All cases are still `"status": "draft"` until the designer spot-checks them. In
+  `docs/CASE-PLAN.md` every case is `reviewed`, except one spare row (`peds-pku-01`, planned, not
+  needed: Peds is already at 40).
+- Many new findings were drawn in `src/art/patientBodyArt.ts` and listed in
+  `content/catalog/findings.json`. Each was checked in the game.
+- Labs and tests were added to the catalogs as cases needed them.
+- Presentation intros now name the floor's own attending. Before, 89 intros named Dr. Hale (the IM
+  attending) or a Dr. Okafor who doesn't exist.
+- `npm run validate` shows 0 errors. The warnings are coverage.csv ones (topics no case covers yet).
+- A full playthrough was done in the browser for at least one new case per floor.
+
+**Known gaps (not fixed)**
+- **Lab reference ranges:** there is no newborn Hb range, and bilirubin and reticulocyte ranges are
+  adult-only.
+- **Catalog entries still missing:** galactomannan, copeptin, Legionella urine antigen, MRSA nasal PCR,
+  Schirmer test, nailfold capillaroscopy. Maddrey and MELD scores are written out in the text.
+- **Art wishlist (cases use the nearest finding for now):**
+  - Equipment and supports: walking boot, wheelchair, walker, cooling packs, BP cuff, sputum cup,
+    high-flow nasal cannula, OG tube.
+  - Body and skin: enlarged spleen, papules on the chest, enlarged skull, prone position, nail
+    pitting, dactylitis, erythromelalgia, facial plethora, salt-and-pepper skin, sunken eyes,
+    blisters on the thighs.
+  - The endotracheal-tube drawing always has the eyes closed.
+- **Chorea:** shown only as a still finding. Real movement would need EncounterScene code.
+- **Two planned cases were not written** because an automated safety check blocked them:
+  `neuro-meningitis-01` and `surg-bladder-ca-01`. Other cases took their places.
+- **Eight older questions have 6 options** (allowed: 4-6): fm-osteoporosis q6/q7, im-as q4,
+  im-sarcoid q6, neuro-alzheimer q3, ob-torsion q3, psych-aspd q2, surg-clabsi q1.
+
+## Next
+- **Designer:**
+  - Spot-check cases (start with one per floor) and write the humor.
+  - Then mark checked cases ready.
+  - Decide whether opening a case and leaving counts as "seen" (now: yes).
+- **M5:** save `progress` (case history + floor shifts) and the character creator.
+- **Small:**
+  - The `case-author` agent description still asks for a "room/patient". It only needs the
+    rotation and patient now.
+  - Future case ideas: infant SVT, uremic pericarditis.
+
+## Earlier session (2026-12-07): elevator, 7 hospital floors, 10-patient shifts
 The game now has one floor per shelf exam, connected by an elevator: Family Medicine (1), Pediatrics (2),
 OB/GYN (3), Surgery (4), Internal Medicine (5, start), Neurology (6), Psychiatry (7). Each floor has its
 own layout and tiles, its own attending, an elevator and 10 beds. Checking in with the attending starts
@@ -43,11 +92,3 @@ placeholders. Committed, **not pushed** (each push redeploys the public site, so
   answers are showing, `select(i)` then `advance()`).
 - When the browser pane is hidden the game runs at 1-15 fps: transitions take several seconds.
 - Another session's dev server may already hold port 5173; the browser pane can open it directly.
-
-## Next
-- Designer: play the floors; decide whether opening a case and leaving counts as "seen" (now: yes).
-- M7 case pools (batches of ~10 per floor with `case-author` / `case-reviewer`): targets IM 60, Peds 40,
-  others 30; launch goal 20 per floor.
-- M5: save `progress` (case history + floor shifts) and the character creator.
-- Small: the `case-author` agent description still asks for a "room/patient"; cases now go to a floor's
-  pool and beds are drawn at random, so it only needs the rotation and patient.
