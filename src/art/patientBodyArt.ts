@@ -1769,6 +1769,22 @@ function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('rash-maculopapular')) {
     dots(p, [[44, 14], [40, 15], [50, 15], [51, 15], [39, 22], [42, 22], [50, 21], [52, 24], [40, 26], [41, 26], [49, 27]], blend(t.skin, '#c84a4a', 0.55));
   }
+  if (f.has('rash-face-confluent')) {
+    // blotchy red rash that runs together along the hairline, in front of the ears and over the cheeks
+    const red = blend(t.skin, '#c0443f', 0.55);
+    const deep = blend(t.skin, '#a8302e', 0.65);
+    p.rect(40, 13, 12, 1, red);
+    p.rect(39, 14, 3, 1, red);
+    p.rect(46, 14, 2, 1, red);
+    p.rect(50, 14, 3, 1, red);
+    p.rect(38, 19, 2, 4, red);
+    p.rect(52, 19, 2, 4, red);
+    p.rect(39, 21, 4, 3, red);
+    p.rect(49, 21, 4, 3, red);
+    p.rect(40, 25, 3, 2, red);
+    p.rect(49, 25, 3, 2, red);
+    dots(p, [[41, 13], [45, 13], [50, 13], [39, 20], [52, 20], [40, 22], [51, 22], [41, 25], [50, 26], [44, 26], [47, 25]], deep);
+  }
 }
 
 /** Facial droop: drawn for the patient's left (viewer's right) and mirrored for the right. */

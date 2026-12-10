@@ -1,0 +1,599 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "peds-lead-01",
+  "status": "draft",
+  "title": "Lead poisoning with iron deficiency in a toddler with pica",
+  "rotation": "peds",
+  "guideline": "CDC Childhood Lead Poisoning Prevention: blood lead reference value of 3.5 mcg/dL and recommended actions by blood lead level (2021-2022); AAP policy statement on prevention of childhood lead toxicity (2016); AAP clinical report on diagnosis and prevention of iron deficiency in young children (2010)",
+  "topics": [
+    {
+      "topicId": "lead-poisoning",
+      "name": "Lead screening: test at 12 and 24 months for Medicaid-enrolled and at-risk children; a raised capillary result is confirmed with a venous sample",
+      "level": "step2"
+    },
+    {
+      "topicId": "lead-poisoning",
+      "name": "Management by venous level: education and retesting from 3.5, home investigation and abdominal X-ray at higher levels, bowel irrigation for paint chips, oral succimer from 45 after removal from the source",
+      "level": "step2"
+    },
+    {
+      "topicId": "lead-poisoning",
+      "name": "Lead blocks ALA dehydratase and ferrochelatase (high zinc protoporphyrin) and pyrimidine 5'-nucleotidase (basophilic stippling)",
+      "level": "step1"
+    },
+    {
+      "topicId": "lead-poisoning",
+      "name": "Rebound after chelation from bone stores; chelation does not reverse neurocognitive effects",
+      "level": "step2"
+    },
+    {
+      "topicId": "lead-poisoning",
+      "name": "Lead encephalopathy: intensive care, dimercaprol first, then calcium disodium EDTA",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Toddler iron deficiency from excess cow's milk: oral iron 3 mg/kg/day and milk limited to 16-24 oz a day",
+      "level": "step2"
+    },
+    {
+      "topicId": "iron-deficiency-anemia",
+      "name": "Iron deficiency increases duodenal DMT1, which also absorbs lead",
+      "level": "step1"
+    },
+    {
+      "topicId": "thalassemia",
+      "name": "Microcytosis with normal iron and lead: alpha-thalassemia trait, normal electrophoresis after infancy, Mentzer index under 13",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-intermittent-porphyria",
+      "name": "Acute intermittent porphyria as a lookalike of lead colic: high urine porphobilinogen, treated with IV hemin",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Jayden Yazzie",
+    "age": 2,
+    "ageLabel": "2 years",
+    "sex": "M",
+    "weightKg": 11.8,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "His mother: He's been so cranky since the summer, and all he wants is his bottle. Twice this month I've pulled little flakes of paint out of his mouth.",
+    "afterEncounter": "His mother: He drinks his milk from a cup now, two cups a day, and he said 'more apple' at lunch. I wrote his speech therapy days on the calendar at the school library so I can't miss one."
+  },
+  "opening": {
+    "time": "24-month well-child visit",
+    "at": "Visit",
+    "text": [
+      "A 2-year-old boy is brought to the clinic by his mother for his 24-month well-child visit. She is a school librarian, and he is covered by Medicaid. Five months ago the family moved from a newer apartment into a rented duplex built in 1938. The window sills in his bedroom are peeling, and the sill by his crib has small tooth marks in it. In July the landlord dry-sanded and repainted the porch railings while the children played nearby. His mother has twice taken paint flakes out of his mouth and once found flakes in his diaper. He also eats dirt from the yard.",
+      "Since the summer he has been more irritable, eats less at meals and has hard stools every 3 to 4 days. He drinks about 40 oz of whole cow's milk a day, mostly from a bottle, including one at night, and eats little meat. He says about 20 words but does not yet put two words together. He points, waves, plays pretend with his toy trucks, follows simple directions and makes good eye contact; his autism screening questionnaire today is low risk. He passed his newborn hearing screen. At 12 months, while living in the newer apartment, his blood lead level was 2 mcg/dL, hemoglobin 11.4 g/dL and MCV 76 fL. He has a 6-month-old sister.",
+      "His weight has drifted from the 50th percentile at 18 months to about the 35th percentile."
+    ],
+    "exam": {
+      "general": "Fussy and clingy, settles in his mother's lap. Well hydrated.",
+      "heent": "Pale conjunctivae. Gums normal. Tympanic membranes normal.",
+      "cardio": "Regular rhythm. Soft systolic flow murmur at the left sternal border. Capillary refill under 2 seconds.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Hard stool felt in the left lower quadrant. No liver or spleen enlargement.",
+      "neuro": "Walks and runs steadily, climbs onto the exam table. Normal tone and reflexes. Normal optic discs.",
+      "skin": "Pale palms. No bruising or rash."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 116,
+      "bp": "92/56",
+      "rr": 26,
+      "spo2": 99,
+      "weight": 11.8
+    },
+    "findings": [
+      "pallor",
+      "tearful"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-lead-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Hemoglobin electrophoresis",
+          "why": "Electrophoresis looks for an inherited hemoglobin disorder such as beta-thalassemia trait. His MCV was normal at 12 months, and his story points to a new exposure, not a lifelong condition."
+        },
+        {
+          "text": "Capillary blood lead test",
+          "correct": true,
+          "why": "Children enrolled in Medicaid must have a blood lead test at 12 and 24 months whatever their risk, and he also has several risk factors: a house built before 1978 with peeling paint, recent dry sanding, and pica. A fingerstick (capillary) sample is the usual screening test. Most lead-exposed children have no symptoms, so testing cannot wait for them."
+        },
+        {
+          "text": "Hemoglobin and serum ferritin only",
+          "why": "He may well be iron deficient, and his pallor and milk intake justify checking. But iron tests alone miss lead, which Medicaid requires at 24 months and his housing and pica make likely. The two problems often occur together, so lead must be tested as well."
+        },
+        {
+          "text": "Abdominal X-ray for swallowed paint chips",
+          "why": "An abdominal X-ray is used after a high blood lead level is confirmed in a child who may have swallowed paint or other lead objects. It is not a screening test and does not measure exposure."
+        },
+        {
+          "text": "No testing unless he develops symptoms",
+          "why": "Lead harms the developing brain at levels that cause no symptoms, and no safe level has been found. Waiting for vomiting, unsteadiness or seizures means waiting for levels high enough to threaten his life.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Test blood lead at 12 and 24 months in every Medicaid-enrolled child and in any child with risk factors (housing built before 1978, renovation, pica, a sibling or playmate with lead poisoning, recent immigration, lead-related parental jobs or hobbies, imported spices, cosmetics or remedies).",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Visit",
+        "text": [
+          "Because he is pale, the nurse measures a hemoglobin on the same fingerstick as the lead test. The clinic's point-of-care analyzer gives both results before the visit ends."
+        ],
+        "labs": [
+          {
+            "title": "Fingerstick (capillary) results",
+            "values": {
+              "lead": 51,
+              "hgb": 9.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-venous-confirm",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start oral succimer today based on this result",
+          "why": "Chelation is never started on a capillary result alone. Lead on the skin can contaminate a fingerstick and falsely raise it, and chelation has real risks. Confirm the level with a venous sample first."
+        },
+        {
+          "text": "Repeat the fingerstick test in 1 month",
+          "why": "A month is far too long at this level, and a second capillary sample can be contaminated the same way. A raised capillary result is confirmed with a venous sample, and the higher the result, the sooner."
+        },
+        {
+          "text": "Abdominal X-ray before any blood test",
+          "why": "An X-ray may well be needed, but only after the venous level is known. The confirmed level decides the whole plan, including whether chelation is needed."
+        },
+        {
+          "text": "Venous blood lead level within 48 hours",
+          "correct": true,
+          "why": "Any capillary result at or above the reference value of 3.5 mcg/dL is confirmed with a venous sample. How fast depends on the level: within 3 months for 3.5-9, 1 month for 10-19, 2 weeks for 20-44, 48 hours for 45-59, 24 hours for 60-69, and immediately as an emergency test for 70 or more. Check a full blood count, iron studies and a smear at the same draw."
+        },
+        {
+          "text": "Erythrocyte protoporphyrin to confirm the result",
+          "why": "Protoporphyrin is raised by iron deficiency as well as lead, so it cannot confirm lead poisoning. Only a venous blood lead level does."
+        }
+      ],
+      "keyPoint": "A raised capillary lead result is confirmed with a venous sample before any treatment decision; the higher the capillary level, the faster the venous test (45-59 mcg/dL: within 48 hours).",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Jayden returns to the clinic for a venous blood draw. The lab calls the results to the clinic by midday."
+        ],
+        "labs": [
+          {
+            "title": "Venous blood lead and zinc protoporphyrin",
+            "values": {
+              "lead": 48,
+              "zpp": 248
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 9.6,
+              "hgb": 9,
+              "hct": 28,
+              "mcv": 63,
+              "rbc": 4.5,
+              "rdw": 18.9,
+              "plt": 468,
+              "retic": 1.1
+            }
+          },
+          {
+            "title": "Iron studies",
+            "values": {
+              "iron": 24,
+              "tibc": 468,
+              "tsat": 5,
+              "ferritin": 5
+            }
+          },
+          {
+            "title": "Peripheral smear",
+            "values": {
+              "smear": "Small, pale red cells with marked variation in size. Coarse basophilic stippling in many red cells. A few pencil cells. No target cells, spherocytes or fragmented cells. Platelets increased."
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-glucose": "Negative",
+              "ua-protein": "Negative",
+              "ua-blood": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-anemia-cause",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following best explains his anemia?",
+      "options": [
+        {
+          "text": "Iron deficiency from cow's milk alone",
+          "why": "He is clearly iron deficient (ferritin 5, transferrin saturation 5%), and too much cow's milk is the classic cause in toddlers. But iron deficiency alone does not cause coarse basophilic stippling or a venous lead of 48."
+        },
+        {
+          "text": "Beta-thalassemia trait",
+          "why": "Thalassemia trait is present from birth, with a normal or high red cell count, a normal RDW, normal iron studies and target cells. His MCV was normal at 12 months, his RDW is high, his ferritin is very low and his Mentzer index (63 divided by 4.5) is 14; over 13 favors iron deficiency."
+        },
+        {
+          "text": "Lead poisoning and iron deficiency",
+          "correct": true,
+          "why": "Both are present, and they feed each other. Lead blocks ALA dehydratase and ferrochelatase, so heme synthesis stalls and zinc is put into protoporphyrin in place of iron (his zinc protoporphyrin is 248). Iron deficiency adds to the microcytosis, the high RDW and the reactive platelet count, and it makes the gut absorb more lead. The same pica that brought in the paint chips is common with iron deficiency."
+        },
+        {
+          "text": "Anemia of inflammation",
+          "why": "Chronic inflammation traps iron in stores, so ferritin is normal or high and TIBC is low. His ferritin is 5 and his TIBC is high, and he has no inflammatory illness."
+        },
+        {
+          "text": "Congenital sideroblastic anemia",
+          "why": "The X-linked form comes from a defect in ALA synthase, the first, vitamin B6-dependent step of heme synthesis. It is present from early life with high iron stores. His blood count was normal a year ago, and his iron stores are empty."
+        }
+      ],
+      "keyPoint": "Microcytic anemia in a toddler with pica: check lead and iron together. Lead poisoning and iron deficiency often coexist; stippling and a high zinc protoporphyrin with a high lead level point to lead.",
+      "reveal": {
+        "text": [
+          "Dr. Nwosu agrees. The result has been reported to the county health department, as the law requires, and a lead inspector is booked to visit the duplex. Because he has only about 20 words at 24 months, she also refers him today to early intervention for a developmental and speech evaluation and to audiology for a formal hearing test: lead can affect hearing, and a passed newborn screen does not rule out hearing loss that develops later.",
+          "His mother asks what the little blue dots on the smear picture mean."
+        ]
+      }
+    },
+    {
+      "id": "q4-stippling",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following best explains the coarse basophilic stippling in his red cells?",
+      "options": [
+        {
+          "text": "Iron-filled mitochondria ringing the nucleus",
+          "why": "This describes ringed sideroblasts. Lead can cause them, but they are nucleated precursors in the bone marrow, seen only with an iron stain, not dots in circulating red cells."
+        },
+        {
+          "text": "Nuclear remnants left by an absent spleen",
+          "why": "These are Howell-Jolly bodies: usually a single round dot, seen after splenectomy or with a nonworking spleen, as in sickle cell disease."
+        },
+        {
+          "text": "Oxidized hemoglobin precipitated in the cell",
+          "why": "These are Heinz bodies, seen in G6PD deficiency after an oxidant stress. They need a special stain, and the spleen bites them out, leaving bite cells."
+        },
+        {
+          "text": "Excess beta chains forming tetramers",
+          "why": "Beta-chain tetramers form hemoglobin H, which gives a golf-ball pattern on a supravital stain in hemoglobin H disease (three alpha genes deleted). It is not the stippling of lead."
+        },
+        {
+          "text": "Undegraded ribosomal RNA clumped in the cytoplasm",
+          "correct": true,
+          "why": "Young red cells normally break down their leftover ribosomal RNA with pyrimidine 5'-nucleotidase. Lead inhibits this enzyme, so RNA fragments clump into many fine to coarse blue dots spread through the cell. Stippling is also seen in thalassemia, inherited pyrimidine 5'-nucleotidase deficiency and arsenic poisoning."
+        }
+      ],
+      "keyPoint": "Basophilic stippling = clumped ribosomal RNA, because lead inhibits pyrimidine 5'-nucleotidase. Lead also blocks ALA dehydratase and ferrochelatase, raising ALA and zinc protoporphyrin.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Day 2",
+        "text": [
+          "Because his venous level is above 45 mcg/dL and he has been eating paint, Dr. Nwosu orders an abdominal X-ray. His mother says his grandmother lives in a house built in 2005 and can take the family in. The lead inspector will test the duplex tomorrow; the landlord has been told the children cannot live there until the lead hazards are fixed."
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "result": "Several small, dense radiopaque flecks in the descending and sigmoid colon, consistent with swallowed paint chips. Large amount of stool. Normal bowel gas pattern, no dilated loops or free air."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-chelation-plan",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Oral succimer as an outpatient, starting today",
+          "why": "Succimer is the right drug for this level, but not yet. Paint chips are still in his bowel, where they keep releasing lead, and a chelator given while lead is still in the gut may increase how much of it is absorbed. The chips are cleared first, and chelation starts only once he is away from every source.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous calcium EDTA with dimercaprol",
+          "why": "This combination is for levels of 70 mcg/dL or more or for encephalopathy (vomiting, unsteadiness, seizures, raised intracranial pressure), given in intensive care. He has 48 with no neurologic signs, so oral succimer is enough. Dimercaprol is made in peanut oil and is avoided with peanut allergy."
+        },
+        {
+          "text": "Iron, a lead-safe home and a repeat level in 1 month",
+          "why": "This is the plan for levels under 45 mcg/dL. At 45 or more, chelation is also recommended, and the paint chips in his bowel need to come out."
+        },
+        {
+          "text": "Admit for whole bowel irrigation, then oral succimer",
+          "correct": true,
+          "why": "Radiopaque chips in the gut are cleared first with whole bowel irrigation: polyethylene glycol electrolyte solution, usually by nasogastric tube, until the stool runs clear and a repeat X-ray shows no flecks. With the source out of his gut and his family moving to a lead-safe home, oral succimer (DMSA) is started: 10 mg/kg every 8 hours for 5 days, then every 12 hours for 14 days."
+        },
+        {
+          "text": "Oral D-penicillamine for 4 weeks at home",
+          "why": "Penicillamine is a second-line chelator for lead, used only when succimer cannot be. It causes more rashes, low blood counts and kidney problems, and it would still leave the chips in his bowel and the source in his home."
+        }
+      ],
+      "keyPoint": "Venous lead 45-69 mcg/dL: remove the child from the source, clear radiopaque chips with whole bowel irrigation, then oral succimer. 70 or more, or encephalopathy: admit to intensive care for dimercaprol then IV calcium disodium EDTA.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 3",
+        "text": [
+          "Jayden was admitted last evening. A nasogastric tube was placed and polyethylene glycol solution ran overnight until his stool was clear. A repeat X-ray this morning shows no flecks, and the tube is out. He took his first dose of succimer, mixed into applesauce.",
+          "The inspector found lead paint on the bedroom window sills and the porch railings, and very high lead in the floor dust. The landlord has been ordered to fix the hazards, with dust testing before the family can return. His 6-month-old sister had a venous lead level of 4.2 mcg/dL; her parents were taught how to keep her lead exposure low, and she will be retested in 3 months."
+        ],
+        "tests": [
+          {
+            "id": "xr-abd",
+            "name": "Abdominal X-ray (after bowel irrigation)",
+            "result": "No radiopaque material remains. Normal bowel gas pattern."
+          }
+        ],
+        "findings": [
+          "pallor",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-iron-milk",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "He will go home to his grandmother's house today to finish the succimer course. In addition to the chelation, which of the following is the most appropriate recommendation?",
+      "options": [
+        {
+          "text": "Oral iron and milk limited to 24 oz a day",
+          "correct": true,
+          "why": "Treat the iron deficiency with oral ferrous sulfate, 3 mg/kg of elemental iron a day (about 35 mg for him), and cut cow's milk to 16-24 oz a day from a cup, with no bottle at night. Too much milk fills him up, crowds out iron-rich food, has little iron itself and can cause small blood losses from the gut. Iron deficiency raises duodenal DMT1, the transporter that also carries lead into the body, so correcting it lowers lead absorption. Enough calcium in the diet does the same."
+        },
+        {
+          "text": "Hold iron until the succimer course is finished",
+          "why": "Iron is withheld during dimercaprol treatment, because the two form a toxic complex. Succimer has no known harmful interaction with iron, and delaying iron leaves him absorbing more lead."
+        },
+        {
+          "text": "Intravenous iron sucrose before he goes home",
+          "why": "Oral iron works well for nutritional iron deficiency in a toddler. Intravenous iron is for children who cannot absorb or tolerate oral iron, or who have ongoing losses that oral iron cannot keep up with."
+        },
+        {
+          "text": "Change his cow's milk to goat's milk",
+          "why": "Goat's milk is just as poor in iron, is low in folate, and drunk in the same amounts would cause the same problem. The fix is less milk and more iron-rich food, not a different milk."
+        },
+        {
+          "text": "Packed red cell transfusion before discharge",
+          "why": "His hemoglobin is 9.0 g/dL and he is stable, with no heart strain. A slowly developing anemia like his is treated with oral iron; transfusion adds risk without benefit."
+        }
+      ],
+      "keyPoint": "Toddler iron deficiency: oral ferrous sulfate 3 mg/kg/day of elemental iron and cow's milk limited to 16-24 oz a day from a cup. Treating iron deficiency also lowers lead absorption, because DMT1 carries both.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 5",
+        "text": [
+          "Jayden finished all 19 days of succimer at his grandmother's house and takes his iron every morning. He drinks two cups of milk a day and no longer has a bottle. His stools are soft. A venous lead level drawn on the last day of succimer was 15 mcg/dL. Today, 2 weeks after the course ended, it is 26. The family has not been back inside the duplex, where the window replacement is still under way.",
+          "His mother is worried that the level has gone up again."
+        ],
+        "labs": [
+          {
+            "title": "Venous blood lead",
+            "values": {
+              "lead": 26
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 10.6,
+              "hct": 33,
+              "mcv": 69,
+              "rdw": 17.2,
+              "retic": 1.8,
+              "plt": 390
+            }
+          }
+        ],
+        "exam": {
+          "general": "Playful and chatty with his toys.",
+          "heent": "Conjunctivae less pale.",
+          "abdomen": "Soft, no stool masses."
+        },
+        "findings": [
+          "pallor"
+        ]
+      }
+    },
+    {
+      "id": "q7-rebound",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "lead-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "A second 19-day course of oral succimer now",
+          "why": "A further course is considered only if the level rebounds to 45 mcg/dL or more, with at least 2 weeks between courses. At 26 the risks of more chelation outweigh any benefit."
+        },
+        {
+          "text": "Intravenous calcium EDTA for 5 days",
+          "why": "Intravenous EDTA is for very high levels or encephalopathy. He is well, his level is under 45, and EDTA can cause kidney injury."
+        },
+        {
+          "text": "Continue iron and recheck the level in 1 month",
+          "correct": true,
+          "why": "A rise 1-3 weeks after chelation is expected. Most of the body's lead sits in bone, and once the chelator stops, it moves back out into the blood. He has no new exposure, so this is rebound, not a new source. Keep him away from the duplex until it passes dust testing, keep treating the iron deficiency, and recheck about monthly until the level falls steadily."
+        },
+        {
+          "text": "Repeat the abdominal X-ray for new paint chips",
+          "why": "A new ingestion would be possible if he were still in the duplex. He lives in a 2005 house, and a rise of this size soon after chelation is the expected rebound from bone."
+        },
+        {
+          "text": "Stop iron, which interferes with chelation",
+          "why": "The reverse is true: iron deficiency increases lead absorption, so iron should continue. Only dimercaprol has a harmful interaction with iron."
+        }
+      ],
+      "keyPoint": "A blood lead rise 1-3 weeks after chelation is usually rebound from bone stores. Recheck rather than re-chelate unless the level is again 45 mcg/dL or more, and keep the child away from the source.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 4",
+        "text": [
+          "The duplex has new windows and repainted railings and has passed dust testing, and the family has moved back. Jayden's venous lead level is 13 mcg/dL and falling. His hemoglobin is 11.8 g/dL and his MCV 76 fL. He will keep taking iron for 3 months after his blood count became normal, to refill his stores. His sister's repeat level was 2 mcg/dL.",
+          "Audiology found normal hearing in both ears. Early intervention confirmed an expressive language delay, and he now sees a speech therapist weekly. He says about 50 words and has started putting two together. Dr. Nwosu explains to his mother that chelation lowers the lead in his blood but does not undo effects on learning and attention, so his development will be followed closely through preschool. His urine never showed the glucose, amino acids or phosphate of the Fanconi-type kidney injury that very high levels can cause, and he did not need knee X-rays; dense “lead lines” at the growing ends of long bones are a sign of months of heavy exposure."
+        ],
+        "labs": [
+          {
+            "title": "Venous blood lead",
+            "values": {
+              "lead": 13
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "hgb": 11.8,
+              "hct": 36,
+              "mcv": 76,
+              "rdw": 14.2
+            }
+          }
+        ],
+        "exam": {
+          "general": "Running around the exam room, says 'more truck' and 'bye doctor'.",
+          "heent": "Pink conjunctivae.",
+          "skin": "Pink palms."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Jayden to Dr. Nwosu: a 2-year-old on Medicaid with pica in a 1938 rental, a capillary lead of 51 confirmed at 48 by venous sample, microcytic anemia from lead and iron deficiency with basophilic stippling, paint chips cleared by bowel irrigation, oral succimer in a lead-safe home, iron with less milk, and a rebound that settled without more chelation.",
+    "questions": [
+      {
+        "id": "p1-encephalopathy",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "lead-poisoning",
+        "lead": "Good. Now a child who is much sicker than Jayden.",
+        "ask": "A 3-year-old girl has had 4 days of vomiting and unsteady walking. This morning she had a generalized seizure that stopped after intravenous lorazepam. She is now sleepy but rousable, and her optic discs are swollen. Her family is stripping old paint from their house. Her venous lead level is 96 mcg/dL. She has no allergies. In addition to admission to the intensive care unit, which of the following chelation regimens is most appropriate?",
+        "options": [
+          {
+            "text": "Oral succimer by nasogastric tube",
+            "why": "Oral succimer is for children without encephalopathy and levels under 70. A vomiting, drowsy child cannot be relied on to absorb it, and it acts too slowly for lead encephalopathy."
+          },
+          {
+            "text": "IM dimercaprol, then IV calcium EDTA",
+            "correct": true,
+            "why": "Lead encephalopathy is an emergency. Dimercaprol (BAL) is given first by deep intramuscular injection; about 4 hours later calcium disodium EDTA is started as a continuous infusion, and both continue for 5 days. Giving BAL first helps pull lead out of the brain, while EDTA alone can briefly shift lead into it. BAL is made in peanut oil (avoid it with peanut allergy), can cause hemolysis in G6PD deficiency, and must not be given with iron. Treat raised intracranial pressure and seizures, and avoid a lumbar puncture."
+          },
+          {
+            "text": "IV calcium EDTA alone",
+            "why": "EDTA moves lead from bone and soft tissue into the blood and can briefly raise brain lead, worsening encephalopathy. In encephalopathy it is started only after the first dose of dimercaprol."
+          },
+          {
+            "text": "IV disodium EDTA without calcium",
+            "why": "EDTA without calcium binds the child's own calcium and has caused fatal hypocalcemia and cardiac arrest. Only the calcium disodium salt is used for lead.",
+            "harmful": true
+          },
+          {
+            "text": "IV deferoxamine infusion",
+            "why": "Deferoxamine binds iron and is used for iron poisoning and transfusion iron overload. It does not remove lead."
+          }
+        ],
+        "keyPoint": "Lead encephalopathy (vomiting, ataxia, seizures, raised intracranial pressure) or a level of 70 mcg/dL or more: intensive care, dimercaprol first, then calcium disodium EDTA. Dimercaprol is in peanut oil; never give EDTA without calcium."
+      },
+      {
+        "id": "p2-aip",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-intermittent-porphyria",
+        "lead": "Lead blocks heme synthesis. So does an inherited disease that can look like lead colic.",
+        "ask": "A 26-year-old woman has had 2 days of severe, steady abdominal pain with vomiting and constipation, and today her arms feel weak. Five days ago she started trimethoprim-sulfamethoxazole for a urinary infection, and she has been dieting. Her abdomen is soft with little tenderness. Pulse is 118/min and blood pressure 156/98 mm Hg. Sodium is 127 mEq/L. Her urine turns reddish brown when left standing. Her blood lead level is 1 mcg/dL, and urine porphobilinogen is markedly raised. The antibiotic is stopped. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Oral succimer",
+            "why": "Succimer removes lead. Her lead level is normal; the raised porphobilinogen points to an inherited block further down heme synthesis."
+          },
+          {
+            "text": "Serial phlebotomy",
+            "why": "Phlebotomy treats porphyria cutanea tarda, which causes blisters on sun-exposed skin, not acute attacks of pain and weakness."
+          },
+          {
+            "text": "Beta-carotene and sun protection",
+            "why": "These help erythropoietic protoporphyria, a ferrochelatase deficiency that causes painful burning of the skin in sunlight, not abdominal attacks."
+          },
+          {
+            "text": "Oral pyridoxine",
+            "why": "Pyridoxine (vitamin B6) treats some sideroblastic anemias, because ALA synthase needs it. Her problem is a block further down the pathway with a buildup of ALA and porphobilinogen, which B6 would not relieve."
+          },
+          {
+            "text": "Intravenous hemin",
+            "correct": true,
+            "why": "She has an attack of acute intermittent porphyria: an inherited, autosomal dominant lack of porphobilinogen deaminase. Drugs such as sulfonamides, fasting, alcohol and progesterone switch on ALA synthase, and ALA and porphobilinogen pile up and act on nerves (pain, tachycardia, hypertension, weakness, low sodium). Intravenous hemin refills the heme pool and turns off ALA synthase by negative feedback. Glucose also suppresses ALA synthase and is used for mild attacks or while hemin is obtained."
+          }
+        ],
+        "keyPoint": "Acute intermittent porphyria (porphobilinogen deaminase deficiency): abdominal pain, neuropathy, hypertension, hyponatremia and dark urine after a trigger; high urine porphobilinogen. Treat with IV hemin (and glucose) and stop the trigger."
+      },
+      {
+        "id": "p3-alpha-thal-trait",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "thalassemia",
+        "lead": "One more. Here the small red cells have nothing to do with lead or diet.",
+        "ask": "A 30-month-old boy is seen for a check-up. His parents emigrated from Laos, and his newborn screen reported a small amount of hemoglobin Bart’s. He eats a varied diet and drinks 16 oz of milk a day. Hemoglobin is 10.6 g/dL, MCV 66 fL, red cell count 5.9 million/µL and RDW 12.8%. Ferritin is 61 ng/mL, and a venous lead level is under 1 mcg/dL. Hemoglobin electrophoresis shows HbA 97.8%, HbA2 2.0% and HbF 0.2%. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Alpha-thalassemia trait",
+            "correct": true,
+            "why": "Two of his four alpha-globin genes are deleted. After infancy the electrophoresis is normal, because the extra gamma and beta chains do not build up in measurable amounts, so the clues are a very low MCV with mild anemia, a high red cell count, a normal RDW, normal iron and lead, a Mentzer index of about 11 (66 divided by 5.9; under 13), and hemoglobin Bart's (gamma-chain tetramers) on the newborn screen. DNA testing confirms it. He needs no treatment and no iron; when he is older, genetic counseling matters, because the two-gene deletion on the same chromosome, common in Southeast Asia, including Laos, can lead to hydrops fetalis in his children."
+          },
+          {
+            "text": "Beta-thalassemia trait",
+            "why": "Beta-thalassemia trait raises HbA2 above about 3.5%. His HbA2 is 2.0%, and Bart’s hemoglobin at birth points to missing alpha chains."
+          },
+          {
+            "text": "Hemoglobin H disease",
+            "why": "With three alpha genes deleted, anemia is more severe, there is hemolysis and often a large spleen, and electrophoresis shows a fast-moving hemoglobin H band. His electrophoresis is normal."
+          },
+          {
+            "text": "Iron deficiency anemia",
+            "why": "His ferritin is 61, his RDW is normal, his red cell count is high and his milk intake is modest. Iron would not help him and should not be given."
+          },
+          {
+            "text": "Anemia of inflammation",
+            "why": "He is healthy, and anemia of inflammation rarely makes the MCV this low or the red cell count this high."
+          }
+        ],
+        "keyPoint": "Microcytosis with mild anemia, a high red cell count, normal RDW, normal ferritin and lead, and a normal electrophoresis after infancy: think alpha-thalassemia trait (Hb Bart's at birth). Beta-thalassemia trait shows a raised HbA2."
+      }
+    ]
+  }
+}
