@@ -1661,6 +1661,15 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
   // nose
   rect(45, 20, 1, 3, t.skinShade);
   rect(45, 23, 2, 1, t.skinDark);
+  if (f.has('saddle-nose')) {
+    // collapsed bridge of the nose: the upper ridge sinks flat, leaving a dip above an upturned tip
+    rect(45, 20, 1, 2, t.skin);
+    px(44, 21, t.skinShade);
+    px(46, 21, t.skinShade);
+    px(45, 22, t.skinShade);
+    px(45, 23, t.skinDark);
+    px(46, 23, t.skinDark);
+  }
   if (f.has('nose-papule')) {
     // pearly, shiny pink bump on the left side of the nose with a tiny red vessel across it (basal cell carcinoma)
     px(47, 21, blend(t.skin, '#f6e6e0', 0.6));
@@ -1714,6 +1723,19 @@ function paintFace(p: Painter, t: Tones, look: BodyLook, brow: string): void {
     px(45, 26, '#f1ece2'); // tips of teeth showing under the swollen gum
     px(47, 26, '#f1ece2');
     rect(43, 27, 6, 1, t.lips);
+  }
+  if (f.has('taut-face')) {
+    // tight, shiny facial skin: a small pursed mouth with fine lines running out from the lips
+    rect(43, 24, 6, 3, t.skin);
+    rect(45, 25, 2, 1, t.lips);
+    px(44, 24, t.skinShade);
+    px(47, 24, t.skinShade);
+    px(44, 26, t.skinShade);
+    px(47, 26, t.skinShade);
+    px(43, 25, t.skinShade);
+    px(48, 25, t.skinShade);
+    px(40, 21, t.skinLight); // shine over the cheeks
+    px(51, 21, t.skinLight);
   }
   if (f.has('drooling')) {
     // saliva running from the corner of the mouth down the chin
