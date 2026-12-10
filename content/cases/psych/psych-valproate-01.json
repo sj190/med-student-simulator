@@ -1,0 +1,546 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-valproate-01",
+  "status": "draft",
+  "title": "Valproate-induced hyperammonemic encephalopathy in a woman planning pregnancy",
+  "rotation": "psych",
+  "guideline": "CANMAT/ISBD guidelines for the management of bipolar disorder (2018); ACOG Clinical Practice Guideline No. 5, mental health conditions in pregnancy and postpartum (2023); FDA boxed warning for valproate",
+  "topics": [
+    {
+      "topicId": "valproate-adverse-effects",
+      "name": "Valproate-induced hyperammonemic encephalopathy: normal level and liver tests, check ammonia, stop the drug, give L-carnitine",
+      "level": "step2"
+    },
+    {
+      "topicId": "valproate-adverse-effects",
+      "name": "Valproate adverse effects: hepatotoxicity (POLG, young children), pancreatitis, thrombocytopenia, weight gain, tremor, hair loss, PCOS; free level with low albumin",
+      "level": "step2"
+    },
+    {
+      "topicId": "valproate-adverse-effects",
+      "name": "Valproate teratogenicity (neural tube defects, lower IQ, autism) and avoiding it in people who could become pregnant; high-dose folic acid does not remove the risk",
+      "level": "step2"
+    },
+    {
+      "topicId": "urea-cycle",
+      "name": "Urea cycle: N-acetylglutamate activates carbamoyl phosphate synthetase I; how valproate and topiramate raise ammonia",
+      "level": "step1"
+    },
+    {
+      "topicId": "bipolar-disorder",
+      "name": "Bipolar I maintenance in someone planning pregnancy: lithium vs lamotrigine vs anticonvulsants",
+      "level": "step2"
+    },
+    {
+      "topicId": "ornithine-transcarbamylase-deficiency",
+      "name": "OTC deficiency: hyperammonemia with high orotic acid and low citrulline; contrast with CPS1 and NAGS deficiency",
+      "level": "step1"
+    },
+    {
+      "topicId": "carbamazepine-toxicity",
+      "name": "Carbamazepine overdose: nystagmus, ataxia, anticholinergic signs, delayed absorption; multiple-dose activated charcoal. Inducer, autoinduction, SIADH, agranulocytosis, HLA-B*15:02",
+      "level": "step2"
+    },
+    {
+      "topicId": "stevens-johnson-syndrome",
+      "name": "Valproate inhibits lamotrigine glucuronidation: halve the lamotrigine dose to lower Stevens-Johnson risk; carbapenems lower valproate levels",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Daniela Acosta",
+    "age": 28,
+    "sex": "F",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "long",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Sorry... I keep falling asleep. Tomas says I drove to the wrong building yesterday. I don't really remember.",
+    "afterEncounter": "My head is clear again. I'm going to write down everything you told me about the new medicine before we try for a baby."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "ED",
+    "text": [
+      "A 28-year-old woman who works as a cartographer for the county planning office is brought to the emergency department by her husband. Over 2 days she has become sleepy and slow, and she has vomited 3 times. Yesterday she drove to a building she had not worked in for a year and could not explain why. This morning she could not follow the plot of a show she had watched the night before and fell asleep twice at breakfast. She has had no fever, headache, neck stiffness, falls or seizure-like episodes.",
+      "She has bipolar I disorder. At 23 she was hospitalized for a manic episode with grandiose delusions; she later had one mild depressive episode treated with therapy. She has taken extended-release divalproex 1,500 mg nightly for 5 years with no further episodes, though she has gained about 12 kg. Five weeks ago her primary care doctor started topiramate to prevent her migraines; the dose was raised to 50 mg twice daily 12 days ago. She takes ibuprofen a few times a month for headaches. She does not drink alcohol or use other drugs. She and her husband use condoms. Her husband says she has not seemed elated, irritable or short of sleep.",
+      "Her first emergency department results are back."
+    ],
+    "exam": {
+      "general": "Drowsy but wakes to her name and answers simple questions slowly, then drifts off. Not jaundiced. No smell of alcohol.",
+      "heent": "Pupils equal and reactive. Mucous membranes slightly dry. Neck supple, no meningismus.",
+      "cardio": "Regular rhythm, no murmurs.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Liver and spleen not enlarged. No ascites.",
+      "neuro": "Oriented to person and place but not to the date. Coarse flapping tremor (asterixis) of both outstretched hands, plus a fine tremor of the fingers. Normal strength, reflexes and plantar responses. Eye movements full, no nystagmus. No focal deficits.",
+      "skin": "No rash, bruising, spider angiomas or palmar erythema.",
+      "mental": "Slowed speech of normal volume. Mood 'just tired'. Not euphoric or irritable. No hallucinations or delusions elicited. Attention poor: cannot name the months backward past October."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 84,
+      "bp": "116/72",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 76
+    },
+    "labs": [
+      {
+        "title": "Basic metabolic panel",
+        "values": {
+          "na": 139,
+          "k": 4,
+          "cl": 107,
+          "hco3": 21,
+          "bun": 6,
+          "cr": 0.7,
+          "glu": 94,
+          "ca": 9.2
+        },
+        "calc": ["ag"]
+      },
+      {
+        "title": "Hepatic function panel",
+        "values": {
+          "alb": 4.1,
+          "ast": 29,
+          "alt": 33,
+          "alp": 74,
+          "tbili": 0.6
+        }
+      },
+      {
+        "title": "Coagulation",
+        "values": {
+          "inr": 1
+        }
+      },
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 6.9,
+          "hgb": 12.8,
+          "hct": 39,
+          "plt": 132
+        }
+      },
+      {
+        "title": "Drug level and screens",
+        "values": {
+          "valproate": 78,
+          "etoh": "Not detected",
+          "uds": "Negative for all drugs tested",
+          "hcg-urine": "Negative"
+        }
+      },
+      {
+        "title": "Other chemistry",
+        "values": {
+          "lipase": 36,
+          "tsh": 1.9
+        }
+      }
+    ],
+    "findings": ["drowsy", "tremor", "iv-line", "emesis-basin"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-next-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "valproate-adverse-effects",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Lumbar puncture with cerebrospinal fluid analysis",
+          "why": "She has no fever, headache or neck stiffness and a normal white count, so meningitis and encephalitis are unlikely. A lumbar puncture is invasive and would not be the first test while a simple blood test can explain her picture."
+        },
+        {
+          "text": "MRI of the brain with and without contrast",
+          "why": "She has no focal deficits, and a structural lesion would not explain asterixis. Brain imaging becomes reasonable if the metabolic work-up is unrevealing or new focal signs appear."
+        },
+        {
+          "text": "Electroencephalogram",
+          "why": "An EEG would likely show diffuse slowing, which confirms an encephalopathy but not its cause. It is useful if nonconvulsive seizures are suspected, but she has no seizure history, twitching or fluctuating unresponsiveness."
+        },
+        {
+          "text": "Serum ammonia level",
+          "correct": true,
+          "why": "Drowsiness, vomiting, inattention and asterixis in someone taking valproate point to a high ammonia, and the drug can cause this even when its level and the liver tests are normal, as hers are. Topiramate added to valproate raises the risk further. The sample must be drawn from a free-flowing vein, ideally without a tight tourniquet, put on ice and run within about 30 minutes, or the result will be falsely high."
+        },
+        {
+          "text": "Free (unbound) valproate level",
+          "why": "Valproate is highly bound to albumin, so a free level is useful when albumin is low (pregnancy, cirrhosis, kidney failure, malnutrition, old age), when the total level can look normal while the active free drug is high. Her albumin is 4.1, so her total level of 78 is a fair guide."
+        }
+      ],
+      "keyPoint": "A patient on valproate who becomes drowsy, confused or starts vomiting needs a serum ammonia, even if the valproate level and liver tests are normal.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 1",
+        "text": [
+          "The ammonia sample was drawn from a free-flowing vein, sent on ice and run at once. She has vomited once more and is harder to keep awake, though she still opens her eyes and answers when spoken to."
+        ],
+        "labs": [
+          {
+            "title": "Ammonia",
+            "values": {
+              "ammonia": 148
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "valproate-adverse-effects",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Valproate-induced hepatotoxicity",
+          "why": "Her AST, ALT, bilirubin, albumin and INR are all normal. Serious valproate liver injury is rare and idiosyncratic; it is most common in the first 6 months of treatment, in children under 2 years taking several antiseizure drugs, and in people with mitochondrial disease such as POLG mutations, in whom valproate is contraindicated."
+        },
+        {
+          "text": "Supratherapeutic valproate toxicity",
+          "why": "Her level of 78 mcg/mL sits within the usual target for mania (about 50-125), and her normal albumin means the total level reflects the free drug. Toxicity from overdose brings deep coma, small pupils and an anion gap metabolic acidosis, usually at levels well above 150."
+        },
+        {
+          "text": "Valproate-induced hyperammonemic encephalopathy",
+          "correct": true,
+          "why": "Ammonia of 148 umol/L with drowsiness, vomiting, inattention and asterixis, in a patient whose valproate level and liver tests are normal, fits this diagnosis. It can appear at any point in treatment, even after years of stable use; topiramate, other anticonvulsants, high protein intake, carnitine deficiency and unrecognized urea cycle disorders raise the risk (valproate can unmask a carrier of ornithine transcarbamylase deficiency). Her low BUN (less urea made), mild drop in platelets (a dose-related valproate effect) and mild normal-gap acidosis (topiramate inhibits carbonic anhydrase) fit the same picture."
+        },
+        {
+          "text": "Hepatic encephalopathy from undiagnosed cirrhosis",
+          "why": "Cirrhosis severe enough to cause encephalopathy would show low albumin, a high INR, raised bilirubin, splenomegaly, ascites or skin signs such as spider angiomas. She has none. Her mildly low platelets are explained by valproate."
+        },
+        {
+          "text": "Nonconvulsive status epilepticus",
+          "why": "This should be considered in any unexplained confusion, and an EEG would be needed if she did not improve. Here a clear metabolic cause has been found, she has no seizure history, and asterixis points to a toxic-metabolic encephalopathy."
+        }
+      ],
+      "keyPoint": "Valproate can raise ammonia and cause encephalopathy with a normal drug level and normal liver tests. Topiramate given with valproate increases the risk.",
+      "reveal": {
+        "text": [
+          "The resident agrees and asks how valproate can raise ammonia when her liver tests are normal."
+        ]
+      }
+    },
+    {
+      "id": "q3-ammonia-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "urea-cycle",
+      "ask": "Which of the following best explains how valproate raised her serum ammonia?",
+      "options": [
+        {
+          "text": "Less N-acetylglutamate to activate carbamoyl phosphate synthetase I",
+          "correct": true,
+          "why": "The first, rate-limiting step of the urea cycle, in the mitochondria of liver cells, is carbamoyl phosphate synthetase I, which joins ammonia and bicarbonate and works only when N-acetylglutamate is bound to it. Valproate's metabolites (valproyl-CoA) use up coenzyme A and acetyl-CoA, blocking N-acetylglutamate synthase, and valproate also depletes carnitine. With less N-acetylglutamate, ammonia cannot enter the cycle. Topiramate adds to this by inhibiting the mitochondrial carbonic anhydrase that supplies bicarbonate for the same step."
+        },
+        {
+          "text": "Direct inhibition of ornithine transcarbamylase",
+          "why": "Ornithine transcarbamylase joins carbamoyl phosphate to ornithine to make citrulline. Its loss is an inherited X-linked disorder; valproate acts one step earlier, by starving carbamoyl phosphate synthetase I of its activator."
+        },
+        {
+          "text": "More ammonia made by urease-producing gut bacteria",
+          "why": "Gut bacteria make ammonia in everyone. It becomes a problem in cirrhosis, when blood from the gut bypasses a failing liver; lactulose and rifaximin target this. Her liver is healthy and valproate does not change gut bacteria."
+        },
+        {
+          "text": "Inhibition of glutamine synthetase in astrocytes",
+          "why": "Astrocytes use glutamine synthetase to bind ammonia into glutamine; the glutamine that builds up draws water in and swells them, which causes the brain effects of high ammonia. Valproate does not block this enzyme."
+        },
+        {
+          "text": "Loss of arginase activity in the liver",
+          "why": "Arginase splits arginine into urea and ornithine at the end of the cycle. Inherited arginase deficiency causes high arginine and progressive spastic weakness with only mild hyperammonemia. Valproate does not act here."
+        }
+      ],
+      "keyPoint": "Carbamoyl phosphate synthetase I (ammonia + bicarbonate, in mitochondria) needs N-acetylglutamate. Valproate lowers N-acetylglutamate and carnitine; topiramate lowers the bicarbonate supply.",
+      "reveal": {
+        "text": [
+          "Her Glasgow Coma Scale score is 13: she opens her eyes to voice and is confused, but she protects her airway, follows commands and has no focal signs. The team now has to decide how to treat her."
+        ]
+      }
+    },
+    {
+      "id": "q4-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "valproate-adverse-effects",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Emergency hemodialysis to clear ammonia",
+          "why": "Dialysis is kept for very high ammonia with coma, seizures or brain swelling, or when other measures fail. She is drowsy but protecting her airway, and her ammonia should fall once the cause is removed."
+        },
+        {
+          "text": "Continue valproate and start oral lactulose",
+          "why": "Lactulose lowers ammonia absorbed from the gut and is the mainstay in cirrhosis. It may be added here, but the cause is the drug, and the encephalopathy will continue as long as valproate does.",
+          "harmful": true
+        },
+        {
+          "text": "Halve the valproate dose and recheck ammonia in a week",
+          "why": "A lower dose can help a patient with a mildly high ammonia and no symptoms. She has an encephalopathy that is getting worse, so the drug must be stopped now, not adjusted with a delayed recheck."
+        },
+        {
+          "text": "Stop topiramate only and continue the same valproate dose",
+          "why": "Topiramate added to the risk, so it should be stopped, but valproate is the main cause. Keeping valproate leaves the urea cycle impaired."
+        },
+        {
+          "text": "Stop both drugs and give intravenous L-carnitine",
+          "correct": true,
+          "why": "Removing the cause is the key step: stop valproate and the topiramate that added to it. L-carnitine (levocarnitine) replaces the carnitine valproate has used up and helps restore normal mitochondrial handling of fatty acids and the urea cycle; it is given intravenously in symptomatic patients, for example a loading dose of about 100 mg/kg (up to 6 g) followed by smaller doses every 4 hours. Lactulose can be added. Ammonia is rechecked every few hours, and she is watched closely for worsening alertness."
+        }
+      ],
+      "keyPoint": "Valproate-induced hyperammonemic encephalopathy: stop valproate (and other contributors such as topiramate), give L-carnitine, consider lactulose, and reserve dialysis for very severe cases.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "Valproate and topiramate were stopped, and intravenous levocarnitine was given as a loading dose and then every 4 hours. Lactulose was not needed. By midnight she was talking in full sentences; this morning she is alert, oriented and eating breakfast. Psychiatry saw her and found no mood symptoms.",
+          "Now clear-headed, she tells you that she and her husband had planned to stop using condoms in about 6 months to try for a baby. She asks to restart valproate once her ammonia is normal: 'It's the only thing that has ever kept me well. A friend of mine took extra folic acid on her seizure medicine, so can I just do that?'"
+        ],
+        "vitals": {
+          "hr": 76,
+          "bp": "118/74"
+        },
+        "labs": [
+          {
+            "title": "Ammonia, 12 hours",
+            "values": {
+              "ammonia": 86
+            }
+          },
+          {
+            "title": "Day 2 results",
+            "values": {
+              "ammonia": 44,
+              "valproate": 33,
+              "plt": 141
+            }
+          }
+        ],
+        "exam": {
+          "general": "Alert, sitting up, talking easily.",
+          "heent": "Mucous membranes moist.",
+          "neuro": "Oriented to person, place and date. No asterixis. A faint fine tremor of the fingers remains.",
+          "mental": "Normal rate of speech. Mood 'relieved'. Attention normal: names the months backward without error. No elevated or depressed mood, no psychotic symptoms."
+        },
+        "findings": ["tremor", "iv-line"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-valproate-pregnancy",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "valproate-adverse-effects",
+      "ask": "Which of the following is the most appropriate response to her request?",
+      "options": [
+        {
+          "text": "Restart valproate at a lower dose with 4 mg of folic acid daily",
+          "why": "High-dose folic acid is often given to people who must stay on valproate, but it has not been shown to prevent valproate-related neural tube defects, and it does nothing for the drug's effects on the developing brain. She also just had hyperammonemic encephalopathy, which tends to recur on rechallenge."
+        },
+        {
+          "text": "Do not restart valproate; switch to another mood stabilizer first",
+          "correct": true,
+          "why": "Valproate is the most harmful common mood stabilizer in pregnancy: about 10% major malformations after first-trimester exposure, including spina bifida in about 1-2%, plus lower IQ and higher rates of autism in exposed children. The FDA warns against using it in anyone who could become pregnant unless nothing else works, and European rules require a pregnancy prevention program. The safest plan is to switch while she is well and still using contraception, so the new drug can be shown to keep her stable before she tries to conceive. Her recent encephalopathy is a second reason not to restart."
+        },
+        {
+          "text": "Restart valproate and stop it as soon as a pregnancy test is positive",
+          "harmful": true,
+          "why": "The neural tube closes about 28 days after conception (about 6 weeks after the last period), often before the pregnancy is recognized, so the harm can occur before anyone knows she is pregnant. Stopping a mood stabilizer suddenly in early pregnancy also risks a manic relapse."
+        },
+        {
+          "text": "Restart valproate with daily oral L-carnitine to prevent recurrence",
+          "why": "Carnitine may lower ammonia but does nothing about the risk to a pregnancy. Restarting a drug that just caused encephalopathy, in a woman planning to conceive, is the wrong choice when good alternatives exist."
+        },
+        {
+          "text": "Restart valproate, since harm occurs only above 1,500 mg daily",
+          "why": "The risk of malformations rises with dose, especially above about 1,000 mg a day, but there is no dose at which valproate is known to be safe in pregnancy."
+        }
+      ],
+      "keyPoint": "Avoid valproate in anyone who could become pregnant unless there is no alternative. Neural tube defects (1-2%), other malformations, lower IQ and autism; high-dose folic acid does not remove the risk. Switch drugs before conception, not after a positive test.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 3",
+        "text": [
+          "She agrees not to restart valproate. Her ammonia this morning is 31 umol/L.",
+          "The psychiatrist reviews her history with her: one severe manic episode with delusions that needed hospitalization, one mild depressive episode, and 5 years of stability. She has no kidney or thyroid disease, her ECG is normal, and her repeat pregnancy test is negative. She wants to start a long-term medicine before she leaves, keep using contraception for now, and plan the pregnancy with her psychiatrist and obstetrician."
+        ],
+        "labs": [
+          {
+            "title": "Day 3 results",
+            "values": {
+              "ammonia": 31,
+              "na": 140,
+              "cr": 0.7,
+              "ca": 9.3,
+              "hcg-serum": 2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 72. Normal axis and intervals. No ST or T wave changes."
+          }
+        ],
+        "findings": ["tremor"]
+      }
+    },
+    {
+      "id": "q6-maintenance",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "bipolar-disorder",
+      "ask": "Which of the following is the most appropriate long-term medication for her bipolar disorder?",
+      "options": [
+        {
+          "text": "Carbamazepine",
+          "why": "Carbamazepine is also a teratogen (neural tube defects, facial and finger defects). It strongly induces CYP3A4, which makes hormonal contraception unreliable during the very period she needs it, and it can cause low sodium and, rarely, agranulocytosis or severe skin reactions. It is a second-line maintenance drug."
+        },
+        {
+          "text": "Lamotrigine",
+          "why": "Lamotrigine mainly prevents depressive episodes and is one of the safer anticonvulsants in pregnancy, but it protects poorly against mania. Her illness has been driven by a severe manic episode, so lamotrigine alone would leave her exposed to the episode she most needs to prevent."
+        },
+        {
+          "text": "Sertraline",
+          "why": "An antidepressant alone does not prevent manic episodes in bipolar I disorder and can trigger mania or rapid cycling. She is not depressed.",
+          "harmful": true
+        },
+        {
+          "text": "Lithium",
+          "correct": true,
+          "why": "Lithium has the strongest evidence for preventing both manic and depressive relapse in bipolar I disorder and lowers suicide risk. Its pregnancy risk is far smaller than valproate's: a small rise in heart defects after first-trimester exposure (about 1 extra case per 100 exposed pregnancies; Ebstein anomaly itself is rare), which a fetal echocardiogram can check. Levels need closer checks in pregnancy and around delivery. Some antipsychotics, such as quetiapine, are also reasonable alternatives. Her kidney, thyroid and calcium results are normal."
+        },
+        {
+          "text": "Topiramate at a higher dose",
+          "why": "Topiramate has not been shown to work as a mood stabilizer, it raises the risk of oral clefts in pregnancy, and it helped cause her high ammonia."
+        }
+      ],
+      "keyPoint": "Bipolar I with mania-predominant illness, planning pregnancy: switch from valproate to lithium (or a suitable antipsychotic) before conception. Lamotrigine alone protects mainly against depression.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 4",
+        "text": [
+          "Lithium 300 mg twice daily was started, with a level planned in 5 days and a target of about 0.6-1.0 mEq/L. She was asked to replace ibuprofen with acetaminophen, because NSAIDs raise lithium levels, and to drink normally and call if she has vomiting, diarrhea or a new tremor or unsteadiness. Her primary care doctor will choose a migraine preventive that is safe before pregnancy.",
+          "The fine finger tremor has settled. Because condoms often fail with typical use, she chooses a hormonal IUD until the planned conception; lithium does not interfere with hormonal contraception. She will keep it until her mood has been stable on lithium for several months, take 0.4 mg of folic acid daily, and see a perinatal psychiatrist and her obstetrician together before trying to conceive. Her husband has the list of early warning signs of mania. She is discharged home, alert, with a normal ammonia."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "114/70"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Acosta to Dr. Hale: a cartographer with bipolar I disorder stable on valproate who became drowsy and confused after topiramate was added, the high ammonia with a normal valproate level and normal liver tests, stopping both drugs and giving L-carnitine, and the switch to lithium before she tries to conceive.",
+    "questions": [
+      {
+        "id": "p1-otc-deficiency",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "ornithine-transcarbamylase-deficiency",
+        "lead": "Good. Not every high ammonia with a normal liver comes from a drug.",
+        "ask": "A 19-year-old college rower started a high-protein diet with protein shakes 2 weeks ago. Over a day she has become confused and has vomited. She has always disliked meat and eggs. Ammonia is 196 umol/L, liver tests are normal and BUN is 4 mg/dL. Plasma citrulline is low and urine orotic acid is high. Her mother's brother died in the newborn period of an unexplained illness. A deficiency of which of the following enzymes is most likely?",
+        "options": [
+          {
+            "text": "Carbamoyl phosphate synthetase I",
+            "why": "This deficiency also gives high ammonia with low citrulline, but no carbamoyl phosphate is made, so none can spill into pyrimidine synthesis. Orotic acid is low or normal."
+          },
+          {
+            "text": "N-acetylglutamate synthase",
+            "why": "Without N-acetylglutamate, carbamoyl phosphate synthetase I cannot work, so the picture matches CPS1 deficiency: high ammonia with normal or low orotic acid. It is autosomal recessive and treated with carglumic acid."
+          },
+          {
+            "text": "Ornithine transcarbamylase",
+            "correct": true,
+            "why": "OTC deficiency is the most common urea cycle disorder and is X-linked, so carrier women can become ill when a protein load, illness, fasting or childbirth overwhelms their partly working cycle. Carbamoyl phosphate builds up and is shunted into pyrimidine synthesis, giving high orotic acid, while citrulline (the product) is low. Lifelong protein aversion and a maternal uncle who died as a newborn fit."
+          },
+          {
+            "text": "Argininosuccinate synthetase",
+            "why": "This block (citrullinemia) lies after citrulline is made, so plasma citrulline is very high, not low."
+          },
+          {
+            "text": "Arginase",
+            "why": "Arginase deficiency causes high arginine and progressive spastic weakness of the legs, usually with only mild hyperammonemia. Citrulline is not low."
+          }
+        ],
+        "keyPoint": "High ammonia + high orotic acid + low citrulline = OTC deficiency (X-linked; carrier women can present after a protein load or childbirth). High ammonia with low or normal orotic acid = CPS1 or NAGS deficiency. Orotic aciduria without hyperammonemia = UMP synthase deficiency."
+      },
+      {
+        "id": "p2-carbamazepine-overdose",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "carbamazepine-toxicity",
+        "lead": "Carbamazepine is another anticonvulsant mood stabilizer, and its toxicity looks different.",
+        "ask": "A 34-year-old man with focal epilepsy is brought in 3 hours after swallowing about forty 200-mg carbamazepine tablets. He is drowsy but follows commands and protects his airway. He has horizontal nystagmus, an unsteady gait, dry skin and dilated pupils. Heart rate is 112/min; the ECG shows sinus tachycardia with a QRS of 96 ms. His carbamazepine level is 24 mcg/mL at arrival and 33 mcg/mL 4 hours later. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Intravenous flumazenil",
+            "harmful": true,
+            "why": "Flumazenil reverses benzodiazepines, which he has not taken. In a patient who has taken a drug that lowers the seizure threshold, it can provoke seizures."
+          },
+          {
+            "text": "Urgent hemodialysis",
+            "why": "Carbamazepine can be removed by modern high-flux dialysis, but this is reserved for severe toxicity: repeated seizures, life-threatening arrhythmias, prolonged coma, or worsening despite charcoal. He is not there yet."
+          },
+          {
+            "text": "Intravenous sodium bicarbonate bolus",
+            "why": "Bicarbonate treats sodium-channel QRS widening (generally above 100-120 ms) in carbamazepine or tricyclic poisoning. His QRS is 96 ms, so it is not indicated now, though the ECG should be repeated."
+          },
+          {
+            "text": "Intravenous physostigmine",
+            "why": "He has anticholinergic signs, but physostigmine can cause seizures and heart block in a drug that also blocks sodium channels, and it does not remove the carbamazepine."
+          },
+          {
+            "text": "Multiple-dose activated charcoal",
+            "correct": true,
+            "why": "Carbamazepine is absorbed slowly and erratically, and its anticholinergic effect slows the gut further, so levels can keep rising for many hours, as his are. Repeated doses of charcoal bind drug still in the gut and pull drug back out of the blood across the gut wall. It is safe because he is awake enough to protect his airway; he is monitored on telemetry with repeated levels and ECGs."
+          }
+        ],
+        "keyPoint": "Carbamazepine toxicity: nystagmus, ataxia, drowsiness, anticholinergic signs, seizures and QRS widening, with levels that can keep rising for hours; give multiple-dose activated charcoal if the airway is protected. The drug also induces CYP3A4 (including its own metabolism), causes SIADH and agranulocytosis, and needs HLA-B*15:02 testing in people of Asian ancestry before starting."
+      },
+      {
+        "id": "p3-lamotrigine-valproate",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "stevens-johnson-syndrome",
+        "lead": "Last one: a drug interaction you will see on the wards.",
+        "ask": "A 41-year-old man with focal epilepsy still has seizures on valproate, and his neurologist plans to add lamotrigine while continuing valproate. Which of the following is the most appropriate way to start lamotrigine?",
+        "options": [
+          {
+            "text": "The usual starting dose and schedule, since the two do not interact",
+            "why": "Valproate does change lamotrigine levels markedly. The usual schedule would roughly double his exposure and raise the risk of a dangerous rash."
+          },
+          {
+            "text": "Half the usual starting dose, with a slower increase",
+            "correct": true,
+            "why": "Valproate inhibits the liver glucuronidation (UGT) enzymes that clear lamotrigine, roughly doubling its half-life and level. The risk of serious rash, including Stevens-Johnson syndrome and toxic epidermal necrolysis, is highest in the first 8 weeks, with fast dose increases and with valproate. So lamotrigine is started at about half the dose and raised more slowly, and it is stopped at the first sign of a rash."
+          },
+          {
+            "text": "Double the usual starting dose, since valproate speeds its clearance",
+            "why": "This describes the effect of enzyme inducers such as carbamazepine, phenytoin and estrogen-containing pills, which lower lamotrigine levels. Valproate does the opposite."
+          },
+          {
+            "text": "An intravenous loading dose to reach a steady level quickly",
+            "why": "Lamotrigine has no intravenous form, and rapid loading is exactly what raises the risk of Stevens-Johnson syndrome."
+          },
+          {
+            "text": "The usual starting dose, then larger weekly increases",
+            "why": "Faster, larger increases are the opposite of what is needed. With valproate, lamotrigine levels already run about twice as high, and rapid titration is a major risk factor for Stevens-Johnson syndrome."
+          }
+        ],
+        "keyPoint": "Valproate inhibits lamotrigine glucuronidation and doubles its level: halve the lamotrigine dose and titrate slowly to lower the risk of Stevens-Johnson syndrome. Other valproate interactions: carbapenems (such as meropenem) can drop valproate levels within a day and should be avoided in patients who depend on it."
+      }
+    ]
+  }
+}

@@ -47,6 +47,15 @@ Hair styles: short, long, bun, buzz.
 | im-psvt-01 | paroxysmal-supraventricular-tachycardia, wolff-parkinson-white-syndrome | Sudden regular narrow-complex tachycardia; vagal maneuvers; adenosine | Ms. Jenna Albright, 34 F, #ffdbac, long #a8461e | reviewed |
 | im-di-01 | central-diabetes-insipidus, nephrogenic-diabetes-insipidus, primary-polydipsia | New polyuria and thirst; water deprivation test; desmopressin response | Mr. Yusuf Demir, 39 M, #e0ac69, short #141414 | reviewed |
 | im-b12-01 | vitamin-b12-deficiency, folate-deficiency | Macrocytic anemia with numb feet; pernicious anemia; B12 replacement | Mrs. Moira Gallagher, 62 F, #ffdbac, bun #c9b28a | reviewed |
+| im-hodgkin-01 | hodgkin-lymphoma, follicular-lymphoma | Painless neck nodes, night sweats and itch after drinking; excisional biopsy; Reed-Sternberg cells; ABVD late effects | Mr. Erik Lindqvist, 26 M, #ffdbac, short #d8b45a | planned |
+| im-cll-01 | chronic-lymphocytic-leukemia, chronic-myeloid-leukemia | Lymphocytosis on a routine count in an older adult; smudge cells; flow cytometry; watch and wait | Mr. Hiroshi Nakamura, 71 M, #f1c27d, short #9a9a9a | planned |
+| im-hemochromatosis-01 | hereditary-hemochromatosis, wilson-disease | Fatigue, joint pain and high ferritin; transferrin saturation; HFE testing; phlebotomy | Mr. Declan Achterberg, 52 M, #ffdbac, short #6b4a2f | planned |
+| im-adrenal-01 | adrenal-insufficiency, cushing-syndrome | Weight loss, salt craving and darker skin; low sodium, high potassium; cosyntropin test; adrenal crisis | Ms. Thandiwe Mbeki, 38 F, #5c3a21, long #141414 | planned |
+| im-ra-01 | rheumatoid-arthritis, osteoarthritis | Morning stiffness in both hands; anti-CCP; methotrexate first; TB screening before biologics | Mrs. Lucia Castellano, 47 F, #e0ac69, long #2b1a10 | planned |
+| im-sarcoid-01 | sarcoidosis, hypercalcemia-of-malignancy | Dry cough, bilateral hilar nodes and red shins; noncaseating granulomas; high calcium | Ms. Priya Iyer, 33 F, #c68642, long #141414 | planned |
+| im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | planned |
+| im-cdiff-01 | clostridioides-difficile-infection, irritable-bowel-syndrome | Watery diarrhea after antibiotics in a hospitalized patient; toxin testing; oral vancomycin or fidaxomicin | Mrs. Gloria Saldana, 68 F, #c68642, bun #9a9a9a | planned |
+| im-hyperpara-01 | primary-hyperparathyroidism, familial-hypocalciuric-hypercalcemia | High calcium on routine labs; PTH; kidney stones and bones; parathyroidectomy criteria | Mrs. Adaeze Oyelaran, 58 F, #8d5524, short #141414 | planned |
 
 ## Surgery (surgery)
 
@@ -149,7 +158,7 @@ Hair styles: short, long, bun, buzz.
 | psych-rbd-01 | rem-sleep-behavior-disorder, sleepwalking, nightmare-disorder | Acting out dreams and hitting his wife in sleep; sleep study; link to Parkinson disease | Mr. Ramon Esquivel, 66 M, #e0ac69, short #9a9a9a | reviewed |
 | psych-inhalant-01 | inhalant-intoxication, cannabis-intoxication | Teen with a rash around the mouth, slurred speech and paint on his hands | Cody Harrington, 15 M, #ffdbac, short #b5651d | planned |
 | psych-aspd-01 | antisocial-personality-disorder, conduct-disorder, malingering | Court-ordered evaluation; childhood conduct problems; lying without remorse | Mr. Shane Corbett, 29 M, #ffdbac, buzz #6b4a2f | reviewed |
-| psych-valproate-01 | valproate-adverse-effects, carbamazepine-toxicity | Bipolar disorder on valproate: confusion with high ammonia; liver tests; pregnancy planning | Ms. Daniela Acosta, 28 F, #c68642, long #141414 | planned |
+| psych-valproate-01 | valproate-adverse-effects, carbamazepine-toxicity | Bipolar disorder on valproate: confusion with high ammonia; liver tests; pregnancy planning | Ms. Daniela Acosta, 28 F, #c68642, long #141414 | reviewed |
 | psych-autism-01 | autism-spectrum-disorder, fragile-x-syndrome | Toddler with no words and repetitive play; parent worried; screening and genetic testing | Lucas Mwangi, 2 M, #5c3a21, short #141414 | planned |
 | psych-postpartum-01 | postpartum-depression, postpartum-blues | Low mood six weeks after delivery; blues vs depression; screening; SSRI while breastfeeding | Mrs. Jia Lim, 30 F, #f1c27d, long #141414 | reviewed |
 
