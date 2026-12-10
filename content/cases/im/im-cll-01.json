@@ -1,0 +1,708 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-cll-01",
+  "status": "draft",
+  "title": "Chronic lymphocytic leukemia found on a routine blood count: watch and wait, warm autoimmune hemolysis, then targeted therapy",
+  "rotation": "im",
+  "guideline": "iwCLL guidelines for diagnosis, indications for treatment and response assessment of CLL (2018) and NCCN Guidelines for CLL/SLL (2025); international consensus on the diagnosis and treatment of autoimmune hemolytic anemia (2020)",
+  "topics": [
+    {
+      "topicId": "chronic-lymphocytic-leukemia",
+      "name": "CLL diagnosis: persistent lymphocytosis in an older adult, smudge cells, peripheral blood flow cytometry (CD5, CD19, CD23, dim CD20, one light chain); CLL vs MBL vs SLL vs mantle cell lymphoma",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-lymphocytic-leukemia",
+      "name": "Rai and Binet staging, prognostic markers (del(17p), TP53, IGHV status) and watch and wait for early disease without symptoms",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-lymphocytic-leukemia",
+      "name": "iwCLL indications for treatment; continuous BTK inhibitor for del(17p)/TP53 disease; redistribution lymphocytosis; Richter transformation warning signs",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-lymphocytic-leukemia",
+      "name": "Infections in CLL: hypogammaglobulinemia with recurrent bacterial infections treated with IVIG; inactivated vaccines only; skin cancer checks",
+      "level": "step2"
+    },
+    {
+      "topicId": "autoimmune-hemolytic-anemia",
+      "name": "Warm autoimmune hemolytic anemia in CLL: IgG antibodies, splenic macrophages, spherocytes, positive DAT; warm vs cold",
+      "level": "step1"
+    },
+    {
+      "topicId": "autoimmune-hemolytic-anemia",
+      "name": "Warm autoimmune hemolytic anemia treated first with prednisone; autoimmune anemia does not count toward Rai stage",
+      "level": "step2"
+    },
+    {
+      "topicId": "chronic-myeloid-leukemia",
+      "name": "CML: t(9;22) BCR-ABL1, left-shifted leukocytosis with basophilia, splenomegaly; imatinib blocks the ATP site of the fusion kinase; leukemoid reaction as a lookalike",
+      "level": "step2"
+    },
+    {
+      "topicId": "x-linked-agammaglobulinemia",
+      "name": "Bruton tyrosine kinase in B-cell receptor signaling: the target of CLL drugs and the defect in X-linked agammaglobulinemia",
+      "level": "step1"
+    },
+    {
+      "topicId": "hairy-cell-leukemia",
+      "name": "Hairy cell leukemia: pancytopenia with monocytopenia, splenomegaly, dry tap, TRAP, BRAF V600E, cladribine",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Hiroshi Nakamura",
+    "age": 71,
+    "sex": "M",
+    "weightKg": 68,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      }
+    },
+    "greeting": "Good morning. The letter said my white cells were high, but I feel fine. I was pruning junipers until eight last night.",
+    "afterEncounter": "Thank you for explaining it step by step. I will keep my appointments and bring my questions written down."
+  },
+  "opening": {
+    "time": "Clinic visit",
+    "at": "Day 0",
+    "text": [
+      "A 71-year-old man comes to the internal medicine clinic to go over blood work from his yearly checkup. His white cell count was 18,400/uL, mostly lymphocytes. Four months ago, when he had stitches at an urgent care center for a cut from pruning shears, his white cell count was 16,900/uL with 76% lymphocytes.",
+      "He feels well. He has had no fever, night sweats, weight loss or unusual infections, and he walks for 40 minutes most mornings. He grew and sold bonsai trees for 40 years and now teaches a weekend pruning class. He has hypertension treated with amlodipine. He has never smoked and rarely drinks alcohol. No one in his family has had a blood cancer.",
+      "The laboratory reviewed a blood smear because of the high lymphocyte count."
+    ],
+    "exam": {
+      "general": "Well-appearing, fit older man in no distress.",
+      "heent": "No scleral icterus. Oropharynx normal; tonsils not enlarged.",
+      "lymph": "Several firm, rubbery, mobile, non-tender nodes of 1.5 to 2 cm in both anterior cervical chains and in the left axilla. No supraclavicular or inguinal nodes.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, non-tender. Liver and spleen not palpable.",
+      "skin": "No petechiae, bruising or rash. Sun damage on both forearms. A healed scar on the left palm."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 70,
+      "bp": "132/78",
+      "rr": 14,
+      "spo2": 98,
+      "weight": 68
+    },
+    "labs": [
+      {
+        "title": "Complete blood count with differential",
+        "values": {
+          "wbc": 18.4,
+          "hgb": 14.1,
+          "hct": 42,
+          "mcv": 90,
+          "plt": 204,
+          "neut": 18,
+          "lymph": 78,
+          "mono": 3,
+          "eos": 1,
+          "alc": 14.4
+        }
+      },
+      {
+        "title": "Peripheral blood smear",
+        "values": {
+          "smear": "Many small, mature-looking lymphocytes with dense, clumped chromatin and scant cytoplasm. Numerous smudge cells (lymphocytes broken while the slide was made). No blasts. Red cells and platelets look normal."
+        }
+      }
+    ],
+    "findings": [
+      "neck-lymph-nodes"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-flow-cytometry",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "chronic-lymphocytic-leukemia",
+      "ask": "Which of the following is the most appropriate next step in diagnosis?",
+      "options": [
+        {
+          "text": "Bone marrow aspirate and biopsy",
+          "why": "The diagnosis of CLL is made from the blood, because the abnormal cells are circulating in large numbers. A marrow biopsy is kept for unexplained low blood counts or for questions before or after treatment. It is not needed to make the diagnosis."
+        },
+        {
+          "text": "Excisional biopsy of a cervical lymph node",
+          "why": "A node biopsy is needed when the disease is mainly in the nodes with few abnormal cells in the blood (small lymphocytic lymphoma), or when one node grows quickly and transformation to an aggressive lymphoma is suspected. With this many lymphocytes in the blood, a blood test answers the question without surgery."
+        },
+        {
+          "text": "CT scan of the chest, abdomen and pelvis",
+          "why": "Imaging does not tell you what kind of cells these are. CLL is staged by physical exam and blood counts, and CT is not routinely needed in a patient without symptoms."
+        },
+        {
+          "text": "Flow cytometry of the peripheral blood",
+          "correct": true,
+          "why": "Flow cytometry measures the surface proteins on thousands of single blood cells. It shows whether the lymphocytes are B cells or T cells, whether they are one clone (all carrying only kappa or only lambda light chains) and whether their pattern matches CLL: CD19 and CD5 together, CD23 present, and only faint CD20 and surface immunoglobulin. A lymphocyte count that has stayed high for months, with smudge cells, makes this the next test."
+        },
+        {
+          "text": "BCR-ABL1 testing by PCR",
+          "why": "BCR-ABL1 is the fusion gene of chronic myeloid leukemia, which raises neutrophils and their precursors with basophils and a large spleen. His extra cells are small, mature lymphocytes, and his neutrophil count is normal."
+        }
+      ],
+      "keyPoint": "An older adult with a persistently high lymphocyte count and smudge cells: confirm CLL with peripheral blood flow cytometry. A marrow or node biopsy is not needed for the diagnosis.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 10",
+        "text": [
+          "The flow cytometry report is back."
+        ],
+        "labs": [
+          {
+            "title": "Peripheral blood flow cytometry",
+            "values": {
+              "flow-pb": "One abnormal B-cell population, 12,700 cells/uL (88% of lymphocytes). Positive for CD19, CD5, CD23 and CD200. CD20 and surface immunoglobulin dim, with kappa light chain only. Negative for CD10, FMC7 and CD103. The remaining T cells look normal."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "chronic-lymphocytic-leukemia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Monoclonal B-cell lymphocytosis",
+          "why": "This is the forerunner of CLL: a clonal B-cell population under 5,000/uL in someone without enlarged nodes, a large spleen or low blood counts. His clonal count is 12,700/uL and he has enlarged nodes."
+        },
+        {
+          "text": "Chronic lymphocytic leukemia",
+          "correct": true,
+          "why": "CLL needs at least 5,000/uL monoclonal B cells in the blood for at least 3 months with the typical pattern: CD5 and CD19 together, CD23 present, dim CD20 and dim surface immunoglobulin with a single light chain. His count has been high for at least 4 months and the clone is 12,700/uL. It is the most common leukemia in adults in Western countries, usually after 65, and is often found by chance on a routine count. Smudge cells are fragile CLL cells crushed on the slide."
+        },
+        {
+          "text": "Mantle cell lymphoma",
+          "why": "Mantle cell lymphoma cells also carry CD5, but they lack CD23 and CD200, show bright CD20 and surface immunoglobulin, and overexpress cyclin D1 from t(11;14). It is usually more aggressive, often with a large spleen or bowel involvement."
+        },
+        {
+          "text": "Small lymphocytic lymphoma",
+          "why": "This is the same disease as CLL, named for where it shows. The term is used when nodes or the spleen are enlarged but the clonal B cells in the blood stay under 5,000/uL. His clonal count is well above that, so it is called CLL."
+        },
+        {
+          "text": "Reactive lymphocytosis after a viral infection",
+          "why": "Reactive lymphocytes (as in mononucleosis, or pertussis in children) are polyclonal, carrying both kappa and lambda chains, and the count settles within weeks. His count has stayed high for months and is a single clone."
+        }
+      ],
+      "keyPoint": "CLL = 5,000/uL or more monoclonal B cells for 3 months or more, CD5+ CD19+ CD23+ with dim CD20 and one light chain. Under 5,000 without nodes, spleen or cytopenias = MBL; under 5,000 with mainly nodal disease = SLL. CD5+ but CD23- with cyclin D1 = mantle cell.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 4",
+        "text": [
+          "You stage the disease from the exam and the blood count. He has enlarged nodes in two areas (neck and axilla), no enlarged liver or spleen, and a normal hemoglobin and platelet count. That is Rai stage I (intermediate risk in the modified Rai system) and Binet stage A (fewer than 3 areas involved).",
+          "Prognostic tests are back. He asks whether he should start treatment now, before it gets worse."
+        ],
+        "labs": [
+          {
+            "title": "CLL prognostic panel",
+            "values": {
+              "cll-fish": "del(13q14) as the only abnormality, in 72% of nuclei. No del(17p), del(11q) or trisomy 12.",
+              "tp53-mut": "No pathogenic variant detected",
+              "ighv": "Mutated (6.1% different from germline)"
+            }
+          },
+          {
+            "title": "Immunoglobulins",
+            "values": {
+              "immunoglobulins": "IgG 760 mg/dL (700-1600), IgA 105 mg/dL (70-400), IgM 36 mg/dL (40-230)"
+            }
+          },
+          {
+            "title": "Chemistry",
+            "values": {
+              "cr": 0.9,
+              "ldh": 196,
+              "uric": 5.6,
+              "ca": 9.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-watch-and-wait",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-lymphocytic-leukemia",
+      "ask": "He has no symptoms. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Start acalabrutinib now to prevent progression",
+          "why": "BTK inhibitors work well once treatment is needed, but starting them in early disease without symptoms has not been shown to help people live longer. They are taken continuously and bring bleeding, atrial fibrillation, high blood pressure and infections."
+        },
+        {
+          "text": "Start venetoclax with obinutuzumab now",
+          "why": "This fixed-length regimen is a first-line option once there is an indication to treat. Without one, it adds the risks of tumor lysis, low neutrophil counts and infusion reactions with no survival benefit."
+        },
+        {
+          "text": "Start fludarabine, cyclophosphamide and rituximab",
+          "why": "This chemoimmunotherapy has largely been replaced by targeted drugs, and it suppresses the marrow, causes serious infections and raises the later risk of myelodysplasia and acute leukemia. A 71-year-old without symptoms has nothing to gain from it.",
+          "harmful": true
+        },
+        {
+          "text": "Monthly intravenous immune globulin",
+          "why": "His IgG is normal and he has had no unusual infections, so there is nothing for immune globulin to replace."
+        },
+        {
+          "text": "Observation with counts and exam every 3-6 months",
+          "correct": true,
+          "why": "Early-stage CLL without symptoms is watched, not treated: trials of early treatment found no gain in survival. His features are favorable too: isolated del(13q), intact TP53 and mutated IGHV genes predict slow disease. Treatment starts when an iwCLL indication appears, such as falling blood counts from marrow failure, a growing spleen or nodes, a rapid rise in lymphocytes or disease-related symptoms. Meanwhile, update inactivated vaccines and check the skin yearly."
+        }
+      ],
+      "keyPoint": "Early CLL without symptoms or an iwCLL treatment indication: watch and wait with regular counts and exams. Early treatment does not improve survival.",
+      "reveal": {
+        "time": "26 months later",
+        "at": "Month 26",
+        "text": [
+          "He was seen every 3 to 6 months. He received the recombinant zoster vaccine (2 doses), a pneumococcal conjugate vaccine and a yearly inactivated influenza vaccine, and was told to avoid live vaccines. A dermatologist checks his skin once a year, since CLL raises the risk of skin cancers. His counts rose slowly and he stayed well.",
+          "Now 73, he asks for an early visit. For 2 weeks he has tired more easily and gets winded on the steep slope up to his greenhouse, though he is comfortable at rest. This week his urine looks like strong tea, and his wife says his eyes look yellow. He has had no fever, night sweats or weight loss."
+        ],
+        "exam": {
+          "general": "Tired and pale.",
+          "heent": "Scleral icterus. Pale conjunctivae.",
+          "cardio": "Regular rhythm, mildly fast after walking in from the parking lot. Soft systolic flow murmur at the left sternal border.",
+          "lymph": "Cervical and axillary nodes about 2 cm, similar to the last visit.",
+          "abdomen": "Spleen tip palpable 2 cm below the left costal margin. Liver not enlarged.",
+          "skin": "Mild jaundice. No petechiae or bruising."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 98,
+          "bp": "126/70",
+          "rr": 16,
+          "spo2": 97
+        },
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 24.6,
+              "hgb": 8.2,
+              "hct": 24,
+              "mcv": 104,
+              "plt": 188,
+              "neut": 15,
+              "lymph": 82,
+              "mono": 2,
+              "eos": 1,
+              "alc": 20.2,
+              "retic": 9.4
+            }
+          },
+          {
+            "title": "Hemolysis labs",
+            "values": {
+              "ldh": 512,
+              "haptoglobin": 8,
+              "tbili": 3.4,
+              "dbili": 0.4
+            }
+          },
+          {
+            "title": "Smear and Coombs test",
+            "values": {
+              "smear": "Many spherocytes and large bluish (polychromatophilic) red cells. Many small mature lymphocytes and smudge cells. No schistocytes. No red cell clumping.",
+              "dat": "Positive for IgG (2+); negative for complement (C3d)"
+            }
+          }
+        ],
+        "findings": [
+          "neck-lymph-nodes",
+          "jaundice",
+          "pallor"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-warm-aiha-mechanism",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "autoimmune-hemolytic-anemia",
+      "ask": "Which of the following best explains his anemia?",
+      "options": [
+        {
+          "text": "IgG autoantibodies coat his red cells, which splenic macrophages remove",
+          "correct": true,
+          "why": "This is warm autoimmune hemolytic anemia, the most common autoimmune complication of CLL. IgG antibodies bind red cells at body temperature. Macrophages in the spleen grab them by the antibody's Fc end and bite off pieces of membrane, so the cells round up into spherocytes, and whole cells are eaten (extravascular hemolysis). That gives a high indirect bilirubin and LDH, a very low haptoglobin, many reticulocytes and a DAT positive for IgG. In CLL the antibodies usually come from the patient's normal B cells, freed from control by the disordered immune system, not from the leukemic clone."
+        },
+        {
+          "text": "IgM autoantibodies fix complement on red cells in the cooler parts of the body",
+          "why": "That is cold agglutinin disease: the DAT shows complement (C3d) only, red cells clump on the smear and in the cold, and fingers and ears may turn blue. His DAT is positive for IgG and negative for complement, and his cells do not clump."
+        },
+        {
+          "text": "Leukemic lymphocytes crowd out red cell production in the marrow",
+          "why": "Marrow failure gives a low reticulocyte count and no signs of red cell destruction. His reticulocytes are 9.4%, his haptoglobin is almost gone and his bilirubin is up: his marrow is working hard to replace cells being destroyed."
+        },
+        {
+          "text": "An inherited defect in red cell membrane proteins such as spectrin",
+          "why": "Hereditary spherocytosis also produces spherocytes, but it is present from childhood, often runs in families and has a negative DAT. His counts were normal 2 years ago and his DAT is positive."
+        },
+        {
+          "text": "Red cells are sheared by microthrombi in small vessels",
+          "why": "Microangiopathic hemolysis (TTP, HUS, DIC) produces fragmented cells (schistocytes), low platelets and a negative DAT. His smear has no schistocytes and his platelets are normal."
+        }
+      ],
+      "keyPoint": "Warm AIHA: IgG antibodies, splenic macrophages, spherocytes, extravascular hemolysis, DAT positive for IgG. Cold agglutinin disease: IgM, complement only on the DAT, clumping in the cold. CLL is a classic cause of warm AIHA.",
+      "reveal": {
+        "text": [
+          "The hematology team agrees: warm autoimmune hemolytic anemia complicating his CLL. After resting he is comfortable and not short of breath, with a heart rate of 84. He has no chest pain or confusion, and his blood pressure is stable. His hemoglobin the next morning is 8.0 g/dL."
+        ],
+        "vitals": {
+          "hr": 84,
+          "rr": 14
+        }
+      }
+    },
+    {
+      "id": "q5-aiha-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "autoimmune-hemolytic-anemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of packed red cells now",
+          "why": "Transfusion is for severe or dangerous anemia: chest pain, heart failure, confusion or a rapid fall. Autoantibodies react with nearly all donor cells, so crossmatching is hard and transfused cells are destroyed too. He is stable at 8.0 g/dL, so the first step is to stop the destruction."
+        },
+        {
+          "text": "Start a BTK inhibitor to treat the CLL",
+          "why": "An autoimmune cytopenia that responds to steroids is not by itself a reason to treat CLL, and anemia caused by antibodies does not count toward Rai stage III. CLL-directed therapy is added if the hemolysis does not respond to steroids or another treatment indication appears."
+        },
+        {
+          "text": "Oral prednisone 1 mg/kg daily",
+          "correct": true,
+          "why": "Glucocorticoids are first-line for warm AIHA, including AIHA in CLL. They reduce antibody production and slow the removal of coated cells by splenic macrophages. He gets about 70 mg daily for 3 to 4 weeks, then a slow taper over about 3 months once the hemoglobin rises, plus folic acid for the busy marrow. Most patients respond within 3 weeks. Rituximab, or CLL-directed therapy, is used when steroids fail or the hemolysis comes back."
+        },
+        {
+          "text": "Splenectomy",
+          "why": "Removing the spleen takes away the main site of red cell destruction, but it is a later option for warm AIHA that fails medical treatment. It carries surgical risk and lifelong risk of overwhelming infection, on top of the infection risk of CLL."
+        },
+        {
+          "text": "Plasma exchange",
+          "why": "Plasma exchange works for TTP, where it removes antibody against ADAMTS13 and replaces the enzyme. IgG autoantibodies are spread through the tissues and constantly remade, so exchange does little in warm AIHA."
+        }
+      ],
+      "keyPoint": "Warm AIHA in CLL: prednisone first (about 1 mg/kg/day, then a slow taper). Steroid-responsive autoimmune anemia is not a CLL treatment indication; transfuse only for dangerous anemia.",
+      "reveal": {
+        "time": "7 months later",
+        "at": "Month 33",
+        "text": [
+          "Three weeks into prednisone his hemoglobin was 10.9 g/dL with reticulocytes 3.2%, and the prednisone was tapered off over the next 3 months with a hemoglobin of 13.0 g/dL. His lymphocyte count was 28,000/uL three months ago.",
+          "He returns early. For 6 weeks he has had drenching night sweats, and he has lost 7 kg over 5 months without trying. He has no cough, urinary symptoms or other sign of infection. His nodes have enlarged evenly in all areas; none is growing faster than the rest, and his LDH is normal."
+        ],
+        "exam": {
+          "general": "Thinner and pale, but comfortable.",
+          "heent": "No scleral icterus. Pale conjunctivae.",
+          "cardio": "Regular rhythm. No murmurs.",
+          "lymph": "Firm, non-tender nodes in both sides of the neck, both axillae and both groins, the largest 4 cm. No single dominant node.",
+          "abdomen": "Spleen palpable 7 cm below the left costal margin, non-tender. Liver not enlarged.",
+          "skin": "No jaundice. A few small bruises on the forearms."
+        },
+        "vitals": {
+          "temp": 37.6,
+          "hr": 92,
+          "bp": "130/76",
+          "rr": 16,
+          "spo2": 97,
+          "weight": 61
+        },
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 62,
+              "hgb": 9.6,
+              "hct": 29,
+              "mcv": 92,
+              "plt": 86,
+              "neut": 6,
+              "lymph": 92,
+              "mono": 1,
+              "eos": 1,
+              "alc": 57,
+              "retic": 0.8
+            }
+          },
+          {
+            "title": "Hemolysis labs and Coombs test",
+            "values": {
+              "ldh": 238,
+              "haptoglobin": 112,
+              "tbili": 0.7,
+              "dbili": 0.2,
+              "dat": "Negative"
+            }
+          },
+          {
+            "title": "CLL prognostic panel (repeated before treatment)",
+            "values": {
+              "cll-fish": "del(17p) in 38% of nuclei; del(13q14) in 70%. No del(11q) or trisomy 12.",
+              "tp53-mut": "Pathogenic TP53 variant detected (variant allele fraction 24%)"
+            }
+          }
+        ],
+        "findings": [
+          "neck-lymph-nodes",
+          "pallor",
+          "ecchymoses"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-start-btk-inhibitor",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "chronic-lymphocytic-leukemia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Observation with repeat counts in 3 months",
+          "why": "Watch and wait ends once an iwCLL indication appears, and he now has several: marrow failure, a spleen 7 cm below the costal margin and growing, a lymphocyte count that doubled in about 3 months, and drenching night sweats with more than 10% weight loss."
+        },
+        {
+          "text": "Prednisone 1 mg/kg daily",
+          "why": "This anemia is not hemolysis: the DAT is now negative, haptoglobin and bilirubin are normal, and reticulocytes are low. The marrow is filled with CLL cells. Steroids do not control the leukemia."
+        },
+        {
+          "text": "Bendamustine plus rituximab",
+          "why": "Chemoimmunotherapy kills cells mainly through DNA damage that triggers p53-dependent apoptosis. With del(17p) and a TP53 mutation the cells cannot run that program, so responses are short. Targeted drugs work better here and are now preferred first-line in nearly everyone."
+        },
+        {
+          "text": "Continuous acalabrutinib",
+          "correct": true,
+          "why": "He meets iwCLL criteria to treat: hemoglobin under 10 and platelets under 100,000 from marrow failure (DAT negative, low reticulocytes), progressive splenomegaly, a lymphocyte doubling time under 6 months, and constitutional symptoms. FISH and TP53 testing are repeated before each line of treatment because the clone can change, and he has now acquired del(17p) and a TP53 mutation. A continuous BTK inhibitor (acalabrutinib, zanubrutinib or ibrutinib) works independently of p53 and is a preferred first-line choice; venetoclax with obinutuzumab is the main alternative. Acalabrutinib and zanubrutinib cause less atrial fibrillation than ibrutinib."
+        },
+        {
+          "text": "Allogeneic stem cell transplant",
+          "why": "Transplant is reserved for fit patients whose disease has progressed after both a BTK inhibitor and a BCL2 inhibitor. It has high treatment-related death in a 73-year-old and is not a first treatment."
+        }
+      ],
+      "keyPoint": "Treat CLL when an iwCLL indication appears: marrow failure (Hb under 10, platelets under 100,000), massive or progressive spleen or nodes, lymphocyte doubling under 6 months, steroid-refractory autoimmune cytopenias or constitutional symptoms. Recheck del(17p)/TP53 before treatment; if present, avoid chemoimmunotherapy and use targeted therapy.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 39",
+        "text": [
+          "Before treatment his ECG showed sinus rhythm and his hepatitis B tests were negative. He started acalabrutinib 100 mg twice daily and was told to report palpitations, unusual bleeding or headaches, to check his blood pressure at home, and to stop the drug for a few days around any surgery. In the first 6 weeks his lymphocyte count rose to 81,000/uL as leukemic cells left the nodes and spleen for the blood, an expected effect of BTK inhibitors, not progression. It then fell steadily.",
+          "His night sweats stopped within a month and he has regained 5 kg. His nodes and spleen are no longer palpable. In the past 6 months, though, he was admitted once for pneumonia needing IV antibiotics and treated twice for bacterial sinusitis."
+        ],
+        "exam": {
+          "general": "Well-appearing.",
+          "heent": "No scleral icterus. Conjunctivae pink.",
+          "lymph": "No palpable nodes over 1 cm.",
+          "abdomen": "Soft, non-tender. Spleen not palpable.",
+          "pulm": "Clear to auscultation on both sides.",
+          "skin": "No bruising."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "136/80",
+          "rr": 14,
+          "spo2": 98,
+          "weight": 66
+        },
+        "labs": [
+          {
+            "title": "Complete blood count with differential",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 12.6,
+              "hct": 38,
+              "mcv": 91,
+              "plt": 146,
+              "neut": 52,
+              "lymph": 40,
+              "mono": 6,
+              "eos": 2,
+              "alc": 2.7
+            }
+          },
+          {
+            "title": "Immunoglobulins",
+            "values": {
+              "immunoglobulins": "IgG 310 mg/dL (700-1600), IgA 32 mg/dL (70-400), IgM under 20 mg/dL (40-230)"
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-ivig",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "chronic-lymphocytic-leukemia",
+      "ask": "Which of the following is the most appropriate step to lower his risk of further serious infections?",
+      "options": [
+        {
+          "text": "Stop acalabrutinib",
+          "why": "His CLL is responding well, and stopping a BTK inhibitor lets the disease flare back quickly. BTK inhibitors add a little to infection risk, but his very low antibody levels come mainly from the CLL itself."
+        },
+        {
+          "text": "Intravenous immune globulin every 4 weeks",
+          "correct": true,
+          "why": "CLL impairs normal B cells, so antibody levels fall and encapsulated bacteria cause repeated sinus and lung infections; infection is the leading cause of death in CLL. Replacement immune globulin is recommended when IgG is under 500 mg/dL and there are recurrent serious bacterial infections, as he has. A typical dose is 0.3 to 0.5 g/kg every 4 weeks, adjusted to keep the trough IgG above about 500 mg/dL."
+        },
+        {
+          "text": "Granulocyte colony-stimulating factor",
+          "why": "G-CSF raises the neutrophil count. His neutrophils are about 3,500/uL, which is normal. His defect is in antibodies, not neutrophils."
+        },
+        {
+          "text": "Daily ciprofloxacin prophylaxis",
+          "why": "Fluoroquinolone prophylaxis is used during long periods of severe neutropenia, such as induction for acute leukemia. He is not neutropenic, and long-term use breeds resistant bacteria and risks tendon rupture and C. difficile infection."
+        },
+        {
+          "text": "Pneumococcal polysaccharide vaccine every year",
+          "why": "Vaccines need working B cells to make antibody, and his response is poor. Repeating a vaccine every year does not replace the missing antibodies and is not on any schedule."
+        }
+      ],
+      "keyPoint": "CLL causes hypogammaglobulinemia and recurrent infections with encapsulated bacteria. IgG under 500 mg/dL plus recurrent serious bacterial infections: give IVIG replacement about every 4 weeks.",
+      "reveal": {
+        "time": "6 months later",
+        "at": "Month 45",
+        "text": [
+          "You see him at the infusion center during his monthly dose of immune globulin (0.4 g/kg every 4 weeks); his trough IgG is 620 mg/dL and he has had no infections since starting. He continues acalabrutinib, and his pulse and blood pressure are checked at each visit. At his yearly skin check a small basal cell carcinoma was found behind his left ear and removed.",
+          "He knows to call early for fever, for a node that suddenly grows, or for night sweats coming back, since these could mean infection or transformation of CLL into an aggressive lymphoma (Richter transformation), which needs a biopsy. He is back to teaching his weekend pruning class."
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 72,
+          "bp": "132/78",
+          "weight": 67
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.2,
+              "hgb": 13.4,
+              "hct": 40,
+              "plt": 168
+            }
+          }
+        ],
+        "findings": [
+          "iv-line",
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Nakamura to Dr. Hale: a retired bonsai grower whose CLL was found on a routine count at 71, watched for 2 years, complicated by warm autoimmune hemolytic anemia treated with prednisone, then treated with acalabrutinib for marrow failure and new del(17p), and now on immune globulin for low antibody levels with recurrent infections.",
+    "questions": [
+      {
+        "id": "p1-cml-imatinib",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "chronic-myeloid-leukemia",
+        "lead": "Another chronic leukemia also starts with a high white count.",
+        "ask": "A 54-year-old woman has 2 months of fatigue and a dragging feeling under her left ribs. Her spleen is palpable 10 cm below the costal margin. Her white cell count is 146,000/uL with neutrophils at every stage of maturation, increased basophils and eosinophils, and 2% blasts. Hemoglobin is 11.2 g/dL and platelets are 520,000/uL. FISH of the blood detects a BCR-ABL1 fusion. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "All-trans retinoic acid",
+            "why": "Retinoic acid makes the blasts of acute promyelocytic leukemia, driven by PML-RARA from t(15;17), mature. It has no effect on BCR-ABL1."
+          },
+          {
+            "text": "Ruxolitinib",
+            "why": "Ruxolitinib blocks JAK1 and JAK2 and is used for myelofibrosis and some cases of polycythemia vera. It does not target the BCR-ABL1 kinase that drives this disease."
+          },
+          {
+            "text": "Imatinib",
+            "correct": true,
+            "why": "This is chronic-phase chronic myeloid leukemia. The t(9;22) translocation (the Philadelphia chromosome) joins BCR to ABL1 and makes a tyrosine kinase that is always on. Imatinib sits in the kinase's ATP-binding pocket and blocks it. Most patients reach deep, lasting remissions on a daily pill, followed with quantitative BCR-ABL1 PCR; dasatinib, nilotinib and bosutinib are alternatives. Side effects include fluid retention, muscle cramps and low blood counts."
+          },
+          {
+            "text": "Hydroxyurea as long-term therapy",
+            "why": "Hydroxyurea can lower a very high count for a few days while the diagnosis is confirmed, but it does not suppress the BCR-ABL1 clone and does not prevent progression to blast crisis."
+          },
+          {
+            "text": "Allogeneic stem cell transplant",
+            "why": "Transplant is kept for blast phase or disease that fails several tyrosine kinase inhibitors. In chronic phase, an oral inhibitor gives excellent survival without the risks of transplant."
+          }
+        ],
+        "keyPoint": "CML = t(9;22) BCR-ABL1: high white count with all stages of neutrophils, basophilia and a large spleen; treat with a tyrosine kinase inhibitor such as imatinib (blocks the ATP site). A leukemoid reaction has mature neutrophils, no basophilia and no BCR-ABL1 (LAP score high, now a historical test); CLL has small mature lymphocytes with smudge cells."
+      },
+      {
+        "id": "p2-btk-xla",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "x-linked-agammaglobulinemia",
+        "lead": "Now the drug's target.",
+        "ask": "Acalabrutinib blocks Bruton tyrosine kinase, which relays signals from the B-cell receptor. Loss-of-function variants in the gene for this enzyme cause an inherited immunodeficiency. A child with that disorder would most likely have which of the following?",
+        "options": [
+          {
+            "text": "No thymic shadow, few T cells and low calcium",
+            "why": "That is DiGeorge syndrome (22q11.2 deletion), a failure of the third and fourth pharyngeal pouches affecting the thymus and parathyroids. B-cell development is intact."
+          },
+          {
+            "text": "Normal B-cell counts, high IgM and very low IgG and IgA",
+            "why": "That is hyper-IgM syndrome, most often from a CD40 ligand defect on T cells. B cells are present but cannot switch class from IgM."
+          },
+          {
+            "text": "Eczema, recurrent infections and low counts of small platelets",
+            "why": "That is Wiskott-Aldrich syndrome, from a defect in WAS protein that organizes the actin skeleton of blood cells."
+          },
+          {
+            "text": "Abnormal neutrophil oxidative burst with catalase-positive infections",
+            "why": "That is chronic granulomatous disease, a defect in NADPH oxidase. Antibody levels are normal or high."
+          },
+          {
+            "text": "Very few circulating B cells and low levels of all antibody classes",
+            "correct": true,
+            "why": "This is X-linked (Bruton) agammaglobulinemia. Without BTK, pre-B cells cannot pass the pre-B-cell receptor checkpoint, so mature B cells, plasma cells and all immunoglobulins are nearly absent, and tonsils and nodes are tiny. Boys get bacterial sinus and lung infections after about 6 months, when maternal IgG fades. Treatment is lifelong immune globulin, and live vaccines are avoided. CLL cells depend on the same B-cell receptor signal to survive, which is why blocking BTK controls them."
+          }
+        ],
+        "keyPoint": "BTK carries B-cell receptor signals. Inherited loss = X-linked agammaglobulinemia (no B cells, all immunoglobulins low, infections after 6 months). Drug blockade (ibrutinib, acalabrutinib, zanubrutinib) treats CLL; side effects include atrial fibrillation, bleeding and hypertension."
+      },
+      {
+        "id": "p3-hairy-cell",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "hairy-cell-leukemia",
+        "lead": "Last one: another B-cell leukemia of older adults.",
+        "ask": "A 55-year-old man has fatigue and early satiety. His spleen is palpable 12 cm below the costal margin, and there are no enlarged lymph nodes. His white cell count is 1,800/uL with almost no monocytes, hemoglobin 9.6 g/dL and platelets 68,000/uL. The smear shows a few medium-sized lymphoid cells with fine, irregular projections around their edges, and a bone marrow aspiration yields no cells. Which of the following additional findings is most likely?",
+        "options": [
+          {
+            "text": "BRAF V600E mutation and TRAP-positive cells",
+            "correct": true,
+            "why": "This is hairy cell leukemia: a middle-aged man with low counts of all cell lines, very few monocytes, a large spleen without nodes, and B cells with hair-like projections. Marrow fibrosis causes the dry tap. The cells stain for tartrate-resistant acid phosphatase, carry CD11c, CD25 and CD103, and almost always have BRAF V600E. Treatment is a purine analog such as cladribine, which gives long remissions."
+          },
+          {
+            "text": "BCR-ABL1 fusion from t(9;22)",
+            "why": "That is chronic myeloid leukemia, which raises the white count, often above 100,000, with basophilia. This man's counts are all low."
+          },
+          {
+            "text": "Cyclin D1 overexpression from t(11;14)",
+            "why": "That is mantle cell lymphoma, a CD5-positive B-cell lymphoma with widespread nodes and often circulating lymphoma cells. It does not cause monocytopenia or hair-like cells."
+          },
+          {
+            "text": "JAK2 V617F mutation with teardrop red cells",
+            "why": "Primary myelofibrosis also gives a dry tap and a huge spleen, but its smear shows teardrop cells with immature red and white cells, not lymphoid cells with projections."
+          },
+          {
+            "text": "PML-RARA fusion from t(15;17)",
+            "why": "That is acute promyelocytic leukemia, with blasts full of granules and Auer rods and a high risk of DIC. It is an emergency treated with all-trans retinoic acid."
+          }
+        ],
+        "keyPoint": "Hairy cell leukemia: pancytopenia with monocytopenia, big spleen, no nodes, dry tap, TRAP-positive B cells with projections (CD11c, CD25, CD103), BRAF V600E; treat with cladribine. CLL, by contrast, raises the lymphocyte count and gives smudge cells."
+      }
+    ]
+  }
+}
