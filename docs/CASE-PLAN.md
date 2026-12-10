@@ -99,7 +99,7 @@ Hair styles: short, long, bun, buzz.
 | surg-gsw-abdomen-01 | penetrating-abdominal-trauma, traumatic-diaphragmatic-rupture | Gunshot wound to the abdomen; unstable means laparotomy; diaphragm injury | Mr. Marquis Bellamy, 22 M, #8d5524, buzz #141414 | reviewed |
 | surg-scaphoid-01 | scaphoid-fracture, distal-radius-fracture | Fall on an outstretched hand; snuffbox tenderness with a normal X-ray; thumb spica | Ms. Chiara Bellini, 20 F, #ffdbac, long #6b4a2f | reviewed |
 | surg-rhabdo-01 | rhabdomyolysis, hip-fracture | Found on the floor the morning after a fall; hip fracture, high CK, kidney protection | Mrs. Pearl Jefferson, 81 F, #8d5524, bun #e8e8e8 | reviewed |
-| surg-larynx-01 | laryngeal-cancer, head-and-neck-squamous-cell-carcinoma, suppurative-parotitis, branchial-cleft-cyst | Months of hoarseness and a firm neck node in a smoker; laryngoscopy and biopsy; HPV vs tobacco head and neck cancer | Mr. Desmond Brannigan, 64 M, #e0ac69, short #9a9a9a | planned |
+| surg-larynx-01 | laryngeal-cancer, head-and-neck-squamous-cell-carcinoma, tobacco-use-disorder, suppurative-parotitis, branchial-cleft-cyst, nasopharyngeal-carcinoma | Months of hoarseness and a firm neck node in a smoker; laryngoscopy and biopsy; HPV vs tobacco head and neck cancer | Mr. Desmond Brannigan, 64 M, #e0ac69, short #9a9a9a | reviewed |
 
 ## OB/GYN (obgyn)
 

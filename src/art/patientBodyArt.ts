@@ -943,6 +943,13 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     }
   }
   if (f.has('cervical-collar')) paintCollar(p);
+  if (f.has('laryngectomy-stoma')) {
+    // total laryngectomy: a round opening in the lower front of the neck, pink rim around a dark airway, a curved scar above it
+    rect(44, 32, 4, 3, blend(t.skin, '#c46a6a', 0.5));
+    rect(45, 33, 2, 1, '#3a1f22');
+    px(45, 32, blend(t.skin, '#d98a8a', 0.6));
+    p.line([[42, 30], [44, 31], [48, 31], [50, 30]], shade(t.skin, -0.3));
+  }
   if (f.has('neck-dressing-left')) {
     // gauze dressing taped along the left side of the neck (viewer's right), along the front edge of the neck muscle
     rect(48, 29, 3, 5, WHITE);
@@ -1812,6 +1819,16 @@ function paintSkinMarks(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   if (f.has('rash-maculopapular')) {
     dots(p, [[44, 14], [40, 15], [50, 15], [51, 15], [39, 22], [42, 22], [50, 21], [52, 24], [40, 26], [41, 26], [49, 27]], blend(t.skin, '#c84a4a', 0.55));
   }
+  if (f.has('perioral-paint-rash')) {
+    // inhalant use: red, chapped skin in a ring around the mouth and under the nose, with flecks of blue paint
+    const red = blend(t.skin, '#c0443f', 0.45);
+    p.rect(43, 24, 7, 1, red);
+    p.rect(43, 27, 7, 1, red);
+    p.rect(42, 25, 1, 2, red);
+    p.rect(50, 25, 1, 2, red);
+    const paint = '#3f6fc4';
+    dots(p, [[45, 23], [48, 24], [43, 27], [49, 27], [46, 28]], paint);
+  }
   if (f.has('rash-face-confluent')) {
     // blotchy red rash that runs together along the hairline, in front of the ears and over the cheeks
     const red = blend(t.skin, '#c0443f', 0.55);
@@ -1898,6 +1915,30 @@ function paintHands(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
       p.rect(x, 57, 3, 4, '#f3f1ea');
       p.rect(x + 2, 57, 1, 4, '#d9d6cc');
       p.px(x, 61, '#e2dfd6');
+    }
+    if (f.has('paint-stained-hands')) {
+      // blue spray paint on the fingertips and smeared across the back of the hand
+      const paint = '#3f6fc4';
+      p.rect(x, 61, 6, 1, paint);
+      p.px(x + 1, 59, paint);
+      p.px(x + 2, 59, blend(t.skin, paint, 0.5));
+      p.px(x + 4, 58, paint);
+    }
+    if (f.has('raynaud-fingers')) {
+      // Raynaud attack: the fingertips turn chalk-white, two of them dusky blue, sharply cut off from the normal hand
+      p.rect(x, 60, 6, 2, '#f1ece6');
+      p.px(x + (x === 26 ? 1 : 4), 61, '#8b93c4');
+      p.px(x + (x === 26 ? 3 : 2), 61, '#8b93c4');
+      p.rect(x, 60, 6, 1, blend(t.skin, '#f1ece6', 0.5));
+    }
+    if (f.has('sclerodactyly')) {
+      // tight, shiny skin over tapered fingers that cannot fully straighten
+      p.rect(x, 61, 6, 1, t.fingertips);
+      p.px(x, 61, t.skinShade);
+      p.px(x + 5, 61, t.skinShade);
+      p.px(x + 2, 59, t.skinLight);
+      p.px(x + 3, 60, t.skinLight);
+      p.px(x + 1, 61, '#d9c9c0'); // small pitted scar on a fingertip
     }
     if (f.has('raw-hands')) {
       // red, chapped backs of the hands with dark cracks over the knuckles (from constant washing)
