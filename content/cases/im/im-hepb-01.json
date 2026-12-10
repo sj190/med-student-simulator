@@ -1,0 +1,645 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "im-hepb-01",
+  "status": "draft",
+  "title": "Chronic hepatitis B found at a first blood donation",
+  "rotation": "im",
+  "guideline": "AASLD 2018 hepatitis B guidance; WHO guidelines for chronic hepatitis B (2024); CDC hepatitis B testing (2023) and vaccination recommendations; AASLD-IDSA hepatitis C guidance",
+  "topics": [
+    {
+      "topicId": "hepatitis-b",
+      "name": "Reading hepatitis B serology: surface antigen, surface antibody, IgM vs total core antibody, e antigen and e antibody, HBV DNA; chronic = surface antigen for over 6 months",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Phases of chronic hepatitis B: immune tolerant, HBeAg-positive immune active, inactive carrier, HBeAg-negative immune active",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Evaluation of a new positive surface antigen: HBeAg, HBV DNA, ALT, hepatitis A/C/D and HIV tests, fibrosis staging with elastography",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "When to treat (ALT over 2x ULN of 35/25 plus HBV DNA over 20,000 or 2,000; any cirrhosis with detectable DNA) and first-line tenofovir or entecavir",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "HBV biology: partially double-stranded DNA hepadnavirus, cccDNA, reverse transcription of pregenomic RNA; tenofovir and entecavir as chain terminators",
+      "level": "step1"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Household and sexual contacts: test, give the recombinant surface antigen vaccine, barrier protection until anti-HBs is confirmed",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Hepatocellular carcinoma surveillance in hepatitis B without cirrhosis; viral DNA integration and HBx protein",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Hepatitis D needs hepatitis B; extrahepatic hepatitis B (polyarteritis nodosa, membranous nephropathy); ground-glass hepatocytes",
+      "level": "step1"
+    },
+    {
+      "topicId": "adult-immunizations",
+      "name": "Hepatitis A vaccine for adults with chronic liver disease who are not immune",
+      "level": "step2"
+    },
+    {
+      "topicId": "rituximab",
+      "name": "Hepatitis B reactivation with anti-CD20 therapy: antiviral prophylaxis for core antibody-positive patients",
+      "level": "step2"
+    },
+    {
+      "topicId": "prenatal-care",
+      "name": "Preventing perinatal hepatitis B: tenofovir in the third trimester for high viral load, HBIG plus vaccine at birth",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-c",
+      "name": "Hepatitis C: one-time adult screening, pangenotypic direct-acting antivirals, SVR12, no vaccine, extrahepatic disease",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Nikos Petrakis",
+    "age": 41,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "The blood bank sent me a letter about hepatitis. I feel completely fine, so I don't understand it.",
+    "afterEncounter": "Thank you for explaining it. I'll bring Elena and the kids in for their tests."
+  },
+  "opening": {
+    "time": "First clinic visit",
+    "at": "Visit 1",
+    "text": [
+      "A 41-year-old man comes to the internal medicine clinic with a letter from the regional blood center. Three weeks ago he gave blood for the first time, at a drive held at the boatyard where he repairs and rebuilds marine engines. The letter says his donation tested positive for hepatitis B and that his blood cannot be used.",
+      "He feels well. He has never been jaundiced, has no abdominal pain, and works full days lifting engine parts. He takes no medicines or supplements and drinks 3-4 beers a week. He has never injected drugs, has no tattoos and has had one sexual partner, his wife, for 15 years.",
+      "He grew up on a Greek island and moved to the United States at 22. He has no record of hepatitis B vaccination. His mother, 67, still lives in Greece and was told years ago that she 'carries a liver virus.' His father died of liver cancer at 59. He has one brother in Greece, and he and his wife have two children, aged 12 and 9, who were born here."
+    ],
+    "exam": {
+      "general": "Well-appearing, muscular man in no distress.",
+      "heent": "Sclerae anicteric. No parotid enlargement.",
+      "cardio": "Regular rate and rhythm. No murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft, not tender. Liver span 10 cm, edge not palpable below the costal margin. No splenomegaly, no shifting dullness.",
+      "skin": "No jaundice, spider angiomas or palmar erythema. The backs of both hands are dry and chapped from solvents and salt water at work.",
+      "extremities": "No edema. No asterixis."
+    },
+    "vitals": {
+      "temp": 36.7,
+      "hr": 72,
+      "bp": "128/78",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Blood center screening of his donation (3 weeks ago)",
+        "values": {
+          "hbsag": "Reactive (confirmed by neutralization)",
+          "anti-hbc": "Reactive",
+          "hbv-dna": "Detected on donor nucleic acid screen (not quantified)",
+          "hcv-ab": "Nonreactive",
+          "hiv": "Nonreactive"
+        }
+      }
+    ],
+    "findings": [
+      "raw-hands"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-acute-or-chronic",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "His donation was positive for hepatitis B surface antigen and total core antibody. Which of the following tests best distinguishes a recent infection from a long-standing one?",
+      "options": [
+        {
+          "text": "Hepatitis B surface antibody",
+          "why": "Surface antibody marks immunity, from vaccination or from clearing the virus. It is negative in both acute and chronic infection while the surface antigen is still present, so it cannot tell them apart."
+        },
+        {
+          "text": "Hepatitis B e antigen",
+          "why": "The e antigen reflects active viral replication and high infectivity. It can be positive early in acute infection and for years in chronic infection, so it does not date the infection. It is still part of his workup."
+        },
+        {
+          "text": "IgM antibody to hepatitis B core antigen",
+          "correct": true,
+          "why": "IgM core antibody appears at the start of infection and stays high for about 6 months; it is also the key marker in the window period, when surface antigen is gone and surface antibody has not yet appeared. A positive surface antigen with total core antibody but no IgM points to a long-standing infection. Low levels of IgM can reappear during flares of chronic disease, so the formal definition of chronic infection remains surface antigen present for more than 6 months."
+        },
+        {
+          "text": "Quantitative hepatitis B DNA",
+          "why": "The viral load shows how much virus is replicating and is essential for the treatment decision, but high and low levels occur in both acute and chronic infection."
+        },
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Chronic infection can show ground-glass hepatocytes (cytoplasm packed with surface antigen), but a biopsy is invasive and is not used to tell how long someone has been infected. A blood test answers that question."
+        }
+      ],
+      "keyPoint": "Surface antigen positive: IgM core antibody positive = acute infection; IgM negative with total core antibody positive = long-standing infection. Chronic = surface antigen for more than 6 months.",
+      "reveal": {
+        "time": "1 week later",
+        "at": "Week 1",
+        "text": [
+          "His results are back. He also brings the report of a life-insurance physical from 13 months ago, which showed an ALT of 94 U/L that no one followed up.",
+          "His hepatitis D antibody is negative. Hepatitis D is an incomplete RNA virus that can only infect people who carry hepatitis B surface antigen, which it uses as its coat; catching both at once, or hepatitis D on top of chronic B, causes more severe liver disease. His urinalysis shows no protein or blood, which matters because hepatitis B can cause membranous nephropathy and polyarteritis nodosa. He has no hepatitis A antibody, so he will need the hepatitis A vaccine."
+        ],
+        "labs": [
+          {
+            "title": "Hepatitis B panel",
+            "values": {
+              "hbsag": "Positive",
+              "anti-hbs": "Negative",
+              "anti-hbc": "Positive",
+              "anti-hbc-igm": "Negative",
+              "hbeag": "Negative",
+              "anti-hbe": "Positive",
+              "hbv-dna": "38,000 IU/mL (4.6 log10)"
+            }
+          },
+          {
+            "title": "Other viral tests",
+            "values": {
+              "anti-hdv": "Negative",
+              "hav-total": "Negative"
+            }
+          },
+          {
+            "title": "Comprehensive metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.2,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 92,
+              "ca": 9.4,
+              "tp": 7.4,
+              "alb": 4.3,
+              "ast": 72,
+              "alt": 118,
+              "alp": 84,
+              "tbili": 0.7
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.4,
+              "hgb": 15.1,
+              "hct": 44,
+              "mcv": 89,
+              "plt": 214
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.2,
+              "inr": 1
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-protein": "Negative",
+              "ua-blood": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-phase",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following best describes the phase of his hepatitis B infection?",
+      "options": [
+        {
+          "text": "HBeAg-negative chronic hepatitis B (immune active)",
+          "correct": true,
+          "why": "He is surface antigen positive, his IgM core antibody is negative, and an ALT already raised 13 months ago supports a long-standing infection. The e antigen is negative and e antibody positive, yet the DNA is 38,000 IU/mL (over 2,000) and the ALT is persistently raised (94, now 118). That combination means active replication with ongoing liver inflammation. In this phase, mutations in the precore or core promoter region stop e antigen production while the virus keeps replicating, so a negative e antigen does not mean the infection is quiet."
+        },
+        {
+          "text": "Immune-tolerant chronic hepatitis B",
+          "why": "Typical of young people infected at birth: e antigen positive, very high DNA (often over 1 million IU/mL) and a normal ALT, with little inflammation. He is e antigen negative and his ALT is high."
+        },
+        {
+          "text": "Inactive chronic hepatitis B (inactive carrier)",
+          "why": "This phase also has a negative e antigen and positive e antibody, but the DNA is low (under 2,000 IU/mL) and the ALT stays normal. His DNA and ALT are both well above those levels."
+        },
+        {
+          "text": "HBeAg-positive chronic hepatitis B (immune active)",
+          "why": "This phase has a positive e antigen, DNA over 20,000 IU/mL and a raised ALT. His e antigen is negative and e antibody positive, so he has seroconverted out of this phase."
+        },
+        {
+          "text": "Acute hepatitis B that is resolving",
+          "why": "Acute infection has a positive IgM core antibody, and resolution is marked by loss of surface antigen and the appearance of surface antibody. His IgM is negative, his surface antigen persists, and his ALT was high 13 months ago."
+        }
+      ],
+      "keyPoint": "Chronic hepatitis B phases: immune tolerant (HBeAg+, very high DNA, normal ALT); HBeAg+ immune active (DNA over 20,000, high ALT); inactive carrier (HBeAg-, DNA under 2,000, normal ALT); HBeAg- immune active (DNA over 2,000, high ALT).",
+      "reveal": {
+        "text": [
+          "Dr. Hale agrees. You explain to Mr. Petrakis that hepatitis B spreads through blood, sex and from mother to baby at birth, not through shared meals, hugging or coughing. His infection was most likely passed on at birth or in early childhood, which is when hepatitis B most often becomes lifelong.",
+          "He asks for his wife Elena and their children to be tested, and orders are placed for their surface antigen, surface antibody and core antibody. Before deciding on treatment, Dr. Hale wants to know whether his liver is scarred."
+        ]
+      }
+    },
+    {
+      "id": "q3-fibrosis",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following is the most appropriate next step to assess his liver for fibrosis?",
+      "options": [
+        {
+          "text": "Percutaneous liver biopsy",
+          "why": "Biopsy was once the standard for staging, but it carries a small risk of bleeding and samples only a tiny piece of liver. It is now kept for unclear cases, such as when noninvasive tests disagree or a second liver disease is suspected."
+        },
+        {
+          "text": "CT scan of the abdomen with contrast",
+          "why": "CT can show a nodular liver or a mass once cirrhosis is established, but it misses earlier fibrosis and adds radiation and contrast. It does not measure scarring."
+        },
+        {
+          "text": "Upper endoscopy to look for varices",
+          "why": "Endoscopy screens for varices in people with cirrhosis or signs of portal hypertension (high liver stiffness or a low platelet count). His platelets are normal and his fibrosis stage is not yet known."
+        },
+        {
+          "text": "Vibration-controlled transient elastography",
+          "correct": true,
+          "why": "Elastography is a quick ultrasound-based test that measures liver stiffness, which rises with fibrosis. Combined with blood scores such as FIB-4 or APRI, it separates mild disease from advanced fibrosis or cirrhosis without a needle. The stage matters: cirrhosis lowers the treatment threshold to any detectable DNA and changes follow-up. An abdominal ultrasound is done at the same time as a baseline look for a liver mass."
+        },
+        {
+          "text": "Hepatitis B genotype testing",
+          "why": "Genotype affects the response to interferon and, to some degree, cancer risk, but it is not routinely needed and says nothing about how scarred his liver is."
+        }
+      ],
+      "keyPoint": "Stage fibrosis in chronic hepatitis B with noninvasive tests (transient elastography, FIB-4 or APRI). Biopsy is kept for unclear cases.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 3",
+        "text": [
+          "His imaging is done and a repeat liver panel is drawn."
+        ],
+        "tests": [
+          {
+            "id": "liver-elastography",
+            "result": "Liver stiffness 6.4 kPa (no advanced fibrosis or cirrhosis). Controlled attenuation parameter 236 dB/m (no significant steatosis)."
+          },
+          {
+            "id": "us-abd",
+            "result": "Liver of normal size with a smooth contour and even echotexture. No focal lesion. Portal vein patent with normal flow toward the liver. Spleen 10.5 cm. No ascites. Gallbladder normal."
+          }
+        ],
+        "labs": [
+          {
+            "title": "Repeat liver tests",
+            "values": {
+              "ast": 66,
+              "alt": 112,
+              "tbili": 0.6,
+              "alb": 4.4,
+              "hbv-dna": "41,000 IU/mL (4.6 log10)"
+            }
+          },
+          {
+            "title": "Tumor marker",
+            "values": {
+              "afp": 3.9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Lamivudine for 1 year, then stop",
+          "why": "Lamivudine has a low barrier to resistance: resistant virus emerges in most patients within a few years. It is no longer first-line, and a fixed 1-year course would let HBeAg-negative disease relapse."
+        },
+        {
+          "text": "Tenofovir alafenamide, continued long term",
+          "correct": true,
+          "why": "He has immune-active chronic hepatitis B: his ALT is persistently more than twice the upper limit of normal that AASLD uses for men (35 U/L, so over 70; AASLD uses 35 rather than the higher limit of 56 printed on many lab reports) and his DNA is over 2,000 IU/mL with a negative e antigen. That meets the AASLD 2018 treatment criteria, and he also qualifies under the newer, broader WHO (2024) and AASLD criteria. First-line drugs are tenofovir (disoproxil or alafenamide) or entecavir, all with a high barrier to resistance. Tenofovir alafenamide is gentler on the kidneys and bones. HIV was ruled out first, because tenofovir alone would select resistant HIV. In HBeAg-negative disease, treatment is usually continued indefinitely."
+        },
+        {
+          "text": "Recheck ALT and HBV DNA every 6-12 months without treatment",
+          "why": "Monitoring without treatment fits the inactive carrier and immune-tolerant phases. He has active replication with ongoing liver injury, which leads to fibrosis and cancer if left untreated."
+        },
+        {
+          "text": "Adefovir, continued long term",
+          "why": "Adefovir does suppress hepatitis B, but it is weaker than tenofovir or entecavir, damages the proximal tubule of the kidney, and lets resistant virus emerge more often. It is no longer a recommended first-line drug."
+        },
+        {
+          "text": "Monthly hepatitis B immune globulin injections",
+          "why": "Hepatitis B immune globulin gives short-lived passive antibody after an exposure, for example to newborns of infected mothers or after a needlestick. It does not treat an established infection."
+        }
+      ],
+      "keyPoint": "Treat chronic hepatitis B when immune active: ALT over 2x ULN (35 men, 25 women) plus DNA over 20,000 (HBeAg+) or over 2,000 (HBeAg-) IU/mL, or cirrhosis with any detectable DNA. First-line: tenofovir or entecavir, usually long term.",
+      "reveal": {
+        "time": "Same visit",
+        "at": "Week 3",
+        "text": [
+          "He starts tenofovir alafenamide 25 mg once daily and gets his first dose of hepatitis A vaccine. He agrees to stop drinking alcohol. He does not need the hepatitis B vaccine himself, because he is already infected.",
+          "His family's results come back the same afternoon. Both children received the hepatitis B vaccine series as infants: their surface antigen and core antibody are negative and their surface antibody is positive. His wife Elena, 40, has no record of hepatitis B vaccination."
+        ],
+        "labs": [
+          {
+            "title": "Elena Petrakis (wife): hepatitis B tests",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbs": "Negative (under 10 mIU/mL)",
+              "anti-hbc": "Negative"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-wife",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following is the most appropriate recommendation for his wife?",
+      "options": [
+        {
+          "text": "No vaccination, because transmission is unlikely after 15 years",
+          "why": "Her risk per exposure is modest, but it does not fade with time. She has no antibody of any kind, so she has never been infected and is not immune, and every sexual partner of a person with chronic hepatitis B should be vaccinated.",
+          "harmful": true
+        },
+        {
+          "text": "Hepatitis B immune globulin alone, repeated every few months",
+          "why": "Immune globulin gives passive protection for only a few weeks. After a single exposure of an unvaccinated person it is given together with the first vaccine dose, never alone. It does not build her own immunity, and the exposure here is ongoing."
+        },
+        {
+          "text": "Daily oral tenofovir as preexposure prophylaxis",
+          "why": "Tenofovir is not used to prevent hepatitis B in partners. The vaccine is safe and protects more than 90% of adults, without daily pills or drug side effects."
+        },
+        {
+          "text": "Repeat her surface antigen in 6 months before deciding",
+          "why": "She is susceptible now. Waiting delays protection and leaves her exposed in the meantime; there is nothing to clarify by repeating the test."
+        },
+        {
+          "text": "Hepatitis B vaccine series, with condoms until her immunity is confirmed",
+          "correct": true,
+          "why": "She is susceptible (all three markers negative), so she should start the vaccine now. The vaccine is recombinant surface antigen made in yeast, so it cannot cause infection; it raises surface antibody. Because she is a sex partner of a person with chronic hepatitis B, her surface antibody is checked 1-2 months after the last dose: 10 mIU/mL or more means she is protected. Until then they should use condoms. The children are already immune."
+        }
+      ],
+      "keyPoint": "Household and sexual contacts of a person with chronic hepatitis B: test (surface antigen, surface antibody, core antibody) and vaccinate those who are susceptible. Partners use barrier protection until anti-HBs of 10 mIU/mL or more is confirmed 1-2 months after the series.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 3",
+        "text": [
+          "Elena received a 2-dose adjuvanted hepatitis B vaccine 1 month apart. Her surface antibody, checked 6 weeks after the second dose, is 148 mIU/mL: she is immune, and the couple can stop using condoms.",
+          "Mr. Petrakis has taken every dose of tenofovir. He has a gauze dressing on his left hand where he cut it on a propeller blade last week. You remind him to keep cuts covered, to use his own razor, toothbrush and nail clippers, and to clean any blood with diluted bleach.",
+          "He asks: 'If the virus is almost gone from my blood, why can't I stop the pill?'"
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "124/76"
+        },
+        "labs": [
+          {
+            "title": "Follow-up on treatment",
+            "values": {
+              "ast": 30,
+              "alt": 44,
+              "cr": 0.9,
+              "hbv-dna": "85 IU/mL"
+            }
+          }
+        ],
+        "findings": [
+          "raw-hands",
+          "hand-dressing-left"
+        ]
+      }
+    },
+    {
+      "id": "q6-cccdna",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following best explains why hepatitis B usually returns when nucleoside or nucleotide therapy is stopped?",
+      "options": [
+        {
+          "text": "Covalently closed circular viral DNA persists in hepatocyte nuclei",
+          "correct": true,
+          "why": "Hepatitis B is a hepadnavirus with a small, partially double-stranded circular DNA genome. Inside the hepatocyte nucleus the genome is repaired into covalently closed circular DNA (cccDNA), which host enzymes transcribe into viral messenger RNAs and a pregenomic RNA. The viral polymerase then copies the pregenomic RNA back into DNA by reverse transcription. Tenofovir (an adenosine nucleotide analog) and entecavir (a guanosine analog) block this reverse transcription: tenofovir lacks a 3'-hydroxyl and stops the growing DNA chain at once (an obligate chain terminator), while entecavir stops it a few bases later. New virus stops being made, but neither drug touches the cccDNA already present. When the drug is stopped, the cccDNA restarts production."
+        },
+        {
+          "text": "The virus lies dormant in sensory ganglia between reactivations",
+          "why": "Latency in sensory ganglia is how herpes simplex and varicella-zoster viruses persist. Hepatitis B persists inside hepatocytes."
+        },
+        {
+          "text": "Its RNA polymerase lacks proofreading, so resistant variants are always present",
+          "why": "This describes hepatitis C, an RNA virus whose RNA-dependent RNA polymerase makes many errors. The reverse transcriptase of hepatitis B is also error-prone, which is why lamivudine resistance is common, but resistance to tenofovir and entecavir is rare. Relapse after stopping comes from cccDNA, not from resistance."
+        },
+        {
+          "text": "Integration into host DNA is required for every replication cycle",
+          "why": "Integration is required for retroviruses such as HIV. Hepatitis B DNA does integrate into host DNA at random, which keeps surface antigen production going and contributes to liver cancer, but the virus replicates from cccDNA, not from integrated DNA."
+        },
+        {
+          "text": "Tenofovir only blocks viral entry, so infected cells keep making virus",
+          "why": "Tenofovir does not block entry. It inhibits the viral reverse transcriptase. Blocking entry through the bile acid transporter NTCP is a newer approach, studied mainly for hepatitis D."
+        }
+      ],
+      "keyPoint": "Hepatitis B: partially double-stranded DNA hepadnavirus that replicates through an RNA intermediate by reverse transcription. Tenofovir and entecavir stop new viral DNA but not the cccDNA in hepatocyte nuclei, so treatment is usually long term.",
+      "reveal": {
+        "text": [
+          "He understands that the pill keeps the virus suppressed rather than removing it, and that loss of surface antigen, which happens to only a small number of people each year, would be the point to discuss stopping. He asks about the liver cancer that killed his father."
+        ]
+      }
+    },
+    {
+      "id": "q7-hcc-surveillance",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Elastography showed no cirrhosis. Which of the following is the most appropriate plan for liver cancer surveillance?",
+      "options": [
+        {
+          "text": "No surveillance, because elastography showed no cirrhosis",
+          "why": "Unlike most liver diseases, hepatitis B can cause liver cancer without cirrhosis. A first-degree relative with liver cancer puts him in a group that needs surveillance even with a normal liver stiffness.",
+          "harmful": true
+        },
+        {
+          "text": "Serum alpha-fetoprotein alone once a year",
+          "why": "Many liver cancers do not raise alpha-fetoprotein, so it should not be used alone, and a yearly interval is too long for a tumor that can grow quickly."
+        },
+        {
+          "text": "Liver ultrasound, with or without alpha-fetoprotein, every 6 months",
+          "correct": true,
+          "why": "Hepatitis B DNA integrates into the host genome, which can disrupt growth-control genes, and its HBx protein interferes with p53 and turns on growth signaling, so cancer can arise in a liver that is not cirrhotic. AASLD recommends surveillance for surface antigen-positive people without cirrhosis who are at high risk: Asian or Black men over 40, Asian women over 50, people with a family history of liver cancer and people with hepatitis D, as well as everyone with cirrhosis. His father's liver cancer qualifies him. The 6-month interval matches how fast these tumors grow."
+        },
+        {
+          "text": "Contrast CT of the abdomen every 3 months",
+          "why": "CT or MRI is used every 6 months when ultrasound views are poor (for example obesity or a very nodular liver). Every 3 months adds radiation and contrast without proven benefit."
+        },
+        {
+          "text": "Surveillance only if his HBV DNA becomes detectable again",
+          "why": "Antiviral treatment lowers the risk of liver cancer but does not remove it. Surveillance continues even while the virus is fully suppressed."
+        }
+      ],
+      "keyPoint": "Chronic hepatitis B can cause liver cancer without cirrhosis. Ultrasound with or without AFP every 6 months for any cirrhosis and for high-risk carriers without it: Asian or Black men over 40, Asian women over 50, family history of liver cancer, hepatitis D.",
+      "reveal": {
+        "time": "3 months later",
+        "at": "Month 6",
+        "text": [
+          "Mr. Petrakis comes back for his 6-month visit. His hand has healed. He has finished the hepatitis A vaccine series and has not had alcohol since starting treatment.",
+          "His surveillance ultrasound shows a normal liver with no focal lesion. His brother in Greece was tested after their talk and is also surface antigen positive; he is now seeing a liver specialist there. Mr. Petrakis will continue tenofovir, with liver tests, HBV DNA and kidney function checked every 3-6 months and an ultrasound every 6 months."
+        ],
+        "labs": [
+          {
+            "title": "6-month follow-up",
+            "values": {
+              "ast": 24,
+              "alt": 29,
+              "cr": 0.9,
+              "hbv-dna": "Not detected",
+              "afp": 3.5
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-abd",
+            "result": "Liver of normal size with a smooth contour and even echotexture. No focal lesion. Portal vein patent. Spleen 10.4 cm. No ascites."
+          }
+        ],
+        "findings": [
+          "raw-hands"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Petrakis to Dr. Hale: a 41-year-old marine engine mechanic whose first blood donation revealed HBeAg-negative immune-active chronic hepatitis B without fibrosis, now suppressed on tenofovir, with his wife vaccinated and liver cancer surveillance under way.",
+    "questions": [
+      {
+        "id": "p1-rituximab-reactivation",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "rituximab",
+        "lead": "Good. Hepatitis B serology matters beyond the liver clinic.",
+        "ask": "A 66-year-old woman with follicular lymphoma is about to start rituximab with bendamustine. Her tests show hepatitis B surface antigen negative, total core antibody positive, surface antibody positive at 60 mIU/mL and HBV DNA not detected. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Start chemotherapy, since her surface antibody shows she is protected",
+            "why": "Her core antibody shows a past infection, and cccDNA remains in her liver for life. Rituximab removes the B cells that help keep it in check, and reactivation can cause severe or fatal hepatitis.",
+            "harmful": true
+          },
+          {
+            "text": "Give a hepatitis B vaccine booster before chemotherapy",
+            "why": "She already has surface antibody from her past infection. A booster does nothing to stop the virus hidden in her hepatocytes from reactivating."
+          },
+          {
+            "text": "Give hepatitis B immune globulin with each rituximab dose",
+            "why": "Passive antibody does not prevent reactivation from cccDNA inside her liver cells. Immune globulin is for exposures, not for latent virus."
+          },
+          {
+            "text": "Entecavir prophylaxis until 12 months after the last rituximab dose",
+            "correct": true,
+            "why": "Her pattern (surface antigen negative, core antibody and surface antibody positive) means a resolved past infection. Anti-CD20 drugs carry the highest risk of reactivation in such patients, so antiviral prophylaxis with entecavir or tenofovir is started before the first dose and continued for at least 12 months after the last, with liver tests monitored. Surface antigen-positive patients on any chemotherapy need prophylaxis too."
+          },
+          {
+            "text": "Postpone chemotherapy until her core antibody becomes negative",
+            "why": "Core antibody stays positive for life after infection, so this would delay her lymphoma treatment indefinitely. Prophylaxis lets chemotherapy go ahead safely."
+          }
+        ],
+        "keyPoint": "Before chemotherapy or immunosuppression, test surface antigen and core antibody. Surface antigen-positive patients, and core antibody-positive patients receiving anti-CD20 drugs such as rituximab, get entecavir or tenofovir prophylaxis."
+      },
+      {
+        "id": "p2-perinatal-hbv",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "prenatal-care",
+        "lead": "Now prevention at the start of life.",
+        "ask": "A 31-year-old woman at 26 weeks of gestation is found on prenatal screening to have chronic hepatitis B. Her e antigen is positive, HBV DNA is 3,400,000 IU/mL and ALT is 22 U/L. Which of the following is the most appropriate plan to prevent transmission to her baby?",
+        "options": [
+          {
+            "text": "Cesarean delivery at 39 weeks and formula feeding from birth",
+            "why": "Neither cesarean delivery nor avoiding breastfeeding is recommended to prevent hepatitis B transmission. Breastfeeding is safe once the baby has received immune globulin and vaccine, including while the mother takes tenofovir."
+          },
+          {
+            "text": "Tenofovir at 28-32 weeks; newborn HBIG and vaccine at birth",
+            "correct": true,
+            "why": "Without any prophylaxis, up to 90% of babies of e antigen-positive mothers become chronically infected. With a viral load over 200,000 IU/mL, immune globulin and vaccine alone still fail in some babies, so tenofovir disoproxil is started at 28-32 weeks to lower the mother's viral load before delivery. Every baby of a surface antigen-positive mother gets hepatitis B immune globulin and the first vaccine dose within 12 hours of birth, completes the series, and is tested for surface antigen and surface antibody at 9-12 months."
+          },
+          {
+            "text": "Newborn HBIG and vaccine within 12 hours, no maternal antiviral",
+            "why": "This is right for every baby of a surface antigen-positive mother, but on its own it is not enough here. With maternal HBV DNA above 200,000 IU/mL, immunoprophylaxis alone still fails in some infants, so the mother also needs tenofovir in the third trimester."
+          },
+          {
+            "text": "Peginterferon alfa for the mother throughout the third trimester",
+            "why": "Interferon is contraindicated in pregnancy because it suppresses the bone marrow and may harm the fetus. Tenofovir is the drug used in pregnancy.",
+            "harmful": true
+          },
+          {
+            "text": "Monthly hepatitis B immune globulin for the mother until delivery",
+            "why": "Giving immune globulin to the mother does not reliably lower her viral load or protect the baby. The baby is the one who receives immune globulin, at birth."
+          }
+        ],
+        "keyPoint": "Surface antigen-positive mother: newborn gets HBIG plus vaccine within 12 hours. If maternal HBV DNA is over 200,000 IU/mL, add tenofovir from 28-32 weeks. Breastfeeding is allowed; cesarean is not needed for hepatitis B."
+      },
+      {
+        "id": "p3-hcv-daa",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "hepatitis-c",
+        "lead": "Last one: the other chronic hepatitis virus.",
+        "ask": "A 47-year-old man has a positive hepatitis C antibody on the one-time screening recommended for all adults, and his HCV RNA is 1,200,000 IU/mL. He has never been treated. Elastography shows 5.6 kPa. Hepatitis B surface antigen and HIV tests are negative, and his kidney function is normal. Which of the following is the most appropriate treatment?",
+        "options": [
+          {
+            "text": "Peginterferon alfa plus ribavirin for 48 weeks",
+            "why": "This was standard before direct-acting antivirals. It cured about half of patients at the cost of severe side effects and is no longer used."
+          },
+          {
+            "text": "Tenofovir alafenamide, continued long term",
+            "why": "Tenofovir blocks the reverse transcriptase of hepatitis B and HIV. Hepatitis C is an RNA virus that never makes DNA, so tenofovir has no effect on it."
+          },
+          {
+            "text": "No treatment unless his fibrosis progresses",
+            "why": "Current guidance treats nearly everyone with chronic hepatitis C regardless of fibrosis stage, because cure is short, well tolerated and prevents cirrhosis, cancer, extrahepatic disease and onward spread."
+          },
+          {
+            "text": "Ribavirin alone for 24 weeks",
+            "why": "Ribavirin alone does not cure hepatitis C. Today it is only an add-on in a few difficult cases, and it causes hemolytic anemia and birth defects."
+          },
+          {
+            "text": "Glecaprevir-pibrentasvir for 8 weeks",
+            "correct": true,
+            "why": "For an untreated adult without cirrhosis, a pangenotypic direct-acting antiviral regimen cures more than 95%: glecaprevir (NS3/4A protease inhibitor) with pibrentasvir (NS5A inhibitor) for 8 weeks, or sofosbuvir (NS5B polymerase inhibitor) with velpatasvir for 12 weeks. Genotype testing is not needed first. Cure is a sustained virologic response, undetectable RNA 12 weeks after the end of treatment (SVR12). Hepatitis B status is checked before starting because clearing hepatitis C can let hepatitis B flare. There is no hepatitis C vaccine, antibodies stay positive after cure, and reinfection is possible."
+          }
+        ],
+        "keyPoint": "Hepatitis C: screen every adult once with antibody, confirm with RNA. Treat with a pangenotypic DAA (glecaprevir-pibrentasvir 8 weeks or sofosbuvir-velpatasvir 12 weeks); cure = SVR12. Extrahepatic: mixed cryoglobulinemia, porphyria cutanea tarda, membranoproliferative GN. No vaccine."
+      }
+    ]
+  }
+}

@@ -53,7 +53,7 @@ Hair styles: short, long, bun, buzz.
 | im-adrenal-01 | adrenal-insufficiency, cushing-syndrome | Weight loss, salt craving and darker skin; low sodium, high potassium; cosyntropin test; adrenal crisis | Ms. Thandiwe Mbeki, 38 F, #5c3a21, long #141414 | reviewed |
 | im-ra-01 | rheumatoid-arthritis, osteoarthritis | Morning stiffness in both hands; anti-CCP; methotrexate first; TB screening before biologics | Mrs. Lucia Castellano, 47 F, #e0ac69, long #2b1a10 | reviewed |
 | im-sarcoid-01 | sarcoidosis, hypercalcemia-of-malignancy | Dry cough, bilateral hilar nodes and red shins; noncaseating granulomas; high calcium | Ms. Priya Iyer, 33 F, #c68642, long #141414 | planned |
-| im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | planned |
+| im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | reviewed |
 | im-cdiff-01 | clostridioides-difficile-infection, irritable-bowel-syndrome | Watery diarrhea after antibiotics in a hospitalized patient; toxin testing; oral vancomycin or fidaxomicin | Mrs. Gloria Saldana, 68 F, #c68642, bun #9a9a9a | planned |
 | im-hyperpara-01 | primary-hyperparathyroidism, familial-hypocalciuric-hypercalcemia | High calcium on routine labs; PTH; kidney stones and bones; parathyroidectomy criteria | Mrs. Adaeze Oyelaran, 58 F, #8d5524, short #141414 | planned |
 
