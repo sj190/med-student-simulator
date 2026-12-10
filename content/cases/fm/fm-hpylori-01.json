@@ -1,0 +1,555 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "fm-hpylori-01",
+  "status": "draft",
+  "title": "Dyspepsia in a young man: H. pylori test-and-treat, then functional dyspepsia",
+  "rotation": "fm",
+  "guideline": "ACG/CAG clinical guideline on the management of dyspepsia (2017) and ACG clinical guideline on the treatment of Helicobacter pylori infection (2024); ACG clinical guideline on the diagnosis and management of Barrett esophagus (2022)",
+  "topics": [
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "Dyspepsia under 60 without alarm features: test-and-treat with a test of active infection, after 2 weeks off PPIs",
+      "level": "step2"
+    },
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "Bismuth quadruple therapy for 14 days as first choice, and with penicillin allergy; why not clarithromycin-based regimens; tetracycline chelation, metronidazole and alcohol",
+      "level": "step2"
+    },
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "Black stools and tongue from bismuth vs melena; metronidazole metallic taste",
+      "level": "step2"
+    },
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "Microbiology: urease makes ammonia that buffers acid; how the urea breath test works; catalase, VacA, CagA",
+      "level": "step1"
+    },
+    {
+      "topicId": "helicobacter-pylori-infection",
+      "name": "Test of cure for everyone: breath or stool test at least 4 weeks after treatment and 2 weeks off PPIs",
+      "level": "step2"
+    },
+    {
+      "topicId": "functional-dyspepsia",
+      "name": "Rome IV functional dyspepsia (postprandial distress and epigastric pain subtypes) after H. pylori cure; IBS and gastroparesis as lookalikes",
+      "level": "step2"
+    },
+    {
+      "topicId": "functional-dyspepsia",
+      "name": "Stepwise treatment: PPI trial, then low-dose tricyclic, then prokinetic; no routine endoscopy under 60",
+      "level": "step2"
+    },
+    {
+      "topicId": "proton-pump-inhibitors",
+      "name": "PPI timing before breakfast; stepping down; long-term risks (C. difficile, low magnesium, low B12, fractures)",
+      "level": "step2"
+    },
+    {
+      "topicId": "gastric-cancer",
+      "name": "Dyspepsia at 60 or older, or with alarm features: endoscopy with biopsy",
+      "level": "step2"
+    },
+    {
+      "topicId": "gastroesophageal-reflux-disease",
+      "name": "Barrett esophagus: screening endoscopy in chronic GERD with 3 or more risk factors (ACG 2022); histology and surveillance",
+      "level": "step2"
+    },
+    {
+      "topicId": "gastric-acid-secretion",
+      "name": "Antral H. pylori -> less somatostatin -> more gastrin -> duodenal ulcer; body gastritis -> atrophy and cancer; MALT lymphoma",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Bilal Chaudhry",
+    "age": 36,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Thanks for seeing me. There's a burning right here under my ribs that keeps coming back, mostly when I haven't eaten.",
+    "afterEncounter": "Thank you. I've got the pill times written on a card at my bench now."
+  },
+  "opening": {
+    "time": "First visit",
+    "at": "Visit 1",
+    "text": [
+      "A 36-year-old man comes to the clinic with 3 months of a burning ache in the upper middle abdomen. It comes most days, often late in the morning and around 2 a.m., when his stomach is empty, and a snack eases it for a while. He also feels full sooner than usual at lunch. He has had no vomiting, no trouble or pain swallowing, no black or bloody stools, and his weight has not changed. He has no heartburn and no sour fluid coming up into his mouth.",
+      "He is an optician who cuts and fits lenses at an eyeglass shop, and on busy days he eats lunch late at his workbench. Three weeks ago a pharmacist suggested over-the-counter omeprazole 20 mg each morning, which he has taken daily since; the burning is less but not gone. He takes no other medicines, including no ibuprofen, naproxen or aspirin. He does not smoke or drink alcohol.",
+      "He grew up in Lahore, Pakistan, and moved to the United States at 19. His parents are well, and no one in his family has had stomach or esophageal cancer.",
+      "Allergy: amoxicillin, which caused hives and throat swelling at age 9 and was treated with epinephrine in an emergency department.",
+      "A blood count and ferritin are drawn today; the results are pending."
+    ],
+    "exam": {
+      "general": "Well-appearing man in no distress. Not pale.",
+      "heent": "Conjunctivae pink. Mouth and tongue normal.",
+      "lymph": "No supraclavicular or other enlarged lymph nodes.",
+      "cardio": "Regular rate and rhythm, no murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft. Mild tenderness in the epigastrium without guarding. No mass. Liver and spleen not enlarged. Normal bowel sounds."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 74,
+      "bp": "122/78",
+      "rr": 14,
+      "spo2": 99,
+      "weight": 82
+    },
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-test-and-treat",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Upper endoscopy with gastric biopsies",
+          "why": "Endoscopy first is the rule for new dyspepsia at age 60 or older. Under 60 it is kept for clinically important alarm features such as unintended weight loss, overt bleeding, iron-deficiency anemia, progressive dysphagia, painful swallowing, persistent vomiting, a palpable mass or node, or a family history of gastric cancer. He is 36 with none of these, and cancer is rare at his age."
+        },
+        {
+          "text": "Serum H. pylori IgG antibody test today",
+          "why": "Antibodies stay positive for months to years after an infection clears, so a positive result cannot separate current from past infection. That matters for someone who grew up where most children are infected. Guidelines advise a test of active infection instead: breath test, stool antigen or biopsy."
+        },
+        {
+          "text": "Stop omeprazole for 2 weeks, then a stool antigen test",
+          "correct": true,
+          "why": "Under 60 without alarm features, the first step is test-and-treat: look for active H. pylori with a stool antigen or urea breath test and treat if positive. Both tests need a living, active bacterial load. PPIs suppress the organism and can cause false negatives, so the PPI is stopped for 2 weeks first (bismuth and antibiotics for 4 weeks). Antacids, or an H2 blocker if needed, can cover his symptoms meanwhile. Growing up in a country where H. pylori is common makes infection likely."
+        },
+        {
+          "text": "Stool antigen test today while he continues omeprazole",
+          "why": "Testing on a PPI risks a false-negative result. That would leave the infection untreated and send him toward more acid suppression or an endoscopy he does not need."
+        },
+        {
+          "text": "Twice-daily omeprazole for 8 weeks, testing only if it fails",
+          "why": "An empiric PPI trial is the step after a negative H. pylori test, or after successful eradication if symptoms persist. In a young patient, especially one from a high-prevalence region, test-and-treat comes first; a PPI would only quiet an infection that raises the risk of ulcer and gastric cancer."
+        }
+      ],
+      "keyPoint": "Dyspepsia at 60 or older (or with clear alarm features): endoscopy. Under 60: test for active H. pylori (stool antigen or urea breath test, off PPIs 2 weeks and off bismuth and antibiotics 4 weeks) and treat if positive; then a PPI trial.",
+      "reveal": {
+        "time": "2 weeks later",
+        "at": "Week 2",
+        "text": [
+          "He stopped omeprazole and used calcium carbonate chewable tablets when the burning was bad. After 2 weeks off the PPI he returned a stool sample. The blood count and ferritin drawn at his first visit were normal.",
+          "You call him with the result and arrange a visit to plan treatment. He reminds you about his reaction to amoxicillin as a child."
+        ],
+        "labs": [
+          {
+            "title": "Complete blood count (first visit)",
+            "values": {
+              "wbc": 6.8,
+              "hgb": 15.2,
+              "hct": 45,
+              "mcv": 88,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Iron (first visit)",
+            "values": {
+              "ferritin": 118
+            }
+          },
+          {
+            "title": "Stool, after 2 weeks off omeprazole",
+            "values": {
+              "hp-stool-ag": "Positive"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2-eradication-regimen",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate pharmacotherapy?",
+      "options": [
+        {
+          "text": "Omeprazole, clarithromycin and amoxicillin for 14 days",
+          "harmful": true,
+          "why": "He had anaphylaxis to amoxicillin, so an amoxicillin regimen is unsafe without an allergy evaluation. Clarithromycin resistance is common in the United States, so ACG 2024 guidance keeps clarithromycin triple therapy for strains proven sensitive on testing."
+        },
+        {
+          "text": "Vonoprazan and amoxicillin for 14 days",
+          "harmful": true,
+          "why": "Vonoprazan, a potassium-competitive acid blocker, with high-dose amoxicillin is an accepted first-line alternative in ACG 2024 guidance. It depends entirely on amoxicillin, which he cannot take."
+        },
+        {
+          "text": "Omeprazole, clarithromycin and metronidazole for 14 days",
+          "why": "This was once the fallback for penicillin allergy, but it pairs two antibiotics with high resistance rates in the United States and is not recommended. Clarithromycin also inhibits CYP3A4 and can prolong the QT interval."
+        },
+        {
+          "text": "Omeprazole, clarithromycin, amoxicillin and metronidazole for 14 days",
+          "harmful": true,
+          "why": "This is concomitant therapy, a quadruple regimen without bismuth. It contains amoxicillin, which caused his anaphylaxis. It also relies on clarithromycin without proven susceptibility and exposes him to three antibiotics, so ACG 2024 guidance does not favor it over bismuth quadruple therapy."
+        },
+        {
+          "text": "Omeprazole, bismuth, tetracycline and metronidazole for 14 days",
+          "correct": true,
+          "why": "Bismuth quadruple therapy for 14 days is the preferred first treatment in ACG 2024 guidance when the strain's antibiotic sensitivity is unknown, and it contains no penicillin. Usual doses: a PPI twice daily, bismuth four times daily, tetracycline 500 mg four times daily and metronidazole 500 mg three or four times daily. Tetracycline resistance is rare, and the full metronidazole dose over 14 days with bismuth largely overcomes metronidazole resistance. The other first-line options, rifabutin triple and vonoprazan dual therapy, both contain amoxicillin. Most penicillin allergy labels prove wrong on testing, and allergy referral can widen choices later, but this regimen avoids the question."
+        }
+      ],
+      "keyPoint": "Untreated H. pylori with unknown sensitivity: 14 days of bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole), which is also the regimen for penicillin allergy. Clarithromycin-based therapy only when susceptibility testing shows the strain is sensitive.",
+      "reveal": {
+        "time": "9 days later",
+        "at": "Day 9",
+        "text": [
+          "He started all four drugs the next morning. The pharmacist told him to take the tetracycline apart from milk, yogurt, his calcium carbonate chews and other antacids or iron, because calcium, magnesium, aluminum and iron bind tetracycline and block its absorption. She told him to avoid alcohol during the metronidazole course and for 3 days afterward because of a possible disulfiram-like reaction, and noted that tetracyclines are not given in pregnancy or to children under 8 because they stain developing teeth and affect bone growth.",
+          "On day 9 he comes in without an appointment because his stools have been black for a week. His tongue looks dark too, and he has a metallic taste. The burning is milder than before treatment.",
+          "He has had no lightheadedness, fainting, vomiting or new abdominal pain, and he has not missed any doses."
+        ],
+        "vitals": {
+          "hr": 72,
+          "bp": "124/80"
+        },
+        "exam": {
+          "general": "Well-appearing. No change in pulse or blood pressure on standing.",
+          "heent": "Gray-black coating on the tongue. Conjunctivae pink.",
+          "abdomen": "Soft and nontender.",
+          "rectal": "Formed, dark greenish-black stool on the glove. Not tarry or sticky."
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.5,
+              "hgb": 15.0,
+              "hct": 44.5,
+              "mcv": 88,
+              "plt": 255
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 14,
+              "cr": 0.9,
+              "glu": 92,
+              "ca": 9.4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-black-stools",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop all four drugs and schedule upper endoscopy",
+          "why": "Nothing points to bleeding: his hemoglobin and BUN are unchanged and his vital signs are steady. Stopping 9 days into a 14-day course raises the chance of treatment failure and leaves the infection in place."
+        },
+        {
+          "text": "Continue all four drugs and reassure him",
+          "correct": true,
+          "why": "Bismuth combines with sulfide made by gut bacteria to form black bismuth sulfide, which darkens the stool and often the tongue. It is harmless and fades within days of finishing. Melena is tarry, sticky and foul-smelling and usually comes with a falling hemoglobin, a rising BUN or a fast pulse; he has none of these. The metallic taste is a common, harmless effect of metronidazole. Taking every dose is what matters most for cure."
+        },
+        {
+          "text": "Stop the bismuth and finish the other three drugs",
+          "why": "Bismuth has its own antibacterial effect and helps overcome metronidazole resistance. Dropping it lowers the cure rate to avoid a harmless color change."
+        },
+        {
+          "text": "Admit for an intravenous PPI and urgent endoscopy",
+          "why": "That is the plan for a suspected upper GI bleed with unstable vital signs or a falling hemoglobin. He is well, and the dark color has a clear harmless cause."
+        },
+        {
+          "text": "Replace the metronidazole with clarithromycin",
+          "why": "A metallic taste is not a reason to switch. Bismuth with clarithromycin is not a recommended combination, and clarithromycin resistance is common."
+        }
+      ],
+      "keyPoint": "Bismuth turns the stool and tongue black (bismuth sulfide); warn patients before they start. True melena is tarry and comes with signs of blood loss: falling hemoglobin, rising BUN, tachycardia or orthostasis.",
+      "reveal": {
+        "time": "5 days later",
+        "at": "Day 14",
+        "text": [
+          "He finishes the full 14-day course; counting his empty blister packs, he missed only one evening dose. The burning has eased a lot, and the stool color returns to normal within a few days. He stops omeprazole with the last dose.",
+          "A test of cure is booked for 6 weeks later, with no PPI or bismuth in between."
+        ],
+        "exam": {
+          "heent": "Tongue normal in color."
+        }
+      }
+    },
+    {
+      "id": "q4-urease",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "helicobacter-pylori-infection",
+      "ask": "For the test of cure he will drink a solution of urea labeled with carbon-13, and his breath will then be checked for labeled carbon dioxide. Which of the following bacterial products does this test detect, and how does it help H. pylori survive in the stomach?",
+      "options": [
+        {
+          "text": "Catalase, which breaks down peroxide from neutrophils",
+          "why": "H. pylori is catalase-positive, and catalase does protect it from the oxidative burst of neutrophils. But catalase does not act on urea, so it cannot produce labeled carbon dioxide, and it gives no protection from acid."
+        },
+        {
+          "text": "Urease, which digests the mucus layer over the epithelium",
+          "why": "Urease is the right enzyme, but it does not digest mucus. The bacterium swims through the mucus with its flagella to reach the surface cells, where the pH is close to neutral."
+        },
+        {
+          "text": "VacA toxin, which kills parietal cells and stops acid output",
+          "why": "VacA (vacuolating cytotoxin) and CagA are virulence factors that injure epithelial cells and are linked to higher ulcer and cancer risk; CagA-positive strains carry the most risk. They are not how the organism survives acid, and they do not break down urea."
+        },
+        {
+          "text": "Urease, which makes ammonia that buffers acid around it",
+          "correct": true,
+          "why": "Urease splits urea into ammonia and carbon dioxide. The ammonia neutralizes acid in a small cloud around the bacterium, letting it survive long enough to reach the mucosa; ammonia also injures the epithelium. In the breath test, the labeled urea is split only if live bacteria are present, and the labeled carbon dioxide is absorbed and breathed out. Humans have no urease, so a positive test means active infection."
+        },
+        {
+          "text": "Lipopolysaccharide, which forms an acid-proof outer coat",
+          "why": "As a gram-negative organism, H. pylori has lipopolysaccharide in its outer membrane, but it does not shield the cell from acid, and it is not what the breath test measures."
+        }
+      ],
+      "keyPoint": "H. pylori: curved gram-negative rod with flagella; microaerophilic; urease-, catalase- and oxidase-positive. Urease splits urea into ammonia (buffers acid) and CO2; the breath test measures labeled CO2 from swallowed labeled urea.",
+      "reveal": {
+        "time": "About 8 months later",
+        "at": "Month 8",
+        "text": [
+          "His urea breath test, done 6 weeks after treatment with no PPI since the course ended, was negative: the infection is cured. He felt well for about a month, but then the symptoms came back and have been present ever since.",
+          "Now, about 8 months after treatment and 7 months into the returned symptoms, he is back. Most days he feels uncomfortably full after an ordinary lunch and cannot finish it, and on 2 or 3 days a week he has a burning ache in the upper abdomen. He has had no heartburn, regurgitation, vomiting, trouble swallowing, black stools or weight loss, and he still takes no NSAIDs. Bowel movements do not change the pain, and his stools are normal. Work has been busier since his shop opened a second location."
+        ],
+        "exam": {
+          "abdomen": "Soft. Mild epigastric tenderness without guarding. No mass. Liver and spleen not enlarged."
+        },
+        "vitals": {
+          "hr": 70,
+          "bp": "120/76",
+          "weight": 82
+        },
+        "labs": [
+          {
+            "title": "Urea breath test, 6 weeks after treatment",
+            "values": {
+              "hp-ubt": "Negative"
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 6.9,
+              "hgb": 15.1,
+              "hct": 45,
+              "mcv": 88,
+              "plt": 248
+            }
+          },
+          {
+            "title": "Hepatic function panel and lipase",
+            "values": {
+              "tp": 7.2,
+              "alb": 4.5,
+              "ast": 22,
+              "alt": 25,
+              "alp": 71,
+              "tbili": 0.6,
+              "dbili": 0.1,
+              "lipase": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-functional-dyspepsia",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "functional-dyspepsia",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Functional dyspepsia",
+          "correct": true,
+          "why": "Rome IV defines functional dyspepsia as bothersome fullness after meals, early satiation, epigastric pain or epigastric burning, starting at least 6 months ago and active for the past 3 months, with no structural cause. He has both subtypes: postprandial distress (fullness or early satiation on at least 3 days a week) and epigastric pain syndrome (pain or burning at least 1 day a week). His H. pylori is cured and he takes no NSAIDs. Under 60 without alarm features, the diagnosis can be made without endoscopy. Symptoms that go away after eradication were H. pylori-related; symptoms that persist after cure are functional."
+        },
+        {
+          "text": "Persistent H. pylori infection",
+          "why": "A breath test done at least 4 weeks after treatment and at least 2 weeks off PPIs is reliable, and his was negative. Reinfection in adults in the United States is uncommon."
+        },
+        {
+          "text": "Gastroesophageal reflux disease",
+          "why": "GERD is defined by heartburn (burning behind the breastbone) and regurgitation. His symptoms are in the epigastrium and tied to fullness after meals, and he has neither heartburn nor regurgitation."
+        },
+        {
+          "text": "Gastroparesis",
+          "why": "Delayed gastric emptying causes nausea and vomiting of undigested food hours after meals, usually with diabetes, a recent viral illness, surgery or opioid use. He does not vomit and has none of these risk factors."
+        },
+        {
+          "text": "Irritable bowel syndrome",
+          "why": "IBS pain is linked to defecation or to changes in stool form or frequency. His pain is in the upper abdomen, tied to meals, and his bowel habits are normal."
+        }
+      ],
+      "keyPoint": "Functional dyspepsia (Rome IV): postprandial fullness, early satiation, or epigastric pain or burning for 3 months, starting at least 6 months ago, with no structural cause. Under 60 without alarm features, diagnose after a negative H. pylori test or confirmed cure; endoscopy is not required.",
+      "reveal": {
+        "text": [
+          "You explain that his stomach is more sensitive than usual to normal stretching and acid, and that this is a common condition. At his age and with no warning signs, an ulcer or a cancer is very unlikely, and an ulcer caused by H. pylori would have healed with his treatment. He asks what will help."
+        ]
+      }
+    },
+    {
+      "id": "q6-fd-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "functional-dyspepsia",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Upper endoscopy with biopsies",
+          "why": "ACG/CAG guidance advises against routine endoscopy for dyspepsia under 60 without alarm features; the yield is very low. It would be reconsidered if alarm features appear or symptoms resist several treatments."
+        },
+        {
+          "text": "Amitriptyline 10 mg at bedtime",
+          "why": "A low-dose tricyclic antidepressant is the next step if a PPI trial fails. At this dose it works on gut-brain pain signaling, not on mood. Dry mouth, constipation and drowsiness make it a second choice."
+        },
+        {
+          "text": "Omeprazole 20 mg daily before breakfast",
+          "correct": true,
+          "why": "Once H. pylori has been treated or excluded, a PPI trial is the first drug treatment for functional dyspepsia and helps mainly the epigastric pain and burning. It is taken 30-60 minutes before breakfast so the drug is in place when the meal switches on the proton pumps. If it works, it is stopped or stepped down to the lowest effective dose; if it fails, a low-dose tricyclic comes next, then a prokinetic. Regular, smaller meals and a clear explanation help as well."
+        },
+        {
+          "text": "Metoclopramide 10 mg before each meal",
+          "why": "Prokinetics are a later option, mainly for fullness and early satiation, after a PPI and a tricyclic have failed. Metoclopramide carries a boxed warning for tardive dyskinesia and should not be used for more than 12 weeks."
+        },
+        {
+          "text": "Rifabutin, amoxicillin and omeprazole for 14 days",
+          "harmful": true,
+          "why": "Repeat eradication therapy has no role when the breath test shows cure. This regimen also contains amoxicillin, to which he had anaphylaxis."
+        }
+      ],
+      "keyPoint": "Functional dyspepsia: treat H. pylori if present, then an 8-week PPI trial, then a low-dose tricyclic antidepressant, then a prokinetic. Endoscopy is not routine under 60 without alarm features.",
+      "reveal": {
+        "time": "8 weeks later",
+        "at": "Month 10",
+        "text": [
+          "He took omeprazole each morning before breakfast and now eats lunch at a set time, away from his bench, in smaller portions. The burning has stopped, and the fullness after meals comes only on his busiest days.",
+          "You plan to stop the daily omeprazole and use it only if the burning returns, because long-term daily PPI use is linked to C. difficile infection, low magnesium, low vitamin B12 and fractures and should continue only for a clear reason. If symptoms return despite the PPI, low-dose amitriptyline is the next step. He knows to come back promptly for weight loss, black stools that are not from bismuth, trouble swallowing or repeated vomiting."
+        ],
+        "exam": {
+          "abdomen": "Soft and nontender."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Chaudhry to Dr. Hale: the dyspepsia worked up by test-and-treat after stopping his PPI, the bismuth quadruple therapy chosen around his amoxicillin anaphylaxis, the black stools that were bismuth and not blood, the negative breath test, and the functional dyspepsia that followed.",
+    "questions": [
+      {
+        "id": "p1-older-alarm-features",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "gastric-cancer",
+        "lead": "Good. Now change the patient.",
+        "ask": "A 67-year-old man has had 2 months of new epigastric discomfort and early satiety and has lost 5 kg without trying. Hemoglobin is 10.6 g/dL with an MCV of 74 fL and a low ferritin. He takes no NSAIDs. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "H. pylori stool antigen test, treating if positive",
+            "why": "Test-and-treat is for patients under 60 without alarm features. A positive result would not explain his weight loss or anemia, nor rule out cancer. H. pylori can be checked on biopsies taken during endoscopy."
+          },
+          {
+            "text": "Omeprazole for 8 weeks, then reassess",
+            "harmful": true,
+            "why": "A PPI can ease the symptoms of a gastric cancer and delay its diagnosis. Empiric treatment is not appropriate in an older patient with alarm features."
+          },
+          {
+            "text": "CT of the abdomen and pelvis with contrast",
+            "why": "CT is used to stage a gastric cancer once it is found, but it misses many early mucosal tumors and cannot provide tissue. Endoscopy comes first."
+          },
+          {
+            "text": "Upper endoscopy with biopsy",
+            "correct": true,
+            "why": "New dyspepsia at 60 or older is itself an indication for endoscopy in ACG/CAG guidance, and his weight loss and iron deficiency raise concern for gastric cancer or a bleeding ulcer. Biopsies confirm the diagnosis and test for H. pylori. A man with iron-deficiency anemia also needs a colonoscopy, often done in the same session (bidirectional endoscopy)."
+          },
+          {
+            "text": "Serum CEA and CA 19-9 levels",
+            "why": "Tumor markers are neither sensitive nor specific enough to diagnose gastric cancer. They are used, if at all, to follow known disease."
+          }
+        ],
+        "keyPoint": "New dyspepsia at 60 or older, or with alarm features (weight loss, bleeding, iron-deficiency anemia, dysphagia, odynophagia, persistent vomiting, a mass, family history of gastric cancer): upper endoscopy with biopsy, not test-and-treat or an empiric PPI."
+      },
+      {
+        "id": "p2-barrett-screening",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "gastroesophageal-reflux-disease",
+        "lead": "A different patient with a long reflux history.",
+        "ask": "A 58-year-old white man has had heartburn and regurgitation for 12 years. Daily omeprazole controls his symptoms well. He smokes half a pack a day, his BMI is 34 kg/m2 with most of the weight around the waist, and his father had esophageal adenocarcinoma. He has no trouble swallowing, weight loss, vomiting or anemia, and he has never had an endoscopy. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Continue omeprazole with no further testing",
+            "why": "Good symptom control on a PPI neither heals nor rules out Barrett esophagus, which often causes no symptoms of its own. He meets the criteria for one screening endoscopy."
+          },
+          {
+            "text": "Upper endoscopy to look for Barrett esophagus",
+            "correct": true,
+            "why": "ACG 2022 guidance suggests a single screening endoscopy for people with chronic GERD and at least 3 risk factors: male sex, age over 50, white race, smoking, obesity (especially central), and a family history of Barrett esophagus or esophageal adenocarcinoma. He has all six. Barrett esophagus is columnar epithelium with intestinal metaplasia (goblet cells) replacing the squamous lining of the distal esophagus, and it is the precursor of esophageal adenocarcinoma. If none is found, screening is not repeated. If Barrett without dysplasia is found, he stays on a daily PPI with surveillance endoscopy every 3-5 years; dysplasia, once confirmed by a second expert pathologist, leads to endoscopic eradication therapy."
+          },
+          {
+            "text": "Barium esophagram to look for mucosal change",
+            "why": "A barium study can show a stricture or hiatal hernia, but it cannot see the color change of Barrett mucosa or take biopsies, and only biopsy shows intestinal metaplasia."
+          },
+          {
+            "text": "Stop omeprazole for 2 weeks, then 24-hour pH monitoring",
+            "why": "pH monitoring confirms reflux when the diagnosis is uncertain. His GERD is not in doubt, and the test says nothing about Barrett esophagus. Stopping the PPI would only bring his symptoms back."
+          },
+          {
+            "text": "Laparoscopic fundoplication to prevent cancer",
+            "why": "Antireflux surgery has not been shown to lower cancer risk more than a PPI, and his symptoms are controlled. Surgery is for proven reflux that drugs do not control, or for patients who cannot take PPIs long term."
+          }
+        ],
+        "keyPoint": "Screen for Barrett esophagus with one upper endoscopy in chronic GERD plus 3 or more risk factors (male, over 50, white, smoking, obesity (especially central), family history of Barrett or esophageal adenocarcinoma). Barrett = intestinal metaplasia with goblet cells. Without dysplasia: daily PPI and surveillance every 3-5 years."
+      },
+      {
+        "id": "p3-antral-gastritis-acid",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "gastric-acid-secretion",
+        "lead": "Last one, back to his bacterium.",
+        "ask": "H. pylori infection centered on the gastric antrum is linked to duodenal ulcers, while infection that spreads through the gastric body is linked to atrophy and gastric adenocarcinoma. Which of the following best explains the duodenal ulcer risk with antral infection?",
+        "options": [
+          {
+            "text": "Destruction of parietal cells, which lowers acid output",
+            "why": "Parietal cell loss is what happens in body-predominant gastritis (and in autoimmune gastritis). Low acid protects the duodenum; this pattern leads instead to atrophy, intestinal metaplasia and gastric cancer."
+          },
+          {
+            "text": "Colonization of the duodenum by acid-secreting bacteria",
+            "why": "H. pylori does not secrete acid. It can colonize patches of gastric-type lining in an acid-damaged duodenum, but only after excess acid has created them."
+          },
+          {
+            "text": "Loss of somatostatin from antral D cells, raising gastrin and acid",
+            "correct": true,
+            "why": "Antral inflammation depletes D cells and their somatostatin, which normally restrains gastrin release from antral G cells. Gastrin rises and stimulates the parietal cells of the body and fundus, directly and through histamine from enterochromaffin-like cells. The extra acid reaches the duodenum. Duodenal ulcer pain classically eases with meals and returns 2-3 hours later or at night; gastric ulcer pain tends to worsen with eating."
+          },
+          {
+            "text": "Inhibition of mucosal prostaglandin synthesis by the bacterium",
+            "why": "Blocking prostaglandin synthesis (COX-1) is how NSAIDs injure the mucosa. H. pylori causes damage through inflammation, urease-derived ammonia and toxins such as VacA and CagA."
+          },
+          {
+            "text": "Production of autoantibodies against intrinsic factor",
+            "why": "Antibodies to intrinsic factor and parietal cells mark autoimmune gastritis of the body, which causes B12 deficiency and low acid, not duodenal ulcers."
+          }
+        ],
+        "keyPoint": "Antral H. pylori: fewer D cells, less somatostatin, more gastrin, more acid, duodenal ulcer. Body-predominant infection: parietal cell loss, atrophy, intestinal metaplasia, gastric adenocarcinoma. H. pylori also causes gastric MALT lymphoma, which often regresses after eradication."
+      }
+    ]
+  }
+}
