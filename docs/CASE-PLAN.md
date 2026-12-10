@@ -56,6 +56,14 @@ Hair styles: short, long, bun, buzz.
 | im-hepb-01 | hepatitis-b, hepatitis-c | New hepatitis B with a positive surface antigen; serology patterns; when to treat; vaccinate contacts | Mr. Nikos Petrakis, 41 M, #e0ac69, short #141414 | reviewed |
 | im-cdiff-01 | clostridioides-difficile-infection, irritable-bowel-syndrome | Watery diarrhea after antibiotics in a hospitalized patient; toxin testing; oral vancomycin or fidaxomicin | Mrs. Gloria Saldana, 68 F, #c68642, bun #9a9a9a | reviewed |
 | im-hyperpara-01 | primary-hyperparathyroidism, familial-hypocalciuric-hypercalcemia | High calcium on routine labs; PTH; kidney stones and bones; parathyroidectomy criteria | Mrs. Adaeze Oyelaran, 58 F, #8d5524, short #141414 | reviewed |
+| im-ipf-01 | idiopathic-pulmonary-fibrosis, hypersensitivity-pneumonitis, asbestosis | Slow breathlessness and dry crackles in an older man; clubbing; HRCT usual interstitial pneumonia; antifibrotics | Mr. Walter Szymanski, 71 M, #ffdbac, short #9a9a9a | planned |
+| im-ards-01 | acute-respiratory-distress-syndrome, post-extubation-respiratory-insufficiency | Sepsis that turns into worsening hypoxemia on the ventilator; Berlin criteria; low tidal volume and proning | Ms. Renata Quaresma, 46 F, #e0ac69, long #3b2a1a | planned |
+| im-aml-01 | acute-myeloid-leukemia, tumor-lysis-syndrome | Fatigue, bruising and gum swelling; blasts with Auer rods; APL emergency and tumor lysis | Mr. Arjun Bhattacharya, 52 M, #c68642, short #141414 | planned |
+| im-bronchiectasis-01 | bronchiectasis, common-variable-immunodeficiency, aspergilloma | Years of daily sputum and repeated pneumonias; CT signet rings; airway clearance; check immunoglobulins | Mrs. Ingrid Haugland, 59 F, #ffdbac, bun #d8b45a | planned |
+| im-amebic-01 | amebic-liver-abscess, malaria | Fever and right upper quadrant pain months after travel; liver abscess; serology and metronidazole | Mr. Tomas Petrosyan, 38 M, #f1c27d, short #3b2a1a | planned |
+| im-scleroderma-01 | systemic-sclerosis, raynaud-phenomenon, sjogren-syndrome | Color changes in the fingers, tight skin and heartburn; antibodies; scleroderma renal crisis | Ms. Funmilayo Oduya, 44 F, #8d5524, bun #141414 | planned |
+| im-gpa-01 | granulomatosis-with-polyangiitis, cryoglobulinemia | Bloody nasal crusts, cough and blood in the urine; c-ANCA; rapidly progressive glomerulonephritis | Mr. Henrik Eskildsen, 55 M, #ffdbac, short #b5651d | planned |
+| im-pv-01 | polycythemia-vera, renal-cell-carcinoma | Itching after hot showers, headaches and a high hematocrit; JAK2; phlebotomy and aspirin; secondary causes | Mr. Kenji Nakamura-Reyes, 63 M, #f1c27d, short #555555 | planned |
 
 ## Surgery (surgery)
 
@@ -152,7 +160,7 @@ Hair styles: short, long, bun, buzz.
 | psych-gad-01 | generalized-anxiety-disorder, social-anxiety-disorder | Months of worry; SSRI/SNRI; buspirone | Mr. Wei Zhang, 41 M, #f1c27d, short #141414 | reviewed |
 | psych-eps-01 | acute-dystonic-reaction, tardive-dyskinesia, antipsychotic-induced-parkinsonism | Dystonia after haloperidol; other movement side effects | Mr. Ricardo Santos, 27 M, #c68642, short #141414 | reviewed |
 | psych-pcp-01 | phencyclidine-intoxication, methamphetamine-use-disorder | Agitation with vertical nystagmus | Mr. Travis Dalton, 25 M, #ffdbac, buzz #d8b45a | reviewed |
-| psych-cocaine-01 | cocaine-intoxication, beta-blockers | Agitated, hot and tachycardic after cocaine; benzodiazepines first; chest pain care | Mr. Dominic Ferraro, 33 M, #f1c27d, short #141414 | planned |
+| psych-cocaine-01 | cocaine-intoxication, beta-blockers | Agitated, hot and tachycardic after cocaine; benzodiazepines first; chest pain care | Mr. Dominic Ferraro, 33 M, #f1c27d, short #141414 | reviewed |
 | psych-tca-01 | tricyclic-antidepressant-toxicity, anticholinergic-toxicity | Overdose of an older antidepressant; wide QRS; sodium bicarbonate; safety plan | Mrs. Renee Dubois, 52 F, #ffdbac, short #6b4a2f | reviewed |
 | psych-phobia-01 | specific-phobia, vasovagal-syncope | Fainting at the sight of needles delays his care; exposure therapy | Mr. Kenneth Ofori, 35 M, #5c3a21, short #141414 | reviewed |
 | psych-delusional-01 | delusional-disorder, paranoid-personality-disorder, schizotypal-personality-disorder | Fixed belief that a neighbor tampers with her water; otherwise functioning well | Mrs. Esther Blum, 63 F, #ffdbac, short #9a9a9a | reviewed |

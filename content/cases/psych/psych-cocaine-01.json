@@ -1,0 +1,684 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "psych-cocaine-01",
+  "status": "draft",
+  "title": "Cocaine intoxication with hyperthermia and chest pain, then the crash",
+  "rotation": "psych",
+  "guideline": "AHA Scientific Statement on management of cocaine-associated chest pain and myocardial infarction (2008) and AHA/ACC guideline for non-ST-elevation acute coronary syndromes (2014)",
+  "topics": [
+    {
+      "topicId": "cocaine-intoxication",
+      "name": "Sympathomimetic toxidrome: agitation, hyperthermia, tachycardia, hypertension, wide pupils and sweating; how it differs from anticholinergic toxicity and serotonin syndrome",
+      "level": "step2"
+    },
+    {
+      "topicId": "cocaine-intoxication",
+      "name": "First-line care: repeated IV benzodiazepines and active cooling; avoid antipsychotics, antipyretics and restraint struggles",
+      "level": "step2"
+    },
+    {
+      "topicId": "cocaine-intoxication",
+      "name": "Cocaine chest pain: serial troponin and ECG, aspirin, nitroglycerin, then a calcium channel blocker or phentolamine; immediate angiography for persistent ST elevation, otherwise as for NSTE-ACS",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-blockers",
+      "name": "Avoid beta-blockers during acute cocaine intoxication",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-blockers",
+      "name": "Unopposed alpha: beta-2 dilates coronary arteries, alpha-1 constricts them",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-coronary-syndrome",
+      "name": "Ruling out myocardial infarction: troponin over CK-MB when skeletal muscle is injured",
+      "level": "step2"
+    },
+    {
+      "topicId": "rhabdomyolysis",
+      "name": "CK rise from agitation and hyperthermia",
+      "level": "step2"
+    },
+    {
+      "topicId": "substance-use-disorder",
+      "name": "Stimulant withdrawal (the crash) and DSM-5 stimulant use disorder severity",
+      "level": "step2"
+    },
+    {
+      "topicId": "suicide-risk-assessment",
+      "name": "Ask directly about suicidal thoughts during stimulant withdrawal",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-overdose",
+      "name": "Harm reduction for people who use stimulants: naloxone and fentanyl test strips; contingency management as the best-supported treatment",
+      "level": "step2"
+    },
+    {
+      "topicId": "drug-induced-neutropenia",
+      "name": "Levamisole-adulterated cocaine: agranulocytosis and retiform purpura",
+      "level": "step2"
+    },
+    {
+      "topicId": "dopamine-reward-pathways",
+      "name": "Mesolimbic pathway: ventral tegmental area to nucleus accumbens",
+      "level": "step1"
+    },
+    {
+      "topicId": "heat-stroke",
+      "name": "Exertional heat stroke: cold-water immersion, cool first and transport second",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Dominic Ferraro",
+    "age": 33,
+    "sex": "M",
+    "weightKg": 84,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      }
+    },
+    "greeting": "Who sent you? Shut the door, they followed the ambulance here. My heart won't slow down.",
+    "afterEncounter": "Thanks for talking to me like a person. I'm calling that program on Monday."
+  },
+  "opening": {
+    "time": "On arrival, 4:15 a.m.",
+    "at": "Arrival",
+    "text": [
+      "A 33-year-old man is brought to the emergency department by ambulance from a friend's apartment, where his drywall crew had been celebrating the end of a long hospital-wing job. Over the past 2 hours he became restless and then frightened: he paced the hallway, said men outside were watching him through the windows, and soaked through his shirt with sweat. His friend called 911 when he said his heart felt like it was going to burst.",
+      "The friend says everyone had a few beers and that some powder was being passed around after midnight; he does not know what it was. Mr. Ferraro takes no medicines (none for erectile dysfunction either), has no known medical problems and has never been treated for thyroid disease or a psychiatric illness. The emergency physician asks the psychiatry consult team to see him for paranoia, and you go down with them."
+    ],
+    "exam": {
+      "general": "Pacing beside the stretcher, pulling at the monitor leads, drenched in sweat. Frightened rather than hostile; he sits briefly when spoken to calmly.",
+      "heent": "Pupils 7 mm, equal and reactive to light. Mucous membranes moist. Dried white residue at both nostrils.",
+      "cardio": "Tachycardic, regular rhythm, no murmur. Radial pulses strong and equal in both arms.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Active bowel sounds. Bladder not palpable.",
+      "skin": "Hot, flushed and wet with sweat.",
+      "neuro": "Moves all limbs. Fine tremor of both hands. Reflexes brisk and symmetric. Normal muscle tone, no clonus, no rigidity.",
+      "mental": "Alert, oriented to person and place but not to date. Speech fast. Believes he is being followed; denies hearing voices. Denies wanting to hurt himself or anyone else."
+    },
+    "vitals": {
+      "temp": 40.3,
+      "hr": 144,
+      "bp": "188/114",
+      "rr": 24,
+      "spo2": 97,
+      "weight": 84
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 118
+        }
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "mydriasis",
+      "flushing",
+      "tremor",
+      "ecg-leads",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-toxidrome",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "cocaine-intoxication",
+      "ask": "Which of the following is the most likely cause of his presentation?",
+      "options": [
+        {
+          "text": "Anticholinergic toxicity",
+          "why": "Anticholinergic poisoning also brings fever, a fast pulse, wide pupils and agitation, but the skin is hot, red and dry because sweating is blocked, bowel sounds are quiet and the bladder often fills. His skin is drenched and his bowel sounds are active."
+        },
+        {
+          "text": "Serotonin syndrome",
+          "why": "Serotonin syndrome follows serotonergic drugs and is marked by clonus (inducible, ocular or spontaneous) and hyperreflexia, worse in the legs, often with diarrhea. He takes no medicines and has no clonus."
+        },
+        {
+          "text": "Sympathomimetic toxicity",
+          "correct": true,
+          "why": "Agitation, paranoia, hyperthermia, a fast pulse, high blood pressure, wide pupils and heavy sweating starting within hours of an unknown powder is the sympathomimetic toxidrome. Cocaine is the most likely cause; amphetamines, methamphetamine (similar picture, but lasting many hours) and synthetic cathinones look the same at the bedside. Sweating and active bowel sounds separate it from anticholinergic poisoning. Cocaine also blocks cardiac sodium channels (its local anesthetic action); in large doses this widens the QRS and is treated with IV sodium bicarbonate."
+        },
+        {
+          "text": "Thyroid storm",
+          "why": "Thyroid storm can cause fever, tachycardia and agitation, but it usually occurs in someone with known or untreated hyperthyroidism, often with a goiter, atrial fibrillation or heart failure and a trigger such as infection or surgery. Abrupt paranoia and wide pupils after a powder at a party point to a drug."
+        },
+        {
+          "text": "Alcohol withdrawal",
+          "why": "Withdrawal begins 6-24 hours after the last drink and also causes sweating, tremor and a fast pulse. He was drinking a few hours ago, so he is not withdrawing from alcohol."
+        }
+      ],
+      "keyPoint": "Sympathomimetic toxidrome = agitation, hyperthermia, tachycardia, hypertension, wide pupils and sweating. Anticholinergic toxicity looks similar but the skin is dry; serotonin syndrome adds clonus.",
+      "reveal": {
+        "text": [
+          "The consult attending agrees and tells the emergency team the priority is his temperature and agitation. Mr. Ferraro tries to stand again and says the nurses are working with the men outside. The nurse asks whether to call security to hold him down."
+        ]
+      }
+    },
+    {
+      "id": "q2-benzos-cooling",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "cocaine-intoxication",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intramuscular haloperidol and four-point restraints",
+          "harmful": true,
+          "why": "Antipsychotics impair heat loss, lower the seizure threshold and can prolong the QT interval, and they do nothing for his sympathetic surge. Fighting against restraints generates more heat, worsens muscle breakdown and acidosis, and has been linked to sudden death. Restraints, if ever needed, only bridge to sedation."
+        },
+        {
+          "text": "Rectal acetaminophen and a cooling blanket",
+          "why": "His fever does not come from a raised hypothalamic set point, so antipyretics do not lower it. The heat comes from muscle activity and stimulant drive. A cooling blanket alone is too slow for 40.3 C."
+        },
+        {
+          "text": "Intramuscular diphenhydramine for sedation",
+          "harmful": true,
+          "why": "Diphenhydramine is strongly anticholinergic. It blocks sweating, his main way of losing heat, can add delirium, and blocks sodium channels in the heart at high doses. Benzodiazepines are the sedative of choice in stimulant toxicity."
+        },
+        {
+          "text": "Intravenous dantrolene and cold intravenous fluids",
+          "why": "Dantrolene blocks calcium release in muscle and treats malignant hyperthermia after volatile anesthetics or succinylcholine. It has no proven benefit in stimulant hyperthermia. Fluids are useful, but they do not treat the cause of the heat."
+        },
+        {
+          "text": "Intravenous lorazepam and active external cooling",
+          "correct": true,
+          "why": "Benzodiazepines are first-line for cocaine toxicity. They calm the agitation and lower central sympathetic outflow, which brings down the heart rate, blood pressure and heat production, and they protect against seizures. Give them in repeated doses until he is calm. At 40.3 C he also needs active cooling now: ice packs to the neck, armpits and groin, mist and fans, or ice-water immersion if the temperature does not fall."
+        }
+      ],
+      "keyPoint": "Agitated, hyperthermic cocaine toxicity: repeated IV benzodiazepines plus active cooling. Avoid antipsychotics as first-line, antipyretics, beta-blockers and restraint struggles.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "He received lorazepam 2 mg IV three times over 20 minutes, ice packs to the neck, armpits and groin, and fans over a mist of water, with 1 L of 0.9% saline. He is lying down, drowsy but easy to wake, and no longer talks about the men outside.",
+          "Now that he is calmer, he points to the center of his chest: a tight pressure, 7 out of 10, that started about an hour ago and has not let up. It does not go to his back. The first results are back."
+        ],
+        "vitals": {
+          "temp": 39,
+          "hr": 120,
+          "bp": "170/104",
+          "rr": 20,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 141,
+              "k": 3.6,
+              "cl": 102,
+              "hco3": 20,
+              "bun": 18,
+              "cr": 1.3,
+              "glu": 138,
+              "ca": 9.6
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 2850,
+              "lactate": 3.8,
+              "trop": 0.02
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.2,
+              "hgb": 15.6,
+              "hct": 46,
+              "plt": 262
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "uds": "Positive for cocaine metabolite (benzoylecgonine). Negative for amphetamines, opiates, benzodiazepines (sent before lorazepam), PCP and cannabinoids. Fentanyl (separate immunoassay): negative.",
+              "etoh": "38 mg/dL",
+              "apap": "Not detected",
+              "asa": "Not detected"
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-blood": "Small",
+              "ua-rbc": "0-2 /hpf"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 122. QRS 94 ms, QTc 442 ms. 1 mm horizontal ST depression in V4-V6. No ST elevation."
+          },
+          {
+            "id": "cxr",
+            "result": "Normal heart size and mediastinal width. Lungs clear. No pneumothorax or pneumomediastinum."
+          }
+        ],
+        "exam": {
+          "general": "Lying on the stretcher, drowsy but easy to wake. Still sweating.",
+          "skin": "Warm and damp, less flushed.",
+          "mental": "Calmer. Answers questions; no longer describes being followed."
+        },
+        "findings": [
+          "diaphoresis",
+          "mydriasis",
+          "ecg-leads",
+          "iv-bag"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-serial-troponin",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acute-coronary-syndrome",
+      "ask": "Which of the following is the most appropriate next step in evaluation of his chest pain?",
+      "options": [
+        {
+          "text": "Creatine kinase-MB fraction",
+          "why": "Skeletal muscle contains some CK-MB, and his total CK is already 2,850 from agitation and heat. A raised CK-MB would not tell muscle injury from heart injury. Troponin is the specific marker."
+        },
+        {
+          "text": "Serial troponin and ECG",
+          "correct": true,
+          "why": "A single normal troponin early in the pain does not exclude myocardial infarction. Repeat it (at about 3 hours with a conventional assay, sooner with a high-sensitivity assay) along with repeat ECGs, and sooner if pain changes. Most cocaine chest pain is not an infarction, but cocaine causes coronary spasm, raises oxygen demand, promotes clotting and speeds atherosclerosis, so infarction must be ruled out."
+        },
+        {
+          "text": "Emergency coronary angiography",
+          "why": "Immediate catheterization is for ST elevation that persists despite benzodiazepines and nitroglycerin. Without it, angiography follows the usual NSTE-ACS rules (early for refractory ischemia, instability or a rising troponin). His ECG shows ST depression, his troponin is normal so far and his treatment has only begun."
+        },
+        {
+          "text": "Exercise treadmill stress test now",
+          "harmful": true,
+          "why": "A stress test is never done during ongoing chest pain or active intoxication; it can provoke infarction or arrhythmia. Stress testing is considered only after infarction has been excluded and the drug has worn off."
+        },
+        {
+          "text": "Coronary CT angiography now",
+          "why": "Coronary CT looks for plaque in low- to intermediate-risk patients once infarction is excluded. It cannot show whether heart muscle is being injured right now, and a pulse of 120 degrades the images."
+        }
+      ],
+      "keyPoint": "Cocaine chest pain: serial troponins and ECGs to rule out infarction. Troponin, not CK-MB, when skeletal muscle is also injured.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "He chewed aspirin 325 mg and received another 2 mg of lorazepam. Cooling continues. His temperature is coming down, but the chest pressure is still 6 out of 10, and a repeat ECG shows the same lateral ST depression.",
+          "The emergency resident suggests intravenous metoprolol to bring down his pulse and pressure, and the attending turns to you."
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 114,
+          "bp": "172/104",
+          "rr": 18
+        }
+      }
+    },
+    {
+      "id": "q4-nitroglycerin",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cocaine-intoxication",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous metoprolol",
+          "harmful": true,
+          "why": "Avoid beta-blockers while a patient shows signs of acute cocaine intoxication such as tachycardia and hypertension (2014 AHA/ACC NSTE-ACS guideline, Class III: harm)."
+        },
+        {
+          "text": "Intravenous labetalol",
+          "why": "The 2008 AHA statement allowed a combined alpha and beta blocker such as labetalol (weak, Class IIb) only for hypertension or tachycardia that persists after a vasodilator, nitroglycerin or a calcium channel blocker, given within the last hour. He has had no vasodilator yet, and he still shows signs of acute intoxication."
+        },
+        {
+          "text": "Intravenous alteplase",
+          "harmful": true,
+          "why": "Thrombolysis is only for ST-elevation infarction when catheterization is not available in time. He has no ST elevation and his blood pressure is 172/104, which raises the risk of intracranial bleeding."
+        },
+        {
+          "text": "Sublingual nitroglycerin",
+          "correct": true,
+          "why": "After benzodiazepines and aspirin, nitroglycerin is the next step for ongoing cocaine chest pain. It reverses coronary vasoconstriction, lowers preload and therefore oxygen demand, and lowers blood pressure. Check first that he has not taken a PDE-5 inhibitor. If pain or hypertension persists, a calcium channel blocker (diltiazem or verapamil) or the alpha blocker phentolamine can be added."
+        },
+        {
+          "text": "Intravenous hydralazine",
+          "why": "Hydralazine dilates arterioles but triggers a reflex rise in heart rate, which raises myocardial oxygen demand. It does not relieve coronary spasm and is not used for cardiac ischemia."
+        }
+      ],
+      "keyPoint": "Cocaine chest pain: benzodiazepines and aspirin, then nitroglycerin; next a calcium channel blocker or phentolamine. No beta-blockers during acute intoxication.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 3",
+        "text": [
+          "After two doses of sublingual nitroglycerin 0.4 mg, five minutes apart, his chest pressure has faded to 1 out of 10. A repeat ECG shows sinus tachycardia with the ST depression resolved. The repeat troponin is 0.03 ng/mL, still under the upper limit."
+        ],
+        "vitals": {
+          "temp": 37.9,
+          "hr": 102,
+          "bp": "146/88",
+          "rr": 16
+        },
+        "labs": [
+          {
+            "title": "Repeat troponin",
+            "values": {
+              "trop": 0.03
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 104. ST depression in V4-V6 has resolved. No ST elevation. QRS and QTc normal."
+          }
+        ],
+        "exam": {
+          "general": "Resting quietly, no longer sweating."
+        },
+        "findings": [
+          "mydriasis",
+          "ecg-leads",
+          "iv-bag"
+        ]
+      }
+    },
+    {
+      "id": "q5-unopposed-alpha",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "beta-blockers",
+      "ask": "The resident asks why a beta-blocker was avoided. If he had been given intravenous propranolol, which of the following best explains how it could have worsened his coronary vasoconstriction?",
+      "options": [
+        {
+          "text": "Unopposed alpha-1 vasoconstriction",
+          "correct": true,
+          "why": "Cocaine raises norepinephrine and epinephrine, which act on both receptor types in coronary and other arteries. Alpha-1 receptors (stimulated mainly by norepinephrine) (Gq, IP3, more calcium) constrict the vessel, while beta-2 receptors (Gs, more cAMP; stimulated mainly by epinephrine) relax it. Propranolol blocks the beta-2 relaxation, so the alpha-1 constriction acts unopposed and blood pressure and coronary spasm can rise."
+        },
+        {
+          "text": "Blocked beta-1 receptors lower cardiac output",
+          "why": "True: beta-1 blockade slows the heart and weakens contraction, which lowers cardiac output and oxygen demand. That is why beta-blockers help in ordinary angina. It does not constrict the coronary arteries."
+        },
+        {
+          "text": "Propranolol blocks norepinephrine reuptake at nerve endings",
+          "why": "Reuptake blockade is how cocaine and tricyclic antidepressants act. Propranolol is a receptor antagonist and does not affect the transporter."
+        },
+        {
+          "text": "Beta blockade raises cAMP in vascular smooth muscle",
+          "why": "Beta-2 stimulation raises cAMP, which relaxes smooth muscle. Blocking beta-2 lowers cAMP. The effect is loss of relaxation, not an excess of cAMP."
+        },
+        {
+          "text": "Propranolol releases stored norepinephrine from nerve endings",
+          "why": "Releasing stored norepinephrine is how amphetamines and tyramine act. Propranolol has no such effect."
+        }
+      ],
+      "keyPoint": "Alpha-1 constricts vessels, beta-2 dilates them (skeletal muscle and coronary arteries). Blocking beta with catecholamines high leaves alpha-1 unopposed: the reason beta-blockers are avoided in acute cocaine (and pheochromocytoma before alpha blockade).",
+      "reveal": {
+        "time": "Next afternoon",
+        "at": "Day 2",
+        "text": [
+          "He was kept overnight on telemetry with IV fluids. A third troponin 3 hours later was 0.02 ng/mL and he had no further chest pain, so myocardial infarction was excluded. His CK peaked at 4,600 U/L overnight and is now falling; his creatinine is back to normal.",
+          "He slept most of the last 16 hours, ate both of his meal trays and asked for more. This afternoon he lies with the blanket pulled up, moving slowly and speaking quietly. He says he feels flat and heavy, that last night was full of vivid, ugly dreams, and that he keeps thinking about using again. Then he adds: 'This morning I thought it would be easier if I just didn't wake up.' He is oriented, follows the conversation without trouble and gives a clear account of the night before."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 68,
+          "bp": "122/76",
+          "rr": 14,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 106,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.9,
+              "glu": 94,
+              "ca": 9.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 3100
+            }
+          }
+        ],
+        "exam": {
+          "general": "Lying in bed, slowed, unshaven, hair uncombed.",
+          "heent": "Pupils 4 mm and reactive.",
+          "skin": "Dry and cool.",
+          "neuro": "No tremor. Reflexes normal.",
+          "mental": "Oriented to person, place and date. Attention intact (spells WORLD backward correctly). Mood 'empty'; affect constricted. No paranoia or hallucinations. Passive wish not to wake up this morning."
+        },
+        "findings": [
+          "flat-affect",
+          "unkempt",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-the-crash",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "substance-use-disorder",
+      "ask": "Which of the following best explains his current symptoms?",
+      "options": [
+        {
+          "text": "Major depressive disorder",
+          "why": "Major depression needs at least 2 weeks of symptoms that are not better explained by a substance. His low mood began the day after heavy cocaine use stopped. If it persists well beyond the expected course of withdrawal, he should be reassessed for depression."
+        },
+        {
+          "text": "Hypoactive delirium",
+          "why": "Delirium is a disturbance of attention and awareness that fluctuates. He is fully oriented, attends well and gives a coherent history; he is slowed and sad, not confused."
+        },
+        {
+          "text": "Stimulant (cocaine) withdrawal",
+          "correct": true,
+          "why": "Within hours to days after heavy stimulant use stops, the crash brings dysphoric mood with at least two of: fatigue, vivid unpleasant dreams, sleeping too much or too little, increased appetite, and slowing or agitation. Craving is common. It is not medically dangerous and needs no specific medicine, but the low mood can carry suicidal thoughts, so ask about them directly."
+        },
+        {
+          "text": "Lingering sedation from lorazepam",
+          "why": "His last lorazepam dose was more than 24 hours ago. Benzodiazepine sedation would not explain a ravenous appetite, nightmares, dysphoria and craving."
+        },
+        {
+          "text": "Cocaine-induced psychotic disorder",
+          "why": "His paranoia cleared within hours as the drug wore off, and he now has no delusions or hallucinations. His current problem is low mood and fatigue, not psychosis."
+        }
+      ],
+      "keyPoint": "Cocaine crash: dysphoria, fatigue, hypersomnia, hyperphagia, vivid dreams and craving. Not medically dangerous, but ask directly about suicidal thoughts.",
+      "reveal": {
+        "text": [
+          "With the consult attending, you ask him directly about the thought he mentioned. He says it crossed his mind once on waking and has not come back. He has no plan or intent, has never tried to hurt himself, does not own a firearm, and talks about his 6-year-old son and his job as reasons to get through this. The team judges his acute risk as low, builds a written safety plan with him and gives him the 988 crisis line.",
+          "He then describes the last 9 months: weekend use that has crept into weeknights, using more than he plans, two failed attempts to stop, strong cravings and two missed Monday shifts. With the withdrawal he is having now, he meets 5 of the 11 DSM-5 criteria: moderate stimulant use disorder (2-3 mild, 4-5 moderate, 6 or more severe). He wants help and agrees to an outpatient program. He mentions that most of his friends will still use at weekend gatherings."
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-harm-reduction",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-overdose",
+      "ask": "In addition to referral to an outpatient stimulant treatment program, which of the following is most appropriate to provide before discharge?",
+      "options": [
+        {
+          "text": "A prescription for oral naltrexone",
+          "why": "Naltrexone treats alcohol and opioid use disorder. It has no role in cocaine use disorder, and it is a daily maintenance drug, not an emergency rescue drug that friends can give during an overdose the way they can give naloxone."
+        },
+        {
+          "text": "A naloxone kit and fentanyl test strips",
+          "correct": true,
+          "why": "Fentanyl contaminates much of the illicit stimulant supply, and many overdose deaths involving cocaine also involve fentanyl. Someone who uses cocaine, even without using opioids on purpose, should carry naloxone (available over the counter) and have friends who know how to give it, and can use test strips to check a drug for fentanyl. Harm reduction works alongside, not instead of, treatment."
+        },
+        {
+          "text": "A 1-week supply of oral lorazepam",
+          "why": "Cocaine withdrawal is not dangerous and does not need a benzodiazepine. A take-home supply adds a risk of misuse and, if opioids are present, of fatal breathing depression."
+        },
+        {
+          "text": "A prescription for propranolol for palpitations",
+          "harmful": true,
+          "why": "If he uses cocaine again with propranolol on board, beta blockade can leave alpha-1 vasoconstriction unopposed and worsen hypertension and coronary spasm."
+        },
+        {
+          "text": "A prescription for bupropion for cravings",
+          "why": "No medication is FDA-approved for cocaine use disorder. Bupropion, modafinil, topiramate and others have given inconsistent results. Contingency management has the strongest evidence, with cognitive behavioral therapy."
+        }
+      ],
+      "keyPoint": "Anyone who uses cocaine or other stimulants should get naloxone and fentanyl test strips. Treat stimulant use disorder with contingency management and CBT; no medication is FDA-approved.",
+      "reveal": {
+        "time": "Day 3",
+        "at": "Day 3",
+        "text": [
+          "His CK is 1,400 U/L and falling, he is eating and walking the hallway, and he goes home on day 3. Before discharge the nurse shows him and his partner how to give nasal naloxone, and he takes home fentanyl test strips.",
+          "His outpatient program uses contingency management (small rewards for each urine sample free of stimulants, the approach with the strongest evidence) together with cognitive behavioral therapy. Urine is tested twice a week, because the cocaine metabolite benzoylecgonine is detectable for only about 2-4 days after use. He has a primary care visit in 1 week, his safety plan and the 988 number in his phone (a repeat suicide screen on the morning of discharge was negative), and a note for his foreman."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "124/78",
+          "rr": 14
+        },
+        "labs": [
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 1400
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Ferraro to Dr. Hale: stimulant toxicity with hyperthermia treated with lorazepam and cooling, cocaine chest pain managed without a beta-blocker and ruled out for infarction, then the crash with a passive death wish, a low-risk assessment and a harm-reduction discharge.",
+    "questions": [
+      {
+        "id": "p1-levamisole",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "drug-induced-neutropenia",
+        "lead": "Cocaine can harm the blood and skin in other ways.",
+        "ask": "A 44-year-old woman who snorts cocaine several times a week has 4 days of fever and sore throat. Both ears and cheeks have painful, dark purple patches in a net-like pattern with dusky centers. Absolute neutrophil count is 180/uL, platelets 210,000/uL, and p-ANCA is positive. Which of the following best explains both findings?",
+        "options": [
+          {
+            "text": "Granulomatosis with polyangiitis",
+            "why": "This vasculitis usually has c-ANCA (PR3) with sinus, lung and kidney disease, and it does not wipe out neutrophils. Long-term cocaine use can itself destroy the nasal septum and palate and mimic it, which is a separate problem."
+          },
+          {
+            "text": "Levamisole added to the cocaine",
+            "correct": true,
+            "why": "Levamisole, a veterinary deworming drug, is a common cocaine adulterant. It causes agranulocytosis and a vasculopathy with retiform (net-like) purpura that favors the ears and cheeks, often with positive ANCA. Treatment is stopping cocaine, treating infection as febrile neutropenia, and wound care; counts usually recover within weeks."
+          },
+          {
+            "text": "Meningococcemia",
+            "why": "Meningococcal sepsis brings rapidly spreading petechiae and purpura with shock, usually with a high or normal white count. It does not cause isolated agranulocytosis or ANCA positivity in a patient who is otherwise stable for days."
+          },
+          {
+            "text": "IgA vasculitis",
+            "why": "IgA vasculitis mostly affects children and gives palpable purpura on the legs and buttocks with joint pain, abdominal pain and blood in the urine. Neutrophil counts are normal."
+          },
+          {
+            "text": "Thrombotic thrombocytopenic purpura",
+            "why": "TTP causes very low platelets and hemolysis with schistocytes, sometimes with fever, confusion and kidney injury. Her platelets are normal, and TTP does not cause agranulocytosis."
+          }
+        ],
+        "keyPoint": "Cocaine user with agranulocytosis and net-like purpura of the ears and cheeks (often ANCA-positive): levamisole adulteration."
+      },
+      {
+        "id": "p2-mesolimbic",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "dopamine-reward-pathways",
+        "lead": "He described strong cravings. Where do they come from?",
+        "ask": "The reinforcing effect of cocaine, which drives repeated use, comes mainly from increased dopamine in which of the following pathways?",
+        "options": [
+          {
+            "text": "Substantia nigra to the dorsal striatum",
+            "why": "The nigrostriatal pathway controls movement. Its loss causes Parkinson disease, and blocking it with antipsychotics causes extrapyramidal symptoms."
+          },
+          {
+            "text": "Hypothalamus to the anterior pituitary",
+            "why": "The tuberoinfundibular pathway carries dopamine that inhibits prolactin release. Blocking it raises prolactin; it plays no part in reward."
+          },
+          {
+            "text": "Locus coeruleus to the cortex",
+            "why": "The locus coeruleus is the main norepinephrine nucleus. Its overactivity drives many symptoms of opioid withdrawal, but it is not a dopamine reward pathway."
+          },
+          {
+            "text": "Ventral tegmental area to the nucleus accumbens",
+            "correct": true,
+            "why": "The mesolimbic pathway runs from the ventral tegmental area to the nucleus accumbens. Nearly every drug of abuse raises dopamine here; cocaine does it by blocking the dopamine transporter, so dopamine stays in the synapse. This teaches the brain to seek the drug again and underlies craving. Overactivity of this pathway is also linked to the positive symptoms of schizophrenia."
+          },
+          {
+            "text": "Raphe nuclei to the cortex",
+            "why": "The raphe nuclei are the main source of serotonin. Cocaine also blocks serotonin reuptake, but the reinforcing effect is driven by dopamine."
+          }
+        ],
+        "keyPoint": "Reward and craving = mesolimbic dopamine (ventral tegmental area to nucleus accumbens). Cocaine blocks the dopamine transporter there."
+      },
+      {
+        "id": "p3-heat-stroke",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "heat-stroke",
+        "lead": "Last one. You cooled him for a drug-induced fever. Here the heat comes from the weather and exercise.",
+        "ask": "A 17-year-old football player collapses during an afternoon practice on a hot, humid day. He is confused and combative. Rectal temperature is 41.2 C, pulse 138/min and blood pressure 104/62 mm Hg. His skin is hot and wet with sweat. He takes no medicines or supplements. A cold-water tub is on the sideline. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Immerse him in the cold-water tub on site",
+            "correct": true,
+            "why": "Core temperature over 40 C with confusion after exertion is exertional heat stroke. Damage depends on how long the body stays that hot, so cool first and transport second: whole-body cold-water immersion is the fastest method. Monitor rectal temperature and remove him at about 38.5-39 C to avoid overshooting, then transport."
+          },
+          {
+            "text": "Ice packs to the groin and armpits only",
+            "why": "Ice packs over the large vessels help, but on their own they cool far more slowly than immersion. They are a backup when no tub is available, not the first choice when one is on the sideline."
+          },
+          {
+            "text": "Start an IV and give 2 L of cold saline",
+            "why": "Cold IV fluid removes little heat compared with immersion, and placing the line delays cooling. IV fluids can follow once he is cooling, guided by his sodium and volume status."
+          },
+          {
+            "text": "Transport by ambulance, then begin cooling",
+            "why": "Every minute above 40 C adds organ damage. When immersion is available on site, cooling comes first; delaying it for transport worsens outcomes."
+          },
+          {
+            "text": "Place cool, damp towels on his forehead",
+            "why": "Cooling the head alone removes far too little heat. If immersion is impossible, rotate ice-water towels over the whole body with fanning, but immersion is preferred."
+          }
+        ],
+        "keyPoint": "Exertional heat stroke (core over 40 C with brain dysfunction): whole-body cold-water immersion on site, cool first and transport second. Ice packs alone or cold IV fluids are too slow."
+      }
+    ]
+  }
+}
