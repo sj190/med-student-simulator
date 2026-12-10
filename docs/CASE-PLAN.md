@@ -125,7 +125,7 @@ Hair styles: short, long, bun, buzz.
 | ob-prolactin-01 | hyperprolactinemia, functional-hypothalamic-amenorrhea, secondary-amenorrhea | Missed periods and milky nipple discharge; pregnancy test, TSH, prolactin; cabergoline | Ms. Elena Popescu, 31 F, #ffdbac, long #2b1a10 | reviewed |
 | ob-twins-01 | twin-gestation, twin-twin-transfusion-syndrome, polyhydramnios | Monochorionic twins at 20 weeks; fluid and growth mismatch; laser referral | Mrs. Halima Abdi, 30 F, #5c3a21, bun #141414 | reviewed |
 | ob-thyroid-preg-01 | hyperthyroidism-in-pregnancy, fetal-goiter | Graves disease in early pregnancy; PTU then methimazole; fetal monitoring | Mrs. Soo-jin Yoon, 32 F, #f1c27d, long #141414 | reviewed |
-| ob-uterine-rupture-01 | uterine-rupture, amniotic-fluid-embolism | Labor after a prior cesarean; sudden fetal bradycardia and loss of station; emergency laparotomy | Mrs. Kimberly Vaughn, 36 F, #a8723f, long #2b1a10 | planned |
+| ob-uterine-rupture-01 | uterine-rupture, amniotic-fluid-embolism | Labor after a prior cesarean; sudden fetal bradycardia and loss of station; emergency laparotomy | Mrs. Kimberly Vaughn, 36 F, #a8723f, long #2b1a10 | reviewed |
 
 ## Psychiatry (psych)
 

@@ -1,0 +1,653 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ob-uterine-rupture-01",
+  "status": "draft",
+  "title": "Uterine rupture during a trial of labor after cesarean",
+  "rotation": "obgyn",
+  "guideline": "ACOG Practice Bulletin 205 (Vaginal birth after cesarean delivery, 2019) and ACOG Committee Opinion 831 (Medically indicated late-preterm and early-term deliveries, 2021); SMFM Clinical Guideline 9 (Amniotic fluid embolism, 2016); AHA scientific statement on cardiac arrest in pregnancy (2015, updated 2020 guidelines); WOMAN trial (tranexamic acid for postpartum hemorrhage)",
+  "topics": [
+    {
+      "topicId": "uterine-rupture",
+      "name": "Trial of labor after cesarean: candidates (one or two prior low-transverse incisions), contraindications (classical or T incision, prior rupture, extensive transfundal surgery), VBAC success 60-80%, rupture risk about 0.5-1% and what raises it",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-rupture",
+      "name": "Labor agents in a scarred uterus: oxytocin and balloon catheters are acceptable, misoprostol is contraindicated",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-rupture",
+      "name": "Signs of uterine rupture (prolonged deceleration or bradycardia first and most often, loss of station, sudden pain, contractions stop, bleeding, hematuria, maternal tachycardia and hypotension) and immediate laparotomy",
+      "level": "step2"
+    },
+    {
+      "topicId": "uterine-rupture",
+      "name": "After rupture: repair vs hysterectomy; no future labor, planned cesarean at 36 0/7 to 37 6/7 weeks",
+      "level": "step2"
+    },
+    {
+      "topicId": "placental-abruption",
+      "name": "Abruption, cord prolapse, amniotic fluid embolism and epidural hypotension as lookalikes of uterine rupture",
+      "level": "step2"
+    },
+    {
+      "topicId": "postpartum-hemorrhage",
+      "name": "Obstetric hemorrhage at surgery: massive transfusion, fibrinogen under 200 mg/dL predicts severe bleeding, uterine artery ligation",
+      "level": "step2"
+    },
+    {
+      "topicId": "ureter-anatomy",
+      "name": "Uterine artery (anterior division of the internal iliac) crosses over the ureter beside the cervix: 'water under the bridge'",
+      "level": "step1"
+    },
+    {
+      "topicId": "amniotic-fluid-embolism",
+      "name": "Amniotic fluid embolism and maternal cardiac arrest: left uterine displacement, resuscitative cesarean at the bedside within about 5 minutes, supportive care",
+      "level": "step2"
+    },
+    {
+      "topicId": "placenta-accreta",
+      "name": "Placenta accreta spectrum: missing decidua basalis over a scar; risk rises with previa plus the number of prior cesareans",
+      "level": "step1"
+    },
+    {
+      "topicId": "fetal-heart-rate-tracing",
+      "name": "Late decelerations: fetal hypoxemia sensed by chemoreceptors, reflex vagal slowing after the contraction peak",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mrs. Kimberly Vaughn",
+    "age": 36,
+    "sex": "F",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#a8723f",
+      "hair": {
+        "style": "long",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "The contractions are about four minutes apart now. I had a cesarean with my son, but I'd really like to try for a vaginal birth this time.",
+    "afterEncounter": "Thank you for staying with me through all of it. When my daughter is out of the NICU, I want you to meet her."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 36-year-old woman, gravida 2 para 1, at 39 weeks 4 days of gestation comes to labor and delivery with regular painful contractions that began 6 hours ago. Her membranes are intact and she has no vaginal bleeding. The baby is moving normally.",
+      "Her son was born by cesarean 17 months ago in another state because he was in breech position at term. She moved here last year for her job as a lighting technician at the city opera house. Her records from that hospital have been requested but have not arrived; she remembers only that the scar on her skin is low and horizontal. This pregnancy has been uncomplicated, with a fundal placenta on the 20-week ultrasound. She wants to try for a vaginal birth and hopes to have one more child after this one."
+    ],
+    "exam": {
+      "general": "Comfortable between contractions, breathing through them.",
+      "cardio": "Regular rate and rhythm.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Gravid, fundal height 38 cm. Healed low transverse skin scar above the pubic bone. Nontender between contractions.",
+      "obstetric": "Contractions every 4 minutes, lasting 50 seconds. Cervix 4 cm dilated, 70% effaced, station -1. Cephalic presentation confirmed by bedside ultrasound. Estimated fetal weight 3,400 g. Fetal heart rate tracing: baseline 135/min, moderate variability, accelerations, no decelerations (category I)."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 86,
+      "bp": "116/74",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 76
+    },
+    "labs": [
+      {
+        "title": "Complete blood count",
+        "values": {
+          "wbc": 10.4,
+          "hgb": 12.1,
+          "hct": 36.3,
+          "plt": 224
+        }
+      },
+      {
+        "title": "Type and screen",
+        "values": {
+          "abo-rh": "O positive",
+          "ab-screen": "Negative"
+        }
+      }
+    ],
+    "findings": [
+      "gravid-abdomen",
+      "fetal-monitor",
+      "iv-line"
+    ],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-scar-type",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "Before a trial of labor is offered, which of the following is the most important information to obtain?",
+      "options": [
+        {
+          "text": "Direction of the scar on her lower abdominal skin",
+          "why": "The skin incision does not tell you how the uterus was opened. A low transverse skin incision is used for almost every cesarean, including some done with a vertical or classical cut in the uterus."
+        },
+        {
+          "text": "Reason her first baby was delivered by cesarean",
+          "why": "The reason matters for her chance of success: a cesarean for breech, a reason that does not recur, predicts a higher chance of vaginal birth than one for arrest of labor. It does not tell you whether labor is safe for her uterus."
+        },
+        {
+          "text": "Type of uterine incision in the operative report",
+          "correct": true,
+          "why": "Safety depends on the scar in the uterus. One or two low transverse uterine incisions make her a candidate. A classical (vertical, into the thick upper uterus) or T-shaped incision, a prior rupture, or extensive surgery through the top of the uterus rule out labor, because the risk of rupture is much higher. When records truly cannot be found, a trial of labor is still reasonable unless there is good reason to suspect a classical incision (for example, a very preterm cesarean)."
+        },
+        {
+          "text": "Pelvic dimensions measured by X-ray pelvimetry",
+          "why": "Pelvimetry does not predict who will deliver vaginally and is not used to decide on a trial of labor. It says nothing about the strength of her uterine scar."
+        },
+        {
+          "text": "Lower uterine segment thickness on ultrasound",
+          "why": "A thin lower segment on ultrasound has been linked to rupture in studies, but no cut-off is reliable enough to decide who may labor. It is not part of routine evaluation."
+        }
+      ],
+      "keyPoint": "Trial of labor after cesarean depends on the uterine incision, not the skin incision: one or two low transverse scars qualify; a classical or T incision, prior rupture or extensive transfundal surgery do not.",
+      "reveal": {
+        "time": "5 hours later",
+        "at": "Hour 5",
+        "text": [
+          "Her records arrived by fax within the hour: a low transverse uterine incision closed in two layers, with an uncomplicated recovery. The attending reviewed her chances with a VBAC calculator (about 70% chance of vaginal birth) and explained that the risk of rupture with one low transverse scar is about 0.5-1%, higher, possibly two to three times, because her last delivery was less than 18 months ago. The hospital has an obstetrician, an anesthesiologist and an operating room available around the clock. She chose a trial of labor.",
+          "She received an epidural at 5 cm and a urinary catheter was placed. Her membranes ruptured on their own at 6 cm with clear fluid, and an intrauterine pressure catheter was inserted. For the last 2.5 hours her cervix has stayed at 6 cm, station 0."
+        ],
+        "vitals": {
+          "hr": 82,
+          "bp": "112/68"
+        },
+        "exam": {
+          "general": "Comfortable with the epidural.",
+          "obstetric": "Contractions every 5-6 minutes, about 110 Montevideo units by the pressure catheter. Cervix 6 cm, 90% effaced, station 0. Fetal heart rate tracing category I: baseline 140/min, moderate variability, accelerations."
+        },
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor",
+          "iv-bag",
+          "foley-catheter"
+        ]
+      }
+    },
+    {
+      "id": "q2-augmentation",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous oxytocin infusion, increased gradually",
+          "correct": true,
+          "why": "Her contractions are too weak (under 200 Montevideo units) and her labor has slowed, so augmentation is reasonable. Oxytocin may be used for a trial of labor: it raises the rupture risk somewhat, so it is started low, increased slowly, and the tracing and contractions are watched closely. Avoid tachysystole (more than 5 contractions in 10 minutes)."
+        },
+        {
+          "text": "Misoprostol 25 mcg placed in the posterior vaginal fornix",
+          "harmful": true,
+          "why": "Misoprostol, a prostaglandin E1 analog, is contraindicated in the third trimester after a prior cesarean or major uterine surgery because it raises the risk of uterine rupture sharply. It is also a ripening drug, and her cervix is already 6 cm."
+        },
+        {
+          "text": "Repeat cesarean now, because oxytocin is unsafe after a cesarean",
+          "why": "Oxytocin is not contraindicated in a trial of labor after one low transverse cesarean. It raises the rupture risk modestly, so it is used at low doses with continuous fetal monitoring and close watch on contractions. Slow labor with weak contractions is not a reason for cesarean before augmentation has been tried."
+        },
+        {
+          "text": "Repeat cesarean delivery for arrest of labor",
+          "why": "Arrest in the active phase needs 6 cm or more with ruptured membranes and no change for 4 hours with adequate contractions, or 6 hours with inadequate contractions despite oxytocin. She has had 2.5 hours with weak contractions and no oxytocin yet."
+        },
+        {
+          "text": "Intravenous terbutaline infusion",
+          "why": "Terbutaline is a beta-2 agonist that relaxes the uterus. It is used for tachysystole or to buy time before an urgent delivery. It would slow her labor further."
+        }
+      ],
+      "keyPoint": "Trial of labor after cesarean: oxytocin augmentation and balloon ripening are acceptable; misoprostol is contraindicated in a scarred uterus.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 8",
+        "text": [
+          "Oxytocin was started at 2 milliunits/min and increased to 8 milliunits/min. Contractions came every 2-3 minutes (about 220 Montevideo units) and her cervix reached 8 cm with the head at station +1. Over the last 20 minutes the tracing showed occasional mild variable decelerations.",
+          "Then she cried out with a sudden, constant, tearing pain low in her abdomen that the epidural does not block, and said her right shoulder hurts. Within a minute the fetal heart rate fell from 140/min to 70/min and has stayed there for 6 minutes. The nurse stopped the oxytocin, turned her onto her left side and gave a fluid bolus; the heart rate has not recovered."
+        ],
+        "vitals": {
+          "hr": 124,
+          "bp": "94/56",
+          "rr": 22
+        },
+        "exam": {
+          "general": "Pale, sweaty, anxious.",
+          "abdomen": "Tender above the pubic bone and on the left. Fetal parts feel unusually easy to outline under the abdominal wall.",
+          "obstetric": "The pressure catheter, which showed strong contractions minutes ago, now shows a low, flat line with no contractions. The fetal head, which was at +1, is now at -3 and moves away from the examining finger. A small amount of bright red blood comes from the vagina. Fetal heart rate 70/min for 6 minutes (prolonged deceleration).",
+          "gu": "The urine in the catheter bag, clear an hour ago, has turned pink."
+        },
+        "findings": [
+          "gravid-abdomen",
+          "fetal-monitor",
+          "iv-bag",
+          "foley-catheter",
+          "pallor",
+          "diaphoresis"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Placental abruption",
+          "why": "Abruption causes pain and fetal distress too, but the uterus becomes firm and irritable, with frequent small contractions and a rising resting tone on the pressure catheter. Contractions do not stop and the head does not move back up."
+        },
+        {
+          "text": "Uterine rupture",
+          "correct": true,
+          "why": "A sudden prolonged deceleration or bradycardia is the most common and often the first sign. Around it she has the rest of the picture: a scarred uterus under oxytocin, sudden pain breaking through the epidural, contractions that stop, the head losing station as the fetus leaves the uterus, fetal parts easy to feel through the abdominal wall, vaginal bleeding, blood in the urine, and maternal tachycardia with falling blood pressure from bleeding into the abdomen. Shoulder pain comes from blood irritating the diaphragm."
+        },
+        {
+          "text": "Umbilical cord prolapse",
+          "why": "Cord prolapse causes sudden fetal bradycardia, often right after membranes rupture, and the cord can be felt in the vagina. It does not cause maternal pain, bleeding, hypotension or loss of station."
+        },
+        {
+          "text": "Amniotic fluid embolism",
+          "why": "Amniotic fluid embolism starts with sudden shortness of breath, low oxygen saturation and collapse, sometimes with seizures, then bleeding from DIC. Her oxygen saturation is normal and her problem is localized pain with signs of the fetus leaving the uterus."
+        },
+        {
+          "text": "Hypotension from the epidural block",
+          "why": "Sympathetic block after an epidural dose can lower blood pressure and slow the fetal heart rate, but it is painless, responds to fluids and a vasopressor, and does not stop contractions or move the head back up."
+        }
+      ],
+      "keyPoint": "Uterine rupture: the most common sign is a sudden fetal heart rate abnormality (prolonged deceleration or bradycardia); look also for loss of station, new pain, contractions that stop, bleeding, hematuria and maternal shock.",
+      "reveal": {
+        "text": [
+          "The attending agrees. An emergency is called and the massive transfusion protocol is started."
+        ],
+        "vitals": {
+          "hr": 128,
+          "bp": "88/52"
+        }
+      }
+    },
+    {
+      "id": "q4-laparotomy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous terbutaline and continued fetal monitoring",
+          "harmful": true,
+          "why": "Terbutaline treats a bradycardia caused by too many contractions. Her contractions have stopped. Waiting lets both mother and fetus keep bleeding and losing oxygen."
+        },
+        {
+          "text": "Forceps-assisted vaginal delivery",
+          "harmful": true,
+          "why": "Forceps need a fully dilated cervix and an engaged head at station +2 or lower. She is 8 cm and the head has risen to -3. Pulling would fail, waste minutes and could extend the tear."
+        },
+        {
+          "text": "Bedside ultrasound to locate the fetus and placenta",
+          "why": "Uterine rupture is a clinical diagnosis. Imaging adds nothing that changes management and delays delivery while the fetus has no oxygen supply."
+        },
+        {
+          "text": "Immediate laparotomy and cesarean delivery",
+          "correct": true,
+          "why": "Suspected rupture means delivering through the abdomen at once. Fetal outcome worsens with every minute after the bradycardia begins, and the mother needs the bleeding controlled. The team aims for delivery within minutes, with general anesthesia if the epidural cannot be made ready immediately, and blood products running."
+        },
+        {
+          "text": "Fluid bolus and phenylephrine, then reassess in 10 minutes",
+          "harmful": true,
+          "why": "This is the treatment for hypotension from an epidural. Her low blood pressure comes from bleeding, and 10 more minutes of bradycardia can mean brain injury or death for the fetus."
+        }
+      ],
+      "keyPoint": "Suspected uterine rupture: immediate laparotomy and delivery with blood ready. Do not wait for imaging or try an operative vaginal delivery.",
+      "reveal": {
+        "time": "14 minutes after the bradycardia began",
+        "at": "OR",
+        "text": [
+          "Under general anesthesia, the abdomen is opened and found full of blood. A girl weighing 3,350 g is lying partly outside the uterus and is delivered within 2 minutes. Her Apgar scores are 2 at 1 minute and 5 at 5 minutes; the umbilical artery pH is 6.97. The neonatal team takes her to the NICU to be evaluated for therapeutic cooling.",
+          "The old scar has torn open along its full length and the tear extends to the left into the broad ligament, where the uterine vessels are bleeding briskly. About 2,400 mL of blood has been lost so far. Two units of red cells have been given; more blood, plasma and platelets are on the way."
+        ],
+        "vitals": {
+          "hr": 134,
+          "bp": "82/48",
+          "rr": 14,
+          "spo2": 100,
+          "o2": "Ventilator, FiO2 100%"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 14.2,
+              "hgb": 7.6,
+              "hct": 22.8,
+              "plt": 131
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 14.8,
+              "inr": 1.3,
+              "ptt": 36,
+              "fibrinogen": 168
+            }
+          }
+        ],
+        "exam": {
+          "general": "Intubated under general anesthesia.",
+          "abdomen": "Open laparotomy. Large hemoperitoneum. Rupture along the low transverse scar, extending into the left broad ligament."
+        },
+        "findings": [
+          "endotracheal-tube",
+          "iv-bag",
+          "foley-catheter",
+          "pallor"
+        ]
+      }
+    },
+    {
+      "id": "q5-ureter",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "ureter-anatomy",
+      "ask": "To control the bleeding, the surgeon places a suture around the left uterine artery and vein at the lower uterine segment, about 2 cm from the cervix. Which of the following structures is most at risk of being caught in this suture?",
+      "options": [
+        {
+          "text": "Obturator nerve",
+          "why": "The obturator nerve runs along the side wall of the pelvis to the obturator canal. It is at risk in lymph node dissection along the pelvic side wall, not next to the cervix."
+        },
+        {
+          "text": "External iliac vein",
+          "why": "The external iliac vessels lie along the pelvic brim and side wall, well lateral to the uterus. A suture placed beside the lower uterine segment does not reach them."
+        },
+        {
+          "text": "Ovarian artery in the infundibulopelvic ligament",
+          "why": "The ovarian artery comes from the aorta and reaches the ovary through the infundibulopelvic ligament, high in the pelvis. The ureter is close to it at the pelvic brim, which matters when that ligament is clamped, not when the uterine artery is."
+        },
+        {
+          "text": "Inferior epigastric artery",
+          "why": "The inferior epigastric artery runs in the abdominal wall behind the rectus muscles. It can be injured by a wide transverse skin incision or a laparoscopic port, not by a suture deep in the pelvis."
+        },
+        {
+          "text": "Ureter",
+          "correct": true,
+          "why": "The uterine artery comes off the anterior division of the internal iliac artery and runs medially at the base of the broad ligament. About 1.5-2 cm beside the cervix it crosses over the ureter ('water under the bridge'). A suture or clamp placed too low or too far out can tie or kink the ureter, so surgeons identify it first. A tied ureter can show up days later as flank pain, fever, hydronephrosis or urine leaking from the vagina."
+        }
+      ],
+      "keyPoint": "The uterine artery (from the internal iliac) crosses over the ureter about 2 cm lateral to the cervix: water (ureter) under the bridge (uterine artery). The ureter is also near the ovarian vessels at the pelvic brim.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "OR +1 h",
+        "text": [
+          "Both ureters were seen moving urine below the ligatures. With the uterine arteries tied on both sides, the bleeding slowed to a slight ooze. Because her fibrinogen had been under 200 mg/dL, a strong predictor of severe hemorrhage, cryoprecipitate was given along with red cells, plasma and platelets in a balanced ratio, and tranexamic acid 1 g IV was given (it works best within 3 hours of birth and can be repeated once if bleeding continues).",
+          "The edges of the tear look healthy. It does not extend into the cervix or the vagina. The bladder wall is bruised where it lay against the tear, but it does not leak when filled through the catheter. Total blood loss is about 3,000 mL, and she has received 6 units of red cells, 6 units of plasma, 1 unit of platelets and 10 units of cryoprecipitate."
+        ],
+        "vitals": {
+          "hr": 104,
+          "bp": "108/66"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 13.6,
+              "hgb": 9.1,
+              "hct": 27.2,
+              "plt": 118
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "pt": 12.9,
+              "inr": 1.1,
+              "ptt": 31,
+              "fibrinogen": 254
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6-repair",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "She has said she hopes to have another child. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Close the uterine defect in two layers",
+          "correct": true,
+          "why": "The bleeding is controlled, her blood pressure and clotting have recovered, and the tear has healthy edges that do not reach the cervix. Repairing the uterus is safe here and keeps her able to carry another pregnancy. Hysterectomy is chosen when bleeding cannot be controlled, the tear is too complex to repair, or the tissue is not viable."
+        },
+        {
+          "text": "Supracervical hysterectomy",
+          "why": "Hysterectomy is the right step when bleeding continues despite ligation and blood products, or when the tear cannot be repaired. Neither applies now, and it would end her fertility without need."
+        },
+        {
+          "text": "B-Lynch compression suture",
+          "why": "A B-Lynch suture squeezes a soft, atonic uterus. Her bleeding came from a tear and torn vessels, which need ligation and repair, not compression."
+        },
+        {
+          "text": "Bilateral internal iliac artery ligation",
+          "why": "Internal iliac ligation is a back-up when bleeding continues after uterine artery ligation. It is technically harder, risks injury to the iliac veins and ureter, and is not needed now that the bleeding is controlled."
+        },
+        {
+          "text": "Close the abdomen and arrange uterine artery embolization",
+          "why": "Embolization is useful for ongoing bleeding in a stable patient after a vaginal birth or when surgery is not underway. Here the abdomen is open, the bleeding is controlled, and the tear itself still needs to be closed."
+        }
+      ],
+      "keyPoint": "After a uterine rupture, repair the uterus when bleeding is controlled and the tear is repairable, especially if she wants more children; hysterectomy is for uncontrollable bleeding or a tear that cannot be repaired.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 1",
+        "text": [
+          "The tear was closed in two layers. She was extubated in the operating room and watched overnight in the obstetric high-dependency unit. She needed no more blood. Her urine cleared within 12 hours and the catheter is out this morning.",
+          "In the NICU, her daughter had signs of moderate encephalopathy and started whole-body cooling within 6 hours of birth. Mrs. Vaughn has visited her in a wheelchair."
+        ],
+        "vitals": {
+          "temp": 37.2,
+          "hr": 92,
+          "bp": "114/70",
+          "rr": 16,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 12.8,
+              "hgb": 8.8,
+              "hct": 26.4,
+              "plt": 142
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4.0,
+              "cl": 105,
+              "hco3": 24,
+              "bun": 11,
+              "cr": 0.7,
+              "glu": 104,
+              "ca": 8.6
+            }
+          }
+        ],
+        "exam": {
+          "general": "Tired but comfortable, talking easily.",
+          "abdomen": "Dressing clean and dry. Appropriately tender around the incision. Uterus firm below the umbilicus.",
+          "obstetric": "Light lochia."
+        },
+        "findings": [
+          "abdominal-dressing",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q7-next-pregnancy",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "uterine-rupture",
+      "ask": "She asks how a future pregnancy would be delivered. Which of the following is the most appropriate recommendation?",
+      "options": [
+        {
+          "text": "Trial of labor if the next birth is at least 18 months away",
+          "harmful": true,
+          "why": "A longer interval lowers rupture risk after an intact low transverse scar, but a prior rupture rules out any future labor, however long she waits."
+        },
+        {
+          "text": "Planned cesarean delivery at 39 weeks of gestation",
+          "why": "39 weeks is the usual timing for a repeat cesarean after an intact low transverse scar. After a rupture, waiting that long risks labor starting on its own on a weakened uterus."
+        },
+        {
+          "text": "Planned cesarean delivery at 36 to 37 weeks",
+          "correct": true,
+          "why": "After a uterine rupture, the chance of rupturing again in labor is high, so she should never labor again. Cesarean is planned at 36 0/7 to 37 6/7 weeks, before labor is likely to start, the same window used after a classical cesarean. (After a myomectomy that entered the cavity, the window is 37 to 38 weeks.)"
+        },
+        {
+          "text": "Induction of labor with oxytocin at 37 weeks",
+          "harmful": true,
+          "why": "Any labor, induced or spontaneous, is contraindicated after a uterine rupture. Oxytocin would add to the risk."
+        },
+        {
+          "text": "Planned cesarean at 32 to 34 weeks after antenatal steroids",
+          "why": "Delivery this early adds the risks of prematurity without a clear benefit for a woman with a repaired rupture and no other problem. It is reserved for specific complications."
+        }
+      ],
+      "keyPoint": "After a uterine rupture (or a classical cesarean): no labor in any future pregnancy; planned cesarean at 36 0/7 to 37 6/7 weeks.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Day 4",
+        "text": [
+          "She is walking, eating and passing urine normally, and her incision is healing. She goes home on oral iron. Her plan for a future pregnancy is written in her chart: early prenatal care, no labor, and a cesarean at 36-37 weeks. She was advised to wait at least 18 months before conceiving again and plans a hormonal IUD at her postpartum visit.",
+          "Her daughter finished 72 hours of cooling, is breastfeeding, and will be followed in the neonatal development clinic."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 80,
+          "bp": "116/72",
+          "rr": 14
+        },
+        "findings": [
+          "abdominal-dressing"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Vaughn to Dr. Hale: a trial of labor after one low transverse cesarean, oxytocin augmentation, a sudden prolonged deceleration with loss of station, emergency laparotomy, uterine artery ligation with massive transfusion, and repair of the uterus.",
+    "questions": [
+      {
+        "id": "p1-maternal-arrest",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "amniotic-fluid-embolism",
+        "lead": "You named amniotic fluid embolism in your differential. Here is what it can look like.",
+        "ask": "A 31-year-old woman at 40 weeks is pushing in the second stage, with the head at 0 station, when she says she cannot breathe, turns blue, has a brief generalized seizure and loses her pulse. CPR is started with the uterus pushed manually to her left, and a defibrillator is attached. After 4 minutes she still has no pulse. Her fundus is well above the umbilicus. Which of the following is the most appropriate next step in management?",
+        "options": [
+          {
+            "text": "Move her to the operating room for cesarean delivery",
+            "why": "Moving her interrupts good CPR and costs minutes. The delivery is done where she is, with a scalpel and minimal preparation."
+          },
+          {
+            "text": "Intravenous atropine, ondansetron and ketorolac",
+            "why": "This combination has been reported in a few cases of amniotic fluid embolism, but the evidence is weak. It does not replace standard resuscitation or delivery, which is the step that improves her chance of return of circulation."
+          },
+          {
+            "text": "Intravenous heparin for a presumed pulmonary embolism",
+            "harmful": true,
+            "why": "Sudden collapse with seizure during pushing points to amniotic fluid embolism, which is followed by DIC; anticoagulation would worsen bleeding. Whatever the cause, emptying the uterus comes first."
+          },
+          {
+            "text": "Cesarean delivery right where she is, during CPR",
+            "correct": true,
+            "why": "In a pregnant woman with a uterus at or above the umbilicus (about 20 weeks or more), the uterus compresses the vena cava and aorta and makes CPR ineffective. If there is no return of circulation after 4 minutes, a resuscitative (perimortem) cesarean is done at the bedside, aiming for delivery by 5 minutes. It helps the mother's circulation and gives the baby the best chance. Care for amniotic fluid embolism is otherwise supportive: oxygenation, support for the right heart, and early aggressive treatment of DIC with blood products."
+          },
+          {
+            "text": "Pause compressions for a bedside echocardiogram",
+            "why": "Pauses in compressions lower the chance of survival. An echocardiogram can help later to guide support of the failing right heart, but it should not interrupt CPR or delay delivery."
+          }
+        ],
+        "keyPoint": "Maternal cardiac arrest with the fundus at or above the umbilicus: CPR with left uterine displacement and, if no return of circulation by 4 minutes, a bedside resuscitative cesarean aiming for delivery by 5 minutes. Amniotic fluid embolism treatment is supportive."
+      },
+      {
+        "id": "p2-accreta",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "placenta-accreta",
+        "lead": "She has now had two cesarean deliveries, one with a repaired rupture. Think about where her next placenta might implant.",
+        "ask": "In her next pregnancy, an ultrasound shows a placenta lying low over her scar, with loss of the clear zone between the placenta and the uterine wall. Which of the following best explains the condition this suggests?",
+        "options": [
+          {
+            "text": "Failure of trophoblast to remodel the spiral arteries",
+            "why": "Shallow remodeling of the spiral arteries leaves the placenta underperfused and is the root of preeclampsia and growth restriction. It does not make the placenta grow into the uterine wall."
+          },
+          {
+            "text": "Missing decidua basalis where the placenta implants",
+            "correct": true,
+            "why": "Normally the decidua basalis separates the villi from the myometrium and gives a plane where the placenta peels off after birth. Over a scar, that layer is thin or absent, so villi attach to (accreta), invade (increta) or go through (percreta) the uterine wall. The risk rises with a placenta previa plus each prior cesarean. The placenta does not separate at delivery, which can cause massive bleeding; planned cesarean hysterectomy at 34-35 weeks is usual."
+          },
+          {
+            "text": "Low implantation with a normal attachment to the wall",
+            "why": "That is placenta previa alone: painless bleeding in the third trimester, but the placenta separates normally after delivery. The lost clear zone suggests abnormal attachment as well."
+          },
+          {
+            "text": "Fetal vessels running unprotected through the membranes",
+            "why": "That is vasa previa, where fetal vessels lie over the cervix and can tear when the membranes rupture. It is a problem of the cord insertion, not of placental attachment."
+          },
+          {
+            "text": "Early separation of the placenta from the uterine wall",
+            "why": "That is placental abruption, the opposite problem: the placenta comes off too early, before delivery, with pain and bleeding."
+          }
+        ],
+        "keyPoint": "Placenta accreta spectrum: villi attach to or invade the myometrium because the decidua basalis is deficient, usually over a cesarean scar. Biggest risk factor: placenta previa with one or more prior cesareans."
+      },
+      {
+        "id": "p3-late-decelerations",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "fetal-heart-rate-tracing",
+        "lead": "Last one, on fetal heart rate physiology.",
+        "ask": "If her tracing had instead shown repeated gradual decelerations whose lowest point came after the peak of each contraction and that recovered only after it ended, which of the following would best explain them?",
+        "options": [
+          {
+            "text": "Pressure on the fetal head during the contraction",
+            "why": "Head compression causes early decelerations, which mirror the contraction and reach their lowest point at its peak. They are benign."
+          },
+          {
+            "text": "Compression of the umbilical cord",
+            "why": "Cord compression causes variable decelerations: abrupt drops that vary in timing and shape, triggered by a sudden rise in fetal blood pressure sensed by baroreceptors."
+          },
+          {
+            "text": "Fetal sympathetic response to maternal fever",
+            "why": "Maternal fever or infection raises the fetal baseline (fetal tachycardia). It does not cause decelerations timed to contractions."
+          },
+          {
+            "text": "Fetal sleep cycle",
+            "why": "Fetal sleep lowers variability for up to about 40 minutes. It does not produce decelerations."
+          },
+          {
+            "text": "Fetal hypoxemia from reduced uteroplacental blood flow",
+            "correct": true,
+            "why": "Each contraction briefly cuts blood flow to the placenta. If the reserve is poor, fetal oxygen falls; chemoreceptors trigger vasoconstriction and a rise in fetal blood pressure, and the baroreceptor reflex then slows the heart through the vagus. Because the oxygen takes time to fall, the deceleration lags behind the contraction. With severe or prolonged hypoxemia, direct depression of the heart muscle adds to it. Recurrent late decelerations call for intrauterine resuscitation and, if they persist, delivery."
+          }
+        ],
+        "keyPoint": "Late decelerations = uteroplacental insufficiency: fetal hypoxemia sensed by chemoreceptors, then a vagal reflex, so the low point comes after the contraction peak. Early = head compression; variable = cord compression."
+      }
+    ]
+  }
+}
