@@ -285,7 +285,7 @@ function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
     rect(19, 38, 5, 3, '#4ade80');
   }
   if (f.has('fetal-monitor')) paintFetalMonitorCart(p);
-  if (f.has('foley-catheter')) paintUrineBag(p);
+  if (f.has('foley-catheter') || f.has('suprapubic-catheter')) paintUrineBag(p);
   if (f.has('chest-tube')) paintChestDrain(p);
   if (f.has('nephrostomy-tube')) paintNephrostomyBag(p);
   if (f.has('nephrostomy-tube-right')) paintNephrostomyBagRight(p);
@@ -380,6 +380,20 @@ function paintLower(p: Painter, a: Appearance, f: ReadonlySet<string>): void {
   rect(45, 63, 2, 8, GOWN_DARK); // fold between the knees
   rect(32, 69, 28, 1, GOWN_DARK);
   for (let x = 34; x < 59; x += 5) px(x, 65, GOWN_DOT);
+  if (f.has('pelvic-binder')) {
+    // pelvic binder: a wide dark strap wrapped around the hips over the gown, with a buckle at the front
+    rect(31, 63, 30, 5, '#3c4650');
+    rect(31, 63, 30, 1, '#59636d');
+    rect(31, 67, 30, 1, '#2a3138');
+    rect(43, 63, 5, 5, '#b8bec4');
+    rect(44, 64, 3, 3, '#3c4650');
+  }
+  if (f.has('suprapubic-catheter')) {
+    // suprapubic catheter: a small dressing low on the belly, the tube running to the bag on the bed frame
+    rect(44, 63, 4, 3, WHITE);
+    rect(44, 65, 4, 1, GAUZE_SHADE);
+    p.line([[47, 64], [53, 65], [59, 68], [62, 71], [66, 72]], URINE_TUBE);
+  }
   // shins
   const legs = [swollen[0] ? 34 : 36, swollen[1] ? 48 : 49].map((x, i) => ({ x, w: swollen[i] ? 10 : 7, edema: swollen[i] }));
   for (const { x, w, edema } of legs) {
@@ -617,6 +631,16 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   }
   rect(31, 62, 30, 1, GOWN_DARK);
   if (f.has('gravid-abdomen')) paintGravidBelly(p);
+  if (f.has('flank-mass-right')) {
+    // a firm bulge under the gown on the patient's right side of the belly (viewer's left)
+    const lit = blend(GOWN, '#ffffff', 0.3);
+    rect(32, 49, 7, 9, GOWN);
+    rect(31, 51, 1, 5, GOWN_DARK);
+    rect(32, 49, 7, 1, GOWN_DARK);
+    rect(32, 58, 7, 1, GOWN_DARK);
+    rect(33, 50, 3, 3, lit);
+    rect(39, 51, 1, 5, GOWN_DARK);
+  }
   for (let y = 40; y < 60; y += 5) for (let x = 34 + ((y / 5) % 2) * 2; x < 59; x += 5) px(x, y, GOWN_DOT);
   // neckline
   rect(42, 34, 8, 2, t.skinShade);
@@ -762,6 +786,14 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
     px(41, 30, t.skin);
     px(45, 34, t.skin);
   }
+  if (f.has('port-right')) {
+    // implanted port below the right collarbone, accessed: a clear dressing over the needle, one line running up and over the shoulder
+    rect(37, 37, 5, 4, '#eef4f6');
+    rect(37, 37, 5, 1, '#d4dde2');
+    rect(38, 38, 3, 2, '#c9d3da');
+    px(39, 38, '#7f8c96');
+    p.line([[38, 37], [36, 35], [35, 33]], '#f2f2f2');
+  }
   if (f.has('central-line-right')) {
     // central venous catheter in the right side of the neck: clear dressing, a single line, then three thin limbs with caps on the upper chest
     rect(42, 31, 3, 3, '#eef4f6');
@@ -797,7 +829,21 @@ function paintUpper(p: Painter, a: Appearance, look: BodyLook): void {
   head.rect(40, 13, 4, 2, t.skinLight); // forehead highlight
 
   paintFace(face, t, look, hairDark);
+  if (f.has('hearing-aid-left')) {
+    // behind-the-ear hearing aid on the patient's left ear (viewer's right): a beige case with a clear tube into the ear
+    face.rect(55, 16, 2, 5, '#cbb8a0');
+    face.rect(56, 16, 1, 5, '#a8957e');
+    face.px(55, 16, '#e3d4bf');
+    face.px(54, 16, '#dfe7ea');
+    face.px(54, 17, '#dfe7ea');
+    face.px(54, 19, '#5a4a3c');
+  }
 
+  if (f.has('rash-trunk')) {
+    // small rosy blanching spots on the neck and upper chest; the face is spared
+    const rose = blend(t.skin, '#e0566a', 0.45);
+    for (const [x, y] of [[42, 30], [45, 31], [48, 30], [43, 33], [47, 33], [44, 35], [46, 36], [49, 32], [42, 34]]) px(x, y, rose);
+  }
   if (f.has('hypopigmented-macules-trunk')) {
     const pale = blend(t.skin, '#f4e9dc', 0.45);
     rect(43, 30, 2, 2, pale);
