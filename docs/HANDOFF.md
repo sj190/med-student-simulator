@@ -4,10 +4,11 @@
 A new top floor for custom study sessions. Committed, **not pushed**.
 
 **What it is**
-- Floor 8 in the elevator: the Commons hallway, a Study Hall with 8 computer carrels and a VR Sim Lab
-  with 3 simulator pods (own tiles in `study-props.png`, map by `scripts/floors/study.mjs`). A sim tech,
-  a student and a resident stand around; four things to look at (`content/dialogue/study-world.json`).
-- Sit at a carrel or step up to a pod (Space) -> the **session menu** (`StudyMenuScene`, a DOM overlay
+- Floor 8 in the elevator: the Commons hallway and a Study Hall with 12 computer carrels (own tiles in
+  `study-props.png`, map by `scripts/floors/study.mjs`). A study coordinator, a student and a resident
+  stand around; two things to look at (`content/dialogue/study-world.json`). A VR Sim Lab was built
+  first and then removed at the designer's request (the pods did the same as the computers).
+- Sit at a carrel (Space) -> the **session menu** (`StudyMenuScene`, a DOM overlay
   like the elevator): shelf / organ system / subject buttons (any number; none = all), live match counts,
   number of cases (5/10/20/all), unseen first, random order, attending's follow-up questions. The menu
   reopens with the last choices.

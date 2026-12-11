@@ -33,7 +33,7 @@ const TOGGLES: { key: Toggle; label: string }[] = [
 ];
 
 /**
- * The Study Space's session menu (opened from a study computer or VR pod): pick shelves, organ systems
+ * The Study Space's session menu (opened from a study computer): pick shelves, organ systems
  * and subjects (any number in each; none = all), see how many cases match, set the session's size and
  * options, and start. Arrow keys move, Space picks, Enter starts, Esc closes. Runs on top of the paused floor.
  */

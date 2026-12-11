@@ -159,8 +159,7 @@ entries that aren't placed. Keep pacing routes clear of props and of people who 
 ## The study floor (Study Space)
 
 `createFloor({ ..., kind: 'study' })` makes a map like a public one (no attending, no beds) that needs an
-elevator and at least one **study station**: `f.station(x, y, 'computer', { w: 2 })` or
-`f.station(x, y, 'vr', { h: 2 })` on solid tiles (a carrel desk, a VR pod) next to floor you can stand on.
+elevator and at least one **study station**: `f.station(x, y, 'computer', { w: 2 })` on solid tiles (a carrel desk) next to floor you can stand on.
 Facing one and pressing Space opens the study-session menu. The floor config has `"kind": "study"`; the
 station prompts are in `content/dialogue/study.json` "stations". The menu's choices live in
 `content/study/study.json` and each case's organ systems in `content/study/case-systems.json`.

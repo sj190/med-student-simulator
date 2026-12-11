@@ -164,8 +164,8 @@ CES per patient, shift CES and grade.
   Surgery 30, Psych 30, Neuro 30, FM 30. **Launch goal: 20 per floor.**
 
 ### 6b. Study Space (floor 8, 2026-12-10)
-- A top floor for **custom study sessions**: a Study Hall with computer carrels and a VR Sim Lab with
-  simulator pods. Sitting at any of them opens the **session menu**.
+- A top floor for **custom study sessions**: a Study Hall with rows of computer carrels. Sitting at
+  any of them opens the **session menu**. Only the existing cases are used (no study-only cases).
 - The menu filters cases by **shelf** (the floors' case pools), **organ system** and **subject**
   (pharmacology, pathophysiology & mechanisms, diagnosis & lookalikes, tests & workup, management,
   complications). Any number of buttons per group; none = all. A case must match every group, and any

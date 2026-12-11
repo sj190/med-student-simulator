@@ -10,7 +10,7 @@
 // A PUBLIC map (map property kind = "public": lobby, campus) needs only a player spawn; beds and an
 // attending are not allowed there.
 // A STUDY map (kind = "study": the Study Space) is like a public map, but it needs an elevator and at
-// least one `station` object (a study computer or VR simulator that opens the study-session menu).
+// least one `station` object (a study computer that opens the study-session menu).
 // Every map may also have `person` spawns (people who work there), `look` objects (things to look at)
 // and `exit` objects (doorways to other maps). Everything must be reachable on foot from where you
 // arrive (the elevator, or the first player spawn on maps without one).

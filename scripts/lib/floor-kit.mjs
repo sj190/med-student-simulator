@@ -165,9 +165,9 @@ export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
       obj(lookId, 'look', x, y, w, h, prompt ? { lookId, prompt } : { lookId });
     },
     /**
-     * A study station (study computer, VR simulator): face it and press Space to open the study-session
+     * A study station (a study computer): face it and press Space to open the study-session
      * menu. `stationId` picks the prompt in content/dialogue/study.json "stations". Put it on solid tiles
-     * (the desk, the pod) next to a walkable one. Study maps only (createFloor kind: 'study').
+     * (the desk) next to a walkable one. Study maps only (createFloor kind: 'study').
      */
     station(x, y, stationId, { w = 1, h = 1 } = {}) {
       obj(stationId, 'station', x, y, w, h, { stationId });
