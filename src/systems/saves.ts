@@ -255,8 +255,10 @@ class Saves {
       const where = msg.where === 'account' || msg.where === 'device' ? msg.where : this.status.where;
       this.setStatus({ where, notice: undefined });
     } else {
-      this.lastSent = undefined; // try again at the next autosave
-      this.setStatus({ notice: msg.reason === 'too-large' ? 'tooLarge' : 'unavailable' });
+      const tooLarge = msg.reason === 'too-large';
+      // a failed write is tried again at the next autosave; one that is too large waits for a change
+      if (!tooLarge) this.lastSent = undefined;
+      this.setStatus({ notice: tooLarge ? 'tooLarge' : 'unavailable' });
     }
   }
 }
