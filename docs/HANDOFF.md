@@ -1,7 +1,23 @@
 # Handoff
 
-## Last session (2026-12-10): Study Space (floor 8)
-A new top floor for custom study sessions. Committed, **not pushed**.
+## Last session (2026-12-11): saving progress + website bridge
+Progress now saves and loads (docs/SAVES.md). Pushed.
+- `progress.ts`: `snapshotProgress` / `restoreProgress` (versioned, `SAVE_VERSION = 1`), plus
+  `ShiftState.toJSON/fromJSON` and `EncounterState.fromData`. The game reopens on the last floor.
+- `saves.ts`: on its own page, saves to localStorage (`mss:save`). Framed by a site in
+  `settings.saves.parentOrigins` (medprepmasters.com, localhost:3000), it talks to that page with
+  postMessage, and the page keeps the save (account or device). Autosaves after changes, on floor
+  change and when the page is hidden.
+- Title screen waits for the save, then shows where progress goes, with a Sign in link for website
+  guests. `SaveToast` shows save problems in game.
+- Tested in the browser: standalone save → reload → shift and answers restored; framed in a stand-in
+  parent page on localhost:3000 (handshake, guest and signed-in loads, saves, sign-in request, newer
+  version blocks saving). Not yet tested on the real website (its side is built, not deployed).
+- The website session (MedPrepMasters, cloud) embeds the GitHub Pages build in an iframe on its Games
+  page and stores saves in a Supabase `game_saves` table. Each push here goes live there.
+
+## Earlier session (2026-12-10): Study Space (floor 8)
+A new top floor for custom study sessions. Committed and pushed (2026-12-11).
 
 **What it is**
 - Floor 8 in the elevator: the Commons hallway and a Study Hall with 12 computer carrels (own tiles in
@@ -81,7 +97,7 @@ attending-name fix. Committed, **not pushed**.
   - Spot-check cases (start with one per floor) and write the humor.
   - Then mark checked cases ready.
   - Decide whether opening a case and leaving counts as "seen" (now: yes).
-- **M5:** save `progress` (case history + floor shifts) and the character creator.
+- **M5:** the character creator and a save-code export (saving itself is done, docs/SAVES.md).
 - **Small:**
   - The `case-author` agent description still asks for a "room/patient". It only needs the
     rotation and patient now.

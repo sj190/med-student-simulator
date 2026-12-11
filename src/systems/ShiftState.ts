@@ -1,6 +1,6 @@
 import { listText, ui, type PatientInfo, type ShiftInfo } from '../content';
 import { cases } from '../content/catalogs';
-import { EncounterState } from './EncounterState';
+import { EncounterState, type EncounterData } from './EncounterState';
 import { caseScore, gradeFor, questionsFor } from './scoring';
 
 export interface PatientResult {
@@ -30,11 +30,19 @@ export interface ShiftResult {
   notFinished: number;
 }
 
+/** A shift as stored in a save (plain JSON). */
+export interface SavedShift {
+  info: ShiftInfo;
+  result?: ShiftResult;
+  seen: string[];
+  encounters: EncounterData[];
+}
+
 /**
  * Progress through one shift: which patients have been seen, which cases are finished and presented.
  * Only patients with a case count; "case coming soon" placeholders just lie in their beds.
  * Works for any floor: everything comes from the ShiftInfo built by drawShift().
- * Kept in memory for now; M5 (saving) will store and restore this.
+ * Saved with the rest of the player's progress (src/systems/saves.ts) through toJSON / fromJSON.
  */
 export class ShiftState {
   /** Set once the shift is over (all presented, or ended early); the shift result. */
@@ -44,6 +52,27 @@ export class ShiftState {
   private encounters = new Map<string, EncounterState>();
 
   constructor(readonly info: ShiftInfo) {}
+
+  /** Plain data for the save. */
+  toJSON(): SavedShift {
+    return {
+      info: this.info,
+      result: this.result,
+      seen: [...this.seen],
+      encounters: [...this.encounters.values()].map((e) => e.data),
+    };
+  }
+
+  /** Rebuilds a shift from a save. Encounters for cases that no longer exist are dropped. */
+  static fromJSON(s: SavedShift): ShiftState {
+    const shift = new ShiftState(s.info);
+    shift.result = s.result;
+    for (const id of s.seen ?? []) shift.seen.add(id);
+    for (const d of s.encounters ?? []) {
+      if (d && cases[d.caseId]) shift.encounters.set(d.patientId, EncounterState.fromData(d));
+    }
+    return shift;
+  }
 
   get patients(): PatientInfo[] {
     return this.info.patients;

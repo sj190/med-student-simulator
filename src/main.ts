@@ -8,6 +8,11 @@ import { ElevatorScene } from './scenes/ElevatorScene';
 import { StudyMenuScene } from './scenes/StudyMenuScene';
 import { installAudio } from './systems/Audio';
 import { AudioControls } from './ui/AudioControls';
+import { saves } from './systems/saves';
+import { SaveToast } from './ui/SaveToast';
+
+// Load the saved progress (this browser, or the website the game is framed in), then keep saving.
+saves.start();
 
 // Base resolution. Everything is drawn at this size, then scaled up crisply to fit the window.
 export const GAME_WIDTH = 640;
@@ -30,6 +35,7 @@ const game = new Phaser.Game({
 
 // Music and sound effects (content/audio/), with the speaker button in the top-right corner.
 installAudio(game, (engine) => new AudioControls(game, engine));
+new SaveToast(game);
 
 // Handy for testing in the browser console during development (not included in the public build).
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = game;

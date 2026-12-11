@@ -26,6 +26,7 @@ import { Player } from '../entities/Player';
 import { Walker, routeFrom } from '../entities/Walker';
 import { drawShift, poolFor, type Bed } from '../systems/casePool';
 import { Controls, OPPOSITE, STEP } from '../systems/Controls';
+import { enteredFloor } from '../systems/saves';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
 import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
@@ -159,6 +160,7 @@ export class FloorScene extends Phaser.Scene {
   }
 
   create(): void {
+    enteredFloor(this.floor.id); // the game reopens here next time
     this.interactables = [];
     this.walkers = [];
     this.exits = [];

@@ -59,7 +59,8 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 
 ## M5 — Player
 - [ ] Character creator (skin tone, hair, clothes) with layered sprites
-- [ ] Local save/load + save-code export/import
+- [x] Autosave and load: this browser on its own, or the website's account/device save when framed (docs/SAVES.md)
+- [ ] Save-code export/import
 
 ## M6 — Art pass
 - [ ] Sprites/tiles based on the designer's sketches
@@ -78,4 +79,4 @@ Psych 30, Neuro 30, FM 30; launch goal 20 per floor. New findings/catalog entrie
 - Disease Index, shelf grades + transcript
 - Side characters and storyline
 - Mini-games
-- Optional accounts / cloud saves
+- Accounts / cloud saves: the game side is done (docs/SAVES.md); the website (MedPrepMasters Games page) keeps the saves

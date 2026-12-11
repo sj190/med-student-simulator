@@ -57,7 +57,23 @@ export class EncounterState {
   /** Told about every recorded answer (the audio plays the right / wrong sound). */
   static onAnswer?: (track: Track, result: QuestionResult) => void;
 
+  /** Told about every change (open, answer, next question, leave), so progress can be saved. */
+  static onChange?: () => void;
+
   readonly data: EncounterData;
+
+  /** Rebuilds an encounter from saved data (missing parts get their starting values). */
+  static fromData(d: EncounterData): EncounterState {
+    const e = new EncounterState(d.patientId, d.caseId);
+    Object.assign(e.data, {
+      visits: d.visits ?? 0,
+      case: d.case ?? e.data.case,
+      present: d.present ?? e.data.present,
+      log: d.log ?? [],
+      ui: d.ui ?? e.data.ui,
+    });
+    return e;
+  }
 
   constructor(patientId: string, caseId: string) {
     this.data = {
@@ -80,8 +96,15 @@ export class EncounterState {
   }
 
   private record(e: Omit<EncounterEvent, 'seq'>): number {
-    const seq = this.data.log.length + 1;
+    // continues from the last event or answer (a save may have dropped the log to stay small)
+    const lastSeq = Math.max(
+      this.data.log.at(-1)?.seq ?? 0,
+      ...this.data.case.results.map((r) => r.seq),
+      ...this.data.present.results.map((r) => r.seq),
+    );
+    const seq = lastSeq + 1;
     this.data.log.push({ seq, ...e });
+    EncounterState.onChange?.();
     return seq;
   }
 

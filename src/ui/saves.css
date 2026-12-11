@@ -1,0 +1,22 @@
+/* Save problem message (bottom centre). Sizes are in the 1280x720 overlay space (see DomOverlay). */
+
+.dom-overlay.save-overlay { z-index: 31; }
+
+.save-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  max-width: 900px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: rgba(16, 20, 31, 0.92);
+  border: 2px solid #e9b872;
+  color: #f4f1de;
+  font: 20px/1.35 monospace;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.save-toast.shown { opacity: 1; }

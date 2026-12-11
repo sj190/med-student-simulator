@@ -156,6 +156,13 @@ export interface Settings {
   walkStepMs: number;
   turnDelayMs: number;
   textCharsPerSecond: number;
+  saves: {
+    /** Websites allowed to show the game in a frame and keep its saves (exact origins). */
+    parentOrigins: string[];
+    autosaveSeconds: number;
+    keepResults: number;
+    maxSaveKB: number;
+  };
 }
 
 export const settings: Settings = settingsJson;

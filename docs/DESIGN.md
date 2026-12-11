@@ -92,7 +92,7 @@ Scored from each patient's recorded answers. All numbers live in `content/scorin
   Unfinished patients are listed as not counted. If none are finished, the shift has no grade. **Grade** from the shift CES:
   **Honors >= 90 · High Pass 80-89 · Pass 65-79 · Fail < 65** (thresholds in `scoring.json`).
 - The shift summary screen appears after the last patient is presented. The result is kept in memory
-  (saving is M5). Later: rotation grade from the average of its shifts.
+  (saved, docs/SAVES.md). Later: rotation grade from the average of its shifts.
 
 ## 4. Presenting to the attending
 
