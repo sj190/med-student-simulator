@@ -98,7 +98,7 @@ export const PROPS = [
   ['water-cooler', true],
 ];
 
-export const TILE = 48;
+export const TILE = 32;
 // Tile numbers ("gids") each tileset starts at inside a map. Fixed gaps (256 tiles each) so that adding
 // tiles to a shared sheet never shifts the numbers of the sheets after it.
 export const FIRSTGID = { structure: 1, props: 257, floor: 513 };

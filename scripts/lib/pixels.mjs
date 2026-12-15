@@ -2,8 +2,8 @@
 // No external packages: a tiny RGBA canvas, drawing helpers in 16px tile coordinates, the shared palette,
 // a few reusable pieces (floors, wall faces, carts, desks) and a PNG writer.
 //
-// Tiles are 48px ("3x" art). Art drawn on the old 16px grid still works: its pixels are drawn 3x3.
-// New art is wrapped in hd(...) and draws on the full 48px grid (see docs/ART.md).
+// Tiles are 32px ("2x" art). Art drawn on the old 16px grid still works: its pixels are drawn 2x2.
+// New art is wrapped in hd(...) and draws on the full 32px grid (see docs/ART.md).
 //
 // Style rules (see docs/FLOORS.md): 16px tiles, top-down "3/4 view" (walls show a dark top "cap" and a
 // lit front "face"), light from the top-left so shadows fall down and to the right, outlines in C.ink.
@@ -11,13 +11,13 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-export const T = 48;
+export const T = 32;
 export const COLUMNS = 16;
 /** The old drawing grid: art not wrapped in hd() draws in 0..15 and each of its pixels is SCALE x SCALE. */
 export const LEGACY = 16;
 export const SCALE = T / LEGACY;
 
-/** Marks a drawing function as full-resolution: it draws on the 48px grid (0..47). */
+/** Marks a drawing function as full-resolution: it draws on the 32px grid (0..31). */
 export function hd(draw) {
   draw.hd = true;
   return draw;
@@ -52,7 +52,7 @@ export function rgb(hex) {
 }
 
 /**
- * Drawing tools in tile-local coordinates: 0..47 for hd() art, 0..15 for old art (each pixel drawn 3x3).
+ * Drawing tools in tile-local coordinates: 0..31 for hd() art, 0..15 for old art (each pixel drawn 2x2).
  * Every helper below goes through p(), so both kinds get all of them.
  */
 export function painter(sheet, n, full = false) {
@@ -62,7 +62,7 @@ export function painter(sheet, n, full = false) {
   const k = full ? 1 : SCALE;
   const inTile = (x, y) => x >= 0 && y >= 0 && x < size && y < size;
   const d = {
-    /** the grid this painter draws on (48 for hd art, 16 for old art) */
+    /** the grid this painter draws on (32 for hd art, 16 for old art) */
     size,
     p(x, y, c, a = 1) {
       if (!inTile(x, y)) return;

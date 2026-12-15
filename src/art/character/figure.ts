@@ -3,13 +3,14 @@ import { blend, Canvas, fillPart, lightness, Mask, ramp, shade, type Ramp } from
 import { CHAR_H, CHAR_W, HEAD, type View } from './frame';
 import { browColor, drawHairBack, drawHairFront, drawHeadwear, hairRamp } from './hair';
 
-// The body, face and clothes of a 48 x 72 character frame, and the order everything is drawn in.
+// The body, face and clothes of a 32 x 48 character frame, and the order everything is drawn in.
 //
 // Back to front:  back hair -> legs and shoes -> neck -> top -> white coat -> arms -> stethoscope and
 // badge -> head and face -> facial hair -> glasses -> front hair -> head covering.
 // (Seen from the side, the arm is drawn last so it swings in front of hair falling down the back.)
 //
 // The upper body is drawn on its own layer and moved down 1px on the walking frames (a small bob).
+// Facing the camera, the frame is symmetric: column x mirrors column MIRROR(x) = 31 - x.
 
 export type Step = 0 | 1 | 2;
 
@@ -19,6 +20,7 @@ const COAT = '#f2f4f7';
 const TUBING = '#3a404c';
 const METAL = '#c9d2dc';
 const FRAME_DARK = '#2a2833';
+const PEN = '#3f6fb0';
 
 interface OutfitInfo {
   sleeves: 'short' | 'long';
@@ -47,10 +49,19 @@ export function skinRamp(skin: string): Ramp {
   };
 }
 
-/** Rows of a shape given as half-widths around the centre line (facing-camera views). */
+/** Rows of a symmetric shape, given as half-widths around the centre line (facing-camera views). */
 function centred(m: Mask, y: number, halfWidths: number[]): Mask {
-  halfWidths.forEach((hw, j) => m.rows(y + j, [[Math.round(23.5 - hw), Math.round(23.5 + hw - 1)]]));
+  halfWidths.forEach((hw, j) => {
+    const x0 = Math.round(16 - hw);
+    m.rows(y + j, [[x0, MIRROR(x0)]]);
+  });
   return m;
+}
+
+/** Sets a pixel and its mirror image. */
+function pair(c: Canvas, x: number, y: number, hex: string, alpha = 1): void {
+  c.set(x, y, hex, alpha);
+  c.set(MIRROR(x), y, hex, alpha);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -58,22 +69,18 @@ function centred(m: Mask, y: number, halfWidths: number[]): Mask {
 // ---------------------------------------------------------------------------------------------
 function shoeFront(x0: number, top: number): Mask {
   return mask().rows(top, [
-    [x0 + 1, x0 + 7],
-    [x0, x0 + 8],
-    [x0, x0 + 8],
-    [x0, x0 + 8],
-    [x0 + 1, x0 + 7],
+    [x0 + 1, x0 + 5],
+    [x0, x0 + 6],
+    [x0, x0 + 6],
   ]);
 }
 
 /** A shoe seen from the side, toe pointing left; (ax, top) = ankle column, top row. */
 function shoeSide(ax: number, top: number): Mask {
   return mask().rows(top, [
-    [ax - 2, ax + 2],
-    [ax - 4, ax + 3],
-    [ax - 5, ax + 3],
-    [ax - 5, ax + 3],
-    [ax - 4, ax + 3],
+    [ax - 1, ax + 1],
+    [ax - 3, ax + 2],
+    [ax - 3, ax + 2],
   ]);
 }
 
@@ -87,34 +94,34 @@ function drawLower(c: Canvas, a: Appearance, view: View, step: Step): void {
 
   if (view === 'side') {
     if (step === 0) {
-      fillPart(c, mask().rect(bare ? 21 : 20, 52, bare ? 6 : 8, 15), legR);
-      fillPart(c, shoeSide(23, 66), shoeR);
+      fillPart(c, bare ? mask().rect(14, 35, 4, 10) : mask().rect(13, 35, 5, 10), legR);
+      fillPart(c, shoeSide(15, 44), shoeR);
     } else {
       // far leg back, near leg forward (the two walking frames swap which leg is which shade)
       const [farR, nearR] = step === 1 ? [farLegR, legR] : [legR, farLegR];
-      const w = bare ? 5 : 6;
-      fillPart(c, mask().line(25, 54, 29, 63, w).rect(26, 60, w, 4), farR);
-      fillPart(c, shoeSide(30, 65), step === 1 ? farShoeR : shoeR);
-      fillPart(c, mask().line(22, 54, 18, 64, w).rect(15, 62, w, 4), nearR);
-      fillPart(c, shoeSide(18, 66), step === 1 ? shoeR : farShoeR);
+      const w = bare ? 3 : 4;
+      fillPart(c, mask().line(16, 36, 19, 42, w), farR);
+      fillPart(c, shoeSide(20, 43), step === 1 ? farShoeR : shoeR);
+      fillPart(c, mask().line(15, 36, 11, 42, w), nearR);
+      fillPart(c, shoeSide(11, 44), step === 1 ? shoeR : farShoeR);
     }
-    if (!bare) fillPart(c, mask().rect(18, 50, 12, 8), ramp(a.pants), { open: { bottom: true } });
+    if (!bare) fillPart(c, mask().rect(12, 33, 8, 5), ramp(a.pants), { open: { bottom: true } });
     return;
   }
 
   const liftL = step === 1 ? 2 : 0;
   const liftR = step === 2 ? 2 : 0;
-  const [lx, rx, lw] = bare ? [17, 25, 6] : [16, 24, 8];
-  fillPart(c, mask().rect(lx, 53, lw, 14 - liftL), legR);
-  fillPart(c, mask().rect(rx, 53, lw, 14 - liftR), legR);
-  fillPart(c, shoeFront(15, 66 - liftL), shoeR);
-  fillPart(c, shoeFront(24, 66 - liftR), shoeR);
+  const [lx, rx, lw] = bare ? [11, 17, 4] : [10, 16, 6];
+  fillPart(c, mask().rect(lx, 35, lw, 9 - liftL), legR);
+  fillPart(c, mask().rect(rx, 35, lw, 9 - liftR), legR);
+  fillPart(c, shoeFront(9, 44 - liftL), shoeR);
+  fillPart(c, shoeFront(16, 44 - liftR), shoeR);
   if (view === 'down') {
-    // laces / toe shine
-    c.set(18, 67 - liftL, shoeR.hi);
-    c.set(27, 67 - liftR, shoeR.hi);
+    // toe shine
+    c.set(11, 45 - liftL, shoeR.hi);
+    c.set(18, 45 - liftR, shoeR.hi);
   }
-  if (!bare) fillPart(c, mask().rect(15, 50, 18, 7), ramp(a.pants), { open: { bottom: true } });
+  if (!bare) fillPart(c, mask().rect(10, 33, 12, 5), ramp(a.pants), { open: { bottom: true } });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -123,17 +130,17 @@ function drawLower(c: Canvas, a: Appearance, view: View, step: Step): void {
 function torsoMask(view: View, info: OutfitInfo): Mask {
   const m = mask();
   if (view === 'side') {
-    m.rows(35, [[19, 28]]).rect(18, 36, 12, 17);
+    m.rows(23, [[13, 18]]).rect(12, 24, 8, 11);
   } else {
-    centred(m, 35, [7, 9]);
-    m.rect(14, 37, 20, 14).rect(15, 51, 18, 2);
+    centred(m, 23, [5, 6]);
+    m.rect(10, 25, 12, 10);
   }
   if (info.skirt) {
     // skirt / dress: flares out from the waist
-    for (let y = 50; y <= 62; y++) {
-      const k = Math.min(3, Math.floor((y - 50) / 3));
-      if (view === 'side') m.rows(y, [[17 - k, 30 + k]]);
-      else m.rows(y, [[15 - k, 32 + k]]);
+    for (let y = 33; y <= 41; y++) {
+      const k = Math.min(2, Math.floor((y - 33) / 3));
+      if (view === 'side') m.rows(y, [[11 - k, 20 + k]]);
+      else m.rows(y, [[10 - k, 21 + k]]);
     }
   }
   return m;
@@ -141,10 +148,10 @@ function torsoMask(view: View, info: OutfitInfo): Mask {
 
 function necklineMask(neck: OutfitInfo['neck']): Mask {
   const m = mask();
-  if (neck === 'crew') m.ellipse(23.5, 35, 3.8, 1.8);
-  if (neck === 'collar') m.rows(35, [[21, 26]]);
-  if (neck === 'scoop') m.ellipse(23.5, 35, 4.8, 3);
-  if (neck === 'v') centred(m, 34, [4, 4, 3, 3, 2, 2, 1]);
+  if (neck === 'crew') m.rows(23, [[14, 17]]);
+  if (neck === 'collar') m.rows(23, [[14, 17]]);
+  if (neck === 'scoop') m.rows(23, [[13, 18], [14, 17]]);
+  if (neck === 'v') centred(m, 23, [3, 2, 1]);
   return m;
 }
 
@@ -157,81 +164,77 @@ function drawTorso(c: Canvas, a: Appearance, view: View): void {
   const r = ramp(a.shirt);
   const body = torsoMask(view, info);
   if (view === 'down') body.minus(necklineMask(info.neck));
-  if (view === 'side' && info.neck !== 'collar') body.minus(mask().rect(18, 35, 3, info.neck === 'v' ? 5 : 2));
+  if (view === 'side' && info.neck !== 'collar') body.minus(mask().rect(13, 23, 2, info.neck === 'v' ? 3 : 1));
 
   if (a.outfit === 'skirt') {
     // a top tucked into a skirt in the trouser colour
-    const top = body.clone().clipRows(0, 50);
-    const skirt = body.clone().clipRows(51, CHAR_H);
-    fillPart(c, skirt, ramp(a.pants), { shadow: 3 });
+    const top = body.clone().clipRows(0, 33);
+    const skirt = body.clone().clipRows(34, CHAR_H);
+    fillPart(c, skirt, ramp(a.pants), { shadow: 2 });
     fillPart(c, top, r);
     const band = shade(a.pants, -0.3);
-    for (let x = 0; x < CHAR_W; x++) if (top.has(x, 50)) c.set(x, 50, band);
-    for (const x of view === 'side' ? [21, 26] : [19, 24, 29]) for (let y = 54; y <= 61; y++) c.tint(x, y, ramp(a.pants).dark, 1);
+    for (let x = 0; x < CHAR_W; x++) if (top.has(x, 33)) c.set(x, 33, band);
+    for (const x of view === 'side' ? [14, 17] : [12, 19]) for (let y = 36; y <= 40; y++) c.tint(x, y, ramp(a.pants).dark, 1);
   } else {
-    fillPart(c, body, r, { shadow: 3 });
+    fillPart(c, body, r, { shadow: 2 });
   }
 
   if (view === 'up') {
-    if (info.neck === 'collar') c.rect(18, 35, 12, 2, r.light);
-    if (a.outfit === 'sweater') for (let x = 16; x <= 31; x += 2) c.tint(x, 52, r.dark, 1);
-    if (a.outfit === 'dress') for (let x = 15; x <= 32; x++) c.tint(x, 50, r.dark, 1);
+    if (info.neck === 'collar') c.rect(12, 23, 8, 1, r.light);
+    if (a.outfit === 'sweater') for (let x = 11; x <= 20; x += 2) c.tint(x, 34, r.dark, 1);
+    if (a.outfit === 'dress') for (let x = 10; x <= 21; x++) c.tint(x, 33, r.dark, 1);
     return;
   }
 
   if (view === 'side') {
-    if (a.outfit === 'shirt-tie') c.rect(18, 37, 1, 11, tieColor(a.shirt));
-    if (a.outfit === 'sweater') for (let x = 19; x <= 28; x += 2) c.tint(x, 52, r.dark, 1);
-    if (info.neck === 'collar') c.rect(19, 35, 5, 2, r.hi);
-    if (a.outfit === 'dress') for (let x = 18; x <= 29; x++) c.tint(x, 50, r.dark, 1);
+    if (a.outfit === 'shirt-tie') c.rect(12, 25, 1, 7, tieColor(a.shirt));
+    if (a.outfit === 'sweater') for (let x = 13; x <= 19; x += 2) c.tint(x, 34, r.dark, 1);
+    if (info.neck === 'collar') c.rect(13, 23, 3, 1, r.hi);
+    if (a.outfit === 'dress') for (let x = 12; x <= 19; x++) c.tint(x, 33, r.dark, 1);
     return;
   }
 
-  // facing the camera: neckline edge and the details that make each outfit
+  // facing the camera: the details that make each outfit
   switch (a.outfit) {
     case 'scrubs':
-      fillPart(c, mask().rect(27, 42, 5, 5), r, { outline: 'soft', shading: false }); // chest pocket
-      c.rect(28, 42, 3, 1, r.light);
-      c.set(29, 41, '#3f6fb0'); // pen
-      c.set(29, 40, '#3f6fb0');
+      fillPart(c, mask().rect(18, 28, 3, 3), r, { outline: 'soft', shading: false }); // chest pocket
+      c.set(19, 27, PEN);
       break;
     case 'shirt-tie': {
       const tie = tieColor(a.shirt);
       const tr = ramp(tie);
-      fillPart(c, mask().rect(22, 36, 4, 2), tr, { outline: 'soft' }); // knot
-      fillPart(c, centred(mask(), 38, [1, 1, 1, 1.5, 1.5, 1.5, 2, 2, 2, 2, 1]), tr, { outline: 'soft' });
-      // collar points
-      for (const [x, y] of [[19, 35], [20, 35], [20, 36], [21, 36], [21, 37]] as const) {
-        c.set(x, y, r.hi);
-        c.set(MIRROR(x), y, r.hi);
+      c.rect(15, 24, 2, 1, tr.light); // knot
+      for (let y = 25; y <= 31; y++) {
+        c.set(15, y, tr.base);
+        c.set(16, y, tr.dark);
       }
-      c.set(19, 36, r.outline);
-      c.set(MIRROR(19), 36, r.outline);
+      c.set(15, 32, tr.dark);
+      c.set(16, 32, tr.outline);
+      // collar points
+      for (const [x, y] of [[12, 23], [13, 23], [13, 24]] as const) pair(c, x, y, r.hi);
+      pair(c, 12, 24, r.outline);
       break;
     }
     case 'blouse':
-      for (const y of [40, 44, 48]) c.set(23, y, r.hi);
-      for (let x = 19; x <= 28; x++) if (!c.filled(x, 37) || x === 19 || x === 28) c.tint(x, 37, r.dark, 1);
+      for (const y of [27, 30]) c.set(16, y, r.hi);
+      for (let x = 13; x <= 18; x++) c.tint(x, 25, r.dark, 1);
       break;
     case 'sweater':
-      for (let x = 15; x <= 32; x += 2) for (let y = 51; y <= 52; y++) c.tint(x, y, r.dark, 1);
-      for (const [x, y] of [[20, 35], [21, 35], [21, 36]] as const) {
-        c.set(x, y, '#eef0f2');
-        c.set(MIRROR(x), y, '#eef0f2');
-      }
+      for (let x = 10; x <= 21; x += 2) for (let y = 33; y <= 34; y++) c.tint(x, y, r.dark, 1);
+      pair(c, 13, 23, '#eef0f2');
+      pair(c, 14, 24, '#eef0f2');
       break;
     case 'polo':
-      for (const [x0, x1] of [[18, 22], [25, 29]] as const) {
-        c.rect(x0, 35, x1 - x0 + 1, 2, r.light);
-        c.rect(x0, 37, x1 - x0 + 1, 1, r.dark);
+      for (const x of [12, 13]) {
+        pair(c, x, 23, r.light);
+        pair(c, x, 24, r.dark);
       }
-      c.rect(23, 37, 2, 5, r.dark);
-      c.set(23, 38, r.hi);
-      c.set(23, 40, r.hi);
+      c.rect(15, 24, 2, 3, r.dark);
+      c.set(15, 25, r.hi);
       break;
     case 'dress':
-      for (let x = 15; x <= 32; x++) c.tint(x, 50, r.dark, 1);
-      for (const x of [19, 28]) for (let y = 54; y <= 61; y++) c.tint(x, y, r.dark, 1);
+      for (let x = 10; x <= 21; x++) c.tint(x, 33, r.dark, 1);
+      for (const x of [12, 19]) for (let y = 36; y <= 40; y++) c.tint(x, y, r.dark, 1);
       break;
     default:
       break;
@@ -243,42 +246,40 @@ function drawTorso(c: Canvas, a: Appearance, view: View): void {
 // ---------------------------------------------------------------------------------------------
 function drawCoat(c: Canvas, a: Appearance, view: View): void {
   if (a.coat === 'none') return;
-  const hem = a.coat === 'long' ? 63 : 57;
+  const hem = a.coat === 'long' ? 42 : 38;
   const r = ramp(COAT);
   const m = mask();
   if (view === 'side') {
-    m.rows(35, [[18, 29]]);
-    for (let y = 36; y <= hem; y++) {
-      const k = y > hem - 5 ? 1 : 0;
-      m.rows(y, [[17 - k, 30 + k]]);
+    m.rows(23, [[12, 19]]);
+    for (let y = 24; y <= hem; y++) {
+      const k = y > hem - 3 ? 1 : 0;
+      m.rows(y, [[11 - k, 20 + k]]);
     }
-    fillPart(c, m, r, { shadow: 3 });
-    for (let y = 37; y <= hem - 1; y++) c.set(19, y, r.dark); // front edge
-    c.rect(19, 35, 3, 2, r.hi); // collar
+    fillPart(c, m, r, { shadow: 2 });
+    for (let y = 25; y <= hem - 1; y++) c.set(13, y, r.dark); // front edge
+    c.rect(13, 23, 2, 1, r.hi); // collar
     return;
   }
-  centred(m, 35, [8, 10]);
-  for (let y = 37; y <= hem; y++) {
-    const k = y > hem - 5 ? 1 : 0;
-    m.rows(y, [[13 - k, 34 + k]]);
+  centred(m, 23, [6, 7]);
+  for (let y = 25; y <= hem; y++) {
+    const k = y > hem - 3 ? 1 : 0;
+    m.rows(y, [[9 - k, MIRROR(9 - k)]]);
   }
-  if (view === 'down') m.minus(centred(mask(), 35, [5, 4, 4, 3, 3]).rect(22, 40, 4, hem - 39));
-  fillPart(c, m, r, { shadow: 3 });
+  if (view === 'down') m.minus(centred(mask(), 23, [3, 3, 2, 2]).rect(14, 27, 4, hem - 26));
+  fillPart(c, m, r, { shadow: 2 });
   if (view === 'up') {
-    for (let y = 44; y <= hem - 1; y++) c.set(23, y, r.dark); // back seam
-    c.rect(17, 35, 14, 2, r.hi); // collar
+    for (let y = 30; y <= hem - 1; y++) c.set(15, y, r.dark); // back seam
+    c.rect(11, 23, 10, 1, r.hi); // collar
     return;
   }
   // lapels
-  for (const [x, y] of [[18, 36], [19, 37], [19, 38], [20, 39], [20, 40], [21, 41]] as const) {
-    c.set(x, y, r.dark);
-    c.set(MIRROR(x), y, r.dark);
-  }
+  for (const [x, y] of [[12, 24], [13, 25], [13, 26]] as const) pair(c, x, y, r.dark);
   // breast pocket with a pen, and two lower pockets
-  c.rect(27, 42, 5, 1, r.dark);
-  c.rect(28, 40, 1, 2, '#3f6fb0');
-  c.set(28, 39, '#2a3a5a');
-  for (const x of [15, 28]) c.rect(x, hem - 8, 5, 1, r.dark);
+  c.rect(18, 28, 3, 1, r.dark);
+  c.set(19, 27, PEN);
+  c.set(19, 26, '#2a3a5a');
+  c.rect(10, hem - 5, 3, 1, r.dark);
+  c.rect(19, hem - 5, 3, 1, r.dark);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -292,29 +293,26 @@ function drawArms(c: Canvas, a: Appearance, view: View, step: Step): void {
   const skin = skinRamp(a.skin);
 
   if (view === 'side') {
-    const swing = step === 1 ? -4 : step === 2 ? 4 : 0;
-    const arm = mask().line(24, 38, 24 + swing * 0.85, 49, 5).ellipse(24, 39, 3, 3);
-    const sleeve = long ? arm.clone() : arm.clone().clipRows(0, 43);
+    const swing = step === 1 ? -3 : step === 2 ? 3 : 0;
+    const arm = mask().line(16, 26, 16 + swing * 0.8, 31, 4).ellipse(16.5, 26, 2, 2);
+    const sleeve = long ? arm.clone() : arm.clone().clipRows(0, 28);
     const fore = arm.clone().minus(sleeve);
     if (!fore.empty) fillPart(c, fore, skin);
     fillPart(c, sleeve, sleeveR);
-    fillPart(c, mask().ellipse(24 + swing, 51, 2.6, 2.6), skin);
+    fillPart(c, mask().ellipse(16.5 + swing, 33.5, 1.8, 1.8), skin);
     return;
   }
   // facing the camera or away: arms hang at the sides and swing a little forward and back
   const swings: [number, number] = step === 1 ? [1, -1] : step === 2 ? [-1, 1] : [0, 0];
   swings.forEach((ds, i) => {
     const flip = (m: Mask) => (i === 0 ? m : mirrorMask(m));
-    const arm = flip(mask().rows(36, [[12, 15]]).rect(11, 37, 5, 13 + ds));
-    const sleeve = long ? arm.clone() : arm.clone().clipRows(0, 43);
+    const arm = flip(mask().rows(24, [[8, 10]]).rect(7, 25, 4, 7 + ds));
+    const sleeve = long ? arm.clone() : arm.clone().clipRows(0, 28);
     const fore = arm.clone().minus(sleeve);
     if (!fore.empty) fillPart(c, fore, skin);
     fillPart(c, sleeve, sleeveR);
-    if (long) {
-      const cuffY = 49 + ds;
-      for (let x = 11; x <= 15; x++) c.tint(i === 0 ? x : MIRROR(x), cuffY, sleeveR.dark, 1);
-    }
-    fillPart(c, flip(mask().ellipse(13.5, 51.5 + ds, 2.6, 2.6)), skin);
+    if (long) for (let x = 7; x <= 10; x++) c.tint(i === 0 ? x : MIRROR(x), 31 + ds, sleeveR.dark, 1);
+    fillPart(c, flip(mask().ellipse(9, 33.5 + ds, 1.8, 1.7)), skin);
   });
 }
 
@@ -331,30 +329,27 @@ function drawAccessories(c: Canvas, a: Appearance, view: View): void {
   if (a.stethoscope) {
     const tr = ramp(TUBING);
     if (view === 'down') {
-      const ring = mask().ellipse(23.5, 34, 7.5, 4.5).minus(mask().ellipse(23.5, 33, 5.5, 3.5)).clipRows(34, 39);
-      ring.line(17, 37, 18, 46, 2).line(30, 37, 29, 43, 2);
-      fillPart(c, ring, tr, { outline: false, shading: false });
-      ring.each((x, y) => {
-        if (!ring.has(x - 1, y) && !ring.has(x, y - 1)) c.set(x, y, tr.light);
-      });
-      fillPart(c, mask().ellipse(18.5, 48, 2.2, 2.2), ramp(METAL));
-      c.rect(29, 43, 2, 2, METAL);
+      const ring = mask().ellipse(16, 23, 5.4, 3.2).minus(mask().ellipse(16, 22.4, 4, 2.4)).clipRows(23, 26);
+      ring.line(11, 25, 12, 30).line(20, 25, 20, 28);
+      ring.each((x, y) => c.set(x, y, !ring.has(x, y - 1) ? tr.light : tr.base));
+      fillPart(c, mask().ellipse(12.5, 32, 1.5, 1.5), ramp(METAL));
+      c.set(20, 29, METAL);
     } else if (view === 'up') {
-      const ring = mask().ellipse(23.5, 34, 7.5, 3.5).minus(mask().ellipse(23.5, 33, 5.8, 2.6)).clipRows(34, 37);
-      fillPart(c, ring, tr, { outline: false });
+      const ring = mask().ellipse(16, 23, 5.4, 2.6).minus(mask().ellipse(16, 22.4, 4.2, 1.9)).clipRows(23, 25);
+      ring.each((x, y) => c.set(x, y, tr.base));
     } else {
-      const tube = mask().line(21, 35, 19, 45, 2).rect(20, 34, 6, 2);
-      fillPart(c, tube, tr, { outline: false });
-      fillPart(c, mask().ellipse(19.5, 47, 2, 2), ramp(METAL));
+      const tube = mask().line(14, 24, 12, 30).rect(13, 23, 4, 1);
+      tube.each((x, y) => c.set(x, y, tr.base));
+      fillPart(c, mask().ellipse(12.5, 31.5, 1.5, 1.5), ramp(METAL));
     }
   }
   if (a.badge && view !== 'up') {
-    const [x, y] = view === 'side' ? [18, 42] : [16, 42];
-    c.rect(x, y, 4, 5, '#f7f9fb');
-    c.rect(x, y, 4, 1, '#2f7f7a');
-    c.rect(x + 1, y + 2, 2, 2, shade(a.skin, -0.05));
-    c.rect(x + 1, y - 1, 2, 1, METAL);
-    c.set(x + 3, y + 4, '#c8ced6');
+    const [x, y] = view === 'side' ? [13, 28] : [11, 28];
+    c.rect(x, y, 3, 4, '#f7f9fb');
+    c.rect(x, y, 3, 1, '#2f7f7a');
+    c.set(x + 1, y + 2, shade(a.skin, -0.05));
+    c.set(x + 1, y - 1, METAL);
+    c.set(x + 2, y + 3, '#c8ced6');
   }
 }
 
@@ -364,29 +359,28 @@ function drawAccessories(c: Canvas, a: Appearance, view: View): void {
 function headMask(view: View): Mask {
   const h = HEAD[view];
   const m = mask().ellipse(h.x, h.y, h.rx, h.ry);
-  if (view === 'side') m.rect(13, 25, 1, 3); // nose
+  if (view === 'side') m.rect(8, 17, 1, 2); // nose
   return m;
 }
 
 function drawNeck(c: Canvas, a: Appearance, view: View): void {
   const neckR = skinRamp(shade(a.skin, -0.1));
-  fillPart(c, view === 'side' ? mask().rect(20, 29, 8, 9) : mask().rect(20, 29, 8, 12), neckR, { shading: false });
+  fillPart(c, view === 'side' ? mask().rect(13, 20, 5, 5) : mask().rect(13, 20, 6, 6), neckR, { shading: false });
 }
 
 function drawHead(c: Canvas, a: Appearance, view: View): void {
   const skin = skinRamp(a.skin);
   if (view !== 'side') {
     // ears
-    fillPart(c, mask().ellipse(13.5, 25, 2, 2.8), skin);
-    fillPart(c, mask().ellipse(MIRROR(13.5), 25, 2, 2.8), skin);
+    fillPart(c, mask().ellipse(9, 17, 1.5, 2), skin);
+    fillPart(c, mask().ellipse(23, 17, 1.5, 2), skin);
   }
-  fillPart(c, headMask(view), skin, { shadow: 3 });
+  fillPart(c, headMask(view), skin, { shadow: 2 });
   if (view === 'side') {
-    fillPart(c, mask().ellipse(26, 25, 2, 2.8), skin, { outline: 'soft' });
-    c.set(26, 25, skin.dark);
+    fillPart(c, mask().ellipse(18, 17, 1.5, 2), skin, { outline: 'soft' });
   }
   if (a.hair.style === 'bald' && a.headwear.style === 'none' && view !== 'side') {
-    for (const [x, y] of [[18, 15], [19, 14], [20, 14]] as const) c.set(x, y, skin.hi);
+    for (const [x, y] of [[12, 10], [13, 9], [14, 9]] as const) c.set(x, y, skin.hi);
   }
 }
 
@@ -396,50 +390,39 @@ function drawFace(c: Canvas, a: Appearance, view: View): void {
   const lash = '#1c1622';
   const brow = browColor(a);
   const iris = a.eyes;
-  const irisDark = shade(a.eyes, -0.35);
   const lip = blend(shade(a.skin, -0.3), '#a0424a', 0.35);
-
-  const eye = (x: number, outer: number) => {
-    c.rect(x, 24, 3, 1, lash);
-    c.set(outer, 25, lash);
-    c.set(x, 25, '#ffffff');
-    c.set(x + 1, 25, lash);
-    c.set(x + 2, 25, irisDark);
-    c.set(x, 26, iris);
-    c.set(x + 1, 26, iris);
-    c.set(x + 2, 26, irisDark);
-  };
+  const blush = '#e0707a';
 
   if (view === 'side') {
-    c.rect(14, 24, 3, 1, lash);
-    c.set(14, 25, '#ffffff');
-    c.set(15, 25, lash);
-    c.set(14, 26, iris);
-    c.set(15, 26, irisDark);
-    c.rect(14, 21, 4, 1, brow);
-    c.set(13, 28, skin.dark); // nostril shadow
-    c.rect(14, 30, 3, 1, lip);
-    c.set(18, 28, blend(a.skin, '#e0707a', 0.35));
-    if (a.freckles) for (const [x, y] of [[16, 27], [18, 27], [17, 28]] as const) c.set(x, y, shade(a.skin, -0.28));
+    c.rect(10, 16, 2, 1, lash);
+    c.set(10, 17, iris);
+    c.set(11, 17, '#ffffff');
+    c.rect(10, 14, 3, 1, brow);
+    c.set(9, 19, skin.dark); // under the nose
+    c.rect(9, 20, 2, 1, lip);
+    c.set(12, 19, blush, 0.3);
+    if (a.freckles) for (const [x, y] of [[11, 18], [13, 18]] as const) c.set(x, y, shade(a.skin, -0.28));
     return;
   }
-  eye(17, 16);
-  eye(27, 30);
-  c.rect(17, 21, 3, 1, brow);
-  c.rect(28, 21, 3, 1, brow);
-  c.set(16, 22, brow);
-  c.set(31, 22, brow);
-  // nose: a lit side and a shadow underneath
-  c.set(23, 27, skin.light);
-  c.set(24, 28, skin.dark);
-  c.set(23, 28, skin.dark);
+  // eyes: lashes on top, iris below with a white corner toward the outside
+  for (const [x, outer] of [[12, 12], [18, 19]] as const) {
+    c.rect(x, 16, 2, 1, lash);
+    c.rect(x, 17, 2, 1, iris);
+    c.set(outer, 17, shade(iris, -0.3));
+    c.set(outer === 12 ? 11 : 20, 16, lash);
+  }
+  c.set(13, 17, '#ffffff', 0.55);
+  c.set(18, 17, '#ffffff', 0.55);
+  c.rect(11, 14, 3, 1, brow);
+  c.rect(18, 14, 3, 1, brow);
+  // nose: a shadow under the lit side
+  c.set(16, 19, skin.dark);
   // mouth
-  c.rect(22, 30, 4, 1, lip);
-  c.set(21, 29, blend(lip, a.skin, 0.4));
-  c.set(26, 29, blend(lip, a.skin, 0.4));
+  c.rect(15, 20, 2, 1, lip);
+  pair(c, 14, 20, blend(lip, a.skin, 0.45));
   // cheeks
-  for (const x of [17, 18, 29, 30]) c.set(x, 28, '#e0707a', 0.22);
-  if (a.freckles) for (const [x, y] of [[19, 27], [21, 28], [26, 28], [28, 27], [20, 29], [27, 29]] as const) c.set(x, y, shade(a.skin, -0.28));
+  for (const x of [11, 12]) pair(c, x, 19, blush, 0.25);
+  if (a.freckles) for (const [x, y] of [[12, 18], [13, 19], [18, 19], [19, 18]] as const) c.set(x, y, shade(a.skin, -0.3));
 }
 
 function drawFacialHair(c: Canvas, a: Appearance, view: View): void {
@@ -447,63 +430,55 @@ function drawFacialHair(c: Canvas, a: Appearance, view: View): void {
   const hr = hairRamp(a.hair.color);
   const head = headMask(view);
   const side = view === 'side';
-  const mouth = side ? mask().rect(14, 30, 3, 1) : mask().rect(22, 30, 4, 1);
+  const mouth = side ? mask().rect(9, 20, 2, 1) : mask().rect(14, 20, 4, 1);
   const lip = blend(shade(a.skin, -0.3), '#a0424a', 0.35);
-  const redrawMouth = () => mouth.each((x, y) => c.set(x, y, lip));
 
   if (a.facialHair === 'stubble') {
-    const area = head.clone().clipRows(26, 33);
-    if (side) area.clipCols(0, 25);
-    area.or(side ? mask().rect(22, 21, 2, 6) : mask().rect(14, 21, 2, 6).rect(32, 21, 2, 6)).and(head);
+    const area = head.clone().clipRows(18, 23);
+    if (side) area.clipCols(0, 16);
+    area.or(side ? mask().rect(15, 14, 1, 4) : mask().rect(9, 14, 1, 4).rect(22, 14, 1, 4)).and(head);
     area.minus(mouth).each((x, y) => {
       if ((x + y) % 2 === 0) c.set(x, y, hr.dark, 0.5);
     });
     return;
   }
-  const mustache = side ? mask().rect(14, 28, 5, 2).put(13, 28) : mask().rows(28, [[20, 27], [19, 21]]).rows(29, [[26, 28]]);
+  const mustache = side ? mask().rect(9, 19, 3, 1) : mask().rows(19, [[13, 18]]).put(13, 20).put(18, 20);
   const shape = mustache.clone();
-  if (a.facialHair === 'goatee') shape.or(side ? mask().rows(31, [[13, 18], [13, 18], [14, 18], [15, 17]]) : centred(mask(), 31, [3, 3, 3, 2, 1.5]));
+  if (a.facialHair === 'goatee') shape.or(side ? mask().rows(21, [[8, 12], [9, 11]]) : centred(mask(), 21, [2, 2, 1]));
   if (a.facialHair === 'beard') {
-    const beard = head.clone().clipRows(23, CHAR_H);
-    if (side) beard.clipCols(0, 25).minus(mask().ellipse(19, 25, 4.5, 3.4)).or(mask().rows(33, [[16, 22], [17, 20]]));
-    else beard.minus(mask().ellipse(23.5, 25.5, 6.8, 4.4)).or(centred(mask(), 33, [5, 4, 3]));
+    const beard = head.clone().clipRows(16, CHAR_H);
+    if (side) beard.clipCols(0, 16).minus(mask().ellipse(13, 17, 3, 2.3)).or(mask().rows(22, [[9, 14], [10, 13]]));
+    else beard.minus(mask().ellipse(16, 17.2, 4.8, 2.8)).or(centred(mask(), 22, [3.5, 2.5, 1.5]));
     shape.or(beard);
   }
   shape.minus(mouth);
   fillPart(c, shape, hr, { outline: 'soft', shadow: 1 });
-  redrawMouth();
+  mouth.each((x, y) => c.set(x, y, lip));
 }
 
 function drawGlasses(c: Canvas, a: Appearance, view: View): void {
   if (view === 'up' || a.glasses === 'none') return;
   const frame = mask();
   const lens = mask();
+  const ring = (x: number, w: number) => {
+    frame.rect(x, 15, w, 4).minus(mask().rect(x + 1, 16, w - 2, 2));
+    lens.rect(x + 1, 16, w - 2, 2);
+    if (a.glasses === 'round') frame.put(x, 15, false).put(x + w - 1, 15, false).put(x, 18, false).put(x + w - 1, 18, false);
+  };
   if (view === 'side') {
-    if (a.glasses === 'round') {
-      frame.ellipse(15.5, 25, 3, 3).minus(mask().ellipse(15.5, 25, 2, 2));
-      lens.ellipse(15.5, 25, 2, 2);
-    } else {
-      frame.rect(12, 22, 7, 6).minus(mask().rect(13, 23, 5, 4));
-      lens.rect(13, 23, 5, 4);
-    }
-    frame.rect(18, 24, 7, 1);
+    ring(9, 4);
+    frame.rect(13, 16, 4, 1);
+  } else if (a.glasses === 'round') {
+    ring(11, 4);
+    ring(17, 4);
+    frame.rect(15, 16, 2, 1).put(10, 16).put(21, 16);
   } else {
-    for (const cx of [18.5, 28.5]) {
-      if (a.glasses === 'round') {
-        frame.ellipse(cx, 25, 3.6, 3.4).minus(mask().ellipse(cx, 25, 2.6, 2.4));
-        lens.ellipse(cx, 25, 2.6, 2.4);
-      } else {
-        frame.rect(Math.round(cx - 3.5), 22, 7, 6).minus(mask().rect(Math.round(cx - 2.5), 23, 5, 4));
-        lens.rect(Math.round(cx - 2.5), 23, 5, 4);
-      }
-    }
-    frame.rect(22, 24, 4, 1).rect(13, 24, 2, 1).rect(33, 24, 2, 1);
+    ring(10, 5);
+    ring(17, 5);
+    frame.rect(15, 16, 2, 1).put(9, 16).put(22, 16);
   }
-  lens.each((x, y) => c.set(x, y, '#dff1ff', 0.18));
+  lens.each((x, y) => c.set(x, y, '#dff1ff', 0.2));
   frame.each((x, y) => c.set(x, y, FRAME_DARK));
-  // a glint on each lens
-  if (view === 'side') c.set(13, 23, '#ffffff', 0.8);
-  else for (const x of [17, 27]) c.set(x, 23, '#ffffff', 0.8);
 }
 
 // ---------------------------------------------------------------------------------------------

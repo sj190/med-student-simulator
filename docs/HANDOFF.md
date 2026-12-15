@@ -1,19 +1,20 @@
 # Handoff
 
-## Latest (2026-12-15, branch `art-revamp`, not merged): graphics revamp, stage 1
-The designer asked for a full art revamp at 3x resolution. The plan has 4 stages, each approved by the
-designer before the next (ROADMAP M6). Stage 1 is done on the `art-revamp` branch and waits for the
-designer's approval. **Don't merge to main until they approve.**
-- **Engine at 48px tiles.**
-  - The game draws at 960x540 with `cameraZoom` 1, so the view is still about 20x11 tiles.
-  - `src/systems/view.ts`: screens still laid out at 640x360 (title, HUD, dialogue, encounter, summary,
-    elevator, study menu, creator) call `useLogicalView()`, which zooms them 1.5x.
-  - `TILE = 48` and `PX = 3` in GridMap.
-  - Tile scripts: `T = 48`. Old 16px drawings still work (each pixel drawn 3x3); `hd(...)` marks new
+## Latest (2026-12-15, branch `art-revamp`, not merged): graphics revamp, stage 1 (2x)
+The designer asked for a full art revamp. The plan has 4 stages, each approved by the designer before the
+next (ROADMAP M6). Stage 1 was first built at 3x (48px tiles); the designer then chose **2x (32px tiles)**
+instead, and everything was redrawn at 2x. Stage 1 waits for the designer's approval. **Don't merge to
+main until they approve.**
+- **Engine at 32px tiles.**
+  - The game draws at 640x360 with `cameraZoom` 1, so the view is still about 20x11 tiles.
+  - `src/systems/view.ts`: screens call `useLogicalView()` (title, HUD, dialogue, encounter, summary,
+    elevator, study menu, creator). At 640x360 its zoom is 1; it only matters if the resolution changes.
+  - `TILE = 32` and `PX = 2` in GridMap.
+  - Tile scripts: `T = 32`. Old 16px drawings still work (each pixel drawn 2x2); `hd(...)` marks new
     full-resolution drawings.
   - Maps rebuilt with identical layouts.
 - **New characters**, in `src/art/character/`, which replaces characterArt.ts.
-  - 48x72 frames in four directions with a walk cycle.
+  - 32x48 frames in four directions with a walk cycle.
   - Shapes are filled with automatic outline and light from the top-left.
   - New options: 14 hair styles, head coverings (hijab, turban, scrub cap, headband), eye colour,
     glasses, facial hair, freckles, 8 outfits, stethoscope, ID badge.
@@ -29,13 +30,13 @@ designer's approval. **Don't merge to main until they approve.**
   - Everything else is still the old art, enlarged.
 - `docs/ART.md`: the style guide and how to add hair styles, outfits and tiles.
 - **Checked in the browser:**
-  - every floor loads with no errors;
-  - starting a shift, dialogue, opening a case;
-  - the attending portrait;
-  - elevator, study menu, the creator (hijab hides the hair row).
+  - at 3x: every floor, a shift, dialogue, a case, the attending portrait, elevator, study menu, creator;
+  - after the switch to 2x: the IM floor with a patient in bed, the creator; build and validate pass.
   - Not opened: the summary screen.
-- **Testing tip:** the browser pane's key presses didn't reach the floor scene. Dispatching
-  KeyboardEvents on `window` from page JavaScript works.
+- **Testing tips:**
+  - The browser pane's key presses didn't reach the floor scene. Dispatching KeyboardEvents on
+    `window` from page JavaScript works.
+  - `node scripts/render-map.mjs im out.png 1 --clean` draws a whole floor for a close look.
 
 ## Earlier (2026-12-15): doorways, presentation button, fresh maps, feedback form
 - Doorways: a `door-header` (wall top) and `door-lintel` (beam and posts) on the Above layer, so

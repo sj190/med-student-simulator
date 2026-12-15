@@ -1,4 +1,4 @@
-// Drawing toolkit for the 3x character art (no Phaser here, so the same code can draw anywhere).
+// Drawing toolkit for the 2x character art (no Phaser here, so the same code can draw anywhere).
 //
 // Each body part has two steps:
 //   1. Build its SHAPE as a Mask (rectangles, ellipses, rows of spans).
@@ -241,7 +241,7 @@ export interface FillOptions {
   open?: { top?: boolean; bottom?: boolean; left?: boolean; right?: boolean };
   /** Add the lit and shadow bands (default true). */
   shading?: boolean;
-  /** Width of the shadow band on the bottom-right (default 2). */
+  /** Width of the shadow band on the bottom-right (default 1). */
   shadow?: number;
 }
 
@@ -249,7 +249,7 @@ export interface FillOptions {
 export function fillPart(c: Canvas, m: Mask, r: Ramp, opts: FillOptions = {}): void {
   const outline = opts.outline ?? true;
   const shading = opts.shading ?? true;
-  const sw = opts.shadow ?? 2;
+  const sw = opts.shadow ?? 1;
   const open = opts.open ?? {};
   const out = (x: number, y: number) => !m.has(x, y);
   m.each((x, y) => {

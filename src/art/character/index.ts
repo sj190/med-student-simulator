@@ -7,7 +7,7 @@ import { drawPatientInBed, BED_W, BED_H } from './inBed';
 
 // Characters for the game: turns an Appearance into a Phaser sprite sheet.
 //
-// Sheet layout: one 48 x 72 frame per (direction, step). Frame names: "down-0", "left-2", ...
+// Sheet layout: one 32 x 48 frame per (direction, step). Frame names: "down-0", "left-2", ...
 //   step 0 = standing, step 1 = left foot forward, step 2 = right foot forward.
 // The drawing itself lives in figure.ts (body, clothes, face) and hair.ts (hair, head coverings).
 
@@ -50,37 +50,37 @@ export function buildCharacterTexture(scene: Phaser.Scene, key: string, a: Appea
   tex.refresh();
 }
 
-/** A patient lying in bed, drawn over the two bed tiles (48 x 96). */
+/** A patient lying in bed, drawn over the two bed tiles (32 x 64). */
 export function buildPatientInBedTexture(scene: Phaser.Scene, key: string, a: Appearance): void {
   const canvas = new Canvas(BED_W, BED_H);
   drawPatientInBed(canvas, a);
   toTexture(scene, key, canvas).refresh();
 }
 
-/** Small "!" speech bubble used to mark someone you should talk to (27 x 33). */
+/** Small "!" speech bubble used to mark someone you should talk to (18 x 20). */
 export function buildAlertTexture(scene: Phaser.Scene, key: string): void {
   if (scene.textures.exists(key)) return;
-  const c = new Canvas(27, 33);
+  const c = new Canvas(18, 20);
   const ink = '#1c2230';
   const paper = '#fbf8ec';
   const red = '#d94b4b';
   // bubble with a soft shadow and a tail
-  c.rect(3, 2, 22, 22, '#000000', 0.18);
-  c.rect(2, 0, 21, 22, ink);
-  c.rect(0, 2, 25, 18, ink);
-  c.rect(3, 1, 19, 20, paper);
-  c.rect(1, 3, 23, 16, paper);
-  c.rect(3, 3, 19, 2, '#ffffff');
-  c.rect(9, 22, 7, 2, ink);
-  c.rect(10, 22, 5, 1, paper);
-  c.rect(11, 24, 3, 3, ink);
-  c.rect(12, 24, 1, 1, paper);
+  c.rect(2, 2, 15, 14, '#000000', 0.18);
+  c.rect(1, 0, 14, 15, ink);
+  c.rect(0, 1, 16, 13, ink);
+  c.rect(2, 1, 12, 13, paper);
+  c.rect(1, 2, 14, 11, paper);
+  c.rect(2, 1, 12, 1, '#ffffff');
+  c.rect(6, 15, 4, 1, ink);
+  c.rect(7, 14, 2, 1, paper);
+  c.rect(7, 16, 2, 2, ink);
+  c.set(7, 15, paper);
   // the "!"
-  c.rect(10, 4, 5, 9, red);
-  c.rect(11, 13, 3, 1, red);
-  c.rect(10, 15, 5, 4, red);
-  c.rect(11, 4, 2, 7, '#ff8a80');
-  c.rect(10, 12, 5, 1, '#a83a3a');
-  c.rect(10, 18, 5, 1, '#a83a3a');
+  c.rect(6, 3, 4, 6, red);
+  c.rect(7, 9, 2, 1, red);
+  c.rect(6, 10, 4, 2, red);
+  c.rect(7, 3, 1, 5, '#ff8a80');
+  c.rect(6, 8, 4, 1, '#a83a3a');
+  c.rect(6, 11, 4, 1, '#a83a3a');
   toTexture(scene, key, c).refresh();
 }

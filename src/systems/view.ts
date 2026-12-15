@@ -2,13 +2,13 @@ import * as Phaser from 'phaser';
 
 // Screen sizes.
 //
-// The game draws at GAME_W x GAME_H. The map is drawn 1:1, with 48px tiles ("3x" art).
-// Screens laid out before the 3x art (title, HUD, encounter, summary...) still use a 640x360 layout.
-// useLogicalView() zooms their camera by UI_ZOOM so that layout fills the screen. Each screen can move
-// to a native 960x540 layout later; until then, 1 layout pixel = 1.5 screen pixels.
+// The game draws at GAME_W x GAME_H. The map is drawn 1:1, with 32px tiles ("2x" art).
+// Screens (title, HUD, encounter, summary...) are laid out in VIEW coordinates. useLogicalView() zooms
+// their camera by UI_ZOOM so that layout fills the screen; at the current size that zoom is 1, so it only
+// matters if the game resolution changes again.
 
-export const GAME_W = 960;
-export const GAME_H = 540;
+export const GAME_W = 640;
+export const GAME_H = 360;
 /** The layout size of screens that use useLogicalView(). */
 export const VIEW = { width: 640, height: 360 } as const;
 export const UI_ZOOM = GAME_W / VIEW.width;

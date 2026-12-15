@@ -3,8 +3,8 @@
 // Output: public/assets/tiles/hospital-structure.png  (floors, walls, doors, elevator, light/shadow overlays)
 //         public/assets/tiles/hospital-props.png      (furniture and equipment, transparent background)
 //
-// Tiles are 48px. Redrawn tiles live in scripts/art/hospital-hd.mjs; the rest are the older 16px drawings
-// below, enlarged 3x, until they are redrawn too (docs/ART.md).
+// Tiles are 32px. Redrawn tiles live in scripts/art/hospital-hd.mjs; the rest are the older 16px drawings
+// below, enlarged 2x, until they are redrawn too (docs/ART.md).
 // Original pixel art in a top-down style, seen slightly from the front ("3/4 view"):
 // walls have a dark top ("cap") and a lit front ("face"); light comes from the top-left, so objects
 // cast soft shadows down and to the right. The tile order comes from scripts/tile-catalog.mjs.

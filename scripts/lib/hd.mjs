@@ -1,5 +1,5 @@
-// Drawing helpers for full-resolution (48px) tiles. Use them inside hd((d) => ...) drawings
-// (see scripts/lib/pixels.mjs and docs/ART.md). All coordinates are tile pixels, 0..47.
+// Drawing helpers for full-resolution (32px) tiles. Use them inside hd((d) => ...) drawings
+// (see scripts/lib/pixels.mjs and docs/ART.md). All coordinates are tile pixels, 0..31.
 //
 // House style:
 //   - light comes from the top-left: top and left edges are lit, bottom and right edges are darker

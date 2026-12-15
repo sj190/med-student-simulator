@@ -1,4 +1,4 @@
-# Art guide (3x pixel art)
+# Art guide (2x pixel art)
 
 All art in the game is original pixel art **drawn in code**: there are no image files to paint. This page
 explains the style and where each kind of art lives, so new art matches the old.
@@ -7,14 +7,14 @@ explains the style and where each kind of art lives, so new art matches the old.
 
 | Thing | Size | Where |
 | --- | --- | --- |
-| Map tile | 48 x 48 px | `scripts/art/*.mjs`, `scripts/make-tilesets.mjs`, `scripts/floors/*.mjs` |
-| Character frame | 48 x 72 px (one tile wide, 1.5 tall) | `src/art/character/` |
-| Patient in bed | 48 x 96 px (over the two bed tiles) | `src/art/character/inBed.ts` |
-| Game screen | 960 x 540 px, about 20 x 11 tiles | `src/systems/view.ts` |
+| Map tile | 32 x 32 px | `scripts/art/*.mjs`, `scripts/make-tilesets.mjs`, `scripts/floors/*.mjs` |
+| Character frame | 32 x 48 px (one tile wide, 1.5 tall) | `src/art/character/` |
+| Patient in bed | 32 x 64 px (over the two bed tiles) | `src/art/character/inBed.ts` |
+| Game screen | 640 x 360 px, about 20 x 11 tiles (enlarged to fit the window) | `src/systems/view.ts` |
 
-Older screens (title, encounter, summary, elevator, study menu, the dialogue box) are still laid out at
-640 x 360 and enlarged 1.5x by `useLogicalView()` in `src/systems/view.ts`. Each can move to a native
-960 x 540 layout later.
+Every pixel is drawn twice as fine as the game's first art (16 px tiles). The other screens (title,
+encounter, summary, elevator, study menu, the dialogue box) are laid out at 640 x 360 too.
+`useLogicalView()` in `src/systems/view.ts` would zoom them if the game resolution ever changes again.
 
 ## Style rules
 
@@ -36,14 +36,14 @@ A tile drawing is a function that receives a painter `d`:
 
 ```js
 'my-tile': hd((d) => {
-  d.r(0, 0, 48, 48, '#d3dbe2');        // rectangle: x, y, width, height, colour (optional alpha)
+  d.r(0, 0, 32, 32, '#d3dbe2');        // rectangle: x, y, width, height, colour (optional alpha)
   d.p(10, 12, '#ffffff');              // one pixel
-  d.ellipse(24, 24, 8, 6, '#3f8f4f');  // ellipse: centre x, y, radius x, y
+  d.ellipse(16, 16, 6, 4, '#3f8f4f');  // ellipse: centre x, y, radius x, y
 })
 ```
 
-- `hd(...)` marks a full-resolution drawing (coordinates 0..47).
-- A drawing **without** `hd` uses the old 16 x 16 grid; each of its pixels becomes 3 x 3. That is how
+- `hd(...)` marks a full-resolution drawing (coordinates 0..31).
+- A drawing **without** `hd` uses the old 16 x 16 grid; each of its pixels becomes 2 x 2. That is how
   tiles that are not redrawn yet keep working.
 - Helpers in `scripts/lib/hd.mjs`:
   - `panel` draws a shaded box with an outline.
@@ -62,11 +62,11 @@ A tile drawing is a function that receives a painter `d`:
 
 Layout rules the maps depend on:
 
-- **Walls** are two tiles tall: `face-upper` above `face-lower`. The baseboard is rows 33–47 of
+- **Walls** are two tiles tall: `face-upper` above `face-lower`. The baseboard is rows 22–31 of
   `face-lower`.
-- **Doors**: the posts are columns 0–5 and 42–47, and the top beam is rows 0–8. `door-header` and
+- **Doors**: the posts are columns 0–3 and 28–31, and the top beam is rows 0–5. `door-header` and
   `door-lintel` are drawn over the player.
-- **Beds**: `bed-head` sits above `bed-foot`. The pillow is rows 10–24 of `bed-head`, which is where the
+- **Beds**: `bed-head` sits above `bed-foot`. The pillow is rows 7–16 of `bed-head`, which is where the
   game draws a patient's head.
 
 ## Characters

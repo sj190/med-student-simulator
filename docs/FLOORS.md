@@ -96,7 +96,7 @@ A wall you look at from the south shows a 2-row **face** (upper + lower) under i
 - **Visual identity**: each floor gets at least its own floor tile(s), its own wall colour (a lower
   wall face with a coloured wainscot, like Surgery's `surg-face-lower`), and 8+ signature props.
 - **Style rules** (match the shared tiles):
-  - 48 x 48 px tiles (see docs/ART.md), top-down "3/4 view": tall things show their front; walls show cap + face.
+  - 32 x 32 px tiles (see docs/ART.md), top-down "3/4 view": tall things show their front; walls show cap + face.
   - Light from the **top-left**: lighter top/left edges, darker bottom/right edges, soft drop
     shadows down and to the right (`d.shadow()`; `d.r(..., '#000000', 0.15)` for shade).
   - Palette: the shared `C` colours in `scripts/lib/pixels.mjs` plus a few floor accents of

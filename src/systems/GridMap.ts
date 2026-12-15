@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 
-export const TILE = 48;
+export const TILE = 32;
 /** Size of one pixel of the old 16px art in world pixels (old textures are shown at this scale). */
 export const PX = TILE / 16;
 
