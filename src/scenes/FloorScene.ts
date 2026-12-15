@@ -149,13 +149,13 @@ export class FloorScene extends Phaser.Scene {
     const loadTilesets = () => {
       const data = this.cache.tilemap.get(key)?.data as { tilesets?: { name: string }[] } | undefined;
       for (const ts of data?.tilesets ?? []) {
-        if (!this.textures.exists(ts.name)) this.load.image(ts.name, `assets/tiles/${ts.name}.png`);
+        if (!this.textures.exists(ts.name)) this.load.image(ts.name, `assets/tiles/${ts.name}.png?v=${__BUILD__}`);
       }
     };
     if (this.cache.tilemap.exists(key)) loadTilesets();
     else {
       this.load.once(`filecomplete-tilemapJSON-${key}`, loadTilesets);
-      this.load.tilemapTiledJSON(key, `assets/maps/${key}.tmj`);
+      this.load.tilemapTiledJSON(key, `assets/maps/${key}.tmj?v=${__BUILD__}`);
     }
   }
 
