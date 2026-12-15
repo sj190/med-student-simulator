@@ -9,8 +9,18 @@
   - The picture is now 184 x 204 at full detail (2x). The room, bed and plain patient are redrawn with the
     character toolkit (`src/art/character/paint.ts`), with every hair style, headwear, glasses, facial
     hair, freckles and eye colour from the creator.
-  - Findings are being redrawn at full detail region by region; any still on the old half-size grid draw
-    through the `legacy` painter in `common.ts` and look chunkier.
+  - All 174 visible findings and the bedside equipment are redrawn at full detail. Each was checked
+    against its catalog "look" text on light and dark skin, and every finding combination used by a
+    real case (550) was rendered and looked over. The finding hooks still receive a half-size
+    `legacy` painter (its name is historical); they all draw on its `.canvas` at full size.
+  - Changes in meaning, to match the catalog text: malar rash is a true butterfly sparing the folds;
+    angle-closure glaucoma shows a red ring round the cornea (conjunctivitis is red all over);
+    Kussmaul breathing is a wide-open mouth, tachypnea parted lips; Raynaud shows white fingertips
+    with two dusky blue; BiPAP (full-face) and CPAP (nose-only) masks now differ; the chest drain's
+    chambers read suction / water seal / collection; casts, splints and the rotated leg replace the sock.
+  - For the designer to look at: arm slings hold a straight forearm (the arm pose is fixed); a cervical
+    collar hides JVD in the one case that has both; one case pairs a face mask with a laryngectomy
+    stoma (oxygen would normally go to the stoma); square glasses partly hide ptosis.
   - Title screen: shows the campus behind the title, slowly panning, with the player's student at the
     hospital doors.
 
