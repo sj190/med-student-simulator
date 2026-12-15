@@ -1,5 +1,6 @@
 import type { Appearance } from '../../content';
 import type { Mood } from '../../content/catalogs';
+import { Canvas } from '../character/paint';
 
 // Shared pieces for the case-screen patient picture: sizes, painters, palette, skin tones and the
 // geometry several body regions agree on (where the forearms and the IV are).
@@ -32,16 +33,22 @@ export interface BodyLook {
 export type Rect = (x: number, y: number, w: number, h: number, color: string) => void;
 
 export interface Painter {
+  /** The full-size canvas this painter draws on: native drawings (Mask + fillPart, full-size coordinates) go here. */
+  canvas: Canvas;
   rect: Rect;
   px: (x: number, y: number, color: string) => void;
   /** 1-pixel line through a list of points */
   line: (points: [number, number][], color: string) => void;
 }
 
-/** The two painters for one layer: `legacy` (old half-size grid, scale 2) and `native` (full size, scale 1). */
+/**
+ * Everything one layer is drawn with: `legacy` (old half-size grid, scale 2), `native` (full size, scale 1)
+ * and the `canvas` itself, for shapes drawn with the character toolkit (Mask + fillPart, src/art/character/paint.ts).
+ */
 export interface Pens {
   legacy: Painter;
   native: Painter;
+  canvas: Canvas;
 }
 
 /** Mixes a colour toward black (amount < 0) or white (amount > 0). */
@@ -62,11 +69,8 @@ export function blend(a: string, b: string, t: number): string {
  * A painter on a canvas where each of its pixels is `scale` x `scale` texture pixels
  * (scale 2 = legacy painter, scale 1 = native painter). Lines are stepped in the painter's own pixels.
  */
-export function painter(ctx: CanvasRenderingContext2D, scale: number): Painter {
-  const rect: Rect = (x, y, w, h, color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x * scale, y * scale, w * scale, h * scale);
-  };
+export function painter(c: Canvas, scale: number): Painter {
+  const rect: Rect = (x, y, w, h, color) => c.rect(x * scale, y * scale, w * scale, h * scale, color);
   const px = (x: number, y: number, color: string) => rect(x, y, 1, 1, color);
   const line = (points: [number, number][], color: string) => {
     for (let i = 1; i < points.length; i++) {
@@ -92,12 +96,12 @@ export function painter(ctx: CanvasRenderingContext2D, scale: number): Painter {
       }
     }
   };
-  return { rect, px, line };
+  return { canvas: c, rect, px, line };
 }
 
 /** Both painters for one canvas. */
-export function pens(ctx: CanvasRenderingContext2D): Pens {
-  return { legacy: painter(ctx, LEGACY_SCALE), native: painter(ctx, 1) };
+export function pens(c: Canvas): Pens {
+  return { legacy: painter(c, LEGACY_SCALE), native: painter(c, 1), canvas: c };
 }
 
 /**
@@ -113,7 +117,7 @@ export function movedPainter(p: Painter, move: (x: number, y: number) => [number
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(x + i, y + j, color);
   };
   const line = (points: [number, number][], color: string) => p.line(points.map(([x, y]) => move(x, y)), color);
-  return { rect, px, line };
+  return { canvas: p.canvas, rect, px, line };
 }
 
 /** Draws one pixel of `color` at each point. */

@@ -1,72 +1,84 @@
 import type { Appearance } from '../../content';
-import { GOWN, GOWN_DARK, GOWN_DOT, SOCK, SOCK_DARK, WHITE, tones, type Leg, type Pens } from './common';
+import { ramp, shade } from '../character/paint';
+import { GOWN, SOCK, tones, type Leg, type Pens } from './common';
+import { fillPart, mask } from './draw';
 import { paintBareFoot, paintFootFindings, paintLapFindings, paintLegFindings } from './findings/lower';
 
-// Lower layer (static): the lap in the gown, both shins and the grip socks.
+// Lower layer (static): both shins, the lap in the gown, and the grip socks. Full size.
 //
 // Findings that change the outline of the plain legs are drawn here, not as overlays:
-//   leg-edema (both shins wider, pitting, ankles spilling over the socks),
+//   leg-edema (both shins wider, shiny and pitting, ankles spilling over the socks),
 //   leg-swelling-left and cellulitis-leg-left (the patient's left shin wider),
-//   enlarged-calves (calves bulge out), thin-wasted (shadow down the shins).
+//   enlarged-calves (calves bulge out, narrow ankles), thin-wasted (thin shins with bony edges).
 //
 // Hook points into findings/lower.ts, in drawing order:
-//   paintLapFindings   after the lap, before the shins
-//   paintLegFindings   after the shins, before the socks
+//   paintLapFindings   after the lap
+//   paintLegFindings   after the lap and shins, before the socks
 //   paintBareFoot      instead of a sock (returns true if it drew a bare foot)
 //   paintFootFindings  after the socks
-// Drawn with the legacy painter (old 92 x 102 grid).
+// The hooks get `legs` on the half-size grid (x, w); on the full-size canvas a shin is x*2 .. (x+w)*2.
 
 export function paintLower(pens: Pens, a: Appearance, f: ReadonlySet<string>): void {
+  const c = pens.canvas;
   const p = pens.legacy;
-  const { rect, px } = p;
   const t = tones(a, f);
+  const skin = ramp(t.skin);
   // leg-edema = both legs swollen; leg-swelling-left = only the patient's left leg (viewer's right), as in a DVT
   const both = f.has('leg-edema');
   const swollen = [both, both || f.has('leg-swelling-left') || f.has('cellulitis-leg-left')];
-  // lap: gown over the thighs, knees at the front edge of the mattress
-  rect(32, 61, 28, 9, GOWN);
-  rect(33, 70, 11, 1, GOWN);
-  rect(48, 70, 11, 1, GOWN);
-  rect(45, 63, 2, 8, GOWN_DARK); // fold between the knees
-  rect(32, 69, 28, 1, GOWN_DARK);
-  for (let x = 34; x < 59; x += 5) px(x, 65, GOWN_DOT);
-  paintLapFindings(p, f);
-  // shins
   const legs: Leg[] = [swollen[0] ? 34 : 36, swollen[1] ? 48 : 49].map((x, i) => ({ x, w: swollen[i] ? 10 : 7, edema: swollen[i] }));
-  for (const { x, w, edema } of legs) {
-    rect(x, 71, w, 14, t.skin);
-    rect(x + w - 2, 71, 2, 14, t.skinShade); // shade on the right
-    if (f.has('enlarged-calves')) {
-      // big, firm calves (pseudohypertrophy): the upper shin bulges out on both sides, then narrows to the ankle
-      rect(x - 1, 72, 1, 8, t.skin);
-      rect(x - 2, 74, 1, 4, t.skin);
-      rect(x + w, 72, 1, 8, t.skinShade);
-      rect(x + w + 1, 74, 1, 4, t.skinShade);
-      rect(x - 1, 74, 1, 4, t.skinLight);
-      rect(x + 1, 81, w - 2, 1, t.skinShade); // narrow ankle under the bulge
+  const calves = f.has('enlarged-calves');
+  const thin = f.has('thin-wasted');
+
+  // shins (first, so the gown hem overlaps their tops)
+  for (const { x: lx, w: lw, edema } of legs) {
+    const x = lx * 2;
+    const w = lw * 2;
+    const m = mask();
+    for (let y = 140; y < 172; y++) {
+      let inset = y > 156 ? 1 : 0; // the shin narrows toward the ankle
+      if (thin && !edema) inset += 1;
+      let bulge = 0;
+      if (calves) bulge = y < 146 ? 2 : y < 158 ? 4 : y < 162 ? 0 : -1; // big calves, narrow ankles
+      if (edema) inset = 0;
+      m.rect(x + inset - bulge, y, w - (inset - bulge) * 2, 1);
     }
-    rect(x, 71, w, 1, t.skinShade); // under the gown hem
+    if (edema) m.rect(x - 2, 162, w + 4, 10); // swollen ankle spilling over the sock
+    fillPart(c, m, skin, { outline: 'soft' });
     if (edema) {
-      rect(x + 2, 74, 1, 9, t.skinLight); // shiny, tight skin
-      rect(x + 3, 78, 2, 1, t.skinDark); // pitting dent
-      rect(x - 1, 82, w + 2, 3, t.skin); // swollen ankle, spilling over the sock
-      rect(x + w - 1, 82, 2, 3, t.skinShade);
+      c.rect(x + 4, 148, 2, 16, skin.hi, 0.8); // tight, shiny skin
+      c.rect(x + 6, 156, 4, 2, skin.dark); // pitting dent
+      c.rect(x + 7, 156, 2, 1, skin.outline, 0.5);
     } else {
-      rect(x + 1, 82, w - 2, 2, t.skinShade); // ankle
+      c.rect(x + 3 + (thin ? 1 : 0), 145, 1, 14, skin.light); // shin bone catching the light
+      c.rect(x + 2, 164, w - 4, 2, skin.dark, 0.5); // ankle bones
+      if (thin) c.rect(x + w - 4, 144, 1, 18, skin.dark);
     }
-    if (f.has('thin-wasted') && !edema) rect(x, 72, 1, 10, t.skinShade); // thin shins: shadow on both edges
+    if (calves) c.rect(x - 2, 147, 2, 9, skin.light);
   }
+
+  // lap: the gown over both thighs, knees at the front edge of the mattress
+  const g = ramp(GOWN);
+  const lap = mask().rect(64, 122, 56, 16).ellipse(77.5, 137, 13.5, 4).ellipse(106.5, 137, 13.5, 4);
+  fillPart(c, lap, g, { open: { top: true } });
+  c.rect(90, 126, 4, 15, g.dark); // fold between the knees
+  c.rect(91, 128, 1, 11, g.outline, 0.5);
+  for (const [x, y] of [[69, 130], [79, 128], [100, 130], [111, 128], [74, 135], [106, 135]]) c.rect(x, y, 2, 2, '#b9dcd6');
+  c.rect(66, 123, 52, 1, g.light);
+  paintLapFindings(p, f);
   paintLegFindings(p, t, f, legs);
+
   // grip socks (a finding may show a bare foot instead)
-  legs.forEach(({ x, w }, i) => {
-    const sx = x - 1;
-    const sw = w + 2;
-    if (paintBareFoot(p, t, f, i, sx, sw)) return;
-    rect(sx, 85, sw, 5, SOCK);
-    rect(sx, 85, sw, 1, SOCK_DARK);
-    rect(sx, 89, sw, 1, SOCK_DARK);
-    px(sx + 2, 87, WHITE);
-    px(sx + 5, 87, WHITE);
+  const sock = ramp(SOCK);
+  legs.forEach(({ x: lx, w: lw }, i) => {
+    if (paintBareFoot(p, t, f, i, lx - 1, lw + 2)) return;
+    const sx = lx * 2 - 2;
+    const sw = lw * 2 + 4;
+    fillPart(c, mask().rect(sx, 170, sw, 10).rect(sx + 1, 168, sw - 2, 2), sock);
+    c.rect(sx + 1, 170, sw - 2, 1, shade(SOCK, -0.18)); // ribbed cuff
+    c.rect(sx + 1, 172, sw - 2, 1, shade(SOCK, 0.18));
+    for (let gx = sx + 3; gx < sx + sw - 2; gx += 4) c.rect(gx, 175, 2, 2, '#f8f3e3'); // grip dots
   });
+  c.rect(60, 180, 64, 2, '#000000', 0.12); // shadow under the feet
   paintFootFindings(p, t, f, legs);
 }

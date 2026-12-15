@@ -1,118 +1,141 @@
 import type { Appearance } from '../../content';
-import { blend, limpArm, tones, GOWN, GOWN_DARK, GOWN_DOT, type BodyLook, type Painter, type Pens, type Tones } from './common';
-import { hairTones, headPainters, paintBackHair, paintFace, paintHair, paintHead } from './body-head';
+import { Canvas, ramp, shade } from '../character/paint';
+import { limpArm, tones, GOWN, type BodyLook, type Pens, type Tones } from './common';
+import { fillPart, line, mask, pair } from './draw';
+import { hairTones, moveHead, paintBackHair, paintFace, paintHair, paintHead, paintHeadwearBack, paintHeadwearFront } from './body-head';
 import { paintArmFindings } from './findings/arms';
 import { paintHeadAfterFace, paintHeadAfterHair, paintTubesAndMasks } from './findings/head';
 import { paintNeckFindings, paintNeckOverFace } from './findings/neck';
 import { paintChestOverArms, paintTorsoBulges, paintTorsoFindings } from './findings/torso';
 
 // Upper layer (rises and falls with breathing, scaled from the hips): torso in the gown, arms, neck, and
-// the head (drawn by body-head.ts). This file sets the drawing order for the whole layer.
+// the head (drawn by body-head.ts). This file sets the drawing order for the whole layer. Full size.
 //
 // Findings that change the outline of the plain body are drawn here, not as overlays:
 //   ascites / distended-abdomen (round, swollen belly), gravid-abdomen (large, low pregnant belly),
-//   arm-weakness-left / arm-weakness-right (the limp arm sags and hangs lower).
+//   arm-weakness-left / arm-weakness-right (the limp arm sags and hangs lower), thin-wasted (bony shoulders).
 //
 // Drawing order and hook points (base parts in CAPITALS):
-//   BACK HAIR (body-head) > TORSO, BELLY > paintTorsoBulges > GOWN DOTS, NECKLINE > paintTorsoFindings >
-//   ARMS > paintArmFindings > paintChestOverArms > NECK > paintNeckFindings > HEAD (body-head) >
-//   FACE (body-head, with the findings/face.ts hooks) > paintHeadAfterFace > paintNeckOverFace >
-//   HAIR (body-head) > paintHeadAfterHair > paintTubesAndMasks
-// Drawn with the legacy painter (old 92 x 102 grid).
+//   BACK HAIR > TORSO, BELLY > paintTorsoBulges > GOWN PATTERN, NECKLINE > paintTorsoFindings >
+//   ARMS > paintArmFindings > paintChestOverArms > NECK (+ hijab drape) > paintNeckFindings > HEAD >
+//   FACE (with the findings/face.ts hooks) > paintHeadAfterFace > paintNeckOverFace >
+//   HAIR, HEADWEAR, GLASSES > paintHeadAfterHair > paintTubesAndMasks
+// drowsy (head bowed) and head-tilt move everything above the neck at the end (moveHead in body-head.ts).
 
 export function paintUpper(pens: Pens, a: Appearance, look: BodyLook): void {
   const p = pens.legacy;
+  const c = pens.canvas;
   const f = look.findings;
   const t = tones(a, f);
   const hair = hairTones(a);
   const style = a.hair.style;
-  // drowsy bows the head, head-tilt tilts it; everything on the head is drawn with these painters
-  const { head, face } = headPainters(p, f);
 
-  paintBackHair(p, style, hair);
-  paintTorso(p, t, f);
-  paintArms(p, t, f);
+  paintBackHair(c, a);
+  paintHeadwearBack(c, a);
+  paintTorso(pens, t, f);
+  paintArms(c, t, f);
   paintArmFindings(p, t, f);
   paintChestOverArms(p, f);
-  paintNeck(p, t);
+  paintNeck(c, t);
+  paintHeadwearFront(c, a);
   paintNeckFindings(p, t, f);
-  paintHead(head, t, f);
-  paintFace(face, t, look, hair.hairDark);
-  paintHeadAfterFace(face, f);
+  paintHead(c, t, f, a);
+  paintFace(pens, t, look, a);
+  paintHeadAfterFace(p, f);
   paintNeckOverFace(p, t, f);
-  paintHair(head, style, hair);
-  paintHeadAfterHair(head, t, f, style, hair);
-  paintTubesAndMasks(face, p, f);
+  paintHair(c, a);
+  paintHeadAfterHair(p, t, f, style, hair);
+  paintTubesAndMasks(p, p, f);
+  moveHead(c, f);
 }
 
-/** Torso in the gown (with the belly shapes), gown dots and neckline, and the torso finding hooks. */
-function paintTorso(p: Painter, t: Tones, f: ReadonlySet<string>): void {
-  const { rect, px } = p;
+/** Torso in the gown (with the belly shapes), the gown pattern and neckline, and the torso finding hooks. */
+function paintTorso(pens: Pens, t: Tones, f: ReadonlySet<string>): void {
+  const c = pens.canvas;
+  const p = pens.legacy;
+  const g = ramp(GOWN);
   const belly = f.has('ascites') || f.has('distended-abdomen'); // fluid or gas-filled bowel: same round, swollen belly
-  rect(33, 34, 26, 2, GOWN); // shoulders
-  rect(31, 36, 30, 27, GOWN);
+  const gravid = f.has('gravid-abdomen');
+  // shoulders rounded, a little wider at the hips
+  const torso = mask().rows(66, [[70, 113], [67, 116], [65, 118], [64, 119], [63, 120]]).rect(62, 71, 60, 55);
+  if (belly) torso.ellipse(91.5, 108, 34, 17);
+  fillPart(c, torso, g, { open: { bottom: true }, shadow: 2 });
   if (belly) {
-    rect(29, 47, 34, 15, GOWN); // swollen belly pushes the gown out
-    rect(30, 45, 32, 2, GOWN);
-    rect(31, 49, 4, 6, GOWN_DOT); // light on the curve
-    rect(30, 61, 32, 2, GOWN_DARK); // shadow under the belly
-    rect(45, 53, 2, 1, GOWN_DARK); // umbilicus pushing through
+    for (let y = 98; y < 118; y++) c.set(62 + Math.round(Math.abs(y - 108) * 0.3), y, g.hi, 0.7); // light on the curve
+    c.rect(62, 121, 60, 3, g.dark); // shadow under the belly
+    c.rect(90, 107, 4, 2, g.dark); // umbilicus pushing through
   }
-  rect(31, 62, 30, 1, GOWN_DARK);
-  if (f.has('gravid-abdomen')) paintGravidBelly(p);
+  if (gravid) paintGravidBelly(c);
   paintTorsoBulges(p, f);
-  for (let y = 40; y < 60; y += 5) for (let x = 34 + ((y / 5) % 2) * 2; x < 59; x += 5) px(x, y, GOWN_DOT);
-  // neckline
-  rect(42, 34, 8, 2, t.skinShade);
-  rect(43, 36, 6, 1, t.skinShade);
-  rect(44, 37, 4, 1, t.skinShade);
-  rect(41, 34, 1, 3, GOWN_DARK);
-  rect(50, 34, 1, 3, GOWN_DARK);
+  // gown pattern: small dots in offset rows, then a few folds
+  for (let y = 80; y < 122; y += 10) {
+    for (let x = 68 + ((y / 10) % 2) * 5; x < 118; x += 10) {
+      if (!torso.has(x, y) || (gravid && (x - 92) ** 2 / 1089 + (y - 107) ** 2 / 625 < 1)) continue;
+      c.set(x, y, '#c6e4df');
+      c.set(x + 1, y, '#b9dcd6');
+      c.set(x, y + 1, '#b9dcd6');
+    }
+  }
+  if (!belly && !gravid) {
+    line(c, [78, 96], [82, 118], g.dark);
+    line(c, [105, 96], [102, 118], g.dark);
+  }
+  c.rect(62, 124, 60, 2, g.dark);
+  // neckline: a V of skin, edged by the gown
+  const skinV = shade(t.skin, -0.12);
+  for (let y = 66; y < 76; y++) {
+    const half = Math.max(1, 8 - Math.floor((y - 66) * 0.8));
+    c.rect(92 - half, y, half * 2, 1, skinV);
+    c.set(91 - half, y, g.outline);
+    c.set(92 + half, y, g.outline);
+  }
+  if (f.has('thin-wasted')) {
+    pair(c, 66, 68, g.outline); // bony shoulder tips
+    pair(c, 67, 67, g.outline);
+  }
   paintTorsoFindings(p, t, f);
 }
 
-/** Gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower). */
-function paintArms({ rect }: Painter, t: Tones, f: ReadonlySet<string>): void {
-  for (const x of [27, 60]) {
-    const limp = limpArm(f, x);
-    const drop = limp ? 1 : 0;
-    const len = limp ? 16 : 13;
-    rect(x, 35 + drop, 5, 10, GOWN);
-    rect(x, 44 + drop, 5, 1, GOWN_DARK);
-    rect(x, 45 + drop, 5, len, t.skin);
-    rect(x === 27 ? x : x + 4, 45 + drop, 1, len, t.skinShade);
-  }
-  rect(31, 36, 1, 22, GOWN_DARK); // arm / body edges
-  rect(60, 36, 1, 22, GOWN_DARK);
-}
-
-/** The plain neck. */
-function paintNeck({ rect }: Painter, t: Tones): void {
-  rect(42, 28, 8, 7, t.skinShade);
-  rect(43, 28, 6, 4, t.skin);
-}
-
 /** gravid-abdomen: a large, round, low pregnant belly under the gown (bigger and lower than ascites). */
-function paintGravidBelly({ px }: Painter): void {
-  // an oval dome: light on the upper left, shade on the right, a dark rim along the bottom over the lap
-  const cx = 46;
-  const cy = 53;
-  const rx = 16.5;
-  const ry = 12.5;
-  const side = blend(GOWN, GOWN_DARK, 0.6);
-  for (let y = 41; y <= 66; y++) {
-    for (let x = 29; x <= 63; x++) {
-      const dx = (x - cx) / rx;
-      const dy = (y - cy) / ry;
-      const d = dx * dx + dy * dy;
-      if (d > 1) continue;
-      let c = GOWN;
-      if (dy > 0.25 && d > 0.72) c = GOWN_DARK;
-      else if (dx > 0.62) c = side;
-      else if ((x - 38) ** 2 / 9 + (y - 48) ** 2 / 12 < 1) c = GOWN_DOT;
-      px(x, y, c);
+function paintGravidBelly(c: Canvas): void {
+  const g = ramp(GOWN);
+  const dome = mask().ellipse(92, 107, 33, 25);
+  fillPart(c, dome, g, { shadow: 3 });
+  c.rect(78, 92, 10, 8, g.hi, 0.5); // light on the upper left of the dome
+  c.rect(76, 96, 6, 6, g.hi, 0.35);
+  c.rect(91, 114, 4, 2, g.dark); // umbilicus pushing through
+}
+
+/** Gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower). */
+function paintArms(c: Canvas, t: Tones, f: ReadonlySet<string>): void {
+  const g = ramp(GOWN);
+  const skin = ramp(t.skin);
+  for (const side of [0, 1] as const) {
+    const limp = limpArm(f, side === 0 ? 27 : 60);
+    const drop = limp ? 2 : 0;
+    const len = limp ? 32 : 26;
+    const x0 = side === 0 ? 54 : 120;
+    const fore = mask();
+    for (let y = 89 + drop; y < 90 + drop + len; y++) {
+      const narrow = y > 104 + drop ? 1 : 0; // the wrist is narrower than the forearm
+      fore.rect(x0 + 1 + (side === 0 ? narrow : 0), y, 8 - narrow, 1);
     }
+    fillPart(c, fore, skin, { outline: 'soft' });
+    c.rect(x0 + (side === 0 ? 2 : 3), 92 + drop, 1, len - 8, skin.light);
+    const sleeve = mask().rect(x0, 70 + drop, 10, 20).rows(68 + drop, [[x0 + 3, x0 + 9], [x0 + 1, x0 + 9]]);
+    fillPart(c, sleeve, g, { shadow: 2 });
+    c.rect(x0 + 1, 87 + drop, 8, 1, g.dark); // hem
+    c.rect(x0 + 1, 88 + drop, 8, 1, g.light);
   }
-  px(46, 57, GOWN_DARK); // umbilicus pushing through
-  px(47, 57, GOWN_DARK);
+  // where the arms meet the body
+  c.rect(63, 72, 1, 44, g.outline);
+  c.rect(120, 72, 1, 44, g.outline);
+}
+
+/** The plain neck, with the shadow under the jaw. */
+function paintNeck(c: Canvas, t: Tones): void {
+  const skin = ramp(t.skin);
+  fillPart(c, mask().rect(84, 52, 16, 16), skin, { outline: 'soft', open: { top: true } });
+  c.rect(85, 56, 14, 3, skin.dark, 0.5);
+  c.rect(86, 60, 1, 6, skin.light);
 }
