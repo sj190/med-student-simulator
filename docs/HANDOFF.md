@@ -1,8 +1,22 @@
 # Handoff
 
-## Latest (2026-12-15): graphics revamp, stage 2 on branch `art-revamp`
-- **Stage 1 approved and merged to main** (live). The designer approved the 2x style.
-- **Stage 2 (not merged, waits for the designer's approval):** all 47 remaining shared hospital tiles redrawn at
+## Latest (2026-12-15): graphics revamp, stage 3 on branch `art-revamp`
+- **Stages 1 and 2 approved and merged to main** (live).
+- **Stage 3 (not merged, waits for the designer's approval):** every floor's own tiles redrawn at 32px
+  (lobby 56, campus 67, study 13, IM 9, surgery 63, OB/GYN 39, psych 66, neuro 38 plus two wall
+  pictures, peds 52 plus the aquarium, FM 48). Shared outdoor tiles (`scripts/lib/outdoor-art.mjs`)
+  and the aquarium (`aquariumSceneHD`) redrawn too; `pictureArtHD` paints multi-tile pictures at
+  32px. No tile is drawn on the old 16px grid any more (`npm run maps` would list it).
+  - Map layouts unchanged (every .tmj identical). All 10 floors load in the browser without errors.
+  - Small visible changes: lobby café chairs now face their tables; the hospital's upper entrance
+    tiles show the sliding doors open (matching the lower tiles); the OB nursery window is framed
+    inside the wall instead of covering it.
+  - Known, older: on the surgery (green) and OB (rose) walls, shared wall pieces like the gas panel
+    and the lower window have no coloured band, so the band has small gaps.
+- Next: stage 4, case-screen portraits and findings (`src/art/patientBodyArt.ts`), title screen.
+
+## Stage 2 (2026-12-15, merged)
+- **Shared hospital tiles:** all 47 remaining shared hospital tiles redrawn at
   32px in `scripts/art/hospital-hd-more.mjs`: carpet, supply and break-room floors, ceiling light,
   signs, cork board, whiteboards, way-finding arrow, elevator (2x2) and call button, desks, office
   chair, printer, coffee, bookshelves, carts, wheelchair, waiting chairs, linen cart, supply racks,

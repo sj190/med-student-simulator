@@ -285,11 +285,15 @@ export function writeSheet(name, tiles, art) {
   const OUT_DIR = 'public/assets/tiles';
   mkdirSync(OUT_DIR, { recursive: true });
   const sheet = makeSheet(tiles.length);
+  const old = [];
   tiles.forEach(([tileName], n) => {
     const draw = art[tileName];
     if (!draw) throw new Error(`No drawing for tile "${tileName}" in ${name}`);
+    if (!draw.hd) old.push(tileName);
     draw(painter(sheet, n, !!draw.hd));
   });
+  // every tile should be drawn at full resolution (hd); list any still on the old 16px grid
+  if (old.length) console.log(`  ${name}: ${old.length} tile(s) still drawn on the old 16px grid: ${old.join(', ')}`);
   writeFileSync(`${OUT_DIR}/${name}.png`, encodePng(sheet));
   if (process.env.PREVIEW_DIR) writeFileSync(`${process.env.PREVIEW_DIR}/${name}-x4.png`, encodePng(scale(sheet, 4)));
   console.log(`Wrote ${OUT_DIR}/${name}.png (${sheet.W}x${sheet.H}, ${tiles.length} tiles)`);

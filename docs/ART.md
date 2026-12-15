@@ -58,7 +58,15 @@ A tile drawing is a function that receives a painter `d`:
   patient room) and `scripts/art/hospital-hd-more.mjs` (signs, boards, elevator, office, waiting and
   break-room furniture). A drawing there replaces the old one with the same name in
   `scripts/make-tilesets.mjs`, which is kept only as a fallback.
-- **Each floor's own tiles** live in `scripts/floors/<floor>.mjs`.
+- **Each floor's own tiles** live in `scripts/floors/<floor>.mjs`, all drawn with `hd()`. Shared
+  32px pieces a floor can reuse: `faceUpperHD`, `faceLowerHD`, `hallBaseHD`, `plateHD`
+  (hospital-hd.mjs); `deskTop`, `cartBody`, `shelf`, `supplyRack`, `counterBase`,
+  `kitchenCounter`, `couch`, `chairBack` (hospital-hd-more.mjs).
+- **Outdoor tiles** (grass, paths, trees, hedges, flower beds, benches) are in
+  `scripts/lib/outdoor-art.mjs`; `grassHD` and `paversHD` make variations.
+- **Big pictures** cut into tiles (windows, murals, wall screens, the aquarium) use `pictureArtHD`
+  in `scripts/lib/pictures.mjs`: the scene is painted at 32 px per tile (a 4x2 window is 128x64).
+- `npm run maps` lists any tile still drawn on the old 16px grid (there are none now); keep it so.
 - After a change, run `npm run maps`. To view a whole floor as one picture, run
   `node scripts/render-map.mjs <floor> out.png 1 --clean`.
 

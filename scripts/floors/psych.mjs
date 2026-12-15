@@ -10,9 +10,12 @@
 // end of the hallway (grass, a path loop, raised beds, a bird bath, trees and benches).
 // Rows: 0 cap, 1-2 north faces, 3-8 north rooms, 9 cap, 10-11 hallway wall face, 12-15 hallway,
 //       16 cap, 17-18 south room faces, 19-23 south rooms, 24 cap.
+// All tiles are drawn at full resolution (32 x 32 px; see docs/ART.md).
 
 import { createFloor } from '../lib/floor-kit.mjs';
-import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
+import { C, hd, rand } from '../lib/pixels.mjs';
+import { clip, line, panel, softShadow, speckle, tone, vgrad } from '../lib/hd.mjs';
+import { faceLowerHD, faceUpperHD, plateHD } from '../art/hospital-hd.mjs';
 import { OUTDOOR_ART, tree } from '../lib/outdoor-art.mjs';
 
 // ---------------------------------------------------------------------------------------------
@@ -71,6 +74,10 @@ const TILES = [
   ['garden-door', false],
 ];
 
+// ---------------------------------------------------------------------------------------------
+// Art: every drawing is full resolution (hd: 32 x 32 px per tile; see docs/ART.md)
+// ---------------------------------------------------------------------------------------------
+
 // soft lavender (the floor's accent), sage, plum, birch wood
 const V = { purple: '#8a5fb0', light: '#b08fd0', pale: '#dccfec', paler: '#ece4f5', groove: '#c6b3de', dark: '#6a4590' };
 const SAGE = { base: '#8fb79a', light: '#b3d3bb', dark: '#6c957a' };
@@ -83,558 +90,963 @@ const QUILTS = {
   b: { base: '#8fb79a', light: '#b3d3bb', dark: '#6c957a' },
   c: { base: '#8aa9cf', light: '#adc5e3', dark: '#6886ad' },
 };
-const WOOD_TOP = '#dcc09a';
+const WD = { wood: '#b08a62', light: '#c9a77c', top: '#dcc09a', dark: '#8a6d4f', deep: '#5f4a37' };
+const SHADE = '#0b0f1e';
 
-/** Light birch planks (day room, group room, patient rooms). */
+/** Light birch planks, 8 px wide boards with staggered ends (day room, group room, patient rooms). */
 function planks(d) {
-  d.r(0, 0, 16, 16, BIRCH.base);
-  for (const y of [0, 4, 8, 12]) { d.r(0, y, 16, 1, BIRCH.light); d.r(0, y + 3, 16, 1, BIRCH.dark); }
-  for (const [x, y] of [[6, 0], [13, 4], [2, 8], [9, 12]]) { d.r(x, y, 1, 3, BIRCH.dark); d.p(x + 1, y + 1, BIRCH.light); }
+  const tones = [BIRCH.base, '#dfcaa3', '#e7d4b1', '#dbc59e', '#e5d1ad'];
+  const seams = [[12], [26], [4, 22], [18]];
   const rnd = rand(41);
-  for (let i = 0; i < 6; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), '#d8c39c');
+  for (let row = 0; row < 4; row++) {
+    const y = row * 8;
+    const cuts = [0, ...seams[row], 32];
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const x0 = cuts[i];
+      const x1 = cuts[i + 1];
+      const c = tones[(row * 2 + i * 3) % tones.length];
+      d.r(x0, y, x1 - x0, 8, c);
+      d.r(x0, y, x1 - x0, 1, tone(c, 0.12));
+      d.r(x0, y + 7, x1 - x0, 1, tone(c, -0.1));
+      for (let g = 0; g < 2; g++) {
+        const gy = y + 2 + Math.floor(rnd() * 4);
+        const gx = x0 + Math.floor(rnd() * Math.max(1, x1 - x0 - 6));
+        d.r(gx, gy, Math.min(4 + Math.floor(rnd() * 7), x1 - gx), 1, tone(c, -0.06), 0.8);
+      }
+      if (x0 > 0) { d.r(x0, y + 1, 1, 6, tone(c, -0.14)); d.r(x0 + 1, y + 1, 1, 6, BIRCH.light, 0.6); }
+    }
+  }
+  speckle(d, 0, 0, 32, 32, ['#d8c39c', '#efe2c8'], 12, 43, 0.7);
 }
 
-/** Calm-blue vinyl squares (hallway, lobby, station). */
+/** Calm-blue vinyl squares, four per tile (hallway, lobby, station). */
 function hallTile(d, fleck) {
-  d.r(0, 0, 16, 16, '#cbd9e7');
-  d.r(0, 0, 16, 1, '#dce6f0'); d.r(0, 0, 1, 16, '#dce6f0');
-  d.r(0, 15, 16, 1, '#b5c6d8'); d.r(15, 0, 1, 16, '#b5c6d8');
-  const rnd = rand(fleck ? 43 : 31);
-  for (let i = 0; i < 10; i++) d.p(1 + Math.floor(rnd() * 14), 1 + Math.floor(rnd() * 14), rnd() < 0.5 ? '#d7e2ed' : '#bfcedd');
-  if (fleck) for (const [x, y] of [[4, 5], [11, 3], [8, 10], [3, 12], [12, 12]]) d.p(x, y, V.light);
+  for (const [qx, qy] of [[0, 0], [16, 0], [0, 16], [16, 16]]) {
+    d.r(qx, qy, 16, 16, (qx + qy) % 32 ? '#c6d5e4' : '#cbd9e7');
+    d.r(qx, qy, 16, 1, '#dce6f0');
+    d.r(qx, qy, 1, 16, '#dce6f0');
+    d.r(qx, qy + 15, 16, 1, '#b5c6d8');
+    d.r(qx + 15, qy, 1, 16, '#b5c6d8');
+  }
+  speckle(d, 1, 1, 30, 30, ['#d7e2ed', '#bfcedd'], 26, fleck ? 43 : 31, 0.9);
+  for (let i = 0; i < 6; i++) d.r(6 + i, 22 - i, 2, 1, '#ffffff', 0.07); // ceiling-light sheen
+  if (fleck) {
+    for (const [x, y] of [[8, 10], [22, 6], [16, 20], [6, 25], [25, 24], [12, 4]]) {
+      d.r(x, y, 2, 1, V.light);
+      d.p(x, y + 1, V.groove);
+    }
+  }
 }
 
 /** One piece of a lavender area rug laid on the birch floor; n/s/w/e = which edges this piece has. */
 function rug(d, n, s, w, e) {
   planks(d);
-  const field = '#cdbbe2', border = '#9a7fbf', borderLight = '#b39ad3', stripe = '#ece4f5', dot = '#b9a3d6';
-  const x0 = w ? 1 : 0, x1 = e ? 15 : 16, y0 = n ? 1 : 0, y1 = s ? 15 : 16;
+  const field = '#cdbbe2';
+  const border = '#9a7fbf';
+  const borderLight = '#b39ad3';
+  const stripe = '#ece4f5';
+  const dot = '#b9a3d6';
+  const x0 = w ? 3 : 0;
+  const x1 = e ? 29 : 32;
+  const y0 = n ? 2 : 0;
+  const y1 = s ? 29 : 32;
   d.r(x0, y0, x1 - x0, y1 - y0, field);
-  for (const [px, py] of [[4, 4], [12, 12], [12, 4], [4, 12]]) {
-    if ((px + py) % 16 !== 0) continue; // diamonds on a diagonal grid
-    d.p(px, py - 1, dot); d.p(px - 1, py, dot); d.p(px + 1, py, dot); d.p(px, py + 1, dot);
+  speckle(d, x0, y0, x1 - x0, y1 - y0, ['#c6b2dd', '#d4c4e7'], 30, 47 + (n ? 1 : 0) + (w ? 2 : 0), 0.8);
+  // small diamonds on a diagonal grid (continues across the pieces)
+  for (const [px, py] of [[8, 24], [24, 8]]) {
+    for (let k = -2; k <= 2; k++) d.r(px - (2 - Math.abs(k)), py + k, 1 + 2 * (2 - Math.abs(k)), 1, dot);
+    d.p(px, py, stripe);
   }
-  const ix0 = w ? 3 : 0, ix1 = e ? 13 : 16, iy0 = n ? 3 : 0, iy1 = s ? 13 : 16;
-  if (n) d.r(ix0, 3, ix1 - ix0, 1, stripe);
-  if (s) d.r(ix0, 12, ix1 - ix0, 1, stripe);
-  if (w) d.r(3, iy0, 1, iy1 - iy0, stripe);
-  if (e) d.r(12, iy0, 1, iy1 - iy0, stripe);
-  if (n) { d.r(x0, 1, x1 - x0, 2, border); d.r(x0, 1, x1 - x0, 1, borderLight); }
-  if (s) { d.r(x0, 13, x1 - x0, 2, border); d.r(x0, 15, x1 - x0, 1, '#000000', 0.12); }
-  if (w) { d.r(1, y0, 2, y1 - y0, border); d.r(1, y0, 1, y1 - y0, borderLight); }
-  if (e) { d.r(13, y0, 2, y1 - y0, border); d.r(15, y0 + 1, 1, y1 - y0, '#000000', 0.12); }
-  // rounded corners
-  if (n && w) d.p(1, 1, BIRCH.base);
-  if (n && e) d.p(14, 1, BIRCH.base);
-  if (s && w) d.p(1, 14, BIRCH.base);
-  if (s && e) d.p(14, 14, BIRCH.base);
+  const ix0 = w ? 9 : 0;
+  const ix1 = e ? 23 : 32;
+  const iy0 = n ? 8 : 0;
+  const iy1 = s ? 23 : 32;
+  if (n) d.r(ix0, 8, ix1 - ix0, 1, stripe);
+  if (s) d.r(ix0, 22, ix1 - ix0, 1, stripe);
+  if (w) d.r(9, iy0, 1, iy1 - iy0, stripe);
+  if (e) d.r(22, iy0, 1, iy1 - iy0, stripe);
+  if (n) { d.r(x0, 2, x1 - x0, 4, border); d.r(x0, 2, x1 - x0, 1, borderLight); d.r(x0, 5, x1 - x0, 1, tone(border, -0.15)); }
+  if (s) { d.r(x0, 25, x1 - x0, 4, border); d.r(x0, 25, x1 - x0, 1, borderLight); d.r(x0, 29, x1 - x0, 1, SHADE, 0.12); }
+  if (w) { d.r(3, y0, 4, y1 - y0, border); d.r(3, y0, 1, y1 - y0, borderLight); d.r(6, y0, 1, y1 - y0, tone(border, -0.15)); }
+  if (e) { d.r(25, y0, 4, y1 - y0, border); d.r(25, y0, 1, y1 - y0, borderLight); d.r(29, y0 + 1, 1, y1 - y0, SHADE, 0.12); }
+  // fringe on the short ends
+  if (w) for (let y = y0 + 1; y < y1 - 1; y += 2) d.r(0, y, 3, 1, stripe, 0.9);
+  if (e) for (let y = y0 + 1; y < y1 - 1; y += 2) d.r(29, y, 3, 1, stripe, 0.9);
 }
 
 /** Lower wall face with a wooden chair rail and a soft lavender beadboard wainscot. */
 function psychLower(d) {
-  faceLower(d);
-  d.r(0, 5, 16, 6, V.pale);
-  for (const x of [3, 7, 11, 15]) { d.r(x, 5, 1, 6, V.groove); d.r(x - 3, 5, 1, 6, V.paler, 0.8); }
-  d.r(0, 3, 16, 1, '#dcc09a'); d.r(0, 4, 16, 1, C.wood); // chair rail
-  d.r(0, 5, 16, 1, '#000000', 0.1);
-  d.r(0, 10, 16, 1, V.groove);
+  faceLowerHD(d);
+  d.r(0, 10, 32, 11, V.pale);
+  for (const x of [6, 14, 22, 30]) { d.r(x, 10, 1, 11, V.groove); d.r(x + 1, 10, 1, 11, V.paler); }
+  d.r(0, 6, 32, 1, '#e8d2ad'); // chair rail
+  d.r(0, 7, 32, 2, WD.light);
+  d.r(0, 9, 32, 1, WD.dark);
+  d.r(0, 10, 32, 1, SHADE, 0.12);
+  d.r(0, 19, 32, 1, V.paler);
+  d.r(0, 20, 32, 1, V.groove);
 }
 
-/** Framed picture on the upper wall face (behind clear acrylic). */
+/** A framed picture on the upper wall face (behind clear acrylic). draw(v) paints inside x 8..23, y 12..21. */
 function picture(d, draw) {
-  faceUpper(d);
-  plate(d, 2, 4, 12, 9, '#f2eee6', C.woodDark);
-  draw();
-  for (let i = 0; i < 3; i++) d.p(4 + i, 7 - i, '#ffffff', 0.5); // acrylic glare
+  faceUpperHD(d);
+  plateHD(d, 4, 8, 24, 18, WD.light, WD.deep);
+  d.r(6, 10, 20, 14, '#f2eee6'); // mat
+  d.r(6, 10, 20, 1, '#d8d2c6');
+  d.r(6, 10, 1, 14, '#d8d2c6');
+  draw(clip(d, 8, 12, 23, 21));
+  d.box(7, 11, 18, 12, '#cfc8ba');
+  for (let i = 0; i < 6; i++) d.p(9 + i, 20 - i, '#ffffff', 0.45); // acrylic glare
+  for (let i = 0; i < 3; i++) d.p(13 + i, 20 - i, '#ffffff', 0.3);
 }
 
-/** Rolling hills across a 2-tile mural (gx = x across both tiles). */
+/** Rolling hills painted across a 2-tile mural (gx = x across both tiles). */
 function mural(d, left) {
-  faceUpper(d);
-  const off = left ? 0 : 16;
-  const x0 = left ? 1 : 0, x1 = left ? 16 : 15;
+  faceUpperHD(d);
+  const off = left ? 0 : 32;
+  const x0 = left ? 3 : 0;
+  const x1 = left ? 32 : 29;
   for (let x = x0; x < x1; x++) {
     const gx = x + off;
-    d.r(x, 4, 1, 10, '#d6e7f2'); // sky
-    d.r(x, 4, 1, 2, '#e6f0f6');
-    const far = 8 + Math.round(1.5 * Math.sin(gx * 0.32));
-    d.r(x, far, 1, 14 - far, '#bcaedb'); // distant lavender hills
-    const near = 10 + Math.round(1.6 * Math.sin(gx * 0.22 + 2));
-    d.r(x, near, 1, 14 - near, SAGE.base);
-    d.p(x, near, SAGE.light);
+    vgrad(d, x, 8, 1, 20, '#e6f0f6', '#cfe2ee');
+    const far = 16 + Math.round(3 * Math.sin(gx * 0.16));
+    d.r(x, far, 1, 28 - far, '#bcaedb'); // distant lavender hills
+    d.p(x, far, '#cfc3e6');
+    const near = 20 + Math.round(3.2 * Math.sin(gx * 0.11 + 2));
+    d.r(x, near, 1, 28 - near, SAGE.base);
+    d.r(x, near, 1, 1, SAGE.light);
+    if (near + 4 < 28) d.r(x, near + 4, 1, 28 - near - 4, tone(SAGE.base, -0.06));
   }
-  if (left) { d.ellipse(6, 6.5, 1.8, 1.8, '#f5dc9a'); d.p(5, 6, '#fbeec4'); }
-  else { d.r(4, 5, 4, 1, '#ffffff'); d.r(3, 6, 6, 1, '#ffffff'); d.r(10, 7, 3, 1, '#ffffff', 0.8); }
-  d.r(x0, 14, x1 - x0, 1, '#000000', 0.08);
+  if (left) {
+    d.ellipse(12, 13, 4.5, 4.5, '#f5dc9a', 0.35);
+    d.ellipse(12, 13, 3, 3, '#f5dc9a');
+    d.ellipse(11.4, 12.4, 1.4, 1.4, '#fbeec4');
+    for (const [x, y] of [[22, 12], [25, 11]]) { d.p(x, y, '#8a7aa8'); d.p(x + 1, y - 1, '#8a7aa8'); d.p(x + 2, y, '#8a7aa8'); } // birds
+  } else {
+    d.ellipse(10, 11, 5, 1.6, '#ffffff');
+    d.ellipse(12, 10, 3, 1.6, '#ffffff');
+    d.ellipse(22, 14, 3.5, 1.2, '#ffffff', 0.85);
+  }
+  d.r(x0, 27, x1 - x0, 1, SHADE, 0.08);
+  d.r(x0, 28, x1 - x0, 1, SHADE, 0.05);
 }
 
 /** Wall TV (2 tiles) inside a clear protective case. */
 function tv(d, left) {
-  faceUpper(d);
-  const ex = left ? 2 : 0; // enclosure x start
-  d.r(left ? 3 : 0, 4, 14, 11, '#000000', 0.15); // shadow on the wall
-  d.r(ex, 3, 14, 11, '#c9d1da');
-  d.r(ex, 3, 14, 1, C.steelLight);
-  const sx = left ? 3 : 0, sw = 13;
-  d.r(sx, 4, sw, 9, '#2b2f3a'); // bezel
-  const ix = left ? 4 : 0, iw = 12;
-  d.r(ix, 5, iw, 7, '#7ea6c9'); // calm nature programme: sky, water, hills
-  d.r(ix, 5, iw, 2, '#9fc0dc');
-  for (let x = ix; x < ix + iw; x++) {
-    const gx = x + (left ? 0 : 16);
-    const h = 9 + Math.round(Math.sin(gx * 0.4));
-    d.r(x, h, 1, 12 - h, '#5d8f76');
+  faceUpperHD(d);
+  const X = (x, w = 1) => (left ? x : 32 - x - w);
+  d.r(left ? 6 : 0, 8, left ? 26 : 30, 21, SHADE, 0.15); // shadow on the wall
+  d.r(X(4, 28), 6, 28, 21, '#c9d1da'); // the clear case
+  d.r(X(4, 28), 6, 28, 1, C.steelLight);
+  d.r(X(4, 1), 6, 1, 21, left ? C.steelLight : C.steelDark);
+  d.r(X(4, 28), 26, 28, 1, C.steelDark);
+  d.r(X(6, 26), 8, 26, 17, '#2b2f3a'); // bezel
+  d.r(X(6, 26), 8, 26, 1, '#454b59');
+  // a calm nature programme: sky, distant hills, a lake
+  const sx0 = left ? 8 : 0;
+  const sx1 = left ? 32 : 24;
+  for (let x = sx0; x < sx1; x++) {
+    const gx = x + (left ? 0 : 32);
+    vgrad(d, x, 10, 1, 8, '#b5d2e8', '#7ea6c9');
+    const h = 15 + Math.round(1.8 * Math.sin(gx * 0.2));
+    d.r(x, h, 1, 19 - h, '#5d8f76');
+    d.p(x, h, '#79a88f');
+    d.r(x, 19, 1, 4, '#6a98bd');
+    d.p(x, 19, '#93b9d6');
   }
-  d.r(ix, 11, iw, 1, '#4d7f69');
-  if (left) d.ellipse(7, 6.5, 1.2, 1.2, '#f5dc9a');
-  if (!left) d.r(13, 3, 1, 11, C.steelDark); // case edge
-  for (let i = 0; i < 4; i++) d.p((left ? 5 : 3) + i, 10 - i, '#ffffff', 0.35); // glare
+  if (left) { d.ellipse(14, 13, 2, 2, '#f5dc9a'); d.p(13, 12, '#fff4cf'); }
+  else { d.r(4, 21, 6, 1, '#a9cbe3'); d.r(14, 20, 4, 1, '#a9cbe3'); }
+  for (let i = 0; i < 7; i++) d.p((left ? 10 : 4) + i, 21 - i * 2, '#ffffff', 0.3); // glare on the case
+  if (!left) { d.r(20, 24, 2, 1, '#e85d5d'); } // power light
 }
 
 /** Low platform bed, foot end, with a quilt in colour q. */
 function bedFoot(d, q) {
-  d.shadow(9, 14.5, 7.5, 1.3);
-  d.r(1, 0, 1, 11, C.woodLight); d.r(14, 0, 1, 11, C.wood); // frame sides
-  d.r(2, 0, 12, 10, q.base);
-  d.r(2, 0, 12, 1, C.white); d.r(2, 1, 12, 1, q.light); // folded-down sheet
-  for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) if ((i + j) % 2) d.r(2 + i * 4, 2 + j * 4, 4, 4, '#ffffff', 0.13); // patchwork
-  d.r(13, 1, 1, 9, q.dark); d.r(2, 9, 12, 1, q.dark);
-  d.r(1, 10, 14, 3, C.woodLight); d.r(1, 10, 14, 1, WOOD_TOP); d.r(14, 10, 1, 3, C.wood); // low footboard
-  d.r(1, 12, 14, 1, C.wood);
-  d.r(2, 13, 12, 1, C.woodDark); // plinth (no wheels)
+  softShadow(d, 18, 29, 15, 2.5);
+  d.r(2, 0, 2, 22, WD.light); // frame sides
+  d.r(2, 0, 1, 22, WD.top);
+  d.r(28, 0, 2, 22, WD.wood);
+  d.r(29, 0, 1, 22, WD.dark);
+  d.r(4, 0, 24, 20, q.base);
+  d.r(4, 0, 24, 2, C.white); // folded-down sheet
+  d.r(4, 2, 24, 1, '#d5dbe2');
+  d.r(4, 3, 24, 1, q.light);
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) if ((i + j) % 2) d.r(4 + i * 8, 4 + j * 8, 8, 8, '#ffffff', 0.13); // patchwork
+  for (const x of [11, 19]) d.r(x, 4, 1, 16, q.dark, 0.35); // stitching
+  d.r(4, 11, 24, 1, q.dark, 0.35);
+  d.r(5, 4, 1, 15, q.light, 0.7);
+  d.r(26, 3, 2, 17, q.dark);
+  d.r(4, 18, 24, 2, q.dark);
+  // low footboard and plinth (no wheels)
+  panel(d, 2, 20, 28, 6, WD.light, { outline: WD.deep, light: WD.top });
+  d.r(4, 26, 24, 2, WD.dark);
+  d.r(4, 27, 24, 1, WD.deep);
 }
 
 /** Simple wooden chair with a sage cushion. dir: s = facing down (front), n = facing up (back), e / w. */
 function chair(d, dir) {
-  d.shadow(8.5, 14.5, 5, 1.4);
+  softShadow(d, 17, 29, 10, 2.5);
+  const wo = WD.deep;
   if (dir === 's') {
-    d.r(4, 2, 8, 6, C.wood); d.r(4, 2, 8, 1, C.woodLight);
-    d.r(5, 3, 6, 4, SAGE.base); d.r(5, 3, 6, 1, SAGE.light);
-    d.r(4, 8, 8, 3, SAGE.base); d.r(4, 8, 8, 1, SAGE.light); d.r(4, 10, 8, 1, SAGE.dark);
-    d.r(4, 11, 8, 1, C.wood);
-    d.r(4, 12, 1, 2, C.woodDark); d.r(11, 12, 1, 2, C.woodDark);
+    panel(d, 8, 3, 16, 13, WD.wood, { outline: wo, light: WD.light }); // back
+    d.r(10, 5, 12, 9, SAGE.base);
+    d.r(10, 5, 12, 1, SAGE.light);
+    d.r(10, 13, 12, 1, SAGE.dark);
+    panel(d, 7, 15, 18, 7, SAGE.base, { outline: tone(SAGE.dark, -0.3), light: SAGE.light, dark: SAGE.dark }); // seat
+    d.r(7, 22, 18, 2, WD.wood);
+    d.r(7, 23, 18, 1, wo);
+    for (const x of [8, 22]) { d.r(x, 24, 2, 5, wo); d.p(x, 24, WD.dark); }
   } else if (dir === 'n') {
-    d.r(4, 4, 8, 3, SAGE.base); d.r(4, 4, 8, 1, SAGE.light); // seat, seen past the back
-    d.r(4, 6, 8, 6, C.wood); d.r(4, 6, 8, 1, C.woodLight); d.r(11, 6, 1, 6, C.woodDark);
-    d.r(5, 8, 6, 1, C.woodDark, 0.5);
-    d.r(4, 12, 1, 2, C.woodDark); d.r(11, 12, 1, 2, C.woodDark);
+    panel(d, 8, 7, 16, 6, SAGE.base, { outline: tone(SAGE.dark, -0.3), light: SAGE.light, dark: SAGE.dark }); // seat, seen past the back
+    panel(d, 8, 11, 16, 13, WD.wood, { outline: wo, light: WD.light });
+    for (const y of [15, 19]) { d.r(10, y, 12, 1, WD.dark); d.r(10, y + 1, 12, 1, WD.light, 0.5); }
+    for (const x of [8, 22]) { d.r(x, 24, 2, 5, wo); d.p(x, 24, WD.dark); }
   } else {
     const E = dir === 'e';
-    const X = (x, w = 1) => (E ? x : 16 - x - w);
-    d.r(X(4, 2), 2, 2, 10, C.wood); d.r(X(4), 2, 1, 10, E ? C.woodLight : C.woodDark); // back post
-    d.r(X(6), 3, 1, 5, SAGE.base);
-    d.r(X(5, 8), 8, 8, 3, SAGE.base); d.r(X(5, 8), 8, 8, 1, SAGE.light); d.r(X(5, 8), 10, 8, 1, SAGE.dark);
-    d.r(X(4, 9), 11, 9, 1, C.wood);
-    d.r(X(4), 12, 1, 2, C.woodDark); d.r(X(12), 12, 1, 2, C.woodDark);
+    const X = (x, w = 1) => (E ? x : 32 - x - w);
+    // back post and back cushion, seat, legs
+    d.r(X(7, 4), 3, 4, 21, WD.wood);
+    d.r(X(7, 1), 3, 1, 21, E ? WD.light : wo);
+    d.r(X(10, 1), 3, 1, 21, E ? wo : WD.light);
+    d.r(X(7, 4), 3, 4, 1, WD.top);
+    d.r(X(11, 3), 6, 3, 10, SAGE.base);
+    d.r(X(11, 1), 6, 1, 10, E ? SAGE.light : SAGE.dark);
+    panel(d, X(9, 17), 16, 17, 6, SAGE.base, { outline: tone(SAGE.dark, -0.3), light: SAGE.light, dark: SAGE.dark });
+    d.r(X(7, 19), 22, 19, 2, WD.wood);
+    d.r(X(7, 19), 23, 19, 1, wo);
+    for (const x of [8, 23]) d.r(X(x, 2), 24, 2, 5, wo);
   }
 }
 
 /** Plum sofa seen from behind (it faces the TV), left or right half. */
 function sofaBack(d, left) {
-  const X = (x, w = 1) => (left ? x : 16 - x - w);
-  d.shadow(left ? 10 : 6, 14.5, 8, 1.5);
-  d.r(X(1, 15), 4, 15, 3, PLUM.light); // seat cushions beyond the back
-  d.r(X(15), 4, 1, 3, PLUM.base);
-  d.r(X(0, 3), 2, 3, 5, PLUM.base); d.r(X(0, 3), 2, 3, 1, '#b195c9'); // arm
-  d.r(X(0, 16), 6, 16, 6, PLUM.base); d.r(X(0, 16), 6, 16, 1, PLUM.light); // backrest
-  d.r(X(0, 16), 11, 16, 1, PLUM.dark);
-  if (left) d.r(0, 2, 1, 10, PLUM.light); else d.r(15, 2, 1, 10, PLUM.dark);
-  d.r(X(1), 12, 1, 2, C.woodDeep);
+  const X = (x, w = 1) => (left ? x : 32 - x - w);
+  softShadow(d, left ? 20 : 12, 29, 16, 2.5);
+  d.r(X(2, 30), 8, 30, 6, PLUM.light); // seat cushions beyond the back
+  d.r(X(2, 30), 8, 30, 1, '#b195c9');
+  d.r(X(31), 8, 1, 6, PLUM.base);
+  // arm
+  d.r(X(0, 6), 4, 6, 10, PLUM.base);
+  d.r(X(0, 6), 4, 6, 2, '#b195c9');
+  d.r(X(0, 1), 4, 1, 20, left ? '#b195c9' : PLUM.dark);
+  // backrest, with buttons
+  d.r(X(0, 32), 12, 32, 12, PLUM.base);
+  d.r(X(0, 32), 12, 32, 2, PLUM.light);
+  d.r(X(0, 32), 14, 32, 1, '#b195c9', 0.5);
+  d.r(X(0, 32), 22, 32, 2, PLUM.dark);
+  d.r(X(0, 1), 12, 1, 12, left ? PLUM.light : PLUM.dark);
+  for (const x of [10, 22]) { d.p(X(x), 18, PLUM.dark); d.p(X(x), 17, PLUM.light, 0.6); }
+  for (let x = 2; x < 31; x += 3) d.p(X(x), 23, tone(PLUM.dark, -0.2));
+  d.r(X(2, 2), 24, 2, 4, WD.deep); // foot
 }
 
 /** Upholstered armchair seen from the side, facing east or west. */
 function armchair(d, east) {
-  const X = (x, w = 1) => (east ? x : 16 - x - w);
-  d.shadow(8.5, 14.5, 6, 1.5);
-  d.r(X(2, 4), 2, 4, 9, DUSK.base); d.r(X(3, 2), 1, 2, 1, DUSK.base); // back
-  d.r(X(2), 2, 1, 9, east ? DUSK.light : DUSK.dark);
-  d.r(X(6, 7), 5, 7, 2, DUSK.light); // seat cushion top
-  d.r(X(4, 9), 6, 9, 5, DUSK.base); d.r(X(4, 9), 6, 9, 1, DUSK.light); // near arm
-  d.r(X(12), 7, 1, 4, DUSK.dark);
-  d.r(X(2, 11), 11, 11, 1, DUSK.dark);
-  d.r(X(3), 12, 1, 2, C.woodDeep); d.r(X(12), 12, 1, 2, C.woodDeep);
+  const X = (x, w = 1) => (east ? x : 32 - x - w);
+  softShadow(d, 17, 29, 12, 2.5);
+  // back
+  d.r(X(4, 8), 4, 8, 18, DUSK.base);
+  d.r(X(6, 4), 2, 4, 2, DUSK.base);
+  d.r(X(4, 1), 4, 1, 18, east ? DUSK.light : DUSK.dark);
+  d.r(X(5, 6), 4, 6, 1, DUSK.light);
+  // seat cushion, then the near arm in front of it
+  d.r(X(12, 14), 10, 14, 4, DUSK.light);
+  d.r(X(12, 14), 10, 14, 1, '#b3cfdb');
+  d.r(X(8, 18), 12, 18, 10, DUSK.base);
+  d.r(X(8, 18), 12, 18, 2, DUSK.light);
+  d.r(X(8, 1), 12, 1, 10, east ? DUSK.light : DUSK.dark);
+  d.r(X(25, 1), 13, 1, 9, DUSK.dark);
+  d.r(X(10, 12), 16, 12, 1, DUSK.dark, 0.5); // piping
+  d.r(X(4, 22), 22, 22, 2, DUSK.dark);
+  d.r(X(6, 2), 24, 2, 4, WD.deep);
+  d.r(X(23, 2), 24, 2, 4, WD.deep);
 }
 
 /** Low wooden TV console (2 tiles). */
 function tvConsole(d, left) {
-  const X = (x, w = 1) => (left ? x : 16 - x - w);
-  d.shadow(left ? 10 : 6, 14.5, 8, 1.3);
-  d.r(X(1, 15), 7, 15, 7, C.woodLight);
-  d.r(X(1, 15), 6, 15, 2, WOOD_TOP);
-  d.r(X(1, 15), 9, 15, 1, C.wood, 0.6);
-  d.r(X(8), 9, 1, 4, C.wood); // door seam
-  d.r(X(5, 2), 11, 2, 1, C.woodDeep); d.r(X(10, 2), 11, 2, 1, C.woodDeep); // recessed pulls
-  d.r(X(1, 15), 13, 15, 1, C.woodDark);
-  if (!left) d.r(14, 6, 1, 8, C.wood);
+  const X = (x, w = 1) => (left ? x : 32 - x - w);
+  softShadow(d, left ? 20 : 12, 29, 16, 2.5);
+  d.r(X(2, 30), 12, 30, 4, WD.top); // top
+  d.r(X(2, 30), 12, 30, 1, '#ead5b2');
+  d.r(X(2, 30), 16, 30, 11, WD.light); // front
+  d.r(X(2, 30), 16, 30, 1, WD.wood);
+  d.r(X(2, 1), 12, 1, 15, left ? WD.top : WD.dark);
+  d.r(X(16), 17, 1, 9, WD.wood); // door seam
+  d.r(X(17), 17, 1, 9, WD.top, 0.5);
+  d.r(X(31), 17, 1, 9, WD.wood);
+  for (const x of [10, 21]) d.r(X(x, 4), 22, 4, 1, WD.deep); // recessed pulls
+  d.r(X(2, 30), 26, 30, 2, WD.dark);
+  d.r(X(2, 30), 27, 30, 1, WD.deep);
   if (left) { // board game boxes
-    d.r(4, 3, 8, 2, '#4a7fb0'); d.r(4, 3, 8, 1, '#6f9cc8');
-    d.r(5, 1, 7, 2, '#d98f6a'); d.r(5, 1, 7, 1, '#eaa988');
-    d.r(5, 5, 6, 1, '#000000', 0.15);
+    d.r(9, 11, 16, 2, SHADE, 0.15);
+    panel(d, 8, 6, 16, 5, '#4a7fb0', { outline: '#2f5578', light: '#6f9cc8' });
+    d.r(10, 8, 6, 1, '#d3e2f0');
+    panel(d, 10, 2, 13, 5, '#d98f6a', { outline: '#a05a3d', light: '#eaa988' });
+    d.r(12, 4, 4, 1, '#fff4e6');
   } else { // a stack of books
-    d.r(4, 3, 6, 1, SAGE.base); d.r(5, 2, 5, 1, V.light); d.r(4, 4, 7, 1, '#e3b778'); d.r(4, 5, 7, 1, '#000000', 0.12);
+    d.r(9, 11, 14, 2, SHADE, 0.15);
+    for (const [y, x, w, c] of [[8, 8, 14, SAGE.base], [5, 9, 12, '#e3b778'], [2, 10, 11, V.light]]) {
+      d.r(x, y, w, 3, c);
+      d.r(x, y, w, 1, tone(c, 0.25));
+      d.r(x + w - 2, y + 1, 2, 2, '#f5f0e6');
+    }
+  }
+}
+
+/** A row of books standing on a shelf whose board is at y (they fill x 5..x1). */
+function books(d, y, x1, seed) {
+  const cols = ['#a58bc7', '#8fb79a', '#8aa9cf', '#e3b778', '#d99a9a', '#efe9dc', '#7a9fb0', '#c3aede'];
+  const rnd = rand(seed);
+  let x = 5;
+  let i = 0;
+  while (x < x1) {
+    const w = 2 + Math.floor(rnd() * 2);
+    const h = 7 + Math.floor(rnd() * 3);
+    const c = cols[(i * 3 + seed) % cols.length];
+    if (x + w > x1) break;
+    if (rnd() < 0.12 && x + 4 < x1) { // one leaning over
+      for (let k = 0; k < h - 1; k++) d.r(x + Math.floor(k / 3), y - 1 - k, w, 1, c);
+      x += w + 3;
+    } else {
+      d.r(x, y - h, w, h, c);
+      d.r(x, y - h, 1, h, tone(c, 0.2));
+      d.r(x, y - h + 2, w, 1, tone(c, -0.25));
+      x += w;
+    }
+    i++;
   }
 }
 
 /** Bookcase in light wood with soft-coloured books (upper / lower tile). */
 function bookcase(d, top) {
-  const books = ['#a58bc7', '#8fb79a', '#8aa9cf', '#e3b778', '#d99a9a', '#efe9dc', '#7a9fb0'];
-  if (top) { d.r(2, 1, 12, 1, WOOD_TOP); d.r(1, 2, 14, 14, C.woodLight); d.r(1, 2, 14, 1, WOOD_TOP); }
-  else d.r(1, 0, 14, 14, C.woodLight);
-  d.r(14, top ? 2 : 0, 1, top ? 14 : 14, C.wood);
-  const shelves = top ? [4, 11] : [1];
-  for (const y of shelves) {
-    d.r(2, y, 12, 6, C.wood); // back panel
-    let x = 2, k = y;
-    while (x < (top && y === 4 ? 10 : 13)) {
-      const w = 1 + (k % 2), h = 4 + (k % 3 === 0 ? 1 : 0);
-      d.r(x, y + 6 - h, w, h, books[k % books.length]);
-      d.r(x, y + 6 - h, w, 1, '#ffffff', 0.25);
-      x += w; k += 3;
-    }
-    d.r(2, y + 6, 12, 1, C.woodDark); // shelf board
-  }
-  if (top) { // small plant on the top shelf
-    d.r(11, 8, 2, 2, '#c06a42'); d.ellipse(12, 6.5, 1.8, 1.6, C.greenLight); d.p(11, 6, '#8fd49a');
-  } else { // fabric bins
-    d.r(2, 8, 5, 4, SAGE.base); d.r(2, 8, 5, 1, SAGE.light);
-    d.r(8, 8, 5, 4, V.light); d.r(8, 8, 5, 1, V.pale);
-    d.r(2, 12, 12, 1, C.woodDark);
-    d.r(1, 14, 14, 1, C.woodDark); d.r(2, 15, 13, 1, '#000000', 0.15);
+  const side = (y0, y1) => {
+    d.r(2, y0, 3, y1 - y0, WD.light);
+    d.r(2, y0, 1, y1 - y0, WD.deep);
+    d.r(3, y0, 1, y1 - y0, WD.top);
+    d.r(27, y0, 3, y1 - y0, WD.wood);
+    d.r(29, y0, 1, y1 - y0, WD.deep);
+  };
+  const board = (y) => {
+    d.r(5, y, 22, 2, WD.light);
+    d.r(5, y, 22, 1, WD.top);
+    d.r(5, y + 2, 22, 1, SHADE, 0.2);
+  };
+  if (top) {
+    panel(d, 1, 3, 30, 4, WD.light, { outline: WD.deep, light: WD.top }); // crown
+    d.r(5, 7, 22, 25, '#a3825c'); // back panel
+    d.r(5, 7, 22, 2, SHADE, 0.2);
+    side(7, 32);
+    books(d, 18, 20, 3);
+    // a small plant on the top shelf
+    d.r(21, 14, 5, 4, '#c06a42');
+    d.r(21, 14, 5, 1, '#d98a5f');
+    d.ellipse(23.5, 11.5, 3.2, 2.6, '#3f8f4f');
+    d.ellipse(22.8, 10.8, 1.8, 1.4, '#62b06f');
+    board(18);
+    books(d, 31, 27, 7);
+  } else {
+    d.r(5, 0, 22, 26, '#a3825c');
+    side(0, 28);
+    board(0);
+    books(d, 12, 27, 11);
+    board(12);
+    // fabric bins
+    panel(d, 6, 16, 10, 9, SAGE.base, { outline: SAGE.dark, light: SAGE.light });
+    panel(d, 17, 16, 10, 9, V.light, { outline: V.dark, light: V.pale });
+    d.r(9, 18, 4, 1, SAGE.dark);
+    d.r(20, 18, 4, 1, V.dark);
+    d.r(2, 25, 28, 3, WD.dark); // plinth
+    d.r(2, 25, 28, 1, WD.wood);
+    d.r(3, 28, 28, 2, SHADE, 0.15);
   }
 }
 
 function beanBag(d, col) {
-  d.shadow(9, 13.5, 6.5, 1.8);
-  d.ellipse(8.5, 9, 6.5, 4.8, col.dark);
-  d.ellipse(8, 8.5, 6, 4.3, col.base);
-  d.ellipse(6.5, 7, 3.2, 2.2, col.light);
-  d.ellipse(9.5, 9, 2.5, 1.4, col.dark, 0.45); // where someone sat
-  d.p(5, 6, '#ffffff', 0.4);
+  softShadow(d, 18, 27, 13, 3.5);
+  d.ellipse(17, 18, 13, 9.5, tone(col.dark, -0.25));
+  d.ellipse(16.5, 17.5, 12, 8.6, col.dark);
+  d.ellipse(16, 16.5, 11.4, 7.8, col.base);
+  d.ellipse(12.5, 13.5, 6, 3.8, col.light);
+  d.ellipse(11, 12.5, 2.5, 1.4, '#ffffff', 0.35);
+  d.ellipse(19, 18, 5, 2.8, col.dark, 0.45); // where someone sat
+  line(d, 7, 18, 12, 21, col.dark, 0.5); // seams
+  line(d, 22, 11, 26, 15, col.dark, 0.5);
 }
 
-/** Station counter with a glass partition above it. kind: plain | pass (speaking hole + slot) | end. */
+/** Station counter with a glass partition above it. kind: plain | pass (speaking holes + slot) | end. */
 function glassCounter(d, kind) {
   const end = kind === 'end';
-  const gx1 = end ? 13 : 16;
-  d.shadow(8, 15, 9, 1.2);
+  const gx1 = end ? 26 : 32;
+  softShadow(d, 16, 30, 17, 2);
   // glass
   if (kind === 'pass') {
-    d.r(0, 0, 16, 7, '#bcdcee', 0.6);
-    d.r(0, 7, 5, 1, '#bcdcee', 0.6); d.r(11, 7, 5, 1, '#bcdcee', 0.6);
-    d.r(5, 7, 6, 1, C.steelDark); // pass-through slot
-    for (const [x, y] of [[7, 3], [9, 3], [8, 4], [7, 5], [9, 5]]) d.p(x, y, C.steelDark); // speaking holes
-  } else d.r(0, 0, gx1, 8, '#bcdcee', 0.6);
-  for (let i = 0; i < 3; i++) d.p(2 + i, 4 - i, '#ffffff', 0.6); // glare (continues from the pane above)
-  d.r(end ? 13 : 15, 0, end ? 2 : 1, 8, C.steelDark); // post
-  // counter
-  const cx1 = end ? 15 : 16;
-  d.r(0, 8, cx1, 2, C.woodLight); d.r(0, 8, cx1, 1, WOOD_TOP);
-  d.r(0, 10, cx1, 5, V.pale); d.r(0, 10, cx1, 1, '#000000', 0.12);
-  for (const x of [3, 7, 11, 15]) if (x < cx1) d.r(x, 11, 1, 4, V.groove);
-  d.r(0, 14, cx1, 1, V.dark);
-  if (end) d.r(14, 8, 1, 7, V.groove);
+    d.r(0, 0, 32, 14, '#bcdcee', 0.6);
+    d.r(0, 14, 10, 2, '#bcdcee', 0.6);
+    d.r(22, 14, 10, 2, '#bcdcee', 0.6);
+    d.r(10, 14, 12, 2, C.steelDark); // pass-through slot
+    d.r(10, 14, 12, 1, '#525c69');
+    for (let y = 4; y <= 10; y += 2) for (let x = 13; x <= 19; x += 2) if (Math.hypot(x - 16, y - 7) < 4) d.p(x, y, C.steelDark); // speaking holes
+    d.ellipse(16, 7, 4.5, 4.5, C.steelDark, 0.25);
+  } else d.r(0, 0, gx1, 16, '#bcdcee', 0.6);
+  for (let i = 0; i < 6; i++) d.p(3 + i, 9 - i, '#ffffff', 0.6); // glare (continues from the pane above)
+  d.r(end ? 26 : 30, 0, end ? 4 : 2, 16, C.steelDark); // post
+  d.r(end ? 26 : 30, 0, 1, 16, C.steelLight);
+  // counter: wooden top, lavender beadboard front
+  const cx1 = end ? 30 : 32;
+  d.r(0, 16, cx1, 4, WD.light);
+  d.r(0, 16, cx1, 1, WD.top);
+  d.r(0, 19, cx1, 1, WD.dark);
+  d.r(0, 20, cx1, 9, V.pale);
+  d.r(0, 20, cx1, 1, SHADE, 0.12);
+  for (const x of [6, 14, 22, 30]) if (x < cx1) { d.r(x, 21, 1, 7, V.groove); d.r(x + 1, 21, 1, 7, V.paler); }
+  d.r(0, 28, cx1, 2, V.dark);
+  if (end) { d.r(28, 16, 2, 14, V.groove); d.r(29, 16, 1, 14, V.dark); }
 }
 
 /** Upper part of the station's glass window, standing on the counter below it. */
 function glassPane(d, end) {
-  const gx1 = end ? 13 : 16;
-  d.r(0, 5, gx1, 11, '#bcdcee', 0.6);
-  d.r(0, 5, gx1, 2, '#d3eef9', 0.5);
-  d.r(0, 3, gx1, 1, C.steelLight); d.r(0, 4, gx1, 1, C.steel); // top frame
-  for (let i = 0; i < 6; i++) d.p(5 + i, 15 - i, '#ffffff', 0.6); // glare
-  for (let i = 0; i < 3; i++) d.p(9 + i, 15 - i, '#ffffff', 0.35);
-  d.r(end ? 13 : 15, 3, end ? 2 : 1, 13, C.steelDark); // post
-  if (end) d.r(13, 3, 2, 1, C.steel);
+  const gx1 = end ? 26 : 32;
+  d.r(0, 10, gx1, 22, '#bcdcee', 0.6);
+  d.r(0, 10, gx1, 3, '#d3eef9', 0.5);
+  d.r(0, 6, gx1, 2, C.steelLight); // top frame
+  d.r(0, 8, gx1, 2, C.steel);
+  d.r(0, 9, gx1, 1, C.steelDark);
+  for (let i = 0; i < 12; i++) d.p(9 + i, 31 - i, '#ffffff', 0.6); // glare
+  for (let i = 0; i < 6; i++) d.p(17 + i, 31 - i, '#ffffff', 0.35);
+  d.r(end ? 26 : 30, 6, end ? 4 : 2, 26, C.steelDark); // post
+  d.r(end ? 26 : 30, 6, 1, 26, C.steelLight);
+  if (end) d.r(26, 6, 4, 2, C.steel);
 }
 
 /** Long conference table in the team room (part l, m, r). */
 function confTable(d, part) {
-  const x0 = part === 'l' ? 2 : 0, x1 = part === 'r' ? 14 : 16;
-  d.r(x0 + 1, 13, x1 - x0, 2, '#000000', 0.15);
-  d.r(x0, 4, x1 - x0, 7, C.woodLight); d.r(x0, 4, x1 - x0, 1, WOOD_TOP);
-  d.r(x0, 11, x1 - x0, 2, C.wood); d.r(x0, 12, x1 - x0, 1, C.woodDark);
-  if (part === 'l') d.r(3, 13, 1, 2, C.woodDeep);
-  if (part === 'r') { d.r(13, 4, 1, 9, C.wood); d.r(12, 13, 1, 2, C.woodDeep); }
-  if (part === 'l') { d.r(4, 5, 5, 4, C.white); d.r(5, 6, 3, 1, '#c9cfe0'); d.r(5, 8, 2, 1, '#c9cfe0'); d.r(10, 6, 2, 3, '#ffffff'); d.r(10, 6, 2, 1, V.light); }
-  if (part === 'm') { d.r(4, 5, 7, 4, '#5d6773'); d.r(5, 6, 5, 2, '#8fb5c9'); d.r(3, 9, 9, 1, C.steelDark); } // laptop
-  if (part === 'r') { d.r(3, 5, 5, 4, V.purple); d.r(3, 5, 5, 1, V.light); d.r(9, 6, 3, 2, '#8aa9cf'); d.p(10, 5, C.white); }
+  const x0 = part === 'l' ? 4 : 0;
+  const x1 = part === 'r' ? 28 : 32;
+  d.r(x0 + 2, 26, x1 - x0, 4, SHADE, 0.14);
+  d.r(x0, 8, x1 - x0, 14, WD.light);
+  d.r(x0, 8, x1 - x0, 1, WD.top);
+  for (const [gx, gy, w] of [[3, 12, 9], [17, 17, 10], [24, 11, 6]]) if (gx >= x0 && gx + w <= x1) d.r(gx, gy, w, 1, tone(WD.light, -0.06), 0.8);
+  d.r(x0, 22, x1 - x0, 4, WD.wood);
+  d.r(x0, 22, x1 - x0, 1, tone(WD.wood, 0.15));
+  d.r(x0, 25, x1 - x0, 1, WD.dark);
+  if (part === 'l') { d.r(4, 8, 1, 18, WD.deep); d.r(6, 26, 2, 4, WD.deep); }
+  if (part === 'r') { d.r(27, 8, 1, 18, WD.deep); d.r(24, 26, 2, 4, WD.deep); }
+  if (part === 'l') {
+    d.r(9, 11, 10, 8, SHADE, 0.1); // notes and a cup
+    panel(d, 8, 10, 10, 8, C.white, { outline: '#b8c0c9' });
+    for (const [y, w] of [[12, 6], [14, 5], [16, 4]]) d.r(10, y, w, 1, '#9aa5b1');
+    panel(d, 21, 11, 5, 6, '#ffffff', { outline: '#9aa5b1' });
+    d.r(22, 12, 3, 2, V.light);
+  }
+  if (part === 'm') { // laptop
+    panel(d, 8, 9, 15, 8, '#5d6773', { outline: '#2a313d' });
+    vgrad(d, 10, 11, 11, 5, '#a9cfe0', '#8fb5c9');
+    d.r(6, 17, 19, 3, C.steelDark);
+    d.r(6, 17, 19, 1, C.steel);
+  }
+  if (part === 'r') { // a folder and a mug
+    panel(d, 5, 10, 10, 8, V.purple, { outline: V.dark, light: V.light });
+    d.r(7, 14, 6, 1, V.paler);
+    panel(d, 18, 11, 6, 6, '#8aa9cf', { outline: '#5a7aa0' });
+    d.r(24, 12, 2, 3, '#6886ad');
+    d.r(19, 12, 4, 1, '#5a3a22');
+  }
 }
 
 /** Visitor lockers (2 columns per tile), upper / lower tile. */
 function lockers(d, top) {
-  const y0 = top ? 2 : 0, y1 = top ? 16 : 13;
-  d.r(1, y0, 14, y1 - y0, '#b9b4cc');
-  if (top) { d.r(1, 2, 14, 1, '#d6d2e3'); d.r(1, 3, 14, 1, '#9d97b5'); }
-  for (const x of [1, 8]) {
-    const dy0 = top ? 4 : 0, dy1 = top ? 16 : 12;
-    d.r(x + 1, dy0, 5, dy1 - dy0, '#cbc6dc'); d.r(x + 1, dy0, 1, dy1 - dy0, '#dedaea'); // door, lit left edge
-    d.r(x + 5, dy0, 1, dy1 - dy0, '#9d97b5');
-    if (top) for (const y of [5, 7]) d.r(x + 2, y, 3, 1, '#9d97b5'); // vents
-    else { d.r(x + 4, 3, 1, 2, '#6a6480'); d.p(x + 4, 3, C.yellow); } // key lock
-    if (!top) d.r(x + 1, 11, 5, 1, '#9d97b5');
+  const body = '#b9b4cc';
+  const door = '#cbc6dc';
+  const y0 = top ? 4 : 0;
+  const y1 = top ? 32 : 26;
+  d.r(2, y0, 28, y1 - y0, body);
+  if (top) { d.r(2, 4, 28, 2, '#e0dcea'); d.r(2, 6, 28, 2, '#9d97b5'); d.box(2, 4, 28, 28, '#7d7795'); }
+  else { d.r(2, 0, 1, 26, '#7d7795'); d.r(29, 0, 1, 26, '#7d7795'); }
+  for (const x of [4, 17]) {
+    const dy0 = top ? 9 : 0;
+    const dy1 = top ? 32 : 22;
+    d.r(x, dy0, 11, dy1 - dy0, door);
+    d.r(x, dy0, 1, dy1 - dy0, '#e3dfee'); // lit left edge
+    d.r(x + 10, dy0, 1, dy1 - dy0, '#9d97b5');
+    if (top) {
+      d.r(x, dy0, 11, 1, '#e3dfee');
+      for (const y of [12, 15, 18]) { d.r(x + 3, y, 5, 1, '#8d87a6'); d.r(x + 3, y + 1, 5, 1, '#e3dfee', 0.7); } // vents
+      d.r(x + 3, 24, 5, 3, '#f5f7f9'); // number tag
+      d.r(x + 4, 25, 3, 1, '#7d7795');
+    } else {
+      d.r(x + 7, 5, 2, 4, '#6a6480'); // key lock
+      d.p(x + 7, 5, C.yellow);
+      d.r(x + 1, 21, 9, 1, '#9d97b5');
+    }
   }
-  d.r(14, y0, 1, y1 - y0, '#8d87a6');
-  if (!top) { d.r(1, 12, 14, 2, '#8d87a6'); d.r(2, 14, 14, 1, '#000000', 0.15); }
+  d.r(28, y0, 1, y1 - y0, '#8d87a6');
+  if (!top) {
+    d.r(2, 22, 28, 4, '#8d87a6');
+    d.r(2, 22, 28, 1, '#a9a3c0');
+    d.r(4, 26, 28, 3, SHADE, 0.15);
+  }
 }
-
-const ART = {
-  'psych-hall': (d) => hallTile(d, false),
-  'psych-hall-fleck': (d) => hallTile(d, true),
-  'psych-wood': (d) => planks(d),
-  'psych-carpet': (d) => {
-    d.r(0, 0, 16, 16, '#8f88ad');
-    const rnd = rand(47);
-    for (let i = 0; i < 40; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? '#857ea3' : '#9b94b8');
-    d.r(0, 15, 16, 1, '#857ea3', 0.6);
-  },
-  'comfort-mat': (d) => {
-    d.r(0, 0, 16, 16, '#cfe1d5');
-    for (const o of [0, 8]) {
-      d.r(o, 0, 1, 16, '#e2eee6'); d.r(0, o, 16, 1, '#e2eee6');
-      d.r(o + 7, 0, 1, 16, '#abc6b4'); d.r(0, o + 7, 16, 1, '#abc6b4');
-    }
-    for (const [x, y] of [[2, 2], [10, 2], [2, 10], [10, 10]]) d.r(x, y, 2, 1, '#ffffff', 0.35); // padding sheen
-  },
-  'rug-nw': (d) => rug(d, true, false, true, false),
-  'rug-n': (d) => rug(d, true, false, false, false),
-  'rug-ne': (d) => rug(d, true, false, false, true),
-  'rug-w': (d) => rug(d, false, false, true, false),
-  'rug-c': (d) => rug(d, false, false, false, false),
-  'rug-e': (d) => rug(d, false, false, false, true),
-  'rug-sw': (d) => rug(d, false, true, true, false),
-  'rug-s': (d) => rug(d, false, true, false, false),
-  'rug-se': (d) => rug(d, false, true, false, true),
-  'psych-face-lower': (d) => psychLower(d),
-  'face-keypad': (d) => {
-    psychLower(d);
-    plate(d, 5, 0, 7, 9, C.steelLight, C.steelDark);
-    d.r(6, 1, 5, 1, '#3a4350'); d.p(10, 1, '#44d17a'); // display + lock light
-    for (const y of [3, 5, 7]) for (const x of [6, 8, 10]) d.p(x, y, C.steel);
-  },
-  'safe-window-upper': (d) => {
-    faceUpper(d);
-    d.r(1, 4, 14, 12, '#f2f0f5'); d.r(1, 4, 14, 1, '#c9c4d4');
-    d.r(2, 5, 12, 11, C.sky); d.r(2, 5, 12, 3, C.skyLight);
-    for (let y = 6; y < 16; y += 2) d.r(2, y, 12, 1, '#ffffff', 0.12); // security mesh
-    for (let x = 3; x < 14; x += 2) d.r(x, 5, 1, 11, '#ffffff', 0.12);
-    for (let i = 0; i < 4; i++) d.p(4 + i, 11 - i, C.white, 0.7);
-    d.r(14, 5, 1, 11, '#d6d1e0');
-  },
-  'safe-window-lower': (d) => {
-    psychLower(d);
-    d.r(1, 0, 14, 8, '#f2f0f5');
-    d.r(2, 0, 12, 6, C.sky);
-    for (let x = 2; x < 14; x++) d.r(x, 3 + ((x * 5) % 3 === 0 ? 0 : 1), 1, 3, x % 4 ? '#7fb08a' : '#6a9c76'); // treetops
-    for (let y = 0; y < 6; y += 2) d.r(2, y, 12, 1, '#ffffff', 0.12);
-    for (let x = 3; x < 14; x += 2) d.r(x, 0, 1, 6, '#ffffff', 0.12);
-    d.r(14, 0, 1, 6, '#d6d1e0');
-    d.r(0, 6, 16, 2, C.white); d.r(0, 6, 16, 1, '#ffffff');
-    d.r(0, 8, 16, 1, '#000000', 0.15);
-  },
-  'tv-l': (d) => tv(d, true),
-  'tv-r': (d) => tv(d, false),
-  'art-landscape': (d) => picture(d, () => {
-    d.r(3, 5, 10, 3, '#f6d6b8'); d.r(3, 7, 10, 2, '#efb7b0');
-    d.ellipse(10, 7.5, 1.5, 1.5, '#fbe7a8');
-    for (let x = 3; x < 13; x++) { const h = 9 + Math.round(Math.sin(x * 0.7)); d.r(x, h, 1, 12 - h, '#9a84c0'); }
-    d.r(3, 11, 10, 1, '#7a68a3');
-  }),
-  'art-abstract': (d) => picture(d, () => {
-    d.ellipse(6, 7.5, 2.5, 2.5, V.light);
-    d.r(8, 6, 4, 5, TEAL.base); d.r(8, 6, 4, 1, TEAL.light);
-    d.r(3, 10, 6, 1, '#e3b778'); d.r(10, 5, 2, 1, '#e88f8f');
-  }),
-  'art-flowers': (d) => picture(d, () => {
-    d.r(3, 5, 10, 7, '#e8eef2');
-    d.r(7, 9, 3, 3, '#8aa9cf'); d.r(7, 9, 3, 1, '#adc5e3'); // vase
-    d.r(8, 6, 1, 3, SAGE.dark); d.p(6, 7, SAGE.dark); d.p(10, 7, SAGE.dark);
-    d.r(5, 5, 2, 2, V.light); d.r(8, 4, 2, 2, '#f2d27a'); d.r(10, 5, 2, 2, '#e8a3b8'); d.p(6, 5, V.paler);
-  }),
-  'mural-l': (d) => mural(d, true),
-  'mural-r': (d) => mural(d, false),
-  'face-schedule': (d) => {
-    faceUpper(d);
-    plate(d, 2, 3, 12, 11, '#f5f7f9', V.dark);
-    d.r(3, 4, 10, 2, V.light);
-    const blocks = [SAGE.base, '#8aa9cf', '#e3b778', V.light, '#e8a3b8'];
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-      if ((r * 3 + c) % 4 === 3) continue;
-      d.r(3 + c * 3 + (c ? 1 : 0), 7 + r * 2, 2, 1, blocks[(r * 3 + c) % blocks.length]);
-    }
-  },
-  'psych-bed-head': (d) => {
-    d.r(2, 0, 12, 1, WOOD_TOP); d.r(1, 1, 14, 3, C.woodLight); d.r(1, 1, 14, 1, WOOD_TOP); // rounded headboard
-    d.r(14, 1, 1, 3, C.wood); d.r(1, 3, 14, 1, C.wood);
-    d.r(1, 4, 1, 12, C.woodLight); d.r(14, 4, 1, 12, C.wood); // frame sides
-    d.r(2, 4, 12, 12, C.white); d.r(13, 4, 1, 12, C.offWhite);
-    d.r(4, 5, 8, 4, '#ffffff'); d.r(4, 8, 8, 1, '#d5dbe2'); d.r(11, 5, 1, 3, '#e6eaee'); // soft pillow
-  },
-  'psych-bed-foot-a': (d) => bedFoot(d, QUILTS.a),
-  'psych-bed-foot-b': (d) => bedFoot(d, QUILTS.b),
-  'psych-bed-foot-c': (d) => bedFoot(d, QUILTS.c),
-  nightstand: (d) => {
-    d.shadow(9, 14.5, 5.5, 1.3);
-    d.r(3, 6, 10, 8, C.woodLight); d.r(4, 5, 8, 1, WOOD_TOP); d.r(3, 6, 10, 2, WOOD_TOP);
-    d.r(12, 6, 1, 8, C.wood); d.r(4, 9, 8, 1, C.wood); d.r(7, 11, 2, 1, C.woodDeep);
-    d.r(3, 13, 10, 1, C.woodDark);
-    d.r(4, 3, 5, 3, V.purple); d.r(4, 3, 5, 1, V.light); d.r(4, 5, 5, 1, C.white); // book
-    d.r(10, 3, 2, 3, '#ffffff'); d.r(10, 3, 2, 1, '#9fd3f0'); // paper cup of water
-  },
-  'wardrobe-upper': (d) => {
-    d.r(2, 2, 12, 1, WOOD_TOP); d.r(1, 3, 14, 13, C.woodLight); d.r(1, 3, 14, 1, WOOD_TOP);
-    d.r(14, 3, 1, 13, C.wood); d.r(8, 5, 1, 11, C.wood);
-    d.r(2, 5, 1, 11, '#ffffff', 0.18); d.r(9, 5, 1, 11, '#ffffff', 0.18);
-  },
-  'wardrobe-lower': (d) => {
-    d.r(1, 0, 14, 13, C.woodLight); d.r(14, 0, 1, 13, C.wood); d.r(8, 0, 1, 12, C.wood);
-    d.r(2, 0, 1, 12, '#ffffff', 0.18); d.r(9, 0, 1, 12, '#ffffff', 0.18);
-    d.r(6, 2, 1, 3, C.woodDeep); d.r(10, 2, 1, 3, C.woodDeep); // recessed pulls, no handles
-    d.r(1, 12, 14, 1, C.wood); d.r(1, 13, 14, 2, C.woodDark);
-    d.r(2, 15, 14, 1, '#000000', 0.15);
-  },
-  'room-desk': (d) => {
-    d.shadow(9, 14.5, 7, 1.2);
-    d.r(2, 5, 12, 1, WOOD_TOP); d.r(1, 6, 14, 5, C.woodLight); d.r(1, 6, 14, 1, WOOD_TOP);
-    d.r(1, 11, 14, 2, C.wood); d.r(1, 12, 14, 1, C.woodDark); d.r(14, 6, 1, 6, C.wood); // wall-mounted, no legs
-    d.r(3, 6, 5, 4, C.white); d.r(3, 6, 1, 4, V.purple); d.r(5, 7, 2, 1, '#c9cfe0'); d.r(5, 9, 2, 1, '#c9cfe0'); // notebook
-    d.r(10, 7, 3, 1, '#e3b778'); d.r(10, 8, 3, 1, '#e88f8f'); d.r(10, 9, 3, 1, '#8aa9cf'); // crayons
-  },
-  'chair-s': (d) => chair(d, 's'),
-  'chair-n': (d) => chair(d, 'n'),
-  'chair-e': (d) => chair(d, 'e'),
-  'chair-w': (d) => chair(d, 'w'),
-  'sofa-back-l': (d) => sofaBack(d, true),
-  'sofa-back-r': (d) => sofaBack(d, false),
-  'armchair-e': (d) => armchair(d, true),
-  'armchair-w': (d) => armchair(d, false),
-  'tv-console-l': (d) => tvConsole(d, true),
-  'tv-console-r': (d) => tvConsole(d, false),
-  'game-table': (d) => {
-    d.shadow(9, 14, 7, 1.8);
-    d.r(7, 10, 2, 3, C.woodDark); d.r(5, 13, 6, 1, C.woodDark);
-    d.ellipse(8, 6.5, 7, 5, C.wood);
-    d.ellipse(8, 6, 6.5, 4.5, C.woodLight);
-    d.r(4, 3, 8, 6, '#efe6d6'); // game board
-    for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) if ((i + j) % 2) d.r(4 + i * 2, 3 + j * 2, 2, 2, '#8a6fa8');
-    d.r(4, 9, 8, 1, '#000000', 0.12);
-    d.p(5, 4, C.red); d.p(9, 6, C.red); d.p(7, 8, '#ffffff'); d.p(11, 4, '#ffffff'); // pieces
-  },
-  'puzzle-table': (d) => {
-    d.shadow(9, 14.5, 7.5, 1.5);
-    d.r(1, 4, 14, 7, C.woodLight); d.r(1, 4, 14, 1, WOOD_TOP);
-    d.r(1, 11, 14, 2, C.wood); d.r(14, 4, 1, 9, C.wood);
-    d.r(2, 13, 1, 2, C.woodDeep); d.r(13, 13, 1, 2, C.woodDeep);
-    d.r(3, 5, 7, 3, '#9cc3e0'); d.r(3, 8, 7, 2, '#7fb08a'); // half-finished jigsaw
-    d.r(7, 6, 2, 2, C.woodLight); d.r(3, 5, 1, 5, '#000000', 0.06);
-    d.r(11, 5, 2, 2, '#7fb08a'); d.p(12, 8, '#9cc3e0'); d.r(11, 9, 2, 1, '#e3b778'); // loose pieces
-  },
-  'bookcase-upper': (d) => bookcase(d, true),
-  'bookcase-lower': (d) => bookcase(d, false),
-  'bean-bag-a': (d) => beanBag(d, { base: V.purple, light: V.light, dark: V.dark }),
-  'bean-bag-b': (d) => beanBag(d, TEAL),
-  'blanket-basket': (d) => {
-    d.shadow(9, 14.5, 6.5, 1.4);
-    d.r(3, 3, 10, 2, '#efe9dc'); d.r(3, 3, 10, 1, '#ffffff'); // folded blankets
-    d.r(3, 5, 10, 2, V.light); d.r(3, 5, 10, 1, V.pale);
-    d.r(3, 7, 10, 2, SAGE.base); d.r(3, 7, 10, 1, SAGE.light);
-    d.r(2, 8, 12, 6, '#c9a77c'); d.r(2, 8, 12, 1, WOOD_TOP); // woven basket
-    for (let y = 9; y < 14; y += 2) for (let x = 2 + (y % 4 === 1 ? 0 : 1); x < 14; x += 2) d.p(x, y, '#a8875f');
-    d.r(13, 8, 1, 6, '#a8875f'); d.r(2, 13, 12, 1, '#8a6d4f');
-  },
-  aquarium: (d) => {
-    d.shadow(9, 15, 7, 1.2);
-    d.r(1, 10, 14, 5, C.woodLight); d.r(1, 10, 14, 1, WOOD_TOP); d.r(14, 10, 1, 5, C.wood); d.r(1, 14, 14, 1, C.woodDark); // stand
-    d.r(1, 1, 14, 9, '#c9d4de'); // glass box
-    d.r(2, 2, 12, 7, '#6fb3d6'); d.r(2, 2, 12, 2, '#a8d8f0');
-    d.r(2, 8, 12, 1, '#d9c49a'); // gravel
-    for (const [x, h] of [[3, 4], [4, 3], [12, 5], [11, 3]]) d.r(x, 8 - h, 1, h, C.green);
-    d.r(5, 4, 2, 1, '#f08a3c'); d.p(4, 4, '#f5a768'); // fish
-    d.r(9, 6, 2, 1, C.yellow); d.p(11, 6, '#f2d27a');
-    d.r(1, 0, 14, 1, C.steelDark); d.r(1, 0, 14, 1, C.steel, 0.5); // lid
-    d.r(14, 1, 1, 9, '#9fb0bf');
-    for (let i = 0; i < 3; i++) d.p(3 + i, 6 - i, '#ffffff', 0.5);
-  },
-  easel: (d) => {
-    d.shadow(8.5, 14.5, 5.5, 1.3);
-    d.r(8, 0, 1, 2, C.wood);
-    d.r(8, 9, 1, 4, C.woodDark); // back leg
-    d.r(4, 10, 1, 5, C.wood); d.r(11, 10, 1, 5, C.woodDark); // front legs
-    d.r(3, 1, 10, 8, '#f6f1e7'); d.r(12, 1, 1, 8, '#ddd6c8'); // canvas
-    d.r(4, 2, 8, 3, '#9cc3e0'); d.r(4, 5, 8, 3, '#7fb08a');
-    d.ellipse(9, 3.5, 1.4, 1.2, '#f5dc9a'); d.r(5, 6, 3, 1, '#e8a3b8');
-    d.r(2, 9, 12, 1, C.wood); d.r(2, 9, 12, 1, WOOD_TOP, 0.4); // ledge
-  },
-  'glass-counter': (d) => glassCounter(d, 'plain'),
-  'glass-counter-pass': (d) => glassCounter(d, 'pass'),
-  'glass-counter-end': (d) => glassCounter(d, 'end'),
-  'conf-table-l': (d) => confTable(d, 'l'),
-  'conf-table-m': (d) => confTable(d, 'm'),
-  'conf-table-r': (d) => confTable(d, 'r'),
-  'lockers-upper': (d) => lockers(d, true),
-  'lockers-lower': (d) => lockers(d, false),
-  'glass-pane': (d) => glassPane(d, false),
-  'glass-pane-end': (d) => glassPane(d, true),
-  ...OUTDOOR_ART,
-  'vine-upper': (d) => gardenWall(d, true),
-  'vine-lower': (d) => gardenWall(d, false),
-  'garden-sign': (d) => {
-    d.shadow(9, 14.5, 4, 1);
-    d.r(7, 8, 2, 7, C.woodDark);
-    d.r(2, 1, 12, 8, C.woodDark); d.r(3, 2, 10, 6, '#c9a77c');
-    for (const y of [3, 5]) d.r(4, y, 8, 1, '#6b4a30');
-    d.r(4, 7, 5, 1, '#6b4a30');
-  },
-  'raised-bed': (d) => raisedBed(d, false),
-  'raised-bed-b': (d) => raisedBed(d, true),
-  'bird-bath': (d) => {
-    d.shadow(9, 14.5, 5, 1.3);
-    d.r(6, 9, 4, 5, '#9aa3ad'); d.r(6, 9, 1, 5, '#b8c0c9'); d.r(4, 13, 8, 2, '#7d8794');
-    d.ellipse(8, 6, 7, 3.5, '#7d8794'); d.ellipse(8, 5.5, 6.5, 3, '#b8c0c9');
-    d.ellipse(8, 5.5, 5, 2, '#5fb0d8'); d.ellipse(6.5, 5, 1.5, 0.7, '#d3eef9');
-    d.r(10, 2, 2, 2, '#8a5a3a'); d.p(12, 2, '#e9a53a'); d.p(10, 1, '#8a5a3a'); // a small bird on the rim
-  },
-  'garden-door': (d) => {
-    d.r(0, 0, 16, 16, '#9aa3ad'); d.r(0, 0, 16, 1, '#b8c0c9');
-    d.r(2, 2, 12, 12, '#5d6773'); d.r(3, 3, 10, 10, '#6b7480');
-    for (let y = 4; y < 13; y += 2) d.r(3, y, 10, 1, '#5d6773');
-  },
-};
 
 /** The garden's walls: the building's outside wall (warm stucco) with ivy climbing it. */
 function gardenWall(d, upper) {
-  d.r(0, 0, 16, 16, '#e6dccb');
-  for (let y = upper ? 4 : 0; y < 16; y += 6) d.r(0, y, 16, 1, '#d4c8b3');
-  if (!upper) { d.r(0, 12, 16, 4, '#b8a98f'); d.r(0, 12, 16, 1, '#cfc2aa'); }
-  const rnd = rand(upper ? 61 : 67);
-  for (const x0 of [2, 9, 13]) {
-    let x = x0;
-    for (let y = upper ? 3 + Math.floor(rnd() * 4) : 0; y < (upper ? 16 : 12); y++) {
-      d.p(x, y, '#357a43');
-      if (rnd() < 0.55) d.r(x + (rnd() < 0.5 ? -1 : 1), y, 2, 2, rnd() < 0.5 ? '#3f8f4f' : '#62b06f');
-      if (rnd() < 0.25) x += rnd() < 0.5 ? -1 : 1;
+  const gy = upper ? 0 : 32; // y measured across both wall rows
+  d.r(0, 0, 32, 32, '#e6dccb');
+  speckle(d, 0, 0, 32, 32, ['#ddd2bf', '#efe7d8'], 40, upper ? 61 : 67, 0.9);
+  for (let y = upper ? 8 : 0; y < 32; y += 12) { d.r(0, y, 32, 1, '#d4c8b3'); d.r(0, y + 1, 32, 1, '#f2ebdf', 0.8); }
+  if (!upper) {
+    d.r(0, 24, 32, 8, '#b8a98f'); // stone footing
+    d.r(0, 24, 32, 1, '#cfc2aa');
+    d.r(0, 31, 32, 1, '#9a8b72');
+    for (const x of [10, 26]) d.r(x, 25, 1, 6, '#9a8b72');
+  } else vgrad(d, 0, 0, 32, 6, '#c9bda8', '#e6dccb'); // shadow under the wall top
+  // three ivy vines winding up the wall, with leaves lit from the top-left
+  for (const [x0, start] of [[5, 10], [18, 4], [27, 14]]) {
+    for (let y = 0; y < (upper ? 32 : 26); y++) {
+      const g = y + gy;
+      if (g < start) continue;
+      const x = x0 + Math.round(2 * Math.sin(g * 0.22 + x0));
+      d.p(x, y, '#2f6f3c');
+      const h = (g * 7 + x0 * 13) % 9;
+      if (h === 0 || h === 4) {
+        const lx = x + (h === 0 ? -3 : 1);
+        d.ellipse(lx + 1.5, y + 1, 2, 1.6, '#357a43');
+        d.ellipse(lx + 1, y + 0.6, 1.4, 1, (g + x0) % 3 ? '#4f9f5c' : '#62b06f');
+        d.p(lx + 1, y, '#86c26c');
+      }
     }
   }
 }
 
 /** A wooden raised bed: herbs, or tomatoes on stakes. */
 function raisedBed(d, tomatoes) {
-  d.shadow(9, 14.5, 7.5, 1.2);
-  d.r(0, 6, 16, 8, '#8a6545'); d.r(0, 6, 16, 1, '#a57d58'); d.r(0, 13, 16, 1, '#5d3f2a');
-  d.r(1, 7, 14, 3, '#5d4532');
+  softShadow(d, 17, 29, 17, 2);
+  d.r(0, 12, 32, 16, '#8a6545');
+  d.r(0, 12, 32, 2, '#a57d58');
+  d.r(0, 12, 32, 1, '#c09a70');
+  for (const y of [19, 23]) { d.r(0, y, 32, 1, '#6b4a30'); d.r(0, y + 1, 32, 1, '#a57d58', 0.6); }
+  d.r(0, 27, 32, 1, '#5d3f2a');
+  d.r(2, 14, 28, 5, '#5d4532'); // soil
+  speckle(d, 2, 14, 28, 5, ['#4a3626', '#6e5440'], 18, tomatoes ? 71 : 73);
   if (tomatoes) {
-    for (const x of [3, 8, 13]) {
-      d.r(x, 0, 1, 8, '#c9a77c');
-      d.ellipse(x, 4, 2.5, 3.5, '#3f8f4f'); d.ellipse(x - 0.5, 3.5, 1.5, 2, '#62b06f');
-      d.ellipse(x + 1, 5, 1, 1, '#e85d5d'); d.ellipse(x - 1, 3, 1, 1, '#e85d5d');
+    for (const x of [6, 16, 26]) {
+      d.r(x, 0, 2, 17, '#c9a77c');
+      d.r(x, 0, 1, 17, '#e0c49a');
+      d.ellipse(x + 1, 8, 5, 6.5, '#2f6f3c');
+      d.ellipse(x + 0.5, 7.5, 4, 5.5, '#3f8f4f');
+      d.ellipse(x - 0.5, 5.5, 2, 2.5, '#62b06f');
+      for (const [tx, ty] of [[2, 10], [-2, 6], [3, 4]]) {
+        d.ellipse(x + tx + 1, ty, 1.7, 1.7, '#c84444');
+        d.ellipse(x + tx + 0.6, ty - 0.4, 1.1, 1.1, '#e85d5d');
+        d.p(x + tx, ty - 1, '#ffb0a0');
+      }
     }
   } else {
     for (let i = 0; i < 5; i++) {
-      const x = 2 + i * 3;
-      d.ellipse(x, 6, 2, 2.5, ['#3f8f4f', '#62b06f', '#86c26c'][i % 3]);
-      d.p(x, 4, '#b3d3bb');
+      const x = 4 + i * 6;
+      const c = ['#3f8f4f', '#62b06f', '#86c26c'][i % 3];
+      d.ellipse(x + 0.5, 12, 4, 4.5, tone(c, -0.3));
+      d.ellipse(x, 11.5, 3.4, 3.8, c);
+      d.ellipse(x - 1, 10, 1.6, 1.6, tone(c, 0.25));
+      d.p(x, 8, '#b3d3bb');
     }
   }
 }
+
+const ART = {
+  'psych-hall': hd((d) => hallTile(d, false)),
+  'psych-hall-fleck': hd((d) => hallTile(d, true)),
+  'psych-wood': hd(planks),
+  'psych-carpet': hd((d) => {
+    d.r(0, 0, 32, 32, '#8f88ad');
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if ((x + y * 3) % 6 === 0) d.p(x, y, '#857ea3', 0.55);
+    speckle(d, 0, 0, 32, 32, ['#857ea3', '#9b94b8', '#8a83a8'], 90, 47);
+    speckle(d, 0, 0, 32, 32, ['#a9a2c4'], 16, 49, 0.8);
+  }),
+  'comfort-mat': hd((d) => {
+    // padded floor mats, 16 px squares
+    for (const [qx, qy] of [[0, 0], [16, 0], [0, 16], [16, 16]]) {
+      d.r(qx, qy, 16, 16, '#cfe1d5');
+      d.r(qx, qy, 16, 2, '#e2eee6');
+      d.r(qx, qy, 2, 16, '#e2eee6');
+      d.r(qx + 14, qy, 2, 16, '#abc6b4');
+      d.r(qx, qy + 14, 16, 2, '#abc6b4');
+      d.r(qx + 15, qy, 1, 16, '#97b4a1');
+      d.r(qx, qy + 15, 16, 1, '#97b4a1');
+      d.r(qx + 4, qy + 4, 6, 1, '#ffffff', 0.3); // padding sheen
+      d.r(qx + 4, qy + 5, 3, 1, '#ffffff', 0.15);
+    }
+    speckle(d, 0, 0, 32, 32, ['#c4d9cb', '#d8e8dd'], 20, 51, 0.8);
+  }),
+  'rug-nw': hd((d) => rug(d, true, false, true, false)),
+  'rug-n': hd((d) => rug(d, true, false, false, false)),
+  'rug-ne': hd((d) => rug(d, true, false, false, true)),
+  'rug-w': hd((d) => rug(d, false, false, true, false)),
+  'rug-c': hd((d) => rug(d, false, false, false, false)),
+  'rug-e': hd((d) => rug(d, false, false, false, true)),
+  'rug-sw': hd((d) => rug(d, false, true, true, false)),
+  'rug-s': hd((d) => rug(d, false, true, false, false)),
+  'rug-se': hd((d) => rug(d, false, true, false, true)),
+  'psych-face-lower': hd(psychLower),
+  'face-keypad': hd((d) => {
+    psychLower(d);
+    plateHD(d, 10, 1, 13, 19, C.steelLight, C.steelDark);
+    d.r(12, 3, 9, 3, '#3a4350'); // display and lock light
+    d.r(13, 4, 4, 1, '#7fc0a0', 0.7);
+    d.r(19, 4, 1, 1, '#44d17a');
+    for (const y of [8, 11, 14]) for (const x of [12, 15, 18]) {
+      d.r(x, y, 2, 2, C.steel);
+      d.p(x, y, '#ffffff', 0.8);
+      d.p(x + 1, y + 1, C.steelDark);
+    }
+  }),
+  'safe-window-upper': hd((d) => {
+    faceUpperHD(d);
+    d.r(3, 9, 27, 23, SHADE, 0.1);
+    panel(d, 2, 7, 28, 25, '#f2f0f5', { outline: '#a9a3ba', light: '#ffffff', dark: '#d6d1e0' });
+    vgrad(d, 5, 10, 22, 22, C.skyLight, C.sky);
+    d.ellipse(11, 16, 4, 1.4, '#ffffff', 0.9);
+    d.ellipse(13, 15, 2.4, 1.4, '#ffffff', 0.9);
+    d.ellipse(22, 22, 3, 1, '#ffffff', 0.7);
+    for (let y = 12; y < 32; y += 4) d.r(5, y, 22, 1, '#ffffff', 0.16); // security mesh
+    for (let x = 7; x < 27; x += 4) d.r(x, 10, 1, 22, '#ffffff', 0.16);
+    d.r(5, 10, 22, 1, SHADE, 0.12);
+    for (let i = 0; i < 8; i++) d.p(8 + i, 26 - i, C.white, 0.6);
+  }),
+  'safe-window-lower': hd((d) => {
+    psychLower(d);
+    d.r(3, 0, 27, 14, SHADE, 0.1);
+    d.r(2, 0, 28, 12, '#f2f0f5');
+    d.r(2, 0, 1, 12, '#a9a3ba');
+    d.r(29, 0, 1, 12, '#a9a3ba');
+    d.r(3, 0, 1, 12, '#ffffff');
+    d.r(28, 0, 1, 12, '#d6d1e0');
+    d.r(5, 0, 22, 12, C.sky);
+    for (let x = 5; x < 27; x++) { // treetops outside
+      const h = 4 + Math.round(2 * Math.sin(x * 0.7) + Math.sin(x * 1.9));
+      d.r(x, 12 - h, 1, h, x % 5 ? '#7fb08a' : '#6a9c76');
+      d.p(x, 12 - h, '#a3cdaa');
+    }
+    for (let y = 0; y < 12; y += 4) d.r(5, y, 22, 1, '#ffffff', 0.16);
+    for (let x = 7; x < 27; x += 4) d.r(x, 0, 1, 12, '#ffffff', 0.16);
+    // sill
+    d.r(0, 12, 32, 4, C.white);
+    d.r(0, 12, 32, 1, '#ffffff');
+    d.r(0, 15, 32, 1, '#d6d1e0');
+    d.r(0, 16, 32, 2, SHADE, 0.14);
+  }),
+  'tv-l': hd((d) => tv(d, true)),
+  'tv-r': hd((d) => tv(d, false)),
+  'art-landscape': hd((d) => picture(d, (v) => {
+    vgrad(v, 8, 12, 16, 6, '#f6d6b8', '#efb7b0');
+    v.ellipse(19, 16, 2.4, 2.4, '#fbe7a8');
+    for (let x = 8; x < 24; x++) {
+      const h = 17 + Math.round(1.6 * Math.sin(x * 0.45));
+      v.r(x, h, 1, 22 - h, '#9a84c0');
+      v.p(x, h, '#b39fd6');
+    }
+    v.r(8, 20, 16, 2, '#7a68a3');
+  })),
+  'art-abstract': hd((d) => picture(d, (v) => {
+    v.r(8, 12, 16, 10, '#f7f3ea');
+    v.ellipse(12, 15.5, 4, 4, V.light);
+    v.ellipse(11, 14.5, 2, 2, '#c9b0e3');
+    v.r(16, 13, 6, 7, TEAL.base);
+    v.r(16, 13, 6, 1, TEAL.light);
+    v.r(8, 20, 10, 1, '#e3b778');
+    v.r(19, 12, 4, 2, '#e88f8f');
+  })),
+  'art-flowers': hd((d) => picture(d, (v) => {
+    v.r(8, 12, 16, 10, '#e8eef2');
+    v.r(13, 17, 6, 5, '#8aa9cf'); // vase
+    v.r(13, 17, 6, 1, '#adc5e3');
+    v.r(13, 17, 1, 5, '#adc5e3');
+    v.r(15, 13, 1, 4, SAGE.dark);
+    line(v, 12, 14, 14, 17, SAGE.dark);
+    line(v, 20, 14, 17, 17, SAGE.dark);
+    for (const [x, y, c] of [[11, 13, V.light], [16, 12, '#f2d27a'], [20, 13, '#e8a3b8']]) {
+      v.ellipse(x, y, 1.8, 1.8, c);
+      v.p(x, y, '#fff4cf');
+    }
+  })),
+  'mural-l': hd((d) => mural(d, true)),
+  'mural-r': hd((d) => mural(d, false)),
+  'face-schedule': hd((d) => {
+    faceUpperHD(d);
+    plateHD(d, 4, 6, 24, 22, '#f5f7f9', V.dark);
+    d.r(5, 7, 22, 4, V.light); // header
+    for (const x of [7, 11, 15, 19]) d.r(x, 8, 3, 2, '#ffffff');
+    const blocks = [SAGE.base, '#8aa9cf', '#e3b778', V.light, '#e8a3b8'];
+    for (let r = 0; r < 4; r++) {
+      d.r(6, 13 + r * 3, 2, 2, '#9aa5b1'); // times
+      for (let c = 0; c < 3; c++) {
+        if ((r * 3 + c) % 4 === 3) continue;
+        const b = blocks[(r * 3 + c) % blocks.length];
+        d.r(10 + c * 6, 13 + r * 3, 5, 2, b);
+        d.r(10 + c * 6, 13 + r * 3, 5, 1, tone(b, 0.2));
+      }
+    }
+  }),
+  'psych-bed-head': hd((d) => {
+    // rounded birch headboard
+    d.r(5, 0, 22, 1, WD.top);
+    panel(d, 2, 1, 28, 6, WD.light, { outline: WD.deep, light: WD.top });
+    d.r(6, 3, 20, 1, WD.wood, 0.6);
+    d.erase(2, 1); d.erase(29, 1);
+    // frame sides, mattress and a soft pillow (rows 7-16)
+    d.r(2, 7, 2, 25, WD.light);
+    d.r(2, 7, 1, 25, WD.top);
+    d.r(28, 7, 2, 25, WD.wood);
+    d.r(29, 7, 1, 25, WD.dark);
+    d.r(4, 7, 24, 25, C.white);
+    d.r(4, 7, 1, 25, '#ffffff');
+    d.r(26, 7, 2, 25, C.offWhite);
+    d.r(8, 9, 17, 9, SHADE, 0.08);
+    panel(d, 7, 8, 17, 9, '#ffffff', { outline: '#c3ccd6', dark: '#e2e8ee' });
+    d.r(10, 12, 11, 1, '#e8ecf0');
+    d.r(4, 7, 24, 1, SHADE, 0.12);
+  }),
+  'psych-bed-foot-a': hd((d) => bedFoot(d, QUILTS.a)),
+  'psych-bed-foot-b': hd((d) => bedFoot(d, QUILTS.b)),
+  'psych-bed-foot-c': hd((d) => bedFoot(d, QUILTS.c)),
+  nightstand: hd((d) => {
+    softShadow(d, 18, 29, 11, 2.5);
+    panel(d, 6, 12, 20, 16, WD.light, { outline: WD.deep, light: WD.top }); // body
+    d.r(7, 12, 18, 4, WD.top);
+    d.r(7, 16, 18, 1, WD.dark);
+    d.r(7, 21, 18, 1, WD.wood);
+    d.r(13, 24, 6, 1, WD.deep); // recessed pull
+    d.r(8, 11, 16, 1, '#ead5b2');
+    // a book and a paper cup of water
+    d.r(9, 11, 10, 2, SHADE, 0.15);
+    panel(d, 8, 5, 10, 6, V.purple, { outline: V.dark, light: V.light });
+    d.r(9, 9, 8, 1, C.white);
+    panel(d, 20, 5, 5, 7, '#ffffff', { outline: '#b8c0c9' });
+    d.r(21, 6, 3, 2, '#9fd3f0');
+  }),
+  'wardrobe-upper': hd((d) => {
+    panel(d, 1, 3, 30, 4, WD.top, { outline: WD.deep, light: '#ead5b2' }); // crown
+    d.r(2, 7, 28, 25, WD.light);
+    d.r(2, 7, 1, 25, WD.deep);
+    d.r(29, 7, 1, 25, WD.deep);
+    d.r(28, 7, 1, 25, WD.wood);
+    d.r(3, 7, 1, 25, WD.top);
+    d.r(2, 7, 28, 1, SHADE, 0.15);
+    d.r(15, 9, 2, 23, WD.wood); // the doors meet
+    d.r(16, 9, 1, 23, WD.dark);
+    for (const x of [5, 18]) { d.box(x, 10, 9, 22, tone(WD.light, -0.12)); d.r(x + 1, 11, 7, 1, WD.top); }
+  }),
+  'wardrobe-lower': hd((d) => {
+    d.r(2, 0, 28, 25, WD.light);
+    d.r(2, 0, 1, 25, WD.deep);
+    d.r(29, 0, 1, 25, WD.deep);
+    d.r(28, 0, 1, 25, WD.wood);
+    d.r(3, 0, 1, 25, WD.top);
+    d.r(15, 0, 2, 23, WD.wood);
+    d.r(16, 0, 1, 23, WD.dark);
+    for (const x of [5, 18]) { d.r(x, 0, 1, 20, tone(WD.light, -0.12)); d.r(x + 8, 0, 1, 20, tone(WD.light, -0.12)); d.r(x, 20, 9, 1, tone(WD.light, -0.12)); }
+    d.r(12, 3, 2, 6, WD.deep); // recessed pulls, no handles
+    d.r(18, 3, 2, 6, WD.deep);
+    d.r(2, 23, 28, 2, WD.wood);
+    d.r(2, 25, 28, 3, WD.dark);
+    d.r(2, 27, 28, 1, WD.deep);
+    d.r(4, 28, 28, 2, SHADE, 0.15);
+  }),
+  'room-desk': hd((d) => {
+    softShadow(d, 18, 29, 14, 2);
+    d.r(2, 10, 28, 12, WD.light); // wall-mounted top, no legs
+    d.r(2, 10, 28, 1, WD.top);
+    d.r(2, 10, 1, 12, WD.top);
+    d.r(2, 22, 28, 4, WD.wood);
+    d.r(2, 22, 28, 1, tone(WD.wood, 0.15));
+    d.r(2, 25, 28, 1, WD.dark);
+    d.r(29, 10, 1, 16, WD.dark);
+    // a notebook and crayons
+    d.r(7, 13, 11, 8, SHADE, 0.1);
+    panel(d, 6, 12, 11, 8, C.white, { outline: '#b8c0c9' });
+    d.r(6, 12, 2, 8, V.purple);
+    for (const y of [14, 16, 18]) d.r(10, y, 5, 1, '#c9cfe0');
+    for (const [y, c] of [[13, '#e3b778'], [15, '#e88f8f'], [17, '#8aa9cf']]) { d.r(20, y, 6, 1, c); d.p(26, y, tone(c, -0.3)); }
+  }),
+  'chair-s': hd((d) => chair(d, 's')),
+  'chair-n': hd((d) => chair(d, 'n')),
+  'chair-e': hd((d) => chair(d, 'e')),
+  'chair-w': hd((d) => chair(d, 'w')),
+  'sofa-back-l': hd((d) => sofaBack(d, true)),
+  'sofa-back-r': hd((d) => sofaBack(d, false)),
+  'armchair-e': hd((d) => armchair(d, true)),
+  'armchair-w': hd((d) => armchair(d, false)),
+  'tv-console-l': hd((d) => tvConsole(d, true)),
+  'tv-console-r': hd((d) => tvConsole(d, false)),
+  'game-table': hd((d) => {
+    softShadow(d, 18, 28, 13, 3);
+    d.r(14, 20, 4, 7, WD.dark); // pedestal and foot
+    d.r(14, 20, 1, 7, WD.wood);
+    d.r(10, 26, 12, 2, WD.deep);
+    d.ellipse(16, 13, 14, 10, WD.deep);
+    d.ellipse(16, 12.5, 13, 9, WD.wood);
+    d.ellipse(15.5, 12, 12.4, 8.2, WD.light);
+    d.r(8, 6, 16, 12, '#efe6d6'); // game board
+    d.box(8, 6, 16, 12, '#b8a98f');
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) if ((i + j) % 2) d.r(8 + i * 4, 6 + j * 4, 4, 4, '#8a6fa8');
+    d.r(8, 18, 16, 1, SHADE, 0.12);
+    for (const [x, y, c] of [[10, 8, C.red], [18, 12, C.red], [14, 16, '#ffffff'], [22, 8, '#ffffff']]) { // pieces
+      d.r(x, y, 2, 2, c);
+      d.p(x, y, tone(c, 0.3));
+      d.p(x + 1, y + 1, tone(c, -0.35));
+    }
+  }),
+  'puzzle-table': hd((d) => {
+    softShadow(d, 18, 29, 15, 2.5);
+    d.r(2, 8, 28, 14, WD.light);
+    d.r(2, 8, 28, 1, WD.top);
+    d.r(2, 22, 28, 4, WD.wood);
+    d.r(2, 25, 28, 1, WD.dark);
+    d.r(29, 8, 1, 18, WD.dark);
+    for (const x of [4, 26]) d.r(x, 26, 2, 4, WD.deep);
+    // a half-finished jigsaw: sky and a meadow, with a gap
+    d.r(6, 10, 15, 6, '#9cc3e0');
+    d.r(6, 16, 15, 4, '#7fb08a');
+    d.r(6, 10, 15, 1, '#c3dcee');
+    for (let x = 9; x < 21; x += 4) d.r(x, 10, 1, 10, '#000000', 0.06);
+    d.r(6, 14, 15, 1, '#000000', 0.06);
+    d.r(14, 12, 4, 4, WD.light); // the missing piece
+    d.p(16, 11, WD.light);
+    d.r(14, 12, 4, 1, '#000000', 0.1);
+    // loose pieces
+    for (const [x, y, c] of [[23, 10, '#7fb08a'], [25, 15, '#9cc3e0'], [22, 18, '#e3b778']]) {
+      d.r(x, y, 3, 3, c);
+      d.p(x + 3, y + 1, c);
+      d.p(x, y, tone(c, 0.25));
+    }
+  }),
+  'bookcase-upper': hd((d) => bookcase(d, true)),
+  'bookcase-lower': hd((d) => bookcase(d, false)),
+  'bean-bag-a': hd((d) => beanBag(d, { base: V.purple, light: V.light, dark: V.dark })),
+  'bean-bag-b': hd((d) => beanBag(d, TEAL)),
+  'blanket-basket': hd((d) => {
+    softShadow(d, 18, 29, 13, 2.5);
+    // folded blankets
+    for (const [y, c, l] of [[5, '#efe9dc', '#ffffff'], [9, V.light, V.pale], [13, SAGE.base, SAGE.light]]) {
+      d.r(6, y, 20, 4, c);
+      d.r(6, y, 20, 1, l);
+      d.r(6, y + 3, 20, 1, tone(c, -0.2));
+      d.r(25, y, 1, 4, tone(c, -0.15));
+    }
+    // woven basket
+    d.r(4, 16, 24, 12, '#c9a77c');
+    for (let y = 18; y < 27; y += 2) for (let x = 4 + ((y / 2) % 2); x < 28; x += 2) d.p(x, y, '#a8875f');
+    for (let y = 17; y < 27; y += 2) for (let x = 5 - ((y + 1) / 2) % 2; x < 28; x += 4) d.p(x, y, '#dcc09a', 0.6);
+    d.r(3, 15, 26, 2, WD.top);
+    d.r(3, 15, 26, 1, '#ead5b2');
+    d.r(27, 16, 1, 12, '#a8875f');
+    d.r(4, 27, 24, 1, '#8a6d4f');
+  }),
+  aquarium: hd((d) => {
+    softShadow(d, 18, 30, 14, 2);
+    panel(d, 2, 20, 28, 10, WD.light, { outline: WD.deep, light: WD.top }); // stand
+    d.r(15, 22, 1, 6, WD.dark);
+    // tank: water, gravel, plants, fish
+    d.r(2, 2, 28, 18, '#c9d4de');
+    vgrad(d, 4, 4, 24, 14, '#a8d8f0', '#5fa3cc');
+    d.r(4, 16, 24, 2, '#d9c49a');
+    speckle(d, 4, 16, 24, 2, ['#bfa878', '#ecdcb5'], 12, 53);
+    for (const [x, h, c] of [[6, 9, C.green], [8, 6, C.greenLight], [24, 10, '#357a43'], [22, 6, C.greenLight]]) {
+      for (let y = 0; y < h; y++) d.p(x + (Math.floor(y / 2) % 2), 16 - y, c);
+    }
+    const fish = (x, y, body, fin, right) => {
+      d.ellipse(x, y, 2.2, 1.3, body);
+      d.r(right ? x - 4 : x + 2, y - 1, 2, 3, fin);
+      d.p(right ? x + 1 : x - 1, y - 1, '#1f2633');
+    };
+    fish(11, 8, '#f08a3c', '#f5a768', true);
+    fish(19, 12, C.yellow, '#f2d27a', false);
+    for (const [x, y] of [[15, 6], [16, 9], [15, 12]]) d.p(x, y, '#e6f6fd');
+    for (let i = 0; i < 6; i++) d.p(6 + i, 14 - i * 2, '#ffffff', 0.45);
+    d.box(2, 2, 28, 18, '#7d8794');
+    d.r(1, 0, 30, 3, C.steelDark); // lid
+    d.r(1, 0, 30, 1, C.steel);
+    d.r(28, 3, 1, 16, '#9fb0bf');
+  }),
+  easel: hd((d) => {
+    softShadow(d, 17, 29, 10, 2.5);
+    d.r(16, 0, 2, 4, WD.wood);
+    line(d, 16, 18, 17, 26, WD.dark); // back leg
+    d.r(16, 18, 2, 8, WD.dark);
+    line(d, 11, 18, 7, 29, WD.wood); // front legs
+    line(d, 12, 18, 8, 29, WD.light);
+    line(d, 21, 18, 25, 29, WD.dark);
+    line(d, 22, 18, 26, 29, WD.wood);
+    // canvas with a painting in progress
+    panel(d, 6, 2, 20, 17, '#f6f1e7', { outline: '#bfb6a4', dark: '#ddd6c8' });
+    d.r(8, 4, 16, 6, '#9cc3e0');
+    d.r(8, 10, 16, 6, '#7fb08a');
+    d.r(8, 10, 16, 1, '#a3cdaa');
+    d.ellipse(19, 7, 2.2, 2, '#f5dc9a');
+    d.r(10, 12, 5, 2, '#e8a3b8');
+    d.r(9, 15, 4, 1, '#f6f1e7');
+    panel(d, 4, 18, 24, 3, WD.wood, { outline: WD.deep, light: WD.top }); // ledge
+    d.r(8, 17, 4, 1, '#e88f8f');
+    d.r(13, 17, 3, 1, '#8aa9cf');
+  }),
+  'glass-counter': hd((d) => glassCounter(d, 'plain')),
+  'glass-counter-pass': hd((d) => glassCounter(d, 'pass')),
+  'glass-counter-end': hd((d) => glassCounter(d, 'end')),
+  'conf-table-l': hd((d) => confTable(d, 'l')),
+  'conf-table-m': hd((d) => confTable(d, 'm')),
+  'conf-table-r': hd((d) => confTable(d, 'r')),
+  'lockers-upper': hd((d) => lockers(d, true)),
+  'lockers-lower': hd((d) => lockers(d, false)),
+  'glass-pane': hd((d) => glassPane(d, false)),
+  'glass-pane-end': hd((d) => glassPane(d, true)),
+  ...OUTDOOR_ART,
+  'vine-upper': hd((d) => gardenWall(d, true)),
+  'vine-lower': hd((d) => gardenWall(d, false)),
+  'garden-sign': hd((d) => {
+    softShadow(d, 18, 29, 8, 2);
+    d.r(14, 16, 4, 13, WD.dark);
+    d.r(14, 16, 1, 13, WD.wood);
+    panel(d, 3, 2, 26, 15, '#8a6545', { outline: '#4a3322', light: '#a57d58' });
+    d.r(5, 4, 22, 11, '#c9a77c');
+    d.r(5, 4, 22, 1, '#dcc09a');
+    for (const [y, w] of [[6, 16], [9, 18], [12, 10]]) d.r(7, y, w, 2, '#6b4a30'); // carved letters
+    d.ellipse(24, 12.5, 1.6, 1.6, '#62b06f'); // a little leaf
+    d.p(23, 12, '#86c26c');
+  }),
+  'raised-bed': hd((d) => raisedBed(d, false)),
+  'raised-bed-b': hd((d) => raisedBed(d, true)),
+  'bird-bath': hd((d) => {
+    softShadow(d, 18, 29, 10, 2.5);
+    d.r(12, 17, 8, 10, '#9aa3ad'); // pedestal
+    d.r(12, 17, 2, 10, '#b8c0c9');
+    d.r(18, 17, 2, 10, '#7d8794');
+    panel(d, 8, 25, 16, 4, '#9aa3ad', { outline: '#5d6773', light: '#b8c0c9' });
+    d.ellipse(16, 12, 14, 7, '#5d6773'); // bowl
+    d.ellipse(16, 11.5, 13, 6, '#b8c0c9');
+    d.ellipse(15.5, 11, 12.4, 5.2, '#d5dbe1');
+    d.ellipse(16, 11.4, 10, 3.8, '#7d8794');
+    d.ellipse(16, 11.8, 9.4, 3.2, '#5fb0d8');
+    d.ellipse(13, 11, 3, 1.1, '#d3eef9');
+    d.ellipse(16, 15.5, 11, 2.4, '#9aa3ad', 0.5);
+    // a small bird on the rim
+    d.ellipse(23, 5, 3, 2, '#8a5a3a');
+    d.ellipse(22.5, 4.6, 2, 1.2, '#a8754f');
+    d.ellipse(25.5, 3.5, 1.6, 1.5, '#8a5a3a');
+    d.p(26, 3, '#1f2633');
+    d.r(27, 4, 2, 1, '#e9a53a');
+    d.r(19, 5, 2, 1, '#6b4429');
+    d.r(23, 7, 1, 2, '#6b4429');
+  }),
+  'garden-door': hd((d) => {
+    // the threshold of the glass garden doors, seen from above
+    d.r(0, 0, 32, 32, '#9aa3ad');
+    d.r(0, 0, 32, 2, '#b8c0c9');
+    d.r(0, 30, 32, 2, '#7d8794');
+    panel(d, 3, 4, 26, 24, '#5d6773', { outline: '#3b4455' });
+    for (let y = 7; y < 26; y += 3) { d.r(5, y, 22, 1, '#3b4455'); d.r(5, y + 1, 22, 1, '#7d8794', 0.6); } // grating
+    d.r(0, 0, 3, 32, '#c9d4de');
+    d.r(29, 0, 3, 32, '#7d8794');
+  }),
+};
 
 // ---------------------------------------------------------------------------------------------
 // Map

@@ -11,8 +11,11 @@
 //       17 cap, 18-19 south room faces, 20-24 south rooms, 25 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
-import { C, cartBody, deskTop, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
-import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
+import { C, hd, rand } from '../lib/pixels.mjs';
+import { ball, clip, line, panel, softShadow, speckle, tone, vgrad } from '../lib/hd.mjs';
+import { faceLowerHD, faceUpperHD, plateHD } from '../art/hospital-hd.mjs';
+import { cartBody, deskTop } from '../art/hospital-hd-more.mjs';
+import { picture, pictureArtHD, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Neurology's own tiles (neuro-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -64,458 +67,600 @@ const TILES = [
   ...pictureTiles('eeg-wall', 3, 2, true),
 ];
 
-// neuro blues
+/// neuro blues
 const N = { blue: '#3f6fb5', light: '#6f98d0', pale: '#b4c8e6', dark: '#2c5088', deep: '#1f3a66' };
+const LEATHER = { base: '#8a6d4f', dark: '#6b5440', light: '#a07d58', top: '#c9a77c', line: '#4d3b2b' };
 
-/** Speckled vinyl. */
-function vinyl(d, base, light, dark, seed, n = 14) {
-  d.r(0, 0, 16, 16, base);
-  const rnd = rand(seed);
-  for (let i = 0; i < n; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? light : dark);
+// All drawings below are full resolution: 32 x 32 px per tile, wrapped in hd() (see docs/ART.md).
+
+/** Speckled vinyl, one square per tile: lit top-left edge, darker grout bottom-right. */
+function vinyl(d, base, light, dark, grout, seed, n = 30) {
+  d.r(0, 0, 32, 32, base);
+  speckle(d, 1, 1, 30, 30, [light, dark], n, seed);
+  d.r(0, 0, 32, 1, light, 0.8); d.r(0, 0, 1, 32, light, 0.8);
+  d.r(0, 31, 32, 1, grout); d.r(31, 0, 1, 32, grout);
 }
 
-/** Blue-grey 16px hallway tiles: light top-left edge, darker grout bottom-right. */
+/** Blue-grey hallway tile with a faint ceiling-light reflection. */
 function neuroHall(d) {
-  vinyl(d, '#d0d8e3', '#e0e6ee', '#bcc6d4', 61, 10);
-  d.r(0, 0, 16, 1, '#e4e9f0', 0.8); d.r(0, 0, 1, 16, '#e4e9f0', 0.8);
-  d.r(0, 15, 16, 1, '#b3bfcf'); d.r(15, 0, 1, 16, '#b3bfcf');
+  vinyl(d, '#d0d8e3', '#e0e6ee', '#bcc6d4', '#b3bfcf', 61, 28);
+  for (let i = 0; i < 7; i++) d.r(5 + i, 20 - i, 2, 1, '#ffffff', 0.07);
 }
 
 /** Lower wall face with a cool blue wainscot (Neurology's wall colour). */
 function neuroLower(d) {
-  faceLower(d);
-  d.r(0, 5, 16, 6, N.pale);
-  d.r(0, 5, 16, 1, '#cddbef');
-  d.r(0, 8, 16, 1, '#9fb7dc'); // pin stripe
-  d.r(0, 10, 16, 1, '#93acd3');
+  faceLowerHD(d);
+  d.r(0, 10, 32, 12, N.pale);
+  speckle(d, 0, 12, 32, 8, ['#c2d3ec', '#a9bfe0'], 12, 35, 0.7);
+  d.r(0, 10, 32, 2, '#cddbef');
+  d.r(0, 10, 32, 1, '#dfe8f5');
+  d.r(0, 16, 32, 1, '#9fb7dc'); // pin stripe
+  d.r(0, 17, 32, 1, '#c6d6ee');
+  d.r(0, 20, 32, 2, '#93acd3');
 }
 
 /**
- * Small brain-scan picture (abstract, no text): a grey film with a top-down brain, split by a dark
- * midline into two halves, with a pale skull rim. kind 0 = plain, 1 = with a bright spot on one side.
+ * Small brain-scan film (18 x 16, abstract, no text): a grey film with a top-down brain split by a dark
+ * midline, a pale skull rim and the fluid spaces. kind 0 = plain, 1 = a bright patch on one side,
+ * 2 = a dark wedge on the other.
  */
 function scanFilm(d, x, y, kind) {
-  d.r(x, y, 9, 9, '#2b3341');
-  d.ellipse(x + 4.5, y + 4.5, 3.6, 4.2, '#aeb8c6'); // brain
-  d.ellipse(x + 4.5, y + 4.5, 2.6, 3.2, '#c3ccd8');
-  d.r(x + 4, y + 1, 1, 7, '#4f5a6b'); // midline between the two halves
-  d.p(x + 3, y + 4, '#5d6879'); d.p(x + 5, y + 4, '#5d6879'); // ventricles
-  for (const [dx, dy] of [[2, 2], [6, 3], [2, 6], [6, 6]]) d.p(x + dx, y + dy, '#97a2b2'); // folds
-  if (kind === 1) { d.p(x + 2, y + 4, '#f4f7fb'); d.p(x + 2, y + 5, '#f4f7fb'); d.p(x + 1, y + 5, '#e3e9f0'); } // bright patch
-  if (kind === 2) { d.p(x + 6, y + 2, '#6f7a8b'); d.p(x + 6, y + 3, '#6f7a8b'); d.p(x + 7, y + 3, '#6f7a8b'); } // dark wedge
+  d.r(x, y, 18, 16, '#2b3341');
+  d.r(x, y, 18, 1, '#3a4456');
+  d.ellipse(x + 9, y + 8, 7.2, 7.6, '#dfe5ec'); // skull
+  d.ellipse(x + 9, y + 8, 6.2, 6.6, '#aeb8c6'); // brain
+  d.ellipse(x + 9, y + 8, 4.6, 5, '#c3ccd8');
+  d.r(x + 9, y + 2, 1, 12, '#4f5a6b'); // midline between the two halves
+  for (let dy = -2; dy <= 2; dy++) { // ventricles: a small butterfly either side of the midline
+    const off = 1 + Math.round(Math.abs(dy) * 0.5);
+    d.r(x + 7 - off, y + 8 + dy, 2, 1, '#5d6879');
+    d.r(x + 10 + off, y + 8 + dy, 2, 1, '#5d6879');
+  }
+  for (const [dx, dy] of [[4, 4], [13, 5], [4, 11], [13, 11], [6, 13], [12, 3]]) d.p(x + dx, y + dy, '#97a2b2'); // folds
+  if (kind === 1) { d.ellipse(x + 5, y + 9, 1.6, 2.2, '#f4f7fb'); d.p(x + 4, y + 10, '#e3e9f0'); }
+  if (kind === 2) { d.r(x + 12, y + 3, 3, 2, '#6f7a8b'); d.r(x + 12, y + 5, 2, 2, '#6f7a8b'); d.p(x + 14, y + 5, '#6f7a8b'); }
 }
 
 /** Backlit film viewer across 3 tiles (part 0, 1, 2). */
 function lightbox(d, part) {
-  faceUpper(d);
-  const x0 = part === 0 ? 2 : 0;
-  const x1 = part === 2 ? 14 : 16;
-  d.r(x0 + 1, 4, x1 - x0, 11, '#000000', 0.18);
-  d.r(x0, 3, x1 - x0, 11, C.steelDark);
-  d.r(x0, 3, x1 - x0, 1, C.steel);
-  d.r(x0, 4, x1 - x0, 9, '#e9f1fb'); // glowing panel
-  d.r(x0, 4, x1 - x0, 2, '#ffffff', 0.5);
-  if (part === 0) d.r(2, 3, 1, 11, C.steel);
-  if (part === 2) d.r(13, 3, 1, 11, C.steelDark);
+  faceUpperHD(d);
+  const x0 = part === 0 ? 4 : 0;
+  const x1 = part === 2 ? 28 : 32;
+  const w = x1 - x0;
+  d.r(x0 + 2, 8, w, 22, '#0b0f1e', 0.15);
+  d.r(x0, 6, w, 22, C.steelDark);
+  d.r(x0, 6, w, 1, C.steel);
+  vgrad(d, x0, 8, w, 18, '#f7fbff', '#e2ecf8'); // glowing panel
+  if (part === 0) { d.r(4, 6, 2, 22, C.steelDark); d.r(4, 7, 1, 20, C.steel); }
+  if (part === 2) d.r(26, 6, 2, 22, C.steelDark);
   // four films across the whole viewer (x in pixels from the left edge of the first tile; drawing
   // outside this tile is clipped, so each tile shows its share)
-  [[4, 0], [15, 1], [26, 0], [36, 2]].forEach(([gx, kind]) => scanFilm(d, gx - part * 16, 4, kind));
-  d.r(x0, 13, x1 - x0, 1, C.steelDark);
+  [[8, 0], [30, 1], [52, 0], [72, 2]].forEach(([gx, kind]) => {
+    scanFilm(d, gx - part * 32, 9, kind);
+    d.r(gx - part * 32 + 7, 8, 4, 2, C.steelDark); // clip
+  });
+  d.r(x0, 26, w, 2, C.steelDark);
+  d.r(x0, 26, w, 1, '#5d6773');
+  if (part === 2) { d.r(22, 26, 2, 1, '#44d17a'); } // power light
 }
 
 /** Neuro-check board (pupils, strength, level of alertness) across 2 tiles. */
 function neuroBoard(d, right) {
-  faceUpper(d);
-  const x0 = right ? 0 : 2;
-  const x1 = right ? 14 : 16;
-  d.r(x0 + 1, 4, x1 - x0, 10, '#000000', 0.15);
-  d.r(x0, 3, x1 - x0, 10, C.white);
-  d.r(x0, 3, x1 - x0, 2, N.blue); d.r(x0, 3, x1 - x0, 1, N.light);
-  d.r(x0, 12, x1 - x0, 1, C.steelDark);
-  d.r(right ? 13 : 2, 3, 1, 10, C.steelDark);
+  faceUpperHD(d);
+  const x0 = right ? 0 : 4;
+  const x1 = right ? 28 : 32;
+  const w = x1 - x0;
+  d.r(x0 + 2, 8, w, 20, '#0b0f1e', 0.14);
+  d.r(x0, 6, w, 20, C.white);
+  d.r(x0, 6, w, 4, N.blue); d.r(x0, 6, w, 1, N.light); d.r(x0, 9, w, 1, N.dark);
+  d.r(right ? 2 : 8, 7, right ? 10 : 18, 1, '#dbe6f5'); // header label
+  d.r(right ? 27 : 4, 6, 1, 20, C.steelDark);
   for (let row = 0; row < 3; row++) {
-    const y = 6 + row * 2;
-    d.r(x0, y + 1, x1 - x0, 1, '#d5dbe2');
+    const y = 12 + row * 4;
+    d.r(x0 + (right ? 0 : 1), y + 3, w - 1, 1, '#d5dbe2');
     if (!right) {
-      d.ellipse(4.5, y + 0.5, 1, 1, C.ink); d.ellipse(7.5, y + 0.5, 1, 1, C.ink); // pupils
-      d.r(10, y, [5, 3, 4][row], 1, N.dark);
+      // pupils, left and right eye: one row shows a larger pupil on one side
+      const sizes = [[1.6, 1.6], [1.6, 2.4], [1.1, 1.1]][row];
+      [8.5, 14.5].forEach((cx, k) => {
+        d.ellipse(cx, y + 1.5, 2.6, 2.1, '#c7d0da');
+        d.ellipse(cx, y + 1.5, sizes[k], sizes[k] * 0.85, C.ink);
+      });
+      d.r(19, y + 1, [10, 6, 8][row], 2, N.dark);
     } else {
       const marks = [[C.greenLight, C.greenLight, C.yellow], [C.greenLight, C.red, C.greenLight], [C.yellow, C.greenLight, C.greenLight]][row];
-      marks.forEach((m, k) => d.r(1 + k * 4, y, 2, 1, m));
+      marks.forEach((m, k) => { d.r(2 + k * 8, y + 1, 5, 2, m); d.r(2 + k * 8, y + 1, 5, 1, tone(m, 0.2)); });
     }
   }
-  d.r(x0, 13, x1 - x0, 1, C.steel);
-  if (right) { d.r(4, 13, 3, 1, N.blue); d.r(8, 13, 2, 1, C.red); }
+  d.r(x0, 25, w, 1, C.steelDark);
+  d.r(x0, 26, w, 2, C.steel); d.r(x0, 26, w, 1, C.steelLight); // marker tray
+  d.r(x0, 28, w, 1, '#0b0f1e', 0.1);
+  if (right) { d.r(6, 26, 6, 1, N.blue); d.r(15, 26, 4, 1, C.red); }
 }
 
-/** Multi-channel brain-wave traces on a dark screen. */
+/** Brain-wave traces on a dark screen: rows lines 3px apart, each a wiggle with the odd spike. */
 function eegTraces(d, x, y, w, rows, seed) {
   const colors = ['#7cc4ff', '#44d17a', C.yellow, '#f0a0a0', '#b9a3e3'];
   const rnd = rand(seed);
   for (let r = 0; r < rows; r++) {
-    let yy = y + r * 2;
     for (let i = 0; i < w; i++) {
-      const off = rnd() < 0.35 ? (rnd() < 0.5 ? -1 : 0) : 0;
-      d.p(x + i, yy + off, colors[r % colors.length]);
+      const spike = rnd() < 0.08 ? -2 : 0;
+      d.p(x + i, y + r * 3 + Math.round(Math.sin(i * (0.9 + r * 0.3) + r) * 0.6) + spike, colors[r % colors.length]);
     }
   }
+}
+
+/** A bed rail with seizure pads seen from above: 4px wide, soft blue, quilted. */
+function padRail(d, x, y0, y1, left) {
+  const h = y1 - y0 + 1;
+  d.r(x, y0, 4, h, '#7f9fd0');
+  d.r(x + 1, y0, 2, h, N.pale);
+  d.r(left ? x + 1 : x + 2, y0, 1, h, left ? '#d6e2f2' : '#9fb7dc');
+  for (let y = y0 + 3; y < y1; y += 6) d.r(x + 1, y, 2, 1, '#9fb7dc');
 }
 
 /** Parallel bars (part 0 = left end, 1 = middle, 2 = right end). */
 function bars(d, part) {
-  const x0 = part === 0 ? 1 : 0;
-  const x1 = part === 2 ? 15 : 16;
-  d.r(x0 + 1, 6, x1 - x0, 9, '#000000', 0.12); // platform shadow
-  d.r(x0, 5, x1 - x0, 9, '#d3bc94'); // low wooden platform
-  d.r(x0, 5, x1 - x0, 1, '#e6d3ae');
-  d.r(x0, 12, x1 - x0, 2, C.woodDark); d.r(x0, 12, x1 - x0, 1, '#b39468'); // its front edge
-  if (part === 0) d.r(1, 5, 1, 9, '#e6d3ae');
-  if (part === 2) d.r(14, 5, 1, 9, C.woodDark);
+  const x0 = part === 0 ? 2 : 0;
+  const x1 = part === 2 ? 30 : 32;
+  const w = x1 - x0;
+  d.r(x0 + 2, 12, w, 18, '#0b0f1e', 0.12); // platform shadow
+  d.r(x0, 10, w, 18, '#d3bc94'); // low wooden platform
+  d.r(x0, 10, w, 1, '#e6d3ae');
+  for (const y of [14, 19]) d.r(x0, y, w, 1, '#c8ae84', 0.6);
+  d.r(x0, 24, w, 4, C.woodDark); d.r(x0, 24, w, 1, '#b39468'); d.r(x0, 27, w, 1, C.woodDeep); // its front edge
+  if (part === 0) d.r(2, 10, 1, 18, '#e6d3ae');
+  if (part === 2) d.r(29, 10, 1, 18, C.woodDeep);
   // two waist-high rails, drawn higher up than the platform (3/4 view), shadows falling on it
-  const rx0 = part === 0 ? 3 : 0;
-  const rx1 = part === 2 ? 13 : 16;
-  for (const y of [1, 7]) {
-    d.r(rx0 + 1, y + 4, rx1 - rx0, 1, '#000000', 0.18);
-    d.r(rx0, y, rx1 - rx0, 2, C.steel);
+  const rx0 = part === 0 ? 6 : 0;
+  const rx1 = part === 2 ? 26 : 32;
+  for (const y of [2, 14]) {
+    d.r(rx0 + 2, y + 8, rx1 - rx0, 2, '#0b0f1e', 0.16);
+    d.r(rx0, y, rx1 - rx0, 4, C.steel);
     d.r(rx0, y, rx1 - rx0, 1, C.steelLight);
-    d.r(rx0, y + 1, rx1 - rx0, 1, C.steelDark, 0.6);
+    d.r(rx0, y + 1, rx1 - rx0, 1, '#f2f5f8', 0.8);
+    d.r(rx0, y + 3, rx1 - rx0, 1, C.steelDark);
   }
-  const posts = part === 0 ? [3] : part === 2 ? [12] : [];
-  for (const x of posts) for (const y of [1, 7]) { d.r(x, y, 1, 5, C.steelDark); d.p(x, y, C.steelLight); }
+  const posts = part === 0 ? [6] : part === 2 ? [24] : [];
+  for (const x of posts) for (const y of [2, 14]) {
+    d.r(x, y, 2, 10, C.steelDark); d.r(x, y, 1, 10, C.steel);
+    d.r(x - 1, y + 9, 4, 2, '#525c69');
+  }
 }
 
 /** Practice steps: two tiles, steps rise towards the middle (higher steps drawn higher up), handrail. */
 function steps(d, right) {
-  d.shadow(8.5, 14.5, 8, 1.2);
+  softShadow(d, 16, 29, 16, 2.5);
   for (let k = 0; k < 4; k++) {
-    const x = right ? 12 - k * 4 : k * 4;
-    const top = 10 - k * 2;
-    d.r(x, top, 4, 14 - top, '#b39468'); // side of the block
-    d.r(x, top, 4, 2, '#e6d3ae'); // tread
-    d.r(x, top, 4, 1, '#f1e3c4');
-    d.r(x, 13, 4, 1, C.woodDark);
-    d.r(right ? x : x + 3, top, 1, 14 - top, '#000000', 0.12);
+    const x = right ? 24 - k * 8 : k * 8;
+    const top = 20 - k * 4;
+    d.r(x, top, 8, 28 - top, '#b39468'); // front of the block
+    for (let y = top + 7; y < 27; y += 4) d.r(x, y, 8, 1, '#a68859', 0.6);
+    d.r(x, top, 8, 4, '#e6d3ae'); // tread
+    d.r(x, top, 8, 1, '#f1e3c4');
+    d.r(x + 1, top + 2, 6, 1, '#7d8794', 0.5); // non-slip strip
+    d.r(x, top + 4, 8, 1, C.woodDark);
+    d.r(x, 27, 8, 1, C.woodDeep);
+    d.r(right ? x : x + 7, top, 1, 28 - top, '#0b0f1e', 0.14);
   }
-  // handrail along the far side
-  d.r(0, 1, 16, 2, C.steel); d.r(0, 1, 16, 1, C.steelLight);
-  for (const x of right ? [4, 12] : [3, 11]) { d.r(x, 3, 1, 3 + (right ? (x === 4 ? 0 : 3) : (x === 3 ? 3 : 0)), C.steelDark); }
+  // handrail along the far side, on posts that reach down to the treads
+  const posts = right ? [[9, 12], [25, 20]] : [[6, 20], [22, 12]];
+  for (const [x, foot] of posts) { d.r(x, 5, 2, foot - 5, C.steelDark); d.r(x, 5, 1, foot - 5, C.steel); }
+  d.r(0, 2, 32, 3, C.steel); d.r(0, 2, 32, 1, C.steelLight); d.r(0, 4, 32, 1, C.steelDark);
+}
+
+/** Pole stand with a five-wheel base (monitors and lamps). */
+function poleStand(d, top) {
+  softShadow(d, 17, 29, 9, 2);
+  for (const [x, y] of [[9, 29], [23, 29], [13, 30], [20, 30]]) line(d, 16, 27, x, y, '#525c69');
+  for (const [x, y] of [[8, 29], [23, 29], [12, 30], [20, 30]]) d.r(x, y, 2, 1, C.ink);
+  d.r(15, top, 2, 27 - top, C.steelDark); d.r(15, top, 1, 27 - top, C.steel);
 }
 
 const ART = {
   // ---- floors ----
-  'neuro-hall': (d) => neuroHall(d),
-  'neuro-hall-stripe': (d) => {
+  'neuro-hall': hd(neuroHall),
+  'neuro-hall-stripe': hd((d) => {
     neuroHall(d);
-    d.r(0, 6, 16, 4, N.light);
-    d.r(0, 6, 16, 1, '#93b3e0');
-    d.r(0, 9, 16, 1, N.blue);
-  },
-  'neuro-room-floor': (d) => {
-    vinyl(d, '#e1e6ed', '#eef1f5', '#cbd3de', 63);
-    d.r(0, 15, 16, 1, '#cbd3de', 0.7); d.r(15, 0, 1, 16, '#cbd3de', 0.7);
-  },
-  'reading-carpet': (d) => {
-    d.r(0, 0, 16, 16, '#3c4a66');
-    const rnd = rand(65);
-    for (let i = 0; i < 40; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? '#35425c' : '#465573');
-    d.r(0, 15, 16, 1, '#35425c', 0.6);
-  },
-  'rehab-floor': (d) => {
+    d.r(0, 12, 32, 8, N.light);
+    speckle(d, 0, 13, 32, 6, ['#6690c9', '#7ba2d6'], 14, 63);
+    d.r(0, 12, 32, 1, '#93b3e0');
+    d.r(0, 19, 32, 1, N.blue);
+  }),
+  'neuro-room-floor': hd((d) => vinyl(d, '#e1e6ed', '#eef1f5', '#cbd3de', '#cbd3de', 63)),
+  'reading-carpet': hd((d) => {
+    d.r(0, 0, 32, 32, '#3c4a66');
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if ((x + y * 3) % 6 === 0) d.p(x, y, '#35425c', 0.6);
+    speckle(d, 0, 0, 32, 32, ['#35425c', '#465573', '#313d55'], 90, 65);
+    speckle(d, 0, 0, 32, 32, ['#52627f'], 14, 66, 0.8);
+  }),
+  'rehab-floor': hd((d) => {
     // light maple sports floor, vertical boards
-    d.r(0, 0, 16, 16, '#e0c9a0');
-    for (const x of [0, 4, 8, 12]) {
-      d.r(x, 0, 1, 16, '#ecdab8');
-      d.r(x + 3, 0, 1, 16, '#c8ae84');
-    }
-    for (const [x, y] of [[1, 5], [5, 11], [9, 2], [13, 9]]) d.r(x, y, 3, 1, '#c8ae84');
+    d.r(0, 0, 32, 32, '#e0c9a0');
     const rnd = rand(67);
-    for (let i = 0; i < 5; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), '#d4bb90');
-  },
-  'rehab-mat': (d) => {
-    d.r(0, 0, 16, 16, '#5f86c4');
-    d.r(0, 0, 16, 1, '#7fa2d6'); d.r(0, 0, 1, 16, '#7fa2d6');
-    d.r(0, 15, 16, 1, N.dark); d.r(15, 0, 1, 16, N.dark);
-    d.r(7, 0, 1, 16, '#4f76b3', 0.6); // seam between foam pieces
-    const rnd = rand(69);
-    for (let i = 0; i < 8; i++) d.p(1 + Math.floor(rnd() * 14), 1 + Math.floor(rnd() * 14), '#6a90cb');
-  },
+    for (const x of [0, 8, 16, 24]) {
+      for (let g = 0; g < 3; g++) d.r(x + 2 + Math.floor(rnd() * 4), Math.floor(rnd() * 24), 1, 5 + Math.floor(rnd() * 6), '#d4bb90', 0.8);
+      d.r(x, 0, 1, 32, '#ecdab8');
+      d.r(x + 7, 0, 1, 32, '#c8ae84');
+    }
+    for (const [x, y] of [[0, 10], [8, 23], [16, 4], [24, 17]]) { d.r(x + 1, y, 6, 1, '#c8ae84'); d.r(x + 1, y + 1, 6, 1, '#ecdab8', 0.6); }
+    speckle(d, 0, 0, 32, 32, ['#d4bb90', '#e8d4ae'], 18, 68);
+  }),
+  'rehab-mat': hd((d) => {
+    d.r(0, 0, 32, 32, '#5f86c4');
+    speckle(d, 2, 2, 28, 28, ['#6a90cb', '#5880bd'], 30, 69);
+    d.r(0, 0, 32, 1, '#8fb0e0'); d.r(0, 1, 32, 1, '#7fa2d6');
+    d.r(0, 0, 1, 32, '#8fb0e0'); d.r(1, 1, 1, 31, '#7fa2d6');
+    d.r(0, 30, 32, 2, N.dark); d.r(30, 0, 2, 32, N.dark);
+    d.r(15, 2, 1, 28, '#4f76b3', 0.7); d.r(16, 2, 1, 28, '#7fa2d6', 0.4); // seam between foam pieces
+  }),
 
   // ---- wall faces ----
-  'neuro-face-lower': (d) => neuroLower(d),
-  'neuro-face-lower-rail': (d) => {
+  'neuro-face-lower': hd(neuroLower),
+  'neuro-face-lower-rail': hd((d) => {
     neuroLower(d);
-    d.r(0, 5, 16, 1, '#000000', 0.12);
-    d.r(0, 3, 16, 2, C.steel); d.r(0, 3, 16, 1, C.steelLight);
-    for (const x of [3, 12]) d.r(x, 5, 1, 2, C.steelDark);
-  },
-  'lightbox-l': (d) => lightbox(d, 0),
-  'lightbox-m': (d) => lightbox(d, 1),
-  'lightbox-r': (d) => lightbox(d, 2),
-  'neuro-board-l': (d) => neuroBoard(d, false),
-  'neuro-board-r': (d) => neuroBoard(d, true),
-  'stroke-light': (d) => {
-    faceUpper(d);
-    d.ellipse(8, 8, 7, 6, C.red, 0.1); // glow on the wall
-    d.ellipse(8, 8, 5.5, 4.5, C.red, 0.12);
-    plate(d, 4, 10, 8, 3, C.steel, C.steelDark); // base
-    d.ellipse(8, 9, 3.5, 3.5, C.redDark); // dome
-    d.ellipse(8, 9, 3, 3, C.red);
-    d.ellipse(7, 8, 1.4, 1.4, '#f39a9a');
-    d.p(6, 7, '#ffe0e0');
-    d.r(4, 12, 8, 1, C.steelDark);
-  },
-  'face-bed-alarm': (d) => {
+    // steel handrail on brackets
+    d.r(0, 10, 32, 2, '#0b0f1e', 0.1);
+    for (const x of [6, 24]) { d.r(x, 9, 2, 5, '#525c69'); d.r(x - 1, 13, 4, 1, C.steelDark); }
+    d.r(0, 5, 32, 4, C.steel);
+    d.r(0, 5, 32, 1, C.steelDark);
+    d.r(0, 6, 32, 1, C.steelLight);
+    d.r(0, 8, 32, 1, C.steelDark);
+    for (let x = 3; x < 32; x += 8) d.r(x, 6, 2, 1, '#ffffff', 0.8);
+  }),
+  'lightbox-l': hd((d) => lightbox(d, 0)),
+  'lightbox-m': hd((d) => lightbox(d, 1)),
+  'lightbox-r': hd((d) => lightbox(d, 2)),
+  'neuro-board-l': hd((d) => neuroBoard(d, false)),
+  'neuro-board-r': hd((d) => neuroBoard(d, true)),
+  'stroke-light': hd((d) => {
+    faceUpperHD(d);
+    d.ellipse(16, 17, 14, 12, C.red, 0.08); // glow on the wall
+    d.ellipse(16, 17, 11, 9, C.red, 0.1);
+    plateHD(d, 7, 19, 18, 7, C.steel, C.steelDark); // base
+    ball(d, 16, 17, 7, 7, C.red, C.redDark); // dome
+    d.ellipse(13.5, 14, 2.4, 2, '#f39a9a');
+    d.r(12, 12, 2, 1, '#ffe0e0');
+    d.r(8, 22, 16, 3, C.steel); d.r(8, 22, 16, 1, C.steelLight); d.r(8, 24, 16, 1, C.steelDark);
+    d.r(20, 23, 2, 1, '#44d17a');
+  }),
+  'face-bed-alarm': hd((d) => {
     neuroLower(d);
-    plate(d, 4, 1, 8, 7, C.offWhite, C.steelDark); // call / bed-exit alarm panel
-    d.r(5, 2, 6, 1, C.white);
-    d.ellipse(7, 4.5, 1.4, 1.4, '#e8963a'); d.p(6, 4, '#ffd29a'); // call button
-    d.p(10, 3, C.red); d.p(10, 5, '#44d17a'); // status lights
-    d.r(9, 8, 1, 4, '#5d6773'); d.r(10, 11, 2, 1, '#5d6773'); // cord
-  },
-  'face-eeg-screen': (d) => {
-    faceUpper(d);
-    d.r(7, 2, 2, 2, C.steelDark); // wall arm
-    d.r(2, 4, 13, 10, '#000000', 0.15);
-    d.r(1, 3, 14, 10, '#3a4350');
-    d.r(2, 4, 12, 8, '#141a22');
-    eegTraces(d, 2, 5, 12, 4, 71);
-    d.r(1, 12, 14, 1, '#2a313d');
-  },
-  'rehab-mirror': (d) => {
-    faceUpper(d);
-    d.r(0, 4, 16, 1, C.steelDark);
-    d.r(0, 5, 16, 11, '#cfe0ea');
-    d.r(0, 5, 16, 3, '#e3eef4');
-    for (let i = 0; i < 5; i++) { d.p(3 + i, 13 - i, '#ffffff', 0.8); d.p(9 + i, 14 - i, '#ffffff', 0.5); } // glare
-  },
-  'rehab-mirror-lower': (d) => {
-    faceLower(d);
-    d.r(0, 0, 16, 10, '#c3d6e2');
-    d.r(0, 0, 16, 2, '#cfe0ea');
-    for (let i = 0; i < 4; i++) d.p(2 + i, 6 - i, '#ffffff', 0.6);
-    d.r(0, 9, 16, 1, '#a9bfce');
-    d.r(0, 10, 16, 1, C.steelDark);
-  },
+    plateHD(d, 8, 2, 16, 14, C.offWhite, C.steelDark); // call / bed-exit alarm panel
+    d.r(9, 3, 14, 1, C.white);
+    ball(d, 13.5, 8.5, 2.8, 2.8, '#e8963a'); // call button
+    d.r(19, 5, 2, 2, C.red); d.r(19, 10, 2, 2, '#44d17a'); // status lights
+    d.r(10, 13, 7, 1, C.steelDark, 0.6);
+    d.r(18, 16, 2, 6, '#5d6773'); d.r(18, 20, 5, 2, '#5d6773'); d.r(22, 19, 2, 3, '#3b4455'); // cord
+  }),
+  'face-eeg-screen': hd((d) => {
+    faceUpperHD(d);
+    d.r(14, 3, 4, 4, C.steelDark); d.r(14, 3, 1, 4, C.steel); // wall arm
+    d.r(4, 8, 28, 20, '#0b0f1e', 0.15);
+    panel(d, 2, 6, 28, 20, '#3a4350', { outline: '#1f2633', light: '#4a5466' });
+    d.r(4, 8, 24, 15, '#141a22');
+    eegTraces(d, 5, 10, 22, 4, 71);
+    d.r(19, 9, 1, 13, '#e85d5d', 0.6); // time marker
+    d.r(5, 24, 3, 1, '#44d17a'); d.r(23, 24, 4, 1, '#5d6773');
+  }),
+  'rehab-mirror': hd((d) => {
+    faceUpperHD(d);
+    d.r(0, 8, 32, 2, C.steelDark); d.r(0, 8, 32, 1, C.steel);
+    vgrad(d, 0, 10, 32, 22, '#e3eef4', '#c9dbe6');
+    for (let i = 0; i < 10; i++) { d.p(5 + i, 28 - i, '#ffffff', 0.7); d.p(6 + i, 28 - i, '#ffffff', 0.4); } // glare
+    for (let i = 0; i < 8; i++) d.p(19 + i, 30 - i, '#ffffff', 0.45);
+  }),
+  'rehab-mirror-lower': hd((d) => {
+    faceLowerHD(d);
+    vgrad(d, 0, 0, 32, 19, '#c9dbe6', '#b9cfdc');
+    d.r(0, 12, 32, 7, '#d9c7a4', 0.35); // the maple floor reflected
+    for (let i = 0; i < 8; i++) d.p(3 + i, 13 - i, '#ffffff', 0.55);
+    d.r(0, 18, 32, 1, '#a9bfce');
+    d.r(0, 19, 32, 3, C.steelDark); d.r(0, 19, 32, 1, C.steel);
+  }),
 
   // ---- props ----
-  'stroke-bed-head': (d) => {
-    d.r(1, 0, 14, 3, N.dark); // headboard
-    d.r(1, 0, 14, 1, N.light);
-    d.r(2, 3, 12, 13, C.white); // mattress
-    d.r(13, 3, 1, 13, C.offWhite);
-    d.r(4, 3, 8, 5, '#ffffff'); // pillow
-    d.r(4, 7, 8, 1, '#d5dbe2');
+  'stroke-bed-head': hd((d) => {
+    d.r(4, 6, 24, 26, '#9aa5b1'); // mattress
+    d.r(5, 6, 22, 26, C.white);
+    d.r(5, 6, 1, 26, '#ffffff');
+    d.r(25, 6, 2, 26, '#dce3ea');
+    panel(d, 2, 0, 28, 7, N.dark, { outline: N.deep, light: N.light }); // headboard
+    d.r(12, 3, 8, 1, N.pale);
+    // pillow (rows 7-16: the game draws the patient's head here)
+    d.r(8, 8, 17, 9, '#0b0f1e', 0.08);
+    panel(d, 7, 7, 17, 9, '#ffffff', { outline: '#b8c3ce', dark: '#e2e8ee' });
+    d.r(10, 11, 11, 1, '#e2e8ee');
+    d.r(7, 16, 17, 1, '#d5dce4');
     // padded side rails (seizure pads)
-    d.r(0, 5, 2, 11, N.pale); d.r(0, 5, 1, 11, '#d6e2f2'); d.r(1, 15, 1, 1, N.light);
-    d.r(14, 5, 2, 11, N.pale); d.r(15, 5, 1, 11, N.light);
-  },
-  'stroke-bed-foot': (d) => {
-    d.shadow(9, 15, 8, 1.2);
-    d.r(2, 0, 12, 12, C.white);
-    d.r(2, 0, 12, 11, '#8aa9d6'); // blanket
-    d.r(2, 0, 12, 1, '#a9c1e4');
-    d.r(13, 0, 1, 11, '#6688bd');
-    d.r(2, 10, 12, 1, '#6688bd');
-    d.r(1, 11, 14, 3, N.dark); // footboard
-    d.r(1, 11, 14, 1, N.light);
-    d.r(5, 12, 6, 1, C.yellow); // bed-exit alarm strip
-    d.r(0, 0, 2, 8, N.pale); d.r(0, 0, 1, 8, '#d6e2f2');
-    d.r(14, 0, 2, 8, N.pale); d.r(15, 0, 1, 8, N.light);
-    d.r(2, 14, 2, 2, C.ink); d.r(12, 14, 2, 2, C.ink);
-  },
-  'tele-monitor': (d) => {
-    d.shadow(9, 14.5, 4.5, 1.2);
-    d.r(8, 8, 1, 6, C.steelDark);
-    d.r(5, 13, 7, 1, C.steelDark); d.p(5, 14, C.ink); d.p(11, 14, C.ink); d.p(8, 14, C.ink);
-    d.r(2, 0, 13, 9, N.deep); d.r(2, 0, 13, 1, N.dark); // housing
-    d.r(3, 1, 11, 7, C.screen);
-    const ecg = [3, 3, 3, 1, 5, 3, 3, 3, 3, 2, 3];
-    ecg.forEach((y, i) => d.p(3 + i, y, '#44d17a'));
-    d.r(3, 5, 6, 1, '#7cc4ff', 0.8); d.p(5, 4, '#7cc4ff'); // SpO2
-    d.r(10, 5, 3, 1, C.yellow); d.r(10, 7, 2, 1, '#f0a0a0');
-    d.p(13, 8, '#44d17a');
-  },
-  'tele-desk': (d) => {
-    d.shadow(8, 15, 9, 1.2);
-    d.r(0, 5, 16, 3, C.woodLight); d.r(0, 5, 16, 1, '#dcc09a');
-    d.r(0, 8, 16, 7, C.wood);
-    d.r(0, 9, 16, 2, N.blue); d.r(0, 9, 16, 1, N.light);
-    d.r(0, 14, 16, 1, C.woodDeep);
-    for (const x of [1, 9]) { // two small central-monitoring screens
-      d.r(x, 0, 6, 6, '#3a4350');
-      d.r(x + 1, 1, 4, 4, C.screen);
-      d.p(x + 1, 2, '#44d17a'); d.p(x + 2, 1, '#44d17a'); d.p(x + 3, 2, '#44d17a'); d.p(x + 4, 2, '#44d17a');
-      d.r(x + 1, 4, 3, 1, '#7cc4ff');
+    padRail(d, 0, 10, 31, true);
+    padRail(d, 28, 10, 31, false);
+  }),
+  'stroke-bed-foot': hd((d) => {
+    softShadow(d, 18, 29, 16, 3, 0.25);
+    d.r(4, 0, 24, 21, '#9aa5b1');
+    d.r(5, 0, 22, 21, C.white);
+    d.r(3, 1, 26, 20, '#6688bd'); // blanket, folded back at the top
+    d.r(4, 1, 24, 19, '#8aa9d6');
+    d.r(4, 1, 24, 3, '#f4f7fa');
+    d.r(4, 4, 24, 1, '#c9d3dc');
+    d.r(4, 5, 2, 15, '#a9c1e4');
+    d.r(25, 5, 3, 15, '#7394c8');
+    for (const x of [12, 19]) d.r(x, 8, 1, 12, '#7898c9');
+    panel(d, 2, 20, 28, 7, N.dark, { outline: N.deep, light: N.light }); // footboard
+    d.r(10, 22, 12, 3, C.yellow); d.r(10, 22, 12, 1, '#f6dc8f'); // bed-exit alarm strip
+    d.r(24, 23, 2, 1, '#44d17a');
+    for (const x of [4, 25]) { d.r(x, 27, 3, 3, C.ink); d.p(x + 1, 27, '#5b6470'); }
+    padRail(d, 0, 0, 15, true);
+    padRail(d, 28, 0, 15, false);
+  }),
+  'tele-monitor': hd((d) => {
+    poleStand(d, 16);
+    panel(d, 3, 0, 27, 17, N.deep, { outline: '#14284a', light: N.dark }); // housing
+    d.r(5, 2, 23, 13, C.screen);
+    const ecg = [4, 4, 4, 3, 4, 4, 0, 7, 4, 4, 3, 4, 4, 4, 0, 7, 4];
+    ecg.forEach((y, i) => {
+      d.p(6 + i, 3 + y, '#44d17a');
+      if (i > 0 && Math.abs(y - ecg[i - 1]) > 1) line(d, 5 + i, 3 + ecg[i - 1], 6 + i, 3 + y, '#44d17a');
+    });
+    for (let i = 0; i < 15; i++) d.p(6 + i, 12 - Math.round(1.2 * Math.sin(i / 1.4)), '#7cc4ff'); // SpO2
+    d.r(23, 3, 4, 2, '#44d17a'); d.r(23, 7, 4, 2, '#7cc4ff'); d.r(23, 11, 3, 1, C.yellow); d.r(23, 13, 3, 1, '#f0a0a0');
+    d.r(26, 15, 2, 1, '#44d17a');
+  }),
+  'tele-desk': hd((d) => {
+    softShadow(d, 16, 30, 17, 2);
+    d.r(0, 4, 32, 10, C.woodLight); d.r(0, 4, 32, 2, '#dcc09a'); d.r(0, 12, 32, 2, C.woodDark); // top
+    d.r(0, 14, 32, 15, C.wood); // front, with a blue band
+    d.r(0, 18, 32, 4, N.blue); d.r(0, 18, 32, 1, N.light); d.r(0, 21, 32, 1, N.deep);
+    d.r(0, 28, 32, 2, C.woodDeep);
+    for (const x of [2, 17]) { // two small central-monitoring screens
+      d.r(x + 5, 9, 3, 3, '#3a4350');
+      panel(d, x, 0, 13, 10, '#3a4350', { outline: '#1f2633', light: '#4a5466' });
+      d.r(x + 2, 2, 9, 6, C.screen);
+      [1, 1, 0, 2, 1, 1, 1, 0, 1].forEach((dy, i) => d.p(x + 2 + i, 3 + dy, '#44d17a'));
+      d.r(x + 2, 6, 5, 1, '#7cc4ff');
+      d.r(x + 8, 6, 2, 1, C.yellow);
     }
-  },
-  'scan-desk': (d) => {
+    panel(d, 9, 10, 14, 3, C.offWhite, { outline: '#9aa5b1' }); // keyboard
+  }),
+  'scan-desk': hd((d) => {
     deskTop(d);
-    for (const x of [1, 8]) { // two tall reading monitors showing brain scans
-      d.r(x + 1, 1, 7, 8, '#000000', 0.15);
-      d.r(x, 0, 7, 8, '#2a313d');
-      d.r(x + 1, 1, 5, 6, '#141a22');
-      d.ellipse(x + 3.5, 4, 2.3, 2.9, '#aeb8c6');
-      d.r(x + 2, 2, 3, 4, '#c3ccd8', 0.6);
-      d.r(x + 3, 2, 1, 4, '#4f5a6b'); // midline
+    for (const x of [2, 17]) { // two tall reading monitors showing brain scans
+      d.r(x + 2, 2, 13, 16, '#0b0f1e', 0.15);
+      d.r(x + 5, 16, 3, 3, '#2a313d');
+      panel(d, x, 0, 13, 17, '#2a313d', { outline: '#141a22', light: '#3b4455' });
+      d.r(x + 2, 2, 9, 13, '#0b0f14');
+      d.ellipse(x + 6.5, 8.5, 4, 5, '#dfe5ec');
+      d.ellipse(x + 6.5, 8.5, 3.2, 4.2, '#aeb8c6');
+      d.r(x + 6, 5, 1, 8, '#4f5a6b'); // midline
+      d.r(x + 5, 8, 1, 2, '#5d6879'); d.r(x + 7, 8, 1, 2, '#5d6879');
     }
-    d.r(3, 9, 8, 2, C.offWhite); d.r(3, 9, 8, 1, '#ffffff'); // keyboard
-    d.r(12, 9, 2, 2, C.offWhite); // mouse
-  },
-  'eeg-cart': (d) => {
+    panel(d, 6, 19, 16, 4, C.offWhite, { outline: '#9aa5b1' }); // keyboard
+    for (let x = 8; x < 20; x += 2) d.p(x, 20, '#b8c0c9');
+    panel(d, 24, 19, 4, 5, C.offWhite, { outline: '#9aa5b1' }); // mouse
+  }),
+  'eeg-cart': hd((d) => {
     cartBody(d, '#7d8794', '#5d6773', C.steelLight);
-    d.r(3, 0, 10, 5, '#3a4350'); d.r(4, 1, 8, 3, '#141a22');
-    eegTraces(d, 4, 1, 8, 2, 73);
+    panel(d, 6, 0, 20, 10, '#3a4350', { outline: '#1f2633', light: '#4a5466' });
+    d.r(8, 2, 16, 6, '#141a22');
+    eegTraces(d, 9, 3, 14, 2, 73);
+    panel(d, 7, 10, 18, 4, '#4a5466', { outline: '#2e3642' }); // headbox
     // electrode leads hanging from the headbox
-    const leads = [C.red, C.yellow, '#44d17a', '#7cc4ff', '#b9a3e3'];
-    leads.forEach((c, i) => d.r(4 + i * 2, 6, 1, 3 + (i % 3), c));
-  },
-  'eeg-recliner-head': (d) => {
-    d.r(3, 1, 10, 15, '#6b5440'); // backrest
-    d.r(4, 2, 8, 14, '#8a6d4f');
-    d.r(4, 2, 8, 1, '#c9a77c');
-    d.r(5, 2, 6, 4, '#a07d58'); // headrest
-    d.r(4, 9, 8, 1, '#6b5440'); d.r(4, 10, 8, 1, '#a07d58'); // seam where the back meets the seat
-    d.r(13, 2, 1, 14, '#000000', 0.15);
-    d.r(1, 8, 2, 8, '#6b5440'); d.r(13, 8, 2, 8, '#6b5440'); // arms
-    d.r(1, 8, 2, 1, '#a07d58'); d.r(13, 8, 2, 1, '#a07d58');
-    d.r(6, 0, 4, 2, C.offWhite); d.p(7, 0, C.red); d.p(8, 1, '#44d17a'); // electrode cap on the headrest
-  },
-  'eeg-recliner-foot': (d) => {
-    d.shadow(9, 14.5, 7, 1.4);
-    d.r(3, 0, 10, 6, '#8a6d4f'); d.r(3, 5, 10, 1, '#6b5440'); // seat
-    d.r(1, 0, 2, 5, '#6b5440'); d.r(13, 0, 2, 5, '#6b5440');
-    d.r(4, 6, 8, 6, '#a07d58'); d.r(4, 6, 8, 1, '#c9a77c'); d.r(4, 11, 8, 1, '#6b5440'); // leg rest
-    d.r(5, 12, 1, 2, C.steelDark); d.r(10, 12, 1, 2, C.steelDark);
-  },
-  'photic-lamp': (d) => {
-    d.shadow(9, 14.5, 4.5, 1.2);
-    d.r(8, 7, 1, 7, C.steelDark);
-    d.r(5, 13, 7, 1, C.steelDark); d.p(5, 14, C.ink); d.p(11, 14, C.ink);
-    d.ellipse(8, 4.5, 4.5, 4, '#5d6773'); // lamp housing
-    d.ellipse(8, 4.5, 3.5, 3, '#eef4fb'); // strobe face
-    for (const [x, y] of [[6, 3], [9, 3], [7, 5], [10, 5]]) d.p(x, y, '#c7d6dd');
-    d.p(6, 2, '#ffffff');
-  },
-  'swallow-tray': (d) => {
-    d.shadow(9, 14.5, 6, 1.3);
-    d.r(3, 7, 1, 6, C.steelDark); d.r(3, 12, 9, 1, C.steelDark); // overbed table stand
-    d.r(1, 3, 14, 5, '#e0d6c2'); d.r(1, 3, 14, 1, '#efe8da'); d.r(1, 7, 14, 1, '#b8ab92');
-    d.r(2, 2, 6, 5, '#7aa6c8', 0.9); d.r(2, 2, 6, 1, '#a9c8e0'); // tray
-    d.r(3, 1, 3, 4, '#ffffff'); d.r(3, 2, 3, 2, '#e9d9a0'); d.r(5, 0, 1, 2, C.red); // cup of thickened drink, straw
-    d.ellipse(11, 4.5, 2, 1.5, '#ffffff'); d.ellipse(11, 4.5, 1.3, 0.9, '#efe0a8'); // bowl
-    d.r(13, 3, 1, 4, C.steel); // spoon
-  },
-  'reflex-tray': (d) => {
-    d.shadow(9, 14.5, 6, 1.3);
-    d.r(4, 9, 1, 4, C.steelDark); d.r(11, 9, 1, 4, C.steelDark);
-    d.r(3, 12, 10, 1, C.steelDark); d.p(3, 13, C.ink); d.p(12, 13, C.ink);
-    d.r(2, 5, 12, 5, C.steel); d.r(2, 5, 12, 1, C.steelLight); d.r(2, 9, 12, 1, C.steelDark);
-    d.r(3, 6, 6, 1, C.steelDark); d.r(8, 5, 2, 3, '#d96a5a'); d.p(8, 5, '#f09a8a'); // reflex hammer
-    d.r(11, 3, 1, 4, C.steelDark); d.r(12, 3, 1, 2, C.steelDark); d.r(11, 3, 2, 1, C.steelDark); // tuning fork
-    d.r(4, 8, 4, 1, C.ink); d.p(7, 8, C.yellow); // penlight
-  },
-  'telestroke-cart': (d) => {
-    d.shadow(9, 14.5, 5, 1.3);
-    d.r(7, 7, 2, 7, C.steelDark);
-    d.r(4, 13, 8, 1, C.steelDark); d.p(4, 14, C.ink); d.p(11, 14, C.ink); d.p(8, 14, C.ink);
-    d.r(5, 10, 6, 2, N.dark); d.r(5, 10, 6, 1, N.light); // base drawer
-    d.r(2, 1, 12, 8, N.deep); d.r(2, 1, 12, 1, N.dark); // video screen
-    d.r(3, 2, 10, 6, '#2c4f7c');
-    d.r(3, 2, 10, 2, '#3e6696');
-    d.ellipse(8, 5.5, 2, 2, '#7d9fca'); // a blurred figure on a call
-    d.r(6, 7, 4, 1, '#7d9fca');
-    d.r(7, 0, 2, 1, C.ink); d.p(8, 0, '#44d17a'); // camera
-  },
-  'bars-l': (d) => bars(d, 0),
-  'bars-m': (d) => bars(d, 1),
-  'bars-r': (d) => bars(d, 2),
-  walker: (d) => {
-    d.shadow(8.5, 14.5, 6, 1.3);
-    d.r(3, 2, 10, 1, C.steelLight); // front bar
-    d.r(3, 2, 1, 11, C.steel); d.r(12, 2, 1, 11, C.steel); // side frames
-    d.r(4, 3, 1, 10, C.steelLight, 0.5);
-    d.r(3, 6, 10, 1, C.steel, 0.8); // cross brace
-    d.r(2, 10, 3, 3, '#4a5466'); d.r(11, 10, 3, 3, '#4a5466'); // hand grips
-    d.r(2, 10, 3, 1, '#6b7682'); d.r(11, 10, 3, 1, '#6b7682');
-    d.r(2, 1, 3, 2, C.ink); d.r(11, 1, 3, 2, C.ink); // front wheels
-    d.r(3, 13, 1, 2, '#c7ced6'); d.r(12, 13, 1, 2, '#c7ced6'); // glide caps
-  },
-  'steps-l': (d) => steps(d, false),
-  'steps-r': (d) => steps(d, true),
-  'therapy-ball': (d) => {
-    d.shadow(9, 14, 6, 1.6);
-    d.ellipse(8, 8, 6, 6, '#3f8f6f');
-    d.ellipse(8, 8, 5.3, 5.3, '#55a886');
-    d.ellipse(6, 6, 2.5, 2, '#7cc4a6');
-    d.p(5, 5, '#c6e8da');
-    d.ellipse(10, 10.5, 3, 1.5, '#2c6b52', 0.6);
-  },
-  plinth: (d) => {
-    d.shadow(9, 15, 8, 1.2);
-    d.r(1, 1, 14, 11, N.dark); // padded top
-    d.r(2, 2, 12, 9, N.blue);
-    d.r(2, 2, 12, 1, N.light);
-    d.r(2, 2, 4, 9, '#4e7cc0'); d.r(6, 2, 1, 9, N.dark); // head section
-    d.r(1, 12, 14, 2, C.woodLight); d.r(1, 13, 14, 1, C.woodDark); // wooden frame
-    d.r(2, 14, 2, 2, C.woodDeep); d.r(12, 14, 2, 2, C.woodDeep);
-    d.r(9, 5, 4, 3, '#ffffff', 0.9); d.r(9, 7, 4, 1, '#d5dbe2'); // folded towel
-  },
-  ...pictureArt('scan-wall', 4, 2, scanWall, wallBehind),
-  ...pictureArt('eeg-wall', 3, 2, eegWall, wallBehind),
+    [C.red, C.yellow, '#44d17a', '#7cc4ff', '#b9a3e3'].forEach((c, i) => {
+      const x = 9 + i * 3, len = 6 + (i % 3) * 3;
+      d.p(x, 12, '#1f2633');
+      d.r(x, 13, 1, len, c);
+      d.r(x, 13 + len, 2, 2, tone(c, -0.2));
+    });
+  }),
+  'eeg-recliner-head': hd((d) => {
+    const L = LEATHER;
+    // backrest (continues into the seat on eeg-recliner-foot)
+    d.r(6, 2, 20, 30, L.base); d.r(6, 2, 20, 1, L.line); d.r(6, 2, 1, 30, L.line); d.r(25, 2, 1, 30, L.line);
+    d.r(7, 3, 1, 29, L.light); d.r(24, 3, 1, 29, L.dark);
+    d.r(26, 4, 1, 14, '#0b0f1e', 0.15);
+    panel(d, 10, 3, 12, 8, L.light, { outline: L.line, light: L.top }); // headrest
+    for (const y of [12, 16]) d.r(8, y, 16, 1, L.dark, 0.6); // stitching
+    d.r(7, 20, 18, 1, L.line); d.r(7, 21, 18, 1, L.light); // where the back meets the seat
+    for (const x of [2, 25]) { // arms
+      d.r(x, 16, 5, 16, L.dark); d.r(x, 16, 5, 1, L.line); d.r(x, 16, 1, 16, L.line); d.r(x + 4, 16, 1, 16, L.line);
+      d.r(x + 1, 17, 3, 2, L.light);
+    }
+    // electrode cap waiting on the headrest
+    d.ellipse(16, 3, 5, 3, C.offWhite); d.ellipse(15, 2, 2.5, 1.2, '#ffffff');
+    for (const [x, y, c] of [[13, 2, C.red], [16, 1, '#44d17a'], [19, 2, C.yellow], [15, 4, '#7cc4ff'], [18, 4, '#b9a3e3']]) d.p(x, y, c);
+  }),
+  'eeg-recliner-foot': hd((d) => {
+    const L = LEATHER;
+    softShadow(d, 18, 29, 14, 2.5);
+    for (const x of [10, 20]) d.r(x, 24, 2, 4, C.steelDark);
+    d.r(6, 0, 20, 12, L.base); d.r(6, 0, 1, 12, L.line); d.r(25, 0, 1, 12, L.line); d.r(6, 11, 20, 1, L.line); // seat
+    d.r(7, 0, 1, 11, L.light); d.r(24, 0, 1, 11, L.dark);
+    for (const x of [2, 25]) { // arms
+      d.r(x, 0, 5, 11, L.dark); d.r(x, 0, 1, 11, L.line); d.r(x + 4, 0, 1, 11, L.line); d.r(x, 10, 5, 1, L.line);
+    }
+    panel(d, 8, 12, 16, 12, L.light, { outline: L.line, light: L.top }); // leg rest
+    d.r(9, 17, 14, 1, L.dark, 0.6);
+  }),
+  'photic-lamp': hd((d) => {
+    poleStand(d, 14);
+    d.r(12, 15, 8, 2, C.steelDark); // bracket
+    d.ellipse(16, 8.5, 10, 8, '#3b4350'); // lamp housing
+    d.ellipse(16, 8.5, 9, 7, '#5d6773');
+    d.ellipse(16, 8.5, 7, 5.4, '#c7d6dd'); // strobe face
+    d.ellipse(15.5, 8, 6.4, 4.8, '#eef4fb');
+    for (let y = 5; y <= 12; y += 3) for (let x = 11; x <= 21; x += 3) d.p(x, y, '#c7d6dd');
+    d.r(11, 5, 3, 1, '#ffffff');
+  }),
+  'swallow-tray': hd((d) => {
+    softShadow(d, 18, 29, 13, 2.5);
+    d.r(6, 14, 2, 12, C.steelDark); d.r(6, 14, 1, 12, C.steel); // overbed table stand
+    d.r(5, 25, 20, 2, C.steelDark); d.r(5, 25, 20, 1, C.steel);
+    for (const x of [5, 22]) d.r(x, 27, 3, 2, C.ink);
+    panel(d, 2, 6, 28, 9, '#e0d6c2', { outline: '#9c8f76', light: '#efe8da', dark: '#c8bba2' });
+    d.r(2, 14, 28, 2, '#b8ab92');
+    panel(d, 4, 4, 13, 9, '#7aa6c8', { outline: '#4f7ea3', light: '#a9c8e0' }); // tray
+    // cup of thickened drink with a straw
+    line(d, 9, 4, 12, 0, C.red);
+    panel(d, 6, 2, 6, 8, '#ffffff', { outline: '#9aa5b1' });
+    d.r(7, 3, 4, 3, '#e9d9a0');
+    // bowl and spoon
+    d.ellipse(22, 9.5, 4.5, 3, '#9aa5b1');
+    d.ellipse(22, 9.2, 4, 2.5, '#ffffff');
+    d.ellipse(22, 9.5, 2.6, 1.5, '#efe0a8');
+    d.r(27, 7, 1, 6, C.steelDark); d.ellipse(27.5, 6.5, 1.2, 1.6, C.steelLight);
+  }),
+  'reflex-tray': hd((d) => {
+    softShadow(d, 18, 29, 12, 2.5);
+    for (const x of [7, 23]) d.r(x, 19, 2, 7, C.steelDark);
+    d.r(7, 24, 18, 1, C.steelDark);
+    for (const x of [6, 22]) d.r(x, 26, 3, 2, C.ink);
+    panel(d, 4, 9, 24, 11, C.steel, { outline: C.steelDark, light: C.steelLight });
+    d.r(5, 18, 22, 1, '#0b0f1e', 0.1);
+    // reflex hammer
+    d.r(6, 13, 11, 2, '#7d8794'); d.r(6, 13, 11, 1, C.steelLight);
+    d.r(16, 10, 4, 7, '#d96a5a'); d.r(16, 10, 4, 1, '#f09a8a'); d.r(19, 11, 1, 6, '#b5503f');
+    // tuning fork
+    for (const x of [22, 25]) { d.r(x, 10, 1, 5, C.steelDark); d.p(x, 10, C.steelLight); }
+    d.r(22, 15, 4, 1, C.steelDark); d.r(23, 16, 2, 3, C.steelDark);
+    // penlight
+    d.r(7, 16, 8, 2, C.ink); d.r(15, 16, 2, 2, C.yellow); d.r(9, 16, 2, 1, C.steel);
+  }),
+  'telestroke-cart': hd((d) => {
+    softShadow(d, 17, 29, 10, 2.5);
+    d.r(14, 16, 4, 11, C.steelDark); d.r(14, 16, 1, 11, C.steel); // pole
+    d.r(8, 26, 16, 2, C.steelDark); d.r(8, 26, 16, 1, C.steel);
+    for (const x of [7, 15, 22]) d.r(x, 28, 3, 2, C.ink);
+    panel(d, 10, 19, 12, 5, N.dark, { outline: N.deep, light: N.light }); // base drawer
+    d.r(14, 21, 4, 1, N.pale);
+    panel(d, 3, 2, 26, 16, N.deep, { outline: '#14284a', light: N.dark }); // video screen
+    vgrad(d, 5, 4, 22, 12, '#4673a8', '#2c4f7c');
+    const v = clip(d, 5, 4, 26, 15);
+    v.ellipse(15, 10, 3, 3.2, '#7d9fca'); // the doctor on the call
+    v.ellipse(15, 16, 6, 3, '#7d9fca');
+    d.r(21, 11, 5, 4, '#5a7fae'); d.r(22, 12, 3, 2, '#3e6696'); // self view
+    d.r(14, 0, 4, 2, C.ink); d.p(15, 1, '#5d6773'); d.p(17, 0, '#44d17a'); // camera
+  }),
+  'bars-l': hd((d) => bars(d, 0)),
+  'bars-m': hd((d) => bars(d, 1)),
+  'bars-r': hd((d) => bars(d, 2)),
+  walker: hd((d) => {
+    softShadow(d, 17, 29, 12, 2.5);
+    for (const x of [4, 22]) { d.r(x, 2, 6, 4, C.ink); d.r(x + 2, 3, 2, 2, '#5d6773'); } // front wheels
+    d.r(6, 4, 2, 22, C.steel); d.r(6, 4, 1, 22, C.steelLight); // side frames
+    d.r(24, 4, 2, 22, C.steel); d.r(25, 4, 1, 22, C.steelDark);
+    d.r(6, 4, 20, 2, C.steelLight); d.r(6, 5, 20, 1, C.steel); // front bar
+    d.r(8, 12, 16, 2, C.steel, 0.9); d.r(8, 13, 16, 1, C.steelDark, 0.7); // cross brace
+    for (const x of [4, 22]) panel(d, x, 19, 6, 6, '#4a5466', { outline: '#2e3642', light: '#6b7682' }); // hand grips
+    for (const x of [6, 24]) d.r(x, 26, 2, 3, '#c7ced6'); // glide caps
+  }),
+  'steps-l': hd((d) => steps(d, false)),
+  'steps-r': hd((d) => steps(d, true)),
+  'therapy-ball': hd((d) => {
+    softShadow(d, 18, 28, 12, 3);
+    ball(d, 16, 16, 12, 12, '#55a886', '#2c6b52');
+    d.ellipse(20, 21, 6, 3, '#2c6b52', 0.35);
+    d.ellipse(11, 11, 4, 3, '#9fd7bf');
+    d.r(9, 9, 3, 1, '#e0f4ea');
+  }),
+  plinth: hd((d) => {
+    softShadow(d, 18, 29, 16, 2.5);
+    for (const x of [4, 25]) d.r(x, 26, 3, 4, C.woodDeep);
+    d.r(2, 22, 28, 5, C.woodLight); d.r(2, 22, 28, 1, '#dcc09a'); d.r(2, 26, 28, 1, C.woodDark); // wooden frame
+    panel(d, 2, 2, 28, 21, N.blue, { outline: N.deep, light: N.light, dark: N.dark }); // padded top
+    d.r(4, 4, 8, 17, '#4e7cc0'); d.r(12, 4, 1, 17, N.dark); // head section
+    d.r(18, 10, 9, 6, '#0b0f1e', 0.12);
+    panel(d, 17, 9, 9, 6, '#ffffff', { outline: '#b8c3ce', dark: '#e2e8ee' }); // folded towel
+    d.r(18, 12, 7, 1, '#d5dbe2');
+  }),
+  ...pictureArtHD('scan-wall', 4, 2, scanWall, wallBehind),
+  ...pictureArtHD('eeg-wall', 3, 2, eegWall, wallBehind),
 };
 
 /** The plain wall face behind a wall picture: upper face on the top row, this floor's lower face below. */
 function wallBehind(d, c, r) {
-  if (r === 0) faceUpper(d);
-  else ART['neuro-face-lower'](d);
+  if (r === 0) faceUpperHD(d);
+  else neuroLower(d);
 }
 
 /** A dark screen with a bezel (picture px). */
 function screen(P, x, y, w, h) {
-  P.r(x + 1, y + 1, w, h, '#000000', 0.2);
-  P.r(x, y, w, h, '#20252e'); P.r(x + 1, y + 1, w - 2, h - 2, '#0b0f14');
+  P.r(x + 2, y + 2, w, h, '#000000', 0.2);
+  P.r(x, y, w, h, '#20252e');
+  P.r(x + 1, y, w - 2, 1, '#3a4350');
+  P.r(x + 2, y + 2, w - 4, h - 4, '#0b0f14');
+  P.r(x + w - 4, y + h - 1, 2, 1, '#44d17a');
 }
 
 /**
- * The reading room's scan wall (64x32 px): four screens of brain images. Axial CT, axial MRI, a
+ * The reading room's scan wall (128x64 px): four screens of brain images. Axial CT, axial MRI, a
  * sagittal MRI (side view) and a second CT, with a keyboard shelf below.
  */
 function scanWall(P) {
-  const xs = [2, 17, 32, 47];
-  for (const x of xs) screen(P, x, 2, 15, 17);
-  const cx = (i) => xs[i] + 7;
+  const xs = [4, 34, 64, 94];
+  for (const x of xs) screen(P, x, 4, 30, 34);
+  const cx = (i) => xs[i] + 15;
+  const cy = 19;
   // 1: CT, axial: bright skull, grey brain, dark fluid spaces
-  P.ellipse(cx(0), 10.5, 5.5, 6.5, '#e8e8e8'); P.ellipse(cx(0), 10.5, 4.5, 5.5, '#80868e');
-  P.r(cx(0) - 2, 9, 1, 3, '#2a2f36'); P.r(cx(0) + 1, 9, 1, 3, '#2a2f36'); P.r(cx(0), 14, 1, 1, '#2a2f36');
-  // 2: MRI, axial: dark skull, brighter brain, bright fluid in the middle
-  P.ellipse(cx(1), 10.5, 5.5, 6.5, '#4a4f57'); P.ellipse(cx(1), 10.5, 4.5, 5.5, '#a8aeb6');
-  for (const [dx, dy] of [[-3, -3], [2, -4], [-3, 2], [3, 1], [0, 4]]) P.p(cx(1) + dx, 10 + dy, '#d6dce4');
-  P.r(cx(1) - 2, 9, 1, 3, '#eef3f8'); P.r(cx(1) + 1, 9, 1, 3, '#eef3f8');
+  P.ellipse(cx(0), cy, 10.5, 12, '#e8e8e8'); P.ellipse(cx(0), cy, 9, 10.5, '#80868e');
+  P.ellipse(cx(0), cy, 6, 7.5, '#8c929a');
+  P.r(cx(0) - 1, cy - 9, 1, 18, '#747a82');
+  ventricles(P, cx(0), cy, '#2a2f36');
+  P.r(cx(0) - 1, cy + 6, 1, 2, '#2a2f36');
+  for (const [dx, dy] of [[-7, -6], [5, -8], [-8, 3], [7, 4], [-3, 9], [3, -10], [8, -2]]) P.r(cx(0) + dx, cy + dy, 2, 1, '#6f757d'); // folds
+  // 2: MRI, axial: dark skull, brighter brain, bright fluid in the middle and around the folds
+  P.ellipse(cx(1), cy, 10.5, 12, '#4a4f57'); P.ellipse(cx(1), cy, 9, 10.5, '#a8aeb6');
+  for (const [dx, dy] of [[-6, -6], [4, -8], [-6, 4], [6, 2], [0, 8], [-3, -9], [7, -3], [-7, -1]]) P.r(cx(1) + dx, cy + dy, 2, 1, '#d6dce4');
+  P.r(cx(1) - 1, cy - 9, 1, 18, '#8a9098');
+  ventricles(P, cx(1), cy, '#eef3f8');
   // 3: MRI, side view: brain, cerebellum at the back, brainstem
-  P.ellipse(cx(2) - 0.5, 9.5, 6, 5, '#9aa0a8'); P.ellipse(cx(2) - 0.5, 9.5, 5, 4, '#b8bec6');
-  P.ellipse(cx(2) + 3, 14, 2.5, 2, '#8a9098'); P.r(cx(2), 13, 2, 4, '#8a9098');
-  P.r(cx(2) - 4, 9, 6, 1, '#80868e');
+  P.ellipse(cx(2) - 1, cy - 2, 12, 9.5, '#7a8088');
+  P.ellipse(cx(2) - 1, cy - 2, 11, 8.5, '#9aa0a8'); P.ellipse(cx(2) - 1, cy - 2, 9, 6.5, '#b8bec6');
+  for (const [dx, dy] of [[-7, -4], [-3, -7], [2, -7], [6, -4], [-8, 1]]) P.r(cx(2) + dx, cy + dy, 2, 1, '#8a9098');
+  P.r(cx(2) - 7, cy - 1, 11, 2, '#d0d6de'); // corpus callosum
+  P.ellipse(cx(2) + 6, cy + 8, 5, 4, '#8a9098'); // cerebellum
+  for (const dy of [-2, 0, 2]) P.r(cx(2) + 3, cy + 8 + dy, 6, 1, '#737981');
+  P.r(cx(2), cy + 5, 4, 10, '#8a9098'); P.r(cx(2), cy + 5, 1, 10, '#a3a9b1'); // brainstem
   // 4: CT again, a lower slice
-  P.ellipse(cx(3), 10.5, 5.5, 6, '#e8e8e8'); P.ellipse(cx(3), 10.5, 4.5, 5, '#80868e');
-  P.ellipse(cx(3), 11.5, 1.5, 2, '#2a2f36');
-  // labels under each screen, a long shelf with keyboards
-  for (const x of xs) { P.r(x + 2, 16, 6, 1, '#7cc4ff'); P.r(x + 9, 16, 3, 1, '#5d6773'); }
-  P.r(1, 21, 62, 3, C.woodLight); P.r(1, 21, 62, 1, '#e8d2ae'); P.r(1, 24, 62, 1, C.woodDark);
-  for (const x of [6, 36]) { P.r(x, 21, 10, 2, '#3b4455'); P.r(x + 1, 21, 8, 1, '#5d6773'); }
-  P.r(28, 21, 3, 2, '#e8e8e8'); // mouse
+  P.ellipse(cx(3), cy, 10.5, 11, '#e8e8e8'); P.ellipse(cx(3), cy, 9, 9.5, '#80868e');
+  P.ellipse(cx(3), cy + 2, 3, 4, '#2a2f36');
+  P.r(cx(3) - 8, cy - 2, 3, 3, '#6f757d'); P.r(cx(3) + 6, cy - 2, 3, 3, '#6f757d');
+  // labels under each image, a long shelf with keyboards
+  for (const x of xs) { P.r(x + 4, 32, 12, 2, '#7cc4ff'); P.r(x + 18, 32, 6, 2, '#5d6773'); }
+  P.r(2, 42, 124, 6, C.woodLight); P.r(2, 42, 124, 1, '#e8d2ae'); P.r(2, 47, 124, 2, C.woodDark);
+  P.r(3, 49, 124, 1, '#000000', 0.15);
+  for (const x of [10, 116]) P.r(x, 49, 3, 4, C.steelDark);
+  for (const x of [12, 72]) {
+    P.r(x, 42, 20, 4, '#3b4455'); P.r(x + 1, 42, 18, 1, '#5d6773');
+    for (let k = x + 2; k < x + 18; k += 2) P.p(k, 44, '#7d8794');
+  }
+  P.r(56, 42, 5, 4, '#e8e8e8'); P.r(56, 42, 5, 1, '#ffffff');
 }
 
-/** The EEG lab's wall screen (48x32 px): eight brain-wave traces on a wide monitor. */
+/** The lateral ventricles on an axial slice: two curved spaces either side of the midline (at cx - 1). */
+function ventricles(P, cx, cy, col) {
+  for (let dy = -5; dy <= 5; dy++) {
+    const off = 1 + Math.round(Math.abs(dy) * 0.45);
+    const w = Math.abs(dy) === 5 ? 1 : 2;
+    P.r(cx - 1 - off - w, cy + dy, w, 1, col);
+    P.r(cx + off, cy + dy, w, 1, col);
+  }
+}
+
+/** The EEG lab's wall screen (96x64 px): eight brain-wave traces on a wide monitor. */
 function eegWall(P) {
-  screen(P, 2, 2, 44, 20);
+  screen(P, 4, 4, 88, 40);
+  for (let x = 16; x < 88; x += 12) P.r(x, 6, 1, 36, '#1a2430'); // grid
   const cols = ['#44d17a', '#44d17a', '#f2c94c', '#f2c94c', '#7cc4ff', '#7cc4ff', '#e07aa0', '#e07aa0'];
   for (let k = 0; k < 8; k++) {
-    const y0 = 4.5 + k * 2;
-    P.p(4, Math.round(y0), '#5d6773');
-    for (let x = 6; x < 44; x++) P.p(x, Math.round(y0 + Math.sin(x * (0.9 + k * 0.17) + k) * 0.7), cols[k]);
+    const y0 = 9 + k * 4.4;
+    P.r(7, Math.round(y0), 4, 1, '#5d6773');
+    for (let x = 12; x < 88; x++) {
+      const amp = 0.8 + (x > 64 && k >= 2 && k <= 5 ? 0.9 : 0);
+      P.p(x, Math.round(y0 + Math.sin(x * (0.45 + k * 0.09) + k) * amp), cols[k]);
+    }
   }
-  P.r(30, 3, 1, 18, '#e85d5d', 0.8); // time marker
-  P.r(2, 23, 44, 2, '#3b4455'); P.r(22, 22, 4, 2, '#3b4455'); // wall mount
+  P.r(60, 6, 1, 36, '#e85d5d', 0.8); // time marker
+  P.r(4, 46, 88, 3, '#3b4455'); P.r(4, 46, 88, 1, '#5d6773'); P.r(44, 44, 8, 4, '#3b4455'); // wall mount
 }
 
 // ---------------------------------------------------------------------------------------------

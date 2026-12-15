@@ -24,7 +24,7 @@ const P = {
 // ---------------------------------------------------------------------------------------------
 // Floors
 // ---------------------------------------------------------------------------------------------
-function hallBaseHD(d) {
+export function hallBaseHD(d) {
   // 16px linoleum squares, gently alternating, with a lit top-left edge and darker grout
   for (const [qx, qy] of [[0, 0], [16, 0], [0, 16], [16, 16]]) {
     const alt = (qx + qy) % 32 !== 0;
@@ -223,7 +223,7 @@ const doors = {
 // ---------------------------------------------------------------------------------------------
 // Things on the wall
 // ---------------------------------------------------------------------------------------------
-function plateHD(d, x, y, w, h, fill, edge) {
+export function plateHD(d, x, y, w, h, fill, edge) {
   d.r(x + 1, y + 1, w, h, '#0b0f1e', 0.14); // shadow on the wall
   panel(d, x, y, w, h, fill, { outline: edge });
 }

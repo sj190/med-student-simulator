@@ -221,7 +221,7 @@ const wallThings = {
 // ---------------------------------------------------------------------------------------------
 // Furniture
 // ---------------------------------------------------------------------------------------------
-function deskTop(d) {
+export function deskTop(d) {
   softShadow(d, 18, 29, 16, 2);
   d.r(0, 10, 32, 14, W.woodLight);
   d.r(0, 10, 32, 1, W.woodTop);
@@ -232,7 +232,7 @@ function deskTop(d) {
   d.r(0, 28, 32, 1, W.woodDark);
 }
 
-function cartBody(d, body, dark, light) {
+export function cartBody(d, body, dark, light) {
   softShadow(d, 18, 29, 13, 2.5);
   panel(d, 4, 8, 24, 20, body, { outline: dark, light, dark: tone(body, -0.15) });
   d.r(4, 6, 24, 3, W.steelDark);
@@ -248,7 +248,7 @@ function cartBody(d, body, dark, light) {
   }
 }
 
-function shelf(d, top) {
+export function shelf(d, top) {
   d.r(2, 0, 28, 32, W.woodDeep);
   d.r(4, 0, 24, 32, '#4d3c2c');
   d.r(2, 0, 1, 32, W.woodDark);
@@ -278,7 +278,7 @@ function shelf(d, top) {
   if (!top) d.r(2, 30, 28, 2, '#1f2633');
 }
 
-function supplyRack(d, top) {
+export function supplyRack(d, top) {
   d.r(2, 0, 2, 32, W.steelDark);
   d.r(28, 0, 2, 32, W.steelDark);
   d.r(2, 0, 1, 32, W.steelLight);
@@ -296,7 +296,7 @@ function supplyRack(d, top) {
   if (!top) d.r(2, 30, 28, 2, '#1f2633');
 }
 
-function counterBase(d) {
+export function counterBase(d) {
   softShadow(d, 16, 30, 17, 2);
   d.r(0, 0, 32, 14, W.woodLight);
   d.r(0, 0, 32, 2, W.woodTop);
@@ -308,7 +308,7 @@ function counterBase(d) {
   d.r(0, 28, 32, 2, W.woodDeep);
 }
 
-function kitchenCounter(d) {
+export function kitchenCounter(d) {
   softShadow(d, 16, 30, 17, 2);
   d.r(0, 4, 32, 10, '#e3e8ed');
   d.r(0, 4, 32, 2, '#ffffff');
@@ -321,7 +321,7 @@ function kitchenCounter(d) {
   d.r(0, 28, 32, 2, W.woodDark);
 }
 
-function couch(d, left) {
+export function couch(d, left) {
   const X = (x, w = 1) => (left ? x : 32 - x - w);
   softShadow(d, left ? 20 : 12, 29, 16, 2.5);
   const dark = '#3f5863';
@@ -342,6 +342,18 @@ function couch(d, left) {
   d.r(X(1, 4), 11, 4, 13, back);
   d.r(X(1, 4), 10, 4, 2, lit);
   d.r(X(4, 2), 26, 2, 3, W.woodDeep);
+}
+
+/** An office chair seen from behind (body = backrest colour, dark = seat and outline). */
+export function chairBack(d, body, dark) {
+  softShadow(d, 17, 29, 10, 2.5);
+  d.r(9, 25, 14, 2, '#1f2633');
+  for (const x of [8, 15, 22]) d.r(x, 27, 2, 2, '#1f2633');
+  d.r(14, 20, 4, 5, W.steelDark);
+  d.r(14, 20, 1, 5, W.steel);
+  panel(d, 6, 15, 20, 7, dark, { outline: tone(dark, -0.45) });
+  panel(d, 8, 1, 16, 16, body, { outline: tone(dark, -0.35), light: tone(body, 0.18) });
+  d.r(10, 4, 3, 9, '#ffffff', 0.1);
 }
 
 const furniture = {
@@ -372,16 +384,7 @@ const furniture = {
     panel(d, 18, 18, 10, 5, '#1f2633', { outline: '#0b0f1e' });
     d.r(20, 19, 6, 1, '#4a5466');
   }),
-  'office-chair': hd((d) => {
-    softShadow(d, 17, 29, 10, 2.5);
-    d.r(9, 25, 14, 2, '#1f2633');
-    for (const x of [8, 15, 22]) d.r(x, 27, 2, 2, '#1f2633');
-    d.r(14, 20, 4, 5, W.steelDark);
-    d.r(14, 20, 1, 5, W.steel);
-    panel(d, 6, 15, 20, 7, '#26344a', { outline: '#151d2a' });
-    panel(d, 8, 1, 16, 16, '#3d5068', { outline: '#1b2433', light: '#55698a' });
-    d.r(10, 4, 3, 9, '#ffffff', 0.1);
-  }),
+  'office-chair': hd((d) => chairBack(d, '#3d5068', '#26344a')),
   printer: hd((d) => {
     softShadow(d, 18, 30, 14, 2);
     panel(d, 4, 15, 24, 15, '#6b7682', { outline: '#3b434e' });

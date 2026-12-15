@@ -66,8 +66,9 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Stage 1: engine at 32px tiles / 640x360 (first built at 3x, then switched to 2x); new characters (14 hair styles, head coverings, face details, outfits, coat, stethoscope, badge) and creator rows; sample room (IM patient room + hallway tiles)
 - [x] Gate 1: designer approved the 2x style (stage 1 merged to main)
 - [x] Stage 2: the rest of the shared hospital tiles (scripts/art/hospital-hd-more.mjs)
-- [ ] Gate 2: designer approves stage 2
-- [ ] Stage 3: each floor's own tiles (scripts/floors/*.mjs)
+- [x] Gate 2: designer approved stage 2 (merged to main)
+- [x] Stage 3: each floor's own tiles (scripts/floors/*.mjs), about 470 tiles
+- [ ] Gate 3: designer approves stage 3
 - [ ] Stage 4: case-screen patient portraits and findings, title screen
 
 ## M7 — Case pools (content, in batches)

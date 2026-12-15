@@ -12,8 +12,10 @@
 //       26-29 south hallway, 30 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
-import { C, faceLower, faceUpper, plate, rand } from '../lib/pixels.mjs';
-import { aquariumScene, picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
+import { C, hd, rand } from '../lib/pixels.mjs';
+import { ball, clip, line, panel, softShadow, speckle, tone, vgrad } from '../lib/hd.mjs';
+import { faceLowerHD, faceUpperHD, plateHD } from '../art/hospital-hd.mjs';
+import { aquariumSceneHD, picture, pictureArtHD, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Pediatrics' own tiles (peds-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -78,7 +80,7 @@ const TILES = [
   ...pictureTiles('fish-tank', 2, 2, true),
 ];
 
-// pediatric accents (soft, same brightness family as the shared palette)
+/// pediatric accents (soft, same brightness family as the shared palette)
 const K = {
   orange: '#e08a3c', orangeLight: '#f0ae6c', orangeDark: '#b86a2c', peach: '#f2c49a', peachLight: '#f7d8b8',
   coral: '#d9706a', coralLight: '#e8948e', coralDark: '#b0524e',
@@ -89,448 +91,644 @@ const K = {
   leaf: '#78b86a', leafLight: '#9ccc8a', leafDark: '#56904c',
   paint: '#cfe5f0', paintLight: '#dcedf5',
 };
+const INK = '#3a3340'; // eyes and fine lines in the murals
+
+// All drawings below are full resolution: 32 x 32 px per tile, wrapped in hd() (see docs/ART.md).
 
 /** Speckled vinyl with a few coloured confetti flecks. */
 function vinyl(d, base, light, dark, seed, confetti = 0) {
-  d.r(0, 0, 16, 16, base);
-  const rnd = rand(seed);
-  for (let i = 0; i < 12; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? light : dark);
+  d.r(0, 0, 32, 32, base);
+  speckle(d, 0, 0, 32, 32, [light, dark], 44, seed);
   const dots = [K.orange, K.teal, K.sky, K.lemon, K.coral, K.grape];
-  for (let i = 0; i < confetti; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), dots[i % dots.length], 0.55);
+  const rnd = rand(seed + 7);
+  for (let i = 0; i < confetti; i++) {
+    const x = 1 + Math.floor(rnd() * 29), y = 1 + Math.floor(rnd() * 29);
+    d.r(x, y, rnd() < 0.5 ? 2 : 1, 1, dots[i % dots.length], 0.6);
+  }
 }
 
-const hall = (d) => {
-  vinyl(d, '#e6dfd0', '#f0eadf', '#d8cfbd', 31, 4);
-  d.r(0, 15, 16, 1, '#d8cfbd', 0.6); d.r(15, 0, 1, 16, '#d8cfbd', 0.6);
-};
+function hall(d) {
+  vinyl(d, '#e6dfd0', '#f0eadf', '#d8cfbd', 31, 8);
+  d.r(0, 0, 32, 1, '#f3eee4', 0.8); d.r(0, 0, 1, 32, '#f3eee4', 0.8);
+  d.r(0, 31, 32, 1, '#d2c8b4'); d.r(31, 0, 1, 32, '#d2c8b4');
+}
 
 /** A painted stepping-stone dot on the hallway floor (way-finding trail). */
 function hallDot(d, fill, light, dark) {
   hall(d);
-  d.ellipse(8.5, 8.5, 4, 3.2, '#000000', 0.08);
-  d.ellipse(8, 8, 4, 3.2, fill);
-  d.ellipse(7, 7, 1.6, 1, light);
-  d.r(10, 10, 2, 1, dark, 0.7);
+  d.ellipse(17.5, 17.5, 8.5, 6.8, '#0b0f1e', 0.08);
+  d.ellipse(16, 16, 8.5, 6.8, dark);
+  d.ellipse(16, 15.6, 7.5, 5.8, fill);
+  d.ellipse(13.5, 13.5, 3.4, 2, light);
+  d.r(12, 13, 2, 1, '#ffffff', 0.5);
+  speckle(d, 11, 13, 11, 6, [tone(fill, -0.1)], 6, 29, 0.6); // worn paint
 }
 
 /** Soft foam play mat, one colour per tile, with interlocking tabs on the edges (playroom floor). */
 function playFloor(d, c, light, dark) {
-  d.r(0, 0, 16, 16, c);
-  const rnd = rand(47);
-  for (let i = 0; i < 8; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), light, 0.7);
-  d.r(0, 0, 16, 1, light); d.r(0, 0, 1, 16, light, 0.8);
-  d.r(0, 15, 16, 1, dark); d.r(15, 0, 1, 16, dark);
-  d.r(6, 15, 4, 1, c); d.r(7, 14, 2, 1, dark, 0.6); // tabs
-  d.r(15, 6, 1, 4, c); d.r(14, 7, 1, 2, dark, 0.6);
+  d.r(0, 0, 32, 32, c);
+  speckle(d, 1, 1, 30, 30, [light, tone(c, -0.05)], 26, 47, 0.8);
+  d.r(0, 0, 32, 1, light); d.r(0, 0, 1, 32, light, 0.8);
+  d.r(0, 31, 32, 1, dark); d.r(31, 0, 1, 32, dark);
+  // the neighbour's puzzle tab pokes into the middle of the bottom and right edges
+  for (const [a, b] of [[12, 30], [13, 29], [14, 28], [15, 28], [16, 28], [17, 28], [18, 29], [19, 30]]) {
+    d.p(a, b, dark, 0.7);
+    d.p(b, a, dark, 0.7);
+  }
+  d.r(13, 31, 6, 1, c); d.r(31, 13, 1, 6, c);
 }
 
-/** Rug piece: border on the given sides, star-dot pattern in the middle. */
+/** Rug piece: border on the given sides, star-and-dot pattern in the middle. */
 function rug(d, { t = false, b = false, l = false, r = false }) {
-  d.r(0, 0, 16, 16, '#7fb4d3');
-  for (const [x, y] of [[3, 3], [11, 11]]) { d.r(x, y, 2, 2, '#a9d0e6'); d.p(x, y, '#d4e9f4'); }
-  for (const [x, y] of [[11, 3], [3, 11]]) { d.p(x + 1, y, K.lemonLight); d.r(x, y + 1, 3, 1, K.lemonLight); d.p(x + 1, y + 2, K.lemonLight); }
-  const band = (x, y, w, h) => d.r(x, y, w, h, K.coral);
-  if (t) { band(0, 0, 16, 3); d.r(0, 0, 16, 1, K.coralLight); d.r(0, 3, 16, 1, K.lemonLight); }
-  if (b) { band(0, 13, 16, 3); d.r(0, 15, 16, 1, K.coralDark); d.r(0, 12, 16, 1, K.lemonLight); }
-  if (l) { band(0, 0, 3, 16); d.r(0, 0, 1, 16, K.coralLight); d.r(3, t ? 3 : 0, 1, 16 - (t ? 3 : 0) - (b ? 3 : 0), K.lemonLight); }
-  if (r) { band(13, 0, 3, 16); d.r(15, 0, 1, 16, K.coralDark); d.r(12, t ? 3 : 0, 1, 16 - (t ? 3 : 0) - (b ? 3 : 0), K.lemonLight); }
-  if (t) d.r(l ? 3 : 0, 3, 16 - (l ? 3 : 0) - (r ? 3 : 0), 1, K.lemonLight);
-  if (b) d.r(l ? 3 : 0, 12, 16 - (l ? 3 : 0) - (r ? 3 : 0), 1, K.lemonLight);
-  if (b) d.r(0, 15, 16, 1, '#000000', 0.12);
-  if (r) d.r(15, 0, 1, 16, '#000000', 0.12);
+  d.r(0, 0, 32, 32, '#7fb4d3');
+  speckle(d, 0, 0, 32, 32, ['#76abca', '#89bdda'], 50, 57);
+  for (const [x, y] of [[9, 9], [23, 23]]) {
+    d.ellipse(x, y, 2.6, 2.6, '#a9d0e6');
+    d.r(x - 1, y - 1, 1, 1, '#d4e9f4');
+  }
+  for (const [x, y] of [[23, 9], [9, 23]]) {
+    d.r(x - 1, y - 3, 2, 6, K.lemonLight);
+    d.r(x - 3, y - 1, 6, 2, K.lemonLight);
+    d.p(x - 1, y - 1, '#ffffff', 0.6);
+  }
+  const B = 6;
+  if (t) d.r(0, 0, 32, B, K.coral);
+  if (b) d.r(0, 32 - B, 32, B, K.coral);
+  if (l) d.r(0, 0, B, 32, K.coral);
+  if (r) d.r(32 - B, 0, B, 32, K.coral);
+  // woven zigzag along the middle of the border
+  for (let i = 0; i < 32; i++) {
+    const z = (i >> 1) % 2;
+    if (t) d.p(i, 2 + z, K.coralDark, 0.4);
+    if (b) d.p(i, 28 + z, K.coralDark, 0.4);
+    if (l) d.p(2 + z, i, K.coralDark, 0.4);
+    if (r) d.p(28 + z, i, K.coralDark, 0.4);
+  }
+  if (t) d.r(0, 0, 32, 1, K.coralLight);
+  if (l) d.r(0, 0, 1, 32, K.coralLight);
+  // inner yellow line, an L at the corners
+  const x0 = l ? B : 0, x1 = r ? 32 - B : 32, y0 = t ? B : 0, y1 = b ? 32 - B : 32;
+  if (t) d.r(x0, B, x1 - x0, 2, K.lemonLight);
+  if (b) d.r(x0, 32 - B - 2, x1 - x0, 2, K.lemonLight);
+  if (l) d.r(B, y0, 2, y1 - y0, K.lemonLight);
+  if (r) d.r(32 - B - 2, y0, 2, y1 - y0, K.lemonLight);
+  // the rug's edge catches a little shadow at the bottom and right
+  if (b) { d.r(0, 31, 32, 1, K.coralDark); d.r(0, 31, 32, 1, '#0b0f1e', 0.12); }
+  if (r) { d.r(31, 0, 1, 32, K.coralDark); d.r(31, 0, 1, 32, '#0b0f1e', 0.12); }
 }
 
-/** Lower wall face with a warm orange wainscot and a row of little coloured squares. */
+/** Lower wall face with a warm peach wainscot and a row of little coloured tiles. */
 function pedsLower(d) {
-  faceLower(d);
-  d.r(0, 5, 16, 6, K.peach);
-  d.r(0, 5, 16, 1, K.peachLight);
-  d.r(0, 10, 16, 1, '#d9a070');
+  faceLowerHD(d);
+  d.r(0, 10, 32, 12, K.peach);
+  speckle(d, 0, 12, 32, 8, [K.peachLight, '#e9b88c'], 14, 33, 0.7);
+  d.r(0, 9, 32, 2, K.peachLight);
+  d.r(0, 9, 32, 1, '#fbe6cf');
+  d.r(0, 11, 32, 1, '#e3ae80', 0.6);
+  d.r(0, 20, 32, 2, '#d9a070');
   [K.teal, K.lemon, K.coral, K.sky].forEach((c, i) => {
-    d.r(1 + i * 4, 7, 2, 2, c); d.p(1 + i * 4, 7, '#ffffff', 0.35); d.p(2 + i * 4, 8, '#000000', 0.12);
+    const x = 2 + i * 8;
+    d.r(x + 1, 15, 5, 5, '#0b0f1e', 0.1);
+    panel(d, x, 14, 5, 5, c, { outline: tone(c, -0.4) });
   });
 }
 
 /** Upper wall painted as sky (playroom mural). */
 function sky(d) {
-  faceUpper(d);
-  d.r(0, 2, 16, 14, K.paint);
-  d.r(0, 2, 16, 1, '#b9d3e0');
-  d.r(0, 3, 16, 1, '#c4dbe7');
-  const rnd = rand(41);
-  for (let i = 0; i < 4; i++) d.p(Math.floor(rnd() * 16), 5 + Math.floor(rnd() * 10), K.paintLight);
+  faceUpperHD(d);
+  d.r(0, 4, 32, 28, K.paint);
+  vgrad(d, 0, 4, 32, 5, '#b4cfdd', K.paint);
+  speckle(d, 0, 9, 32, 23, [K.paintLight], 10, 41);
+  speckle(d, 0, 9, 32, 23, ['#c6dfeb'], 8, 42, 0.7);
 }
 
-// rolling hills across the playroom's lower wall; period 32px so tiles a,b,a,b join up
-const hillBack = (x) => 3.5 + 2.5 * Math.cos((2 * Math.PI * x) / 32);
-const hillFront = (x) => 6 + 2 * Math.cos((2 * Math.PI * (x + 13)) / 32);
+// rolling hills across the playroom's lower wall; period 64px so tiles a,b,a,b join up
+const hillBack = (x) => 7 + 5 * Math.cos((2 * Math.PI * x) / 64);
+const hillFront = (x) => 12 + 4 * Math.cos((2 * Math.PI * (x + 26)) / 64);
 function hills(d, part) {
-  d.r(0, 0, 16, 11, K.paint);
-  for (let x = 0; x < 16; x++) {
-    const gx = x + part * 16;
+  faceLowerHD(d);
+  d.r(0, 0, 32, 22, K.paint);
+  for (let x = 0; x < 32; x++) {
+    const gx = x + part * 32;
     const hb = Math.round(hillBack(gx));
     const hf = Math.round(hillFront(gx));
-    d.r(x, hb, 1, 11 - hb, K.leafLight);
-    d.p(x, hb, '#b5dba5');
-    d.r(x, hf, 1, 11 - hf, K.leaf);
-    d.p(x, hf, '#8cc47e');
+    d.r(x, hb, 1, 22 - hb, K.leafLight);
+    d.p(x, hb, '#c2e2b4');
+    d.p(x, hf - 1, '#86bd77', 0.5); // shade where the front hill meets the back one
+    d.r(x, hf, 1, 22 - hf, K.leaf);
+    d.p(x, hf, '#a6d496');
+    d.p(x, hf + 1, '#8cc47e');
   }
-  for (const [x, y] of [[3, 9], [11, 8], [7, 10]]) d.p(x, y, K.lemonLight); // little flowers
-  d.r(0, 11, 16, 1, C.baseTop);
-  d.r(0, 12, 16, 3, C.base);
-  d.r(0, 15, 16, 1, C.baseDark);
+  speckle(d, 0, 17, 32, 4, [K.leafDark, '#6aa65c'], 16, 45 + part);
+  for (const [fx, fy, c] of [[5, 19, K.lemonLight], [21, 18, '#ffffff'], [13, 20, K.coralLight], [28, 19, K.lemonLight]]) {
+    const x = (fx + part * 9) % 32;
+    d.p(x, fy - 1, c); d.p(x - 1, fy, c); d.p(x + 1, fy, c); d.p(x, fy + 1, c);
+    d.p(x, fy, K.orange);
+  }
+  d.r(0, 21, 32, 1, K.leafDark, 0.6);
 }
 
-/** A bed rail seen from above: 2px wide, light outer edge on the left. */
-function rail(d, x, y, h, c, light, dark) {
-  d.r(x, y, 2, h, c);
-  d.r(x, y, 1, h, x < 8 ? light : c);
-  d.r(x + 1, y, 1, h, x < 8 ? c : dark);
+/** A bed rail seen from above: 4px wide, its lit edge on the outside left. */
+function bedRail(d, x, y0, y1, lit) {
+  d.r(x, y0, 4, y1 - y0 + 1, K.tealDark);
+  d.r(x + 1, y0 + 1, 2, y1 - y0 - 1, lit ? K.tealLight : K.teal);
+  d.r(x + 1, y0 + 1, 1, y1 - y0 - 1, lit ? '#a6dad6' : K.tealLight, 0.6);
+  for (let y = y0 + 4; y < y1; y += 5) d.r(x + 1, y, 2, 1, K.tealDark, 0.5);
 }
 
-/** A crib side seen from above: slats. */
-function slats(d, x, y, h) {
-  d.r(x, y, 2, h, C.woodLight);
-  for (let j = y + 1; j < y + h; j += 2) d.r(x, j, 2, 1, C.woodDark, 0.55);
-  d.r(x < 8 ? x : x + 1, y, 1, h, x < 8 ? '#dcc09a' : C.woodDark, 0.8);
+/** A crib side seen from above: a wooden rail with the slats below it. */
+function cribSide(d, x, y, h) {
+  const left = x < 16;
+  d.r(x, y, 4, h, C.woodLight);
+  for (let j = y + 2; j < y + h; j += 4) d.r(x, j, 4, 1, C.woodDark, 0.5);
+  d.r(left ? x : x + 3, y, 1, h, left ? '#dcc09a' : C.woodDark);
+  d.r(left ? x + 3 : x, y, 1, h, left ? C.woodDark : '#dcc09a', 0.7);
 }
 
-/** Small cube with lit top/left and shaded right/bottom. */
-function cube(d, x, y, s, c, light, dark) {
+/** A toy block: lit top face, front face with a painted mark, dark outline. */
+function cube(d, x, y, s, c, mark) {
+  const o = tone(c, -0.5);
+  const t = Math.max(2, Math.round(s * 0.35));
   d.r(x, y, s, s, c);
-  d.r(x, y, s, 1, light); d.r(x, y, 1, s, light, 0.6);
-  d.r(x + s - 1, y + 1, 1, s - 1, dark); d.r(x + 1, y + s - 1, s - 1, 1, dark);
+  d.r(x + 1, y + 1, s - 2, t - 1, tone(c, 0.3));
+  d.r(x + s - 2, y + t, 1, s - t - 1, tone(c, -0.15));
+  d.box(x, y, s, s, o);
+  d.r(x + 1, y + t, s - 2, 1, o, 0.35);
+  if (mark) mark(x + Math.floor(s / 2), y + t + Math.floor((s - t) / 2));
 }
 
 /** Child's chair, seen from the front. */
 function kidChair(d, c, light, dark) {
-  d.shadow(8.5, 14, 4.5, 1.3);
-  d.r(5, 3, 6, 6, c); d.r(5, 3, 6, 1, light); d.r(10, 4, 1, 5, dark);
-  d.r(6, 5, 4, 1, light, 0.5);
-  d.r(4, 9, 8, 2, light); d.r(4, 10, 8, 1, c); d.r(11, 9, 1, 2, dark);
-  d.r(4, 11, 1, 3, dark); d.r(11, 11, 1, 3, dark);
-  d.r(6, 11, 1, 2, dark, 0.7); d.r(9, 11, 1, 2, dark, 0.7);
+  const o = tone(c, -0.45);
+  softShadow(d, 17, 28, 9, 2.5);
+  d.r(11, 20, 2, 6, tone(dark, -0.2)); d.r(19, 20, 2, 6, tone(dark, -0.2)); // back legs
+  panel(d, 10, 5, 12, 12, c, { outline: o, light });
+  d.r(13, 8, 6, 2, o, 0.8); // hand-hold cut-out
+  d.r(13, 10, 6, 1, light, 0.6);
+  panel(d, 8, 16, 16, 5, light, { outline: o, light: tone(light, 0.2), dark: c });
+  for (const x of [8, 22]) { d.r(x, 21, 2, 7, dark); d.p(x, 21, c); } // front legs
+}
+
+/** One balloon on its string. */
+function balloon(d, cx, cy, c) {
+  ball(d, cx, cy, 5.2, 6.2, c);
+  d.r(cx - 3, cy - 3, 1, 2, '#ffffff', 0.7);
+  d.r(cx - 1, cy + 6, 2, 1, tone(c, -0.35));
+  d.p(cx, cy + 7, tone(c, -0.35));
+}
+
+/** Half of a rainbow arc on the sky wall; cx = 32 for the left half, 0 for the right. */
+function rainbow(d, cx) {
+  sky(d);
+  const cy = 29;
+  const bands = [K.coral, K.orange, K.lemon, K.leaf, K.sky, K.grape];
+  for (let y = 4; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const k = (25 - Math.hypot(x + 0.5 - cx, y + 0.5 - cy)) / 2;
+    const band = Math.floor(k);
+    if (band >= 0 && band < bands.length) d.p(x, y, k - band > 0.72 ? tone(bands[band], 0.16) : bands[band]);
+  }
+  // a little cloud where the arc meets the ground
+  const fx = cx === 32 ? 13 : 19;
+  d.ellipse(fx + 1, 29.5, 8, 3.4, '#b7d1df');
+  d.ellipse(fx, 28.5, 8, 3.4, '#f4f8fa');
+  d.ellipse(fx - 2, 26, 4, 3, '#f4f8fa');
+  d.ellipse(fx + 3, 26.5, 3, 2.4, '#f4f8fa');
+  d.r(fx - 4, 24, 2, 1, '#ffffff');
+}
+
+/** A child's drawing pinned to the wall. */
+function paper(d, x, y, w, h, pin) {
+  plateHD(d, x, y, w, h, '#fbf8f0', '#d7cfbd');
+  ball(d, x + w / 2, y + 1, 1.4, 1.4, pin);
 }
 
 const ART = {
   // ---- floors ----
-  'peds-hall': hall,
-  'peds-hall-dot-a': (d) => hallDot(d, K.orange, K.orangeLight, K.orangeDark),
-  'peds-hall-dot-b': (d) => hallDot(d, K.teal, K.tealLight, K.tealDark),
-  'peds-room-floor': (d) => {
-    d.r(0, 0, 16, 16, '#dbe7e3');
-    d.r(8, 0, 8, 8, '#d3e1dc'); d.r(0, 8, 8, 8, '#d3e1dc');
-    for (const o of [0, 8]) {
-      d.r(o, 0, 1, 16, '#e8f0ed', 0.8); d.r(0, o, 16, 1, '#e8f0ed', 0.8);
-      d.r(o + 7, 0, 1, 16, '#c3d3cd'); d.r(0, o + 7, 16, 1, '#c3d3cd');
+  'peds-hall': hd(hall),
+  'peds-hall-dot-a': hd((d) => hallDot(d, K.orange, K.orangeLight, K.orangeDark)),
+  'peds-hall-dot-b': hd((d) => hallDot(d, K.teal, K.tealLight, K.tealDark)),
+  'peds-room-floor': hd((d) => {
+    // soft mint vinyl squares
+    for (const [qx, qy] of [[0, 0], [16, 0], [0, 16], [16, 16]]) {
+      const c = (qx + qy) % 32 ? '#d3e1dc' : '#dbe7e3';
+      d.r(qx, qy, 16, 16, c);
+      d.r(qx, qy, 16, 1, '#e8f0ed', 0.8); d.r(qx, qy, 1, 16, '#e8f0ed', 0.8);
+      d.r(qx, qy + 15, 16, 1, '#c3d3cd'); d.r(qx + 15, qy, 1, 16, '#c3d3cd');
     }
-  },
-  'play-floor-a': (d) => playFloor(d, '#e8dcb4', '#f0e7c8', '#d6c89c'),
-  'play-floor-b': (d) => playFloor(d, '#c4dbe2', '#d4e6eb', '#afc8d1'),
-  'peds-carpet': (d) => {
-    d.r(0, 0, 16, 16, '#6b6283');
-    const rnd = rand(43);
-    for (let i = 0; i < 40; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), rnd() < 0.5 ? '#625a79' : '#776e90');
-    for (let i = 0; i < 3; i++) d.p(Math.floor(rnd() * 16), Math.floor(rnd() * 16), K.orangeLight, 0.4);
-    d.r(0, 15, 16, 1, '#625a79', 0.6);
-  },
-  'rug-tl': (d) => rug(d, { t: true, l: true }),
-  'rug-t': (d) => rug(d, { t: true }),
-  'rug-tr': (d) => rug(d, { t: true, r: true }),
-  'rug-l': (d) => rug(d, { l: true }),
-  'rug-c': (d) => rug(d, {}),
-  'rug-r': (d) => rug(d, { r: true }),
-  'rug-bl': (d) => rug(d, { b: true, l: true }),
-  'rug-b': (d) => rug(d, { b: true }),
-  'rug-br': (d) => rug(d, { b: true, r: true }),
+    speckle(d, 1, 1, 30, 30, ['#cbdad4', '#e4eeea'], 22, 49, 0.8);
+  }),
+  'play-floor-a': hd((d) => playFloor(d, '#e8dcb4', '#f0e7c8', '#d6c89c')),
+  'play-floor-b': hd((d) => playFloor(d, '#c4dbe2', '#d4e6eb', '#afc8d1')),
+  'peds-carpet': hd((d) => {
+    d.r(0, 0, 32, 32, '#6b6283');
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if ((x + y * 3) % 6 === 0) d.p(x, y, '#625a79', 0.55);
+    speckle(d, 0, 0, 32, 32, ['#625a79', '#776e90', '#5d5574'], 90, 43);
+    speckle(d, 0, 0, 32, 32, [K.orangeLight, K.tealLight], 6, 44, 0.45);
+  }),
+  'rug-tl': hd((d) => rug(d, { t: true, l: true })),
+  'rug-t': hd((d) => rug(d, { t: true })),
+  'rug-tr': hd((d) => rug(d, { t: true, r: true })),
+  'rug-l': hd((d) => rug(d, { l: true })),
+  'rug-c': hd((d) => rug(d, {})),
+  'rug-r': hd((d) => rug(d, { r: true })),
+  'rug-bl': hd((d) => rug(d, { b: true, l: true })),
+  'rug-b': hd((d) => rug(d, { b: true })),
+  'rug-br': hd((d) => rug(d, { b: true, r: true })),
 
   // ---- wall faces ----
-  'peds-face-lower': pedsLower,
-  'peds-face-lower-rail': (d) => {
+  'peds-face-lower': hd(pedsLower),
+  'peds-face-lower-rail': hd((d) => {
     pedsLower(d);
-    d.r(0, 5, 16, 1, '#000000', 0.12);
-    d.r(0, 3, 16, 2, C.woodLight); d.r(0, 3, 16, 1, '#dcc09a');
-    for (const x of [3, 12]) d.r(x, 5, 1, 2, C.woodDark);
-  },
-  'mural-sky': sky,
-  'mural-sun': (d) => {
+    // wooden handrail on brackets
+    d.r(0, 10, 32, 2, '#0b0f1e', 0.12);
+    for (const x of [6, 24]) { d.r(x, 9, 2, 5, C.woodDeep); d.r(x - 1, 13, 4, 1, C.woodDark); }
+    d.r(0, 5, 32, 4, C.woodLight);
+    d.r(0, 5, 32, 1, C.woodDark);
+    d.r(0, 6, 32, 1, '#dcc09a');
+    d.r(0, 8, 32, 1, C.woodDark);
+    for (let x = 3; x < 32; x += 8) d.r(x, 6, 3, 1, '#f0dcb8', 0.9);
+  }),
+  'mural-sky': hd(sky),
+  'mural-sun': hd((d) => {
     sky(d);
-    for (const [x, y] of [[8, 3], [8, 13], [3, 8], [13, 8], [4, 4], [12, 4], [4, 12], [12, 12]]) d.r(x, y, 1, 1, K.lemonDark);
-    d.ellipse(8.5, 8.5, 3.8, 3.8, K.lemonDark);
-    d.ellipse(8, 8, 3.6, 3.6, K.lemon);
-    d.ellipse(7, 7, 1.6, 1.4, K.lemonLight);
-  },
-  'mural-cloud': (d) => {
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4 + Math.PI / 8;
+      const p = (r) => [Math.round(16 + Math.cos(a) * r), Math.round(17 + Math.sin(a) * r)];
+      line(d, ...p(10), ...p(13), K.lemonDark);
+    }
+    ball(d, 16, 17, 8, 8, K.lemon, K.lemonDark);
+    d.r(12, 13, 2, 1, '#fff6d0');
+  }),
+  'mural-cloud': hd((d) => {
     sky(d);
-    d.ellipse(8.5, 10.5, 6, 2.2, '#b7d1df');
-    d.ellipse(8, 10, 6, 2.2, '#f4f8fa');
-    d.ellipse(6, 8, 3, 2.5, '#f4f8fa');
-    d.ellipse(10, 7.5, 3.2, 3, '#f4f8fa');
-    d.ellipse(9.5, 6.5, 1.8, 1.2, '#ffffff');
-  },
-  'mural-bird': (d) => {
+    d.ellipse(17, 21.5, 12, 4.4, '#b7d1df');
+    d.ellipse(16, 20.5, 12, 4.4, '#f4f8fa');
+    d.ellipse(12, 16.5, 6, 5, '#f4f8fa');
+    d.ellipse(20, 15, 6.4, 6, '#f4f8fa');
+    d.ellipse(16, 23, 10, 1.4, '#dde9f0');
+    d.ellipse(19, 12.5, 3.6, 2.2, '#ffffff');
+    d.ellipse(11, 14.5, 2.5, 1.5, '#ffffff');
+  }),
+  'mural-bird': hd((d) => {
     sky(d);
-    d.ellipse(7.5, 9.5, 3.5, 2.5, K.coral);
-    d.ellipse(7, 8.5, 2, 1.2, K.coralLight);
-    d.ellipse(10.5, 7.5, 2, 2, K.coral);
-    d.p(11, 7, '#3a3340');
-    d.r(12, 8, 2, 1, K.lemonDark);
-    d.r(5, 9, 4, 2, K.coralDark); d.r(5, 9, 3, 1, K.coral); // wing
-    d.r(3, 9, 2, 1, K.coralDark); // tail
-  },
-  'mural-rainbow-l': (d) => rainbow(d, 16),
-  'mural-rainbow-r': (d) => rainbow(d, 0),
-  'mural-tree-u': (d) => {
+    d.r(5, 17, 5, 3, K.coralDark); d.r(3, 16, 3, 2, K.coralDark); // tail
+    d.ellipse(15, 19, 7.6, 5.6, K.coralDark);
+    d.ellipse(14.7, 18.7, 6.8, 4.8, K.coral);
+    d.ellipse(14, 20.5, 4, 2, K.coralLight);
+    d.ellipse(21, 15, 4.6, 4.6, K.coralDark);
+    d.ellipse(20.8, 14.8, 3.8, 3.8, K.coral);
+    d.r(19, 12, 2, 1, K.coralLight);
+    d.ellipse(12.5, 17.5, 5, 2.8, K.coralDark); // wing
+    d.ellipse(12.3, 17, 4, 1.9, K.coral);
+    d.r(22, 13, 2, 2, INK); d.p(22, 13, '#ffffff');
+    d.r(25, 15, 3, 2, K.lemonDark); d.p(27, 15, K.lemon); // beak
+    for (const x of [14, 17]) d.r(x, 24, 1, 2, K.lemonDark);
+  }),
+  'mural-rainbow-l': hd((d) => rainbow(d, 32)),
+  'mural-rainbow-r': hd((d) => rainbow(d, 0)),
+  'mural-tree-u': hd((d) => {
     sky(d);
-    d.r(7, 11, 3, 5, C.wood); d.r(7, 11, 1, 5, C.woodLight); d.r(9, 11, 1, 5, C.woodDark);
-    d.ellipse(8.5, 8, 6, 4.5, K.leafDark);
-    d.ellipse(8, 7.5, 5.5, 4, K.leaf);
-    d.ellipse(6.5, 6, 2.5, 2, K.leafLight);
-    for (const [x, y] of [[5, 9], [11, 6], [9, 10]]) d.p(x, y, K.coral);
-  },
-  'mural-giraffe-u': (d) => {
+    d.r(14, 22, 6, 10, C.wood); d.r(14, 22, 2, 10, C.woodLight); d.r(18, 22, 2, 10, C.woodDark);
+    d.r(16, 27, 1, 3, C.woodDark, 0.6);
+    d.ellipse(17.5, 15.5, 12, 9, K.leafDark);
+    d.ellipse(16.5, 14.5, 11, 8, K.leaf);
+    d.ellipse(12, 11, 5, 3.6, K.leafLight);
+    d.ellipse(21, 12.5, 3.5, 2.4, '#8cc47e');
+    for (const [x, y] of [[9, 15], [13, 19], [20, 18], [24, 15], [17, 9], [22, 20]]) d.p(x, y, K.leafDark);
+    for (const [x, y] of [[10, 17], [22, 11], [18, 19], [14, 13]]) { // apples
+      d.r(x - 1, y - 1, 3, 3, K.coral); d.p(x - 1, y - 1, K.coralLight); d.p(x + 1, y + 1, K.coralDark);
+    }
+  }),
+  'mural-giraffe-u': hd((d) => {
     sky(d);
-    const body = '#e3b062', spot = '#b98745';
-    d.r(7, 7, 3, 9, body); d.r(9, 7, 1, 9, '#c99a50'); // neck
-    d.r(6, 4, 6, 4, body); d.r(11, 5, 2, 2, body); // head + snout
-    d.r(6, 4, 6, 1, '#efc98a');
-    d.p(7, 2, spot); d.p(7, 3, spot); d.p(10, 2, spot); d.p(10, 3, spot); // horns
-    d.p(5, 5, body); d.p(9, 5, '#3a3340');
-    for (const [x, y] of [[7, 9], [8, 12], [7, 14]]) d.r(x, y, 2, 1, spot);
-  },
-  'mural-hills-a': (d) => hills(d, 0),
-  'mural-hills-b': (d) => hills(d, 1),
-  'mural-tree-l': (d) => {
+    const body = '#e3b062', spot = '#b98745', light = '#efc98a', shade = '#c99a50', dark = '#8f6a35';
+    d.r(13, 14, 8, 18, dark); // neck (continues into mural-giraffe-l below)
+    d.r(14, 14, 6, 18, body); d.r(14, 14, 1, 18, light); d.r(18, 14, 2, 18, shade);
+    for (let y = 15; y < 32; y += 3) d.r(12, y, 2, 2, '#a86f34'); // mane
+    for (const [x, y] of [[13, 1], [18, 1]]) { d.r(x + 1, y + 2, 2, 5, shade); d.r(x, y, 4, 3, dark); d.r(x + 1, y, 2, 1, spot); } // horns
+    d.r(9, 9, 4, 3, dark); d.r(10, 10, 2, 1, body); // ear
+    d.r(11, 7, 14, 10, dark); d.r(21, 9, 7, 7, dark); // head and snout outline
+    d.r(12, 8, 12, 8, body); d.r(22, 10, 5, 5, body);
+    d.r(12, 8, 12, 1, light); d.r(12, 8, 1, 8, light);
+    d.r(24, 12, 3, 3, '#d9a35a'); d.p(26, 12, dark); // muzzle and nostril
+    d.r(18, 10, 2, 2, INK); d.p(18, 10, '#ffffff');
+    for (const [x, y] of [[11, 7], [24, 7], [11, 16], [27, 9], [27, 15]]) d.p(x, y, K.paint); // rounded corners
+    for (const [x, y, w, h] of [[15, 17, 3, 2], [16, 22, 3, 3], [14, 27, 3, 2], [17, 30, 2, 2], [13, 12, 2, 2]]) d.r(x, y, w, h, spot);
+  }),
+  'mural-hills-a': hd((d) => hills(d, 0)),
+  'mural-hills-b': hd((d) => hills(d, 1)),
+  'mural-tree-l': hd((d) => {
     hills(d, 0);
-    d.r(7, 0, 3, 9, C.wood); d.r(7, 0, 1, 9, C.woodLight); d.r(9, 0, 1, 9, C.woodDark);
-    d.r(6, 8, 5, 1, C.woodDark, 0.6);
-  },
-  'mural-giraffe-l': (d) => {
+    d.r(12, 18, 10, 2, C.woodDark); d.r(13, 17, 8, 1, C.wood); // roots
+    d.r(14, 0, 6, 18, C.wood); d.r(14, 0, 2, 18, C.woodLight); d.r(18, 0, 2, 18, C.woodDark);
+    d.r(16, 4, 1, 3, C.woodDark, 0.6); d.r(17, 11, 1, 2, C.woodDark, 0.6);
+    d.r(10, 20, 14, 1, K.leafDark, 0.6);
+  }),
+  'mural-giraffe-l': hd((d) => {
     hills(d, 1);
-    const body = '#e3b062', spot = '#b98745';
-    d.r(7, 0, 3, 3, body); d.r(9, 0, 1, 3, '#c99a50');
-    d.r(4, 2, 9, 4, body); d.r(4, 2, 9, 1, '#efc98a'); d.r(12, 3, 1, 3, '#c99a50');
-    for (const [x, y] of [[5, 3], [8, 4], [11, 3]]) d.r(x, y, 2, 1, spot);
-    for (const x of [4, 6, 10, 12]) d.r(x, 6, 1, 4, x % 4 === 0 ? body : '#c99a50');
-    d.p(3, 3, spot);
-  },
-  'mural-elephant': (d) => {
+    const body = '#e3b062', spot = '#b98745', light = '#efc98a', shade = '#c99a50', dark = '#8f6a35';
+    d.r(6, 9, 1, 6, dark); d.r(5, 14, 3, 3, '#6b4a2a'); // tail
+    for (const x of [9, 13, 19, 23]) { d.r(x - 1, 16, 4, 6, dark); d.r(x, 16, 2, 5, x < 16 ? body : shade); }
+    d.r(13, 0, 8, 8, dark); // neck from the tile above
+    d.r(14, 0, 6, 9, body); d.r(14, 0, 1, 8, light); d.r(18, 0, 2, 8, shade);
+    d.r(7, 7, 20, 11, dark); // body
+    d.r(8, 8, 18, 9, body); d.r(8, 8, 18, 1, light); d.r(24, 9, 2, 8, shade); d.r(8, 16, 18, 1, shade);
+    d.r(14, 7, 6, 2, body); d.r(14, 7, 1, 2, light); d.r(18, 7, 2, 2, shade);
+    for (const [x, y] of [[7, 7], [26, 7], [7, 17], [26, 17]]) d.p(x, y, K.leafLight);
+    for (const [x, y, w, h] of [[10, 10, 3, 2], [16, 12, 3, 2], [21, 9, 3, 2], [12, 14, 2, 2], [15, 2, 3, 2]]) d.r(x, y, w, h, spot);
+    for (let y = 0; y < 7; y += 3) d.r(12, y, 2, 2, '#a86f34');
+  }),
+  'mural-elephant': hd((d) => {
     hills(d, 0);
-    const g = '#9fabc0', gl = '#b9c3d4', gd = '#7d8aa2';
-    d.r(5, 2, 9, 5, g); d.r(5, 2, 9, 1, gl); d.r(13, 3, 1, 4, gd);
-    for (const x of [5, 7, 10, 12]) d.r(x, 7, 2, 3, x < 9 ? g : gd);
-    d.r(2, 1, 4, 4, g); d.r(2, 1, 4, 1, gl); // head
-    d.r(4, 2, 2, 3, gd); // ear
-    d.r(1, 4, 2, 4, g); d.p(1, 8, gd); // trunk
-    d.p(3, 2, '#3a3340');
-    d.p(14, 3, gd); // tail
-  },
-  'height-chart-u': (d) => {
-    faceUpper(d);
-    d.r(6, 4, 6, 12, '#000000', 0.12);
-    const bands = [K.coral, K.orange, K.lemon, K.leaf, K.sky];
-    bands.forEach((c, i) => d.r(5, 3 + i * 3 - (i ? 0 : 0), 6, 3, c));
-    d.r(5, 3, 6, 13, '#ffffff', 0.12);
-    d.r(5, 3, 1, 13, '#ffffff', 0.3);
-    for (let y = 4; y < 16; y += 2) d.r(9, y, y % 6 === 0 ? 2 : 1, 1, '#3a3340', 0.5);
-    d.ellipse(8, 2.5, 3, 1.6, K.lemonDark); d.ellipse(8, 2, 2.6, 1.2, K.lemon); // sun cap
-  },
-  'height-chart-l': (d) => {
+    const g = '#9fabc0', gl = '#b9c3d4', gd = '#7d8aa2', go = '#5f6b82';
+    line(d, 27, 7, 29, 12, go); d.r(28, 12, 2, 2, go); // tail
+    for (const x of [11, 15, 21, 25]) { d.r(x, 12, 4, 9, go); d.r(x + 1, 12, 2, 8, x < 18 ? g : gd); d.r(x + 1, 19, 2, 1, gl); }
+    d.ellipse(19, 9, 9.5, 6, go);
+    d.ellipse(18.6, 8.6, 8.7, 5.2, g);
+    d.ellipse(16, 6, 5, 1.8, gl);
+    d.ellipse(19, 12.5, 7, 1.2, gd, 0.7);
+    d.r(2, 9, 5, 8, go); d.r(3, 9, 3, 7, g); d.r(3, 16, 4, 2, go); d.p(4, 16, g); // trunk
+    d.ellipse(7.5, 7, 5, 4.6, go);
+    d.ellipse(7.2, 6.7, 4.2, 3.8, g);
+    d.r(5, 4, 3, 1, gl);
+    d.ellipse(11.5, 7.5, 3.4, 4.4, go); // ear
+    d.ellipse(11.3, 7.3, 2.6, 3.6, gd);
+    d.ellipse(11, 7.6, 1.4, 2.2, '#c9a3b5', 0.6);
+    d.r(6, 5, 2, 2, INK); d.p(6, 5, '#ffffff');
+    d.r(5, 10, 3, 1, '#f4f1e6'); // tusk
+  }),
+  'height-chart-u': hd((d) => {
+    faceUpperHD(d);
+    d.r(12, 8, 12, 24, '#0b0f1e', 0.12);
+    [K.coral, K.orange, K.lemon, K.leaf, K.sky].forEach((c, i) => d.r(10, 6 + i * 6, 12, 6, c));
+    d.r(10, 6, 12, 26, '#ffffff', 0.12);
+    d.r(10, 6, 2, 26, '#ffffff', 0.3);
+    d.r(21, 6, 1, 26, '#000000', 0.1);
+    for (let y = 8; y < 32; y += 4) d.r(y % 12 === 8 ? 16 : 18, y, y % 12 === 8 ? 6 : 4, 1, INK, 0.5);
+    ball(d, 16, 5, 6, 3.4, K.lemon, K.lemonDark); // sun on top
+  }),
+  'height-chart-l': hd((d) => {
     pedsLower(d);
-    d.r(6, 0, 6, 11, '#000000', 0.12);
-    const bands = [K.grape, K.coral, K.orange, K.lemon];
-    bands.forEach((c, i) => d.r(5, i * 3, 6, 3, c));
-    d.r(5, 0, 6, 11, '#ffffff', 0.12);
-    d.r(5, 0, 1, 11, '#ffffff', 0.3);
-    d.r(5, 9, 6, 2, C.woodLight); d.r(5, 10, 6, 1, C.woodDark);
-    for (let y = 0; y < 9; y += 2) d.r(9, y, y % 6 === 0 ? 2 : 1, 1, '#3a3340', 0.5);
-  },
-  'face-art': (d) => {
-    faceUpper(d);
-    // three children's drawings pinned up (abstract shapes only)
-    plate(d, 1, 4, 6, 6, '#fbf8f0', '#d7cfbd');
-    d.ellipse(4, 6.5, 1.6, 1.6, K.lemon); d.r(2, 8, 4, 1, K.leaf);
-    plate(d, 8, 3, 7, 5, '#fbf8f0', '#d7cfbd');
-    d.r(9, 5, 3, 2, K.coral); d.p(10, 4, K.coralDark); d.r(12, 6, 2, 1, K.sky);
-    plate(d, 5, 10, 6, 5, '#fbf8f0', '#d7cfbd');
-    d.r(6, 12, 1, 2, K.grape); d.r(7, 11, 2, 1, K.teal); d.r(9, 12, 1, 2, K.orange);
-    d.p(3, 4, K.coral); d.p(11, 3, K.teal); d.p(8, 10, K.lemonDark); // pins
-  },
+    d.r(12, 0, 12, 22, '#0b0f1e', 0.12);
+    [[K.sky, 0, 4], [K.grape, 4, 6], [K.coral, 10, 6], [K.orange, 16, 2]].forEach(([c, y, h]) => d.r(10, y, 12, h, c));
+    d.r(10, 0, 12, 18, '#ffffff', 0.12);
+    d.r(10, 0, 2, 18, '#ffffff', 0.3);
+    d.r(21, 0, 1, 18, '#000000', 0.1);
+    for (let y = 0; y < 18; y += 4) d.r(y % 12 === 8 ? 16 : 18, y, y % 12 === 8 ? 6 : 4, 1, INK, 0.5);
+    d.r(10, 18, 12, 4, C.woodLight); d.r(10, 18, 12, 1, '#dcc09a'); d.r(10, 21, 12, 1, C.woodDark); // foot block
+  }),
+  'face-art': hd((d) => {
+    faceUpperHD(d);
+    // three children's drawings pinned up (simple shapes only)
+    paper(d, 2, 8, 12, 12, K.coral);
+    ball(d, 8, 13, 2.8, 2.8, K.lemon, K.lemonDark);
+    d.r(4, 17, 8, 1, K.leaf); d.r(5, 18, 6, 1, K.leafDark, 0.6);
+    paper(d, 16, 5, 14, 11, K.teal);
+    d.ellipse(22, 11, 4, 2.4, K.coral); d.r(26, 9, 2, 5, K.coralDark); d.p(20, 10, INK); // fish
+    d.ellipse(19, 8, 0.9, 0.9, K.sky); d.ellipse(18, 6.8, 0.6, 0.6, K.sky);
+    paper(d, 10, 20, 12, 10, K.lemonDark);
+    d.r(13, 25, 6, 4, K.orange); d.r(15, 26, 2, 3, K.teal); // little house
+    line(d, 12, 25, 16, 22, K.coral); line(d, 16, 22, 20, 25, K.coral);
+  }),
 
   // ---- props ----
-  'peds-bed-head': (d) => {
-    d.r(1, 0, 14, 4, K.orangeDark); // rounded wooden headboard
-    d.r(2, 0, 12, 3, K.orange); d.r(2, 0, 12, 1, K.orangeLight); d.p(1, 0, '#000000', 0); d.p(14, 0, '#000000', 0);
-    d.ellipse(8, 1.5, 1.4, 0.9, K.peachLight);
-    d.r(2, 4, 12, 12, C.white); // mattress
-    d.r(13, 4, 1, 12, C.offWhite);
-    d.r(4, 4, 8, 4, '#ffffff'); d.r(4, 7, 8, 1, '#d5dbe2'); // pillow
-    rail(d, 0, 7, 9, K.teal, K.tealLight, K.tealDark);
-    rail(d, 14, 7, 9, K.teal, K.tealLight, K.tealDark);
-  },
-  'peds-bed-foot': (d) => {
-    d.shadow(9, 15, 8, 1.2);
-    d.r(2, 0, 12, 12, C.white);
+  'peds-bed-head': hd((d) => {
+    // mattress and sheet
+    d.r(4, 6, 24, 26, '#9aa5b1');
+    d.r(5, 6, 22, 26, C.white);
+    d.r(5, 6, 1, 26, '#ffffff');
+    d.r(25, 6, 2, 26, '#dce3ea');
+    // rounded wooden headboard with a heart-shaped cut-out
+    d.r(2, 1, 28, 6, K.orangeDark); d.r(4, 0, 24, 1, K.orangeDark);
+    d.r(3, 2, 26, 4, K.orange); d.r(5, 1, 22, 1, K.orange);
+    d.r(4, 2, 24, 1, K.orangeLight); d.r(3, 3, 1, 2, K.orangeLight);
+    d.r(28, 3, 1, 3, tone(K.orange, -0.15));
+    d.r(14, 2, 2, 2, K.peachLight); d.r(17, 2, 2, 2, K.peachLight); d.r(15, 3, 3, 2, K.peachLight); d.p(16, 5, K.peachLight);
+    // pillow (rows 7-16: the game draws the patient's head here)
+    d.r(8, 8, 17, 9, '#0b0f1e', 0.08);
+    panel(d, 7, 7, 17, 9, '#ffffff', { outline: '#b8c3ce', dark: '#e2e8ee' });
+    for (const [x, y] of [[10, 9], [15, 12], [20, 9], [12, 13], [19, 13]]) d.p(x, y, K.skyLight);
+    d.r(7, 16, 17, 1, '#d5dce4');
+    bedRail(d, 0, 13, 31, true);
+    bedRail(d, 28, 13, 31, false);
+  }),
+  'peds-bed-foot': hd((d) => {
+    softShadow(d, 18, 29, 16, 3, 0.25);
+    d.r(4, 0, 24, 22, '#9aa5b1');
+    d.r(5, 0, 22, 22, C.white);
+    // patchwork quilt, with the sheet folded over at the top
     const quilt = [K.lemon, K.sky, K.coral, K.leafLight];
-    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) d.r(2 + i * 4, j * 4 - 1, 4, 4, quilt[(i + j) % 4]);
-    d.r(2, 0, 12, 1, '#ffffff', 0.3);
-    d.r(13, 0, 1, 11, '#000000', 0.12); d.r(2, 10, 12, 1, '#000000', 0.12);
-    d.r(1, 11, 14, 3, K.orangeDark); d.r(2, 11, 12, 2, K.orange); d.r(2, 11, 12, 1, K.orangeLight); // footboard
-    rail(d, 0, 0, 7, K.teal, K.tealLight, K.tealDark);
-    rail(d, 14, 0, 7, K.teal, K.tealLight, K.tealDark);
-    d.r(2, 14, 2, 2, C.steelDark); d.r(12, 14, 2, 2, C.steelDark);
-  },
-  'crib-head': (d) => {
-    d.r(0, 0, 16, 4, C.woodDark); d.r(1, 0, 14, 3, C.woodLight); d.r(1, 0, 14, 1, '#dcc09a');
-    for (let x = 3; x < 14; x += 2) d.r(x, 1, 1, 2, C.wood);
-    d.r(2, 4, 12, 12, '#f8f6f0');
-    d.r(13, 4, 1, 12, C.offWhite);
-    d.r(4, 4, 8, 4, '#ffffff'); d.r(4, 7, 8, 1, '#d5dbe2');
-    slats(d, 0, 4, 12); slats(d, 14, 4, 12);
-  },
-  'crib-foot': (d) => {
-    d.shadow(9, 15, 8, 1.2);
-    d.r(2, 0, 12, 12, '#f8f6f0');
-    d.r(2, 0, 12, 10, K.skyLight); d.r(2, 0, 12, 1, '#d4eaf6');
-    for (const [x, y] of [[4, 2], [9, 3], [6, 6], [11, 7], [3, 8]]) d.p(x, y, '#ffffff');
-    d.r(13, 0, 1, 10, K.sky); d.r(2, 9, 12, 1, K.sky);
-    slats(d, 0, 0, 13); slats(d, 14, 0, 13);
-    d.r(0, 11, 16, 3, C.woodDark); d.r(1, 11, 14, 2, C.woodLight); d.r(1, 11, 14, 1, '#dcc09a');
-    for (let x = 3; x < 14; x += 2) d.r(x, 12, 1, 1, C.wood);
-    d.r(1, 14, 2, 2, C.woodDeep); d.r(13, 14, 2, 2, C.woodDeep);
-  },
-  'parent-sleeper': (d) => {
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+      const c = quilt[(i + j) % 4];
+      const x = 4 + i * 8, y = 4 + j * 6;
+      d.r(x, y, 8, 6, c);
+      d.r(x, y, 8, 1, tone(c, 0.22));
+      for (let k = 1; k < 7; k += 2) d.p(x + k, y + 5, tone(c, -0.25)); // stitching
+    }
+    d.r(4, 1, 24, 3, '#ffffff'); d.r(4, 3, 24, 1, '#c9d3dc');
+    d.r(4, 4, 1, 18, '#ffffff', 0.25); d.r(26, 4, 2, 18, '#0b0f1e', 0.1);
+    // footboard
+    panel(d, 2, 21, 28, 7, K.orange, { outline: K.orangeDark, light: K.orangeLight });
+    for (const x of [9, 16, 23]) d.ellipse(x, 24.5, 1.4, 1.4, K.peachLight);
+    for (const x of [4, 25]) { d.r(x, 28, 3, 3, '#2a2f38'); d.p(x + 1, 28, '#5b6470'); }
+    bedRail(d, 0, 0, 13, true);
+    bedRail(d, 28, 0, 13, false);
+  }),
+  'crib-head': hd((d) => {
+    d.r(4, 6, 24, 26, '#c9cfd6');
+    d.r(5, 6, 22, 26, '#f8f6f0');
+    d.r(25, 6, 2, 26, '#e6e3da');
+    panel(d, 0, 0, 32, 8, C.woodLight, { outline: C.woodDark, light: '#dcc09a' });
+    for (let x = 5; x < 27; x += 4) { d.r(x, 2, 2, 4, C.woodDark); d.p(x, 2, C.woodDeep); }
+    d.r(10, 9, 13, 7, '#0b0f1e', 0.08);
+    panel(d, 9, 8, 13, 7, '#ffffff', { outline: '#b8c3ce', dark: '#e2e8ee' });
+    d.r(9, 16, 14, 1, '#d5dce4');
+    cribSide(d, 0, 8, 24);
+    cribSide(d, 28, 8, 24);
+  }),
+  'crib-foot': hd((d) => {
+    softShadow(d, 18, 30, 16, 2.5, 0.25);
+    d.r(4, 0, 24, 22, '#f8f6f0');
+    // sky-blue baby blanket with little stars
+    d.r(4, 0, 24, 20, K.skyLight); d.r(4, 0, 24, 1, '#d4eaf6');
+    for (const [x, y] of [[8, 4], [18, 6], [12, 12], [22, 14], [7, 16]]) {
+      d.p(x, y - 1, '#ffffff'); d.r(x - 1, y, 3, 1, '#ffffff'); d.p(x, y + 1, '#ffffff');
+    }
+    for (const [x, y] of [[14, 3], [24, 8], [17, 17]]) d.p(x, y, K.lemonLight);
+    d.r(26, 0, 2, 20, K.sky); d.r(4, 18, 24, 2, K.sky);
+    cribSide(d, 0, 0, 26);
+    cribSide(d, 28, 0, 26);
+    panel(d, 0, 21, 32, 7, C.woodLight, { outline: C.woodDark, light: '#dcc09a' });
+    for (let x = 5; x < 27; x += 4) d.r(x, 23, 2, 3, C.woodDark);
+    for (const x of [2, 26]) d.r(x, 28, 4, 4, C.woodDeep);
+  }),
+  'parent-sleeper': hd((d) => {
     // fold-out chair bed for a parent, with a folded blanket and pillow
-    d.shadow(9, 14.5, 7, 1.6);
-    d.r(2, 1, 12, 8, K.tealDark); d.r(3, 2, 10, 6, K.teal); d.r(3, 2, 10, 1, K.tealLight);
-    d.r(1, 7, 14, 5, K.teal); d.r(1, 7, 14, 1, K.tealLight); d.r(1, 11, 14, 1, K.tealDark);
-    d.r(1, 6, 2, 6, K.tealDark); d.r(13, 6, 2, 6, K.tealDark); // arms
-    d.r(1, 6, 2, 1, K.tealLight); d.r(13, 6, 2, 1, K.tealLight);
-    d.r(4, 7, 7, 3, K.lemon); d.r(4, 7, 7, 1, K.lemonLight); d.r(4, 9, 7, 1, K.lemonDark); // folded blanket
-    d.r(5, 3, 5, 3, '#ffffff'); d.r(5, 5, 5, 1, '#d5dbe2'); // pillow
-    d.r(2, 12, 1, 2, C.woodDeep); d.r(13, 12, 1, 2, C.woodDeep);
-  },
-  'toy-chest': (d) => {
-    d.shadow(9, 14.5, 7, 1.5);
-    d.ellipse(5, 4, 2.2, 2.2, K.coral); d.p(4, 3, K.coralLight); // ball peeking out
-    cube(d, 9, 2, 4, K.lemon, K.lemonLight, K.lemonDark);
-    d.r(1, 5, 14, 3, C.woodDark); d.r(1, 5, 14, 2, C.woodLight); d.r(1, 5, 14, 1, '#dcc09a'); // open lid edge
-    d.r(1, 8, 14, 6, C.wood); d.r(1, 8, 14, 1, C.woodLight); d.r(14, 8, 1, 6, C.woodDark); d.r(1, 13, 14, 1, C.woodDark);
-    d.r(3, 9, 4, 3, K.sky); d.r(9, 9, 4, 3, K.leaf); // painted panels
-    d.r(3, 9, 4, 1, K.skyLight); d.r(9, 9, 4, 1, K.leafLight);
-  },
-  'kid-table': (d) => {
-    d.shadow(9, 14, 7, 1.6);
-    d.r(1, 4, 14, 7, C.woodLight); d.r(1, 4, 14, 1, '#dcc09a'); d.r(1, 10, 14, 2, C.wood); d.r(1, 11, 14, 1, C.woodDark);
-    d.r(3, 5, 6, 4, '#fbf8f0'); d.r(4, 6, 3, 1, K.sky); d.r(5, 7, 2, 1, K.coral); // drawing paper
-    d.r(10, 6, 3, 1, K.coral); d.r(10, 7, 3, 1, K.leaf); d.r(11, 8, 3, 1, K.grape); // crayons
-    d.r(2, 12, 1, 2, C.woodDark); d.r(13, 12, 1, 2, C.woodDark);
-  },
-  'kid-chair-a': (d) => kidChair(d, K.coral, K.coralLight, K.coralDark),
-  'kid-chair-b': (d) => kidChair(d, K.teal, K.tealLight, K.tealDark),
-  blocks: (d) => {
-    d.shadow(8.5, 13.5, 6.5, 1.6);
-    cube(d, 2, 8, 5, K.sky, K.skyLight, K.skyDark);
-    cube(d, 7, 8, 5, K.coral, K.coralLight, K.coralDark);
-    cube(d, 4, 3, 5, K.lemon, K.lemonLight, K.lemonDark);
-    cube(d, 11, 10, 3, K.leaf, K.leafLight, K.leafDark);
-  },
-  beanbag: (d) => {
-    d.shadow(9, 13, 6.5, 2);
-    d.ellipse(8.5, 9, 6.5, 4.8, K.orangeDark);
-    d.ellipse(8, 8.5, 6, 4.4, K.orange);
-    d.ellipse(6.5, 7, 3, 2, K.orangeLight);
-    d.r(8, 9, 4, 1, K.orangeDark, 0.6); d.r(10, 10, 2, 1, K.orangeDark, 0.5);
-  },
-  wagon: (d) => {
-    d.shadow(9, 14, 7.5, 1.5);
-    d.r(0, 9, 2, 1, C.steelDark); d.r(0, 6, 1, 4, C.steelDark); // handle
-    d.ellipse(6, 4, 2, 2, K.sky); d.p(5, 3, K.skyLight);
-    cube(d, 9, 2, 4, K.leaf, K.leafLight, K.leafDark);
-    d.r(2, 5, 13, 7, K.coralDark); d.r(3, 5, 11, 5, K.coral); d.r(3, 5, 11, 1, K.coralLight);
-    d.r(2, 10, 13, 2, K.coralDark);
-    d.ellipse(5, 13, 1.8, 1.8, '#3a3f4a'); d.ellipse(12, 13, 1.8, 1.8, '#3a3f4a');
-    d.p(5, 13, C.steel); d.p(12, 13, C.steel);
-  },
-  'infant-scale': (d) => {
+    softShadow(d, 18, 28, 15, 3);
+    panel(d, 4, 2, 24, 16, K.teal, { outline: K.tealDark, light: K.tealLight });
+    for (const x of [10, 16, 22]) d.r(x, 11, 1, 1, K.tealDark);
+    panel(d, 2, 14, 28, 10, K.teal, { outline: K.tealDark, light: K.tealLight });
+    panel(d, 1, 12, 5, 12, tone(K.teal, -0.08), { outline: K.tealDark, light: K.tealLight });
+    panel(d, 26, 12, 5, 12, tone(K.teal, -0.08), { outline: K.tealDark, light: K.tealLight });
+    panel(d, 10, 4, 12, 7, '#ffffff', { outline: '#b8c3ce', dark: '#e2e8ee' }); // pillow
+    d.r(9, 16, 15, 6, '#0b0f1e', 0.12);
+    panel(d, 8, 15, 15, 6, K.lemon, { outline: K.lemonDark, light: K.lemonLight }); // folded blanket
+    d.r(9, 18, 13, 1, K.lemonDark, 0.5);
+    for (const x of [4, 26]) d.r(x, 24, 2, 4, C.woodDeep);
+  }),
+  'toy-chest': hd((d) => {
+    softShadow(d, 18, 29, 15, 2.5);
+    panel(d, 2, 9, 28, 4, C.woodLight, { outline: C.woodDeep, light: '#dcc09a' }); // back rim
+    d.r(3, 12, 26, 4, C.woodDeep); // inside
+    ball(d, 10, 11, 4.5, 4.5, K.coral);
+    d.r(7, 11, 7, 1, '#ffffff', 0.6);
+    cube(d, 16, 5, 9, K.lemon, (x, y) => d.ellipse(x, y, 1.4, 1.4, '#ffffff', 0.85));
+    panel(d, 2, 15, 28, 13, C.wood, { outline: C.woodDeep, light: C.woodLight }); // front
+    d.r(3, 15, 26, 1, '#dcc09a');
+    panel(d, 5, 18, 9, 7, K.sky, { outline: K.skyDark, light: K.skyLight });
+    panel(d, 18, 18, 9, 7, K.leaf, { outline: K.leafDark, light: K.leafLight });
+    d.r(9, 20, 1, 3, '#ffffff'); d.r(8, 21, 3, 1, '#ffffff'); // painted star
+    d.ellipse(22.5, 21.5, 1.6, 1.6, K.lemonLight); // painted sun
+    for (const x of [3, 27]) d.r(x, 26, 2, 1, C.steelDark);
+  }),
+  'kid-table': hd((d) => {
+    softShadow(d, 18, 28, 15, 3);
+    for (const x of [4, 26]) { d.r(x, 22, 2, 6, C.woodDark); d.p(x, 22, C.wood); }
+    panel(d, 2, 8, 28, 13, C.woodLight, { outline: C.woodDark, light: '#dcc09a' });
+    d.r(2, 20, 28, 4, C.wood); d.r(3, 20, 26, 1, tone(C.wood, 0.12)); d.r(2, 23, 28, 1, C.woodDark);
+    d.r(2, 20, 1, 4, C.woodDark); d.r(29, 20, 1, 4, C.woodDark);
+    // drawing paper
+    d.r(7, 11, 12, 8, '#0b0f1e', 0.1);
+    panel(d, 6, 10, 12, 8, '#fbf8f0', { outline: '#d7cfbd' });
+    d.ellipse(15, 12.5, 1.5, 1.5, K.lemon);
+    d.r(8, 14, 4, 3, K.coral); line(d, 7, 14, 10, 11, K.coralDark); line(d, 10, 11, 12, 13, K.coralDark);
+    d.r(7, 16, 10, 1, K.leaf);
+    // crayons
+    for (const [x, y, c] of [[20, 11, K.coral], [21, 14, K.leaf], [20, 17, K.grape]]) {
+      d.r(x, y, 6, 2, c); d.r(x + 6, y, 1, 2, tone(c, -0.3)); d.r(x + 2, y, 2, 2, '#ffffff', 0.35);
+    }
+  }),
+  'kid-chair-a': hd((d) => kidChair(d, K.coral, K.coralLight, K.coralDark)),
+  'kid-chair-b': hd((d) => kidChair(d, K.teal, K.tealLight, K.tealDark)),
+  blocks: hd((d) => {
+    softShadow(d, 18, 27, 13, 3);
+    cube(d, 4, 16, 10, K.sky, (x, y) => d.ellipse(x, y, 1.8, 1.8, '#ffffff', 0.85));
+    cube(d, 14, 16, 10, K.coral, (x, y) => { d.r(x - 2, y - 1, 4, 1, '#ffffff', 0.85); d.r(x - 1, y, 2, 2, '#ffffff', 0.85); });
+    cube(d, 8, 7, 10, K.lemon, (x, y) => { d.r(x - 1, y - 2, 2, 4, '#ffffff', 0.85); d.r(x - 2, y - 1, 4, 2, '#ffffff', 0.85); });
+    cube(d, 23, 21, 6, K.leaf);
+  }),
+  beanbag: hd((d) => {
+    softShadow(d, 18, 26, 13, 4, 0.25);
+    d.ellipse(17, 18, 13, 9.6, K.orangeDark);
+    d.ellipse(16.4, 17.4, 12.2, 8.8, K.orange);
+    d.ellipse(13, 14, 6, 4, K.orangeLight);
+    d.ellipse(18, 19.5, 6, 3, tone(K.orange, -0.08)); // dent where you sit
+    line(d, 16, 21, 22, 20, K.orangeDark, 0.55); line(d, 20, 23, 25, 21, K.orangeDark, 0.45);
+    d.r(10, 12, 3, 1, '#fbd3a7');
+  }),
+  wagon: hd((d) => {
+    softShadow(d, 18, 28, 15, 3);
+    d.r(0, 19, 5, 2, C.steelDark); d.r(0, 19, 5, 1, C.steel); // handle
+    d.r(0, 11, 2, 10, C.steelDark); d.r(0, 11, 1, 10, C.steel);
+    d.r(0, 9, 3, 3, '#3a3f4a');
+    panel(d, 4, 10, 26, 4, K.coral, { outline: K.coralDark, light: K.coralLight }); // back rim
+    d.r(5, 13, 24, 4, tone(K.coral, -0.3)); // inside
+    ball(d, 12, 13, 4, 4, K.sky);
+    cube(d, 18, 7, 8, K.leaf);
+    panel(d, 4, 16, 26, 8, K.coral, { outline: K.coralDark, light: K.coralLight }); // front
+    d.r(6, 19, 22, 1, '#ffffff', 0.5);
+    for (const x of [10, 24]) { ball(d, x, 25.5, 3.6, 3.6, '#3a3f4a', '#1f2633'); d.ellipse(x, 25.5, 1.2, 1.2, C.steel); }
+  }),
+  'infant-scale': hd((d) => {
     // baby scale with a curved tray on a small cart
-    d.shadow(9, 14.5, 7, 1.5);
-    d.r(2, 9, 12, 4, C.steel); d.r(2, 9, 12, 1, C.steelLight); d.r(13, 9, 1, 4, C.steelDark);
-    d.r(3, 13, 1, 1, C.steelDark); d.r(12, 13, 1, 1, C.steelDark);
-    d.r(2, 14, 2, 2, '#3a3f4a'); d.r(12, 14, 2, 2, '#3a3f4a');
-    d.r(1, 3, 14, 6, '#e8f2f8'); d.r(1, 3, 14, 1, '#ffffff'); d.box(1, 3, 14, 6, K.skyDark); // tray
-    d.r(3, 5, 10, 2, K.skyLight);
-    d.r(5, 10, 6, 2, C.screen); d.r(6, 10, 3, 1, C.screenGlow); // display
-  },
-  'stand-scale': (d) => {
-    d.shadow(9, 14.5, 6, 1.3);
-    d.r(3, 11, 10, 4, C.steel); d.r(3, 11, 10, 1, C.steelLight); d.r(3, 14, 10, 1, C.steelDark); // platform
-    d.r(4, 12, 8, 2, '#3a3f4a', 0.25);
-    d.r(7, 2, 2, 9, C.steelDark); d.r(7, 2, 1, 9, C.steel); // column
-    d.r(4, 1, 8, 3, C.white); d.box(4, 1, 8, 3, C.steelDark); d.r(5, 2, 4, 1, C.screenGlow); // head
-  },
-  easel: (d) => {
-    d.shadow(9, 14.5, 5.5, 1.3);
-    d.r(3, 10, 1, 5, C.woodDark); d.r(12, 10, 1, 5, C.woodDark); d.r(8, 9, 1, 5, C.wood);
-    d.r(2, 1, 12, 9, '#fbf8f0'); d.box(2, 1, 12, 9, C.woodDark);
-    d.ellipse(10, 4, 1.6, 1.6, K.lemon);
-    d.r(3, 6, 10, 3, K.leafLight); d.r(5, 5, 4, 1, K.leafLight);
-    d.r(5, 4, 2, 2, K.coral);
-    d.r(2, 10, 12, 1, C.woodLight); d.r(3, 10, 3, 1, K.sky); // tray with chalk
-  },
-  'book-bin': (d) => {
-    d.shadow(9, 14.5, 7.5, 1.3);
-    d.r(1, 4, 14, 10, C.woodDark); d.r(1, 4, 14, 1, C.woodLight);
+    softShadow(d, 18, 29, 14, 2.5);
+    for (const x of [6, 24]) d.r(x, 25, 2, 3, C.steelDark);
+    for (const x of [4, 24]) { d.r(x, 28, 4, 3, '#3a3f4a'); d.p(x + 1, 28, '#6b7682'); }
+    panel(d, 4, 17, 24, 9, C.steel, { outline: C.steelDark, light: C.steelLight });
+    panel(d, 10, 19, 12, 5, C.screen, { outline: '#11151c' });
+    for (const x of [12, 15, 18]) d.r(x, 21, 2, 1, C.screenGlow);
+    d.ellipse(16, 11.5, 14.5, 6.5, K.skyDark);
+    d.ellipse(16, 11, 13.5, 5.5, '#e8f2f8');
+    d.ellipse(16, 12, 10.5, 3.5, K.skyLight);
+    d.ellipse(13, 9.5, 6, 1.4, '#ffffff', 0.8);
+    d.r(5, 17, 22, 1, '#0b0f1e', 0.15);
+  }),
+  'stand-scale': hd((d) => {
+    softShadow(d, 18, 29, 12, 2.5);
+    panel(d, 6, 21, 20, 8, C.steel, { outline: C.steelDark, light: C.steelLight }); // platform
+    d.r(8, 23, 16, 4, '#3a3f4a', 0.3);
+    for (let x = 9; x < 24; x += 3) d.r(x, 23, 1, 4, '#3a3f4a', 0.25);
+    d.r(14, 6, 4, 16, C.steelDark); d.r(14, 6, 1, 16, C.steelLight); d.r(15, 6, 1, 16, C.steel); // column
+    for (let y = 9; y < 21; y += 3) d.p(17, y, '#ffffff', 0.6);
+    panel(d, 8, 1, 16, 7, C.white, { outline: C.steelDark }); // head with a readout
+    d.r(10, 3, 9, 3, C.screen); d.r(11, 4, 6, 1, C.screenGlow);
+    d.p(21, 4, '#d94b4b');
+  }),
+  easel: hd((d) => {
+    softShadow(d, 18, 29, 11, 2.5);
+    d.r(16, 18, 2, 10, C.wood); // back leg
+    for (const [x0, x1] of [[8, 4], [24, 28]]) { line(d, x0, 18, x1, 29, C.woodDark); line(d, x0 + 1, 18, x1 + 1, 29, C.woodDark); }
+    d.r(14, 0, 4, 3, C.woodDark);
+    panel(d, 4, 2, 24, 18, '#fbf8f0', { outline: C.woodDark, light: '#ffffff', dark: '#ebe5d6' });
+    const v = clip(d, 5, 3, 26, 18);
+    v.ellipse(21, 7, 2.8, 2.8, K.lemon);
+    v.ellipse(10, 19, 10, 6, K.leafLight);
+    v.ellipse(23, 20, 8, 5, K.leaf);
+    v.r(9, 9, 6, 5, K.coral); v.r(11, 11, 2, 3, K.grape);
+    line(d, 8, 9, 12, 6, K.coralDark); line(d, 12, 6, 16, 9, K.coralDark);
+    d.r(3, 20, 26, 3, C.woodLight); d.r(3, 20, 26, 1, '#dcc09a'); d.r(3, 22, 26, 1, C.woodDark); // tray
+    d.r(6, 20, 5, 1, K.sky); d.r(13, 20, 3, 1, K.coral);
+  }),
+  'book-bin': hd((d) => {
+    softShadow(d, 18, 29, 15, 2.5);
+    panel(d, 2, 8, 28, 20, C.woodDark, { outline: C.woodDeep, light: C.woodLight });
+    // picture books standing face-out in the top slot
     const covers = [[K.sky, K.lemon], [K.coral, '#fbf8f0'], [K.leaf, K.coral], [K.grape, K.lemonLight]];
     covers.forEach(([c, mark], i) => {
-      const x = 2 + i * 3;
-      d.r(x, 2 + (i % 2), 3, 6, c); d.r(x, 2 + (i % 2), 3, 1, '#ffffff', 0.3);
-      d.p(x + 1, 4 + (i % 2), mark);
+      const x = 4 + i * 6, y = 4 + (i % 2) * 2;
+      panel(d, x, y, 6, 12, c, { outline: tone(c, -0.45) });
+      d.ellipse(x + 3, y + 4, 1.4, 1.4, mark);
+      d.r(x + 1, y + 8, 4, 1, '#ffffff', 0.45);
     });
-    d.r(1, 8, 14, 1, C.wood); d.r(2, 9, 12, 4, C.woodDeep);
-    for (const [x, c] of [[3, K.teal], [5, K.orange], [7, K.sky], [10, K.lemon], [12, K.coral]]) d.r(x, 10, 2, 3, c);
-    d.r(1, 13, 14, 1, C.woodDeep);
-  },
-  rocker: (d) => {
-    // rocking animal: blocky body on a curved base
-    d.shadow(9, 14.5, 7, 1.3);
-    d.r(2, 13, 12, 1, C.woodDark); d.r(1, 12, 2, 1, C.woodDark); d.r(13, 12, 2, 1, C.woodDark);
-    d.r(3, 9, 1, 4, C.woodDark); d.r(12, 9, 1, 4, C.woodDark);
-    d.r(3, 6, 9, 4, K.peach); d.r(3, 6, 9, 1, K.peachLight); d.r(11, 7, 1, 3, '#d9a070');
-    d.r(10, 2, 4, 4, K.peach); d.r(10, 2, 4, 1, K.peachLight); d.r(13, 3, 1, 3, '#d9a070'); // head
-    d.r(9, 1, 2, 4, K.orangeDark); // mane
-    d.p(12, 3, '#3a3340');
-    d.r(1, 6, 2, 2, K.orangeDark); // tail
-    d.r(6, 5, 3, 2, K.coral); // saddle
-  },
-  balloons: (d) => {
-    d.shadow(8.5, 14.5, 2.5, 0.9);
-    d.r(7, 13, 3, 2, C.steelDark); d.r(7, 13, 3, 1, C.steel);
-    d.p(8, 12, '#8a8f99'); d.p(8, 11, '#8a8f99'); d.p(7, 10, '#8a8f99'); d.p(9, 10, '#8a8f99');
-    d.p(6, 9, '#8a8f99'); d.p(10, 9, '#8a8f99'); d.p(8, 9, '#8a8f99');
-    d.ellipse(5, 5, 2.8, 3.3, K.coral); d.p(4, 4, K.coralLight);
-    d.ellipse(11, 5.5, 2.8, 3.3, K.sky); d.p(10, 4, K.skyLight);
-    d.ellipse(8, 3.5, 2.8, 3.3, K.lemon); d.p(7, 2, K.lemonLight);
-  },
-  ...pictureArt('fish-tank', 2, 2, aquariumScene),
+    d.r(2, 15, 28, 3, C.wood); d.r(3, 15, 26, 1, C.woodLight); d.r(2, 17, 28, 1, C.woodDeep);
+    // lower cubby with spines
+    d.r(4, 18, 24, 8, C.woodDeep);
+    for (const [x, w, h, c] of [[5, 3, 7, K.teal], [8, 2, 6, K.orange], [10, 3, 7, K.sky], [14, 2, 5, K.lemon], [17, 3, 7, K.coral], [21, 2, 6, K.grape], [24, 3, 7, K.leaf]]) {
+      d.r(x, 26 - h, w, h, c); d.r(x, 26 - h, 1, h, tone(c, 0.2)); d.r(x, 28 - h, w, 1, tone(c, -0.3));
+    }
+    d.r(2, 26, 28, 2, C.woodDeep);
+  }),
+  rocker: hd((d) => {
+    // rocking horse: rounded body on a curved base
+    softShadow(d, 17, 29, 14, 2.5);
+    for (let x = 2; x <= 29; x++) {
+      const y = Math.round(26 - 3.5 * (1 - ((x - 15.5) / 14) ** 2));
+      d.r(x, y, 1, 2, C.woodDark); d.p(x, y, C.wood);
+    }
+    const coat = K.peach, shade = '#c98d5c';
+    for (const x of [8, 20]) { d.r(x, 17, 3, 7, shade); d.r(x, 17, 1, 6, coat); }
+    d.r(3, 12, 4, 2, K.orangeDark); d.r(2, 14, 3, 3, K.orangeDark); d.p(3, 13, K.orange); // tail
+    d.ellipse(15, 15.5, 9.5, 4.5, shade);
+    d.ellipse(14.6, 15, 8.8, 3.8, coat);
+    d.ellipse(12, 13.4, 5, 1.4, K.peachLight);
+    d.ellipse(21, 10, 3, 5, shade); d.ellipse(20.7, 9.7, 2.3, 4.3, coat); // neck
+    d.ellipse(24.5, 6, 4.5, 3, shade); d.ellipse(24.2, 5.6, 3.8, 2.4, coat); // head
+    d.ellipse(28, 6.5, 1.6, 1.6, '#d9a070'); d.p(29, 6, '#8a5a3a');
+    d.r(22, 1, 2, 3, shade);
+    line(d, 21, 2, 18, 12, K.orangeDark); line(d, 22, 3, 19, 12, K.orange); // mane
+    d.r(24, 5, 2, 2, INK); d.p(24, 5, '#ffffff');
+    panel(d, 11, 10, 7, 5, K.coral, { outline: K.coralDark, light: K.coralLight }); // saddle
+  }),
+  balloons: hd((d) => {
+    softShadow(d, 17, 29, 5, 1.6);
+    for (const [x, y] of [[16, 14], [10, 16], [22, 17]]) line(d, 16, 25, x, y, '#8a8f99');
+    balloon(d, 16, 7, K.lemon);
+    balloon(d, 10, 9, K.coral);
+    balloon(d, 22, 10, K.sky);
+    panel(d, 13, 25, 7, 4, C.steelDark, { outline: '#525c69', light: C.steel }); // weight
+  }),
+  ...pictureArtHD('fish-tank', 2, 2, aquariumSceneHD),
 };
-
-/** Half of a rainbow arc on the sky wall; cx = 16 for the left half, 0 for the right. */
-function rainbow(d, cx) {
-  sky(d);
-  const cy = 14;
-  const bands = [K.coral, K.orange, K.lemon, K.leaf, K.sky, K.grape];
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    const r = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-    const band = Math.floor(13 - r);
-    if (band >= 0 && band < bands.length && y >= 3) d.p(x, y, bands[band]);
-  }
-  // little clouds where the arc meets the bottom
-  const fx = cx === 16 ? 5.5 : 10.5;
-  d.ellipse(fx + 0.5, 14, 4, 1.8, '#b7d1df');
-  d.ellipse(fx, 13.5, 4, 1.8, '#f4f8fa');
-  d.ellipse(fx - 1, 12.5, 2, 1.5, '#f4f8fa');
-}
 
 // ---------------------------------------------------------------------------------------------
 // Map

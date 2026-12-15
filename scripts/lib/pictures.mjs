@@ -6,12 +6,23 @@
 //   const ART = { ...pictureArt('nursery-glass', 4, 2, nurseryScene) };
 //   picture(f, 'nursery-glass', 4, 2, x, y);                           // walls layer, x..x+3, y..y+1
 
-import { rand } from './pixels.mjs';
+import { hd, rand } from './pixels.mjs';
 
 /** Art for one tile (column c, row r) of a picture painted by scene(P). P has p, r, ellipse in picture px. */
 export const slice = (scene, c, r) => (d) => {
   const ox = c * 16;
   const oy = r * 16;
+  scene({
+    p: (x, y, col, a) => d.p(x - ox, y - oy, col, a),
+    r: (x, y, w, h, col, a) => d.r(x - ox, y - oy, w, h, col, a),
+    ellipse: (cx, cy, rx, ry, col, a) => d.ellipse(cx - ox, cy - oy, rx, ry, col, a),
+  });
+};
+
+/** Same as slice, for a picture painted at full resolution (32 px per tile). */
+export const sliceHD = (scene, c, r) => (d) => {
+  const ox = c * 32;
+  const oy = r * 32;
   scene({
     p: (x, y, col, a) => d.p(x - ox, y - oy, col, a),
     r: (x, y, w, h, col, a) => d.r(x - ox, y - oy, w, h, col, a),
@@ -33,6 +44,18 @@ export const pictureArt = (name, cols, rows, scene, base) =>
     const r = Math.floor(i / cols);
     const art = slice(scene, c, r);
     return [`${name}-${c}-${r}`, base ? (d) => { base(d, c, r); art(d); } : art];
+  }));
+
+/**
+ * Same as pictureArt, for a scene painted at full resolution: 32 px per tile (a 4x2-tile window is
+ * 128x64 px). base(d, c, r) must then be full-resolution too (faceUpperHD, faceLowerHD, ...).
+ */
+export const pictureArtHD = (name, cols, rows, scene, base) =>
+  Object.fromEntries(Array.from({ length: cols * rows }, (_, i) => {
+    const c = i % cols;
+    const r = Math.floor(i / cols);
+    const art = sliceHD(scene, c, r);
+    return [`${name}-${c}-${r}`, hd(base ? (d) => { base(d, c, r); art(d); } : art)];
   }));
 
 /** Puts a picture on a layer ('walls' for wall pictures, 'decor' for furniture, 'above' for tops). */
@@ -76,4 +99,57 @@ export function aquariumScene(P) {
   P.r(1, 2, 30, 1, '#2a313d'); P.r(1, 21, 30, 1, '#2a313d');
   P.r(1, 2, 1, 19, '#2a313d'); P.r(30, 2, 1, 19, '#2a313d');
   P.r(1, 0, 30, 3, '#3b4455'); P.r(1, 0, 30, 1, '#5d6773'); P.r(8, 2, 16, 1, '#fffbe0', 0.7);
+}
+
+/** The aquarium at full resolution (64x64 px, for pictureArtHD). Same layout as aquariumScene. */
+export function aquariumSceneHD(P) {
+  // stand
+  P.ellipse(34, 61, 30, 3, '#000000', 0.2);
+  P.r(2, 42, 60, 18, '#6b4a30'); P.r(2, 42, 60, 2, '#8a6545'); P.r(2, 58, 60, 2, '#4a3322');
+  P.r(2, 42, 1, 18, '#4a3322'); P.r(61, 42, 1, 18, '#4a3322');
+  P.r(31, 44, 2, 14, '#4a3322'); P.r(12, 50, 6, 2, '#c9a24a'); P.r(46, 50, 6, 2, '#c9a24a');
+  // water with depth bands, gravel, a rock, plants
+  P.r(4, 6, 56, 36, '#3f8fbf');
+  P.r(4, 6, 56, 10, '#5fb0d8');
+  P.r(4, 16, 56, 8, '#4fa0cc');
+  P.r(4, 6, 56, 2, '#8fd0ee');
+  P.r(4, 34, 56, 8, '#c9b38a');
+  P.r(4, 34, 56, 1, '#e0cfa8');
+  const rnd = rand(41);
+  for (let i = 0; i < 70; i++) P.p(4 + Math.floor(rnd() * 56), 35 + Math.floor(rnd() * 7), ['#a8916a', '#e0cfa8', '#8a7a5c', '#b89c70'][i % 4]);
+  P.ellipse(44, 34, 8, 5, '#5b6470'); P.ellipse(43, 33, 6.5, 3.5, '#7d8794'); P.ellipse(41, 31.5, 3, 1.5, '#9aa3ad');
+  for (const [x, h, c] of [[10, 18, '#3f8f4f'], [14, 12, '#62b06f'], [22, 14, '#3f8f4f'], [52, 20, '#357a43'], [56, 12, '#62b06f']]) {
+    for (let y = 0; y < h; y++) {
+      const sway = Math.round(Math.sin(y / 3) * 1.2);
+      P.r(x + sway, 34 - y, 2, 1, c);
+      if (y % 4 === 2) P.r(x + sway + 2, 34 - y, 2, 1, c);
+    }
+  }
+  // fish: [x, y, body, fin, facing right]
+  const fish = (x, y, body, fin, right) => {
+    P.ellipse(x, y, 4.2, 2.5, tone(body));
+    P.ellipse(x, y - 0.4, 3.6, 1.9, body);
+    P.r(right ? x - 7 : x + 4, y - 2, 3, 5, fin);
+    P.r(right ? x - 6 : x + 4, y - 1, 2, 3, fin);
+    P.r(x - 1, y - 3, 3, 1, fin);
+    P.p(right ? x + 2 : x - 3, y - 1, '#1f2633');
+    P.p(right ? x + 2 : x - 3, y - 2, '#ffffff');
+  };
+  fish(18, 14, '#f28c28', '#e85d5d', true);
+  fish(42, 20, '#f2c94c', '#e9a53a', false);
+  fish(28, 26, '#7cc4ff', '#4a7fb0', true);
+  fish(50, 10, '#f28c28', '#f2c94c', false);
+  for (const [x, y, r] of [[36, 8, 1], [38, 14, 1.4], [36, 20, 1], [38, 26, 1.6], [37, 31, 1]]) P.ellipse(x, y, r, r, '#d3eef9', 0.8);
+  // glass shine, frame and lid with a light
+  for (let y = 6; y < 42; y++) P.r(8 + Math.floor((y - 6) / 3), y, 3, 1, '#ffffff', 0.15);
+  P.r(2, 4, 60, 2, '#2a313d'); P.r(2, 42, 60, 1, '#2a313d');
+  P.r(2, 4, 2, 38, '#2a313d'); P.r(60, 4, 2, 38, '#2a313d');
+  P.r(2, 0, 60, 5, '#3b4455'); P.r(2, 0, 60, 1, '#5d6773'); P.r(16, 4, 32, 1, '#fffbe0', 0.7);
+}
+
+function tone(c) {
+  const n = parseInt(c.slice(1), 16);
+  const k = 0.6;
+  const ch = (s) => Math.round(((n >> s) & 255) * k);
+  return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0')}`;
 }

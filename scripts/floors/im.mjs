@@ -10,8 +10,10 @@
 //       15 cap, 16-17 south room faces, 18-22 south rooms, 23 cap.
 
 import { createFloor } from '../lib/floor-kit.mjs';
-import { C, faceLower, faceUpper, rand } from '../lib/pixels.mjs';
-import { picture, pictureArt, pictureTiles } from '../lib/pictures.mjs';
+import { rand } from '../lib/pixels.mjs';
+import { mix } from '../lib/hd.mjs';
+import { faceLowerHD, faceUpperHD } from '../art/hospital-hd.mjs';
+import { picture, pictureArtHD, pictureTiles } from '../lib/pictures.mjs';
 
 // IM's own tiles (im-props.png). APPEND ONLY once the map uses them. [name, blocks?]
 const TILES = [
@@ -19,50 +21,132 @@ const TILES = [
   ...pictureTiles('thanks-board', 3, 1, true),
 ];
 
-/** The workroom window (48x32 px): the city in the afternoon, a park and the river below. */
-function cityWindow(P) {
-  const top = 2;
-  const bottom = 26;
-  // sky
-  for (let y = top; y < bottom; y++) P.r(3, y, 42, 1, y < 9 ? '#9fd3f0' : y < 14 ? '#b8e0f5' : '#d3eef9');
-  P.ellipse(12, 6, 4, 1.5, '#ffffff', 0.9); P.ellipse(16, 5.5, 3, 1.5, '#ffffff', 0.9); P.ellipse(35, 8, 4, 1.3, '#ffffff', 0.8);
-  // skyline: [x, w, top, colour]
-  const towers = [[3, 6, 14, '#8a9bb0'], [8, 5, 10, '#7a8aa0'], [13, 7, 16, '#9aa9bc'], [19, 4, 8, '#6f7f96'], [23, 8, 13, '#8a9bb0'],
-    [31, 5, 11, '#7a8aa0'], [36, 9, 15, '#9aa9bc']];
-  const rnd = rand(53);
-  for (const [x, w, t, c] of towers) {
-    P.r(x, t, w, 20 - t, c); P.r(x, t, 1, 20 - t, '#ffffff', 0.15);
-    for (let y = t + 2; y < 19; y += 2) for (let i = x + 1; i < x + w - 1; i += 2) if (rnd() < 0.6) P.p(i, y, '#d3eef9');
+/** Tiny 3x5 letters for the thank-you board's header. */
+const GLYPHS = {
+  T: ['111', '010', '010', '010', '010'],
+  H: ['101', '101', '111', '101', '101'],
+  A: ['010', '101', '111', '101', '101'],
+  N: ['101', '111', '111', '111', '101'],
+  K: ['101', '110', '100', '110', '101'],
+  Y: ['101', '101', '010', '010', '010'],
+  O: ['010', '101', '101', '101', '010'],
+  U: ['101', '101', '101', '101', '111'],
+  ' ': ['000', '000', '000', '000', '000'],
+};
+function word(P, x, y, text, col) {
+  for (const ch of text) {
+    GLYPHS[ch].forEach((row, j) => [...row].forEach((on, i) => on === '1' && P.p(x + i, y + j, col)));
+    x += ch === ' ' ? 3 : 4;
   }
-  P.r(21, 5, 1, 3, '#6f7f96'); // antenna
-  // park, river
-  P.r(3, 19, 42, 3, '#6fae5a');
-  for (const x of [5, 11, 17, 29, 38, 43]) P.ellipse(x, 19, 2.5, 2, '#3f8f4f');
-  P.r(3, 22, 42, 4, '#5f9fc8'); P.r(8, 23, 6, 1, '#d3eef9', 0.7); P.r(28, 24, 8, 1, '#d3eef9', 0.7);
-  // glass shine, frame, sill
-  for (const [x, w] of [[6, 2], [30, 3]]) for (let y = top; y < bottom; y++) P.r(x + Math.floor((y - top) / 2), y, w, 1, '#ffffff', 0.12);
-  P.r(2, 1, 44, 1, '#d9dde2'); P.r(2, 1, 1, 26, '#d9dde2'); P.r(45, 1, 1, 26, '#b8c0c9'); P.r(23, 2, 2, 24, '#d9dde2');
-  P.r(1, 26, 46, 3, '#e8ecef'); P.r(1, 26, 46, 1, '#ffffff'); P.r(1, 28, 46, 1, '#b8c0c9');
 }
 
-/** The thank-you board in the hallway (48x16 px): cards and notes from patients and families. */
-function thanksBoard(P) {
-  P.r(2, 1, 45, 13, '#000000', 0.15);
-  P.r(1, 0, 46, 13, C.woodDark); P.r(2, 1, 44, 11, '#c9a77c');
-  P.r(15, 1, 18, 3, '#ffffff'); P.r(16, 2, 16, 1, '#4a7fb0'); // header strip
-  const cards = [[3, 2, 9, 7, '#fdf3c4'], [5, 6, 7, 5, '#ffffff'], [16, 5, 8, 6, '#e4f3fa'], [26, 5, 7, 6, '#fbe3ea'], [35, 2, 9, 8, '#ffffff'], [36, 8, 6, 3, '#e8f4e4']];
-  for (const [x, y, w, h, paper] of cards) {
-    P.r(x + 1, y + 1, w, h, '#000000', 0.12);
-    P.r(x, y, w, h, paper);
-    for (let k = y + 2; k < y + h - 1; k += 2) P.r(x + 1, k, w - 3, 1, '#9aa3ad');
+/** The workroom window (96x64 px over 3x2 tiles): the city in the afternoon, a park and the river below. */
+function cityWindow(P) {
+  const top = 6;
+  const bottom = 49;
+  // sky
+  for (let y = top; y < 32; y++) P.r(6, y, 84, 1, mix('#8fcbec', '#d3eef9', (y - top) / 26));
+  for (const [x, y, w] of [[18, 11, 9], [26, 10, 6], [64, 15, 10], [70, 14, 5]]) {
+    P.ellipse(x, y, w / 2 + 1, 2, '#ffffff', 0.85);
+    P.ellipse(x - 1, y - 0.6, w / 2 - 1, 1.2, '#ffffff');
   }
-  P.r(38, 3, 3, 2, '#e85d5d'); P.p(39, 5, '#e85d5d'); // a drawn heart
-  P.r(28, 6, 2, 2, '#f2c94c'); // a sticker
+  // skyline: [x, w, top, colour]
+  const towers = [[6, 12, 26, '#8a9bb0'], [16, 10, 18, '#7a8aa0'], [26, 14, 30, '#9aa9bc'], [38, 8, 14, '#6f7f96'],
+    [46, 16, 24, '#8a9bb0'], [62, 10, 20, '#7a8aa0'], [72, 18, 28, '#9aa9bc']];
+  const rnd = rand(53);
+  for (const [x, w, t, c] of towers) {
+    P.r(x, t, w, 40 - t, c);
+    P.r(x, t, 2, 40 - t, mix(c, '#ffffff', 0.25));
+    P.r(x + w - 2, t, 2, 40 - t, mix(c, '#000000', 0.15));
+    P.r(x, t, w, 1, mix(c, '#ffffff', 0.35));
+    for (let y = t + 3; y < 38; y += 3) for (let i = x + 3; i < x + w - 3; i += 3) {
+      if (rnd() < 0.65) P.r(i, y, 2, 1, rnd() < 0.2 ? '#f6e7a8' : '#d3eef9');
+    }
+  }
+  P.r(41, 8, 1, 6, '#5d6b80'); // antenna
+  P.p(41, 7, '#e85d5d');
+  // park with trees, then the river
+  P.r(6, 38, 84, 5, '#6fae5a');
+  P.r(6, 38, 84, 1, '#86c26c');
+  for (const x of [10, 22, 34, 58, 76, 86]) {
+    P.ellipse(x + 0.5, 39, 3.5, 2.6, '#2f6f3c');
+    P.ellipse(x, 38.4, 2.8, 2, '#3f8f4f');
+    P.p(x - 1, 37, '#62b06f');
+  }
+  P.r(6, 43, 84, 6, '#5f9fc8');
+  P.r(6, 43, 84, 1, '#4a86b0');
+  for (const [x, y, w] of [[14, 45, 10], [54, 46, 14], [76, 44, 6], [36, 47, 8]]) P.r(x, y, w, 1, '#d3eef9', 0.75);
+  // glass shine
+  for (const [x, w] of [[12, 3], [60, 4]]) for (let y = top; y < bottom; y++) P.r(x + Math.floor((y - top) / 2), y, w, 1, '#ffffff', 0.12);
+  // frame: lit top-left, shaded bottom-right; a mullion in the middle
+  P.r(3, 3, 90, 3, '#d9dde2');
+  P.r(3, 3, 90, 1, '#f2f4f6');
+  P.r(3, 3, 3, 46, '#d9dde2');
+  P.r(3, 3, 1, 46, '#f2f4f6');
+  P.r(90, 3, 3, 46, '#b8c0c9');
+  P.r(92, 3, 1, 46, '#9aa5b1');
+  P.r(46, 6, 4, 43, '#d9dde2');
+  P.r(46, 6, 1, 43, '#f2f4f6');
+  P.r(49, 6, 1, 43, '#9aa5b1');
+  P.r(6, 6, 84, 1, '#0b0f1e', 0.12); // the frame's shadow on the glass
+  P.r(6, 6, 1, 43, '#0b0f1e', 0.12);
+  P.r(50, 6, 1, 43, '#0b0f1e', 0.12);
+  // sill
+  P.r(1, 49, 94, 5, '#e8ecef');
+  P.r(1, 49, 94, 1, '#ffffff');
+  P.r(1, 52, 94, 2, '#b8c0c9');
+  P.r(1, 54, 94, 1, '#0b0f1e', 0.12);
+  P.r(1, 49, 1, 5, '#cdd3d9');
+  P.r(94, 49, 1, 5, '#9aa5b1');
+}
+
+/** The thank-you board in the hallway (96x32 px over 3 tiles): cards and notes from patients and families. */
+function thanksBoard(P) {
+  P.r(4, 6, 90, 23, '#0b0f1e', 0.15);
+  P.r(2, 4, 92, 24, '#6b5440');
+  P.r(2, 4, 92, 1, '#b08a62');
+  P.r(2, 4, 1, 24, '#b08a62');
+  P.r(3, 5, 90, 22, '#8a6d4f');
+  P.r(5, 7, 86, 18, '#c9a77c');
+  const rnd = rand(77);
+  for (let i = 0; i < 140; i++) P.p(5 + Math.floor(rnd() * 86), 7 + Math.floor(rnd() * 18), ['#b8946a', '#d6b78c', '#ae8a60'][i % 3]);
+  P.r(5, 7, 86, 1, '#a98760');
+  P.r(5, 7, 1, 18, '#a98760');
+  // header strip: THANK YOU
+  P.r(30, 8, 37, 8, '#0b0f1e', 0.12);
+  P.r(29, 7, 37, 8, '#ffffff');
+  P.r(29, 14, 37, 1, '#d3dbe2');
+  word(P, 32, 9, 'THANK YOU', '#4a7fb0');
+  // cards and notes: [x, y, w, h, paper, pin]
+  const cards = [[7, 8, 17, 12, '#fdf3c4', '#d94b4b'], [11, 17, 13, 8, '#ffffff', '#4a7fb0'], [30, 17, 15, 8, '#e4f3fa', '#3f8f4f'],
+    [50, 17, 14, 8, '#fbe3ea', '#e9c46a'], [70, 8, 18, 12, '#ffffff', '#4a7fb0'], [73, 18, 13, 7, '#e8f4e4', '#3f8f4f']];
+  for (const [x, y, w, h, paper, pin] of cards) {
+    P.r(x + 1, y + 1, w, h, '#0b0f1e', 0.15);
+    P.r(x, y, w, h, paper);
+    P.r(x, y, w, 1, '#ffffff', 0.7);
+    P.r(x, y + h - 1, w, 1, '#000000', 0.08);
+    for (let k = y + 3; k < y + h - 1; k += 2) P.r(x + 2, k, w - 4 - (Math.floor(k / 2) % 2) * 3, 1, '#9aa3ad');
+    const px = x + Math.floor(w / 2);
+    P.ellipse(px + 0.5, y + 0.5, 1.5, 1.5, pin);
+    P.p(px, y, '#ffffff');
+  }
+  // a child's crayon heart and a sun, and a gold star sticker
+  P.r(76, 11, 7, 6, '#ffffff');
+  P.ellipse(77.5, 12.5, 2, 2, '#e85d5d');
+  P.ellipse(81.5, 12.5, 2, 2, '#e85d5d');
+  P.r(76, 13, 8, 1, '#e85d5d');
+  P.r(77, 14, 6, 1, '#e85d5d');
+  P.r(78, 15, 4, 1, '#e85d5d');
+  P.r(79, 16, 2, 1, '#e85d5d');
+  P.r(9, 11, 6, 6, '#fdf3c4');
+  P.ellipse(12, 14, 2.4, 2.4, '#f2c94c');
+  for (const [x, y] of [[12, 10], [12, 17], [8, 14], [16, 14], [9, 11], [15, 11], [9, 16], [15, 16]]) P.p(x, y, '#f2a03a');
+  for (const [x, y] of [[57, 19], [56, 20], [57, 20], [58, 20], [55, 21], [56, 21], [57, 21], [58, 21], [59, 21], [56, 22], [58, 22]]) P.p(x, y, '#f2c94c');
 }
 
 const ART = {
-  ...pictureArt('city-window', 3, 2, cityWindow, (d, c, r) => (r === 0 ? faceUpper(d) : faceLower(d))),
-  ...pictureArt('thanks-board', 3, 1, thanksBoard, (d) => faceUpper(d)),
+  ...pictureArtHD('city-window', 3, 2, cityWindow, (d, c, r) => (r === 0 ? faceUpperHD(d) : faceLowerHD(d))),
+  ...pictureArtHD('thanks-board', 3, 1, thanksBoard, (d) => faceUpperHD(d)),
 };
 
 const f = createFloor({ id: 'im', W: 79, H: 24, tiles: TILES, art: ART });
