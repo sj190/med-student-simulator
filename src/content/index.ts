@@ -163,6 +163,10 @@ export interface Settings {
     keepResults: number;
     maxSaveKB: number;
   };
+  feedback: {
+    /** The Google Form's pre-filled link (see docs/FEEDBACK.md); empty = no Feedback button. */
+    formLink: string;
+  };
 }
 
 export const settings: Settings = settingsJson;

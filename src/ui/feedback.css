@@ -1,0 +1,119 @@
+/* Feedback button (top-right, left of the sound button) and the feedback form. Sizes are in the
+   1280x720 overlay space (see DomOverlay). */
+
+.dom-overlay.feedback-overlay { z-index: 40; }
+
+.feedback-overlay button,
+.feedback-overlay input,
+.feedback-overlay textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.feedback-btn {
+  position: absolute;
+  left: 1229px;
+  top: 1px;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #f4f1de;
+  background: rgba(16, 20, 31, 0.6);
+  border-radius: 4px;
+  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.feedback-btn:hover,
+.feedback-btn.active { opacity: 1; }
+.feedback-btn svg { width: 16px; height: 16px; }
+
+.feedback-modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 16, 0.55);
+  pointer-events: auto;
+}
+.feedback-modal.open { display: flex; }
+
+.feedback-card {
+  width: 640px;
+  max-height: 660px;
+  overflow-y: auto;
+  padding: 18px 24px 16px;
+  font-family: Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  font-size: 18px;
+  color: #f4f1de;
+  background: #161e2e;
+  border: 3px solid #f4f1de;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #1f6f6b, 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.feedback-card h2 { margin: 0 0 6px; font-size: 24px; color: #e9c46a; }
+.feedback-card p { margin: 6px 0; }
+.feedback-card .muted { color: #9fb0c3; }
+.feedback-card .small { font-size: 15px; }
+
+.feedback-label { display: block; margin: 12px 0 4px; }
+.feedback-label textarea,
+.feedback-label input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #0f1522;
+  border: 2px solid #2c3a52;
+  border-radius: 4px;
+  resize: vertical;
+}
+.feedback-label textarea:focus,
+.feedback-label input:focus { outline: none; border-color: #2a8f89; }
+
+.feedback-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback-types .chip {
+  padding: 4px 10px;
+  border: 2px solid #2c3a52;
+  border-radius: 14px;
+  background: #1c2639;
+  cursor: pointer;
+}
+.feedback-types .chip:hover { border-color: #2a8f89; }
+.feedback-types .chip.on { background: #1f6f6b; border-color: #2a8f89; }
+
+.feedback-check { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; }
+.feedback-check input { width: 18px; height: 18px; }
+.feedback-details {
+  margin: 6px 0 0 26px;
+  padding: 6px 8px;
+  font-size: 14px;
+  color: #9fb0c3;
+  background: #0f1522;
+  border-radius: 4px;
+  word-break: break-word;
+}
+
+.feedback-error { color: #e76f6f; }
+.feedback-sent { margin: 18px 0 !important; color: #8fd694; }
+
+.feedback-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.feedback-actions .muted { margin-right: auto; }
+.feedback-actions button {
+  padding: 6px 16px;
+  border: 2px solid #2c3a52;
+  border-radius: 4px;
+  background: #1c2639;
+  color: #e9c46a;
+  cursor: pointer;
+}
+.feedback-actions button.primary { background: #1f6f6b; border-color: #2a8f89; color: #f4f1de; }
+.feedback-actions button:hover:not(:disabled) { border-color: #e9c46a; }
+.feedback-actions button:disabled { opacity: 0.5; cursor: default; }
+.feedback-overlay button:focus-visible { outline: 2px solid #e9c46a; outline-offset: 2px; }

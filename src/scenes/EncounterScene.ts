@@ -8,6 +8,7 @@ import type { EncounterState } from '../systems/EncounterState';
 import type { Track } from '../systems/scoring';
 import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
+import { openEncounter } from '../systems/feedback';
 import { EncounterView } from '../ui/encounter/EncounterView';
 
 /**
@@ -77,6 +78,7 @@ export class EncounterScene extends Phaser.Scene {
     else this.refreshPatient();
 
     data.state.open(data.track);
+    openEncounter.now = { caseFile: data.caseFile, state: data.state, track: data.track }; // for feedback reports
     this.overlay = new DomOverlay(this.game, 'encounter-overlay');
     this.view = new EncounterView(
       data.caseFile,
@@ -98,6 +100,7 @@ export class EncounterScene extends Phaser.Scene {
       this.view = undefined;
       this.overlay = undefined;
       this.input.keyboard?.enableGlobalCapture();
+      openEncounter.now = undefined;
     });
 
     void this.open(data.transition);

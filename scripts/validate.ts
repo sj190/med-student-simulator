@@ -300,6 +300,33 @@ for (const file of jsonFiles(floorDir)) {
   report('content/study', errors, warnings);
 }
 
+// ---------------- feedback form (content/settings.json → feedback.formLink, docs/FEEDBACK.md)
+{
+  const link: string = readJson(path.join(contentDir, 'settings.json')).feedback?.formLink ?? '';
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  if (!link.trim()) warnings.push('feedback.formLink is empty, so the Feedback button is hidden (docs/FEEDBACK.md)');
+  else {
+    let url: URL | undefined;
+    try {
+      url = new URL(link.trim());
+    } catch {
+      errors.push('feedback.formLink is not a web address');
+    }
+    if (url) {
+      const words = [...url.searchParams].filter(([k]) => k.startsWith('entry.')).map(([, w]) => w.trim().toUpperCase());
+      if (url.hostname !== 'docs.google.com' || !/^\/forms\/(u\/\d+\/)?d\/e\/[^/]+\//.test(url.pathname)) {
+        errors.push('feedback.formLink should be a Google Form pre-filled link (https://docs.google.com/forms/d/e/.../viewform?...)');
+      } else if (!words.includes('MESSAGE')) {
+        errors.push('feedback.formLink has no field filled with MESSAGE (make the pre-filled link with TYPE, MESSAGE, EMAIL, DETAILS)');
+      } else {
+        for (const w of ['TYPE', 'EMAIL', 'DETAILS']) if (!words.includes(w)) warnings.push(`feedback.formLink has no field filled with ${w}`);
+      }
+    }
+  }
+  report('content/settings.json (feedback)', errors, warnings);
+}
+
 // ---------------- coverage
 const coverageFile = path.join(contentDir, 'coverage.csv');
 if (coverage.length) {

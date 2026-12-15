@@ -1,5 +1,16 @@
 # Handoff
 
+## Latest (2026-12-15): doorways, presentation button, fresh maps, feedback form
+- Doorways: a `door-header` (wall top) and `door-lintel` (beam and posts) on the Above layer, so
+  characters walk under the frame. Every `f.door()` gets them; maps rebuilt.
+- The last attending question's button says "Review answers" (`encounter.json` → `presentFinish`).
+- Maps and tiles load with `?v=<build stamp>` (`__BUILD__` in vite.config.ts). Players no longer get
+  old cached maps (or new maps with old tiles) right after an update.
+- **Feedback form** (docs/FEEDBACK.md): speech-bubble button → type, message, optional email, and
+  where the player is (floor, case, question, commit `__COMMIT__`). It posts to a Google Form.
+  **Waiting on the designer:** make the form and put its pre-filled link in
+  `settings.json → feedback.formLink`. Until then the button is hidden on the public game.
+
 ## Last session (2026-12-11): saving progress + website bridge
 Progress now saves and loads (docs/SAVES.md). Pushed.
 - `progress.ts`: `snapshotProgress` / `restoreProgress` (versioned, `SAVE_VERSION = 1`), plus
