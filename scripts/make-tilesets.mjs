@@ -13,6 +13,7 @@
 
 import { SHEETS } from './tile-catalog.mjs';
 import { propsHD, structureHD } from './art/hospital-hd.mjs';
+import { propsHD2, structureHD2 } from './art/hospital-hd-more.mjs';
 import {
   C, cartBody, chairBack, deskTop, faceLower, faceUpper, hallBase, plate, rand, shelf, supplyRack, writeSheet,
 } from './lib/pixels.mjs';
@@ -573,5 +574,8 @@ function couch(d, left) {
 
 // ---------------------------------------------------------------------------------------------
 // Full-resolution drawings (scripts/art/hospital-hd.mjs) replace the old 16px ones with the same name.
-const art = { 'hospital-structure': { ...structure, ...structureHD }, 'hospital-props': { ...props, ...propsHD } };
+const art = {
+  'hospital-structure': { ...structure, ...structureHD, ...structureHD2 },
+  'hospital-props': { ...props, ...propsHD, ...propsHD2 },
+};
 for (const { name, tiles } of SHEETS) writeSheet(name, tiles, art[name]);

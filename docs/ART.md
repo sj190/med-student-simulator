@@ -54,8 +54,10 @@ A tile drawing is a function that receives a painter `d`:
   - `line` draws a line.
   - `clip` limits drawing to a rectangle, e.g. a picture inside its frame.
   - `tone` and `mix` make colour shades.
-- **Shared hospital tiles** are redrawn in `scripts/art/hospital-hd.mjs`. A drawing there replaces the
-  old one with the same name in `scripts/make-tilesets.mjs`.
+- **Shared hospital tiles** are all redrawn: `scripts/art/hospital-hd.mjs` (floors, walls, doors,
+  patient room) and `scripts/art/hospital-hd-more.mjs` (signs, boards, elevator, office, waiting and
+  break-room furniture). A drawing there replaces the old one with the same name in
+  `scripts/make-tilesets.mjs`, which is kept only as a fallback.
 - **Each floor's own tiles** live in `scripts/floors/<floor>.mjs`.
 - After a change, run `npm run maps`. To view a whole floor as one picture, run
   `node scripts/render-map.mjs <floor> out.png 1 --clean`.

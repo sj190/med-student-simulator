@@ -1,6 +1,17 @@
 # Handoff
 
-## Latest (2026-12-15, branch `art-revamp`, not merged): graphics revamp, stage 1 (2x)
+## Latest (2026-12-15): graphics revamp, stage 2 on branch `art-revamp`
+- **Stage 1 approved and merged to main** (live). The designer approved the 2x style.
+- **Stage 2 (not merged, waits for the designer's approval):** all 47 remaining shared hospital tiles redrawn at
+  32px in `scripts/art/hospital-hd-more.mjs`: carpet, supply and break-room floors, ceiling light,
+  signs, cork board, whiteboards, way-finding arrow, elevator (2x2) and call button, desks, office
+  chair, printer, coffee, bookshelves, carts, wheelchair, waiting chairs, linen cart, supply racks,
+  reception counters, wet-floor sign, workstation on wheels, vending machine, fridge, kitchen
+  counter, sink, microwave, break table and chairs, couch, water cooler. Every shared tile is now 2x.
+  Floor-specific tiles (`scripts/floors/*.mjs`) are still the old art, enlarged: that is stage 3.
+- Checked: tile sheets, whole-floor renders of lobby, IM and study; build and validate pass.
+
+## Stage 1 (2026-12-15, merged): graphics revamp at 2x
 The designer asked for a full art revamp. The plan has 4 stages, each approved by the designer before the
 next (ROADMAP M6). Stage 1 was first built at 3x (48px tiles); the designer then chose **2x (32px tiles)**
 instead, and everything was redrawn at 2x. Stage 1 waits for the designer's approval. **Don't merge to

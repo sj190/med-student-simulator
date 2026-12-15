@@ -89,13 +89,13 @@ const floors = {
 // ---------------------------------------------------------------------------------------------
 // Walls
 // ---------------------------------------------------------------------------------------------
-function faceUpperHD(d) {
+export function faceUpperHD(d) {
   d.r(0, 0, 32, 32, P.wall);
   vgrad(d, 0, 0, 32, 5, '#cfc5b0', P.wall); // shadow under the wall top
   speckle(d, 0, 5, 32, 27, [P.wallShade], 18, 7, 0.55);
   speckle(d, 0, 5, 32, 27, [P.wallLight], 14, 8, 0.8);
 }
-function faceLowerHD(d) {
+export function faceLowerHD(d) {
   d.r(0, 0, 32, 32, P.wall);
   speckle(d, 0, 0, 32, 21, [P.wallShade], 15, 11, 0.55);
   speckle(d, 0, 0, 32, 21, [P.wallLight], 12, 12, 0.8);
