@@ -8,8 +8,7 @@
   old cached maps (or new maps with old tiles) right after an update.
 - **Feedback form** (docs/FEEDBACK.md): speech-bubble button → type, message, optional email, and
   where the player is (floor, case, question, commit `__COMMIT__`). It posts to a Google Form.
-  **Waiting on the designer:** make the form and put its pre-filled link in
-  `settings.json → feedback.formLink`. Until then the button is hidden on the public game.
+  Connected to the designer's Google Form (responses go to their Google Sheet); a test report was accepted.
 
 ## Last session (2026-12-11): saving progress + website bridge
 Progress now saves and loads (docs/SAVES.md). Pushed.
