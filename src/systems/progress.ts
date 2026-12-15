@@ -2,7 +2,7 @@
 // and back keeps a shift going. Saved and loaded by src/systems/saves.ts (snapshotProgress /
 // restoreProgress below turn it into plain JSON and back).
 
-import { floors } from '../content';
+import { floors, playerAppearance, toAppearance, type Appearance } from '../content';
 import { CaseHistory } from './casePool';
 import { ShiftState, type SavedShift, type ShiftResult } from './ShiftState';
 import type { StudySetup } from './study';
@@ -38,7 +38,14 @@ export const progress = {
   study: { sessionsStarted: 0, results: [] } as StudyProgress,
   /** The floor or area the player was last on (the game reopens there). */
   currentFloor: undefined as string | undefined,
+  /** The student's look, chosen in the character creator. Unset = not chosen yet (the creator opens first). */
+  appearance: undefined as Appearance | undefined,
 };
+
+/** How the student looks: the chosen look, or content/characters/player-default.json until one is chosen. */
+export function playerLook(): Appearance {
+  return progress.appearance ?? playerAppearance;
+}
 
 export function floorProgress(floorId: string): FloorProgress {
   let p = progress.floors.get(floorId);
@@ -67,6 +74,7 @@ export interface SavedProgress {
   floors: Record<string, SavedFloor>;
   study: { sessionsStarted: number; last?: SavedShift; results: ShiftResult[]; setup?: StudySetup };
   currentFloor?: string;
+  appearance?: Appearance;
 }
 
 /**
@@ -98,6 +106,7 @@ export function snapshotProgress(keepResults: number, squeeze: Squeeze = 0): Sav
       setup: progress.study.setup,
     },
     currentFloor: progress.currentFloor,
+    appearance: progress.appearance,
   };
   for (const [id, fp] of progress.floors) {
     out.floors[id] = {
@@ -140,6 +149,8 @@ export function restoreProgress(data: SavedProgress, version: number): void {
     if (result.patients.length) progress.study.results.push(result);
   }
   progress.currentFloor = data.currentFloor && floors[data.currentFloor] ? data.currentFloor : undefined;
+  // toAppearance fixes anything odd (an unknown hair style from an older or edited save)
+  progress.appearance = data.appearance ? toAppearance(data.appearance, playerAppearance) : undefined;
 }
 
 /** Forgets all progress (a fresh start). */
@@ -148,4 +159,5 @@ export function resetProgress(): void {
   progress.floors.clear();
   progress.study = { sessionsStarted: 0, results: [] };
   progress.currentFloor = undefined;
+  progress.appearance = undefined;
 }

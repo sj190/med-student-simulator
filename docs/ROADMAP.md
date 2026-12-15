@@ -58,7 +58,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [ ] Designer: check the organ systems suggested for each case (`content/study/case-systems.json`)
 
 ## M5 — Player
-- [ ] Character creator (skin tone, hair, clothes) with layered sprites
+- [x] Character creator (skin tone, hair, clothes): opens on first play, "Change your look" on the title screen
 - [x] Autosave and load: this browser on its own, or the website's account/device save when framed (docs/SAVES.md)
 - [ ] Save-code export/import
 

@@ -7,7 +7,6 @@ import {
   floors,
   isWard,
   levelText,
-  playerAppearance,
   settings,
   studyText,
   toAppearance,
@@ -30,7 +29,7 @@ import { enteredFloor } from '../systems/saves';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
 import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
-import { floorProgress, progress, type FloorProgress } from '../systems/progress';
+import { floorProgress, playerLook, progress, type FloorProgress } from '../systems/progress';
 import { ShiftState } from '../systems/ShiftState';
 import { runStudySession } from '../systems/study';
 import type { StudyMenuSceneData } from './StudyMenuScene';
@@ -180,7 +179,7 @@ export class FloorScene extends Phaser.Scene {
       spawns.find((s) => s.type === 'player' && s.name === 'start') ??
       spawns.find((s) => s.type === 'player');
     if (!playerSpawn) throw new Error(`Map ${this.floor.map} has no player spawn`);
-    this.player = new Player(this, playerAppearance, playerSpawn.tileX, playerSpawn.tileY, asFacing(playerSpawn.props.facing, 'up'));
+    this.player = new Player(this, playerLook(), playerSpawn.tileX, playerSpawn.tileY, asFacing(playerSpawn.props.facing, 'up'));
     this.lastTile = `${this.player.tileX},${this.player.tileY}`;
 
     if (this.ward) {

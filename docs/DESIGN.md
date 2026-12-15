@@ -188,6 +188,13 @@ CES per patient, shift CES and grade.
 Customizable **skin tone, hair (style + color) and clothes**. Built from layered sprites so options
 combine freely.
 
+- The **character creator** opens the first time someone plays (before the first floor), and again from
+  "Change your look" on the title screen. It has a large turning preview, rows of choices and a Random button.
+- Choices: `content/characters/creator.json` (colors and names; hair styles short/long/bun/buzz; coats
+  short/long/none). Texts: `content/dialogue/ui.json` → `creator`. A new player starts from
+  `content/characters/player-default.json`.
+- The chosen look is saved with progress (`progress.appearance`).
+
 ## 8. Progression and collection
 
 - **Disease Index**: an entry unlocks the first time the player correctly diagnoses a disease. It shows

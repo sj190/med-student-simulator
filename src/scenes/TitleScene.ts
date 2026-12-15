@@ -80,15 +80,30 @@ export class TitleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, stopListening);
     signIn.on('pointerdown', () => saves.signIn());
 
+    // "Change your look" (once a look has been chosen; a new player gets the creator on starting)
+    const changeLook = this.add
+      .text(cx, height * 0.76 + 18, `[ ${ui.creator.titleLink} ]`, {
+        fontFamily: 'monospace',
+        fontSize: '11px',
+        color: '#8fd3c8',
+      })
+      .setOrigin(0.5)
+      .setVisible(false);
+
     let started = false;
-    const start = () => {
+    const go = (scene: string, data: object) => {
       if (started) return;
       started = true;
       this.cameras.main.fadeOut(300, 0, 0, 0);
-      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-        this.scene.start('Floor', { floorId: progress.currentFloor ?? settings.startFloor });
-      });
+      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(scene, data));
     };
+    const start = () => {
+      const floorId = progress.currentFloor ?? settings.startFloor;
+      // a new player (no look chosen yet) makes their character first
+      if (progress.appearance) go('Floor', { floorId });
+      else go('Creator', { mode: 'first', floorId });
+    };
+    changeLook.on('pointerdown', () => go('Creator', { mode: 'change' }));
 
     // Wait for the saved progress before letting the player in.
     void saves.ready.then(() => {
@@ -96,9 +111,10 @@ export class TitleScene extends Phaser.Scene {
       prompt.setText('Press SPACE or click to start');
       this.tweens.add({ targets: prompt, alpha: 0.2, duration: 600, yoyo: true, repeat: -1 });
       showStatus(saves.status);
+      if (progress.appearance) changeLook.setVisible(true).setInteractive({ useHandCursor: true });
       this.input.keyboard?.on('keydown-SPACE', start);
       this.input.on('pointerdown', (_p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
-        if (!over.includes(signIn)) start();
+        if (!over.includes(signIn) && !over.includes(changeLook)) start();
       });
     });
   }

@@ -6,6 +6,9 @@
 - The last attending question's button says "Review answers" (`encounter.json` → `presentFinish`).
 - Maps and tiles load with `?v=<build stamp>` (`__BUILD__` in vite.config.ts). Players no longer get
   old cached maps (or new maps with old tiles) right after an update.
+- **Character creator** (`CreatorScene`, DESIGN §7): opens on first play (no `progress.appearance` yet) and
+  from "Change your look" on the title screen. Choices are in `content/characters/creator.json`, checked by validate.ts.
+  The look is saved with progress. Older saves have no look, so returning players get the creator once.
 - **Feedback form** (docs/FEEDBACK.md): speech-bubble button → type, message, optional email, and
   where the player is (floor, case, question, commit `__COMMIT__`). It posts to a Google Form.
   Connected to the designer's Google Form (responses go to their Google Sheet); a test report was accepted.

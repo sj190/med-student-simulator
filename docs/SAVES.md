@@ -9,6 +9,7 @@ The game saves the player's progress by itself. Nothing needs to be pressed.
 - Study Space sessions: results and the last menu choices. A session left halfway ends there, and the
   cases that were finished count.
 - The floor the player was on. The game reopens there.
+- The student's look from the character creator. With no saved look, the creator opens before play starts.
 
 Code: `src/systems/progress.ts` (what is in a save) and `src/systems/saves.ts` (where it goes).
 Settings: `content/settings.json` → `saves`. Messages: `content/dialogue/ui.json` → `saves`.

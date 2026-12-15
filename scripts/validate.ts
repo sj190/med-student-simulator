@@ -300,6 +300,26 @@ for (const file of jsonFiles(floorDir)) {
   report('content/study', errors, warnings);
 }
 
+// ---------------- character creator (content/characters/creator.json)
+{
+  const file = path.join(contentDir, 'characters', 'creator.json');
+  const c = readJson(file);
+  const errors: string[] = [];
+  const hex = /^#[0-9a-fA-F]{6}$/;
+  for (const key of ['skin', 'hairColors', 'shirts', 'pants', 'shoes']) {
+    const list = c[key];
+    if (!Array.isArray(list) || !list.length) errors.push(`"${key}" needs at least one choice`);
+    else for (const o of list) if (!o?.name || !hex.test(o?.color ?? '')) errors.push(`"${key}": each choice needs a "name" and a "color" like "#4a7fb0" (${JSON.stringify(o)})`);
+  }
+  const ids: Record<string, string[]> = { hairStyles: ['short', 'long', 'bun', 'buzz'], coats: ['short', 'long', 'none'] };
+  for (const [key, ok] of Object.entries(ids)) {
+    const list = c[key];
+    if (!Array.isArray(list) || !list.length) errors.push(`"${key}" needs at least one choice`);
+    else for (const o of list) if (!o?.name || !ok.includes(o?.id)) errors.push(`"${key}": "${o?.id}" is not one of ${ok.join(', ')} (or has no "name")`);
+  }
+  report(rel(file), errors, []);
+}
+
 // ---------------- feedback form (content/settings.json → feedback.formLink, docs/FEEDBACK.md)
 {
   const link: string = readJson(path.join(contentDir, 'settings.json')).feedback?.formLink ?? '';

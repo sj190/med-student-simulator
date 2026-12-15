@@ -6,6 +6,7 @@ import { HudScene } from './scenes/HudScene';
 import { EncounterScene } from './scenes/EncounterScene';
 import { ElevatorScene } from './scenes/ElevatorScene';
 import { StudyMenuScene } from './scenes/StudyMenuScene';
+import { CreatorScene } from './scenes/CreatorScene';
 import { installAudio } from './systems/Audio';
 import { AudioControls } from './ui/AudioControls';
 import { saves } from './systems/saves';
@@ -31,7 +32,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene, ElevatorScene, StudyMenuScene],
+  scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene, ElevatorScene, StudyMenuScene, CreatorScene],
 });
 
 // Music and sound effects (content/audio/), with the speaker button in the top-right corner.

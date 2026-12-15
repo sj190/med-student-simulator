@@ -4,6 +4,7 @@
 import settingsJson from '../../content/settings.json';
 import uiJson from '../../content/dialogue/ui.json';
 import playerDefaultJson from '../../content/characters/player-default.json';
+import creatorJson from '../../content/characters/creator.json';
 import encounterTextJson from '../../content/dialogue/encounter.json';
 import summaryTextJson from '../../content/dialogue/summary.json';
 import elevatorTextJson from '../../content/dialogue/elevator.json';
@@ -275,6 +276,22 @@ export function toAppearance(p: PartialAppearance | undefined, base: Appearance 
 }
 
 export const playerAppearance: Appearance = toAppearance(playerDefaultJson as PartialAppearance);
+
+/** A color choice in the character creator. */
+export interface ColorChoice {
+  name: string;
+  color: string;
+}
+/** The character creator's choices (content/characters/creator.json); styles the art can't draw are dropped. */
+export const creatorChoices = {
+  skin: creatorJson.skin as ColorChoice[],
+  hairStyles: creatorJson.hairStyles.filter((s) => HAIR_STYLES.includes(s.id as HairStyle)) as { id: HairStyle; name: string }[],
+  hairColors: creatorJson.hairColors as ColorChoice[],
+  shirts: creatorJson.shirts as ColorChoice[],
+  pants: creatorJson.pants as ColorChoice[],
+  shoes: creatorJson.shoes as ColorChoice[],
+  coats: creatorJson.coats.filter((c) => COAT_STYLES.includes(c.id as CoatStyle)) as { id: CoatStyle; name: string }[],
+};
 
 /** Replaces {key} placeholders in a line of dialogue. */
 export function fill(text: string, values: Record<string, string | number>): string {
