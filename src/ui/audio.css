@@ -14,27 +14,42 @@
 
 .audio-btn {
   position: absolute;
-  left: 1255px;
-  top: 1px;
-  width: 23px;
-  height: 23px;
+  left: 1238px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
   pointer-events: auto;
   color: #f4f1de !important;
-  background: rgba(16, 20, 31, 0.6) !important;
-  border-radius: 4px;
-  opacity: 0.55;
+  background: rgba(16, 20, 31, 0.85) !important;
+  border: 2px solid rgba(244, 241, 222, 0.55) !important;
+  border-radius: 6px;
+  box-sizing: border-box;
+  opacity: 0.9;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.audio-btn:hover { opacity: 1; }
-.audio-btn.muted { color: #e76f6f !important; opacity: 0.85; }
-.audio-btn svg { width: 17px; height: 17px; }
+.audio-btn:hover { opacity: 1; border-color: #e9c46a !important; }
+.audio-btn.muted { color: #e76f6f !important; }
+.audio-btn svg { width: 24px; height: 24px; }
+
+/* While a full screen is open (case, elevator, study menu, summary), the buttons shrink to fit the
+   24px margin those screens leave free at the top. */
+body:has(.encounter-overlay, .elevator-overlay, .study-overlay, .summary-overlay) .audio-btn {
+  left: 1255px;
+  top: 1px;
+  width: 23px;
+  height: 23px;
+  border-width: 1px !important;
+  border-radius: 4px;
+}
+body:has(.encounter-overlay, .elevator-overlay, .study-overlay, .summary-overlay) .audio-btn svg { width: 17px; height: 17px; }
+body:has(.encounter-overlay, .elevator-overlay, .study-overlay, .summary-overlay) .audio-panel { top: 28px; }
 
 .audio-panel {
   position: absolute;
   right: 4px;
-  top: 28px;
+  top: 46px;
   width: 340px;
   padding: 10px 14px 10px;
   display: none;

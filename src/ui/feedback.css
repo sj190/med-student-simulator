@@ -12,25 +12,37 @@
 
 .feedback-btn {
   position: absolute;
-  left: 1229px;
-  top: 1px;
-  width: 23px;
-  height: 23px;
+  left: 1196px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 0;
   cursor: pointer;
   pointer-events: auto;
   color: #f4f1de;
-  background: rgba(16, 20, 31, 0.6);
-  border-radius: 4px;
-  opacity: 0.55;
+  background: rgba(16, 20, 31, 0.85);
+  border: 2px solid rgba(244, 241, 222, 0.55);
+  border-radius: 6px;
+  box-sizing: border-box;
+  opacity: 0.9;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .feedback-btn:hover,
-.feedback-btn.active { opacity: 1; }
-.feedback-btn svg { width: 16px; height: 16px; }
+.feedback-btn.active { opacity: 1; border-color: #e9c46a; }
+.feedback-btn svg { width: 22px; height: 22px; }
+
+/* smaller while a full screen is open (see the same rule in audio.css) */
+body:has(.encounter-overlay, .elevator-overlay, .study-overlay, .summary-overlay) .feedback-btn {
+  left: 1228px;
+  top: 1px;
+  width: 23px;
+  height: 23px;
+  border-width: 1px;
+  border-radius: 4px;
+}
+body:has(.encounter-overlay, .elevator-overlay, .study-overlay, .summary-overlay) .feedback-btn svg { width: 16px; height: 16px; }
 
 .feedback-modal {
   position: absolute;
