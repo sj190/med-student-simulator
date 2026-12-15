@@ -58,13 +58,8 @@ function paintTorso(pens: Pens, t: Tones, f: ReadonlySet<string>): void {
   const gravid = f.has('gravid-abdomen');
   // shoulders rounded, a little wider at the hips
   const torso = mask().rows(66, [[70, 113], [67, 116], [65, 118], [64, 119], [63, 120]]).rect(62, 71, 60, 55);
-  if (belly) torso.ellipse(91.5, 108, 34, 17);
   fillPart(c, torso, g, { open: { bottom: true }, shadow: 2 });
-  if (belly) {
-    for (let y = 98; y < 118; y++) c.set(62 + Math.round(Math.abs(y - 108) * 0.3), y, g.hi, 0.7); // light on the curve
-    c.rect(62, 121, 60, 3, g.dark); // shadow under the belly
-    c.rect(90, 107, 4, 2, g.dark); // umbilicus pushing through
-  }
+  if (belly) paintSwollenBelly(c);
   if (gravid) paintGravidBelly(c);
   paintTorsoBulges(p, f);
   // gown pattern: small dots in offset rows, then a few folds
@@ -94,6 +89,17 @@ function paintTorso(pens: Pens, t: Tones, f: ReadonlySet<string>): void {
     pair(c, 67, 67, g.outline);
   }
   paintTorsoFindings(p, t, f);
+}
+
+/** ascites / distended-abdomen: a round, tight belly pushing the gown out between the arms (higher and wider than a pregnancy). */
+function paintSwollenBelly(c: Canvas): void {
+  const g = ramp(GOWN);
+  const dome = mask().ellipse(92, 107, 27, 17).clipRows(0, 124);
+  fillPart(c, dome, g, { shadow: 3, open: { bottom: true } });
+  c.rect(74, 96, 9, 5, g.hi, 0.5); // light on the upper left of the dome
+  c.rect(71, 100, 5, 6, g.hi, 0.35);
+  c.rect(90, 109, 4, 2, g.dark); // umbilicus pushed flat
+  c.rect(66, 121, 52, 2, g.outline, 0.6); // shadow under the belly
 }
 
 /** gravid-abdomen: a large, round, low pregnant belly under the gown (bigger and lower than ascites). */

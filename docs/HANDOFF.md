@@ -1,8 +1,21 @@
 # Handoff
 
-## Latest (2026-12-15): graphics revamp, stage 3 on branch `art-revamp`
-- **Stages 1 and 2 approved and merged to main** (live).
-- **Stage 3 (not merged, waits for the designer's approval):** every floor's own tiles redrawn at 32px
+## Latest (2026-12-15): graphics revamp, stage 4 on branch `art-revamp`
+- **Stages 1-3 approved and merged to main** (live).
+- **Stage 4 (in progress, not merged, waits for the designer's approval):** case-screen patient and title screen.
+  - The case-screen patient art moved from one big file (`src/art/patientBodyArt.ts`) into
+    `src/art/patient/`: one file per body region for the plain body (`body-*.ts`, `room.ts`) and one per
+    region for the findings (`findings/*.ts`). `index.ts` explains the layers and drawing order.
+  - The picture is now 184 x 204 at full detail (2x). The room, bed and plain patient are redrawn with the
+    character toolkit (`src/art/character/paint.ts`), with every hair style, headwear, glasses, facial
+    hair, freckles and eye colour from the creator.
+  - Findings are being redrawn at full detail region by region; any still on the old half-size grid draw
+    through the `legacy` painter in `common.ts` and look chunkier.
+  - Title screen: shows the campus behind the title, slowly panning, with the player's student at the
+    hospital doors.
+
+## Stage 3 (2026-12-15, merged): every floor's own tiles
+- Every floor's own tiles redrawn at 32px
   (lobby 56, campus 67, study 13, IM 9, surgery 63, OB/GYN 39, psych 66, neuro 38 plus two wall
   pictures, peds 52 plus the aquarium, FM 48). Shared outdoor tiles (`scripts/lib/outdoor-art.mjs`)
   and the aquarium (`aquariumSceneHD`) redrawn too; `pictureArtHD` paints multi-tile pictures at
@@ -13,7 +26,6 @@
     inside the wall instead of covering it.
   - Known, older: on the surgery (green) and OB (rose) walls, shared wall pieces like the gas panel
     and the lower window have no coloured band, so the band has small gaps.
-- Next: stage 4, case-screen portraits and findings (`src/art/patientBodyArt.ts`), title screen.
 
 ## Stage 2 (2026-12-15, merged)
 - **Shared hospital tiles:** all 47 remaining shared hospital tiles redrawn at
@@ -140,7 +152,7 @@ attending-name fix. Committed, **not pushed**.
 - All cases are still `"status": "draft"` until the designer spot-checks them. In
   `docs/CASE-PLAN.md` every case is `reviewed`, except one spare row (`peds-pku-01`, planned, not
   needed: Peds is already at 40).
-- Many new findings were drawn in `src/art/patientBodyArt.ts` and listed in
+- Many new findings were drawn in the case-screen patient art (now `src/art/patient/`) and listed in
   `content/catalog/findings.json`. Each was checked in the game.
 - Labs and tests were added to the catalogs as cases needed them.
 - Presentation intros now name the floor's own attending. Before, 89 intros named Dr. Hale (the IM

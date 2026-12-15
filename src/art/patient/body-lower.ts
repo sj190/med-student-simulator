@@ -14,7 +14,7 @@ import { paintBareFoot, paintFootFindings, paintLapFindings, paintLegFindings } 
 // Hook points into findings/lower.ts, in drawing order:
 //   paintLapFindings   after the lap
 //   paintLegFindings   after the lap and shins, before the socks
-//   paintBareFoot      instead of a sock (returns true if it drew a bare foot)
+//   paintBareFoot      instead of a sock (returns true if it drew the foot itself: bare, cast, splint, turned out)
 //   paintFootFindings  after the socks
 // The hooks get `legs` on the half-size grid (x, w); on the full-size canvas a shin is x*2 .. (x+w)*2.
 

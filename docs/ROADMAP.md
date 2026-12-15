@@ -68,7 +68,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Stage 2: the rest of the shared hospital tiles (scripts/art/hospital-hd-more.mjs)
 - [x] Gate 2: designer approved stage 2 (merged to main)
 - [x] Stage 3: each floor's own tiles (scripts/floors/*.mjs), about 470 tiles
-- [ ] Gate 3: designer approves stage 3
+- [x] Gate 3: designer approved stage 3 (merged to main)
 - [ ] Stage 4: case-screen patient portraits and findings, title screen
 
 ## M7 — Case pools (content, in batches)

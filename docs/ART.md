@@ -10,6 +10,7 @@ explains the style and where each kind of art lives, so new art matches the old.
 | Map tile | 32 x 32 px | `scripts/art/*.mjs`, `scripts/make-tilesets.mjs`, `scripts/floors/*.mjs` |
 | Character frame | 32 x 48 px (one tile wide, 1.5 tall) | `src/art/character/` |
 | Patient in bed | 32 x 64 px (over the two bed tiles) | `src/art/character/inBed.ts` |
+| Case-screen patient | 184 x 204 px, shown at full size | `src/art/patient/` |
 | Game screen | 640 x 360 px, about 20 x 11 tiles (enlarged to fit the window) | `src/systems/view.ts` |
 
 Every pixel is drawn twice as fine as the game's first art (16 px tiles). The other screens (title,
@@ -127,8 +128,33 @@ The drawing code is in `src/art/character/`:
 2. Add a drawing for it to `STYLES` in `hair.ts`, for the views `down`, `up` and `side`.
 3. Add it to `hairStyles` in `content/characters/creator.json`, with the name players see.
 4. Add the id to the `hair` → `style` list in `content/schema/case.schema.json`.
+5. Draw it on the case-screen patient too: `paintBackHair` and `paintFrontHair` in
+   `src/art/patient/body-head.ts`.
 
 Outfits and head coverings work the same way.
 
 **To check every look:** draw a contact sheet with many random looks in every direction, and look for
 pieces that overlap wrongly or fall outside the frame.
+
+## Case-screen patient
+
+On the case screen the patient sits on the edge of a hospital bed in a gown and grip socks. The picture
+is 184 x 204 px and is built from the same Appearance as the map sprite. It lives in `src/art/patient/`:
+
+- `index.ts`: the five layers (room, bedside equipment, legs, upper body, hands). The upper body rises
+  and falls with breathing and the hands shake when "tremor" is visible, so these are separate layers.
+- `room.ts` and `body-*.ts`: the room, bed and plain patient. Every hair style, head covering, glasses,
+  facial hair, freckles and eye colour is drawn here (`body-head.ts`).
+- `findings/*.ts`: the visible findings (`content/catalog/findings.json`), one file per body region. The
+  base files call them at fixed points, listed at the top of each base file, so the drawing order is
+  always the same.
+- `draw.ts`: where each body part sits (head, eyes, mouth, neck, arms, hands, legs) and small drawing
+  helpers. The patient faces the viewer, so the patient's **left** is on the viewer's **right**.
+
+It uses the same toolkit as the characters (`src/art/character/paint.ts`: shapes filled with
+`fillPart`). A finding that changes the body's outline (swollen legs, a pregnant belly, a limp arm, a
+bowed head) is drawn in the base files; everything else is an overlay in `findings/`.
+
+**To add a finding:** add it to `content/catalog/findings.json` with a label and a "look" description, then
+draw it in the region file it belongs to. Check it on light and dark skin, with the "unwell" mood, and
+next to findings that share its spot.
