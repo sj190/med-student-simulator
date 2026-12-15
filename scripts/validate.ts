@@ -17,6 +17,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { checkCase, type Catalogs } from '../src/content/caseChecks.ts';
 import type { CaseFile } from '../src/content/catalogs.ts';
 import { checkFloorMap } from './lib/map-check.mjs';
+import { COAT_STYLES, FACIAL_HAIR_STYLES, GLASSES_STYLES, HAIR_STYLES, HEADWEAR_STYLES, OUTFIT_STYLES } from '../src/content/styles.ts';
 
 const root = path.join(import.meta.dirname, '..');
 const contentDir = path.join(root, 'content');
@@ -306,12 +307,19 @@ for (const file of jsonFiles(floorDir)) {
   const c = readJson(file);
   const errors: string[] = [];
   const hex = /^#[0-9a-fA-F]{6}$/;
-  for (const key of ['skin', 'hairColors', 'shirts', 'pants', 'shoes']) {
+  for (const key of ['skin', 'eyeColors', 'hairColors', 'headwearColors', 'shirts', 'pants', 'shoes']) {
     const list = c[key];
     if (!Array.isArray(list) || !list.length) errors.push(`"${key}" needs at least one choice`);
     else for (const o of list) if (!o?.name || !hex.test(o?.color ?? '')) errors.push(`"${key}": each choice needs a "name" and a "color" like "#4a7fb0" (${JSON.stringify(o)})`);
   }
-  const ids: Record<string, string[]> = { hairStyles: ['short', 'long', 'bun', 'buzz'], coats: ['short', 'long', 'none'] };
+  const ids: Record<string, readonly string[]> = {
+    hairStyles: HAIR_STYLES,
+    headwear: HEADWEAR_STYLES,
+    facialHair: FACIAL_HAIR_STYLES,
+    glasses: GLASSES_STYLES,
+    outfits: OUTFIT_STYLES,
+    coats: COAT_STYLES,
+  };
   for (const [key, ok] of Object.entries(ids)) {
     const list = c[key];
     if (!Array.isArray(list) || !list.length) errors.push(`"${key}" needs at least one choice`);

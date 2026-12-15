@@ -3,13 +3,16 @@
 // Output: public/assets/tiles/hospital-structure.png  (floors, walls, doors, elevator, light/shadow overlays)
 //         public/assets/tiles/hospital-props.png      (furniture and equipment, transparent background)
 //
-// Original placeholder pixel art in a 16px top-down style, seen slightly from the front ("3/4 view"):
+// Tiles are 48px. Redrawn tiles live in scripts/art/hospital-hd.mjs; the rest are the older 16px drawings
+// below, enlarged 3x, until they are redrawn too (docs/ART.md).
+// Original pixel art in a top-down style, seen slightly from the front ("3/4 view"):
 // walls have a dark top ("cap") and a lit front ("face"); light comes from the top-left, so objects
 // cast soft shadows down and to the right. The tile order comes from scripts/tile-catalog.mjs.
 // Each floor's own special tiles live in its own sheet (scripts/floors/<floor>.mjs), not here.
 // When the designer's art is ready (M6), drawn PNGs with the same tile order replace these.
 
 import { SHEETS } from './tile-catalog.mjs';
+import { propsHD, structureHD } from './art/hospital-hd.mjs';
 import {
   C, cartBody, chairBack, deskTop, faceLower, faceUpper, hallBase, plate, rand, shelf, supplyRack, writeSheet,
 } from './lib/pixels.mjs';
@@ -569,5 +572,6 @@ function couch(d, left) {
 }
 
 // ---------------------------------------------------------------------------------------------
-const art = { 'hospital-structure': structure, 'hospital-props': props };
+// Full-resolution drawings (scripts/art/hospital-hd.mjs) replace the old 16px ones with the same name.
+const art = { 'hospital-structure': { ...structure, ...structureHD }, 'hospital-props': { ...props, ...propsHD } };
 for (const { name, tiles } of SHEETS) writeSheet(name, tiles, art[name]);

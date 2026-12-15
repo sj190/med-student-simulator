@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { toAppearance, type AttendingInfo, type PatientInfo } from '../content';
 import type { CaseFile } from '../content/catalogs';
 import { BODY_H, BODY_W, buildPatientBody, HIP_Y, LAYER_NAMES, type LayerName } from '../art/patientBodyArt';
-import { buildCharacterTexture, CHAR_H, CHAR_W } from '../art/characterArt';
+import { buildCharacterTexture, CHAR_H, CHAR_W } from '../art/character';
 import { breathingFor, patientAt } from '../systems/caseEngine';
 import type { EncounterState } from '../systems/EncounterState';
 import type { Track } from '../systems/scoring';
@@ -10,6 +10,7 @@ import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
 import { openEncounter } from '../systems/feedback';
 import { EncounterView } from '../ui/encounter/EncounterView';
+import { UI_ZOOM, useLogicalView, VIEW } from '../systems/view';
 
 /**
  * Study sessions: what the "case complete" screen offers instead of "Back to the floor". Picking a button
@@ -66,6 +67,7 @@ export class EncounterScene extends Phaser.Scene {
   }
 
   create(data: EncounterSceneData): void {
+    useLogicalView(this);
     this.data_ = data;
     this.closing = false;
     this.drawn = '';
@@ -126,7 +128,7 @@ export class EncounterScene extends Phaser.Scene {
 
   /** Dark background, chart-paper grid, frame for the patient. */
   private buildBackdrop(): Phaser.GameObjects.Container {
-    const { width, height } = this.scale;
+    const { width, height } = VIEW;
     const items: Phaser.GameObjects.GameObject[] = [];
     items.push(this.add.rectangle(0, 0, width, height, 0x10141f).setOrigin(0));
     const grid = this.add.graphics();
@@ -165,7 +167,8 @@ export class EncounterScene extends Phaser.Scene {
     wall.fillStyle(0x4a7fb0, 1).fillRect(FRAME.x + 30, FRAME.y + 32, 50, 3);
     wall.fillStyle(0x1f6f6b, 1).fillRect(FRAME.x + 30, FRAME.y + 42, 70, 3);
     wall.fillStyle(0xd94b4b, 1).fillRect(FRAME.x + 30, FRAME.y + 52, 36, 3);
-    const scale = Math.floor(Math.min((FRAME.w - 40) / CHAR_W, (FRAME.h - 30) / CHAR_H));
+    // largest size that is still a whole number of screen pixels per art pixel
+    const scale = Math.floor(Math.min((FRAME.w - 40) / CHAR_W, (FRAME.h - 30) / CHAR_H) * UI_ZOOM) / UI_ZOOM;
     const figure = this.add
       .sprite(FRAME.x + FRAME.w / 2, FRAME.y + FRAME.h - 10, key, 'down-0')
       .setOrigin(0.5, 1)

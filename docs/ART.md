@@ -1,0 +1,124 @@
+# Art guide (3x pixel art)
+
+All art in the game is original pixel art **drawn in code**: there are no image files to paint. This page
+explains the style and where each kind of art lives, so new art matches the old.
+
+## Sizes
+
+| Thing | Size | Where |
+| --- | --- | --- |
+| Map tile | 48 x 48 px | `scripts/art/*.mjs`, `scripts/make-tilesets.mjs`, `scripts/floors/*.mjs` |
+| Character frame | 48 x 72 px (one tile wide, 1.5 tall) | `src/art/character/` |
+| Patient in bed | 48 x 96 px (over the two bed tiles) | `src/art/character/inBed.ts` |
+| Game screen | 960 x 540 px, about 20 x 11 tiles | `src/systems/view.ts` |
+
+Older screens (title, encounter, summary, elevator, study menu, the dialogue box) are still laid out at
+640 x 360 and enlarged 1.5x by `useLogicalView()` in `src/systems/view.ts`. Each can move to a native
+960 x 540 layout later.
+
+## Style rules
+
+- **Light comes from the top-left.** Top and left edges are lit, bottom and right edges are shaded.
+  Objects on the floor cast a soft shadow down and to the right.
+- **Outlines are a dark shade of the object's own colour**, never pure black. Shadows lean slightly
+  blue and highlights lean slightly warm.
+- **Top-down "3/4 view".** Walls show a dark top (the "cap") and a lit front (the "face"). Furniture
+  shows its top and its front.
+- **Texture large areas**: a few scattered pixels (`speckle`) keep floors and walls from looking flat.
+- **Everything is original.** No characters, names or assets from existing games.
+
+## Map tiles
+
+Each tile has a name in `scripts/tile-catalog.mjs`. The order of the lists there is the tile number in
+the maps, so **only add tiles at the end**.
+
+A tile drawing is a function that receives a painter `d`:
+
+```js
+'my-tile': hd((d) => {
+  d.r(0, 0, 48, 48, '#d3dbe2');        // rectangle: x, y, width, height, colour (optional alpha)
+  d.p(10, 12, '#ffffff');              // one pixel
+  d.ellipse(24, 24, 8, 6, '#3f8f4f');  // ellipse: centre x, y, radius x, y
+})
+```
+
+- `hd(...)` marks a full-resolution drawing (coordinates 0..47).
+- A drawing **without** `hd` uses the old 16 x 16 grid; each of its pixels becomes 3 x 3. That is how
+  tiles that are not redrawn yet keep working.
+- Helpers in `scripts/lib/hd.mjs`:
+  - `panel` draws a shaded box with an outline.
+  - `softShadow` draws a floor shadow.
+  - `speckle` adds texture.
+  - `vgrad` draws a gradient.
+  - `ball` draws a shaded round knob.
+  - `line` draws a line.
+  - `clip` limits drawing to a rectangle, e.g. a picture inside its frame.
+  - `tone` and `mix` make colour shades.
+- **Shared hospital tiles** are redrawn in `scripts/art/hospital-hd.mjs`. A drawing there replaces the
+  old one with the same name in `scripts/make-tilesets.mjs`.
+- **Each floor's own tiles** live in `scripts/floors/<floor>.mjs`.
+- After a change, run `npm run maps`. To view a whole floor as one picture, run
+  `node scripts/render-map.mjs <floor> out.png 1 --clean`.
+
+Layout rules the maps depend on:
+
+- **Walls** are two tiles tall: `face-upper` above `face-lower`. The baseboard is rows 33–47 of
+  `face-lower`.
+- **Doors**: the posts are columns 0–5 and 42–47, and the top beam is rows 0–8. `door-header` and
+  `door-lintel` are drawn over the player.
+- **Beds**: `bed-head` sits above `bed-foot`. The pillow is rows 10–24 of `bed-head`, which is where the
+  game draws a patient's head.
+
+## Characters
+
+A character is described by an **Appearance**:
+
+- skin tone and eye colour
+- hair style and hair colour
+- head covering and its colour
+- facial hair, glasses and freckles
+- outfit, with a top colour, a bottom colour and shoes
+- white coat, stethoscope and ID badge
+
+Players pick these in the character creator, and case files can set them under `appearance`. The ids
+allowed are listed in `src/content/styles.ts`, and `npm run validate` checks them.
+
+The drawing code is in `src/art/character/`:
+
+- `frame.ts`: the frame size and where the head sits.
+- `paint.ts`: the toolkit. A part is built as a **shape** (`Mask`: rectangles, ellipses, rows), then
+  filled with `fillPart`. That adds the outline and the light/shadow bands automatically, from a
+  five-tone `ramp` of the chosen colour.
+- `figure.ts`: body, outfits, white coat, stethoscope, badge, face, facial hair, glasses. Also the
+  drawing order (back to front):
+  1. back hair
+  2. legs and shoes
+  3. neck
+  4. top
+  5. coat
+  6. arms
+  7. accessories
+  8. head and face
+  9. facial hair
+  10. glasses
+  11. front hair
+  12. head covering
+- `hair.ts`: the 14 hair styles and 4 head coverings. Each style is a `back` shape (behind the head)
+  and a `front` shape (over it), plus a `texture` (strands, curls, braid crossings). Each is drawn for
+  three views: facing the camera, facing away, and facing left. Right-facing frames are mirror images.
+- `inBed.ts`: the patient lying in bed. It reuses the standing head, so a patient looks the same in bed
+  and on the case screen.
+- `index.ts`: turns the drawings into game sprites. Frames are named `down-0`, `left-2` and so on;
+  steps 1 and 2 are the walking poses.
+
+**To add a hair style:**
+
+1. Add its id to `HAIR_STYLES` in `src/content/styles.ts`.
+2. Add a drawing for it to `STYLES` in `hair.ts`, for the views `down`, `up` and `side`.
+3. Add it to `hairStyles` in `content/characters/creator.json`, with the name players see.
+4. Add the id to the `hair` → `style` list in `content/schema/case.schema.json`.
+
+Outfits and head coverings work the same way.
+
+**To check every look:** draw a contact sheet with many random looks in every direction, and look for
+pieces that overlap wrongly or fall outside the frame.

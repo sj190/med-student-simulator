@@ -19,7 +19,7 @@ import {
   type WardFloor,
   type WorldText,
 } from '../content';
-import { buildAlertTexture, buildPatientInBedTexture } from '../art/characterArt';
+import { buildAlertTexture, buildPatientInBedTexture } from '../art/character';
 import { Character } from '../entities/Character';
 import { Player } from '../entities/Player';
 import { Walker, routeFrom } from '../entities/Walker';
@@ -28,7 +28,8 @@ import { Controls, OPPOSITE, STEP } from '../systems/Controls';
 import { enteredFloor } from '../systems/saves';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
 import { runOverScene, startEncounter } from '../systems/encounter';
-import { GridMap, TILE, type SpawnObject } from '../systems/GridMap';
+import { GridMap, PX, TILE, type SpawnObject } from '../systems/GridMap';
+import { UI_ZOOM } from '../systems/view';
 import { floorProgress, playerLook, progress, type FloorProgress } from '../systems/progress';
 import { ShiftState } from '../systems/ShiftState';
 import { runStudySession } from '../systems/study';
@@ -284,8 +285,8 @@ export class FloorScene extends Phaser.Scene {
    * edge stay visible above the box. The limit slides (instead of jumping) when the box opens/closes.
    */
   private fitCamera(delta: number): void {
-    const target = this.hud?.dialogue?.isOpen ? Math.ceil(DIALOGUE_SCREEN_HEIGHT / settings.cameraZoom) : 0;
-    const step = delta * 0.25; // world px per ms
+    const target = this.hud?.dialogue?.isOpen ? Math.ceil((DIALOGUE_SCREEN_HEIGHT * UI_ZOOM) / settings.cameraZoom) : 0;
+    const step = delta * 0.25 * PX; // world px per ms
     const before = this.extraBelow;
     this.extraBelow =
       target > before ? Math.min(target, before + step) : Math.max(target, before - step);
@@ -301,7 +302,7 @@ export class FloorScene extends Phaser.Scene {
 
   private makeAlert(x: number, y: number): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, 'alert').setOrigin(0.5, 1).setDepth(9000).setVisible(false);
-    this.tweens.add({ targets: img, y: y - 2, duration: 400, yoyo: true, repeat: -1 });
+    this.tweens.add({ targets: img, y: y - 2 * PX, duration: 400, yoyo: true, repeat: -1 });
     return img;
   }
 
@@ -415,7 +416,7 @@ export class FloorScene extends Phaser.Scene {
     this.interactables.push({
       at: onTiles([{ x: s.tileX, y: s.tileY }]),
       prompt: fill(ui.talkPrompt, { name: info.shortName }),
-      alert: this.makeAlert(npc.sprite.x, npc.sprite.y - 20),
+      alert: this.makeAlert(npc.sprite.x, npc.sprite.y - npc.sprite.displayHeight),
       wantsVisit: () => {
         const shift = this.shift;
         if (shift) return shift.readyToPresent.length > 0;
@@ -568,14 +569,14 @@ export class FloorScene extends Phaser.Scene {
     const level = levelText(this.floor);
     if (!level) return;
     const cx = (s.tileX + s.tileW / 2) * TILE;
-    const y = (s.tileY - 1) * TILE + 1;
+    const y = (s.tileY - 1) * TILE + PX;
     const accent = Phaser.Display.Color.HexStringToColor(this.floor.accent).color;
-    const w = 14;
+    const w = 14 * PX;
     const g = this.add.graphics().setDepth(-50);
-    g.fillStyle(0x10151f, 1).fillRect(cx - w / 2, y, w, 7);
-    g.lineStyle(1, accent, 1).strokeRect(cx - w / 2 + 0.5, y + 0.5, w - 1, 6);
+    g.fillStyle(0x10151f, 1).fillRect(cx - w / 2, y, w, 7 * PX);
+    g.lineStyle(PX, accent, 1).strokeRect(cx - w / 2 + PX / 2, y + PX / 2, w - PX, 6 * PX);
     this.add
-      .text(cx, y + 3.5, level, { fontFamily: 'monospace', fontSize: '6px', color: '#ffcf5a', resolution: 4 })
+      .text(cx, y + 3.5 * PX, level, { fontFamily: 'monospace', fontSize: `${6 * PX}px`, color: '#ffcf5a', resolution: 2 })
       .setOrigin(0.5)
       .setDepth(-49);
   }
@@ -617,7 +618,7 @@ export class FloorScene extends Phaser.Scene {
     const interactable: Interactable = {
       at: onTiles(this.tilesOf(s)),
       prompt: fill(ui.talkPrompt, { name: patient.name }),
-      alert: this.makeAlert(x, y + 2),
+      alert: this.makeAlert(x, y + 2 * PX),
       wantsVisit: () => !!shift && !shift.over && !!patient.caseId && !shift.caseFinished(patient),
       use: async () => {
         const values = { name: patient.name, attending: ward.attending.shortName };

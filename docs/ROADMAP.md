@@ -62,8 +62,12 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Autosave and load: this browser on its own, or the website's account/device save when framed (docs/SAVES.md)
 - [ ] Save-code export/import
 
-## M6 — Art pass
-- [ ] Sprites/tiles based on the designer's sketches
+## M6 — Art pass (3x pixel art, 48px tiles; docs/ART.md; branch `art-revamp`)
+- [x] Stage 1: engine at 48px tiles / 960x540; new characters (14 hair styles, head coverings, face details, outfits, coat, stethoscope, badge) and creator rows; sample room (IM patient room + hallway tiles)
+- [ ] Gate 1: designer approves the style sample
+- [ ] Stage 2: the rest of the shared hospital tiles (scripts/art/hospital-hd.mjs)
+- [ ] Stage 3: each floor's own tiles (scripts/floors/*.mjs)
+- [ ] Stage 4: case-screen patient portraits and findings, title screen, native 960x540 screen layouts
 
 ## M7 — Case pools (content, in batches)
 Batches of ~10 cases per floor: `case-author` drafts from target topics, `case-reviewer` checks,

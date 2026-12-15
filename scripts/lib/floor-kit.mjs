@@ -231,7 +231,7 @@ export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
       });
       const tileset = (firstgid, name, list) => ({
         firstgid, name, image: `../tiles/${name}.png`,
-        imagewidth: 256, imageheight: Math.ceil(list.length / 16) * T,
+        imagewidth: 16 * T, imageheight: Math.ceil(list.length / 16) * T,
         tilewidth: T, tileheight: T, tilecount: Math.ceil(list.length / 16) * 16, columns: 16, margin: 0, spacing: 0,
         tiles: list.flatMap(([, blocks], tid) => (blocks ? [{ id: tid, properties: [{ name: 'collides', type: 'bool', value: true }] }] : [])),
       });

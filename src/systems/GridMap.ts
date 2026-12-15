@@ -1,6 +1,8 @@
 import * as Phaser from 'phaser';
 
-export const TILE = 16;
+export const TILE = 48;
+/** Size of one pixel of the old 16px art in world pixels (old textures are shown at this scale). */
+export const PX = TILE / 16;
 
 /** A rectangle from the map's "Spawns" object layer, converted to tile units. */
 export interface SpawnObject {
@@ -92,9 +94,9 @@ export class GridMap {
       scene.add
         .text((o.x ?? 0) + (o.width ?? 0) / 2, (o.y ?? 0) + (o.height ?? 0) / 2, t.text, {
           fontFamily: 'monospace',
-          fontSize: '8px',
+          fontSize: `${8 * PX}px`,
           color: t.color ?? '#f4f1de',
-          resolution: 4,
+          resolution: 2,
         })
         .setOrigin(0.5)
         .setDepth(10000);

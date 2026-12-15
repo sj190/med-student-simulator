@@ -1,12 +1,13 @@
 import * as Phaser from 'phaser';
-import { creatorChoices, ui, type Appearance, type ColorChoice, type Facing } from '../content';
-import { buildCharacterTexture } from '../art/characterArt';
+import { creatorChoices, ui, type Appearance, type ColorChoice, type Facing, type StyleChoice } from '../content';
+import { buildCharacterTexture } from '../art/character';
 import { playerLook, progress } from '../systems/progress';
 import { saves } from '../systems/saves';
 import { DomOverlay } from '../ui/DomOverlay';
 import { h } from '../ui/dom';
 import '../ui/encounter/encounter.css';
 import '../ui/creator.css';
+import { UI_ZOOM, useLogicalView, VIEW } from '../systems/view';
 
 export interface CreatorSceneData {
   /** 'first' = a new player, then the game starts on this floor; 'change' = from the title screen, back to it. */
@@ -17,7 +18,8 @@ export interface CreatorSceneData {
 const t = ui.creator;
 const TEXTURE = 'char-creator';
 /** The preview: drawn by Phaser inside the left panel (game coordinates; the panel is in creator.css). */
-const PREVIEW = { x: 110, y: 252, scale: 7 };
+/** scale 4 / UI_ZOOM = exactly 4 screen pixels per art pixel */
+const PREVIEW = { x: 110, y: 262, scale: 4 / UI_ZOOM };
 const TURN: Facing[] = ['down', 'left', 'up', 'right'];
 const WALK = [1, 0, 2, 0];
 
@@ -28,62 +30,53 @@ interface Row {
   options: { name: string; color?: string }[];
   get: (a: Appearance) => number;
   set: (a: Appearance, i: number) => void;
+  /** hide the row when it doesn't apply (e.g. hair style under a hijab) */
+  show?: (a: Appearance) => boolean;
+  /** chance that "Random" leaves this on its first option ("none"), so random looks stay plausible */
+  keepFirst?: number;
 }
 
 const colorIndex = (list: ColorChoice[], color: string) => list.findIndex((c) => c.color.toLowerCase() === color.toLowerCase());
 
+function colorRow(key: string, label: string, list: ColorChoice[], read: (a: Appearance) => string, write: (a: Appearance, c: string) => void, more: Partial<Row> = {}): Row {
+  return { key, label, options: list, get: (a) => colorIndex(list, read(a)), set: (a, i) => write(a, list[i].color), ...more };
+}
+function styleRow<T extends string>(key: string, label: string, list: StyleChoice<T>[], read: (a: Appearance) => T, write: (a: Appearance, id: T) => void, more: Partial<Row> = {}): Row {
+  return { key, label, options: list, get: (a) => list.findIndex((s) => s.id === read(a)), set: (a, i) => write(a, list[i].id), ...more };
+}
+function yesNoRow(key: 'freckles' | 'stethoscope' | 'badge', label: string, keepFirst: number): Row {
+  return {
+    key,
+    label,
+    options: [{ name: t.no }, { name: t.yes }],
+    get: (a) => (a[key] ? 1 : 0),
+    set: (a, i) => (a[key] = i === 1),
+    keepFirst,
+  };
+}
+const hairHidden = (a: Appearance) => a.headwear.style === 'hijab' || a.headwear.style === 'turban';
+const c = creatorChoices;
+
 const ALL_ROWS: Row[] = [
-  {
-    key: 'skin',
-    label: t.skin,
-    options: creatorChoices.skin,
-    get: (a) => colorIndex(creatorChoices.skin, a.skin),
-    set: (a, i) => (a.skin = creatorChoices.skin[i].color),
-  },
-  {
-    key: 'hairStyle',
-    label: t.hairStyle,
-    options: creatorChoices.hairStyles,
-    get: (a) => creatorChoices.hairStyles.findIndex((s) => s.id === a.hair.style),
-    set: (a, i) => (a.hair.style = creatorChoices.hairStyles[i].id),
-  },
-  {
-    key: 'hairColor',
-    label: t.hairColor,
-    options: creatorChoices.hairColors,
-    get: (a) => colorIndex(creatorChoices.hairColors, a.hair.color),
-    set: (a, i) => (a.hair.color = creatorChoices.hairColors[i].color),
-  },
-  {
-    key: 'shirt',
-    label: t.shirt,
-    options: creatorChoices.shirts,
-    get: (a) => colorIndex(creatorChoices.shirts, a.shirt),
-    set: (a, i) => (a.shirt = creatorChoices.shirts[i].color),
-  },
-  {
-    key: 'pants',
-    label: t.pants,
-    options: creatorChoices.pants,
-    get: (a) => colorIndex(creatorChoices.pants, a.pants),
-    set: (a, i) => (a.pants = creatorChoices.pants[i].color),
-  },
-  {
-    key: 'shoes',
-    label: t.shoes,
-    options: creatorChoices.shoes,
-    get: (a) => colorIndex(creatorChoices.shoes, a.shoes),
-    set: (a, i) => (a.shoes = creatorChoices.shoes[i].color),
-  },
-  {
-    key: 'coat',
-    label: t.coat,
-    options: creatorChoices.coats,
-    get: (a) => creatorChoices.coats.findIndex((c) => c.id === a.coat),
-    set: (a, i) => (a.coat = creatorChoices.coats[i].id),
-  },
-];
-const ROWS = ALL_ROWS.filter((r) => r.options.length > 0);
+  colorRow('skin', t.skin, c.skin, (a) => a.skin, (a, v) => (a.skin = v)),
+  colorRow('eyes', t.eyes, c.eyeColors, (a) => a.eyes, (a, v) => (a.eyes = v)),
+  styleRow('hairStyle', t.hairStyle, c.hairStyles, (a) => a.hair.style, (a, v) => (a.hair.style = v), { show: (a) => !hairHidden(a) }),
+  colorRow('hairColor', t.hairColor, c.hairColors, (a) => a.hair.color, (a, v) => (a.hair.color = v)),
+  styleRow('headwear', t.headwear, c.headwear, (a) => a.headwear.style, (a, v) => (a.headwear.style = v), { keepFirst: 0.7 }),
+  colorRow('headwearColor', t.headwearColor, c.headwearColors, (a) => a.headwear.color, (a, v) => (a.headwear.color = v), {
+    show: (a) => a.headwear.style !== 'none',
+  }),
+  styleRow('facialHair', t.facialHair, c.facialHair, (a) => a.facialHair, (a, v) => (a.facialHair = v), { keepFirst: 0.6 }),
+  styleRow('glasses', t.glasses, c.glasses, (a) => a.glasses, (a, v) => (a.glasses = v), { keepFirst: 0.6 }),
+  yesNoRow('freckles', t.freckles, 0.75),
+  styleRow('outfit', t.outfit, c.outfits, (a) => a.outfit, (a, v) => (a.outfit = v)),
+  colorRow('shirt', t.shirt, c.shirts, (a) => a.shirt, (a, v) => (a.shirt = v)),
+  colorRow('pants', t.pants, c.pants, (a) => a.pants, (a, v) => (a.pants = v), { show: (a) => a.outfit !== 'dress' }),
+  colorRow('shoes', t.shoes, c.shoes, (a) => a.shoes, (a, v) => (a.shoes = v)),
+  styleRow('coat', t.coat, c.coats, (a) => a.coat, (a, v) => (a.coat = v)),
+  yesNoRow('stethoscope', t.stethoscope, 0.3),
+  yesNoRow('badge', t.badge, 0.3),
+].filter((r) => r.options.length > 0);
 
 /**
  * The character creator: pick skin tone, hair, clothes and coat, with a large turning preview.
@@ -101,24 +94,30 @@ export class CreatorScene extends Phaser.Scene {
   private frame = 0;
   private closing = false;
 
+  /** The rows that apply to the current look. */
+  private get rows(): Row[] {
+    return ALL_ROWS.filter((r) => !r.show || r.show(this.look));
+  }
+
   constructor() {
     super('Creator');
   }
 
   create(data: CreatorSceneData): void {
+    useLogicalView(this);
     this.data_ = data;
     this.closing = false;
     const start = playerLook();
-    this.look = { ...start, hair: { ...start.hair } };
+    this.look = copyLook(start);
 
     // backdrop (the chart-paper grid of the encounter screen) and the preview figure
-    const { width, height } = this.scale;
+    const { width, height } = VIEW;
     this.add.rectangle(0, 0, width, height, 0x10141f).setOrigin(0);
     const grid = this.add.graphics();
     grid.lineStyle(1, 0x1a2234, 1);
     for (let x = 0; x < width; x += 16) grid.lineBetween(x, 0, x, height);
     for (let y = 0; y < height; y += 16) grid.lineBetween(0, y, width, y);
-    this.add.ellipse(PREVIEW.x + 3, PREVIEW.y - 3, 12 * PREVIEW.scale, 4 * PREVIEW.scale, 0x000000, 0.3);
+    this.add.ellipse(PREVIEW.x + 2, PREVIEW.y - 3, 36 * PREVIEW.scale, 12 * PREVIEW.scale, 0x000000, 0.3);
     buildCharacterTexture(this, TEXTURE, this.look);
     this.sprite = this.add.sprite(PREVIEW.x, PREVIEW.y, TEXTURE, 'down-0').setOrigin(0.5, 1).setScale(PREVIEW.scale);
     // walks in place and turns around, so every side of the look can be seen
@@ -162,16 +161,21 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   private choose(row: number, i: number): void {
-    const r = ROWS[row];
+    const r = this.rows[row];
     const n = r.options.length;
     r.set(this.look, ((i % n) + n) % n);
     this.redraw();
     this.render();
-    this.focusRow(row);
+    // the same row may have moved (rows above it can appear or disappear)
+    const now = this.rows.indexOf(r);
+    this.focusRow(now >= 0 ? now : row);
   }
 
   private randomize(): void {
-    for (const r of ROWS) r.set(this.look, Math.floor(Math.random() * r.options.length));
+    for (const r of ALL_ROWS) {
+      const keep = r.keepFirst !== undefined && Math.random() < r.keepFirst;
+      r.set(this.look, keep ? 0 : Math.floor(Math.random() * r.options.length));
+    }
     this.redraw();
     this.render();
   }
@@ -182,7 +186,7 @@ export class CreatorScene extends Phaser.Scene {
     const active = document.activeElement as HTMLElement | null;
     const focusKey = active && root.contains(active) ? active.dataset.key : undefined;
 
-    const rows = ROWS.map((r, row) => {
+    const rows = this.rows.map((r, row) => {
       const current = r.get(this.look);
       const options = r.options.map((o, i) => {
         const on = i === current;
@@ -208,7 +212,7 @@ export class CreatorScene extends Phaser.Scene {
     });
 
     const change = this.data_.mode === 'change';
-    const footRow = ROWS.length;
+    const footRow = this.rows.length;
     const foot = (key: string, cls: string, text: string, onclick: () => void) =>
       h('button', { class: cls, 'data-nav': true, 'data-row': footRow, 'data-key': key, onclick }, text);
 
@@ -240,11 +244,11 @@ export class CreatorScene extends Phaser.Scene {
   private focusRow(row: number): void {
     const root = this.root;
     if (!root) return;
-    if (row >= ROWS.length) {
+    if (row >= this.rows.length) {
       root.querySelector<HTMLElement>('[data-key="done"]')?.focus();
       return;
     }
-    const r = ROWS[row];
+    const r = this.rows[row];
     const i = Math.max(0, r.get(this.look));
     const el = root.querySelector<HTMLElement>(`[data-key="${CSS.escape(`${r.key}:${i}`)}"]`);
     el?.focus();
@@ -259,13 +263,13 @@ export class CreatorScene extends Phaser.Scene {
     else if (e.key === 'Escape' && this.data_.mode === 'change') void this.close(false);
     else if (e.key === 'r' || e.key === 'R') this.randomize();
     else if (e.key === 'ArrowUp') this.focusRow(Math.max(0, (row < 0 ? 1 : row) - 1));
-    else if (e.key === 'ArrowDown') this.focusRow(Math.min(ROWS.length, row + 1));
-    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && row >= 0 && row < ROWS.length) {
-      const r = ROWS[row];
+    else if (e.key === 'ArrowDown') this.focusRow(Math.min(this.rows.length, row + 1));
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && row >= 0 && row < this.rows.length) {
+      const r = this.rows[row];
       this.choose(row, Math.max(0, r.get(this.look)) + (e.key === 'ArrowLeft' ? -1 : 1));
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       // on the bottom buttons: move between them
-      const all = [...(this.root?.querySelectorAll<HTMLElement>(`[data-row="${ROWS.length}"]`) ?? [])];
+      const all = [...(this.root?.querySelectorAll<HTMLElement>(`[data-row="${this.rows.length}"]`) ?? [])];
       const i = active ? all.indexOf(active) : -1;
       all[(i + (e.key === 'ArrowLeft' ? -1 : 1) + all.length) % all.length]?.focus();
     } else return;
@@ -276,7 +280,7 @@ export class CreatorScene extends Phaser.Scene {
     if (this.closing) return;
     this.closing = true;
     if (keep) {
-      progress.appearance = { ...this.look, hair: { ...this.look.hair } };
+      progress.appearance = copyLook(this.look);
       saves.requestSave();
     }
     this.root?.classList.remove('shown');
@@ -285,4 +289,8 @@ export class CreatorScene extends Phaser.Scene {
     if (this.data_.mode === 'first') this.scene.start('Floor', { floorId: this.data_.floorId });
     else this.scene.start('Title');
   }
+}
+
+function copyLook(a: Appearance): Appearance {
+  return { ...a, hair: { ...a.hair }, headwear: { ...a.headwear } };
 }

@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { VIEW } from './view';
 
 const DARK = 0x10141f;
 const EDGE = 0x1f6f6b;
@@ -21,7 +22,7 @@ export class ScreenTransition {
   constructor(private scene: Phaser.Scene) {}
 
   async cover(mode: 'battle' | 'fade'): Promise<void> {
-    const { width, height } = this.scene.scale;
+    const { width, height } = VIEW;
     if (mode === 'fade') {
       this.shade = this.scene.add.rectangle(0, 0, width, height, DARK).setOrigin(0).setDepth(10000).setAlpha(0);
       await tweenPromise(this.scene, { targets: this.shade, alpha: 1, duration: 180 });
@@ -55,7 +56,7 @@ export class ScreenTransition {
   }
 
   async uncover(): Promise<void> {
-    const { width } = this.scene.scale;
+    const { width } = VIEW;
     if (this.shade) {
       await tweenPromise(this.scene, { targets: this.shade, alpha: 0, duration: 200 });
       this.shade.destroy();

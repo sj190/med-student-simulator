@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { settings } from '../content';
 import { dialogueBlip, sfx } from './Audio';
+import { VIEW } from './view';
 
 export interface DialogueLine {
   speaker?: string;
@@ -43,7 +44,7 @@ export class DialogueBox {
   private picked = 0;
 
   constructor(private scene: Phaser.Scene) {
-    const { width, height } = scene.scale;
+    const { width, height } = VIEW;
     const w = width - MARGIN * 2;
     const y = height - BOX_H - MARGIN;
 
@@ -148,7 +149,7 @@ export class DialogueBox {
     this.choiceBg.clear();
     this.choiceBg.fillStyle(0x10141f, 0.96).fillRoundedRect(0, 0, w, h, 6);
     this.choiceBg.lineStyle(2, 0xe9c46a, 1).strokeRoundedRect(1, 1, w - 2, h - 2, 6);
-    const { width } = this.scene.scale;
+    const { width } = VIEW;
     this.choiceBox.setPosition(width - MARGIN - w, this.container.y - h - 6).setVisible(true);
   }
 

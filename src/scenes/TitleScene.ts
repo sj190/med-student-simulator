@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { settings, ui } from '../content';
 import { progress } from '../systems/progress';
 import { saves, type SaveStatus } from '../systems/saves';
+import { useLogicalView, VIEW } from '../systems/view';
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -9,7 +10,8 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { width, height } = this.scale;
+    useLogicalView(this);
+    const { width, height } = VIEW;
     const cx = width / 2;
 
     // Simple placeholder backdrop: a hospital-green band with a red cross.

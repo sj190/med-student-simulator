@@ -2,14 +2,26 @@
 // No external packages: a tiny RGBA canvas, drawing helpers in 16px tile coordinates, the shared palette,
 // a few reusable pieces (floors, wall faces, carts, desks) and a PNG writer.
 //
+// Tiles are 48px ("3x" art). Art drawn on the old 16px grid still works: its pixels are drawn 3x3.
+// New art is wrapped in hd(...) and draws on the full 48px grid (see docs/ART.md).
+//
 // Style rules (see docs/FLOORS.md): 16px tiles, top-down "3/4 view" (walls show a dark top "cap" and a
 // lit front "face"), light from the top-left so shadows fall down and to the right, outlines in C.ink.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-export const T = 16;
+export const T = 48;
 export const COLUMNS = 16;
+/** The old drawing grid: art not wrapped in hd() draws in 0..15 and each of its pixels is SCALE x SCALE. */
+export const LEGACY = 16;
+export const SCALE = T / LEGACY;
+
+/** Marks a drawing function as full-resolution: it draws on the 48px grid (0..47). */
+export function hd(draw) {
+  draw.hd = true;
+  return draw;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Pixel canvas with alpha blending
@@ -39,14 +51,31 @@ export function rgb(hex) {
   return rgbCache.get(hex);
 }
 
-/** Drawing tools in tile-local coordinates (0..15). */
-export function painter(sheet, n) {
+/**
+ * Drawing tools in tile-local coordinates: 0..47 for hd() art, 0..15 for old art (each pixel drawn 3x3).
+ * Every helper below goes through p(), so both kinds get all of them.
+ */
+export function painter(sheet, n, full = false) {
   const ox = (n % COLUMNS) * T;
   const oy = Math.floor(n / COLUMNS) * T;
-  const inTile = (x, y) => x >= 0 && y >= 0 && x < T && y < T;
+  const size = full ? T : LEGACY;
+  const k = full ? 1 : SCALE;
+  const inTile = (x, y) => x >= 0 && y >= 0 && x < size && y < size;
   const d = {
+    /** the grid this painter draws on (48 for hd art, 16 for old art) */
+    size,
     p(x, y, c, a = 1) {
-      if (inTile(x, y)) sheet.blend(ox + x, oy + y, rgb(c), a);
+      if (!inTile(x, y)) return;
+      const col = rgb(c);
+      for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) sheet.blend(ox + x * k + i, oy + y * k + j, col, a);
+    },
+    /** makes a pixel fully transparent again */
+    erase(x, y) {
+      if (!inTile(x, y)) return;
+      for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) {
+        const idx = ((oy + y * k + j) * sheet.W + ox + x * k + i) * 4;
+        sheet.px[idx] = sheet.px[idx + 1] = sheet.px[idx + 2] = sheet.px[idx + 3] = 0;
+      }
     },
     r(x, y, w, h, c, a = 1) {
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d.p(x + i, y + j, c, a);
@@ -259,7 +288,7 @@ export function writeSheet(name, tiles, art) {
   tiles.forEach(([tileName], n) => {
     const draw = art[tileName];
     if (!draw) throw new Error(`No drawing for tile "${tileName}" in ${name}`);
-    draw(painter(sheet, n));
+    draw(painter(sheet, n, !!draw.hd));
   });
   writeFileSync(`${OUT_DIR}/${name}.png`, encodePng(sheet));
   if (process.env.PREVIEW_DIR) writeFileSync(`${process.env.PREVIEW_DIR}/${name}-x4.png`, encodePng(scale(sheet, 4)));

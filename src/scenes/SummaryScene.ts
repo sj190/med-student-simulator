@@ -6,6 +6,7 @@ import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
 import { h } from '../ui/dom';
 import '../ui/encounter/encounter.css';
+import { useLogicalView, VIEW } from '../systems/view';
 
 export interface SummarySceneData {
   shift: ShiftInfo;
@@ -32,11 +33,12 @@ export class SummaryScene extends Phaser.Scene {
   }
 
   create(data: SummarySceneData): void {
+    useLogicalView(this);
     this.data_ = data;
     this.closing = false;
     this.transition = new ScreenTransition(this);
     this.input.keyboard?.disableGlobalCapture();
-    const { width, height } = this.scale;
+    const { width, height } = VIEW;
     const backdrop = this.add.rectangle(0, 0, width, height, 0x10141f).setOrigin(0).setVisible(false);
 
     this.overlay = new DomOverlay(this.game, 'summary-overlay');

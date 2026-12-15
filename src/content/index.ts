@@ -15,17 +15,34 @@ import { cases } from './catalogs';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
 
-export type HairStyle = 'short' | 'long' | 'bun' | 'buzz';
-export type CoatStyle = 'short' | 'long' | 'none';
+import { COAT_STYLES, FACIAL_HAIR_STYLES, GLASSES_STYLES, HAIR_STYLES, HEADWEAR_STYLES, OUTFIT_STYLES } from './styles';
+export { COAT_STYLES, FACIAL_HAIR_STYLES, GLASSES_STYLES, HAIR_STYLES, HEADWEAR_STYLES, OUTFIT_STYLES };
 
-/** Layer-by-layer description of a character. M5's character creator will produce one of these. */
+export type HairStyle = (typeof HAIR_STYLES)[number];
+export type CoatStyle = (typeof COAT_STYLES)[number];
+export type HeadwearStyle = (typeof HEADWEAR_STYLES)[number];
+export type GlassesStyle = (typeof GLASSES_STYLES)[number];
+export type FacialHairStyle = (typeof FACIAL_HAIR_STYLES)[number];
+export type OutfitStyle = (typeof OUTFIT_STYLES)[number];
+
+/** Layer-by-layer description of a character (made by the character creator, or written in content files). */
 export interface Appearance {
   skin: string;
   hair: { style: HairStyle; color: string };
+  /** Top colour (the whole outfit for scrubs and dresses). */
   shirt: string;
+  /** Bottom colour: trousers, or the skirt. */
   pants: string;
   shoes: string;
   coat: CoatStyle;
+  outfit: OutfitStyle;
+  eyes: string;
+  headwear: { style: HeadwearStyle; color: string };
+  glasses: GlassesStyle;
+  facialHair: FacialHairStyle;
+  freckles: boolean;
+  stethoscope: boolean;
+  badge: boolean;
 }
 
 /** Patients only need to say what differs from a default patient. */
@@ -36,6 +53,14 @@ export interface PartialAppearance {
   pants?: string;
   shoes?: string;
   coat?: string;
+  outfit?: string;
+  eyes?: string;
+  headwear?: { style?: string; color?: string };
+  glasses?: string;
+  facialHair?: string;
+  freckles?: boolean;
+  stethoscope?: boolean;
+  badge?: boolean;
 }
 
 export interface PatientInfo {
@@ -246,8 +271,6 @@ export function listText(items: string[], and: string): string {
   return `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
 }
 
-const HAIR_STYLES: HairStyle[] = ['short', 'long', 'bun', 'buzz'];
-const COAT_STYLES: CoatStyle[] = ['short', 'long', 'none'];
 
 const DEFAULT_APPEARANCE: Appearance = {
   skin: '#e0ac69',
@@ -256,22 +279,44 @@ const DEFAULT_APPEARANCE: Appearance = {
   pants: '#2d3e50',
   shoes: '#1f1f1f',
   coat: 'none',
+  outfit: 'tee',
+  eyes: '#4a3020',
+  headwear: { style: 'none', color: '#2f5f8a' },
+  glasses: 'none',
+  facialHair: 'none',
+  freckles: false,
+  stethoscope: false,
+  badge: false,
 };
+
+/** Returns `value` if it is one of `allowed`, otherwise `fallback`. */
+function oneOf<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
+  return allowed.includes(value as T) ? (value as T) : fallback;
+}
 
 /** Fills gaps with defaults and quietly fixes unknown style names (so a typo in JSON can't crash the game). */
 export function toAppearance(p: PartialAppearance | undefined, base: Appearance = DEFAULT_APPEARANCE): Appearance {
-  const style = p?.hair?.style as HairStyle | undefined;
-  const coat = p?.coat as CoatStyle | undefined;
   return {
     skin: p?.skin ?? base.skin,
     hair: {
-      style: style && HAIR_STYLES.includes(style) ? style : base.hair.style,
+      style: oneOf(HAIR_STYLES, p?.hair?.style, base.hair.style),
       color: p?.hair?.color ?? base.hair.color,
     },
     shirt: p?.shirt ?? base.shirt,
     pants: p?.pants ?? base.pants,
     shoes: p?.shoes ?? base.shoes,
-    coat: coat && COAT_STYLES.includes(coat) ? coat : base.coat,
+    coat: oneOf(COAT_STYLES, p?.coat, base.coat),
+    outfit: oneOf(OUTFIT_STYLES, p?.outfit, base.outfit),
+    eyes: p?.eyes ?? base.eyes,
+    headwear: {
+      style: oneOf(HEADWEAR_STYLES, p?.headwear?.style, base.headwear.style),
+      color: p?.headwear?.color ?? base.headwear.color,
+    },
+    glasses: oneOf(GLASSES_STYLES, p?.glasses, base.glasses),
+    facialHair: oneOf(FACIAL_HAIR_STYLES, p?.facialHair, base.facialHair),
+    freckles: p?.freckles ?? base.freckles,
+    stethoscope: p?.stethoscope ?? base.stethoscope,
+    badge: p?.badge ?? base.badge,
   };
 }
 
@@ -283,14 +328,29 @@ export interface ColorChoice {
   color: string;
 }
 /** The character creator's choices (content/characters/creator.json); styles the art can't draw are dropped. */
+/** A named style in the character creator. */
+export interface StyleChoice<T extends string> {
+  id: T;
+  name: string;
+}
+/** Keeps the styles the art can draw (a typo in creator.json drops that choice instead of crashing). */
+function styles<T extends string>(list: { id: string; name: string }[], allowed: readonly T[]): StyleChoice<T>[] {
+  return list.filter((s) => allowed.includes(s.id as T)) as StyleChoice<T>[];
+}
 export const creatorChoices = {
   skin: creatorJson.skin as ColorChoice[],
-  hairStyles: creatorJson.hairStyles.filter((s) => HAIR_STYLES.includes(s.id as HairStyle)) as { id: HairStyle; name: string }[],
+  eyeColors: creatorJson.eyeColors as ColorChoice[],
+  hairStyles: styles(creatorJson.hairStyles, HAIR_STYLES),
   hairColors: creatorJson.hairColors as ColorChoice[],
+  headwear: styles(creatorJson.headwear, HEADWEAR_STYLES),
+  headwearColors: creatorJson.headwearColors as ColorChoice[],
+  facialHair: styles(creatorJson.facialHair, FACIAL_HAIR_STYLES),
+  glasses: styles(creatorJson.glasses, GLASSES_STYLES),
+  outfits: styles(creatorJson.outfits, OUTFIT_STYLES),
   shirts: creatorJson.shirts as ColorChoice[],
   pants: creatorJson.pants as ColorChoice[],
   shoes: creatorJson.shoes as ColorChoice[],
-  coats: creatorJson.coats.filter((c) => COAT_STYLES.includes(c.id as CoatStyle)) as { id: CoatStyle; name: string }[],
+  coats: styles(creatorJson.coats, COAT_STYLES),
 };
 
 /** Replaces {key} placeholders in a line of dialogue. */

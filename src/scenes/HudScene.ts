@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { DialogueBox } from '../systems/DialogueBox';
+import { useLogicalView, VIEW } from '../systems/view';
 
 /**
  * Screen-space overlay that runs on top of the (zoomed) world scene:
@@ -15,7 +16,8 @@ export class HudScene extends Phaser.Scene {
   }
 
   create(data: { controlsHint?: string }): void {
-    const { width, height } = this.scale;
+    useLogicalView(this);
+    const { width, height } = VIEW;
     const panel = {
       fontFamily: 'monospace',
       fontSize: '12px',
@@ -48,7 +50,7 @@ export class HudScene extends Phaser.Scene {
 
   /** A big title in the middle of the screen that fades away (e.g. "Floor 4 · Surgery" on arrival). */
   showBanner(text: string, accent: string): void {
-    const { width, height } = this.scale;
+    const { width, height } = VIEW;
     const color = Phaser.Display.Color.HexStringToColor(accent).color;
     const label = this.add
       .text(width / 2, height * 0.3, text, { fontFamily: 'monospace', fontSize: '20px', fontStyle: 'bold', color: '#f4f1de' })

@@ -16,9 +16,11 @@ import { FeedbackForm } from './ui/FeedbackForm';
 // Load the saved progress (this browser, or the website the game is framed in), then keep saving.
 saves.start();
 
-// Base resolution. Everything is drawn at this size, then scaled up crisply to fit the window.
-export const GAME_WIDTH = 640;
-export const GAME_HEIGHT = 360;
+import { GAME_H, GAME_W } from './systems/view';
+
+// Base resolution (src/systems/view.ts). Everything is drawn at this size, then scaled to fit the window.
+export const GAME_WIDTH = GAME_W;
+export const GAME_HEIGHT = GAME_H;
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

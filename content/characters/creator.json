@@ -1,66 +1,417 @@
 {
-  "_help": "The choices in the character creator (opens the first time someone plays; 'Change your look' on the title screen reopens it). Colors are hex codes; 'name' is the tooltip and what screen readers say. Hair style ids must be ones the art can draw: short, long, bun, buzz. Coat ids: short, long, none. Order = order on screen. A new player starts from content/characters/player-default.json, so keep its colors in these lists.",
+  "_help": "The choices in the character creator (opens the first time someone plays; 'Change your look' on the title screen reopens it). Colors are hex codes; 'name' is the tooltip and what screen readers say. Order = order on screen. Ids must be ones the art can draw: hairStyles: short, long, bun, buzz, ponytail, curly, afro, braids, locs, bob, pixie, side-part, wavy, bald. headwear: none, hijab, turban, scrub-cap, headband. facialHair: none, stubble, mustache, beard, goatee. glasses: none, round, square. outfits: tee, scrubs, shirt-tie, blouse, sweater, polo, dress, skirt. coats: short, long, none. A new player starts from content/characters/player-default.json, so keep its colors in these lists.",
   "skin": [
-    { "name": "Skin tone 1", "color": "#f6d7c3" },
-    { "name": "Skin tone 2", "color": "#eec19b" },
-    { "name": "Skin tone 3", "color": "#e0ac69" },
-    { "name": "Skin tone 4", "color": "#c68642" },
-    { "name": "Skin tone 5", "color": "#a8693f" },
-    { "name": "Skin tone 6", "color": "#8d5524" },
-    { "name": "Skin tone 7", "color": "#6b4226" },
-    { "name": "Skin tone 8", "color": "#4a2c1d" }
+    {
+      "name": "Skin tone 1",
+      "color": "#f6d7c3"
+    },
+    {
+      "name": "Skin tone 2",
+      "color": "#eec19b"
+    },
+    {
+      "name": "Skin tone 3",
+      "color": "#e0ac69"
+    },
+    {
+      "name": "Skin tone 4",
+      "color": "#c68642"
+    },
+    {
+      "name": "Skin tone 5",
+      "color": "#a8693f"
+    },
+    {
+      "name": "Skin tone 6",
+      "color": "#8d5524"
+    },
+    {
+      "name": "Skin tone 7",
+      "color": "#6b4226"
+    },
+    {
+      "name": "Skin tone 8",
+      "color": "#4a2c1d"
+    }
+  ],
+  "eyeColors": [
+    {
+      "name": "Dark brown",
+      "color": "#3a2618"
+    },
+    {
+      "name": "Brown",
+      "color": "#5a3a22"
+    },
+    {
+      "name": "Hazel",
+      "color": "#7a6a2e"
+    },
+    {
+      "name": "Green",
+      "color": "#3f7a4a"
+    },
+    {
+      "name": "Blue",
+      "color": "#3a78b8"
+    },
+    {
+      "name": "Gray",
+      "color": "#6f7d8a"
+    }
   ],
   "hairStyles": [
-    { "id": "short", "name": "Short" },
-    { "id": "long", "name": "Long" },
-    { "id": "bun", "name": "Bun" },
-    { "id": "buzz", "name": "Buzz cut" }
+    {
+      "id": "short",
+      "name": "Short"
+    },
+    {
+      "id": "side-part",
+      "name": "Side part"
+    },
+    {
+      "id": "buzz",
+      "name": "Buzz cut"
+    },
+    {
+      "id": "pixie",
+      "name": "Pixie"
+    },
+    {
+      "id": "bob",
+      "name": "Bob"
+    },
+    {
+      "id": "long",
+      "name": "Long"
+    },
+    {
+      "id": "wavy",
+      "name": "Wavy"
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail"
+    },
+    {
+      "id": "bun",
+      "name": "Bun"
+    },
+    {
+      "id": "curly",
+      "name": "Curly"
+    },
+    {
+      "id": "afro",
+      "name": "Afro"
+    },
+    {
+      "id": "braids",
+      "name": "Braids"
+    },
+    {
+      "id": "locs",
+      "name": "Locs"
+    },
+    {
+      "id": "bald",
+      "name": "Bald"
+    }
   ],
   "hairColors": [
-    { "name": "Black", "color": "#2b2a2e" },
-    { "name": "Dark brown", "color": "#4a2f1d" },
-    { "name": "Brown", "color": "#7a4a2a" },
-    { "name": "Auburn", "color": "#8e3b22" },
-    { "name": "Red", "color": "#b8562c" },
-    { "name": "Blonde", "color": "#d9b45b" },
-    { "name": "Light blonde", "color": "#ecd9a0" },
-    { "name": "Gray", "color": "#9a9a9e" },
-    { "name": "White", "color": "#e9e9ec" },
-    { "name": "Pink", "color": "#d9779e" },
-    { "name": "Blue", "color": "#4a6fd1" }
+    {
+      "name": "Black",
+      "color": "#2b2a2e"
+    },
+    {
+      "name": "Dark brown",
+      "color": "#4a2f1d"
+    },
+    {
+      "name": "Brown",
+      "color": "#7a4a2a"
+    },
+    {
+      "name": "Auburn",
+      "color": "#8e3b22"
+    },
+    {
+      "name": "Red",
+      "color": "#b8562c"
+    },
+    {
+      "name": "Blonde",
+      "color": "#d9b45b"
+    },
+    {
+      "name": "Light blonde",
+      "color": "#ecd9a0"
+    },
+    {
+      "name": "Gray",
+      "color": "#9a9a9e"
+    },
+    {
+      "name": "White",
+      "color": "#e9e9ec"
+    },
+    {
+      "name": "Pink",
+      "color": "#d9779e"
+    },
+    {
+      "name": "Blue",
+      "color": "#4a6fd1"
+    }
+  ],
+  "headwear": [
+    {
+      "id": "none",
+      "name": "None"
+    },
+    {
+      "id": "hijab",
+      "name": "Hijab"
+    },
+    {
+      "id": "turban",
+      "name": "Turban"
+    },
+    {
+      "id": "scrub-cap",
+      "name": "Scrub cap"
+    },
+    {
+      "id": "headband",
+      "name": "Headband"
+    }
+  ],
+  "headwearColors": [
+    {
+      "name": "Navy",
+      "color": "#2f4a7a"
+    },
+    {
+      "name": "Black",
+      "color": "#2a2a2e"
+    },
+    {
+      "name": "White",
+      "color": "#eef0f2"
+    },
+    {
+      "name": "Beige",
+      "color": "#cdb892"
+    },
+    {
+      "name": "Saffron",
+      "color": "#d98c2b"
+    },
+    {
+      "name": "Maroon",
+      "color": "#7a2f45"
+    },
+    {
+      "name": "Teal",
+      "color": "#2a8f89"
+    },
+    {
+      "name": "Purple",
+      "color": "#7d5fb0"
+    },
+    {
+      "name": "Pink",
+      "color": "#d47fa6"
+    },
+    {
+      "name": "Red",
+      "color": "#c8423f"
+    }
+  ],
+  "facialHair": [
+    {
+      "id": "none",
+      "name": "None"
+    },
+    {
+      "id": "stubble",
+      "name": "Stubble"
+    },
+    {
+      "id": "mustache",
+      "name": "Mustache"
+    },
+    {
+      "id": "goatee",
+      "name": "Goatee"
+    },
+    {
+      "id": "beard",
+      "name": "Beard"
+    }
+  ],
+  "glasses": [
+    {
+      "id": "none",
+      "name": "None"
+    },
+    {
+      "id": "round",
+      "name": "Round"
+    },
+    {
+      "id": "square",
+      "name": "Square"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "scrubs",
+      "name": "Scrubs"
+    },
+    {
+      "id": "tee",
+      "name": "T-shirt"
+    },
+    {
+      "id": "polo",
+      "name": "Polo"
+    },
+    {
+      "id": "shirt-tie",
+      "name": "Shirt and tie"
+    },
+    {
+      "id": "blouse",
+      "name": "Blouse"
+    },
+    {
+      "id": "sweater",
+      "name": "Sweater"
+    },
+    {
+      "id": "dress",
+      "name": "Dress"
+    },
+    {
+      "id": "skirt",
+      "name": "Top and skirt"
+    }
   ],
   "shirts": [
-    { "name": "Blue", "color": "#4a7fb0" },
-    { "name": "Ceil blue", "color": "#7fa9d9" },
-    { "name": "Navy", "color": "#2f4a7a" },
-    { "name": "Teal", "color": "#2a8f89" },
-    { "name": "Green", "color": "#2f6b3f" },
-    { "name": "Wine", "color": "#7a2f45" },
-    { "name": "Purple", "color": "#7d5fb0" },
-    { "name": "Pink", "color": "#d47fa6" },
-    { "name": "Gray", "color": "#7d8590" },
-    { "name": "Black", "color": "#2a2a2e" }
+    {
+      "name": "Blue",
+      "color": "#4a7fb0"
+    },
+    {
+      "name": "Ceil blue",
+      "color": "#7fa9d9"
+    },
+    {
+      "name": "Navy",
+      "color": "#2f4a7a"
+    },
+    {
+      "name": "Teal",
+      "color": "#2a8f89"
+    },
+    {
+      "name": "Green",
+      "color": "#2f6b3f"
+    },
+    {
+      "name": "Wine",
+      "color": "#7a2f45"
+    },
+    {
+      "name": "Purple",
+      "color": "#7d5fb0"
+    },
+    {
+      "name": "Pink",
+      "color": "#d47fa6"
+    },
+    {
+      "name": "Gray",
+      "color": "#7d8590"
+    },
+    {
+      "name": "Black",
+      "color": "#2a2a2e"
+    },
+    {
+      "name": "White",
+      "color": "#eef3f8"
+    }
   ],
   "pants": [
-    { "name": "Navy", "color": "#2d3e50" },
-    { "name": "Black", "color": "#22252b" },
-    { "name": "Gray", "color": "#5d6470" },
-    { "name": "Khaki", "color": "#a8946a" },
-    { "name": "Ceil blue", "color": "#7fa9d9" },
-    { "name": "Teal", "color": "#2a8f89" },
-    { "name": "Green", "color": "#2f6b3f" },
-    { "name": "Wine", "color": "#7a2f45" }
+    {
+      "name": "Navy",
+      "color": "#2d3e50"
+    },
+    {
+      "name": "Black",
+      "color": "#22252b"
+    },
+    {
+      "name": "Gray",
+      "color": "#5d6470"
+    },
+    {
+      "name": "Khaki",
+      "color": "#a8946a"
+    },
+    {
+      "name": "Ceil blue",
+      "color": "#7fa9d9"
+    },
+    {
+      "name": "Teal",
+      "color": "#2a8f89"
+    },
+    {
+      "name": "Green",
+      "color": "#2f6b3f"
+    },
+    {
+      "name": "Wine",
+      "color": "#7a2f45"
+    }
   ],
   "shoes": [
-    { "name": "Black", "color": "#1f1f1f" },
-    { "name": "White", "color": "#e8e8ea" },
-    { "name": "Brown", "color": "#5a3a22" },
-    { "name": "Gray", "color": "#7d8590" },
-    { "name": "Blue", "color": "#3b5bab" }
+    {
+      "name": "Black",
+      "color": "#1f1f1f"
+    },
+    {
+      "name": "White",
+      "color": "#e8e8ea"
+    },
+    {
+      "name": "Brown",
+      "color": "#5a3a22"
+    },
+    {
+      "name": "Gray",
+      "color": "#7d8590"
+    },
+    {
+      "name": "Blue",
+      "color": "#3b5bab"
+    }
   ],
   "coats": [
-    { "id": "short", "name": "Short white coat" },
-    { "id": "long", "name": "Long white coat" },
-    { "id": "none", "name": "No coat" }
+    {
+      "id": "short",
+      "name": "Short white coat"
+    },
+    {
+      "id": "long",
+      "name": "Long white coat"
+    },
+    {
+      "id": "none",
+      "name": "No coat"
+    }
   ]
 }

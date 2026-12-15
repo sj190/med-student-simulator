@@ -93,14 +93,29 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "style": { "enum": ["short", "long", "bun", "buzz"] },
+            "style": { "enum": ["short", "long", "bun", "buzz", "ponytail", "curly", "afro", "braids", "locs", "bob", "pixie", "side-part", "wavy", "bald"] },
             "color": { "$ref": "#/$defs/color" }
           }
         },
         "shirt": { "$ref": "#/$defs/color" },
         "pants": { "$ref": "#/$defs/color" },
         "shoes": { "$ref": "#/$defs/color" },
-        "coat": { "enum": ["short", "long", "none"] }
+        "coat": { "enum": ["short", "long", "none"] },
+        "outfit": { "enum": ["tee", "scrubs", "shirt-tie", "blouse", "sweater", "polo", "dress", "skirt"] },
+        "eyes": { "$ref": "#/$defs/color" },
+        "headwear": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style": { "enum": ["none", "hijab", "turban", "scrub-cap", "headband"] },
+            "color": { "$ref": "#/$defs/color" }
+          }
+        },
+        "glasses": { "enum": ["none", "round", "square"] },
+        "facialHair": { "enum": ["none", "stubble", "mustache", "beard", "goatee"] },
+        "freckles": { "type": "boolean" },
+        "stethoscope": { "type": "boolean" },
+        "badge": { "type": "boolean" }
       }
     },
     "vitals": {

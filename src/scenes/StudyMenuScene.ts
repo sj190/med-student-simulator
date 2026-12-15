@@ -12,6 +12,7 @@ import {
 import { DomOverlay } from '../ui/DomOverlay';
 import { h } from '../ui/dom';
 import '../ui/encounter/encounter.css';
+import { useLogicalView } from '../systems/view';
 
 export interface StudyMenuSceneData {
   /** Filled in before closing: the choices, or undefined if the student closed the menu. */
@@ -49,6 +50,7 @@ export class StudyMenuScene extends Phaser.Scene {
   }
 
   create(data: StudyMenuSceneData): void {
+    useLogicalView(this);
     this.data_ = data;
     this.closing = false;
     const last = progress.study.setup;

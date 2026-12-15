@@ -7,6 +7,7 @@ import { ScreenTransition } from '../systems/transitions';
 import { DomOverlay } from '../ui/DomOverlay';
 import { h } from '../ui/dom';
 import '../ui/encounter/encounter.css';
+import { useLogicalView } from '../systems/view';
 
 export interface ElevatorSceneData {
   /** The floor the player is on now. */
@@ -35,6 +36,7 @@ export class ElevatorScene extends Phaser.Scene {
   }
 
   create(data: ElevatorSceneData): void {
+    useLogicalView(this);
     this.data_ = data;
     this.closing = false;
     this.transition = new ScreenTransition(this);

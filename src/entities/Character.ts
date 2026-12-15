@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import type { Appearance, Facing } from '../content';
-import { buildCharacterTexture, type Step } from '../art/characterArt';
-import { TILE } from '../systems/GridMap';
+import { buildCharacterTexture, type Step } from '../art/character';
+import { PX, TILE } from '../systems/GridMap';
 
 /**
  * Something with a body that stands on one tile and faces a direction (player and NPCs).
@@ -28,7 +28,7 @@ export class Character {
     this.tileX = tileX;
     this.tileY = tileY;
     this.facing = facing;
-    this.shadow = scene.add.ellipse(0, 0, 12, 4, 0x000000, 0.25);
+    this.shadow = scene.add.ellipse(0, 0, 12 * PX, 4 * PX, 0x000000, 0.25);
     this.sprite = scene.add.sprite(0, 0, textureKey, `${facing}-0`).setOrigin(0.5, 1);
     this.placeAt(tileX, tileY);
   }
@@ -56,7 +56,7 @@ export class Character {
   /** Call whenever the sprite moves: keeps the draw order and the shadow in step. */
   syncDepthAndShadow(): void {
     this.sprite.setDepth(this.sprite.y);
-    this.shadow.setPosition(this.sprite.x + 1, this.sprite.y - 1).setDepth(this.sprite.y - 0.5);
+    this.shadow.setPosition(this.sprite.x + PX, this.sprite.y - PX).setDepth(this.sprite.y - 0.5);
   }
 
   face(dir: Facing, step: Step = 0): void {
