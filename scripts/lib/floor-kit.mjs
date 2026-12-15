@@ -107,6 +107,9 @@ export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
       put('walls', x, capY, 'door-cap');
       put('walls', x, capY + 1, 'door-upper');
       put('walls', x, capY + 2, 'door-lower');
+      // the wall top and frame are drawn over characters, so they walk under the doorway, not over it
+      put('above', x, capY, 'door-header');
+      put('above', x, capY + 1, 'door-lintel');
       for (const y of [capY, capY + 1, capY + 2]) put('floor', x, y, floor);
     },
     /**

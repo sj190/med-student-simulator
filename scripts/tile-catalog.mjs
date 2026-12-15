@@ -49,6 +49,9 @@ export const STRUCTURE = [
   ['elevator-call', true],
   ['face-elevator-sign', true],
   ['break-floor', false],
+  // drawn OVER characters at every doorway (Above layer), so you walk under the door frame
+  ['door-header', false],
+  ['door-lintel', false],
 ];
 
 export const PROPS = [

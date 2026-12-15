@@ -123,6 +123,20 @@ const structure = {
     d.r(10, 10, 3, 1, '#000000', 0.2);
     d.r(3, 14, 10, 2, C.steel); d.r(3, 14, 10, 1, C.steelLight); // threshold
   },
+  // Over-the-player parts of a doorway (see door() in scripts/lib/floor-kit.mjs): the wall top above the
+  // doorway, and the wooden frame (top beam + the posts down to where a head is when standing in it)
+  'door-header': (d) => {
+    d.r(0, 0, 16, 16, C.cap);
+    d.r(0, 0, 16, 1, C.capTop);
+    d.r(0, 15, 16, 1, C.capDark);
+    d.p(5, 6, '#434d5f'); d.p(11, 10, '#434d5f');
+  },
+  'door-lintel': (d) => {
+    d.r(0, 0, 2, 12, C.wood); d.r(14, 0, 2, 12, C.wood);
+    d.r(2, 0, 1, 12, C.woodDeep); d.r(13, 0, 1, 12, C.woodDeep);
+    d.r(0, 0, 16, 3, C.woodDark); // beam
+    d.r(0, 0, 16, 1, C.woodDeep);
+  },
   'shade-top': (d) => {
     d.r(0, 0, 16, 2, '#000000', 0.2);
     d.r(0, 2, 16, 2, '#000000', 0.12);

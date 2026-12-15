@@ -212,7 +212,7 @@ export function questionPanel(ctx: PanelContext, q: CaseQuestion): HTMLElement {
       'div',
       { class: 'qfoot' },
       h('span', { class: 'muted' }),
-      h('button', { class: 'primary', 'data-nav': true, 'data-key': 'continue', onclick: () => ctx.next() }, last ? t.finish : t.continue),
+      h('button', { class: 'primary', 'data-nav': true, 'data-key': 'continue', onclick: () => ctx.next() }, last ? (track === 'present' ? t.presentFinish : t.finish) : t.continue),
     );
   } else {
     footer = h(
