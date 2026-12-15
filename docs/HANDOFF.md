@@ -1,8 +1,8 @@
 # Handoff
 
-## Latest (2026-12-15): graphics revamp, stage 4 on branch `art-revamp`
-- **Stages 1-3 approved and merged to main** (live).
-- **Stage 4 (in progress, not merged, waits for the designer's approval):** case-screen patient and title screen.
+## Latest (2026-12-15): graphics revamp finished (stage 4 merged)
+- **All four stages approved and merged to main** (live). The revamp (roadmap M6) is done.
+- **Stage 4:** case-screen patient and title screen.
   - The case-screen patient art moved from one big file (`src/art/patientBodyArt.ts`) into
     `src/art/patient/`: one file per body region for the plain body (`body-*.ts`, `room.ts`) and one per
     region for the findings (`findings/*.ts`). `index.ts` explains the layers and drawing order.
@@ -195,7 +195,9 @@ attending-name fix. Committed, **not pushed**.
   - Spot-check cases (start with one per floor) and write the humor.
   - Then mark checked cases ready.
   - Decide whether opening a case and leaving counts as "seen" (now: yes).
-- **M5:** the character creator and a save-code export (saving itself is done, docs/SAVES.md).
+- **Designer (art):** the stage 4 notes above list four things to look at (sling pose, collar + JVD,
+  face mask + laryngectomy case, glasses over ptosis).
+- **M5:** a save-code export (the creator and saving are done, docs/SAVES.md).
 - **Small:**
   - The `case-author` agent description still asks for a "room/patient". It only needs the
     rotation and patient now.

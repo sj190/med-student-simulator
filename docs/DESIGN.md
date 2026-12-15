@@ -215,7 +215,10 @@ What to save (all in memory now, kept in `src/systems/progress.ts`): which cases
 ## 10. Art
 
 - Top-down pixel art, original. The designer's sketches (`art/sketches/`) are the style reference.
-- Placeholder shapes/tiles first; real art replaces them without code changes.
+- 2x pixel art (32 px tiles, 32 x 48 characters), all drawn in code; style rules and where each kind of
+  art lives are in `docs/ART.md`. The graphics revamp (2026-12, four stages) replaced all the first
+  placeholder art: characters and creator, hospital and floor tiles, the case-screen patient with every
+  visible finding, and the title screen.
 
 ## 11. Tech
 
