@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { toAppearance, type AttendingInfo, type PatientInfo } from '../content';
 import type { CaseFile } from '../content/catalogs';
-import { BODY_H, BODY_W, buildPatientBody, HIP_Y, LAYER_NAMES, type LayerName } from '../art/patientBodyArt';
+import { BODY_H, BODY_W, buildPatientBody, HIP_Y, LAYER_NAMES, type LayerName } from '../art/patient';
 import { buildCharacterTexture, CHAR_H, CHAR_W } from '../art/character';
 import { breathingFor, patientAt } from '../systems/caseEngine';
 import type { EncounterState } from '../systems/EncounterState';
@@ -41,7 +41,8 @@ export interface EncounterSceneData {
   onClose: () => void;
 }
 
-const SCALE = 2;
+// the patient picture (BODY_W x BODY_H texture pixels) is shown one texture pixel per game pixel
+const SCALE = 1;
 // patient frame in game pixels (the overlay's left column is laid out to match: see encounter.css)
 const FRAME = { x: 12, y: 12, w: BODY_W * SCALE, h: BODY_H * SCALE };
 
