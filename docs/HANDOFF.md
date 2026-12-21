@@ -12,6 +12,8 @@
 - Known from the original art: the ascites / distended belly is hard to see (the bulge sits behind the
   arms); the detailed version fixed this.
 - `patient-detailed/` is the stage 4 work, unchanged, kept for switching back.
+- Published (designer approved). Possible follow-up: redraw the ascites and pregnant bellies so they show
+  in the original style.
 
 
 ## Original character style back on the map (2026-12-21, published)
