@@ -17,14 +17,14 @@ unfolds, then presents the patient to the attending, who asks 2-3 extra question
   you truly need is missing, say so in your report instead of inventing an id.
 - `content/topic-index.csv`: topic ids with how often each is tested. Use these ids for `topicId`.
 
-## Topic database (optional, read-only)
-The designer's topic database path is in `CLAUDE.local.md` (`<db>\data\entries\<topic-id>.json`).
-You may read the entries for your target topics to see what is tested (best tests, management,
-lookalikes, traps). Read only the entries you need. Never edit that folder.
+## Private topic list (optional, read-only)
+`CLAUDE.local.md` (not in the public repo) says where the private topic list is and how to read it.
+You may look up your target topics there to see what is worth teaching. Read only the topics you need.
+Never edit that folder, and never describe it or its location in a committed file.
 
 ## Hard rules
 - **Original work.** Never copy NBME question stems, vignettes, explanations or distinctive phrasing,
-  even if they appear in the topic database. Facts are restated in your own words; the scenario is new.
+  even if they appear in your sources. Facts are restated in your own words; the scenario is new.
 - **Medically accurate and current.** Follow current US guidelines (name the main one in `guideline`).
   One clearly best answer per question. Numbers must be internally consistent (anion gap, corrected
   values, trends over time, vitals that match the story).

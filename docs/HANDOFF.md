@@ -7,6 +7,9 @@
   pixel at a time (judder), and Phaser's rounding made the "For education only" line hop by a pixel.
   If the pan ever comes back, keep the camera's scroll on whole pixels.
 
+## 2026-12-21: notes reworded
+- Public files now say "the private topic list"; how to find and read it is only in `CLAUDE.local.md`.
+
 ## 2026-12-21: clearer findings, Emergency Department, random encounters (published)
 Published (designer approved).
 - **Findings easier to see** on the original-style case-screen patient (stronger colours, darker edges,

@@ -29,7 +29,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Floor/shift/attending logic data-driven (`FloorScene` + shift id; shift file -> attending, dialogue, patients)
 
 ## M4 — Content pipeline
-- [x] Script: build `content/topic-index.csv` from the topic database (`npm run topic-index`); `npm run coverage` builds `coverage.csv`
+- [x] Script: build `content/topic-index.csv` from the private topic list (`npm run topic-index`); `npm run coverage` builds `coverage.csv`
 - [x] `case-author` and `case-reviewer` agent definitions (`.claude/agents/`)
 - [x] First 3 IM cases written, reviewed, playable (DKA, pulmonary embolism, gallstone pancreatitis + cholangitis)
 

@@ -13,8 +13,8 @@ Report problems so the author can fix them.
 - `content/schema/case.schema.json` and `docs/CONTENT.md` (writing rules).
 - `content/catalog/labs.json` for reference ranges (the game flags H/L from there), and
   `content/catalog/findings.json` for what each visible finding looks like.
-- Optionally the topic-database entries for the case's topics (path in `CLAUDE.local.md`,
-  `<db>\data\entries\<topic-id>.json`, read-only) to judge coverage of what is commonly tested.
+- Optionally the case's topics in the private topic list (`CLAUDE.local.md` says where it is and how to
+  read it; read-only) to judge coverage of what is commonly tested.
 - Run `npm run validate` and include any errors for this file.
 
 ## Check

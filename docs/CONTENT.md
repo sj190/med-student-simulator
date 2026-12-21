@@ -4,19 +4,16 @@ Music and sound effects are content too (`content/audio/`): see `docs/AUDIO.md`.
 
 ## Source of topics
 
-The designer keeps a study topic database in a separate local project (its path is in
-`CLAUDE.local.md`, which is not committed, because this repo will be public):
-`<topic-db>\data\entries\*.json` (~1,200 topic entries; fields include `name`, `home_shelf`, `_derived.count` / `shelves` / `tested_as`,
-`best_initial_test`, `management`, `lookalikes`, `traps`).
+Topics are chosen with the help of a private topic list. It is not part of this repo; where it is and how
+to read it are in `CLAUDE.local.md`, which is not committed.
 
 **Rules**
-- That project is **read-only** from here. Never edit it.
-- Use it to choose *which topics* to teach and how often they are tested — not as text to copy.
+- The list is **read-only** from here. Never edit it.
+- Use it to choose *which topics* to teach — not as text to copy.
 - **Never copy NBME question stems, vignettes, answer explanations or distinctive phrasing.** Facts are
   restated in our own words; every case is an original scenario.
-- Don't load raw entries into the main conversation. A script builds a compact index
-  (`content/topic-index.csv`: id, name, shelf, times tested, tested-as) and agents read single entries
-  only when writing a case on that topic.
+- Don't load the list into the main conversation. A script builds a compact local index
+  (`content/topic-index.csv`), and agents look up single topics only when writing a case on them.
 
 ## Case files
 
@@ -35,7 +32,7 @@ The designer keeps a study topic database in a separate local project (its path 
   - `opening`: the first screen. `text` (story paragraphs), `exam` (system -> finding), `vitals`,
     optional `labs`, `findings` (visible finding ids), `mood` (`unwell` / `neutral`), `time` / `at`.
   - `questions` (5-7): `id`, `kind` (diagnosis, test, management, synthesis, mechanism), `level`
-    (step1 / step2), `topicId` (from the topic database), `ask`, `options` (4-6; each has `text` and
+    (step1 / step2), `topicId` (from the topic index), `ask`, `options` (4-6; each has `text` and
     `why`; exactly one has `correct: true`; shown as A, B, C... in file order), `keyPoint`, and
     `reveal`. A wrong option that would hurt the patient can have `harmful: true` (costs more points).
   - `reveal`: what happens after the question (always along the correct path), shown at the top of the
@@ -52,13 +49,13 @@ The designer keeps a study topic database in a separate local project (its path 
   cue); every option gets a `why`; vary where the correct letter falls.
 - `content/coverage.csv` maps topics -> cases so gaps are visible without opening every case. It is built
   by `npm run coverage` (run it after adding or changing a case; `validate` warns when it is out of date).
-  Like `topic-index.csv`, it holds counts from the private topic database, so it stays local (git-ignored).
+  Like `topic-index.csv`, it is built from the private topic list, so it stays local (git-ignored).
 - `content/study/case-systems.json` lists each case's organ systems for the Study Space. After adding
   cases, run `npm run case-systems`: it suggests systems for new cases from their topics (needs the local
   topic index) and never changes cases already listed; edit the suggestions by hand if needed.
   `validate` warns about cases with no systems.
-- `content/topic-index.csv` is built by `npm run topic-index -- "<topic database folder>"` (path in
-  `CLAUDE.local.md`). It copies only id, name, shelf, systems and how often each topic is tested.
+- `content/topic-index.csv` is built by `npm run topic-index -- "<topic list folder>"` (path in
+  `CLAUDE.local.md`). It copies only summary columns, and the result stays local (git-ignored).
 
 ## Agents (`.claude/agents/case-author.md`, `case-reviewer.md`)
 

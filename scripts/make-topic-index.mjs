@@ -1,22 +1,21 @@
-// Builds content/topic-index.csv: a compact list of study topics (id, name, shelf, how often tested)
-// from the designer's local topic database. Only these summary columns are copied; no fact text,
-// question text or explanations.
+// Builds content/topic-index.csv (local only, not in git): a compact index of study topics, made from a
+// private topic list. Only summary columns are copied.
 //
-// The database lives outside this repo (its path is private). Run with:
-//   npm run topic-index -- "<path to the topic database folder>"
-// or set the TOPIC_DB environment variable to that folder.
+// The list lives outside this repo. Run with:
+//   npm run topic-index -- "<path to the topic list folder>"
+// or set the TOPIC_LIST environment variable to that folder.
 
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dbRoot = process.argv[2] || process.env.TOPIC_DB;
-if (!dbRoot) {
-  console.error('Give the topic database folder: npm run topic-index -- "<folder>" (or set TOPIC_DB).');
+const listRoot = process.argv[2] || process.env.TOPIC_LIST;
+if (!listRoot) {
+  console.error('Give the topic list folder: npm run topic-index -- "<folder>" (or set TOPIC_LIST).');
   process.exit(1);
 }
-const entriesDir = path.join(dbRoot, 'data', 'entries');
+const entriesDir = path.join(listRoot, 'data', 'entries');
 if (!fs.existsSync(entriesDir)) {
-  console.error(`No data/entries folder in ${dbRoot}`);
+  console.error(`No data/entries folder in ${listRoot}`);
   process.exit(1);
 }
 

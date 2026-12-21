@@ -108,7 +108,7 @@ CES per patient, shift CES and grade.
 ## 5. Teaching content
 
 - Each case targets several USMLE/NBME topics, at both Step 1 (mechanism) and Step 2 CK (management) levels.
-- Topic selection is guided by the designer's NBME study database (see `docs/CONTENT.md`).
+- Topic selection is guided by a private topic list (see `docs/CONTENT.md`).
   **No NBME question text, vignettes or explanations are copied into the game.** Cases are original.
 - Every case passes a separate medical-accuracy review before it ships.
 - An in-game note states the game is for education, not medical advice.

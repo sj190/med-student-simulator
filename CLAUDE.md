@@ -13,7 +13,7 @@ anything they may edit (cases, scoring numbers, dialogue) in data files, not cod
 ## Rules
 - Content (cases, catalogs, dialogue, scoring config) lives in `content/` as JSON, never hard-coded.
 - **Never copy NBME question text, vignettes or explanations.** Topics may guide us; wording is ours.
-- The topic database is read-only. Don't read raw entries into the main session; use the index or an agent.
+- The private topic list (see `CLAUDE.local.md`) is read-only. Don't read it into the main session; use the index or an agent.
 - All art is original. Top-down RPG style is fine; no characters, names or assets from existing games.
 - This repo will be public: no personal paths, names or emails in committed files (use `CLAUDE.local.md`).
 - End each session: game builds and runs, commit, rewrite `docs/HANDOFF.md`, tick `docs/ROADMAP.md`.
