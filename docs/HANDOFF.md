@@ -1,6 +1,6 @@
 # Handoff
 
-## Latest (2026-12-21): title screen no longer shakes (branch `title-shake`, waiting for the designer's OK)
+## Latest (2026-12-21): title screen no longer shakes (published)
 - On the website the game opened with scrollbars for a moment, jumped, and stayed about 27 px too small.
   `index.html` now never shows scrollbars and the canvas is a block element. Checked at 12 frame sizes.
 - The title's background stands still, centred on the hospital doors. The slow pan could only move one whole
