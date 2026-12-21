@@ -8,7 +8,7 @@ explains the style and where each kind of art lives, so new art matches the old.
 | Thing | Size | Where |
 | --- | --- | --- |
 | Map tile | 32 x 32 px | `scripts/art/*.mjs`, `scripts/make-tilesets.mjs`, `scripts/floors/*.mjs` |
-| Character frame | 32 x 48 px (one tile wide, 1.5 tall) | `src/art/character/` |
+| Character frame | 32 x 48 px (one tile wide, 1.5 tall) | `src/art/character/` (`classic.ts` or `figure.ts`) |
 | Patient in bed | 32 x 64 px (over the two bed tiles) | `src/art/character/inBed.ts` |
 | Case-screen patient | 184 x 204 px, shown at full size | `src/art/patient/` |
 | Game screen | 640 x 360 px, about 20 x 11 tiles (enlarged to fit the window) | `src/systems/view.ts` |
@@ -94,7 +94,17 @@ A character is described by an **Appearance**:
 Players pick these in the character creator, and case files can set them under `appearance`. The ids
 allowed are listed in `src/content/styles.ts`, and `npm run validate` checks them.
 
-The drawing code is in `src/art/character/`:
+**Two character styles.** `characterStyle` in `content/settings.json` picks one:
+
+- `"classic"` (in use): the game's original small, flat figures with big heads and dot eyes, drawn on a
+  16 x 20 grid with every pixel painted as a 2 x 2 block (`classic.ts`, which also draws the patient in
+  bed). Every creator option has a simple version here. The designer chose this look over the shaded one.
+- `"detailed"`: the shaded figures with outlines from the art revamp (the files below). Kept so the game
+  can switch back by changing one word.
+
+The case-screen patient (below) is the same in both.
+
+The detailed drawing code is in `src/art/character/`:
 
 - `frame.ts`: the frame size and where the head sits.
 - `paint.ts`: the toolkit. A part is built as a **shape** (`Mask`: rectangles, ellipses, rows), then
@@ -130,6 +140,7 @@ The drawing code is in `src/art/character/`:
 4. Add the id to the `hair` → `style` list in `content/schema/case.schema.json`.
 5. Draw it on the case-screen patient too: `paintBackHair` and `paintFrontHair` in
    `src/art/patient/body-head.ts`.
+6. Draw it in the classic style: `hair()` in `src/art/character/classic.ts` (and the in-bed patient there).
 
 Outfits and head coverings work the same way.
 

@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
-import type { Appearance, Facing } from '../../content';
+import { settings, type Appearance, type Facing } from '../../content';
+import { drawClassicFrame, drawClassicPatientInBed } from './classic';
 import { drawFrame, type Step } from './figure';
 import { CHAR_H, CHAR_W, type View } from './frame';
 import { Canvas } from './paint';
@@ -9,7 +10,11 @@ import { drawPatientInBed, BED_W, BED_H } from './inBed';
 //
 // Sheet layout: one 32 x 48 frame per (direction, step). Frame names: "down-0", "left-2", ...
 //   step 0 = standing, step 1 = left foot forward, step 2 = right foot forward.
-// The drawing itself lives in figure.ts (body, clothes, face) and hair.ts (hair, head coverings).
+// Two styles, picked by "characterStyle" in content/settings.json:
+//   "classic"  the game's original small, flat figures (classic.ts), drawn twice as big
+//   "detailed" shaded figures with outlines: figure.ts (body, clothes, face) and hair.ts (hair, head coverings)
+
+const classic = settings.characterStyle !== 'detailed';
 
 export { CHAR_W, CHAR_H };
 export type { Step };
@@ -23,7 +28,7 @@ export function drawSheet(a: Appearance): Canvas {
   const sheet = new Canvas(CHAR_W * STEPS.length, CHAR_H * DIRECTIONS.length);
   DIRECTIONS.forEach((dir, row) => {
     STEPS.forEach((step) => {
-      const frame = drawFrame(a, VIEW_OF[dir], step as Step);
+      const frame = (classic ? drawClassicFrame : drawFrame)(a, VIEW_OF[dir], step as Step);
       sheet.draw(frame, step * CHAR_W, row * CHAR_H, dir === 'right');
     });
   });
@@ -53,7 +58,7 @@ export function buildCharacterTexture(scene: Phaser.Scene, key: string, a: Appea
 /** A patient lying in bed, drawn over the two bed tiles (32 x 64). */
 export function buildPatientInBedTexture(scene: Phaser.Scene, key: string, a: Appearance): void {
   const canvas = new Canvas(BED_W, BED_H);
-  drawPatientInBed(canvas, a);
+  (classic ? drawClassicPatientInBed : drawPatientInBed)(canvas, a);
   toTexture(scene, key, canvas).refresh();
 }
 

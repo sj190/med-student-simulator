@@ -266,6 +266,7 @@ for (const file of jsonFiles(floorDir)) {
   for (const id of floorIds) if (!reachable.has(id)) warnings.push(`floor "${id}" can't be reached: it is not in the elevator and no door leads there`);
   const settings = readJson(path.join(contentDir, 'settings.json'));
   if (!floorIds.has(settings.startFloor)) errors.push(`settings.json startFloor "${settings.startFloor}" is not a floor`);
+  if (!['classic', 'detailed'].includes(settings.characterStyle)) errors.push(`settings.json characterStyle "${settings.characterStyle}" must be "classic" or "detailed"`);
   report('content/floors/elevator.json', errors, warnings);
 }
 

@@ -1,6 +1,17 @@
 # Handoff
 
-## Latest (2026-12-15): graphics revamp finished (stage 4 merged)
+## Latest (2026-12-21): original character style back on the map
+- The designer asked for the characters to look like the original game again, keeping the new maps.
+  `src/art/character/classic.ts` redraws the original 16 x 20 figures (big head, flat colours, dot eyes)
+  at twice the size, so they fit the 32 px tiles. Every creator option has a simple version: all 14 hair
+  styles, head coverings, glasses, facial hair, freckles, eye colour (lower half of the dot eye), outfits,
+  stethoscope and badge. Patients in bed use the original drawing too.
+- `characterStyle` in `content/settings.json`: `"classic"` (now) or `"detailed"` (the revamp's shaded
+  figures, kept in figure.ts / hair.ts / inBed.ts). `npm run validate` checks the value.
+- Unchanged: maps and tiles, the case-screen patient and findings, the title screen layout.
+
+
+## Graphics revamp finished (2026-12-15, stage 4 merged)
 - **All four stages approved and merged to main** (live). The revamp (roadmap M6) is done.
 - **Stage 4:** case-screen patient and title screen.
   - The case-screen patient art moved from one big file (`src/art/patientBodyArt.ts`) into

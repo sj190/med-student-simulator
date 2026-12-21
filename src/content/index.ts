@@ -182,6 +182,8 @@ export interface Settings {
   walkStepMs: number;
   turnDelayMs: number;
   textCharsPerSecond: number;
+  /** "classic" = the original small, flat characters; "detailed" = the shaded characters from the art revamp. */
+  characterStyle: 'classic' | 'detailed';
   saves: {
     /** Websites allowed to show the game in a frame and keep its saves (exact origins). */
     parentOrigins: string[];
@@ -195,7 +197,7 @@ export interface Settings {
   };
 }
 
-export const settings: Settings = settingsJson;
+export const settings: Settings = settingsJson as Settings;
 
 // Every floor file in content/floors/ and dialogue file in content/dialogue/ is loaded automatically,
 // so a new floor only needs its JSON + map, not new code. (elevator.json is the elevator's list.)
