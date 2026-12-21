@@ -1,6 +1,20 @@
 # Handoff
 
-## Latest (2026-12-21): original character style back on the map
+## Latest (2026-12-21): original case-screen patient back
+- The designer compared the two case-screen pictures and chose the original. `characterStyle` in
+  `content/settings.json` now picks both the map characters and the case-screen patient
+  (`src/art/patient.ts` chooses between `src/art/patient-classic/` and `src/art/patient-detailed/`).
+- `patient-classic/` is the original picture restored exactly (checked pixel for pixel against the
+  original on 2,001 looks). Added in the same simple style (`body-head.ts`): the 10 newer hair styles,
+  hijab, turban, scrub cap, headband, round and square glasses, stubble, mustache, goatee, beard, freckles,
+  and eye colour (lower half of the pupil). Under a hijab, turban or scrub cap, the findings drawn on the
+  hair (frontal balding, unkempt tufts, singed fringe) are left out.
+- Known from the original art: the ascites / distended belly is hard to see (the bulge sits behind the
+  arms); the detailed version fixed this.
+- `patient-detailed/` is the stage 4 work, unchanged, kept for switching back.
+
+
+## Original character style back on the map (2026-12-21, published)
 - The designer asked for the characters to look like the original game again, keeping the new maps.
   `src/art/character/classic.ts` redraws the original 16 x 20 figures (big head, flat colours, dot eyes)
   at twice the size, so they fit the 32 px tiles. Every creator option has a simple version: all 14 hair
@@ -9,15 +23,14 @@
 - `characterStyle` in `content/settings.json`: `"classic"` (now) or `"detailed"` (the revamp's shaded
   figures, kept in figure.ts / hair.ts / inBed.ts). `npm run validate` checks the value.
 - Unchanged: maps and tiles, the case-screen patient and findings, the title screen layout.
-- Published (designer approved). Open question for the designer: should the case-screen patient also go back to
-  its original style?
+- Published (designer approved).
 
 
 ## Graphics revamp finished (2026-12-15, stage 4 merged)
 - **All four stages approved and merged to main** (live). The revamp (roadmap M6) is done.
 - **Stage 4:** case-screen patient and title screen.
   - The case-screen patient art moved from one big file (`src/art/patientBodyArt.ts`) into
-    `src/art/patient/`: one file per body region for the plain body (`body-*.ts`, `room.ts`) and one per
+    `src/art/patient/` (now `src/art/patient-detailed/`): one file per body region for the plain body (`body-*.ts`, `room.ts`) and one per
     region for the findings (`findings/*.ts`). `index.ts` explains the layers and drawing order.
   - The picture is now 184 x 204 at full detail (2x). The room, bed and plain patient are redrawn with the
     character toolkit (`src/art/character/paint.ts`), with every hair style, headwear, glasses, facial
@@ -175,7 +188,7 @@ attending-name fix. Committed, **not pushed**.
 - All cases are still `"status": "draft"` until the designer spot-checks them. In
   `docs/CASE-PLAN.md` every case is `reviewed`, except one spare row (`peds-pku-01`, planned, not
   needed: Peds is already at 40).
-- Many new findings were drawn in the case-screen patient art (now `src/art/patient/`) and listed in
+- Many new findings were drawn in the case-screen patient art (now `src/art/patient-classic/` and `src/art/patient-detailed/`) and listed in
   `content/catalog/findings.json`. Each was checked in the game.
 - Labs and tests were added to the catalogs as cases needed them.
 - Presentation intros now name the floor's own attending. Before, 89 intros named Dr. Hale (the IM

@@ -69,8 +69,9 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Gate 2: designer approved stage 2 (merged to main)
 - [x] Stage 3: each floor's own tiles (scripts/floors/*.mjs), about 470 tiles
 - [x] Gate 3: designer approved stage 3 (merged to main)
-- [x] Stage 4: case-screen patient (src/art/patient/, 184x204, every look option) and all 174 findings; title screen over the campus
+- [x] Stage 4: case-screen patient (src/art/patient-detailed/, 184x204, every look option) and all 174 findings; title screen over the campus
 - [x] Gate 4: designer approved stage 4 (merged to main; M6 done)
+- [x] After M6: the designer chose the original style for characters and the case-screen patient (characterStyle "classic"; the detailed art is kept)
 
 ## M7 — Case pools (content, in batches)
 Batches of ~10 cases per floor: `case-author` drafts from target topics, `case-reviewer` checks,
