@@ -1,7 +1,7 @@
 # Handoff
 
-## Latest (2026-12-21): clearer findings, Emergency Department, random encounters (branch `classic-findings`)
-**Waiting for the designer's OK. Don't merge to main until they approve.**
+## Latest (2026-12-21): clearer findings, Emergency Department, random encounters (published)
+Published (designer approved).
 - **Findings easier to see** on the original-style case-screen patient (stronger colours, darker edges,
   bigger shapes). The plain patient is unchanged, pixel for pixel. New findings: pinpoint pupils
   (`miosis`) and dark red urine (`dark-urine`, with a urinary catheter).
@@ -19,7 +19,7 @@
 - Tested in the browser: all 8 encounters played from start to grade by a script; stepping away and
   resuming, also after a reload; ED doors both ways, elevator, starting a shift, opening a bed case; study
   menu. Not played: a full ED shift with Dr. Raman's questions and the summary.
-- Next: after the OK, merge and publish. Then more ED cases (target 30) and more encounters.
+- Next: more ED cases (target 30) and more encounters.
 
 ## Original case-screen patient back (2026-12-21, published)
 - The designer compared the two case-screen pictures and chose the original. `characterStyle` in

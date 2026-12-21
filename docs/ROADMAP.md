@@ -61,7 +61,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 - [x] Emergency Department (ground floor, own entrance from the campus), 10 cases (reviewed)
 - [x] Random encounters in the lobby, campus and Study Space: 5 emergencies, 3 curbside consults (`docs/EVENTS.md`)
 - [x] Case-screen findings easier to see in the original style; places behind the patient (ED bay, street, campus, lobby)
-- [ ] Gate: designer approves (then publish)
+- [x] Gate: designer approved (published)
 - [ ] More ED cases (target 30) and more encounters
 
 ## M5 — Player
