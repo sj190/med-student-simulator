@@ -150,8 +150,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   /**
-   * The campus seen from above, slowly drifting past the hospital front, with the student standing at the
-   * entrance and a dark band behind the title so it stays readable.
+   * The campus seen from above, at the hospital front, with the student standing at the entrance and a dark band behind the title so it stays readable.
    */
   private backdrop(width: number, height: number): void {
     const grid = new GridMap(this, floors.campus.map);
@@ -161,8 +160,8 @@ export class TitleScene extends Phaser.Scene {
     const door = grid.objects('Spawns').find((o) => o.type === 'exit' && o.props.to === 'lobby');
     const doorX = door ? (door.tileX + door.tileW / 2) * TILE : grid.widthPx / 2;
     const doorY = door ? (door.tileY + door.tileH + 2) * TILE : 256;
-    cam.setScroll(doorX - width / 2 - 140, 0);
-    this.tweens.add({ targets: cam, scrollX: doorX - width / 2 + 140, duration: 26000, ease: 'Sine.easeInOut', yoyo: true, repeat: -1 });
+    // The view stands still, on whole pixels: a slow pan can only move one pixel at a time, which looks like shaking.
+    cam.setScroll(Math.round(doorX - width / 2), 0);
 
     // the student, outside the main doors
     buildCharacterTexture(this, 'title-player', playerLook());

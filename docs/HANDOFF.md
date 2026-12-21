@@ -1,6 +1,13 @@
 # Handoff
 
-## Latest (2026-12-21): clearer findings, Emergency Department, random encounters (published)
+## Latest (2026-12-21): title screen no longer shakes (branch `title-shake`, waiting for the designer's OK)
+- On the website the game opened with scrollbars for a moment, jumped, and stayed about 27 px too small.
+  `index.html` now never shows scrollbars and the canvas is a block element. Checked at 12 frame sizes.
+- The title's background stands still, centred on the hospital doors. The slow pan could only move one whole
+  pixel at a time (judder), and Phaser's rounding made the "For education only" line hop by a pixel.
+  If the pan ever comes back, keep the camera's scroll on whole pixels.
+
+## 2026-12-21: clearer findings, Emergency Department, random encounters (published)
 Published (designer approved).
 - **Findings easier to see** on the original-style case-screen patient (stronger colours, darker edges,
   bigger shapes). The plain patient is unchanged, pixel for pixel. New findings: pinpoint pupils
