@@ -7,7 +7,9 @@
 //     everything reachable on foot: scripts/lib/map-check.mjs), its tileset images, the elevator list.
 //     Study Space: the study floor's map has study stations; content/study/*.json (systems, subjects,
 //     every case's organ systems) are consistent.
-//  4. Topics: topic ids exist in content/topic-index.csv and appear in content/coverage.csv.
+//  4. Random encounters (content/events/*.json, content/dialogue/events.json): their case, places, people
+//     and drawings exist.
+//  5. Topics: topic ids exist in content/topic-index.csv and appear in content/coverage.csv.
 // Errors make the command fail (and the build, which runs this first). Warnings are advice.
 // Runs on Node 23.6+ directly (Node strips the TypeScript types itself).
 
@@ -134,9 +136,8 @@ for (const file of jsonFiles(path.join(contentDir, 'cases'))) {
 console.log('Floors');
 const floorDir = path.join(contentDir, 'floors');
 const floorIds = new Set<string>();
-const levels = new Map<number, string>();
+const levels = new Map<string, string>(); // what the elevator shows (floor number, or the label instead of it) -> floor id
 const ROTATIONS = ['im', 'surgery', 'obgyn', 'psych', 'neuro', 'peds', 'fm', 'em'];
-/** Case folders that are not a floor's pool: content/cases/events/ = random encounters (content/events/). */
 type MapObject = { name: string; type: string; x: number; y: number; properties?: { name: string; value: unknown }[] };
 const prop = (o: MapObject, k: string) => o.properties?.find((p) => p.name === k)?.value;
 const floorMaps = new Map<string, MapObject[]>(); // floor id -> its map's spawn objects
@@ -154,8 +155,9 @@ for (const file of jsonFiles(floorDir)) {
   for (const k of ['name', 'map', 'accent']) if (!f[k]) errors.push(`missing "${k}"`);
   if (f.level !== undefined) {
     if (typeof f.level !== 'number') errors.push('"level" (the floor number) must be a number');
-    else if (levels.has(f.level)) errors.push(`level ${f.level} is also used by floor "${levels.get(f.level)}"`);
-    else levels.set(f.level, f.id);
+    const shown = String(f.levelLabel ?? f.level);
+    if (levels.has(shown)) errors.push(`level "${shown}" is also used by floor "${levels.get(shown)}"`);
+    else levels.set(shown, f.id);
   }
   if (f.accent && !/^#[0-9a-fA-F]{6}$/.test(f.accent)) errors.push('"accent" must be a colour like "#2f7f7a"');
   // a ward has an attending and a case pool; a public area (lobby, campus) has neither
@@ -269,6 +271,68 @@ for (const file of jsonFiles(floorDir)) {
   if (!floorIds.has(settings.startFloor)) errors.push(`settings.json startFloor "${settings.startFloor}" is not a floor`);
   if (!['classic', 'detailed'].includes(settings.characterStyle)) errors.push(`settings.json characterStyle "${settings.characterStyle}" must be "classic" or "detailed"`);
   report('content/floors/elevator.json', errors, warnings);
+}
+
+// ---------------- random encounters
+{
+  console.log('Random encounters');
+  const lines = (v: unknown) => Array.isArray(v) && v.length > 0 && v.every((l) => typeof l === 'string' && l.trim() !== '');
+  const props = new Set([...fs.readFileSync(path.join(root, 'src', 'art', 'eventProps.ts'), 'utf8').matchAll(/^ {2}'?([a-z-]+)'?: \{ w:|^ {2}'([a-z-]+)': \{$/gm)].map((m) => m[1] ?? m[2]));
+  const usedCases = new Map<string, string>();
+  const has = (floor: string, type: string, test: (o: MapObject) => boolean) => !!floorMaps.get(floor)?.some((o) => o.type === type && test(o));
+  for (const file of jsonFiles(path.join(contentDir, 'events'))) {
+    const errors: string[] = [];
+    const warnings: string[] = [];
+    const e = readJson(file);
+    const expectedId = path.basename(file, '.json');
+    if (e.id !== expectedId) errors.push(`id "${e.id}" should match the file name "${expectedId}"`);
+    for (const k of ['title', 'place', 'objective']) if (!e[k]) errors.push(`missing "${k}"`);
+    for (const k of ['alert', 'intro', 'decline', 'after']) if (!lines(e[k])) errors.push(`"${k}" needs a list with at least one line`);
+    if (!['emergency', 'consult'].includes(e.kind)) errors.push(`kind "${e.kind}" must be "emergency" or "consult"`);
+    const c = cases.get(e.caseId);
+    if (!c) errors.push(`case "${e.caseId}" not found`);
+    else if (c.rotation !== 'events') errors.push(`case "${e.caseId}" must have rotation "events" (it is "${c.rotation}")`);
+    if (usedCases.has(e.caseId)) errors.push(`case "${e.caseId}" is already used by encounter "${usedCases.get(e.caseId)}"`);
+    usedCases.set(e.caseId, e.id);
+    if (!Array.isArray(e.floors) || !e.floors.length) errors.push('"floors" needs at least one floor');
+    for (const id of e.floors ?? []) {
+      if (!floorIds.has(id)) errors.push(`floor "${id}" does not exist`);
+      else if (floorMaps.get(id)?.some((o) => o.type === 'bed')) errors.push(`floor "${id}" is a ward; encounters only happen in public areas and the Study Space`);
+      else if (e.kind === 'consult') {
+        const spot = e.spots?.[id];
+        if (!spot) errors.push(`"spots" needs a place for floor "${id}" (where the student comes from)`);
+        else if (!has(id, 'event', (o) => o.name === spot)) errors.push(`the map of "${id}" has no event spot "${spot}"`);
+      } else if (e.person) {
+        if (!has(id, 'person', (o) => prop(o, 'personId') === e.person)) errors.push(`the map of "${id}" has no person "${e.person}"`);
+      } else if (!e.spot) errors.push('an emergency needs a "spot" (a place in the map) or a "person" (whom it happens to)');
+      else if (!has(id, 'event', (o) => o.name === e.spot)) errors.push(`the map of "${id}" has no event spot "${e.spot}"`);
+    }
+    if (e.kind === 'consult' && !(e.asker?.id && e.asker?.name)) errors.push('a consult needs an "asker" with "id" and "name"');
+    const poses = [e.patient?.pose, ...(e.cast ?? []).map((p: { pose?: string }) => p.pose)];
+    for (const p of poses) if (p !== undefined && !['stand', 'sit', 'lie'].includes(p)) errors.push(`pose "${p}" must be "stand", "sit" or "lie"`);
+    for (const p of e.cast ?? []) if (!p.id || !p.name || typeof p.dx !== 'number' || typeof p.dy !== 'number') errors.push('everyone in "cast" needs "id", "name", "dx" and "dy"');
+    for (const p of e.props ?? []) if (!props.has(p.art)) errors.push(`drawing "${p.art}" does not exist (choose from: ${[...props].join(', ')})`);
+    const speakers = new Set([e.asker?.name, c?.patient.name, ...(e.cast ?? []).map((p: { name: string }) => p.name)]);
+    for (const k of ['intro', 'decline', 'after']) {
+      for (const l of lines(e[k]) ? (e[k] as string[]) : []) {
+        const who = /^([^:(]+(?:\([^)]*\))?): /.exec(l)?.[1];
+        if (who && !speakers.has(who)) warnings.push(`"${k}": "${who}" speaks but is not in this encounter`);
+      }
+    }
+    if (typeof e.handoff === 'string') {
+      if (!floorMaps.get(e.handoff)?.some((o) => o.type === 'bed')) errors.push(`handoff "${e.handoff}" is not a floor with an attending`);
+    } else if (!e.handoff?.name || !e.handoff?.shortName) errors.push('"handoff" must be a floor id, or someone with "name" and "shortName"');
+    report(rel(file), errors, warnings);
+  }
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  for (const c of cases.values()) if (c.rotation === 'events' && !usedCases.has(c.id)) warnings.push(`case "${c.id}" is not used by any file in content/events/`);
+  const s = readJson(path.join(contentDir, 'settings.json')).events ?? {};
+  for (const k of ['firstSteps', 'steps', 'repeatSteps']) {
+    const r = s[k];
+    if (!Array.isArray(r) || r.length !== 2 || r.some((n) => typeof n !== 'number' || n < 1) || r[0] > r[1]) errors.push(`settings.json events.${k} must be two numbers, lowest first, like [70, 140]`);
+  }
+  report('content/settings.json (events)', errors, warnings);
 }
 
 // ---------------- Study Space: systems, subjects and each case's organ systems

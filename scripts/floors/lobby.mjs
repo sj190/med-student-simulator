@@ -1012,6 +1012,9 @@ prop(41, 21, 'plant'); prop(41, 23, 'plant'); prop(1, 23, 'plant');
 f.person(21, 11, 'resident-elevator', { facing: 'down', walk: [0, 8] });
 
 // ---- Light, labels --------------------------------------------------------------------------
+// ---- Where random encounters can happen (content/events/) -------------------------------------
+f.eventSpot('elevators', 18, 4);
+
 f.autoShade();
 f.lights(11, 4, W - 2, 6);
 f.lights(19, 4, W - 2, 6);

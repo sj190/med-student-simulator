@@ -1,0 +1,355 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-consult-refusal-01",
+  "status": "draft",
+  "title": "Informed refusal of blood products in pregnancy",
+  "rotation": "events",
+  "guideline": "ACOG Committee Opinion 664, Refusal of Medically Recommended Treatment During Pregnancy (2016, reaffirmed); ACOG Practice Bulletin 233, Anemia in Pregnancy (2021)",
+  "topics": [
+    { "topicId": "patient-autonomy", "name": "Assessing decision-making capacity; respecting informed refusal in pregnancy", "level": "step2" },
+    { "topicId": "advance-directives", "name": "A refusal made with capacity still applies when the patient is unconscious", "level": "step2" },
+    { "topicId": "iron-deficiency-anemia", "name": "IV iron for iron deficiency late in pregnancy", "level": "step2" },
+    { "topicId": "alternative-medicine-request-for-child", "name": "Parents cannot refuse lifesaving treatment for a child", "level": "step2" },
+    { "topicId": "placenta-accreta", "name": "Placenta accreta spectrum: previa over a cesarean scar", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Mrs. Ruthanne Colby",
+    "age": 34,
+    "sex": "F",
+    "weightKg": 71,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": { "style": "bun", "color": "#6b4a2f" }
+    },
+    "greeting": "I want you to do everything you can for me and my baby. I just can't accept blood.",
+    "afterEncounter": "Thank you for listening to me and for having a plan."
+  },
+  "opening": {
+    "time": "31 weeks' gestation",
+    "at": "Week 31",
+    "text": [
+      "The OB/GYN student says: \"My patient is a 34-year-old woman, G3P2, at 31 weeks with a placenta previa that covers the cervix. She had two vaginal births before. She came in with her second episode of painless bleeding. It has stopped, she got steroids for the baby's lungs, and a cesarean is planned for 36 to 37 weeks.\"",
+      "\"She is anemic. She was given iron tablets 2 months ago, but they upset her stomach and she takes them only now and then. When the resident asked for consent for a transfusion, she said no. For religious reasons she won't accept donor blood, even if it would save her life. The team is not sure what to do next. What would you do?\""
+    ],
+    "exam": {
+      "general": "Comfortable, resting in bed.",
+      "heent": "Pale conjunctivae.",
+      "cardio": "Regular rhythm. Soft systolic flow murmur.",
+      "pulm": "Clear to auscultation on both sides.",
+      "obstetric": "Uterus soft and nontender, fundal height 31 cm. No bleeding on the pad.",
+      "mental": "Alert, oriented and calm. Speech clear and organized."
+    },
+    "vitals": { "temp": 36.8, "hr": 92, "bp": "112/68", "rr": 16, "spo2": 99, "weight": 71 },
+    "labs": [
+      { "title": "Admission labs", "values": { "hgb": 9.1, "hct": 28, "mcv": 74, "plt": 268, "abo-rh": "A, Rh(D) positive", "ab-screen": "Negative" } }
+    ],
+    "tests": [
+      { "id": "us-ob", "result": "Single live fetus, growth appropriate for 31 weeks. Placenta covers the internal cervical os. No signs of placenta accreta." },
+      { "id": "nst", "result": "Reactive. Baseline 140/min, moderate variability, no decelerations." }
+    ],
+    "findings": ["pallor", "gravid-abdomen", "fetal-monitor", "iv-line"],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-capacity",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "patient-autonomy",
+      "ask": "Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Request a psychiatric evaluation of her competence",
+          "why": "Refusing treatment is not a sign of mental illness, and nothing in her exam suggests one. Any physician can assess capacity. Psychiatry can help when the assessment is truly unclear. Competence is a legal term decided by a court."
+        },
+        {
+          "text": "Ask her husband to sign the transfusion consent",
+          "why": "Spouses decide only when the patient lacks capacity. She is awake and able to speak for herself."
+        },
+        {
+          "text": "Talk with her in private and assess her decision-making capacity",
+          "correct": true,
+          "why": "Adults are presumed to have capacity, and high-stakes refusals deserve a careful conversation. Explain the risks, benefits and alternatives, then check four abilities: she understands the facts, appreciates that they apply to her, reasons through the options, and states a consistent choice. Speaking to her alone makes sure the choice is her own."
+        },
+        {
+          "text": "Seek a court order to allow transfusion for the fetus",
+          "why": "US obstetric ethics guidance opposes using courts to force treatment on a pregnant patient. It would also skip the first step, which is talking with her."
+        },
+        {
+          "text": "Record the refusal and avoid raising the subject again",
+          "why": "A refusal is only informed if she knows what it could mean. She needs a full discussion first, and her care planning depends on what she will accept."
+        }
+      ],
+      "keyPoint": "When a patient refuses recommended care, first talk with her and assess capacity: understanding, appreciation, reasoning and a consistent choice. Any physician can do this.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Week 31",
+        "text": [
+          "The OB/GYN student comes back: \"The attending and I talked with her alone for half an hour. She explained in her own words that she could bleed heavily at the cesarean, that donor blood could save her, and that she and the baby could die without it.\"",
+          "\"She said she wants to live and wants every other treatment. She has held this belief since she was a teenager and has told every doctor the same thing. Nobody is pressuring her, and she isn't depressed.\""
+        ],
+        "exam": {
+          "mental": "Alert and oriented. Mood good. Explains the risks and alternatives accurately and gives the same answer when asked again."
+        }
+      }
+    },
+    {
+      "id": "q2-respect",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "patient-autonomy",
+      "ask": "Which of the following is the most appropriate next step in her care?",
+      "options": [
+        {
+          "text": "Transfer her unless she agrees to accept blood",
+          "why": "Physicians should not abandon a patient or use the threat of it to win consent. A transfer makes sense only if another hospital can offer her safer bloodless care and she wants to go."
+        },
+        {
+          "text": "Tell her that blood will be given if her life is in danger",
+          "why": "Her refusal covers exactly that situation. Transfusing a patient against an informed refusal violates her autonomy and can be battery."
+        },
+        {
+          "text": "Ask the hospital ethics committee to make the decision",
+          "why": "Ethics committees advise when there is real uncertainty or conflict. They do not decide for a patient who has capacity."
+        },
+        {
+          "text": "Ask her to weigh the fetus's needs and decide again tomorrow",
+          "why": "She has already considered the risk to the baby. Pregnancy does not reduce her right to refuse, and repeated pressure to change her answer is coercive."
+        },
+        {
+          "text": "Respect and document her refusal and plan alternatives with her",
+          "correct": true,
+          "why": "She shows all four elements of capacity, and her choice is informed. An adult with capacity may refuse any treatment, even a lifesaving one, and pregnancy does not change that. Respecting the refusal also means doing everything else well: record the discussion, ask about each product and procedure, and involve anesthesia and the blood bank early."
+        }
+      ],
+      "keyPoint": "A pregnant adult with capacity may refuse any treatment, including lifesaving blood. Respect it, document it and plan the alternatives she accepts.",
+      "reveal": {
+        "time": "The next day",
+        "at": "Week 31, day 2",
+        "text": [
+          "The OB/GYN student reports: \"We went through a checklist with her. She declines donor red cells, plasma and platelets. She accepts IV iron, drugs that reduce bleeding, and cell salvage, where her own blood is collected during surgery, washed and returned. It is signed, witnessed and in her chart. She signed an advance directive that says the same, and she also named a health care agent who will follow her wishes.\"",
+          "\"Now her husband has stopped us in the hallway. He doesn't share her belief. He said, 'If she passes out, she can't object. I'm her husband, and I say give her the blood.'\""
+        ]
+      }
+    },
+    {
+      "id": "q3-husband",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "advance-directives",
+      "ask": "If she loses consciousness from bleeding during surgery, which of the following should guide the decision about donor blood?",
+      "options": [
+        {
+          "text": "Her own documented refusal",
+          "correct": true,
+          "why": "She made this decision with capacity, for this very situation, and put it in writing. It stays in force when she can no longer speak. Any surrogate must follow the patient's known wishes, not their own. The team should listen to her husband's fear and, with her permission, talk it through with both of them now."
+        },
+        {
+          "text": "Her husband's consent as next of kin",
+          "why": "A spouse is usually the surrogate only when no health care agent is named, and she has named one. Any surrogate's job is to say what the patient would want. Her wishes are known, and they are the opposite of his."
+        },
+        {
+          "text": "The emergency exception to informed consent",
+          "why": "Presumed consent applies when a patient cannot decide and her wishes are unknown. It cannot be used to get around a refusal that is already known."
+        },
+        {
+          "text": "The surgeon's judgment of her best interests",
+          "why": "Best interests is the last resort, used when nobody knows what the patient would have wanted. Here everyone knows."
+        },
+        {
+          "text": "A ruling from a judge during the operation",
+          "why": "Her refusal is informed, clear and documented, so no ruling is needed. Any legal question, such as a state rule on advance directives in pregnancy, should be settled before surgery. Waiting for a court would only delay the care she does accept."
+        }
+      ],
+      "keyPoint": "A refusal made with capacity still applies after the patient loses it. Surrogates follow the patient's known wishes; the emergency exception applies only when wishes are unknown.",
+      "reveal": {
+        "time": "The same afternoon",
+        "at": "Week 31, day 2",
+        "text": [
+          "The OB/GYN student says: \"With her permission, the attending talked with both of them. He is still worried, but he understands that it is her decision, and she is glad he knows the plan.\"",
+          "\"Her iron studies are back. The cesarean is about 5 weeks away. How do we get her hemoglobin up before then?\""
+        ],
+        "labs": [
+          { "title": "Iron studies", "values": { "ferritin": 6, "iron": 40, "tibc": 500, "tsat": 8 } },
+          { "title": "Vitamins", "values": { "b12": 410, "folate": 14 } }
+        ]
+      }
+    },
+    {
+      "id": "q4-iron",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "iron-deficiency-anemia",
+      "ask": "Which of the following is the most appropriate treatment for her anemia?",
+      "options": [
+        {
+          "text": "Oral ferrous sulfate at a higher daily dose",
+          "why": "Oral iron is first-line for mild deficiency early in pregnancy. She has not tolerated it for 2 months, a higher dose causes more stomach upset, and absorption is too slow with 5 weeks left."
+        },
+        {
+          "text": "Weekly epoetin injections without added iron",
+          "why": "Epoetin drives red cell production, but without iron there is nothing to build hemoglobin from. It is sometimes added to iron in patients who decline blood. Some brands contain human albumin, so she would need to be asked."
+        },
+        {
+          "text": "Predonation of her own blood for surgery",
+          "harmful": true,
+          "why": "Taking blood out would make her anemia worse when she may bleed at any time. Many patients who decline transfusion also decline their own blood once it has been stored."
+        },
+        {
+          "text": "Intravenous iron infusion",
+          "correct": true,
+          "why": "A ferritin of 6 and a transferrin saturation of 8% confirm iron deficiency. IV iron is safe after the first trimester and raises hemoglobin faster than tablets, without the stomach upset. It is the best choice when oral iron fails, when anemia is found late in pregnancy, or when a patient at high risk of bleeding declines transfusion."
+        },
+        {
+          "text": "Repeat blood count at 36 weeks",
+          "why": "Every gram of hemoglobin is a safety margin for a patient who will not accept donor blood. The weeks before surgery are the time to treat, not to wait."
+        }
+      ],
+      "keyPoint": "IV iron is preferred for iron deficiency in later pregnancy when oral iron fails or is not tolerated, or when hemoglobin must rise before surgery.",
+      "reveal": {
+        "time": "5 weeks later",
+        "at": "Week 36",
+        "text": [
+          "The OB/GYN student calls you from the operating room: \"Two iron infusions brought her hemoglobin to 11.6. She is 36 weeks and 3 days and is having her cesarean now. The baby is doing well. But the lower part of the uterus, where the placenta was attached, kept bleeding, and she has lost 1.8 liters.\"",
+          "\"She got oxytocin and other uterotonics, tranexamic acid and compression sutures, and she is now under general anesthesia. The bleeding has just slowed down. The cell salvage machine has collected and washed about 500 mL of her red cells. Someone in the room is asking if we should just give donor blood, since she is asleep.\""
+        ],
+        "exam": {
+          "general": "Under general anesthesia. Pale and cool.",
+          "heent": "Breathing tube in place. Pale conjunctivae.",
+          "obstetric": "Uterus firm with compression sutures in place. Slow oozing from the lower segment.",
+          "mental": "Cannot be assessed: under general anesthesia."
+        },
+        "vitals": { "temp": 36.2, "hr": 124, "bp": "84/48", "rr": 14, "spo2": 99, "o2": "Ventilator, 50% oxygen" },
+        "labs": [
+          { "title": "During surgery", "values": { "hgb": 7.0, "plt": 172, "inr": 1.1, "fibrinogen": 290, "lactate": 3.4 } }
+        ],
+        "findings": ["pallor", "endotracheal-tube", "iv-bag", "foley-catheter"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-salvage",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "patient-autonomy",
+      "ask": "In addition to intravenous fluids and control of the bleeding, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transfuse donor red cells, since she cannot object now",
+          "why": "Anesthesia does not cancel her decision. She refused donor blood for this exact situation, with capacity and in writing."
+        },
+        {
+          "text": "Return her own washed red cells from cell salvage",
+          "correct": true,
+          "why": "She agreed to cell salvage in advance, and it can raise her hemoglobin within minutes without donor blood. Cell salvage is used in cesareans with a high risk of bleeding; washing and a filter remove most amniotic fluid material. This is why each product and procedure was discussed one by one beforehand."
+        },
+        {
+          "text": "Discard the salvaged cells, since she refused transfusion",
+          "harmful": true,
+          "why": "Her refusal covers donor blood. She clearly accepted cell salvage, so withholding it would deny her a treatment she chose while she is in shock."
+        },
+        {
+          "text": "Ask her husband which blood products to give",
+          "why": "Her own choices are documented for every product, so there is nothing for a surrogate to decide. Update him, but do not ask him to overrule her."
+        },
+        {
+          "text": "Give epoetin and recheck her hemoglobin tomorrow",
+          "why": "Epoetin takes days to weeks to raise hemoglobin. It may help her recovery, but it does nothing for shock now."
+        }
+      ],
+      "keyPoint": "Respecting a refusal includes giving every treatment the patient did accept. Cell salvage returns her own washed red cells and can be used at cesarean when heavy bleeding is expected.",
+      "reveal": {
+        "time": "3 days later",
+        "at": "Postpartum day 3",
+        "text": [
+          "The OB/GYN student comes by with news: \"She got her own cells back, and her pressure recovered in the operating room. The bleeding stopped without a hysterectomy. She never received donor blood.\"",
+          "\"She's walking, holding her son and getting one more dose of IV iron before she goes home. Her husband thanked the team for being honest with both of them.\""
+        ],
+        "exam": {
+          "general": "Sitting up, comfortable, holding her baby.",
+          "heent": "Mildly pale conjunctivae.",
+          "obstetric": "Uterus firm, below the umbilicus. Light lochia. Incision clean and dry.",
+          "mental": "Alert, oriented, good mood."
+        },
+        "vitals": { "temp": 36.8, "hr": 88, "bp": "114/70", "rr": 16, "spo2": 99, "o2": "room air" },
+        "labs": [
+          { "title": "Postpartum day 3", "values": { "hgb": 8.4, "plt": 240, "cr": 0.7 } }
+        ],
+        "findings": ["pallor", "iv-line", "abdominal-dressing"],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You go over Mrs. Colby's case with the OB/GYN resident: how her capacity was assessed, why her refusal still held under anesthesia, and how iron and cell salvage carried her through surgery.",
+    "questions": [
+      {
+        "id": "p1-child",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "alternative-medicine-request-for-child",
+        "lead": "Good. Now change one thing: the patient is a child.",
+        "ask": "A 6-year-old boy is brought in after a car crash with a ruptured spleen. He is in hemorrhagic shock and will probably die without a transfusion. His parents are both present and refuse blood for him on religious grounds. Which of the following is the most appropriate next step?",
+        "options": [
+          {
+            "text": "Respect the parents' refusal and give only IV fluids",
+            "harmful": true,
+            "why": "Adults may refuse for themselves, but parents may not refuse lifesaving treatment for a child. Fluids alone will not replace the red cells he is losing."
+          },
+          {
+            "text": "Transfuse now despite the parents' refusal",
+            "correct": true,
+            "why": "Parental authority ends where refusal would likely lead to a child's death or serious harm. In an emergency, treat first and notify the hospital's legal and child protection teams at the same time. If there were time, a court order would be sought before treatment."
+          },
+          {
+            "text": "Obtain a court order before any transfusion",
+            "why": "This is the right route when the need is serious but not immediate. He is in hemorrhagic shock, and waiting for a judge could cost his life."
+          },
+          {
+            "text": "Ask the boy whether he wants the transfusion",
+            "why": "It is kind to explain things to a 6-year-old, but he cannot give or refuse consent for lifesaving care."
+          },
+          {
+            "text": "Wait for an ethics committee recommendation",
+            "why": "Ethics review helps in disagreements that are not urgent. It must not delay emergency care for a child."
+          }
+        ],
+        "keyPoint": "Parents cannot refuse lifesaving treatment for a child. Emergency: treat now. Not immediate: seek a court order."
+      },
+      {
+        "id": "p2-accreta",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "placenta-accreta",
+        "lead": "Good. One more thing, about the placenta.",
+        "ask": "A 37-year-old woman, G4P3, is at 29 weeks. Her three children were all born by cesarean. Ultrasound shows a placenta previa over the old scar, irregular blood-filled spaces in the placenta, and loss of the clear zone between the placenta and the uterine muscle. Which of the following is the most appropriate delivery plan?",
+        "options": [
+          {
+            "text": "Induction of labor at 39 weeks with blood available",
+            "harmful": true,
+            "why": "A placenta that covers the cervix rules out vaginal birth, and labor would cause severe hemorrhage."
+          },
+          {
+            "text": "Cesarean at 39 weeks with manual removal of the placenta",
+            "harmful": true,
+            "why": "Pulling on a placenta that has grown into the uterine wall causes massive bleeding. Waiting until 39 weeks also raises the chance of an unplanned, emergency delivery."
+          },
+          {
+            "text": "Emergency cesarean today after one dose of steroids",
+            "why": "She is stable at 29 weeks, so delivery now would expose the baby to prematurity for no gain."
+          },
+          {
+            "text": "Cesarean hysterectomy at 34-35 weeks at a referral center",
+            "correct": true,
+            "why": "Previa over several cesarean scars with these ultrasound signs means placenta accreta spectrum: the placenta attaches to or grows into the muscle because the normal decidua is missing. The usual plan is a scheduled cesarean at 34 0/7 to 35 6/7 weeks with the placenta left in place, followed by hysterectomy, by an experienced team."
+          },
+          {
+            "text": "Cervical cerclage and delivery when labor begins",
+            "why": "A cerclage treats cervical insufficiency. It does nothing for a placenta grown into the uterus, and labor is what must be avoided."
+          }
+        ],
+        "keyPoint": "Previa plus prior cesareans: suspect placenta accreta spectrum. Plan cesarean hysterectomy at 34 0/7 to 35 6/7 weeks and do not try to remove the placenta."
+      }
+    ]
+  }
+}

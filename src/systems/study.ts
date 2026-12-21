@@ -13,9 +13,9 @@ import {
   studyText,
   type AttendingInfo,
   type ShiftInfo,
-  type WardFloor,
 } from '../content';
 import { cases, type CaseFile, type QuestionKind } from '../content/catalogs';
+import { eventForCase, eventText, handoffFor } from '../content/events';
 import type { DialogueBox } from './DialogueBox';
 import type { CaseHistory } from './casePool';
 import { runOverScene } from './encounter';
@@ -60,10 +60,11 @@ const caseSystems = (caseSystemsJson as { cases: Record<string, string[]> }).cas
 
 export const studySizes = config.sizes;
 
-/** Shelves = the floors with a case pool, in elevator order (top to bottom). */
-export const studyShelves: (StudyChoice & { floor: WardFloor })[] = elevatorFloors
-  .filter(isWard)
-  .map((f) => ({ id: f.rotation, name: f.name, floor: f }));
+/** Shelves = the floors with a case pool, in elevator order (top to bottom), then the random encounters. */
+export const studyShelves: StudyChoice[] = [
+  ...elevatorFloors.filter(isWard).map((f) => ({ id: f.rotation, name: f.name })),
+  { id: 'events', name: eventText.studyShelf },
+];
 
 export function defaultSetup(): StudySetup {
   return { shelves: [], systems: [], subjects: [], ...config.defaults };
@@ -106,13 +107,15 @@ const allCases = Object.values(cases)
  */
 export function matchingCases(setup: Pick<StudySetup, FilterGroup>, override?: { group: FilterGroup; picked: string[] }): string[] {
   return allCases
+    // random encounters stay a surprise: they can be studied once the student has met them
+    .filter((c) => c.rotation !== 'events' || progress.history.hasSeen(c.id))
     .filter((c) => GROUPS.every((g) => matches(c, g, override?.group === g ? override.picked : setup[g])))
     .map((c) => c.id);
 }
 
 /** Choices for one group that at least one case has (systems no case uses yet are left out). */
 export function choicesFor(group: FilterGroup): StudyChoice[] {
-  if (group === 'shelves') return studyShelves;
+  if (group === 'shelves') return studyShelves.filter((s) => s.id !== 'events' || matchingCases({ shelves: ['events'], systems: [], subjects: [] }).length > 0);
   const list = group === 'systems' ? config.systems : config.subjects;
   return list.filter((ch) => matchingCases({ shelves: [], systems: [], subjects: [] }, { group, picked: [ch.id] }).length > 0);
 }
@@ -148,6 +151,8 @@ export function describeSetup(setup: StudySetup): string {
 
 /** The attending of the floor a case comes from (asks the case's follow-up questions). */
 function attendingFor(c: CaseFile): AttendingInfo | undefined {
+  const event = eventForCase(c.id);
+  if (event) return handoffFor(event);
   const f = Object.values(floors).find((fl) => isWard(fl) && fl.rotation === c.rotation);
   return f?.attending;
 }

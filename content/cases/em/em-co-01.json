@@ -1,0 +1,267 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-co-01",
+  "status": "draft",
+  "title": "Carbon monoxide poisoning in a whole household",
+  "rotation": "em",
+  "guideline": "ACEP clinical policy on acute carbon monoxide poisoning (2025); Undersea and Hyperbaric Medical Society indications for hyperbaric oxygen",
+  "topics": [
+    { "topicId": "carbon-monoxide-poisoning", "name": "Carbon monoxide poisoning: recognition, co-oximetry, oxygen, hyperbaric oxygen, delayed neurologic effects", "level": "step2" },
+    { "topicId": "carbon-monoxide-poisoning", "name": "Why pulse oximetry and PaO2 stay normal in carbon monoxide poisoning", "level": "step1" },
+    { "topicId": "oxygen-hemoglobin-dissociation-curve", "name": "Carboxyhemoglobin: less oxygen carried and a left-shifted curve", "level": "step1" },
+    { "topicId": "methemoglobinemia", "name": "Methemoglobinemia as a lookalike: saturation near 85% and methylene blue", "level": "step2" },
+    { "topicId": "cyanide-poisoning", "name": "Cyanide blocks cytochrome c oxidase", "level": "step1" }
+  ],
+  "patient": {
+    "name": "Mrs. Helga Strand",
+    "age": 48,
+    "sex": "F",
+    "weightKg": 68,
+    "appearance": { "skin": "#ffdbac", "hair": { "style": "bob", "color": "#d8b45a" } },
+    "greeting": "My head is pounding. I must have fainted. Is my family still in the waiting room?",
+    "afterEncounter": "We have an alarm on every floor now. Thank you."
+  },
+  "opening": {
+    "time": "On arrival, 8:40 AM in January",
+    "at": "Arrival",
+    "text": [
+      "A 48-year-old woman is brought to the emergency department by her husband after she fainted in the kitchen this morning. He found her on the floor; she woke after about a minute and was confused. She has had a dull headache, nausea and dizziness for 3 days. The symptoms are worst when she wakes up and nearly disappear while she is at work.",
+      "Her husband and 16-year-old son also have headaches this week. They thought the whole family had the flu, but nobody has had a fever, cough, sore throat or muscle aches. It has been very cold, and the old gas furnace has been running day and night.",
+      "She has no medical problems, takes no medicines and does not smoke."
+    ],
+    "exam": {
+      "general": "Tired, holding her head. No rash. Skin color normal.",
+      "heent": "No scalp wound. Throat clear. Pupils 4 mm, equal and reactive.",
+      "cardio": "Tachycardic, regular rhythm. No murmur.",
+      "pulm": "Clear on both sides.",
+      "neuro": "Gives the wrong day and is slow to answer. Neck supple. No focal weakness. Slightly unsteady when she walks."
+    },
+    "vitals": { "temp": 36.7, "hr": 108, "bp": "126/78", "rr": 22, "spo2": 99, "weight": 68 },
+    "labs": [{ "title": "Bedside", "values": { "poc-glu": 112 } }],
+    "findings": ["iv-line", "emesis-basin"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Which of the following is the most likely cause of her symptoms?",
+      "options": [
+        { "text": "Influenza", "why": "Influenza also spreads through a household in winter, which is why this diagnosis is often missed. But it causes fever, cough and muscle aches, which none of them have, and it does not improve each time a person leaves the house." },
+        { "text": "Subarachnoid hemorrhage", "why": "Fainting with a headache raises this concern, but the headache would be sudden and at its worst within a minute or so. It would not come and go for 3 days, and it would not affect her husband and son." },
+        { "text": "Carbon monoxide poisoning", "correct": true, "why": "Several people in one home have headache, nausea and dizziness without fever, during cold weather with an old gas furnace running, and she improves away from the house. That pattern is carbon monoxide until proven otherwise. Fainting and confusion mark a serious exposure. Cherry-red skin is a late and unreliable sign, so its absence means nothing." },
+        { "text": "Migraine with aura", "why": "Migraine is common at her age, but it is usually throbbing and one-sided with light sensitivity. It does not explain 3 people falling ill together or an episode of fainting with confusion." },
+        { "text": "Bacterial meningitis", "why": "Meningitis can cause headache and confusion, but she has no fever and her neck is supple. Three mild days that clear at work would be very unusual." }
+      ],
+      "keyPoint": "Headache, nausea and dizziness in several people under one roof, without fever, better away from home: think carbon monoxide. Furnaces, generators, grills and car exhaust are common sources.",
+      "reveal": {
+        "text": [
+          "The resident agrees that carbon monoxide is the leading concern. A nurse points at the monitor: \"Her saturation is 99% on room air. Shall we hold off on oxygen until the blood tests are back?\" An arterial blood sample has just been drawn."
+        ]
+      }
+    },
+    {
+      "id": "q2-oxygen-first",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "100% oxygen by non-rebreather mask now", "correct": true, "why": "Treat on suspicion. A high oxygen pressure pushes carbon monoxide off hemoglobin: its half-life falls from about 4-6 hours on room air to about 60-90 minutes on 100% oxygen. A normal pulse oximeter reading does not rule out poisoning, and the sample has already been drawn, so there is nothing to wait for." },
+        { "text": "Room air until the blood results are back", "harmful": true, "why": "Waiting leaves her brain and heart short of oxygen. The treatment is safe and simple, and her saturation reading is falsely reassuring." },
+        { "text": "2 L/min oxygen by nasal cannula, titrated to 94%", "why": "The usual saturation target does not work here, because the monitor cannot tell carboxyhemoglobin from oxyhemoglobin. Low-flow oxygen clears carbon monoxide much more slowly than 100% oxygen." },
+        { "text": "CT scan of the head before any treatment", "why": "A head CT is reasonable if the diagnosis stays unclear or she has signs of head injury. It should not delay oxygen, the treatment for the most likely and most dangerous problem." },
+        { "text": "Endotracheal intubation and ventilation", "why": "Intubation delivers 100% oxygen reliably and is needed in coma or when the airway is not protected. She is awake and breathing well, so a tight-fitting mask is enough." }
+      ],
+      "keyPoint": "Suspected carbon monoxide poisoning: remove from the source and give 100% oxygen by non-rebreather mask at once. Do not wait for tests, and do not titrate to pulse oximetry.",
+      "reveal": {
+        "text": [
+          "She is placed on 100% oxygen by non-rebreather mask with cardiac monitoring. The arterial sample drawn while she was breathing room air is ready to go to the laboratory, and the technician asks which analysis you need."
+        ],
+        "vitals": { "spo2": 100, "o2": "15 L non-rebreather mask" },
+        "findings": ["face-mask", "iv-line", "ecg-leads"]
+      }
+    },
+    {
+      "id": "q3-co-oximetry",
+      "kind": "test",
+      "level": "step1",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Which of the following tests is most accurate for confirming the diagnosis?",
+      "options": [
+        { "text": "Pulse oximetry on another finger", "why": "A standard pulse oximeter uses two wavelengths of light and reads carboxyhemoglobin almost as if it were oxyhemoglobin. It would read normal on every finger." },
+        { "text": "Arterial oxygen pressure (PaO2)", "why": "PaO2 measures oxygen dissolved in plasma. The lungs are normal and the plasma fills with oxygen as usual, so PaO2 is normal even when much of the hemoglobin is blocked." },
+        { "text": "Calculated oxygen saturation (SaO2)", "why": "A basic blood gas analyzer estimates saturation from PaO2, assuming the hemoglobin is normal. With a normal PaO2 it reports a falsely normal saturation." },
+        { "text": "Co-oximetry of the blood sample", "correct": true, "why": "Co-oximetry uses many wavelengths of light and measures each form of hemoglobin directly: oxyhemoglobin, deoxyhemoglobin, carboxyhemoglobin and methemoglobin. It gives the carboxyhemoglobin percentage and the true saturation. Venous blood works just as well as arterial. Levels over about 3% in nonsmokers, or 10% in smokers, are abnormal." },
+        { "text": "Serum lactate concentration", "why": "Lactate can rise when tissues lack oxygen and helps judge severity, but many conditions raise it. It does not identify carbon monoxide." }
+      ],
+      "keyPoint": "Confirm carbon monoxide poisoning with co-oximetry (carboxyhemoglobin level, venous or arterial). Pulse oximetry, PaO2 and calculated saturation all look normal.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The results are back. The oximeter read 99% on room air, but co-oximetry of the same moment's blood shows a true saturation of 70%. The gap of 29 points is almost exactly her carboxyhemoglobin level.",
+          "Her headache is a little better on oxygen. She has no chest pain, but she still cannot remember the morning."
+        ],
+        "vitals": { "hr": 102, "bp": "122/76", "rr": 20 },
+        "labs": [
+          { "title": "Arterial blood gas with co-oximetry (room air, on arrival)", "values": { "abg-ph": 7.37, "abg-pco2": 36, "abg-po2": 96, "abg-hco3": 20, "abg-sao2": 70, "co-hb": 28, "met-hb": 0.6 } },
+          { "title": "Basic metabolic panel", "values": { "na": 139, "k": 4.0, "cl": 104, "hco3": 21, "bun": 14, "cr": 0.8, "glu": 108 }, "calc": ["ag"] },
+          { "title": "Other blood tests", "values": { "lactate": 3.6, "trop": 0.12, "hgb": 13.6, "ck": 140 } },
+          { "title": "Urine", "values": { "hcg-urine": "Negative" } }
+        ],
+        "tests": [
+          { "id": "ecg", "result": "Sinus tachycardia, rate 104. New 1 mm ST-segment depression in V4-V6. No ST elevation." },
+          { "id": "ct-head", "result": "No bleeding, fracture, mass or swelling." }
+        ]
+      }
+    },
+    {
+      "id": "q4-hyperbaric",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "In addition to continuing 100% oxygen, which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Emergency coronary angiography", "why": "Her troponin and ST changes most likely come from too little oxygen reaching the heart, not from a blocked artery. She has no chest pain or ST elevation. Restoring oxygen delivery comes first; the heart can be evaluated further afterward." },
+        { "text": "Referral for hyperbaric oxygen therapy", "correct": true, "why": "She has several reasons to be referred: loss of consciousness, ongoing confusion and unsteadiness, signs of heart injury, and a carboxyhemoglobin level over 25%. Hyperbaric oxygen shortens the half-life to about 20-30 minutes and may lower the risk of lasting memory and thinking problems. Trials disagree on how much it helps, so call a hyperbaric center or poison control early to decide together, and keep 100% oxygen running." },
+        { "text": "Intravenous methylene blue", "why": "Methylene blue treats methemoglobinemia, in which heme iron is oxidized. Her methemoglobin is normal at 0.6%, and the drug does not remove carbon monoxide." },
+        { "text": "Emergency hemodialysis", "why": "Carbon monoxide is bound tightly to hemoglobin inside red cells, so dialysis does not remove it. It leaves the body through the lungs." },
+        { "text": "Discharge when the headache clears", "harmful": true, "why": "Headache improves quickly, but she fainted and has signs of brain and heart injury. Going home would also return her to the source." }
+      ],
+      "keyPoint": "Consider hyperbaric oxygen for carbon monoxide poisoning with loss of consciousness, neurologic signs, heart injury, severe acidosis, a level over 25%, or pregnancy at a lower level (about 15-20%).",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "The hyperbaric center accepts her and the transport team is on its way. After 90 minutes of 100% oxygen her carboxyhemoglobin has fallen from 28% to 14%. The transfer goes ahead: the fall shows the oxygen is working, but it does not undo the fainting, confusion or heart injury.",
+          "Her husband comes to the bedside. He and their son have mild headaches, and a volunteer with a fingertip oximeter told them they are both at 98%. He wants to take their son home and check whether the furnace is still working."
+        ],
+        "vitals": { "hr": 92, "bp": "120/74", "rr": 18, "spo2": 100 },
+        "labs": [{ "title": "Repeat co-oximetry (on 100% oxygen)", "values": { "co-hb": 14, "lactate": 1.9 } }],
+        "exam": { "neuro": "Knows the day now but still slow with calculations. Unsteady on heel-to-toe walking." },
+        "findings": ["face-mask", "iv-line", "ecg-leads"]
+      }
+    },
+    {
+      "id": "q5-household",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Which of the following is the most appropriate advice for her husband and son?",
+      "options": [
+        { "text": "Go home and rest, since both saturations are normal", "harmful": true, "why": "Their oximeter readings are as misleading as hers was. Both have symptoms, and the house may still be full of carbon monoxide." },
+        { "text": "Go home, open the windows and restart the furnace", "harmful": true, "why": "Entering the house and running the furnace could poison them again. Opening windows is not a repair." },
+        { "text": "Go home once a carbon monoxide alarm has been bought", "harmful": true, "why": "An alarm on every floor and near bedrooms is essential from now on, but it only warns of a leak. The source must be found and fixed before anyone goes back." },
+        { "text": "Stay with relatives and return only if either one faints", "harmful": true, "why": "Staying away from the house is right, but both have symptoms now. Waiting for one of them to faint means waiting for severe poisoning." },
+        { "text": "Be tested and treated here, and stay out of the house", "correct": true, "why": "Everyone who shared the air was exposed. Both should have carboxyhemoglobin measured by co-oximetry and be given oxygen, even with mild symptoms. Nobody, pets included, should be in the house until the fire department or gas company has found the source and declared it safe. Many health departments also require these cases to be reported." }
+      ],
+      "keyPoint": "One case of carbon monoxide poisoning means checking everyone in the building. Nobody returns until the source is found and fixed.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "Her husband and son had carboxyhemoglobin levels of 11% and 9% and recovered fully on oxygen. The fire department found a cracked heat exchanger in the furnace, which has been replaced. Mrs. Strand had hyperbaric treatment and went home 2 days later, feeling normal, with a normal troponin and ECG. Alarms are now installed on every floor.",
+          "Today her husband brings her back to the emergency department. She was well for more than 2 weeks. Over the past 5 days she has become forgetful and quiet, moves slowly, and has twice been incontinent of urine. She has no headache or fever, and nobody else is ill."
+        ],
+        "vitals": { "temp": 36.8, "hr": 76, "bp": "118/72", "rr": 14, "spo2": 98, "o2": "room air" },
+        "labs": [
+          { "title": "Co-oximetry", "values": { "co-hb": 1 } },
+          { "title": "Other blood tests", "values": { "na": 140, "glu": 95, "tsh": 1.9, "b12": 480 } }
+        ],
+        "tests": [
+          { "id": "mri-brain", "result": "Matching areas of high T2 signal in the globus pallidus on both sides and in the white matter around the ventricles. Ventricles normal in size. No stroke, bleeding or mass." }
+        ],
+        "exam": {
+          "general": "Quiet, no distress.",
+          "neuro": "Recalls 1 of 3 words after 5 minutes. Slow movements with mild stiffness in both arms. Short, shuffling steps. No focal weakness.",
+          "mental": "Little spontaneous speech. Denies sadness or suicidal thoughts."
+        },
+        "findings": ["masked-face"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-delayed-sequelae",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "carbon-monoxide-poisoning",
+      "ask": "Which of the following is the most likely explanation for her new symptoms?",
+      "options": [
+        { "text": "Normal pressure hydrocephalus", "why": "This also causes gait trouble, incontinence and memory loss. But it develops over months in older people, and the ventricles are large. Hers are normal in size." },
+        { "text": "Early Alzheimer disease", "why": "Alzheimer disease is rare at 48, takes years to develop and does not usually change walking or bladder control early. Her decline took 5 days." },
+        { "text": "Delayed effects of carbon monoxide", "correct": true, "why": "Some patients recover, stay well for days to weeks (usually 2-40 days), and then develop memory loss, personality change, parkinsonism or incontinence. Injury to the globus pallidus and the deep white matter is typical. Older age, loss of consciousness and long exposure raise the risk, and it can occur even after hyperbaric oxygen." },
+        { "text": "A new carbon monoxide exposure", "why": "This always deserves a check, but her carboxyhemoglobin is 1%, the furnace was replaced, alarms are in place, and nobody else at home is ill." },
+        { "text": "Major depressive disorder", "why": "Depression can slow thinking and movement, but it does not cause shuffling, incontinence or matching lesions on MRI, and she denies low mood." }
+      ],
+      "keyPoint": "Carbon monoxide can cause delayed neurologic problems 2-40 days after recovery: memory loss, personality change, parkinsonism, incontinence, with globus pallidus and white matter injury. Warn patients and arrange follow-up.",
+      "reveal": {
+        "time": "Over the next months",
+        "at": "Month 6",
+        "text": [
+          "Neurology confirms the diagnosis. There is no proven drug treatment, so the plan is rehabilitation: memory exercises, physical therapy and support for her family. The team explains that most patients improve within a year.",
+          "Six months later she walks normally, the incontinence is gone, and she is back at work part time with reminders on her phone."
+        ],
+        "vitals": { "temp": 36.7, "hr": 70, "bp": "116/72", "rr": 14, "spo2": 99 },
+        "exam": { "neuro": "Recalls 3 of 3 words after 5 minutes. Normal gait and muscle tone." },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mrs. Strand's case to the attending: the household pattern, the gap between the oximeter and co-oximetry, her oxygen treatment and her delayed symptoms.",
+    "questions": [
+      {
+        "id": "p1-dissociation-curve",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "oxygen-hemoglobin-dissociation-curve",
+        "lead": "Let's go back to the hemoglobin.",
+        "ask": "Compared with normal blood, which of the following best describes the oxygen-hemoglobin dissociation curve in carbon monoxide poisoning?",
+        "options": [
+          { "text": "Right shift, with a lower maximum oxygen content", "why": "The maximum content is lower, but the shift is the other way. A right shift (acidosis, fever, high 2,3-BPG) would help hemoglobin release oxygen to tissues." },
+          { "text": "Left shift, with a lower maximum oxygen content", "correct": true, "why": "Carbon monoxide binds heme about 200-250 times more strongly than oxygen, so fewer sites can carry oxygen and the curve levels off lower. The sites that still hold oxygen are locked in the high-affinity (R) state, which shifts the curve left, so less oxygen is released. That is why 28% carboxyhemoglobin is worse than losing 28% of the hemoglobin to anemia." },
+          { "text": "Left shift, with a normal maximum oxygen content", "why": "This describes alkalosis, low temperature, low 2,3-BPG or fetal hemoglobin. In carbon monoxide poisoning the occupied sites also lower the maximum content." },
+          { "text": "Right shift, with a normal maximum oxygen content", "why": "This is the change in exercise, fever or acidosis. Oxygen is released more easily and no binding sites are blocked." },
+          { "text": "No shift, with a lower maximum oxygen content", "why": "This describes simple anemia: there is less hemoglobin, but each molecule behaves normally." }
+        ],
+        "keyPoint": "Carbon monoxide does two things to hemoglobin: it blocks oxygen sites (lower content) and makes the rest hold on tighter (left shift). Anemia lowers content only."
+      },
+      {
+        "id": "p2-methemoglobinemia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "methemoglobinemia",
+        "lead": "Now another hemoglobin problem that fools the oximeter.",
+        "ask": "A 34-year-old woman turns blue-gray minutes after benzocaine spray is used on her throat. She is short of breath. Pulse oximetry stays at 85% on 100% oxygen, PaO2 is 310 mmHg, and her blood is chocolate brown. She has no other conditions and takes no medicines. Which of the following is the most appropriate treatment?",
+        "options": [
+          { "text": "Hyperbaric oxygen", "why": "This is considered in severe carbon monoxide poisoning. It is only a backup in methemoglobinemia when methylene blue fails or cannot be used." },
+          { "text": "Hydroxocobalamin", "why": "This binds cyanide to form vitamin B12. Cyanide poisoning follows fires or nitroprusside, and it does not turn the blood brown." },
+          { "text": "Nebulized albuterol", "why": "Albuterol treats bronchospasm. Her PaO2 of 310 shows that her lungs are moving oxygen into the blood very well." },
+          { "text": "Methylene blue", "correct": true, "why": "Benzocaine oxidized her heme iron from Fe2+ to Fe3+, which cannot carry oxygen. Clues are cyanosis that oxygen does not fix, a reading stuck near 85%, a normal or high PaO2 and brown blood. Methylene blue, working through NADPH, turns Fe3+ back into Fe2+. Avoid it in G6PD deficiency (it cannot work and causes hemolysis) and be careful with serotonergic drugs." },
+          { "text": "Racemic epinephrine", "why": "This is for upper-airway swelling with stridor. Swelling would not give a PaO2 of 310 with brown blood." }
+        ],
+        "keyPoint": "Cyanosis with a normal PaO2, a reading near 85% that ignores oxygen, and chocolate-brown blood = methemoglobinemia (benzocaine, dapsone, nitrites). Treat with methylene blue unless G6PD deficient."
+      },
+      {
+        "id": "p3-cyanide",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "cyanide-poisoning",
+        "lead": "Last one. Fires can produce a second gas.",
+        "ask": "A man rescued from a burning apartment is comatose with low blood pressure. His lactate is 14 mmol/L, and the oxygen content of his venous blood is unusually high. In addition to carbon monoxide poisoning, cyanide poisoning is suspected. Which of the following best explains his lactic acidosis?",
+        "options": [
+          { "text": "Inhibition of cytochrome c oxidase", "correct": true, "why": "Cyanide binds the Fe3+ in cytochrome c oxidase (complex IV) and stops the electron transport chain. Cells cannot use the oxygen that arrives, so they switch to anaerobic metabolism, lactate climbs, and venous blood stays rich in oxygen. In a fire victim, coma, low blood pressure and lactate of 8-10 mmol/L or more justify hydroxocobalamin without waiting for a level." },
+          { "text": "Uncoupling of oxidative phosphorylation", "why": "Uncouplers such as high-dose salicylate let protons leak across the inner mitochondrial membrane. Oxygen use goes up and energy is lost as heat, so venous oxygen would be low." },
+          { "text": "Oxidation of heme iron to the Fe3+ state", "why": "This is methemoglobinemia. It lowers how much oxygen the blood carries, so venous oxygen would not be high." },
+          { "text": "Direct inhibition of the ATP synthase channel", "why": "Oligomycin does this. It is a laboratory toxin and is not found in smoke." },
+          { "text": "Damage to alveoli that blocks oxygen uptake", "why": "Smoke can injure the lungs, but that would lower oxygen in both arterial and venous blood. High venous oxygen means the tissues are not using it." }
+        ],
+        "keyPoint": "Cyanide blocks complex IV: cells cannot use oxygen, lactate is very high and venous oxygen stays high. Fire victim with coma, low blood pressure and high lactate: give hydroxocobalamin."
+      }
+    ]
+  }
+}

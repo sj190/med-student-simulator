@@ -57,6 +57,13 @@ Each session takes the next unchecked item, ends with a playable build + commit 
   subject, cases back to back, session summary (`content/study/`)
 - [ ] Designer: check the organ systems suggested for each case (`content/study/case-systems.json`)
 
+## M4.8 — Emergency Department and random encounters
+- [x] Emergency Department (ground floor, own entrance from the campus), 10 cases (reviewed)
+- [x] Random encounters in the lobby, campus and Study Space: 5 emergencies, 3 curbside consults (`docs/EVENTS.md`)
+- [x] Case-screen findings easier to see in the original style; places behind the patient (ED bay, street, campus, lobby)
+- [ ] Gate: designer approves (then publish)
+- [ ] More ED cases (target 30) and more encounters
+
 ## M5 — Player
 - [x] Character creator (skin tone, hair, clothes): opens on first play, "Change your look" on the title screen
 - [x] Autosave and load: this browser on its own, or the website's account/device save when framed (docs/SAVES.md)

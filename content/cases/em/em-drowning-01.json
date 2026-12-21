@@ -1,0 +1,623 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-drowning-01",
+  "status": "draft",
+  "title": "Nonfatal drowning in a cold lake, with frostbitten fingers",
+  "rotation": "em",
+  "guideline": "AHA/AAP focused update on resuscitation following drowning (2024), with the Wilderness Medical Society guidelines on drowning (2024), frostbite (2024) and accidental hypothermia (2019)",
+  "topics": [
+    {
+      "topicId": "drowning",
+      "name": "Nonfatal drowning: oxygen first, supportive care, who is admitted",
+      "level": "step2"
+    },
+    {
+      "topicId": "drowning",
+      "name": "Surfactant loss and leaky alveoli after water aspiration",
+      "level": "step1"
+    },
+    {
+      "topicId": "frostbite",
+      "name": "Frostbite: rapid rewarming in warm water with pain control",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-respiratory-distress-syndrome",
+      "name": "ARDS as a delayed complication of drowning",
+      "level": "step2"
+    },
+    {
+      "topicId": "global-cerebral-ischemia",
+      "name": "Neurons most vulnerable to a global lack of oxygen",
+      "level": "step1"
+    },
+    {
+      "topicId": "oxygen-hemoglobin-dissociation-curve",
+      "name": "Cold shifts the oxygen-hemoglobin curve to the left",
+      "level": "step1"
+    },
+    {
+      "topicId": "levels-of-prevention",
+      "name": "Primary prevention of childhood drowning: four-sided pool fencing",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Theo Lockhart",
+    "age": 6,
+    "sex": "M",
+    "weightKg": 21,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#c9a24a"
+      }
+    },
+    "greeting": "His father: He went through the ice. He was under for a minute or two before I got him out. Theo, tell them your name.",
+    "afterEncounter": "His father: Thank you for checking on him again. Theo, say hello."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 6-year-old boy is brought to the emergency department by ambulance after falling through thin ice on a lake in January. His father pulled him out after an estimated 1 to 2 minutes under water. Theo was limp and not breathing. His father gave rescue breaths, and within a minute Theo coughed, vomited water and began to breathe on his own. His father then carried him for about 25 minutes to the road in freezing wind before the ambulance reached them.",
+      "He has not lost consciousness again but is sleepy and keeps coughing. He did not dive or hit his head. He was healthy before today, takes no medicines, and his vaccines are up to date. He is still in his wet jacket and mittens."
+    ],
+    "exam": {
+      "general": "Sleepy but answers his name and follows simple commands. Shivering. Clothes soaked.",
+      "heent": "Lips blue. No signs of head injury. Protects his airway, strong cough.",
+      "cardio": "Tachycardic, regular rhythm. Capillary refill 4 seconds.",
+      "pulm": "Fast breathing with mild intercostal retractions. Coarse crackles on both sides.",
+      "abdomen": "Mildly full, not tender.",
+      "neuro": "Glasgow Coma Scale score 14 (eyes open to voice). Pupils equal and reactive. Moves all limbs. No neck tenderness."
+    },
+    "vitals": {
+      "temp": 32.8,
+      "hr": 132,
+      "bp": "98/60",
+      "rr": 38,
+      "spo2": 84,
+      "weight": 21
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 134
+        }
+      }
+    ],
+    "findings": [
+      "cyanosis",
+      "pallor",
+      "tachypnea",
+      "tremor"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-step",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "drowning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Rapid sequence intubation",
+          "why": "Intubation is for a patient who cannot protect the airway, is tiring, or stays severely hypoxic despite oxygen and noninvasive support. He is awake enough to follow commands, has a strong cough, and has not yet been given any oxygen."
+        },
+        {
+          "text": "Abdominal thrusts to clear the lungs",
+          "why": "Thrusts do not remove water that has already reached the alveoli. They delay oxygen and make vomiting and aspiration more likely.",
+          "harmful": true
+        },
+        {
+          "text": "High-concentration oxygen by face mask",
+          "correct": true,
+          "why": "Drowning harms through lack of oxygen, so correcting hypoxemia comes before everything else. He is breathing on his own and protects his airway, so start with a non-rebreather mask at 10-15 L/min and watch the response. If he tires, becomes less responsive or stays hypoxic, support his breathing with positive pressure."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "Crackles here come from inhaled water and injured alveoli, not from too much fluid in the circulation. A diuretic would shrink the blood volume of a cold child with poor perfusion and would not improve his oxygen."
+        },
+        {
+          "text": "Forced-air warming blanket",
+          "why": "He does need warming, and it follows within minutes. At a saturation of 84%, oxygen comes first: airway and breathing are treated before temperature."
+        }
+      ],
+      "keyPoint": "In drowning, the first priority is reversing hypoxemia. An awake patient who protects the airway gets high-concentration oxygen first; intubate for respiratory failure or loss of airway protection.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Arrival",
+        "text": [
+          "With the mask on, his lips turn pink. A sensor on his forehead is used because his fingers are too cold to give a reliable reading.",
+          "The core temperature is confirmed at 32.8 C with a rectal probe. He is still shivering in his wet clothes, and the monitor shows sinus tachycardia."
+        ],
+        "vitals": {
+          "hr": 126,
+          "bp": "100/62",
+          "rr": 34,
+          "spo2": 95,
+          "o2": "15 L non-rebreather mask"
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 135,
+              "k": 3.6,
+              "cl": 102,
+              "hco3": 17,
+              "bun": 12,
+              "cr": 0.5,
+              "glu": 138
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Venous blood gas",
+            "values": {
+              "vbg-ph": 7.26,
+              "vbg-pco2": 40,
+              "vbg-hco3": 17
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 5.1
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "Patchy hazy opacities around both hila. Normal heart size. No pneumothorax or rib fracture."
+          },
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 126. Normal intervals. No Osborn (J) waves. No ST changes."
+          }
+        ],
+        "findings": [
+          "face-mask",
+          "pallor",
+          "tachypnea",
+          "tremor",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-rewarming",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "drowning",
+      "ask": "Which of the following is the most appropriate way to treat his low body temperature?",
+      "options": [
+        {
+          "text": "Dry him and apply a forced-air warming blanket",
+          "correct": true,
+          "why": "A core temperature of 32 to 35 C is mild hypothermia. He is shivering and has a stable pulse, so external warming is enough: take off the wet clothes, dry him, cover him and blow warm air over the trunk. Warmed intravenous fluids and warm humidified oxygen help to stop further heat loss."
+        },
+        {
+          "text": "Layer blankets over the clothes he is wearing",
+          "why": "Blankets alone can warm a dry, shivering patient with mild hypothermia. Wet clothes keep drawing heat out of his skin, so they must come off first."
+        },
+        {
+          "text": "Start warm-water lavage through chest tubes",
+          "why": "Warming from the inside with lavage is for severe hypothermia, usually with cardiac arrest, when faster methods such as extracorporeal warming are not available. It is far too invasive for a shivering child at 32.8 C."
+        },
+        {
+          "text": "Rub his arms and legs briskly to bring back heat",
+          "why": "Rubbing damages cold or frozen skin and adds almost no heat. Rough handling can also set off arrhythmias in patients who are more deeply hypothermic.",
+          "harmful": true
+        },
+        {
+          "text": "Hold him at 33 C for 24 hours to protect the brain",
+          "why": "Targeted temperature control is considered for patients who stay comatose after cardiac arrest. He is awake and talking, so cold has only risks for him: arrhythmia, poor clotting and shivering that uses up oxygen."
+        }
+      ],
+      "keyPoint": "Mild hypothermia (32-35 C) with shivering and a stable pulse: remove wet clothing, dry, insulate and warm the outside of the body. Invasive core warming is for severe hypothermia with instability or arrest.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Minute 40",
+        "text": [
+          "His core temperature is 34.0 C and rising, and he is fully awake. When his wet mittens came off, his fingertips were white. He says that he cannot feel them."
+        ],
+        "exam": {
+          "general": "Awake and talking in full sentences. Shivering less.",
+          "extremities": "Fingertips of both hands are white, cold and waxy, firm on the surface but soft underneath, with no feeling to light touch. Two of them look slightly blue. Radial pulses strong on both sides. Toes pink and warm.",
+          "neuro": "Glasgow Coma Scale score 15."
+        },
+        "vitals": {
+          "temp": 34,
+          "hr": 112,
+          "bp": "102/64",
+          "rr": 30,
+          "spo2": 96,
+          "o2": "6 L face mask"
+        },
+        "findings": [
+          "face-mask",
+          "iv-line",
+          "tremor",
+          "raynaud-fingers"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-fingers",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "frostbite",
+      "ask": "Which of the following is the most appropriate next step in management of his fingers?",
+      "options": [
+        {
+          "text": "Air drying at room temperature",
+          "why": "Slow warming leaves the tissue frozen for longer and saves less of it. When there is no risk of the fingers freezing again, rapid rewarming is better."
+        },
+        {
+          "text": "Intravenous heparin infusion",
+          "why": "Heparin by itself does not improve frostbite. It is only an add-on when a thrombolytic is given for deep frostbite with poor blood flow after rewarming."
+        },
+        {
+          "text": "Heating pad placed directly on the hands",
+          "why": "Dry heat warms unevenly, and numb fingers cannot sense a burn. Heating pads, fires and radiant heaters can turn frostbite into a burn.",
+          "harmful": true
+        },
+        {
+          "text": "Nitroglycerin ointment on the fingertips",
+          "why": "A surface vasodilator does not thaw the tissue. Warm water does, and it is the treatment that has been shown to save tissue."
+        },
+        {
+          "text": "Immersion in circulating water at 37-39 C",
+          "correct": true,
+          "why": "White, waxy, numb skin after freezing cold is frostbite. Rapid rewarming in circulating warm water limits the time the tissue stays frozen. It takes about 30 minutes, until the skin is red and soft. It hurts, so give pain medicine before starting. In mild hypothermia the fingers can be treated while the body is warming. In moderate or severe hypothermia, raise the core temperature first."
+        }
+      ],
+      "keyPoint": "Frostbite: rapid rewarming in circulating water at 37-39 C with pain control, once refreezing is not a risk. Never use dry heat or rubbing.",
+      "reveal": {
+        "time": "Hour 3",
+        "at": "Hour 3",
+        "text": [
+          "He is given ibuprofen and a small dose of intranasal fentanyl before the soak. His fingertips turn red and soft, and feeling returns. Two clear blisters form. The hands are dressed loosely with dry gauze between the fingers and raised on a pillow.",
+          "He still coughs. When the oxygen is taken off for a few minutes, his saturation falls to 90%. His father says: That lake water was filthy. Does he need antibiotics?"
+        ],
+        "exam": {
+          "pulm": "Breathing comfortably. Fine crackles at both bases. No wheezing.",
+          "extremities": "Fingertips red, warm and tender, with small clear blisters on two fingers. Capillary refill 2 seconds."
+        },
+        "vitals": {
+          "temp": 36.7,
+          "hr": 104,
+          "rr": 28,
+          "spo2": 96,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Repeat labs",
+            "values": {
+              "lactate": 1.8,
+              "hco3": 21,
+              "wbc": 12.1
+            }
+          }
+        ],
+        "findings": [
+          "nasal-cannula",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-lung-care",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "drowning",
+      "ask": "Which of the following is the most appropriate management of his lungs at this time?",
+      "options": [
+        {
+          "text": "Intravenous ampicillin-sulbactam",
+          "why": "Preventive antibiotics have not been shown to help after drowning, even in lake water, and they select for resistant bacteria. Give them later if he develops signs of pneumonia, such as new fever with a new focal opacity, or if the water was grossly contaminated with sewage."
+        },
+        {
+          "text": "Intravenous methylprednisolone",
+          "why": "Steroids do not improve recovery of the lungs after drowning and can raise the risk of infection. They would help only if he had another reason, such as an asthma attack."
+        },
+        {
+          "text": "Oxygen as needed with close monitoring",
+          "correct": true,
+          "why": "Lung injury from inhaled water is treated with support: enough oxygen to keep the saturation normal, repeated exams, and a step up to positive pressure if he worsens. There is no drug that reverses it, and most awake children recover in a few days."
+        },
+        {
+          "text": "Bronchoscopy to wash out the water",
+          "why": "The water is absorbed quickly and cannot be washed out of the alveoli. Bronchoscopy is reserved for suspected solid material, such as mud or a plant fragment, blocking an airway."
+        },
+        {
+          "text": "Inhaled nitric oxide by face mask",
+          "why": "Inhaled nitric oxide is sometimes tried in ventilated patients whose hypoxemia does not respond to other treatment. He needs only 2 L of oxygen."
+        }
+      ],
+      "keyPoint": "Lung injury after drowning is treated with oxygen and support. Routine antibiotics, steroids and diuretics do not help.",
+      "reveal": {
+        "time": "Hour 6",
+        "at": "Hour 6",
+        "text": [
+          "Theo has eaten a sandwich and wants to watch cartoons. His father says that he looks like himself again and asks if they can go home tonight. They live 50 minutes from the hospital."
+        ],
+        "exam": {
+          "general": "Alert, playful, breathing without effort.",
+          "pulm": "Fine crackles still heard at both bases."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 98,
+          "bp": "104/64",
+          "rr": 25,
+          "spo2": 92,
+          "o2": "room air"
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-disposition",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "drowning",
+      "ask": "Which of the following is the most appropriate disposition?",
+      "options": [
+        {
+          "text": "Discharge now with a clinic visit tomorrow",
+          "why": "He looks well, but his saturation is 92% and he has crackles. Worsening after drowning can come hours later, and he would be 50 minutes from help."
+        },
+        {
+          "text": "Admit to a monitored bed on oxygen as needed",
+          "correct": true,
+          "why": "A drowning patient can go home after about 4 to 8 hours of observation only if mental status, breathing, lung exam and room-air saturation are all normal. He still has low oxygen and crackles, and he needed rescue breaths at the scene, so he is admitted and watched until he no longer needs oxygen. Anyone who needed rescue breaths or CPR should be taken to a hospital, even if they seem well."
+        },
+        {
+          "text": "Admit to intensive care for early intubation",
+          "why": "He is alert, breathing easily and needs little or no oxygen. Intubation has its own risks and is not done to prevent a decline that may never come."
+        },
+        {
+          "text": "Discharge if a repeat chest x-ray is unchanged",
+          "why": "A chest x-ray can lag behind the lungs. The decision rests on symptoms, exam and oxygen saturation, and his are still abnormal."
+        },
+        {
+          "text": "Discharge with a home pulse oximeter",
+          "why": "A home device cannot treat him if his lungs worsen overnight. Low saturation on room air is itself the reason to stay."
+        }
+      ],
+      "keyPoint": "After drowning, discharge only if the patient has no symptoms and has a normal mental status, lung exam and room-air saturation after about 4-8 hours of observation. Any hypoxemia or abnormal lung exam means admission.",
+      "reveal": {
+        "time": "That night, on the pediatric ward",
+        "at": "Hour 14",
+        "text": [
+          "At 2 a.m. the nurse calls. Over the past 2 hours Theo has needed more and more oxygen and is breathing hard. He has no fever."
+        ],
+        "exam": {
+          "general": "Awake, anxious, speaking in short phrases.",
+          "cardio": "Tachycardic, regular rhythm. No murmur or gallop. No jugular venous distension.",
+          "pulm": "Nasal flaring, intercostal and suprasternal retractions. Crackles throughout both lungs. No wheezing.",
+          "abdomen": "Soft. Liver edge not enlarged.",
+          "extremities": "No edema. Capillary refill 2 seconds. Fingertips dressed."
+        },
+        "vitals": {
+          "temp": 37.2,
+          "hr": 138,
+          "bp": "108/66",
+          "rr": 46,
+          "spo2": 89,
+          "o2": "50% oxygen by face mask"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (on 50% oxygen)",
+            "values": {
+              "abg-ph": 7.38,
+              "abg-pco2": 34,
+              "abg-po2": 58,
+              "abg-hco3": 20,
+              "abg-sao2": 89
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 12.8,
+              "hct": 38,
+              "plt": 290
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "result": "New diffuse hazy opacities throughout both lungs. Normal heart size. No pleural effusion or pneumothorax."
+          },
+          {
+            "id": "tte",
+            "result": "Normal left and right ventricular size and function. No pericardial effusion."
+          }
+        ],
+        "findings": [
+          "face-mask",
+          "iv-line",
+          "tachypnea",
+          "retractions"
+        ],
+        "mood": "unwell",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q6-worsening",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "drowning",
+      "ask": "Which of the following best explains the change in his condition?",
+      "options": [
+        {
+          "text": "Swallowed lake water overloading the circulation",
+          "why": "Few patients inhale or swallow enough water to change blood volume. He has no edema, jugular distension or large liver, and his heart size and function are normal."
+        },
+        {
+          "text": "Bacterial pneumonia from organisms in the lake",
+          "why": "Pneumonia after drowning usually appears after a day or more, with fever and often a focal opacity. He has no fever, a normal white cell count and diffuse changes on both sides."
+        },
+        {
+          "text": "Left ventricular failure caused by the cold",
+          "why": "Cold and hypoxia can weaken the heart for a short time, but his echocardiogram shows normal ventricular function."
+        },
+        {
+          "text": "Surfactant loss with leaky alveolar membranes",
+          "correct": true,
+          "why": "Inhaled water washes out and inactivates surfactant and damages the alveolar-capillary membrane. Alveoli collapse or fill with protein-rich fluid, so blood passes through lung that is not ventilated (a shunt). Hours later this can become acute respiratory distress syndrome: diffuse opacities on both sides, normal heart function, and a PaO2/FiO2 ratio of 58/0.5 = 116. The treatment is positive pressure, which holds alveoli open."
+        },
+        {
+          "text": "Mucus plugging of the main airways from asthma",
+          "why": "A plug causes loss of volume in one area, and asthma causes wheezing with too much air in the lungs. He has no asthma history, no wheezing and diffuse opacities."
+        }
+      ],
+      "keyPoint": "Inhaled water, fresh or salt, washes out surfactant and injures the alveolar membrane. The result is shunt, stiff lungs and sometimes ARDS hours after the event.",
+      "reveal": {
+        "time": "Over the next 5 days",
+        "at": "Day 5",
+        "text": [
+          "He is moved to the pediatric intensive care unit and given positive pressure through a mask, with positive end-expiratory pressure to keep his alveoli open. His oxygen need falls over the next day, and he never needs a breathing tube. By day 3 he is on room air.",
+          "On day 5 his lungs are clear, his thinking and walking are normal, and the skin of his fingertips is peeling but healthy underneath. He goes home. His father has signed the family up for a class on ice and water safety."
+        ],
+        "exam": {
+          "general": "Alert, playful, walking around the ward.",
+          "pulm": "Clear on both sides.",
+          "extremities": "Superficial peeling of two fingertips. Normal feeling and movement."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 90,
+          "bp": "102/62",
+          "rr": 22,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Theo to the attending: the time under water, the rescue breaths, his oxygen needs, his temperature, his fingers and why he could not go home that evening.",
+    "questions": [
+      {
+        "id": "p1-vulnerable-neurons",
+        "kind": "complication",
+        "level": "step1",
+        "topicId": "global-cerebral-ischemia",
+        "lead": "He was lucky. The brain is what we worry about most after a drowning.",
+        "ask": "A child who was under water for much longer has a prolonged cardiac arrest and survives with severe memory loss. Which of the following cells are most vulnerable to a global lack of oxygen and blood flow?",
+        "options": [
+          {
+            "text": "Motor neurons of the anterior horn",
+            "why": "The spinal cord tolerates global ischemia better than the hippocampus and cortex do. Loss of anterior horn cells causes flaccid weakness, not memory loss."
+          },
+          {
+            "text": "Pyramidal neurons of the hippocampus",
+            "correct": true,
+            "why": "The CA1 pyramidal neurons of the hippocampus are among the first cells to die in global ischemia, along with cerebellar Purkinje cells and the pyramidal cells of cortical layers 3, 5 and 6. They have a high energy demand and strong glutamate input. Their loss leaves the patient unable to form new memories."
+          },
+          {
+            "text": "Astrocytes of the subcortical white matter",
+            "why": "Glial cells survive a lack of oxygen longer than neurons. Astrocytes multiply afterward and form the glial scar."
+          },
+          {
+            "text": "Schwann cells of the peripheral nerves",
+            "why": "Schwann cells and peripheral nerves tolerate lack of blood flow for hours. The brain is injured within minutes."
+          },
+          {
+            "text": "Ependymal cells of the lateral ventricles",
+            "why": "Ependymal cells line the ventricles and are not selectively lost in global ischemia. Their injury would not explain memory loss."
+          }
+        ],
+        "keyPoint": "Global ischemia first injures the CA1 neurons of the hippocampus, the Purkinje cells of the cerebellum and the pyramidal neurons of the cortex."
+      },
+      {
+        "id": "p2-cold-hemoglobin",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "oxygen-hemoglobin-dissociation-curve",
+        "lead": "Think back to when he arrived at 32.8 C.",
+        "ask": "Which of the following describes the direct effect of a low body temperature on hemoglobin?",
+        "options": [
+          {
+            "text": "Higher oxygen affinity, curve shifted to the left",
+            "correct": true,
+            "why": "Cold makes hemoglobin hold oxygen more tightly. The curve shifts left, the P50 falls, and less oxygen is released to the tissues at any given PO2. This is one more reason to warm a hypoxic patient. A high pH, a low PCO2, low 2,3-BPG and fetal hemoglobin shift it the same way."
+          },
+          {
+            "text": "Lower oxygen affinity, curve shifted to the right",
+            "why": "This is the effect of heat, acid, a high PCO2 and high 2,3-BPG. In exercising muscle it helps to unload oxygen. His acidosis pushed the curve this way, but the cold itself did the opposite."
+          },
+          {
+            "text": "Lower oxygen-carrying capacity, same P50",
+            "why": "This describes anemia, in which there is less hemoglobin and each molecule binds oxygen normally. Cold changes how tightly oxygen is held, not the amount of hemoglobin."
+          },
+          {
+            "text": "Oxidation of heme iron from Fe2+ to Fe3+",
+            "why": "This is methemoglobinemia, caused by oxidant drugs such as benzocaine and dapsone. Cold does not oxidize the iron."
+          },
+          {
+            "text": "Loss of cooperative binding between subunits",
+            "why": "Loss of cooperativity turns the S-shaped curve into a hyperbola, as in myoglobin. Cooling moves the curve but keeps its shape."
+          }
+        ],
+        "keyPoint": "Cold, alkalosis, low PCO2, low 2,3-BPG and fetal hemoglobin shift the oxygen-hemoglobin curve to the left: hemoglobin holds oxygen more tightly."
+      },
+      {
+        "id": "p3-prevention",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "levels-of-prevention",
+        "lead": "His father mentioned a 2-year-old daughter and a new pool in the back yard.",
+        "ask": "Which of the following is the most effective primary prevention against drowning for the 2-year-old?",
+        "options": [
+          {
+            "text": "Inflatable armbands whenever she is outside",
+            "why": "Armbands are toys. They can slip off or lose air, and they give adults false confidence. A properly fitted life jacket is the safe choice near open water."
+          },
+          {
+            "text": "Infant swimming lessons in place of a fence",
+            "why": "Lessons from about 1 year of age can lower the risk, but no toddler is safe in water because of lessons. They add to barriers and supervision and do not replace them."
+          },
+          {
+            "text": "CPR training for both of her parents",
+            "why": "This is valuable and can save a life, as it did for Theo. It limits harm after a drowning has begun, so it is not primary prevention."
+          },
+          {
+            "text": "A floating alarm on the surface of the pool",
+            "why": "An alarm sounds only after the child is in the water. It can be an extra layer but does not keep her away from the pool."
+          },
+          {
+            "text": "Four-sided fencing with a self-latching gate",
+            "correct": true,
+            "why": "Most toddlers who drown in home pools reach the water during a short gap in supervision, when nobody expects them to be swimming. A fence at least 4 feet high on all four sides, with a self-closing and self-latching gate, separates the pool from the house and yard and prevents most of these deaths. It works together with an adult within arm's reach whenever she is in the water."
+          }
+        ],
+        "keyPoint": "Primary prevention stops the event before it happens. For toddlers and home pools, the best proven measure is four-sided fencing with a self-closing, self-latching gate, plus supervision within arm's reach."
+      }
+    ]
+  }
+}

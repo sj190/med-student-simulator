@@ -1,0 +1,630 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-organophosphate-01",
+  "status": "draft",
+  "title": "Organophosphate poisoning in a farm worker",
+  "rotation": "em",
+  "guideline": "AHA focused update on cardiac arrest or life-threatening toxicity due to poisoning (2023)",
+  "topics": [
+    {
+      "topicId": "organophosphate-poisoning",
+      "name": "Organophosphate poisoning: recognition, decontamination, atropine to dry lungs, pralidoxime",
+      "level": "step2"
+    },
+    {
+      "topicId": "organophosphate-poisoning",
+      "name": "Intermediate syndrome: delayed respiratory muscle weakness",
+      "level": "step2"
+    },
+    {
+      "topicId": "autonomic-drugs",
+      "name": "Muscarinic vs nicotinic effects; atropine vs pralidoxime",
+      "level": "step1"
+    },
+    {
+      "topicId": "pseudocholinesterase-deficiency",
+      "name": "Prolonged paralysis from succinylcholine when plasma cholinesterase is low",
+      "level": "step1"
+    },
+    {
+      "topicId": "anticholinergic-toxicity",
+      "name": "Anticholinergic vs sympathomimetic toxicity",
+      "level": "step2"
+    },
+    {
+      "topicId": "botulism",
+      "name": "Botulinum toxin blocks acetylcholine release",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Ramon Ibarra",
+    "age": 44,
+    "sex": "M",
+    "weightKg": 78,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "short",
+        "color": "#141414"
+      },
+      "outfit": "tee",
+      "shirt": "#7a8450",
+      "pants": "#4a4a3a",
+      "facialHair": "stubble"
+    },
+    "greeting": "I cannot... get my breath. My chest is full of water. My stomach...",
+    "afterEncounter": "I am breathing well now. They checked the other men on my crew too."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 44-year-old farm worker is driven to the emergency department by a coworker. Two hours ago he was working in a field that had just been sprayed for insects, and his shirt and trousers became soaked. Over the past hour he has developed sweating, runny eyes, drooling, vomiting, cramps and watery diarrhea, and now he is short of breath.",
+      "He has no asthma, heart disease or allergies, and he takes no medicines. He is still in his work clothes, which are damp and have a strong chemical smell. He is given high-flow oxygen by mask at the ambulance entrance, and his mouth is being suctioned."
+    ],
+    "exam": {
+      "general": "Drenched in sweat, drooling, frightened, speaking two or three words at a time.",
+      "heent": "Pupils 1 mm on both sides. Tears running down his face. Frothy saliva.",
+      "cardio": "Slow, regular rhythm. No murmur. Neck veins flat.",
+      "pulm": "Loud wheezes and wet crackles over both lungs.",
+      "abdomen": "Soft, mild cramping tenderness. Very active bowel sounds.",
+      "neuro": "Awake, slightly confused. Fine muscle twitching in the calves and shoulders. Strength 4/5 in the arms and legs.",
+      "skin": "Wet with sweat. No rash or hives."
+    },
+    "vitals": {
+      "temp": 36.4,
+      "hr": 48,
+      "bp": "104/62",
+      "rr": 30,
+      "spo2": 88,
+      "o2": "15 L nonrebreather mask",
+      "weight": 78
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 178
+        }
+      }
+    ],
+    "findings": [
+      "miosis",
+      "diaphoresis",
+      "drooling",
+      "tachypnea",
+      "face-mask"
+    ],
+    "mood": "unwell",
+    "setting": "street"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "organophosphate-poisoning",
+      "ask": "Which of the following is the most likely cause of his condition?",
+      "options": [
+        {
+          "text": "Severe allergic reaction",
+          "why": "Anaphylaxis can cause wheezing, vomiting and diarrhea, but with a fast heart rate and usually hives or swelling. It does not cause pinpoint pupils or muscle twitching."
+        },
+        {
+          "text": "Organophosphate poisoning",
+          "correct": true,
+          "why": "Everything that acetylcholine drives is overactive. Muscarinic: small pupils, tears, saliva, sweat, wheezing, wet lungs, vomiting, diarrhea and a slow heart. Nicotinic: muscle twitching and weakness. Organophosphate insecticides block acetylcholinesterase and are absorbed through the skin, the lungs and the gut."
+        },
+        {
+          "text": "Opioid overdose",
+          "why": "Opioids cause pinpoint pupils too, but with slow breathing, quiet bowels and dry skin. He is breathing 30 times a minute with diarrhea and heavy secretions."
+        },
+        {
+          "text": "Carbon monoxide poisoning",
+          "why": "Carbon monoxide causes headache, dizziness and confusion, typically in an enclosed space. It does not cause secretions or small pupils."
+        },
+        {
+          "text": "Acute heart failure",
+          "why": "Heart failure could explain wet lungs, but not small pupils, diarrhea, tears and twitching in a man with flat neck veins."
+        }
+      ],
+      "keyPoint": "Cholinergic toxicity = wet patient with small pupils, a slow heart, wheezing and diarrhea (muscarinic) plus twitching and weakness (nicotinic). In a farm worker, think organophosphate.",
+      "reveal": {
+        "text": [
+          "Dr. Raman agrees. Staff are gathering at the entrance, and a nurse in thin latex gloves and no gown reaches out to help him onto a bed."
+        ]
+      }
+    },
+    {
+      "id": "q2-decontaminate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "organophosphate-poisoning",
+      "ask": "Along with oxygen and suction, which of the following should be done first?",
+      "options": [
+        {
+          "text": "Give activated charcoal through a nasogastric tube",
+          "why": "He was exposed through the skin and lungs, not by swallowing. A tube and charcoal in a vomiting, confused patient add a risk of aspiration."
+        },
+        {
+          "text": "Send red cell cholinesterase and wait for the result",
+          "harmful": true,
+          "why": "A low level supports the diagnosis, but the result can take days. Treatment is based on the clinical picture."
+        },
+        {
+          "text": "Admit him to intensive care and undress him there",
+          "harmful": true,
+          "why": "Every minute in wet clothes adds to the dose, and carrying them through the hospital exposes more people."
+        },
+        {
+          "text": "Put on protective gear, remove his clothes, wash his skin",
+          "correct": true,
+          "why": "He is still absorbing poison from his clothes, and anyone who touches them can be poisoned too. Staff need gowns, eye protection and nitrile or neoprene gloves, because these chemicals pass through latex. Remove and bag all clothing, then wash skin and hair with plenty of soap and water. Decontamination runs side by side with life-saving treatment and never delays it."
+        },
+        {
+          "text": "Place him in a negative-pressure room with N95 masks",
+          "why": "Airborne isolation is for infections such as tuberculosis. The main danger to staff here is skin contact with the liquid."
+        }
+      ],
+      "keyPoint": "Organophosphate exposure: protect the staff, take off all clothing, wash skin and hair with soap and water, and treat at the same time.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Min 5",
+        "text": [
+          "His clothes are sealed in bags and he has been washed by staff in protective gear. An IV line is in. Saliva and froth keep filling his mouth despite suction. The poison control center is on the phone."
+        ],
+        "vitals": {
+          "hr": 46,
+          "bp": "100/60",
+          "rr": 32,
+          "spo2": 87
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (on oxygen)",
+            "values": {
+              "abg-ph": 7.27,
+              "abg-pco2": 52,
+              "abg-po2": 60,
+              "abg-hco3": 23,
+              "abg-sao2": 87
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus bradycardia, rate 46. QRS 90 ms, QTc 465 ms. No ST-segment changes."
+          }
+        ],
+        "findings": [
+          "miosis",
+          "diaphoresis",
+          "drooling",
+          "tachypnea",
+          "face-mask",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "unwell",
+        "setting": "ed"
+      }
+    },
+    {
+      "id": "q3-atropine",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "organophosphate-poisoning",
+      "ask": "Which of the following is the most appropriate initial drug treatment?",
+      "options": [
+        {
+          "text": "Intravenous atropine",
+          "correct": true,
+          "why": "Drowning in his own secretions is the immediate threat to his life. Atropine competes with acetylcholine at muscarinic receptors, dries the airways, opens the bronchi and speeds the heart. In adults start with 1-2 mg IV (many protocols use 2-5 mg when poisoning is severe), more than the usual dose for a slow heart, and double it every 3-5 minutes until the lungs are clear. It also crosses into the brain. Keep intubation equipment ready in case the airway cannot be kept clear."
+        },
+        {
+          "text": "Intravenous pralidoxime alone",
+          "why": "Pralidoxime frees the blocked enzyme but works too slowly to clear his airways, and it can briefly inhibit the enzyme itself. It is given together with atropine, never instead of it.",
+          "harmful": true
+        },
+        {
+          "text": "Intravenous physostigmine",
+          "harmful": true,
+          "why": "Physostigmine blocks acetylcholinesterase, the same thing the poison does. It would make him worse. Its use is severe anticholinergic toxicity."
+        },
+        {
+          "text": "Intravenous furosemide",
+          "why": "The fluid in his lungs comes from overactive glands, not from heart failure. Furosemide would only lower his blood pressure."
+        },
+        {
+          "text": "Nebulized albuterol with IV methylprednisolone",
+          "why": "Albuterol may ease the wheeze a little but does not dry the secretions. Steroids have no role."
+        }
+      ],
+      "keyPoint": "Atropine is the first and most important drug in organophosphate poisoning: 1-2 mg IV in adults (2-5 mg if severe), doubled every 3-5 minutes.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Min 10",
+        "text": [
+          "He was given 3 mg of atropine IV 5 minutes ago. The nurse points to the monitor, where his heart rate has jumped. He is still coughing up frothy fluid."
+        ],
+        "vitals": {
+          "hr": 118,
+          "bp": "128/76",
+          "rr": 28,
+          "spo2": 90
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 3.4,
+              "cl": 104,
+              "hco3": 22,
+              "bun": 18,
+              "cr": 1,
+              "glu": 186,
+              "ca": 9.1
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "lactate": 3.1,
+              "lipase": 94
+            }
+          }
+        ],
+        "exam": {
+          "heent": "Pupils 4 mm on both sides. Mouth still filling with saliva.",
+          "cardio": "Tachycardic, regular rhythm.",
+          "pulm": "Wheezes and wet crackles still heard over both lungs."
+        },
+        "findings": [
+          "diaphoresis",
+          "drooling",
+          "tachypnea",
+          "face-mask",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-titrate",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "organophosphate-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop atropine because his heart rate is over 100/min",
+          "harmful": true,
+          "why": "A fast heart rate is not a reason to stop. His lungs are still full of fluid, and low oxygen itself speeds the heart. Stopping now could be fatal."
+        },
+        {
+          "text": "Stop atropine because his pupils are no longer small",
+          "harmful": true,
+          "why": "Pupils respond early and are a poor guide to the dose. The lungs show whether he has had enough."
+        },
+        {
+          "text": "Give a second dose of atropine, twice as large",
+          "correct": true,
+          "why": "The end point is a chest clear of secretions and wheeze, with a heart rate above 80 and a systolic pressure above 80. Pupil size and tachycardia do not set the limit. Double the dose every 3-5 minutes until the lungs are clear; some patients need very large totals. Then run an infusion at 10-20% of the total dose per hour."
+        },
+        {
+          "text": "Add an esmolol infusion to slow his heart rate",
+          "harmful": true,
+          "why": "A beta blocker would tighten his airways and could bring back the dangerous bradycardia."
+        },
+        {
+          "text": "Switch from atropine to inhaled ipratropium only",
+          "why": "Ipratropium acts only in the airways and is too weak for this. It can be added to atropine but does not replace it."
+        }
+      ],
+      "keyPoint": "Titrate atropine to clear, dry lungs, not to pupil size. Tachycardia is not a reason to stop.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Min 25",
+        "text": [
+          "After 6 mg and then 12 mg more (21 mg in total), his chest is clear and he can speak in full sentences. An atropine infusion is running.",
+          "He says his arms and legs feel heavy. He can lift his head from the pillow, but he tires quickly."
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "132/78",
+          "rr": 20,
+          "spo2": 97,
+          "o2": "4 L nasal cannula"
+        },
+        "exam": {
+          "general": "Tired. Speaking in full sentences.",
+          "heent": "Pupils 5 mm on both sides. Mouth dry.",
+          "pulm": "Clear on both sides.",
+          "abdomen": "Soft. Bowel sounds quieter.",
+          "neuro": "Alert. Muscle twitching continues in the calves and shoulders. Strength 4-/5 in the arms and legs.",
+          "skin": "Dry."
+        },
+        "findings": [
+          "nasal-cannula",
+          "iv-bag",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-pralidoxime",
+      "kind": "management",
+      "level": "step1",
+      "topicId": "autonomic-drugs",
+      "ask": "Which of the following is the most appropriate drug to add for his muscle twitching and weakness?",
+      "options": [
+        {
+          "text": "Neostigmine",
+          "harmful": true,
+          "why": "Neostigmine blocks acetylcholinesterase and raises acetylcholine even more. It is used for myasthenia gravis and to reverse some muscle relaxants, and would harm him."
+        },
+        {
+          "text": "A larger dose of atropine",
+          "why": "Atropine blocks only muscarinic receptors. Skeletal muscle uses nicotinic receptors, so more atropine would add confusion and fever without helping his strength."
+        },
+        {
+          "text": "Dantrolene",
+          "why": "Dantrolene blocks calcium release inside muscle cells and treats malignant hyperthermia. His problem is excess acetylcholine at the junction."
+        },
+        {
+          "text": "Calcium gluconate",
+          "why": "Calcium protects the heart from high potassium and treats low calcium. His potassium is slightly low and his calcium is normal."
+        },
+        {
+          "text": "Pralidoxime",
+          "correct": true,
+          "why": "The poison sits on acetylcholinesterase. Pralidoxime pulls it off, so the enzyme can again clear acetylcholine at every synapse, including the nicotinic ones in muscle that atropine cannot reach. Give it early, before the bond becomes permanent (\"aging\"), slowly over about 30 minutes, and only with atropine on board. The evidence for benefit is mixed, but it is recommended when there is weakness or twitching. Ideally it is started soon after the first dose of atropine."
+        }
+      ],
+      "keyPoint": "Atropine treats muscarinic effects only. Pralidoxime reactivates acetylcholinesterase and treats nicotinic weakness and twitching; give it early and with atropine. Treat seizures with a benzodiazepine.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 2",
+        "text": [
+          "He was given pralidoxime and admitted to the intensive care unit. The twitching stopped, he needed less and less atropine, and yesterday he was sitting up and eating.",
+          "This morning he says it is hard to lift his head and to take a deep breath. His red cell cholinesterase, sent on arrival, is back at 15% of normal."
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 96,
+          "bp": "130/80",
+          "rr": 30,
+          "spo2": 94,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (2 L oxygen)",
+            "values": {
+              "abg-ph": 7.34,
+              "abg-pco2": 47,
+              "abg-po2": 74,
+              "abg-hco3": 25,
+              "abg-sao2": 94
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 138,
+              "k": 4,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 12,
+              "cr": 0.9,
+              "glu": 112,
+              "ca": 9
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "fvc-nif",
+            "result": "Forced vital capacity 0.9 L (about 12 mL/kg), down from 2.6 L yesterday. Negative inspiratory force -18 cm H2O."
+          },
+          {
+            "id": "cxr",
+            "result": "Low lung volumes. No consolidation, edema or effusion."
+          }
+        ],
+        "exam": {
+          "general": "Anxious, breathing with shallow, quick breaths. Weak voice.",
+          "heent": "Pupils 4 mm, reacting to light. No excess tears or saliva.",
+          "cardio": "Regular rhythm.",
+          "pulm": "Clear but shallow. The belly moves inward when he breathes in.",
+          "abdomen": "Soft. Normal bowel sounds.",
+          "neuro": "Alert. Cannot lift his head off the pillow. Shoulders and hips 3/5, hands and feet 5/5. Reflexes reduced. No twitching.",
+          "skin": "Normal."
+        },
+        "findings": [
+          "tachypnea",
+          "nasal-cannula",
+          "iv-bag",
+          "ecg-leads"
+        ],
+        "mood": "unwell",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q6-intermediate",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "organophosphate-poisoning",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Double his atropine infusion and reassess in 1 hour",
+          "harmful": true,
+          "why": "He has no secretions, wheeze or slow heart, so muscarinic effects are not the problem. Atropine does not strengthen muscle."
+        },
+        {
+          "text": "Endotracheal intubation and mechanical ventilation",
+          "correct": true,
+          "why": "This is the intermediate syndrome: weakness of the neck, shoulders, hips and breathing muscles 1-4 days after the poisoning, once the cholinergic signs have settled. A vital capacity under 15-20 mL/kg, a weak inspiratory force and a PaCO2 that is rising despite fast breathing mean he is about to stop breathing. Intubate before he crashes. Support is the treatment, and most people recover in 1-3 weeks."
+        },
+        {
+          "text": "Intravenous immune globulin for 5 days",
+          "why": "This treats Guillain-Barre syndrome and myasthenia crisis, which are caused by antibodies. His weakness follows poisoning, and it would not work in time."
+        },
+        {
+          "text": "Continue nasal oxygen and follow the pulse oximeter",
+          "harmful": true,
+          "why": "Oxygen saturation falls late in muscle weakness, especially with extra oxygen. His bedside breathing tests are already dangerous."
+        },
+        {
+          "text": "Test with edrophonium for myasthenia gravis",
+          "harmful": true,
+          "why": "Edrophonium blocks acetylcholinesterase and could bring back the cholinergic crisis. A test would also delay airway control. It is also no longer available in the United States."
+        }
+      ],
+      "keyPoint": "Weak neck, proximal and breathing muscles 1-4 days after organophosphate poisoning = intermediate syndrome. Follow vital capacity and inspiratory force, and intubate early.",
+      "reveal": {
+        "time": "10 days later",
+        "at": "Day 12",
+        "text": [
+          "He was intubated the same morning, with rocuronium as the muscle relaxant. His strength slowly returned, and the breathing tube came out on day 9. He is now walking on the ward and will go home tomorrow.",
+          "The case was reported to the health department as a work-related pesticide illness. His coworkers were called in and checked. He will not return to work around these chemicals until his cholinesterase level has recovered, and he has a follow-up visit to look for late nerve damage in the legs."
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 76,
+          "bp": "124/76",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "exam": {
+          "general": "Comfortable. Voice strong.",
+          "pulm": "Clear, with deep breaths.",
+          "neuro": "Lifts his head easily. Strength 5/5 in all limbs. Sensation normal."
+        },
+        "tests": [
+          {
+            "id": "fvc-nif",
+            "result": "Forced vital capacity 4.1 L (about 53 mL/kg). Negative inspiratory force -75 cm H2O."
+          }
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Ibarra to Dr. Raman: a 44-year-old farm worker with small pupils, heavy secretions, a slow heart and muscle twitching after pesticide exposure, treated with decontamination, atropine and pralidoxime, who needed a ventilator for delayed muscle weakness and recovered.",
+    "questions": [
+      {
+        "id": "p1-succinylcholine",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "pseudocholinesterase-deficiency",
+        "lead": "Good. The team used rocuronium for his intubation.",
+        "ask": "Which of the following best explains why succinylcholine was avoided in this patient?",
+        "options": [
+          {
+            "text": "It would have been broken down too quickly to work",
+            "why": "The opposite is true. The enzyme that breaks it down is blocked, so its effect lasts longer."
+          },
+          {
+            "text": "It would have triggered malignant hyperthermia",
+            "why": "This happens in people with an inherited defect of the muscle ryanodine receptor. Pesticide exposure does not cause it."
+          },
+          {
+            "text": "It would have caused paralysis lasting for hours",
+            "correct": true,
+            "why": "Succinylcholine is cleared by plasma cholinesterase (pseudocholinesterase), which organophosphates also block. Paralysis that normally lasts about 10 minutes can last for hours. The same happens in people born with a faulty form of the enzyme, who are kept on a ventilator until it wears off. Rocuronium does not depend on this enzyme."
+          },
+          {
+            "text": "It would have been blocked by the atropine infusion",
+            "why": "Atropine blocks muscarinic receptors. Succinylcholine acts on nicotinic receptors in muscle."
+          },
+          {
+            "text": "It would have reversed the effect of pralidoxime",
+            "why": "Succinylcholine does not act on acetylcholinesterase and does not undo what pralidoxime has done."
+          }
+        ],
+        "keyPoint": "Succinylcholine is broken down by pseudocholinesterase. Organophosphates or an inherited deficiency prolong paralysis from minutes to hours; use rocuronium instead."
+      },
+      {
+        "id": "p2-anticholinergic",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "anticholinergic-toxicity",
+        "lead": "Now the opposite picture.",
+        "ask": "A 17-year-old girl is agitated and picking at things that are not there. Temperature is 38.9 °C, pulse 136/min, and her pupils are 8 mm. The team is deciding between diphenhydramine and cocaine as the cause. Which of the following findings would best support diphenhydramine?",
+        "options": [
+          {
+            "text": "Dry skin with reduced bowel sounds",
+            "correct": true,
+            "why": "Diphenhydramine blocks muscarinic receptors. Sweat glands, the gut and the bladder all depend on acetylcholine, so the skin is dry and hot, the bowels are quiet and urine is retained. Cocaine raises norepinephrine: patients sweat and bowel sounds are present. Treat with a benzodiazepine for agitation, bicarbonate if the QRS is wide, and physostigmine for severe delirium with a normal ECG."
+          },
+          {
+            "text": "Large pupils that react to light",
+            "why": "Both drugs enlarge the pupils. With anticholinergic drugs the pupils usually react poorly."
+          },
+          {
+            "text": "Rapid pulse with high blood pressure",
+            "why": "Both can cause tachycardia. Marked hypertension points more to cocaine."
+          },
+          {
+            "text": "High temperature with agitation",
+            "why": "Both cause fever and agitation, so these do not tell them apart."
+          },
+          {
+            "text": "Heavy sweating with a fine tremor",
+            "why": "Sweating points to a stimulant such as cocaine. Anticholinergic drugs stop sweating."
+          }
+        ],
+        "keyPoint": "Anticholinergic and stimulant toxicity both cause fever, tachycardia and large pupils. Skin decides: dry = anticholinergic, sweaty = stimulant."
+      },
+      {
+        "id": "p3-botulism",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "botulism",
+        "lead": "Last one. Same synapse, different problem.",
+        "ask": "A 38-year-old man develops blurred and double vision, a dry mouth and trouble swallowing, followed by weakness that moves down to his arms and legs. His pupils are large and react poorly. He ate home-canned vegetables 2 days ago. Which of the following best describes the cause?",
+        "options": [
+          {
+            "text": "Antibodies against postsynaptic acetylcholine receptors",
+            "why": "This is myasthenia gravis. The weakness gets worse with use, and the pupils and salivation are normal."
+          },
+          {
+            "text": "Antibodies against presynaptic calcium channels",
+            "why": "This is Lambert-Eaton syndrome. It also reduces release and causes a dry mouth, but it develops over weeks to months, mostly in the hips, and strength improves briefly with use."
+          },
+          {
+            "text": "Inhibition of the enzyme that breaks down acetylcholine",
+            "why": "This is what happened to Mr. Ibarra. Too much acetylcholine gives small pupils and wet, not dry, membranes."
+          },
+          {
+            "text": "Cleavage of proteins that release acetylcholine",
+            "correct": true,
+            "why": "Botulinum toxin cuts SNARE proteins, so vesicles cannot fuse with the membrane and acetylcholine is not released. The result is descending flaccid paralysis with large, poorly reacting pupils, a dry mouth and constipation, and a clear mind. Give antitoxin as soon as it is suspected and follow vital capacity closely."
+          },
+          {
+            "text": "Blockade of glycine release from spinal interneurons",
+            "why": "This is tetanus toxin. It cuts the same type of protein but in inhibitory neurons, causing stiffness and spasms."
+          }
+        ],
+        "keyPoint": "Botulism: toxin cleaves SNARE proteins and blocks acetylcholine release, causing descending paralysis with large pupils and a dry mouth. It is the opposite of organophosphate poisoning."
+      }
+    ]
+  }
+}

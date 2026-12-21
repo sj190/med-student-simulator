@@ -8,6 +8,7 @@ The game saves the player's progress by itself. Nothing needs to be pressed.
   (the last 20 per floor).
 - Study Space sessions: results and the last menu choices. A session left halfway ends there, and the
   cases that were finished count.
+- Random encounters: which were played (with the last result), one left halfway, and the steps until the next.
 - The floor the player was on. The game reopens there.
 - The student's look from the character creator. With no saved look, the creator opens before play starts.
 

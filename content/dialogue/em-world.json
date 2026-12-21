@@ -1,0 +1,111 @@
+{
+  "_help": "People in the Emergency Department and things you can look at. Each person id matches a spot in the map (scripts/floors/em.mjs). 'name' is shown over their line; 'look' is how they look (skin, hair {style, color}, outfit, shirt, pants, shoes, coat: none/short/long, stethoscope, badge; the ids allowed are in src/content/styles.ts); 'lines' are said one per talk, in turn. 'things' = what the game says when you look at something.",
+  "people": {
+    "charge-nurse": {
+      "name": "Nurse Delgado (Charge)",
+      "look": { "skin": "#c68642", "hair": { "style": "bob", "color": "#4a2f1d" }, "outfit": "scrubs", "shirt": "#2d3e50", "pants": "#2d3e50", "coat": "none", "badge": true },
+      "lines": [
+        "The board behind me shows every bed, how long each patient has been here and what they are waiting for.",
+        "If a patient looks worse than when you last saw them, tell a nurse and Dr. Raman right away."
+      ]
+    },
+    "em-resident": {
+      "name": "Dr. Sorensen (Resident)",
+      "look": { "skin": "#ffdbac", "hair": { "style": "side-part", "color": "#8a5a3a" }, "outfit": "scrubs", "shirt": "#3b4455", "pants": "#3b4455", "coat": "none", "stethoscope": true, "badge": true },
+      "lines": [
+        "For chest pain, get the ECG within ten minutes of arrival.",
+        "Before you name the likely diagnosis, name the dangerous ones you need to rule out."
+      ]
+    },
+    "registration-clerk": {
+      "name": "Marcy (Registration)",
+      "look": { "skin": "#f1c27d", "hair": { "style": "wavy", "color": "#9a9a9a" }, "outfit": "blouse", "shirt": "#5f8fa8", "pants": "#2d3e50", "coat": "none", "glasses": "round", "badge": true },
+      "lines": [
+        "I check patients in here. Triage sees them next.",
+        "Everyone gets a medical screening exam, whether or not they have insurance."
+      ]
+    },
+    "triage-nurse": {
+      "name": "Nurse Adeyemi (Triage)",
+      "look": { "skin": "#5c3a21", "hair": { "style": "braids", "color": "#141414" }, "outfit": "scrubs", "shirt": "#8f2e2a", "pants": "#8f2e2a", "coat": "none", "stethoscope": true, "badge": true },
+      "lines": [
+        "Triage levels run from 1 to 5. Level 1 needs care immediately.",
+        "The sickest patients go first, not the ones who arrived first."
+      ]
+    },
+    "waiting-visitor": {
+      "name": "Visitor",
+      "look": { "skin": "#e0ac69", "hair": { "style": "short", "color": "#3a2a1d" }, "outfit": "sweater", "shirt": "#6f8a5a", "pants": "#3b4455" },
+      "lines": [
+        "My father is having a scan. They said the doctor will come and talk to me after."
+      ]
+    },
+    "ed-tech": {
+      "name": "Tomas (ED Tech)",
+      "look": { "skin": "#d9a066", "hair": { "style": "buzz", "color": "#1b1b1b" }, "outfit": "scrubs", "shirt": "#4a7fb0", "pants": "#2d3e50", "coat": "none", "facialHair": "beard", "badge": true },
+      "lines": [
+        "I do ECGs, splints and blood draws. The ECG machine is in Bay 4 right now.",
+        "Follow the red line on the floor if you need the trauma bays."
+      ]
+    },
+    "paramedic": {
+      "name": "Lena (Paramedic)",
+      "look": { "skin": "#ffdbac", "hair": { "style": "ponytail", "color": "#c9a24a" }, "outfit": "polo", "shirt": "#26364f", "pants": "#1f2633", "shoes": "#141414", "coat": "none", "badge": true },
+      "lines": [
+        "We radio ahead with the patient's age, what happened, vital signs and what we have already given.",
+        "At handoff, ask what the scene looked like. It can tell you a lot about the injuries."
+      ]
+    },
+    "trauma-nurse": {
+      "name": "Nurse Whitfield (Trauma)",
+      "look": { "skin": "#8d5524", "hair": { "style": "short", "color": "#141414" }, "headwear": { "style": "scrub-cap", "color": "#8f2e2a" }, "outfit": "scrubs", "shirt": "#2d3e50", "pants": "#2d3e50", "coat": "none", "badge": true },
+      "lines": [
+        "Primary survey first: severe bleeding, airway, breathing, circulation, disability, exposure.",
+        "Two large-bore IVs, warm blankets, and blood ready in the infuser."
+      ]
+    },
+    "em-student": {
+      "name": "Wen (MS4)",
+      "look": { "skin": "#f1c27d", "hair": { "style": "pixie", "color": "#141414" }, "outfit": "scrubs", "shirt": "#4a9a8c", "pants": "#4a9a8c", "coat": "short", "badge": true },
+      "lines": [
+        "In the ED you present in about two minutes: the main complaint, the key findings and your plan.",
+        "Dr. Raman always asks where the patient should go next: home, the floor or the ICU."
+      ]
+    }
+  },
+  "things": {
+    "tracking-board": [
+      "The patient tracking board. Each row is one bed: a colour for the triage level, the time since arrival, which tests are back, and the patient's status."
+    ],
+    "ambulance-radio": [
+      "The ambulance radio. Crews call in from the road so the team can get a bed and equipment ready."
+    ],
+    "decon-shower": [
+      "Decontamination shower. Patients exposed to chemicals are undressed and rinsed here before they come into the department."
+    ],
+    "spine-boards": [
+      "Spine boards and cervical collars. Boards are for moving a patient; they come off soon after arrival to protect the skin."
+    ],
+    "ct-scanner": [
+      "The CT scanner. A CT of the head without contrast is the first test for a suspected bleed in the brain."
+    ],
+    "portable-xray": [
+      "Portable X-ray machine. In trauma, chest and pelvis films are taken at the bedside."
+    ],
+    "gowns-aprons": [
+      "Yellow gowns for splashes and lead aprons for X-rays. Put them on before the patient arrives."
+    ],
+    "crash-cart": [
+      "Crash cart: a defibrillator on top, then airway equipment and emergency drugs in the drawers."
+    ],
+    "med-cabinet": [
+      "The medication cabinet. Each drawer opens only for a medication that has been ordered, and every dose is logged."
+    ],
+    "isolation-sign": [
+      "Airborne precautions. The gauge shows the air pressure in this room is lower than in the hallway, so air flows in and not out. Wear an N95 mask."
+    ],
+    "wait-screen": [
+      "Waiting room screen: patients are seen in order of how sick they are, so wait times can change."
+    ]
+  }
+}

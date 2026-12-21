@@ -1,0 +1,370 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-anaphylaxis-01",
+  "status": "draft",
+  "title": "Anaphylaxis to hazelnut in the lobby café",
+  "rotation": "events",
+  "guideline": "AAAAI/ACAAI Joint Task Force anaphylaxis practice parameters (2020, 2023 update); World Allergy Organization anaphylaxis guidance (2020)",
+  "topics": [
+    { "topicId": "anaphylaxis", "name": "Anaphylaxis: epinephrine in the outer thigh before the blood pressure falls", "level": "step2" },
+    { "topicId": "anaphylaxis", "name": "Positioning in anaphylaxis: flat with legs raised, no sudden standing", "level": "step2" },
+    { "topicId": "anaphylaxis", "name": "Repeat epinephrine and IV fluids when the first dose is not enough", "level": "step2" },
+    { "topicId": "anaphylaxis", "name": "Biphasic reaction and how long to observe", "level": "step2" },
+    { "topicId": "food-allergy", "name": "Food allergy: autoinjectors, action plan, allergist referral", "level": "step2" },
+    { "topicId": "hypersensitivity-reactions", "name": "Type I hypersensitivity: IgE cross-linking on mast cells", "level": "step1" },
+    { "topicId": "beta-blockers", "name": "Anaphylaxis in a patient on a beta-blocker: glucagon", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Jordan Avery",
+    "age": 25,
+    "sex": "M",
+    "weightKg": 72,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": { "style": "short", "color": "#4a2f1d" },
+      "shirt": "#4a9a8c",
+      "pants": "#4a9a8c",
+      "coat": "short",
+      "outfit": "scrubs"
+    },
+    "greeting": "Hey... can you help me? My throat feels tight and I'm itching all over.",
+    "afterEncounter": "Thank you for staying with me. I carry two autoinjectors now."
+  },
+  "opening": {
+    "time": "In the lobby café",
+    "at": "Café",
+    "setting": "lobby",
+    "text": [
+      "Jordan Avery, a 25-year-old medical student, waves you over to his café table. Ten minutes ago he ate half of a chocolate pastry. Within minutes his palms and neck began to itch, his lips swelled and his throat felt tight. The cashier checks the label: the filling contains hazelnut.",
+      "At age 6 he got hives after eating hazelnut spread. He has avoided it since but no longer carries an autoinjector. He has mild asthma and has an albuterol inhaler in his coat pocket.",
+      "The cashier has already called the hospital's emergency number and brought the lobby emergency kit. It holds a blood pressure cuff, a pulse oximeter, one adult epinephrine autoinjector (0.3 mg) and diphenhydramine tablets."
+    ],
+    "exam": {
+      "general": "Sitting, anxious and scratching. Speaks in short sentences.",
+      "heent": "Both lips swollen. Voice hoarse. Tongue normal, no stridor.",
+      "cardio": "Fast, regular pulse, easy to feel at the wrist.",
+      "pulm": "Scattered wheezes on both sides.",
+      "skin": "Flushed, with raised, itchy hives on the neck and arms."
+    },
+    "vitals": { "temp": 36.8, "hr": 116, "bp": "118/72", "rr": 26, "spo2": 94, "weight": 72 },
+    "findings": ["urticaria", "angioedema", "flushing", "tachypnea"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-treatment",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anaphylaxis",
+      "ask": "Which of the following is the most appropriate next step while the emergency team is on its way?",
+      "options": [
+        {
+          "text": "Two puffs from his albuterol inhaler",
+          "why": "Albuterol opens the bronchi but does nothing for throat swelling, leaking vessels or a falling blood pressure. It can be added after epinephrine if wheezing remains."
+        },
+        {
+          "text": "Diphenhydramine tablets from the kit",
+          "why": "Antihistamines ease itching and hives, take 30 minutes or more by mouth, and do not treat the airway or the circulation. Giving them first is a common reason epinephrine is delayed."
+        },
+        {
+          "text": "Epinephrine injected into the outer thigh",
+          "correct": true,
+          "why": "Hives and lip swelling plus hoarseness and wheezing minutes after a known allergen is anaphylaxis. A normal blood pressure does not rule it out. Epinephrine treats the swelling, the bronchospasm and the vessels together, and it is absorbed fastest from the outer thigh muscle. It can be given through clothing."
+        },
+        {
+          "text": "Epinephrine only if his blood pressure falls",
+          "harmful": true,
+          "why": "Low blood pressure is not required for the diagnosis. Two body systems are already involved, his airway is swelling, and late epinephrine is linked to death and to a second wave of symptoms."
+        },
+        {
+          "text": "A quick walk to the Emergency Department",
+          "harmful": true,
+          "why": "Walking delays the one drug he needs, and being upright and active during anaphylaxis can bring on sudden collapse. Treat him where he is and let the team come to him."
+        }
+      ],
+      "keyPoint": "Skin or lip signs plus breathing trouble after a likely allergen is anaphylaxis, even with a normal blood pressure. Give intramuscular epinephrine in the outer thigh at once.",
+      "reveal": {
+        "time": "3 minutes later",
+        "at": "+3 min",
+        "text": [
+          "You give the autoinjector through his scrub pants and note the time. The tightness in his throat eases a little and he can speak in longer sentences.",
+          "Now he feels lightheaded and wants to get up and go to the restroom. He is not vomiting. The team is about 2 minutes away."
+        ],
+        "exam": {
+          "general": "Pale and lightheaded. Fully awake.",
+          "heent": "Lips still swollen. Voice less hoarse. No stridor.",
+          "cardio": "Fast pulse, weaker at the wrist than before.",
+          "pulm": "Mild wheezes. Breathing is more comfortable.",
+          "skin": "Pale. Hives on the neck and arms, unchanged."
+        },
+        "vitals": { "hr": 126, "bp": "88/50", "rr": 22, "spo2": 95 },
+        "findings": ["urticaria", "angioedema", "pallor"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-position",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "anaphylaxis",
+      "ask": "Which of the following is the most appropriate way to position him until the team arrives?",
+      "options": [
+        {
+          "text": "Standing, with your arm around him for support",
+          "harmful": true,
+          "why": "Standing lets blood pool in widened leg veins, so the heart has little left to pump. Sudden standing or sitting up during anaphylaxis has been followed by cardiac arrest within seconds."
+        },
+        {
+          "text": "Sitting in the chair, with his head between his knees",
+          "why": "This is often done for a simple faint, but his legs stay below his heart, so blood keeps pooling. Bending forward also makes breathing harder."
+        },
+        {
+          "text": "Sitting on the floor, with his back against the wall",
+          "why": "Sitting up is reasonable when breathing is the main problem and the blood pressure is holding. His breathing is easier now, and low blood pressure has become the bigger danger."
+        },
+        {
+          "text": "Lying on his left side, with a cushion under his head",
+          "why": "The left side is used for someone who is pregnant, vomiting or not fully awake. He is none of these, and lying on his side does not bring blood back from his legs as well as raising them does."
+        },
+        {
+          "text": "Lying flat on his back, with his legs raised on a chair",
+          "correct": true,
+          "why": "In anaphylaxis the vessels widen and leak, so less blood returns to the heart. Lying flat with the legs raised brings blood back to it. He should stay flat, even during transport, until his circulation is stable."
+        }
+      ],
+      "keyPoint": "Anaphylaxis with low blood pressure: lay the patient flat and raise the legs. Do not let them stand, walk or sit up suddenly. Allow sitting if breathing is the main problem.",
+      "reveal": {
+        "time": "In the Emergency Department",
+        "at": "+9 min",
+        "setting": "ed",
+        "text": [
+          "The rapid response team keeps him flat on the stretcher, gives him oxygen and starts an IV line. You go with him to the Emergency Department and tell the attending, Dr. Raman, when the first dose was given: 9 minutes ago.",
+          "The wheezing is now louder and the hives have spread. He is awake and talking."
+        ],
+        "exam": {
+          "general": "Awake, pale and anxious.",
+          "heent": "Lips swollen. Voice clear, tongue normal, no stridor.",
+          "cardio": "Tachycardic, regular. Weak radial pulses.",
+          "pulm": "Wheezes in all lung fields.",
+          "skin": "Hives on the neck, arms and trunk."
+        },
+        "vitals": { "hr": 132, "bp": "82/44", "rr": 28, "spo2": 97, "o2": "15 L non-rebreather mask" },
+        "findings": ["urticaria", "angioedema", "pallor", "tachypnea", "face-mask", "iv-line"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-second-dose",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "anaphylaxis",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Repeat intramuscular epinephrine and a rapid saline bolus",
+          "correct": true,
+          "why": "Intramuscular epinephrine is repeated every 5-15 minutes while symptoms continue. The emergency department dose is 0.01 mg/kg up to 0.5 mg. In severe anaphylaxis a third or more of the plasma volume can leak out of the vessels within minutes, so low blood pressure also needs 1-2 L of isotonic fluid, given fast."
+        },
+        {
+          "text": "Intravenous methylprednisolone and diphenhydramine",
+          "why": "Steroids take hours to act, and antihistamines treat only itching and hives. Neither raises the blood pressure or opens the airways. They are optional extras after epinephrine and fluids."
+        },
+        {
+          "text": "Epinephrine 1 mg by rapid intravenous push",
+          "harmful": true,
+          "why": "This is the dose for cardiac arrest. In a patient with a pulse it can cause dangerous arrhythmias, severe hypertension and heart damage. If intramuscular doses and fluids fail, epinephrine is given as a slow, monitored infusion."
+        },
+        {
+          "text": "Norepinephrine infusion through a central line",
+          "why": "He has had only one dose of epinephrine and no fluid. Placing a central line takes time, and norepinephrine has little beta-2 effect, so it would not relieve the bronchospasm."
+        },
+        {
+          "text": "Nebulized albuterol and close observation",
+          "harmful": true,
+          "why": "Albuterol may be added for wheezing that remains, but it does not treat the shock. Watching a patient with a pressure of 82/44 leaves the main problem untreated."
+        }
+      ],
+      "keyPoint": "If anaphylaxis continues 5-15 minutes after the first dose, repeat intramuscular epinephrine and give a rapid isotonic fluid bolus for low blood pressure. If repeated doses fail, start an epinephrine infusion.",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Hour 4",
+        "text": [
+          "Within 10 minutes of the second dose and 2 L of saline his blood pressure was 116/70 and the wheezing was gone. By the end of the first hour he had no symptoms and was breathing room air. A tryptase level was drawn, and Dr. Raman kept him in the department for observation.",
+          "Now, 4 hours after the pastry, he calls you back. The itching and chest tightness have returned. He has had only water since he arrived, and no new medicines."
+        ],
+        "exam": {
+          "general": "Awake, worried, scratching his arms.",
+          "heent": "Lips mildly swollen. No stridor.",
+          "cardio": "Tachycardic, regular.",
+          "pulm": "Wheezes on both sides.",
+          "skin": "New hives on the arms and trunk."
+        },
+        "vitals": { "temp": 36.9, "hr": 114, "bp": "94/56", "rr": 24, "spo2": 94, "o2": "room air" },
+        "findings": ["urticaria", "angioedema", "tachypnea", "iv-line"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-return",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "anaphylaxis",
+      "ask": "Which of the following is the most likely explanation for his new symptoms?",
+      "options": [
+        {
+          "text": "Early serum sickness",
+          "why": "Serum sickness is an immune-complex (type III) reaction with fever, rash and joint pain, usually 1-2 weeks after a drug or foreign protein. It does not cause wheezing and low blood pressure at 4 hours."
+        },
+        {
+          "text": "Epinephrine side effects",
+          "why": "Epinephrine can cause tremor, a pounding heart, headache and pallor for a short time. It does not cause hives, wheezing or low blood pressure, and his last dose was almost 4 hours ago."
+        },
+        {
+          "text": "Isolated asthma attack",
+          "why": "Asthma could explain the wheezing and chest tightness but not the hives, lip swelling and drop in blood pressure. Calling this asthma would delay epinephrine."
+        },
+        {
+          "text": "Biphasic anaphylaxis",
+          "correct": true,
+          "why": "In about 1 in 20 patients, anaphylaxis returns after it has fully cleared, without new contact with the allergen. Many second waves come within about 12 hours, but they can occur up to 72 hours later. A severe first reaction and the need for more than one dose of epinephrine raise the risk; he had both."
+        },
+        {
+          "text": "Panic attack",
+          "why": "Fear can cause a fast pulse, fast breathing and chest tightness. It does not cause hives, wheezes or low blood pressure."
+        }
+      ],
+      "keyPoint": "Biphasic anaphylaxis is a return of symptoms without new exposure, and it is treated with epinephrine again. Observe for at least 6 hours after a severe reaction or more than one dose; 1 hour can be enough after a mild one that clears quickly. Steroids do not reliably prevent it.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 2",
+        "text": [
+          "A third dose of intramuscular epinephrine cleared the symptoms within 10 minutes. He stayed overnight in the observation area and has had no symptoms for 16 hours.",
+          "The tryptase level from the first hour came back at 21 ng/mL (normal is below 11.4), which supports the diagnosis. He feels well and wants to go home."
+        ],
+        "exam": {
+          "general": "Comfortable, walking around the room.",
+          "heent": "No lip or tongue swelling. Normal voice.",
+          "cardio": "Regular rate and rhythm.",
+          "pulm": "Clear on both sides.",
+          "skin": "No hives."
+        },
+        "vitals": { "temp": 36.7, "hr": 74, "bp": "120/74", "rr": 14, "spo2": 99 },
+        "findings": ["iv-line"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-discharge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "food-allergy",
+      "ask": "Along with strict avoidance of hazelnut, which of the following is the most appropriate plan at discharge?",
+      "options": [
+        {
+          "text": "Daily cetirizine to prevent another reaction",
+          "why": "A daily antihistamine does not prevent anaphylaxis and may hide the early itching and hives that warn him. It is not a substitute for carrying epinephrine."
+        },
+        {
+          "text": "Two epinephrine autoinjectors and an allergist visit",
+          "correct": true,
+          "why": "He is at risk for another reaction, and some reactions need a second dose, so he should carry two devices everywhere and know how to use them. An epinephrine nasal spray is another choice. He also needs a written action plan and an allergist visit to confirm the trigger, check for other nut allergies and review his asthma, which raises the risk of a severe reaction."
+        },
+        {
+          "text": "Prednisone for 2 weeks and a primary care visit",
+          "why": "Steroids do not reliably prevent a second wave, and he is already past the usual time for one. A 2-week course adds side effects and does not protect him from the next exposure."
+        },
+        {
+          "text": "Total serum IgE now and epinephrine if it is high",
+          "why": "Total IgE does not show what he is allergic to or how severe a reaction will be. The need for epinephrine rests on his history. Skin tests or hazelnut-specific IgE are done later, by the allergist."
+        },
+        {
+          "text": "A small taste of hazelnut at home in 1 month",
+          "harmful": true,
+          "why": "After anaphylaxis, eating the trigger at home could be fatal. Food challenges are done only when an allergist thinks they are safe, under supervision with epinephrine ready."
+        }
+      ],
+      "keyPoint": "After anaphylaxis: two epinephrine autoinjectors with training, a written action plan, avoidance of the trigger and referral to an allergist.",
+      "reveal": {
+        "time": "6 weeks later",
+        "at": "Week 6",
+        "setting": "lobby",
+        "text": [
+          "You meet him again in the lobby. Before he left the hospital, he practiced with a trainer device and showed two friends how to use it.",
+          "At the allergy clinic, skin testing was positive for hazelnut and negative for the other nuts tested. His repeat tryptase was normal. He uses a daily inhaler for his asthma, reads food labels and keeps two autoinjectors in his bag."
+        ],
+        "vitals": { "hr": 70, "bp": "122/76", "rr": 14, "spo2": 99 },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "Dr. Raman, the ED attending, asks you to go back over Jordan's case: what he ate, when each dose of epinephrine was given, and how he responded.",
+    "questions": [
+      {
+        "id": "p1-mast-cell",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "hypersensitivity-reactions",
+        "lead": "Clear summary, and you had the times. Let's go over the mechanism.",
+        "ask": "Which of the following events on his mast cells started this reaction?",
+        "options": [
+          {
+            "text": "Insertion of the C5b-9 complex into the membrane",
+            "why": "The membrane attack complex makes pores in target cells, as in some type II reactions and in the killing of Neisseria. It is not how a food allergen activates mast cells."
+          },
+          {
+            "text": "Binding of hazelnut protein to toll-like receptors",
+            "why": "Toll-like receptors recognize patterns shared by microbes, such as lipopolysaccharide. They belong to innate immunity and do not explain a reaction to one specific food."
+          },
+          {
+            "text": "Deposition of IgG-hazelnut immune complexes",
+            "why": "Immune complexes cause type III reactions, such as serum sickness, which take days to appear. His reaction began within minutes."
+          },
+          {
+            "text": "Cross-linking of surface-bound IgE by hazelnut protein",
+            "correct": true,
+            "why": "After an earlier exposure, Th2 cells (through IL-4) made his B cells switch to IgE against hazelnut. That IgE sat on high-affinity Fc receptors on his mast cells and basophils. This time the protein linked neighboring IgE molecules, and the cells released histamine and tryptase at once, then made leukotrienes and prostaglandins."
+          },
+          {
+            "text": "Recognition of hazelnut peptides by T-cell receptors",
+            "why": "T cells drive type IV reactions, such as contact dermatitis and the tuberculin skin test, which take 1-3 days. Mast cells do not carry T-cell receptors."
+          }
+        ],
+        "keyPoint": "Type I hypersensitivity: the first exposure makes IgE that coats mast cells; on a later exposure the allergen cross-links that IgE and the cells release histamine and tryptase within minutes."
+      },
+      {
+        "id": "p2-beta-blocker",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "beta-blockers",
+        "lead": "Now a harder patient with the same problem.",
+        "ask": "A 63-year-old woman who takes metoprolol develops hives, wheezing and shock after a wasp sting. Despite three doses of intramuscular epinephrine, 2 L of saline and an epinephrine infusion, her blood pressure is 74/40 mm Hg and her pulse is 56/min. Which of the following is the most appropriate addition?",
+        "options": [
+          {
+            "text": "Intravenous glucagon",
+            "correct": true,
+            "why": "Her beta-blocker keeps epinephrine from acting on beta receptors, which explains the slow pulse and poor response. Glucagon has its own Gs-coupled receptor in the heart, so it raises cAMP, heart rate and contractility without using beta receptors. Give 1-5 mg slowly, then an infusion, and protect the airway because it often causes vomiting."
+          },
+          {
+            "text": "Intravenous atropine",
+            "why": "Atropine blocks vagal slowing. Her pulse is slow because beta receptors are blocked, not because of high vagal tone, and atropine would not improve contractility or relieve bronchospasm."
+          },
+          {
+            "text": "Intravenous famotidine",
+            "why": "An H2 blocker may help hives a little when added to an H1 blocker. It does not treat shock that has not responded to epinephrine."
+          },
+          {
+            "text": "Intravenous hydrocortisone",
+            "why": "Steroids take hours to work and do not get around the beta blockade. They cannot correct a blood pressure of 74/40 now."
+          },
+          {
+            "text": "Subcutaneous icatibant",
+            "why": "Icatibant blocks the bradykinin B2 receptor and treats attacks of hereditary angioedema. Hives and wheezing after a sting come from mast cells, not bradykinin."
+          }
+        ],
+        "keyPoint": "Anaphylaxis that does not respond to epinephrine in a patient on a beta-blocker: give IV glucagon, which raises cAMP without using beta receptors."
+      }
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-salicylate-01",
+  "status": "draft",
+  "title": "Chronic salicylate poisoning that looked like an infection",
+  "rotation": "em",
+  "guideline": "ACMT guidance on management priorities in salicylate toxicity (2015); EXTRIP recommendations on dialysis for salicylate poisoning (2015)",
+  "topics": [
+    { "topicId": "salicylate-toxicity", "name": "Chronic salicylate poisoning: recognition, alkalinization, dialysis, ventilator strategy", "level": "step2" },
+    { "topicId": "acid-base-disorders", "name": "Mixed anion gap metabolic acidosis and respiratory alkalosis; Winter's formula", "level": "step1" },
+    { "topicId": "hypokalemia", "name": "Low potassium keeps the urine acidic during bicarbonate treatment", "level": "step2" },
+    { "topicId": "aspirin-exacerbated-respiratory-disease", "name": "Aspirin-exacerbated respiratory disease: arachidonic acid shifted to leukotrienes", "level": "step1" },
+    { "topicId": "positive-pressure-ventilation", "name": "Breath stacking (auto-PEEP) and low blood pressure on the ventilator", "level": "step2" },
+    { "topicId": "osteoarthritis", "name": "Safer pain relief for knee osteoarthritis", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Mr. Curtis Yancey",
+    "age": 67,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": { "skin": "#5c3a21", "hair": { "style": "bald", "color": "#9a9a9a" } },
+    "greeting": "You'll have to speak up. My ears have been ringing for days, and I can't slow my breathing down.",
+    "afterEncounter": "My daughter threw out the old bottles. I read the labels now."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 67-year-old retired bus driver is brought to the emergency department by his daughter because he has been breathing fast since yesterday. For 5 days he has had ringing in both ears, trouble hearing, nausea and sweating. He has no cough, chest pain, calf pain, abdominal pain or painful urination.",
+      "He has osteoarthritis of both knees, which flared 3 weeks ago. Since then he has taken a drug-store pain reliever \"every few hours, day and night\" and a liquid for his upset stomach. He took both 2 hours ago but does not remember their names. He takes no prescription medicines and does not drink alcohol. His kidney function was normal last year."
+    ],
+    "exam": {
+      "general": "Sweating. Breathing deeply and quickly. Asks you to repeat questions.",
+      "heent": "Dry mucous membranes. Ear canals and eardrums normal. Hearing reduced on both sides.",
+      "cardio": "Tachycardic, regular rhythm, no murmur.",
+      "pulm": "Clear on both sides, good air entry.",
+      "abdomen": "Soft, mild upper abdominal tenderness, no guarding.",
+      "neuro": "Alert and fully oriented. No focal deficits.",
+      "extremities": "No edema or calf tenderness. Bony enlargement of both knees, not warm."
+    },
+    "vitals": { "temp": 38.1, "hr": 112, "bp": "128/72", "rr": 30, "spo2": 97, "weight": 82 },
+    "labs": [
+      { "title": "Bedside", "values": { "poc-glu": 94 } },
+      { "title": "Complete blood count", "values": { "wbc": 10.4, "hgb": 13.8, "hct": 41, "plt": 232 } }
+    ],
+    "tests": [
+      { "id": "cxr", "result": "Clear lungs. No consolidation, effusion or edema. Normal heart size." },
+      { "id": "ecg", "result": "Sinus tachycardia, rate 112. Normal axis and intervals. No ST changes." }
+    ],
+    "findings": ["kussmaul", "diaphoresis", "dry-mucosa", "iv-line"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-key-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "salicylate-toxicity",
+      "ask": "A blood gas and a basic metabolic panel are sent. Which of the following additional tests is most likely to establish the cause of his illness?",
+      "options": [
+        { "text": "Blood and urine cultures", "why": "Fever, a fast heart rate and fast breathing look like sepsis, and chronic salicylate poisoning is often mistaken for it. Cultures are reasonable, but his clear chest X-ray, lack of any infectious symptoms, and ringing ears point elsewhere." },
+        { "text": "CT angiogram of the chest", "why": "A pulmonary embolism can cause fast breathing with clear lungs. It does not cause 5 days of ringing ears and hearing loss, and he has no chest pain, leg signs or low oxygen." },
+        { "text": "Audiometry", "why": "This would confirm hearing loss but not explain it. Together with fast, deep breathing, the ringing is a clue to a whole-body toxin." },
+        { "text": "Serum salicylate level", "correct": true, "why": "Ringing ears, nausea, sweating, fever and fast, deep breathing in someone taking an unnamed pain reliever day and night suggest salicylate poisoning. In older adults it often builds up by accident over days to weeks and is mistaken for sepsis, heart failure or delirium. Always ask about over-the-counter products, and repeat the level every 2-4 hours because absorption can continue." },
+        { "text": "Thyroid-stimulating hormone", "why": "Severe hyperthyroidism can cause fever, sweating and a fast heart rate, but not ringing ears. He has no goiter, tremor or eye signs." }
+      ],
+      "keyPoint": "Tinnitus + fast, deep breathing + nausea or fever: check a salicylate level. Chronic poisoning in older adults is easily mistaken for sepsis.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The first results are back; the salicylate level is still being run. The resident points at the pH of 7.39 and asks whether this blood gas is normal."
+        ],
+        "labs": [
+          { "title": "Basic metabolic panel", "values": { "na": 140, "k": 3.6, "cl": 104, "hco3": 14, "bun": 30, "cr": 1.5, "glu": 90 }, "calc": ["ag"] },
+          { "title": "Arterial blood gas (room air)", "values": { "abg-ph": 7.39, "abg-pco2": 24, "abg-po2": 98, "abg-hco3": 14, "abg-sao2": 97 } },
+          { "title": "Other chemistry", "values": { "lactate": 2.6, "bhb": 1.1 } },
+          { "title": "Urinalysis", "values": { "ua-ph": 5.5, "ua-ketones": "Small (1+)", "ua-le": "Negative", "ua-nitrite": "Negative" } }
+        ]
+      }
+    },
+    {
+      "id": "q2-acid-base",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "acid-base-disorders",
+      "ask": "Which of the following best describes his acid-base status?",
+      "options": [
+        { "text": "Metabolic acidosis with normal respiratory compensation", "why": "Compensation follows Winter's formula: expected PaCO2 = 1.5 x 14 + 8 = 29, plus or minus 2 (27-31). His PaCO2 is 24, lower than compensation explains. Compensation also does not bring the pH all the way back to normal." },
+        { "text": "Metabolic acidosis with a separate respiratory alkalosis", "correct": true, "why": "Step 1: the anion gap is 140 - (104 + 14) = 22, so there is an anion gap metabolic acidosis. Step 2: Winter's formula predicts a PaCO2 of 27-31, but his is 24, so there is also a primary respiratory alkalosis. The two pull the pH in opposite directions and it lands at 7.39. Salicylate causes both: it stimulates the breathing center, and it disturbs mitochondria so that lactate, ketoacids and other acids build up." },
+        { "text": "Metabolic acidosis with a separate respiratory acidosis", "why": "This would need a PaCO2 above the predicted 27-31, meaning he was breathing too little. His is 24. This combination is what to fear later if he tires or is sedated." },
+        { "text": "Respiratory alkalosis with normal renal compensation", "why": "Over several days the kidneys can lower bicarbonate to about 16-18 for a PaCO2 of 24, but that does not raise the anion gap to 22. The extra unmeasured acids prove a metabolic acidosis." },
+        { "text": "Normal acid-base balance, given the normal pH", "why": "A normal pH with a very low PaCO2 and bicarbonate is never normal. It means two opposing problems are canceling each other out." }
+      ],
+      "keyPoint": "Winter's formula: expected PaCO2 = 1.5 x HCO3 + 8 (+/- 2). A lower PaCO2 means an added respiratory alkalosis. In adults, anion gap acidosis + respiratory alkalosis is classic for salicylate poisoning (also consider sepsis).",
+      "reveal": {
+        "text": [
+          "The salicylate level is 54 mg/dL; levels above about 30 mg/dL are toxic. His daughter arrives with a bag from his kitchen: enteric-coated aspirin, and bismuth subsalicylate liquid for his stomach. He was taking 2 salicylates without knowing it, and as his kidneys slowed, the drug built up.",
+          "He denies any wish to harm himself. No acetaminophen is detected. He is alert and drinks a dose of activated charcoal, and the team calls poison control. He is given 1 L of isotonic fluid."
+        ],
+        "labs": [{ "title": "Toxicology", "values": { "asa": "54 mg/dL", "apap": "Not detected" } }],
+        "findings": ["kussmaul", "diaphoresis", "dry-mucosa", "iv-bag"]
+      }
+    },
+    {
+      "id": "q3-alkalinize",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "salicylate-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Intravenous sodium bicarbonate infusion", "correct": true, "why": "Salicylic acid crosses membranes only when it is not ionized. Raising the blood pH ionizes it, which keeps it out of the brain; raising the urine pH traps it in the tubules so it leaves the body. Aim for a urine pH of 7.5-8 and a blood pH up to about 7.55. His normal blood pH is not a reason to hold bicarbonate. The infusion is mixed in 5% dextrose, because salicylate can lower glucose in the brain even when blood glucose is normal." },
+        { "text": "Intravenous furosemide and large-volume saline", "harmful": true, "why": "Forcing more urine without raising its pH removes little salicylate. It wastes potassium and risks fluid in the lungs, which salicylate can already cause by itself." },
+        { "text": "Intravenous acetazolamide", "harmful": true, "why": "Acetazolamide raises urine pH but makes the kidneys lose bicarbonate, so the blood becomes more acidic. That pushes salicylate into the brain." },
+        { "text": "Sedation to slow his breathing", "harmful": true, "why": "His fast breathing keeps the blood pH up and salicylate out of his brain. Sedation would let PaCO2 rise and pH fall, and patients can worsen within minutes." },
+        { "text": "Intravenous acetylcysteine", "why": "This is the antidote for acetaminophen, which was not detected. Salicylate has no specific antidote; treatment is alkalinization and, when severe, dialysis." }
+      ],
+      "keyPoint": "Salicylate poisoning: IV sodium bicarbonate to a urine pH of 7.5-8 (ion trapping). Never sedate the fast breathing, and never use acetazolamide.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 4",
+        "text": [
+          "The bicarbonate infusion has been running for 3 hours. He is still alert and says the ringing is about the same. The urine is checked every hour, and its pH has not moved."
+        ],
+        "vitals": { "temp": 37.9, "hr": 106, "bp": "124/70", "rr": 28, "spo2": 96 },
+        "labs": [
+          { "title": "Basic metabolic panel", "values": { "na": 140, "k": 2.9, "cl": 102, "hco3": 17, "bun": 28, "cr": 1.5, "glu": 118, "mg": 2.0 }, "calc": ["ag"] },
+          { "title": "Arterial blood gas (room air)", "values": { "abg-ph": 7.47, "abg-pco2": 24, "abg-po2": 92, "abg-hco3": 17, "abg-sao2": 96 } },
+          { "title": "Toxicology", "values": { "asa": "56 mg/dL" } },
+          { "title": "Urinalysis", "values": { "ua-ph": 5.5 } }
+        ],
+        "findings": ["kussmaul", "diaphoresis", "iv-bag"]
+      }
+    },
+    {
+      "id": "q4-potassium",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypokalemia",
+      "ask": "Which of the following is the most appropriate next step to make his urine alkaline?",
+      "options": [
+        { "text": "Double the rate of the bicarbonate infusion", "why": "His blood pH is already 7.47, and more bicarbonate would push it higher and his potassium lower. The kidney would still reabsorb the bicarbonate until potassium is replaced." },
+        { "text": "Add oral ammonium chloride", "harmful": true, "why": "Ammonium chloride is an acid. It would lower the urine and blood pH, keeping salicylate in the body and driving it into the brain." },
+        { "text": "Give intravenous potassium chloride", "correct": true, "why": "His potassium is 2.9. When potassium is low, the kidney saves it in exchange for hydrogen ions and reabsorbs more bicarbonate, so the urine stays acidic however much bicarbonate is given. Bicarbonate itself lowers potassium further by moving it into cells. Replace potassium to about 4.0-4.5 while the bicarbonate continues, and recheck both every 2 hours. This is why potassium is usually added to the bicarbonate infusion from the start, unless potassium is high or the patient is not making urine." },
+        { "text": "Add a loop diuretic such as furosemide", "harmful": true, "why": "Furosemide would waste more potassium, which is the reason the urine is acidic, and it would dry him out further." },
+        { "text": "Stop bicarbonate and give 0.9% saline", "harmful": true, "why": "Stopping would end the treatment that keeps salicylate out of his brain. Large volumes of 0.9% saline tend to lower blood pH and do not alkalinize the urine." }
+      ],
+      "keyPoint": "Urine that stays acidic on bicarbonate usually means low potassium. Replace potassium, or the urine cannot be alkalinized.",
+      "reveal": {
+        "time": "3 hours later",
+        "at": "Hour 7",
+        "text": [
+          "Potassium was replaced and his urine pH reached 7.0. But his daughter now calls for help: he is pulling at the sheets and does not know where he is. His oxygen saturation fell to 87% on room air, and he now needs 4 L by nasal cannula. A dose of intravenous dextrose made no difference.",
+          "The enteric-coated tablets are still being absorbed, and his salicylate level has climbed."
+        ],
+        "vitals": { "temp": 38.6, "hr": 122, "bp": "112/64", "rr": 34, "spo2": 93, "o2": "4 L nasal cannula" },
+        "exam": {
+          "general": "Restless, sweating heavily. Breathing deeply and fast.",
+          "pulm": "Crackles in both lung bases.",
+          "neuro": "Awake but confused, oriented to name only. Moves all limbs. No focal deficits. Protects his airway.",
+          "extremities": "No edema."
+        },
+        "labs": [
+          { "title": "Basic metabolic panel", "values": { "na": 141, "k": 3.8, "cl": 105, "hco3": 12, "bun": 34, "cr": 1.9, "glu": 132 }, "calc": ["ag"] },
+          { "title": "Arterial blood gas (4 L oxygen)", "values": { "abg-ph": 7.32, "abg-pco2": 24, "abg-po2": 68, "abg-hco3": 12, "abg-sao2": 93 } },
+          { "title": "Toxicology", "values": { "asa": "76 mg/dL" } },
+          { "title": "Coagulation", "values": { "inr": 1.4 } }
+        ],
+        "tests": [{ "id": "cxr", "result": "New hazy opacities in both lungs, consistent with pulmonary edema. Normal heart size." }],
+        "findings": ["kussmaul", "diaphoresis", "iv-bag", "nasal-cannula"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-dialysis",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "salicylate-toxicity",
+      "ask": "In addition to continuing bicarbonate, which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Lorazepam to control his agitation", "harmful": true, "why": "Agitation here is a sign of salicylate in the brain. Sedation would slow his breathing, lower his pH and drive in more drug. Lorazepam is right if he has a seizure." },
+        { "text": "Repeated doses of oral activated charcoal", "harmful": true, "why": "Repeated charcoal is sometimes added in alert patients when tablets are still being absorbed. He is confused and could breathe it into his lungs, and it is far too slow for him now." },
+        { "text": "Furosemide and a cardiac ultrasound", "why": "Normal heart size and no leg edema point to leaky lung vessels caused by salicylate, not heart failure. Furosemide would dry him out and lower potassium without removing the cause." },
+        { "text": "CT scan of the head without contrast", "why": "He has no focal signs or head injury, and his salicylate level, fever and acidosis explain the confusion. A trip to the scanner would delay the treatment that can save his life." },
+        { "text": "Emergency hemodialysis in intensive care", "correct": true, "why": "Dialysis removes salicylate quickly and corrects the acidosis at the same time. It is recommended for confusion or other brain effects, new low oxygen, a level over 100 mg/dL (over 90 with impaired kidney function), and is advised for a blood pH of 7.20 or less or worsening despite treatment. He is confused, newly needs oxygen, and is worsening. In chronic poisoning, symptoms matter more than the number: 76 mg/dL can be deadly." }
+      ],
+      "keyPoint": "Salicylate + confusion, new low oxygen or pulmonary edema, worsening despite bicarbonate, pH of 7.20 or less, or a very high level (over 100; over 90 with kidney impairment) = hemodialysis. Treat the patient, not only the number.",
+      "reveal": {
+        "time": "45 minutes later",
+        "at": "Hour 8",
+        "text": [
+          "The dialysis catheter is in, and the machine will be ready in 20 minutes. Suddenly he vomits and becomes hard to wake. His breathing has slowed from 34 to 18 breaths per minute, and he gurgles with each breath. He can no longer protect his airway.",
+          "The attending decides that he must be intubated. A bolus of intravenous bicarbonate is given, and the most experienced operator prepares to place the tube."
+        ],
+        "vitals": { "temp": 38.8, "hr": 126, "bp": "104/60", "rr": 18, "spo2": 91, "o2": "15 L non-rebreather mask" },
+        "exam": {
+          "general": "Exhausted, sweating. Vomit at the mouth, being suctioned.",
+          "pulm": "Crackles on both sides. Breaths are slower and shallower.",
+          "neuro": "Opens his eyes only to pain. Weak gag."
+        },
+        "labs": [{ "title": "Arterial blood gas (before the bolus)", "values": { "abg-ph": 7.17, "abg-pco2": 34, "abg-po2": 64, "abg-hco3": 12, "abg-sao2": 88 } }],
+        "findings": ["drowsy", "diaphoresis", "iv-bag", "face-mask", "dialysis-catheter"]
+      }
+    },
+    {
+      "id": "q6-ventilator",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "salicylate-toxicity",
+      "ask": "Which of the following is most important when mechanical ventilation begins?",
+      "options": [
+        { "text": "Setting a rate of 12 and accepting a high PaCO2", "harmful": true, "why": "Letting PaCO2 rise is used in severe asthma or ARDS. Here it would drop the blood pH further, push salicylate into the brain and could cause cardiac arrest." },
+        { "text": "Setting a fast rate to keep his PaCO2 very low", "correct": true, "why": "Before he tired, his own breathing held PaCO2 near 24. The ventilator must do the same work: a rate of about 28-30 with generous breaths, enough time to breathe out, and a blood gas within minutes. The short pause during intubation is the most dangerous moment, so the drugs, tube and settings are ready beforehand, bicarbonate is given, and dialysis follows at once. This risk is why intubation is avoided in salicylate poisoning unless the patient truly cannot go on without it." },
+        { "text": "Adjusting the ventilator to a PaCO2 of 40 mmHg", "harmful": true, "why": "A normal PaCO2 is wrong for him. With a bicarbonate of 12 it would give a pH near 7.10, and salicylate would flood into the brain." },
+        { "text": "Stopping bicarbonate until the tube is secured", "harmful": true, "why": "Blood pH falls during the pause in breathing. Bicarbonate is given before and during intubation to soften that fall." },
+        { "text": "Delaying dialysis until he has been stable for a day", "harmful": true, "why": "Dialysis is what will remove the drug. A day of waiting on the ventilator would leave a deadly level in his body." }
+      ],
+      "keyPoint": "Avoid intubating a salicylate-poisoned patient if you can. If you must, give bicarbonate, keep the pause short, match his own fast breathing (PaCO2 in the 20s), and start dialysis right away.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 3",
+        "text": [
+          "The tube was placed quickly and the rate set at 30. The first gas on the ventilator showed a pH of 7.39 and a PaCO2 of 24. Dialysis started minutes later in the intensive care unit. After 4 hours his salicylate level was 15 mg/dL and he was improving, so dialysis was stopped. The level did not rise again.",
+          "The breathing tube came out the next day. Today he is thinking clearly and the ringing has stopped. He and his daughter review every product in his kitchen. He learns that aspirin and bismuth subsalicylate are both salicylates, and he will bring all his bottles, including those from the drug store, to every visit."
+        ],
+        "vitals": { "temp": 36.9, "hr": 78, "bp": "126/74", "rr": 16, "spo2": 97, "o2": "room air" },
+        "exam": {
+          "general": "Comfortable, sitting up.",
+          "heent": "Hearing back to normal.",
+          "pulm": "Clear on both sides.",
+          "neuro": "Alert and fully oriented."
+        },
+        "labs": [
+          { "title": "Basic metabolic panel", "values": { "na": 139, "k": 4.1, "cl": 104, "hco3": 25, "bun": 18, "cr": 1.2, "glu": 98 }, "calc": ["ag"] },
+          { "title": "Toxicology", "values": { "asa": "Not detected" } }
+        ],
+        "findings": ["iv-line"],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Yancey's case to the attending: the clues in his history, the blood gas behind a normal pH, and why he needed dialysis.",
+    "questions": [
+      {
+        "id": "p1-aspirin-airway",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "aspirin-exacerbated-respiratory-disease",
+        "lead": "Aspirin can cause trouble at ordinary doses too.",
+        "ask": "A 35-year-old woman with asthma and nasal polyps develops wheezing and a runny nose 1 hour after a single dose of aspirin for a headache. Which of the following best explains her reaction?",
+        "options": [
+          { "text": "IgE antibodies directed against aspirin", "why": "The timing looks like an allergy, but no IgE against aspirin is found. That is why she would react to other COX-1 inhibitors such as ibuprofen, which have different structures." },
+          { "text": "Direct stimulation of the breathing center", "why": "This happens in salicylate poisoning and causes fast, deep breathing without wheeze. She took one ordinary dose." },
+          { "text": "Blockade of beta-2 receptors in the airway", "why": "Nonselective beta-blockers such as propranolol can cause wheezing this way. Aspirin does not act on beta receptors." },
+          { "text": "Increased production of prostaglandin E2", "why": "Aspirin blocks cyclooxygenase, so prostaglandin E2 falls. Losing its protective effect on the airway adds to the reaction." },
+          { "text": "Increased production of cysteinyl leukotrienes", "correct": true, "why": "Aspirin blocks COX-1, so arachidonic acid is diverted into the 5-lipoxygenase pathway. Leukotrienes C4, D4 and E4 rise and tighten the airways, while protective prostaglandin E2 falls. The triad is asthma, nasal polyps and reactions to aspirin or other NSAIDs. Avoid COX-1 inhibitors, or use supervised aspirin desensitization; montelukast can help." }
+        ],
+        "keyPoint": "Asthma + nasal polyps + wheeze after aspirin or NSAIDs = aspirin-exacerbated respiratory disease. COX-1 blockade diverts arachidonic acid to leukotrienes; it is not IgE-mediated."
+      },
+      {
+        "id": "p2-auto-peep",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "positive-pressure-ventilation",
+        "lead": "You set a very fast rate on the ventilator. That has its own danger.",
+        "ask": "A ventilated man with a set rate of 32 suddenly has a blood pressure of 68/40 mmHg. Breath sounds are equal and the trachea is midline. The ventilator tracing shows that each breath starts before the last one has been fully exhaled. Which of the following is the most appropriate immediate step?",
+        "options": [
+          { "text": "Raise the set PEEP on the ventilator", "harmful": true, "why": "More pressure at the end of the breath would further raise the pressure in his chest and lower the blood returning to the heart." },
+          { "text": "Decompress the chest with a needle", "why": "This treats a tension pneumothorax, which would show absent breath sounds on one side and often a shifted trachea. The tracing gives a better explanation." },
+          { "text": "Disconnect the ventilator to let him exhale", "correct": true, "why": "This is breath stacking (auto-PEEP). Trapped air raises the pressure in the chest, blood cannot return to the heart, and blood pressure falls. A brief disconnection lets the air out, and pressure recovers within seconds. Then allow more time to breathe out, with a shorter inspiration or a slightly lower rate. In a salicylate-poisoned patient, keep the disconnection brief and recheck a gas so that PaCO2 stays low." },
+          { "text": "Give a large bolus of intravenous furosemide", "harmful": true, "why": "Furosemide lowers the volume returning to the heart, which is exactly what is missing. It would make the low blood pressure worse." },
+          { "text": "Increase the set rate to 40 breaths a minute", "harmful": true, "why": "A faster rate leaves even less time to breathe out, so more air is trapped and blood pressure falls further." }
+        ],
+        "keyPoint": "Sudden low blood pressure on a ventilator with incomplete exhalation = auto-PEEP. Disconnect briefly, then lengthen the time to exhale. One-sided absent breath sounds suggest a tension pneumothorax instead."
+      },
+      {
+        "id": "p3-knee-pain",
+        "kind": "management",
+        "level": "step2",
+        "topicId": "osteoarthritis",
+        "lead": "He still has painful knees. Let's plan for that.",
+        "ask": "Six weeks later his kidney function is normal, but his knee osteoarthritis still hurts when he walks. He has started an exercise program. Which of the following is the best next medicine for him to try?",
+        "options": [
+          { "text": "Oral oxycodone", "why": "Opioids give little lasting benefit in osteoarthritis and add risks of falls, constipation and dependence, especially in older adults." },
+          { "text": "Oral prednisone", "why": "Osteoarthritis is not treated with long-term oral steroids, which raise glucose, thin the bones and increase infection risk. A steroid injection into the knee is an option for flares." },
+          { "text": "Oral glucosamine", "why": "Good trials show little or no benefit over placebo for knee osteoarthritis, and guidelines advise against it." },
+          { "text": "Topical diclofenac", "correct": true, "why": "A topical NSAID is a recommended first drug for knee osteoarthritis, together with exercise and weight loss if needed. It relieves pain about as well as tablets, but only a small amount reaches the blood, which is safer for the stomach and kidneys at 67 and after his recent illness." },
+          { "text": "Oral colchicine", "why": "Colchicine treats gout and calcium pyrophosphate flares. It has not been shown to help osteoarthritis pain." }
+        ],
+        "keyPoint": "Knee osteoarthritis: exercise and weight loss first, then a topical NSAID, which works locally with little absorbed. Avoid opioids, long-term oral steroids and glucosamine."
+      }
+    ]
+  }
+}

@@ -19,6 +19,7 @@ import {
   type WardFloor,
   type WorldText,
 } from '../content';
+import { eventById, eventText } from '../content/events';
 import { buildAlertTexture, buildPatientInBedTexture } from '../art/character';
 import { Character } from '../entities/Character';
 import { Player } from '../entities/Player';
@@ -31,6 +32,7 @@ import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, PX, TILE, type SpawnObject } from '../systems/GridMap';
 import { UI_ZOOM } from '../systems/view';
 import { floorProgress, playerLook, progress, type FloorProgress } from '../systems/progress';
+import { RandomEvents } from '../systems/randomEvents';
 import { ShiftState } from '../systems/ShiftState';
 import { runStudySession } from '../systems/study';
 import type { StudyMenuSceneData } from './StudyMenuScene';
@@ -109,6 +111,10 @@ export class FloorScene extends Phaser.Scene {
   private interactables: Interactable[] = [];
   private walkers: Walker[] = [];
   private exits: Exit[] = [];
+  /** Who is who among the walkers (random encounters can happen to them). */
+  private people = new Map<string, Walker>();
+  /** Random encounters (public areas only). */
+  private encounters?: RandomEvents;
   private lastTile = '';
   private beds: (Bed & { spawn: SpawnObject })[] = [];
   private bedPatients: BedPatient[] = [];
@@ -164,6 +170,8 @@ export class FloorScene extends Phaser.Scene {
     this.interactables = [];
     this.walkers = [];
     this.exits = [];
+    this.people.clear();
+    this.encounters = undefined;
     this.bedPatients = [];
     this.beds = [];
     this.busy = false;
@@ -198,6 +206,7 @@ export class FloorScene extends Phaser.Scene {
       if (s.type === 'exit') this.exits.push({ tiles: this.tilesOf(s), to: String(s.props.to), arrival: String(s.props.arrival ?? 'start') });
     }
     if (this.ward) this.fillBeds();
+    else this.addEvents(spawns);
 
     const cam = this.cameras.main;
     cam.setZoom(settings.cameraZoom);
@@ -230,30 +239,53 @@ export class FloorScene extends Phaser.Scene {
     }
     if (this.busy || this.leaving) return;
 
+    // first what the tile just reached does, then the next step (a held key keeps the player walking)
+    if (!this.player.isMoving && this.reachedTile()) return;
     this.player.update(time, this.controls, this.grid);
     if (this.player.isMoving) {
       this.hud.setPrompt('');
       return;
     }
-    const here = `${this.player.tileX},${this.player.tileY}`;
-    if (here !== this.lastTile) {
-      this.lastTile = here;
-      const exit = this.exits.find((e) => e.tiles.some((t) => t.x === this.player.tileX && t.y === this.player.tileY));
-      if (exit) {
-        this.leave({ floorId: exit.to, arrival: exit.arrival }, 250);
-        return;
-      }
+    // a student with a question has walked up to the player
+    if (this.encounters?.update(time, true)) {
+      this.player.face(this.towards(this.encounters) ?? this.player.facing);
+      this.run(() => this.encounters!.use());
+      return;
     }
 
     const target = this.facedInteractable();
     this.hud.setPrompt(target ? target.prompt : '');
-    if (target && confirm) {
-      this.busy = true;
-      target
-        .use()
-        .catch((err) => console.error(err))
-        .finally(() => (this.busy = false));
+    if (target && confirm) this.run(() => target.use());
+  }
+
+  /** The player finished a step onto a new tile: a door leads out, or a random encounter starts. true = something happened. */
+  private reachedTile(): boolean {
+    const here = `${this.player.tileX},${this.player.tileY}`;
+    if (here === this.lastTile) return false;
+    this.lastTile = here;
+    const exit = this.exits.find((e) => e.tiles.some((t) => t.x === this.player.tileX && t.y === this.player.tileY));
+    if (exit) {
+      this.leave({ floorId: exit.to, arrival: exit.arrival }, 250);
+      return true;
     }
+    const alert = this.encounters?.step();
+    if (!alert) return false;
+    this.hud.setPrompt('');
+    this.run(() => this.hud.dialogue.show(alert));
+    return true;
+  }
+
+  /** Runs a conversation; the player can't walk or start another until it is over. */
+  private run(talk: () => Promise<void>): void {
+    this.busy = true;
+    talk()
+      .catch((err) => console.error(err))
+      .finally(() => (this.busy = false));
+  }
+
+  /** The direction from the player to someone in the encounter on a neighbouring tile. */
+  private towards(ev: RandomEvents): Facing | undefined {
+    return FACINGS.find((d) => ev.at(this.player.tileX + STEP[d].dx, this.player.tileY + STEP[d].dy));
   }
 
   /** "Floor 5 · Internal Medicine" on numbered floors, just "Lobby" / "Campus" elsewhere. */
@@ -266,6 +298,7 @@ export class FloorScene extends Phaser.Scene {
   private leave(next: FloorSceneData, fadeMs: number): void {
     if (this.leaving) return;
     this.leaving = true;
+    this.encounters?.leave();
     this.hud.setPrompt('');
     const cam = this.cameras.main;
     cam.resetFX();
@@ -347,13 +380,14 @@ export class FloorScene extends Phaser.Scene {
       () => ({ x: this.player.tileX, y: this.player.tileY }),
     );
     this.walkers.push(walker);
+    this.people.set(id, walker);
     // someone behind a counter can be talked to across it (the tile in front of them)
     const across = s.props.counter ? STEP[walker.facing] : undefined;
     const counterX = s.tileX + (across?.dx ?? 0);
     const counterY = s.tileY + (across?.dy ?? 0);
     let said = 0;
     this.interactables.push({
-      at: (x, y) => (walker.tileX === x && walker.tileY === y) || (!!across && x === counterX && y === counterY),
+      at: (x, y) => !walker.hidden && ((walker.tileX === x && walker.tileY === y) || (!!across && x === counterX && y === counterY)),
       prompt: fill(ui.talkPrompt, { name: info.name }),
       wantsVisit: () => false,
       use: async () => {
@@ -383,6 +417,29 @@ export class FloorScene extends Phaser.Scene {
       prompt: String(s.props.prompt ?? ui.lookPrompt),
       wantsVisit: () => false,
       use: () => this.hud.dialogue.show(toLines(texts, '', this.values({ floors: floorList }))),
+    });
+  }
+
+  /** Random encounters: emergencies and curbside consults (content/events/). */
+  private addEvents(spawns: SpawnObject[]): void {
+    const ev = new RandomEvents({
+      scene: this,
+      floorId: this.floor.id,
+      grid: this.grid,
+      spots: spawns.filter((s) => s.type === 'event'),
+      dialogue: () => this.hud.dialogue,
+      player: this.player,
+      person: (id) => this.people.get(id),
+      makeAlert: (x, y) => this.makeAlert(x, y),
+    });
+    this.encounters = ev;
+    this.interactables.unshift({
+      at: (x, y) => ev.at(x, y),
+      get prompt() {
+        return ev.prompt;
+      },
+      wantsVisit: () => true,
+      use: () => ev.use(),
     });
   }
 
@@ -653,6 +710,12 @@ export class FloorScene extends Phaser.Scene {
       let objective = this.floor.objective ?? '';
       const last = this.floor.kind === 'study' ? progress.study.last?.result : undefined;
       if (last?.patients.length) objective += `${objective ? '\n' : ''}${fill(studyText.objectiveLast, { ces: last.ces, grade: last.grade })}`;
+      const active = progress.events.active;
+      if (this.encounters?.objective) objective = this.encounters.objective;
+      else if (active && active.floorId !== this.floor.id) {
+        const e = eventById(active.id);
+        if (e) objective += `${objective ? '\n' : ''}${fill(eventText.objectiveResume, { title: e.title, floor: floors[active.floorId]?.name ?? '' })}`;
+      }
       this.hud.setObjective(objective ? `${header}\n${objective}` : header);
       return;
     }

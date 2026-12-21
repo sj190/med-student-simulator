@@ -1,0 +1,326 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-consult-screening-01",
+  "status": "draft",
+  "title": "False-positive screening test in a low-risk patient",
+  "rotation": "events",
+  "guideline": "USPSTF colorectal cancer screening (2021); US Multi-Society Task Force on Colorectal Cancer, FIT screening (2017) and follow-up after colonoscopy (2020)",
+  "topics": [
+    { "topicId": "predictive-values", "name": "Positive predictive value from a 2x2 table; effect of prevalence", "level": "step1" },
+    { "topicId": "predictive-values", "name": "Explaining a positive screening result to a patient", "level": "step2" },
+    { "topicId": "colorectal-cancer-screening", "name": "Positive FIT needs colonoscopy; next screening after a normal colonoscopy", "level": "step2" },
+    { "topicId": "number-needed-to-treat", "name": "Absolute risk reduction and number needed to screen", "level": "step1" },
+    { "topicId": "incidence-and-prevalence", "name": "Longer survival raises prevalence, not incidence", "level": "step1" },
+    { "topicId": "study-design-bias", "name": "Healthy-volunteer (selection) bias in screening studies", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Mr. Alan Whitmore",
+    "age": 58,
+    "sex": "M",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": { "style": "short", "color": "#9a9a9a" },
+      "glasses": "round"
+    },
+    "greeting": "The stool test came back positive. Does that mean I have cancer?",
+    "afterEncounter": "I understand what that test meant now. Thank you for explaining it."
+  },
+  "opening": {
+    "time": "Follow-up visit",
+    "at": "Visit 1",
+    "text": [
+      "The Family Medicine student says: \"My patient is a 58-year-old man who feels completely well. He had a routine fecal immunochemical test, or FIT, to screen for colorectal cancer, and it came back positive.\"",
+      "\"He has had no bleeding, no weight loss and no change in his bowel habits. Nobody in his family has had colon cancer or polyps, he has never smoked, and his FIT last year was negative. He keeps asking how likely it is that he has cancer. I know the test is about 75% sensitive, so I almost told him 75%. Is that right?\""
+    ],
+    "exam": {
+      "general": "Well appearing, a little worried.",
+      "heent": "No pallor of the conjunctivae.",
+      "cardio": "Regular rate and rhythm, no murmurs.",
+      "pulm": "Clear to auscultation on both sides.",
+      "abdomen": "Soft and nontender. No masses, no enlarged liver.",
+      "lymph": "No enlarged lymph nodes."
+    },
+    "vitals": { "temp": 36.7, "hr": 70, "bp": "126/78", "rr": 14, "spo2": 98, "weight": 76 },
+    "labs": [
+      { "title": "Screening test", "values": { "fit": "Positive" } },
+      { "title": "Complete blood count", "values": { "hgb": 15.1, "hct": 45, "mcv": 90, "wbc": 6.4, "plt": 245 } }
+    ],
+    "findings": [],
+    "mood": "neutral"
+  },
+  "questions": [
+    {
+      "id": "q1-ppv",
+      "kind": "test",
+      "level": "step1",
+      "topicId": "predictive-values",
+      "ask": "The student shows you a study of this test in 10,000 people at average risk, like Mr. Whitmore. Of 40 people with colorectal cancer, 30 tested positive and 10 tested negative. Of 9,960 people without it, 570 tested positive and 9,390 tested negative. Based on these data, which of the following is closest to the probability that he has colorectal cancer?",
+      "options": [
+        {
+          "text": "0.4%",
+          "why": "This is the prevalence: 40 of 10,000. It was his chance of cancer before the test. A positive result raises it."
+        },
+        {
+          "text": "5%",
+          "correct": true,
+          "why": "He wants to know: of everyone with a positive result, how many have cancer? That is the positive predictive value, true positives divided by all positives: 30 / (30 + 570) = 30/600 = 5%. The other 95% of positive results are false positives, because so many people without cancer take the test."
+        },
+        {
+          "text": "75%",
+          "why": "This is the sensitivity: 30 of the 40 people with cancer tested positive. It starts from people known to have cancer. He starts from a positive result."
+        },
+        {
+          "text": "94%",
+          "why": "This is the specificity: 9,390 of the 9,960 people without cancer tested negative. It describes the test in healthy people, not the meaning of a positive result."
+        },
+        {
+          "text": "99.9%",
+          "why": "This is the negative predictive value: 9,390 of the 9,400 people with a negative result had no cancer. His result was positive."
+        }
+      ],
+      "keyPoint": "Positive predictive value = true positives / all positives. It answers the patient's question: \"I tested positive, so how likely is it that I have the disease?\"",
+      "reveal": {
+        "text": [
+          "The Family Medicine student redraws the table: 600 positive results, 30 of them cancer. \"So it's 5%, not 75%.\"",
+          "\"The study also tried the test in a referral group of 10,000 people with worrying bowel symptoms, who would normally go straight to colonoscopy. In that group 400 had cancer instead of 40. If the test itself performs just as well, would a positive result mean the same thing there?\""
+        ]
+      }
+    },
+    {
+      "id": "q2-prevalence",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "predictive-values",
+      "ask": "Sensitivity and specificity are the same in both groups. Compared with Mr. Whitmore's group, which of the following is expected in the referral group?",
+      "options": [
+        {
+          "text": "Higher positive and higher negative predictive value",
+          "why": "Prevalence moves the two predictive values in opposite directions. With more disease around, more negative results are missed cancers, so the negative predictive value falls."
+        },
+        {
+          "text": "Lower positive and higher negative predictive value",
+          "why": "This is what happens when prevalence falls, as when a test is moved from a referral clinic to screening healthy people."
+        },
+        {
+          "text": "Lower positive and lower negative predictive value",
+          "why": "Both would fall together if the test itself were worse. Here only the prevalence is different."
+        },
+        {
+          "text": "Higher positive and lower negative predictive value",
+          "correct": true,
+          "why": "With prevalence at 4% instead of 0.4%, there are 300 true positives and about 550 false positives, so the positive predictive value rises from 5% to about 35%. There are also 100 missed cancers among about 9,150 negative results, so the negative predictive value falls from 99.9% to about 98.9%."
+        },
+        {
+          "text": "No change in positive or negative predictive value",
+          "why": "Likelihood ratios stay the same, because they come only from sensitivity and specificity. Predictive values also depend on how common the disease is."
+        }
+      ],
+      "keyPoint": "Higher prevalence raises the positive predictive value and lowers the negative predictive value. Sensitivity, specificity and likelihood ratios do not depend on prevalence.",
+      "reveal": {
+        "text": [
+          "The Family Medicine student nods. \"So in a low-risk person, even a good test gives mostly false positives.\"",
+          "\"He's waiting for me now. He says he can't stop thinking about cancer, and he wants to repeat the stool test, because he's sure it was a mistake. What should I say to him?\""
+        ]
+      }
+    },
+    {
+      "id": "q3-explain",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "colorectal-cancer-screening",
+      "ask": "After acknowledging his worry, which of the following is the most appropriate thing to tell him?",
+      "options": [
+        {
+          "text": "\"About 5 in 100 people with this result have cancer. Most do not, but you need a colonoscopy to find out.\"",
+          "correct": true,
+          "why": "This gives an honest number in plain words (\"5 in 100\" is easier to grasp than a percentage or a test statistic) and a clear next step. Every positive FIT needs a colonoscopy, which can find cancer and also remove polyps before they become cancer. Many people with a positive FIT turn out to have polyps rather than cancer. It should be done soon, ideally within 6 months: cancer risk and stage rise with longer delays. Then ask him to say it back in his own words."
+        },
+        {
+          "text": "\"This is probably a false alarm. Let's repeat the stool test, and if it is negative we can stop there.\"",
+          "why": "A negative repeat would not cancel out the first result, because FIT misses about 1 in 4 cancers and tumors bleed on and off. Repeating it only delays the colonoscopy."
+        },
+        {
+          "text": "\"This result means you most likely have cancer. I will refer you to a surgeon and an oncologist today.\"",
+          "why": "His chance of cancer is about 5%. Naming cancer as likely is wrong and frightening, and nobody treats cancer on a screening test alone."
+        },
+        {
+          "text": "\"The positive predictive value is low at this prevalence, so your posttest probability of cancer is only about 0.05.\"",
+          "why": "This is accurate, but few patients would understand it. Use everyday words and natural frequencies, and say what happens next."
+        },
+        {
+          "text": "\"You have no symptoms and no family history, so there is no need to worry. We will test you again next year.\"",
+          "why": "Early colorectal cancer usually has no symptoms, and most patients have no family history. A chance of 5 in 100 is about 12 times higher than before the test and must be followed up."
+        }
+      ],
+      "keyPoint": "A positive screening test is not a diagnosis. Explain it in plain words with natural frequencies, then confirm: every positive FIT needs a timely colonoscopy, not a repeat FIT.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "The Family Medicine student finds you again: \"He calmed down once he heard the number and the plan. He had the colonoscopy this morning. The preparation was good, and the whole colon was seen. No cancer and no polyps, only small internal hemorrhoids.\"",
+          "\"So it was a false positive. He's in recovery now and asks when he needs to be tested again.\""
+        ],
+        "exam": {
+          "general": "Awake and comfortable after the procedure.",
+          "abdomen": "Soft and nontender."
+        },
+        "vitals": { "hr": 66, "bp": "122/74" },
+        "tests": [
+          { "id": "colonoscopy", "result": "Complete to the cecum with excellent bowel preparation. No masses or polyps. Small internal hemorrhoids." }
+        ],
+        "findings": ["iv-line"]
+      }
+    },
+    {
+      "id": "q4-next-screen",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "colorectal-cancer-screening",
+      "ask": "Which of the following is the most appropriate next step in his colorectal cancer screening?",
+      "options": [
+        {
+          "text": "FIT in 1 year",
+          "why": "Yearly FIT is the schedule after a negative FIT. He has just had a better test, a complete normal colonoscopy, and testing again so soon would mostly produce more false positives."
+        },
+        {
+          "text": "Colonoscopy in 3 years",
+          "why": "This is for higher-risk findings, such as 5-10 small adenomas, an adenoma of 10 mm or more, or high-grade dysplasia. He had no polyps."
+        },
+        {
+          "text": "Screening again in 10 years",
+          "correct": true,
+          "why": "A complete, normal colonoscopy with good preparation protects for about 10 years at average risk, even when it was done for a positive FIT. He will be 68 then, still within the routine screening ages of 45-75. New bleeding, anemia or weight loss would be a reason to look earlier."
+        },
+        {
+          "text": "Upper endoscopy this month",
+          "why": "FIT detects human globin, which is mostly digested when bleeding comes from the stomach, so a positive result points to the colon. With no anemia and no upper symptoms, he does not need an upper endoscopy."
+        },
+        {
+          "text": "No further screening tests",
+          "why": "One normal colonoscopy does not protect for life. At 68 he will be due again."
+        }
+      ],
+      "keyPoint": "Positive FIT with a complete normal colonoscopy at average risk: next screening in 10 years, and no upper endoscopy unless there is anemia or upper symptoms.",
+      "reveal": {
+        "text": [
+          "The Family Medicine student says: \"He's relieved. Then he asked a fair question: is this screening worth it, if it put him through all of this for nothing?\"",
+          "\"I found a trial that followed people for 10 years. In the group invited to regular screening, 60 of 20,000 died of colorectal cancer. In the group with usual care, 80 of 20,000 did.\""
+        ]
+      }
+    },
+    {
+      "id": "q5-nns",
+      "kind": "synthesis",
+      "level": "step1",
+      "topicId": "number-needed-to-treat",
+      "ask": "Based on this trial, how many people must be invited to screening to prevent one death from colorectal cancer over 10 years?",
+      "options": [
+        {
+          "text": "4",
+          "why": "This comes from the relative risk reduction: 1 / 0.25 = 4. The number needed uses the absolute reduction."
+        },
+        {
+          "text": "20",
+          "why": "This is the difference in the number of deaths (80 - 60) between two groups of 20,000. It must be divided by the group size first."
+        },
+        {
+          "text": "250",
+          "why": "This is 1 / 0.004, the inverse of the risk with usual care. Only the difference between the two risks counts."
+        },
+        {
+          "text": "333",
+          "why": "This is 1 / 0.003, the inverse of the risk in the screened group. Only the difference between the two risks counts."
+        },
+        {
+          "text": "1,000",
+          "correct": true,
+          "why": "Risk with usual care is 80/20,000 = 0.4%; risk with screening is 60/20,000 = 0.3%. The absolute risk reduction is 0.1%, or 0.001. Number needed to screen (here, to invite) = 1 / 0.001 = 1,000. The relative risk reduction is 25% (0.1 / 0.4). Both are true, but \"1 fewer death for every 1,000 people invited\" gives him a fairer picture than \"25% lower risk.\""
+        }
+      ],
+      "keyPoint": "Number needed to treat or screen = 1 / absolute risk reduction. When the starting risk is low, a large relative reduction can be a small absolute one, so give patients absolute numbers.",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Week 3",
+        "text": [
+          "The Family Medicine student stops by before leaving: \"I told him that about 1 in 1,000 people invited avoids a death from colon cancer over 10 years, and that false alarms like his are the price. He said he would still choose to be screened.\"",
+          "\"He went home with a reminder for his next test in 10 years and a list of symptoms that should bring him in sooner.\""
+        ],
+        "exam": {
+          "general": "Well appearing and relaxed."
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You go over Mr. Whitmore's case with the Family Medicine resident: what his positive test meant in numbers, how it was explained to him, the normal colonoscopy, and how much screening really helps.",
+    "questions": [
+      {
+        "id": "p1-prevalence",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "incidence-and-prevalence",
+        "lead": "Good. One more thing about prevalence.",
+        "ask": "A new drug helps people with metastatic colorectal cancer live 3 years longer on average but does not cure them. The drug is given only after diagnosis. Screening, risk factors and the size of the population do not change. Which of the following changes is expected in this population over the next several years?",
+        "options": [
+          {
+            "text": "Incidence rises and prevalence rises",
+            "why": "Incidence counts new cases, and the drug does not cause new cancers. Only prevalence rises."
+          },
+          {
+            "text": "Incidence falls and prevalence is unchanged",
+            "why": "Incidence falls with prevention, such as removing polyps. This drug works only after diagnosis."
+          },
+          {
+            "text": "Incidence is unchanged and prevalence rises",
+            "correct": true,
+            "why": "Prevalence is roughly incidence times the average duration of disease. Patients now live longer with the cancer, so more people have it at any moment, while the number of new cases stays the same."
+          },
+          {
+            "text": "Incidence is unchanged and prevalence falls",
+            "why": "Prevalence falls when patients are cured or die sooner. Here they live longer with the disease."
+          },
+          {
+            "text": "Incidence rises and prevalence is unchanged",
+            "why": "Neither part fits: there are no extra new cases, and longer survival adds to the number of people living with the disease."
+          }
+        ],
+        "keyPoint": "Prevalence = incidence x average duration (in a steady population). Treatment that prolongs life without curing raises prevalence and leaves incidence unchanged."
+      },
+      {
+        "id": "p2-volunteer",
+        "kind": "mechanism",
+        "level": "step2",
+        "topicId": "study-design-bias",
+        "lead": "Good. Last one: reading a screening study.",
+        "ask": "Researchers compare adults who accepted a mailed offer of stool testing with adults who ignored it. Over 10 years, those who accepted had fewer deaths from colorectal cancer. They also had 30% fewer deaths from heart disease and car crashes. Which of the following best explains the difference in deaths from the other causes?",
+        "options": [
+          {
+            "text": "Lead-time bias",
+            "why": "Finding disease earlier makes survival after diagnosis look longer even if death is not delayed. It affects survival time in people with the disease, not deaths from car crashes."
+          },
+          {
+            "text": "Length-time bias",
+            "why": "Screening tends to pick up slow-growing tumors, which have a better outlook anyway. It does not explain fewer deaths from heart disease."
+          },
+          {
+            "text": "Recall bias",
+            "why": "This affects case-control studies in which people with a disease remember past exposures differently. Deaths here are counted going forward and do not depend on memory."
+          },
+          {
+            "text": "Selection bias",
+            "correct": true,
+            "why": "People who accept screening tend to be healthier and more careful in general: they smoke less, exercise more, take their medicines and wear seat belts. This healthy-volunteer effect makes screening look better than it is. A stool test cannot prevent car crashes, so that finding gives the bias away. Assigning people at random and analyzing by assigned group avoids it."
+          },
+          {
+            "text": "Observer bias",
+            "why": "This happens when the person judging the outcome knows the group and is swayed by it. Death is an objective outcome, and nothing suggests it was judged differently."
+          }
+        ],
+        "keyPoint": "People who choose screening are healthier to begin with (healthy-volunteer selection bias). Randomization with intention-to-treat analysis protects against it."
+      }
+    ]
+  }
+}

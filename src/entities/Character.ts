@@ -53,6 +53,29 @@ export class Character {
     this.syncDepthAndShadow();
   }
 
+  /** Draws them standing (as usual), sitting on the ground, or lying down (random encounters). */
+  setPose(pose: 'stand' | 'sit' | 'lie'): void {
+    const x = Character.pixelX(this.tileX);
+    const y = Character.pixelY(this.tileY);
+    this.face(this.facing);
+    this.sprite.setAngle(0).setCrop().setPosition(x, y);
+    if (pose === 'sit') {
+      // the legs are folded away: show the upper body only, resting on the ground
+      const cut = 9;
+      this.sprite.setCrop(0, 0, this.sprite.width, this.sprite.height - cut).setY(y + cut - 3);
+    } else if (pose === 'lie') {
+      // head to the left, feet to the right, across the tile
+      this.sprite.setAngle(-90).setPosition(x + this.sprite.height / 2, y - this.sprite.width / 2 + 8);
+    }
+    this.sprite.setDepth(y);
+    this.shadow.setPosition(x + PX, y - PX).setDepth(y - 0.5);
+  }
+
+  destroy(): void {
+    this.sprite.destroy();
+    this.shadow.destroy();
+  }
+
   /** Call whenever the sprite moves: keeps the draw order and the shadow in step. */
   syncDepthAndShadow(): void {
     this.sprite.setDepth(this.sprite.y);

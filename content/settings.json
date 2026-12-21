@@ -14,6 +14,13 @@
     "step": 0.1,
     "keys": { "mute": "m", "musicDown": "-", "musicUp": "= +", "sfxDown": "[", "sfxUp": "]" }
   },
+  "events": {
+    "_help": "Random encounters in the lobby, the campus and the Study Space (docs/EVENTS.md). They come after a random number of steps walked there, between the two numbers. firstSteps = the first one of a new game (and after one was ignored), steps = between encounters, repeatSteps = once every encounter here has been played (they start to repeat). on = false turns them off.",
+    "on": true,
+    "firstSteps": [30, 55],
+    "steps": [70, 140],
+    "repeatSteps": [220, 380]
+  },
   "saves": {
     "_help": "Saving progress (docs/SAVES.md). parentOrigins = the websites allowed to show the game in a frame and keep its saves (exact origins, no trailing slash). autosaveSeconds = how often changes are checked and saved. keepResults = finished-shift results kept per floor. maxSaveKB = the largest save the website accepts.",
     "parentOrigins": ["https://medprepmasters.com", "http://localhost:3000"],

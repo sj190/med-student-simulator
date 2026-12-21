@@ -120,7 +120,7 @@ CES per patient, shift CES and grade.
   L **Lobby** (the game starts here) · 1 **Family Medicine** (outpatient clinic) · 2 **Pediatrics**
   (colourful pediatric ward) · 3 **OB/GYN** (labor & delivery and postpartum) · 4 **Surgery** (post-op
   ward next to the ORs) · 5 **Internal Medicine** (inpatient ward) · 6 **Neurology** (stroke/neuro unit) ·
-  7 **Psychiatry** (inpatient psychiatric unit). A lit display over each elevator shows the floor number.
+  7 **Psychiatry** (inpatient psychiatric unit) · ED **Emergency Department** (ground floor). A lit display over each elevator shows the floor number.
 - Every ward has its own layout and look (own tiles), its own attending in a workroom (or equivalent),
   an elevator and **10 patient beds**, plus a **signature space** with a big picture-piece, its own
   staff member and things to look at:
@@ -137,6 +137,8 @@ CES per patient, shift CES and grade.
     neuroradiologist), the EEG lab's **brain-wave screen**, rehab gym.
   - FM: clinic waiting room with a **community board** (walking group, market, BP checks) and a
     community health worker; an **eye chart** in triage; exam rooms.
+  - ED: two glass-fronted **trauma bays** joined by a red floor line to the ambulance doors (which open onto
+    the campus), a big patient tracking board, triage, CT, a decontamination shower and an isolation room.
 - **Lobby** (ground floor): information desk (with a sign hanging over it), café, gift shop, waiting area, floor directory by the
   elevators. Its main doors lead out to the **campus**: a courtyard with the hospital front, the
   **School of Medicine** and the **library** (both locked for now: future areas), a fountain plaza,
@@ -161,7 +163,15 @@ CES per patient, shift CES and grade.
 - Leaving a floor mid-shift keeps that shift; coming back resumes it. After a shift ends the attending
   offers a new one (and the last summary).
 - **Pool targets** (filled in batches later; `docs/ROADMAP.md` M7): IM 60, Peds 40, OB/GYN 30,
-  Surgery 30, Psych 30, Neuro 30, FM 30. **Launch goal: 20 per floor.**
+  Surgery 30, Psych 30, Neuro 30, FM 30. The ED starts with 10. **Launch goal: 20 per floor.**
+
+### 6c. Random encounters (designer, 2026-12-21)
+- Outside the wards the student runs into medical moments: **emergencies** (a car crash or an injured
+  cyclist on the street, a runner with heat stroke, an allergic reaction in the café, a visitor who faints in
+  the gift shop) and **curbside consults** (a student from Surgery, OB/GYN or Family Medicine asks for an opinion).
+- They come after a random number of steps, can be declined, and are scored on their own: they don't count
+  toward a shift. Emergencies start with what a bystander can do, then follow the patient into the ED.
+- How to add or edit one: `docs/EVENTS.md`.
 
 ### 6b. Study Space (floor 8, 2026-12-10)
 - A top floor for **custom study sessions**: a Study Hall with rows of computer carrels. Sitting at

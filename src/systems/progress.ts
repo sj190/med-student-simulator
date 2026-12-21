@@ -3,7 +3,9 @@
 // restoreProgress below turn it into plain JSON and back).
 
 import { floors, playerAppearance, toAppearance, type Appearance } from '../content';
+import { eventById } from '../content/events';
 import { CaseHistory } from './casePool';
+import { EncounterState, type EncounterData } from './EncounterState';
 import { ShiftState, type SavedShift, type ShiftResult } from './ShiftState';
 import type { StudySetup } from './study';
 
@@ -32,7 +34,25 @@ export interface StudyProgress {
   setup?: StudySetup;
 }
 
+/** Random encounters (content/events/, src/systems/randomEvents.ts). They never count toward a shift. */
+export interface EventProgress {
+  /** Steps to walk in public areas until the next one; unset = not drawn yet. */
+  stepsLeft?: number;
+  /** The encounter the player has started and not finished. */
+  active?: { id: string; floorId: string; encounter: EncounterState };
+  /** Finished encounters: last score and how often. */
+  done: Record<string, EventResult>;
+}
+export interface EventResult {
+  ces: number;
+  grade: string;
+  times: number;
+  /** order in which they were last finished (the oldest repeats first) */
+  last: number;
+}
+
 export const progress = {
+  events: { done: {} } as EventProgress,
   history: new CaseHistory(),
   floors: new Map<string, FloorProgress>(),
   study: { sessionsStarted: 0, results: [] } as StudyProgress,
@@ -75,6 +95,8 @@ export interface SavedProgress {
   study: { sessionsStarted: number; last?: SavedShift; results: ShiftResult[]; setup?: StudySetup };
   currentFloor?: string;
   appearance?: Appearance;
+  /** Random encounters (missing in saves made before they existed). */
+  events?: { stepsLeft?: number; active?: { id: string; floorId: string; encounter: EncounterData }; done: Record<string, EventResult> };
 }
 
 /**
@@ -107,6 +129,14 @@ export function snapshotProgress(keepResults: number, squeeze: Squeeze = 0): Sav
     },
     currentFloor: progress.currentFloor,
     appearance: progress.appearance,
+    events: {
+      stepsLeft: progress.events.stepsLeft,
+      active: progress.events.active && {
+        ...progress.events.active,
+        encounter: squeeze === 3 ? { ...progress.events.active.encounter.data, log: [] } : progress.events.active.encounter.data,
+      },
+      done: progress.events.done,
+    },
   };
   for (const [id, fp] of progress.floors) {
     out.floors[id] = {
@@ -148,6 +178,14 @@ export function restoreProgress(data: SavedProgress, version: number): void {
     const result = last.finish(true);
     if (result.patients.length) progress.study.results.push(result);
   }
+  const ev = data.events;
+  const act = ev?.active;
+  progress.events = {
+    stepsLeft: typeof ev?.stepsLeft === 'number' ? ev.stepsLeft : undefined,
+    // an encounter that no longer exists in the game is dropped
+    active: act?.encounter && eventById(act.id) && floors[act.floorId] ? { id: act.id, floorId: act.floorId, encounter: EncounterState.fromData(act.encounter) } : undefined,
+    done: ev?.done ?? {},
+  };
   progress.currentFloor = data.currentFloor && floors[data.currentFloor] ? data.currentFloor : undefined;
   // toAppearance fixes anything odd (an unknown hair style from an older or edited save)
   progress.appearance = data.appearance ? toAppearance(data.appearance, playerAppearance) : undefined;
@@ -158,6 +196,7 @@ export function resetProgress(): void {
   progress.history.load(undefined);
   progress.floors.clear();
   progress.study = { sessionsStarted: 0, results: [] };
+  progress.events = { done: {} };
   progress.currentFloor = undefined;
   progress.appearance = undefined;
 }

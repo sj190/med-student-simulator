@@ -179,6 +179,13 @@ export function createFloor({ id, W, H, tiles = [], art = {}, kind = 'ward' }) {
     exit(x, y, { to, arrival, w = 1, h = 1 }) {
       obj(`to-${to}`, 'exit', x, y, w, h, { to, arrival });
     },
+    /**
+     * A spot where a random encounter can happen (content/events/: "spot"): w x h walkable tiles that are
+     * kept clear. For encounters where someone walks up to the player, it is where they come in from.
+     */
+    eventSpot(name, x, y, { w = 1, h = 1 } = {}) {
+      obj(name, 'event', x, y, w, h);
+    },
     /** A named player spawn (where you appear when you come in through a door, e.g. "from-lobby"). */
     spawn(name, x, y, facing = 'down') {
       obj(name, 'player', x, y, 1, 1, { facing });

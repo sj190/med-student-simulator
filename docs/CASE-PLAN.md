@@ -305,16 +305,16 @@ Hair styles: short, long, bun, buzz.
 
 | id | topics (main first) | angle | patient | status |
 |---|---|---|---|---|
-| em-opioid-od-01 | opioid-overdose | Found unresponsive with slow breathing; naloxone dosing; re-sedation; harm reduction at discharge | Mr. Kevin Straub, 31 M, #ffdbac, short #6b4a2f | planned |
-| em-dissection-01 | aortic-dissection, hypertensive-emergency | Tearing chest pain, unequal arm pressures; imaging; beta blocker first; type A vs B | Mr. Otis Granger, 62 M, #8d5524, short #9a9a9a | planned |
-| em-organophosphate-01 | organophosphate-poisoning, autonomic-drugs | Farm worker with wheeze, sweating and small pupils; decontaminate, atropine, pralidoxime | Mr. Ramon Ibarra, 44 M, #c68642, short #141414 | planned |
-| em-apap-01 | acetaminophen-toxicity, suicide-risk-assessment | Overdose with few symptoms; timed level; N-acetylcysteine; safety evaluation | Ms. Chloe Winslow, 19 F, #f1c27d, long #a8461e | planned |
-| em-co-01 | carbon-monoxide-poisoning | Whole household with headaches in winter; normal pulse oximetry; co-oximetry; oxygen, hyperbaric indications | Mrs. Helga Strand, 48 F, #ffdbac, bob #d8b45a | planned |
-| em-salicylate-01 | salicylate-toxicity, acid-base-disorders | Tinnitus and fast breathing; mixed acid-base picture; alkalinization; dialysis; danger of intubation | Mr. Curtis Yancey, 67 M, #5c3a21, bald #9a9a9a | planned |
-| em-drowning-01 | drowning, frostbite | Child pulled from a cold lake; oxygenation first; rewarming; who can go home | Theo Lockhart, 6 M, #ffdbac, short #c9a24a | planned |
-| em-knee-dislocation-01 | knee-dislocation, posterior-hip-dislocation | Football tackle, knee that "popped back"; vascular exam and ankle-brachial index; popliteal artery injury | Mr. Isaiah Monroe, 22 M, #5c3a21, locs #141414 | planned |
-| em-toxic-alcohol-01 | ethylene-glycol-toxicity, methanol-toxicity, acute-alcohol-intoxication | Looks drunk, but the anion and osmolal gaps are high; fomepizole; dialysis | Mr. Dwayne Pickett, 53 M, #f1c27d, short #6b4a2f | planned |
-| em-fight-bite-01 | human-bite-wound, animal-bite-wound | Cut over a knuckle after a punch; joint involvement; leave open, washout, antibiotics; bite prophylaxis | Mr. Luca Ferrante, 27 M, #e0ac69, curly #2b1a10 | planned |
+| em-opioid-od-01 | opioid-overdose | Found unresponsive with slow breathing; naloxone dosing; re-sedation; harm reduction at discharge | Mr. Kevin Straub, 31 M, #ffdbac, short #6b4a2f | reviewed |
+| em-dissection-01 | aortic-dissection, hypertensive-emergency | Tearing chest pain, unequal arm pressures; imaging; beta blocker first; type A vs B | Mr. Otis Granger, 62 M, #8d5524, short #9a9a9a | reviewed |
+| em-organophosphate-01 | organophosphate-poisoning, autonomic-drugs | Farm worker with wheeze, sweating and small pupils; decontaminate, atropine, pralidoxime | Mr. Ramon Ibarra, 44 M, #c68642, short #141414 | reviewed |
+| em-apap-01 | acetaminophen-toxicity, suicide-risk-assessment | Overdose with few symptoms; timed level; N-acetylcysteine; safety evaluation | Ms. Chloe Winslow, 19 F, #f1c27d, long #a8461e | reviewed |
+| em-co-01 | carbon-monoxide-poisoning | Whole household with headaches in winter; normal pulse oximetry; co-oximetry; oxygen, hyperbaric indications | Mrs. Helga Strand, 48 F, #ffdbac, bob #d8b45a | reviewed |
+| em-salicylate-01 | salicylate-toxicity, acid-base-disorders | Tinnitus and fast breathing; mixed acid-base picture; alkalinization; dialysis; danger of intubation | Mr. Curtis Yancey, 67 M, #5c3a21, bald #9a9a9a | reviewed |
+| em-drowning-01 | drowning, frostbite | Child pulled from a cold lake; oxygenation first; rewarming; who can go home | Theo Lockhart, 6 M, #ffdbac, short #c9a24a | reviewed |
+| em-knee-dislocation-01 | knee-dislocation, posterior-hip-dislocation | Football tackle, knee that "popped back"; vascular exam and ankle-brachial index; popliteal artery injury | Mr. Isaiah Monroe, 22 M, #5c3a21, locs #141414 | reviewed |
+| em-toxic-alcohol-01 | ethylene-glycol-toxicity, methanol-toxicity, acute-alcohol-intoxication | Looks drunk, but the anion and osmolal gaps are high; fomepizole; dialysis | Mr. Dwayne Pickett, 53 M, #f1c27d, short #6b4a2f | reviewed |
+| em-fight-bite-01 | human-bite-wound, animal-bite-wound | Cut over a knuckle after a punch; joint involvement; leave open, washout, antibiotics; bite prophylaxis | Mr. Luca Ferrante, 27 M, #e0ac69, curly #2b1a10 | reviewed |
 
 ## Random encounters (events)
 
@@ -323,11 +323,11 @@ Five questions each, so an encounter stays short.
 
 | id | topics (main first) | angle | patient | status |
 |---|---|---|---|---|
-| ev-car-crash-01 | pulmonary-contusion, rib-fracture, blunt-cardiac-injury | Street: driver hit the steering wheel; primary survey, flail chest, then the ED | Mr. Victor Halvorsen, 47 M, #f1c27d, short #6b4a2f, shirt #4a6fa5, pants #3b4455 | planned |
-| ev-cyclist-01 | traumatic-spinal-cord-injury, neurogenic-shock | Street: cyclist hit by a car door; spinal motion restriction; low pressure with a slow pulse and warm skin | Ms. Naomi Keller, 29 F, #8d5524, braids #141414, shirt #e9c46a, pants #2a313d | planned |
-| ev-heat-stroke-01 | heat-stroke, heat-exhaustion | Campus: a student collapses on a hot run; cool first, transport second | Maya Sandoval, 24 F, #c68642, bun #2b1b10, shirt #e85d5d, pants #2a313d | planned |
-| ev-anaphylaxis-01 | anaphylaxis | Lobby café: a student reacts to a pastry; IM epinephrine; repeat dose; biphasic reaction | Jordan Avery, 25 M, #e0ac69, short #4a2f1d, shirt #4a9a8c, pants #4a9a8c, coat short | planned |
-| ev-ruptured-ectopic-01 | ectopic-pregnancy, hypovolemic-shock | Lobby gift shop: a visitor faints; hidden bleeding; FAST; surgery | Ms. Paige Donnelly, 28 F, #f1c27d, long #c9a24a, shirt #62b06f, pants #4a7fb0 | planned |
-| ev-consult-transfusion-01 | transfusion-reactions | Curbside from the Surgery student: fever and dark urine during a transfusion | Mrs. Bernice Tolliver, 66 F, #8d5524, short #9a9a9a | planned |
-| ev-consult-refusal-01 | patient-autonomy, advance-directives | Curbside from the OB/GYN student: a pregnant patient with capacity refuses blood | Mrs. Ruthanne Colby, 34 F, #ffdbac, bun #6b4a2f | planned |
-| ev-consult-screening-01 | predictive-values, number-needed-to-treat | Curbside from the Family Medicine student: a positive screening test in a low-risk patient; what it means, how to say it | Mr. Alan Whitmore, 58 M, #ffdbac, short #9a9a9a, glasses round | planned |
+| ev-car-crash-01 | pulmonary-contusion, rib-fracture, blunt-cardiac-injury | Street: driver hit the steering wheel; primary survey, flail chest, then the ED | Mr. Victor Halvorsen, 47 M, #f1c27d, short #6b4a2f, shirt #4a6fa5, pants #3b4455 | reviewed |
+| ev-cyclist-01 | traumatic-spinal-cord-injury, neurogenic-shock | Street: cyclist hit by a car door; spinal motion restriction; low pressure with a slow pulse and warm skin | Ms. Naomi Keller, 29 F, #8d5524, braids #141414, shirt #e9c46a, pants #2a313d | reviewed |
+| ev-heat-stroke-01 | heat-stroke, heat-exhaustion | Campus: a student collapses on a hot run; cool first, transport second | Maya Sandoval, 24 F, #c68642, bun #2b1b10, shirt #e85d5d, pants #2a313d | reviewed |
+| ev-anaphylaxis-01 | anaphylaxis | Lobby café: a student reacts to a pastry; IM epinephrine; repeat dose; biphasic reaction | Jordan Avery, 25 M, #e0ac69, short #4a2f1d, shirt #4a9a8c, pants #4a9a8c, coat short | reviewed |
+| ev-ruptured-ectopic-01 | ectopic-pregnancy, hypovolemic-shock | Lobby gift shop: a visitor faints; hidden bleeding; FAST; surgery | Ms. Paige Donnelly, 28 F, #f1c27d, long #c9a24a, shirt #62b06f, pants #4a7fb0 | reviewed |
+| ev-consult-transfusion-01 | transfusion-reactions | Curbside from the Surgery student: fever and dark urine during a transfusion | Mrs. Bernice Tolliver, 66 F, #8d5524, short #9a9a9a | reviewed |
+| ev-consult-refusal-01 | patient-autonomy, advance-directives | Curbside from the OB/GYN student: a pregnant patient with capacity refuses blood | Mrs. Ruthanne Colby, 34 F, #ffdbac, bun #6b4a2f | reviewed |
+| ev-consult-screening-01 | predictive-values, number-needed-to-treat | Curbside from the Family Medicine student: a positive screening test in a low-risk patient; what it means, how to say it | Mr. Alan Whitmore, 58 M, #ffdbac, short #9a9a9a, glasses round | reviewed |

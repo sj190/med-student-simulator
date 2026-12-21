@@ -1,0 +1,585 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-dissection-01",
+  "status": "draft",
+  "title": "Type A aortic dissection complicated by cardiac tamponade",
+  "rotation": "em",
+  "guideline": "ACC/AHA guideline for the diagnosis and management of aortic disease (2022)",
+  "topics": [
+    {
+      "topicId": "aortic-dissection",
+      "name": "Aortic dissection: recognition, CT angiography, beta blocker first, type A vs type B",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypertensive-emergency",
+      "name": "Blood pressure targets: dissection is an exception to slow lowering",
+      "level": "step2"
+    },
+    {
+      "topicId": "cardiac-tamponade",
+      "name": "Tamponade from a type A dissection: straight to surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "marfan-syndrome",
+      "name": "Marfan syndrome: fibrillin-1 defect and aortic root disease",
+      "level": "step1"
+    },
+    {
+      "topicId": "spinal-cord-infarction",
+      "name": "Anterior spinal artery infarction as a complication of aortic disease",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-blockers",
+      "name": "Esmolol: beta-1 selective and broken down by red cell esterases",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Otis Granger",
+    "age": 62,
+    "sex": "M",
+    "weightKg": 94,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "short",
+        "color": "#9a9a9a"
+      },
+      "outfit": "polo",
+      "shirt": "#6d3b3b",
+      "pants": "#3a3a3a",
+      "facialHair": "mustache"
+    },
+    "greeting": "It hit me all at once... right through my chest and into my back. I have never felt pain like this.",
+    "afterEncounter": "I take my blood pressure pills every day now. My daughter checks on me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 62-year-old man is brought to the emergency department 50 minutes after sudden, severe chest pain began while he was lifting a box. It was at its worst within seconds. He calls it \"ripping.\" It started behind the breastbone and has moved between his shoulder blades.",
+      "He has had high blood pressure for 20 years and ran out of amlodipine and chlorthalidone 4 months ago. He has smoked a pack of cigarettes a day for 35 years. He has not vomited, and he has no cough, fever or leg swelling. An ECG was done at the door."
+    ],
+    "exam": {
+      "general": "In severe pain, sweating, cannot find a comfortable position.",
+      "heent": "Neck veins flat. Trachea midline.",
+      "cardio": "Tachycardic, regular. Soft early diastolic murmur along the right sternal border. Blood pressure 208/112 in the right arm and 162/90 in the left arm. Left radial pulse weaker than the right.",
+      "pulm": "Clear, with equal breath sounds on both sides.",
+      "abdomen": "Soft, not tender. No pulsatile mass.",
+      "extremities": "Femoral pulses equal. Feet warm. No calf swelling.",
+      "neuro": "Alert. Speech, strength and sensation normal."
+    },
+    "vitals": {
+      "temp": 36.8,
+      "hr": 104,
+      "bp": "208/112",
+      "rr": 22,
+      "spo2": 96,
+      "weight": 94
+    },
+    "tests": [
+      {
+        "id": "ecg",
+        "result": "Sinus tachycardia, rate 104. Left ventricular hypertrophy. No ST-segment elevation or depression."
+      }
+    ],
+    "findings": [
+      "diaphoresis",
+      "iv-line",
+      "ecg-leads"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "aortic-dissection",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute myocardial infarction",
+          "why": "The pain of a heart attack usually builds over minutes and feels like pressure. It does not cause different blood pressures in the two arms. A dissection can block a coronary artery and cause ST elevation, but his ECG shows none."
+        },
+        {
+          "text": "Acute pericarditis",
+          "why": "Pericarditis causes sharp pain that is worse lying flat or breathing in and better leaning forward, with a friction rub and widespread ST elevation."
+        },
+        {
+          "text": "Acute aortic dissection",
+          "correct": true,
+          "why": "Three groups of clues fit: a high-risk history (long-standing untreated hypertension), high-risk pain (sudden, worst at onset, tearing, moving to the back) and high-risk exam findings (an arm pressure difference of more than 20 mmHg, a weak pulse, a new aortic regurgitation murmur). Blood has entered the wall of the aorta through a tear in the intima and is splitting the media."
+        },
+        {
+          "text": "Esophageal rupture",
+          "why": "Rupture usually follows forceful vomiting, with air under the skin or in the mediastinum and rapid worsening to sepsis. He has not vomited."
+        },
+        {
+          "text": "Pulmonary embolism",
+          "why": "An embolism causes breathlessness, pleuritic pain and low oxygen. It does not explain the arm pressure difference or the diastolic murmur."
+        }
+      ],
+      "keyPoint": "Sudden, tearing chest or back pain that is worst at onset, with a pulse or arm pressure difference or a new aortic regurgitation murmur: suspect aortic dissection.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Min 5",
+        "text": [
+          "You tell the senior resident what you suspect. A second IV line is placed, fentanyl is given for pain, and a portable chest X-ray is taken. Blood is sent, including a type and crossmatch."
+        ],
+        "tests": [
+          {
+            "id": "cxr",
+            "name": "Chest X-ray (portable)",
+            "result": "Widened mediastinum with a blurred aortic knob. Lungs clear. No pneumothorax or free air."
+          }
+        ],
+        "vitals": {
+          "hr": 100,
+          "bp": "202/108",
+          "rr": 20,
+          "spo2": 97
+        }
+      }
+    },
+    {
+      "id": "q2-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "aortic-dissection",
+      "ask": "Which of the following is the most appropriate test to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Serum D-dimer",
+          "why": "A low D-dimer helps rule out dissection only when suspicion is low. With his history, pain and exam the probability is high, so go straight to imaging. A raised value would add nothing."
+        },
+        {
+          "text": "CT pulmonary angiography of the chest",
+          "why": "This scan is timed for contrast in the pulmonary arteries. The aorta may be poorly filled, and the abdominal aorta is not covered."
+        },
+        {
+          "text": "Coronary angiography",
+          "harmful": true,
+          "why": "Passing a catheter through a dissected aorta can extend the tear, and the anticoagulant used during the procedure is dangerous here. He has no ST elevation."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "why": "It can show aortic regurgitation, a pericardial effusion or sometimes a flap near the root, but it sees the arch and descending aorta poorly. A normal study does not rule out dissection."
+        },
+        {
+          "text": "CT angiography of the chest, abdomen and pelvis",
+          "correct": true,
+          "why": "It is fast, widely available and highly sensitive and specific. It shows the flap, where the tear starts, how far it extends and which branches are involved, all of which decide the treatment. If he were too unstable to go to CT, transesophageal echocardiography at the bedside or in the operating room would be the alternative."
+        }
+      ],
+      "keyPoint": "High suspicion for dissection: CT angiography of the chest, abdomen and pelvis. Use transesophageal echocardiography if the patient is too unstable for CT.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Min 10",
+        "text": [
+          "The scanner will be free in 15 minutes. The cardiac surgeon has been told about him. His pain is still 7 out of 10. The first blood results are back."
+        ],
+        "vitals": {
+          "hr": 102,
+          "bp": "198/106",
+          "rr": 20,
+          "spo2": 97
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 3.9,
+              "cl": 104,
+              "hco3": 24,
+              "bun": 22,
+              "cr": 1.3,
+              "glu": 134,
+              "ca": 9.3
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Cardiac",
+            "values": {
+              "trop": 0.02
+            }
+          },
+          {
+            "title": "Complete blood count",
+            "values": {
+              "wbc": 11.4,
+              "hgb": 14.2,
+              "hct": 42,
+              "plt": 236
+            }
+          },
+          {
+            "title": "Coagulation",
+            "values": {
+              "inr": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-beta-blocker",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "aortic-dissection",
+      "ask": "Which of the following is the most appropriate treatment while he waits for the scan?",
+      "options": [
+        {
+          "text": "Intravenous nitroprusside infusion",
+          "harmful": true,
+          "why": "Given alone, a vasodilator drops the pressure but triggers a reflex rise in heart rate and in the force of contraction. That raises the stress on the aortic wall and can extend the tear. Add it only after the heart rate is controlled."
+        },
+        {
+          "text": "Intravenous esmolol infusion",
+          "correct": true,
+          "why": "The first goal is to slow the heart and soften each beat, because the rapid rise in pressure with each heartbeat drives the tear forward. An IV beta blocker does both. Esmolol acts within minutes and wears off within minutes, which helps in a patient who may become unstable; labetalol is a good alternative. Aim for a heart rate of 60-80/min and a systolic pressure under 120 (2022 ACC/AHA guideline; older sources and some exam questions say 60 or less), and treat pain with an IV opioid. If he could not take a beta blocker, use diltiazem or verapamil."
+        },
+        {
+          "text": "Intravenous unfractionated heparin",
+          "harmful": true,
+          "why": "Heparin treats clots, as in pulmonary embolism or a heart attack. In a dissection it promotes bleeding into the aortic wall, the pericardium or the chest."
+        },
+        {
+          "text": "Intravenous hydralazine boluses",
+          "harmful": true,
+          "why": "Hydralazine dilates arteries, causes reflex tachycardia and has an unpredictable effect. It increases stress on the aortic wall."
+        },
+        {
+          "text": "Oral amlodipine and chlorthalidone",
+          "why": "These are his home drugs and will be useful later. They act over hours to days, and he needs control within minutes."
+        }
+      ],
+      "keyPoint": "Aortic dissection: IV beta blocker first (esmolol or labetalol) plus IV opioid for pain. Goal: heart rate 60-80 and systolic pressure under 120.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Min 25",
+        "text": [
+          "The esmolol infusion has been adjusted until his heart rate reached the goal, and an arterial line is in his right arm, the side with the higher pressure. He is on the CT table. His pain is 5 out of 10."
+        ],
+        "vitals": {
+          "hr": 60,
+          "bp": "164/88",
+          "rr": 18,
+          "spo2": 97
+        },
+        "exam": {
+          "cardio": "Regular rhythm, rate 60. Soft early diastolic murmur along the right sternal border. Left radial pulse still weaker than the right."
+        },
+        "findings": [
+          "iv-bag",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-vasodilator",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hypertensive-emergency",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Stop esmolol and start a nicardipine infusion",
+          "why": "Without the beta blocker, nicardipine would let the heart rate climb again. The vasodilator is added to the beta blocker, not exchanged for it.",
+          "harmful": true
+        },
+        {
+          "text": "Raise esmolol until the heart rate is under 40/min",
+          "why": "His heart rate is already at goal. Pushing it much lower risks poor organ perfusion, and with a leaking aortic valve a very slow rate gives more time for backflow."
+        },
+        {
+          "text": "Keep the pressure near 160 for the next 24 hours",
+          "why": "Slow lowering, by no more than 25% in the first hour, protects the brain in most hypertensive emergencies. Dissection is an exception: the wall is tearing, and the target must be reached within minutes."
+        },
+        {
+          "text": "Continue esmolol and add a nicardipine infusion",
+          "correct": true,
+          "why": "His heart rate is at goal but the systolic pressure is still 164. With the reflex tachycardia now blocked, it is safe to add an IV vasodilator such as nicardipine, clevidipine or nitroprusside. Aim for a systolic pressure under 120, or the lowest pressure that still keeps the brain, kidneys and limbs perfused."
+        },
+        {
+          "text": "Continue esmolol and give a 1 L saline bolus",
+          "why": "He is not volume depleted, and extra volume would raise the pressure further."
+        }
+      ],
+      "keyPoint": "Rate controlled but systolic still over 120: add an IV vasodilator to the beta blocker. Dissection is an exception to the rule of lowering pressure by no more than 25% in the first hour.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Min 40",
+        "text": [
+          "Nicardipine is running with esmolol, and his pain is 2 out of 10. The radiologist calls with the CT result."
+        ],
+        "vitals": {
+          "hr": 60,
+          "bp": "116/66",
+          "rr": 16,
+          "spo2": 97
+        },
+        "tests": [
+          {
+            "id": "cta-cap",
+            "result": "Intimal flap starting in the ascending aorta 2 cm above the aortic valve and continuing through the arch to the level of the diaphragm. The flap narrows the origin of the left subclavian artery. Ascending aorta 5.0 cm wide. Coronary, carotid, renal, mesenteric and iliac arteries fill normally. Trace pericardial fluid."
+          }
+        ],
+        "exam": {
+          "general": "More comfortable. Answers questions clearly."
+        },
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q5-type-a",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "aortic-dissection",
+      "ask": "Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "text": "Emergency open repair of the ascending aorta",
+          "correct": true,
+          "why": "Any dissection that involves the ascending aorta is type A, no matter how far it extends, and is a surgical emergency. Untreated, the risk of death rises by roughly 1% with every hour from rupture, tamponade, coronary blockage or acute aortic regurgitation. The surgeon replaces the ascending aorta and repairs or replaces the valve. The esmolol and nicardipine continue until he reaches the operating room."
+        },
+        {
+          "text": "Stent graft placed in the descending aorta",
+          "why": "Stent grafts are used for type B dissection (starting beyond the left subclavian artery) with rupture, blocked branch arteries, or pain or pressure that cannot be controlled. They do not fix a tear in the ascending aorta."
+        },
+        {
+          "text": "Medication alone, with a repeat CT in 48 hours",
+          "harmful": true,
+          "why": "This is the plan for an uncomplicated type B dissection. In type A, medication is only a bridge to surgery."
+        },
+        {
+          "text": "Planned repair in 6 weeks after pressure control",
+          "harmful": true,
+          "why": "Waiting makes sense for a slowly growing aneurysm without a tear. Most people with an untreated type A dissection would not survive 6 weeks."
+        },
+        {
+          "text": "Repeat CT now, timed for the coronary arteries",
+          "why": "The diagnosis and extent are already clear, his ECG and troponin are reassuring, and the coronaries fill. More imaging only delays surgery."
+        }
+      ],
+      "keyPoint": "Type A (ascending aorta involved) = emergency surgery. Type B (only beyond the left subclavian) = heart rate and pressure control, with a stent graft if there is rupture, malperfusion or failure of medication.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The surgical team is ready and he is about to leave for the operating room. Suddenly he says he feels faint and turns gray. The left and right arm pressures have both dropped. The resident puts an ultrasound probe on his chest."
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "76/58",
+          "rr": 28,
+          "spo2": 93,
+          "o2": "room air"
+        },
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "Moderate pericardial effusion containing clot. The right ventricle collapses in diastole. No free fluid in the abdomen."
+          }
+        ],
+        "exam": {
+          "general": "Pale, sweating, confused but answers to his name.",
+          "heent": "Neck veins distended.",
+          "cardio": "Regular, rate 96. Heart sounds muffled. Pulse weaker with each breath in.",
+          "pulm": "Clear, with equal breath sounds on both sides.",
+          "extremities": "Hands and feet cool."
+        },
+        "findings": [
+          "jvd",
+          "pallor",
+          "diaphoresis",
+          "iv-bag",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q6-tamponade",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "cardiac-tamponade",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Transfer to intensive care until his pressure is steady",
+          "harmful": true,
+          "why": "He will not become steady while blood keeps leaking around his heart. The leak can only be fixed in the operating room."
+        },
+        {
+          "text": "Start a phenylephrine infusion and repeat the ultrasound",
+          "harmful": true,
+          "why": "A pure vasoconstrictor makes a squeezed heart pump against more resistance, and another scan only delays surgery."
+        },
+        {
+          "text": "Stop both infusions and go straight to the operating room",
+          "correct": true,
+          "why": "The dissection has leaked into the pericardium and caused tamponade: low pressure, distended neck veins, muffled heart sounds, and right ventricular collapse on ultrasound. Stop the esmolol and nicardipine, give fluid or blood to keep the heart filled, and open the chest now. If he is about to arrest before the surgeon can start, withdraw just enough blood with a needle to restore a pulse."
+        },
+        {
+          "text": "Repeat the CT angiogram to look for a new tear",
+          "harmful": true,
+          "why": "The ultrasound already explains the collapse. An unstable patient should not go back to the scanner."
+        },
+        {
+          "text": "Drain the effusion fully with a needle, then watch him",
+          "harmful": true,
+          "why": "Full drainage lets the pressure jump, which can restart bleeding and worsen the tear. It also does not repair the aorta. In this setting a needle is only a last resort, and only small amounts are removed."
+        }
+      ],
+      "keyPoint": "Low pressure, distended neck veins and an effusion in a type A dissection = blood in the pericardium. Go to surgery immediately; drain a small amount only if the patient will not survive until then.",
+      "reveal": {
+        "time": "8 days later",
+        "at": "Day 8",
+        "text": [
+          "The surgeon opened the pericardium, removed the clot, replaced the ascending aorta with a graft and resuspended his own aortic valve. He left the intensive care unit on day 4.",
+          "A dissection flap remains in his descending aorta, so he will need lifelong care: a beta blocker with other drugs to keep his pressure under 130/80, no smoking, no heavy lifting, no fluoroquinolones, and regular CT or MRI of the aorta for life. His brother and daughter are advised to have their aortas imaged."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 62,
+          "bp": "118/70",
+          "rr": 14,
+          "spo2": 97,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Blood tests",
+            "values": {
+              "hgb": 10.4,
+              "cr": 1.1,
+              "k": 4.2
+            }
+          }
+        ],
+        "exam": {
+          "general": "Comfortable, walking in the hallway.",
+          "heent": "Neck veins flat.",
+          "cardio": "Regular rhythm. No murmur. Radial pulses equal.",
+          "extremities": "Warm, no swelling.",
+          "neuro": "Alert. Strength normal in all limbs."
+        },
+        "findings": [
+          "sternotomy-dressing"
+        ],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Granger to Dr. Raman: a 62-year-old man with untreated hypertension and sudden tearing chest pain, unequal arm pressures and a type A dissection on CT angiography, treated with esmolol and then nicardipine, who developed tamponade and had emergency repair of the ascending aorta.",
+    "questions": [
+      {
+        "id": "p1-marfan",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "marfan-syndrome",
+        "lead": "Good. His main risk factor was hypertension. In a younger patient, think about connective tissue.",
+        "ask": "A 23-year-old man has a dissection of the aortic root. He is very tall, with long fingers, a sunken chest and a lens displaced upward in one eye. A defect in which of the following proteins is the most likely cause?",
+        "options": [
+          {
+            "text": "Type III collagen",
+            "why": "This causes the vascular type of Ehlers-Danlos syndrome, with thin skin, easy bruising and rupture of arteries, bowel or uterus. It does not cause tall stature or a displaced lens."
+          },
+          {
+            "text": "Type I collagen",
+            "why": "This causes osteogenesis imperfecta, with frequent fractures, blue sclerae and hearing loss."
+          },
+          {
+            "text": "Elastin",
+            "why": "Loss of one elastin gene in Williams syndrome causes narrowing above the aortic valve, not dissection of the root."
+          },
+          {
+            "text": "Fibrillin-1",
+            "correct": true,
+            "why": "He has Marfan syndrome, an autosomal dominant defect in the FBN1 gene. Fibrillin-1 forms the scaffold for elastic fibers and restrains TGF-beta. Without it the media weakens and the aortic root widens. Beta blockers or losartan slow the widening, and repair is planned when the root reaches about 5 cm, or 4.5 cm with extra risk factors such as a family history of dissection."
+          },
+          {
+            "text": "Cystathionine synthase",
+            "why": "Lack of this enzyme causes homocystinuria. Patients are also tall, but the lens moves downward, and intellectual disability and blood clots are typical."
+          }
+        ],
+        "keyPoint": "Marfan syndrome: fibrillin-1 (FBN1) defect, lens displaced upward, aortic root aneurysm and dissection. Homocystinuria: lens displaced downward, clots, intellectual disability."
+      },
+      {
+        "id": "p2-cord",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "spinal-cord-infarction",
+        "lead": "Now suppose the tear had been further along.",
+        "ask": "A 66-year-old man with an uncomplicated dissection starting beyond the left subclavian artery is treated with medication alone. Ten hours later he suddenly cannot move his legs. Pain and temperature sensation are lost below the umbilicus, vibration and position sense are normal, and he cannot urinate. Which of the following is the most likely cause?",
+        "options": [
+          {
+            "text": "Infarction in the posterior spinal artery territory",
+            "why": "The posterior spinal arteries supply the dorsal columns. Vibration and position sense would be lost while strength was mostly spared."
+          },
+          {
+            "text": "Infarction in the anterior spinal artery territory",
+            "correct": true,
+            "why": "The anterior spinal artery supplies the front two-thirds of the cord: the motor tracts, the spinothalamic tracts and the bladder pathways. The dorsal columns are spared. The lower cord depends on the artery of Adamkiewicz, a branch of the descending aorta around T9-T12, which a dissection or an aortic repair can block. Raise the mean arterial pressure and consider a spinal fluid drain. He now has a complicated type B dissection, so discuss a stent graft."
+          },
+          {
+            "text": "Compression of the cauda equina by a disk",
+            "why": "This causes leg pain, numbness in the saddle area and weak reflexes, usually with back pain. It would not give a sensory level at the umbilicus."
+          },
+          {
+            "text": "Infarction in both anterior cerebral arteries",
+            "why": "This can weaken both legs, but with changes in behavior and speech and no sensory level on the trunk."
+          },
+          {
+            "text": "An inflammatory attack on peripheral nerves",
+            "why": "Guillain-Barre syndrome ascends over days, with lost reflexes and mostly normal pain sensation. It does not start in minutes."
+          }
+        ],
+        "keyPoint": "Sudden paraplegia with loss of pain and temperature but preserved vibration = anterior spinal artery infarction, a complication of descending aortic dissection or repair."
+      },
+      {
+        "id": "p3-esmolol",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "beta-blockers",
+        "lead": "Last one: pharmacology.",
+        "ask": "When he became hypotensive, the effect of esmolol disappeared within minutes of stopping the infusion. Which of the following best explains its short action?",
+        "options": [
+          {
+            "text": "It is excreted unchanged by the kidneys",
+            "why": "This describes atenolol and nadolol, which last many hours and build up in kidney failure."
+          },
+          {
+            "text": "It is metabolized by hepatic CYP2D6",
+            "why": "This describes metoprolol and carvedilol. Metoprolol lasts for hours, longer in people with low CYP2D6 activity."
+          },
+          {
+            "text": "It is degraded by monoamine oxidase",
+            "why": "Monoamine oxidase breaks down catecholamines, serotonin and tyramine, not esmolol."
+          },
+          {
+            "text": "It is taken up again into nerve endings",
+            "why": "Reuptake ends the action of norepinephrine. Esmolol is a receptor blocker that is not stored in nerve endings."
+          },
+          {
+            "text": "It is hydrolyzed by red blood cell esterases",
+            "correct": true,
+            "why": "Esmolol contains an ester bond that is quickly split by esterases inside red blood cells, giving a half-life of about 9 minutes regardless of liver or kidney function. It is beta-1 selective and given only as an IV infusion."
+          }
+        ],
+        "keyPoint": "Esmolol: beta-1 selective, IV only, half-life about 9 minutes because red cell esterases break it down."
+      }
+    ]
+  }
+}

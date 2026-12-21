@@ -56,7 +56,7 @@ export function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
   if (f.has('emesis-basin')) paintEmesisBasin(c);
   if (f.has('nasal-cannula') || f.has('face-mask')) paintOxygen(c);
   if (f.has('fetal-monitor')) paintFetalMonitorCart(c);
-  if (f.has('foley-catheter') || f.has('suprapubic-catheter')) paintUrineBag(c);
+  if (f.has('foley-catheter') || f.has('suprapubic-catheter')) paintUrineBag(c, f.has('dark-urine'));
   if (f.has('chest-tube')) paintChestDrain(c);
   if (f.has('nephrostomy-tube')) paintNephrostomyBag(c, false);
   if (f.has('nephrostomy-tube-right')) paintNephrostomyBag(c, true);
@@ -422,8 +422,8 @@ function urineBag(c: Canvas, x: number, y: number, w: number, h: number, urine: 
 
 /** foley-catheter / suprapubic-catheter: a urine bag hanging below the bed frame; the catheter tubing (drawn
  *  by the lower body) comes down to its inlet at the top. */
-function paintUrineBag(c: Canvas): void {
-  urineBag(c, 126, 147, 21, 24, '#e3c75a', 7, true);
+function paintUrineBag(c: Canvas, dark: boolean): void {
+  urineBag(c, 126, 147, 21, 24, dark ? '#8c2f24' : '#e3c75a', 7, true);
   // inlet port where the catheter tubing ends
   c.rect(132, 143, 2, 6, URINE_TUBE);
   c.rect(133, 143, 1, 6, '#c9b98e');

@@ -12,8 +12,9 @@ just **a map + a floor config + the attending's lines**. No code is copied per f
 | `im` | Internal Medicine | 5 | `content/cases/im/` |
 | `neuro` | Neurology | 6 | `content/cases/neuro/` |
 | `psych` | Psychiatry | 7 | `content/cases/psych/` |
+| `em` | Emergency Department | ED (0) | `content/cases/em/` |
 | `lobby` | Lobby (public area) | L (0) | none |
-| `campus` | Campus (public area, outdoors) | not in the elevator: through the lobby doors | none |
+| `campus` | Campus (public area, outdoors) | not in the elevator: through the lobby doors, or the ED's ambulance doors | none |
 | `study` | Study Space (study floor) | 8 | every pool (study sessions) |
 
 Every place also has **people** who work there or visit, and **things to look at**:
@@ -136,6 +137,9 @@ entries that aren't placed. Keep pacing routes clear of props and of people who 
   tiles; stepping on them opens floor `to` at its player spawn named `arrival`, made with
   `f.spawn('from-lobby', x, y, 'down')`. Put the arrival spot one or two tiles away from that map's own
   exit, so you don't walk straight back out. `npm run validate` checks both ends.
+- **Event spots**: `f.eventSpot('street-west', x, y, { w: 5, h: 2 })` marks free tiles where a random
+  encounter can happen (docs/EVENTS.md). Public and study maps only.
+- Two floors may share a level number if their `levelLabel` differs (lobby "L", ED "ED").
 - `f.above(x, y, tile)`: tiles drawn **over** characters (tree crowns, lamp heads, a shelter roof).
   They never block; put the solid part (trunk, post) on the Decor layer with `f.prop`.
 - **Big pictures** (a window, a wall of screens, a board: more than one tile) are painted once and cut

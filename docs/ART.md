@@ -173,6 +173,14 @@ Both are built the same way:
 A finding that changes the body's outline (swollen legs, a pregnant belly, a limp arm, a bowed head) is
 drawn in the base files; everything else is an overlay in `findings/`.
 
+The place behind the patient is the case's `setting` (`room.ts`; on the ward it is the original room). On the
+street, the campus and in the lobby the patient wears their own clothes: the gown's colours are swapped for the
+colours of their look (`clothesColors`). Findings in the classic version were made easier to see (2026-12-21):
+stronger colours, a darker edge and larger shapes, without touching the plain patient.
+
+Things that appear on the map only during a random encounter (a crashed car, a bicycle, a first-aid table) are
+drawn in `src/art/eventProps.ts`.
+
 **To add a finding:** add it to `content/catalog/findings.json` with a label and a "look" description, then
 draw it in the region file it belongs to, in both versions. Check it on light and dark skin, with the
 "unwell" mood, and next to findings that share its spot.

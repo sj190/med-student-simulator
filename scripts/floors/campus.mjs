@@ -12,6 +12,7 @@ import { createFloor } from '../lib/floor-kit.mjs';
 import { C, hd } from '../lib/pixels.mjs';
 import { clip, line, mix, panel, softShadow, speckle, tone, vgrad } from '../lib/hd.mjs';
 import { OUTDOOR_ART, paversHD } from '../lib/outdoor-art.mjs';
+import { pictureArtHD, pictureTiles } from '../lib/pictures.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Campus tiles (campus-props.png). APPEND ONLY once the map uses them. [name, blocks?]
@@ -77,6 +78,11 @@ const TILES = [
   ['bollard', true],
   ['door-ll-open', false],
   ['door-lr-open', false],
+  // the Emergency entrance: red canopy over sliding doors (4 x 1), the lower wall beside them, the ambulance
+  ...pictureTiles('ed-canopy', 4, 1, true),
+  ['ed-door-ll', false],
+  ['ed-door-lr', false],
+  ...pictureTiles('ambulance', 3, 2, true),
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -839,7 +845,90 @@ const ART = {
   }),
   'door-ll-open': hd((d) => openDoor(d, true)),
   'door-lr-open': hd((d) => openDoor(d, false)),
+  ...pictureArtHD('ed-canopy', 4, 1, edCanopy, (d, c) => {
+    if (c === 1 || c === 2) doorHD(d, 'hosp', PAL.hosp, c === 1, true);
+    else hospWall(d, PAL.hosp);
+  }),
+  'ed-door-ll': hd((d) => { openDoor(d, true); redMat(d); }),
+  'ed-door-lr': hd((d) => { openDoor(d, false); redMat(d); }),
+  ...pictureArtHD('ambulance', 3, 2, ambulance),
 };
+
+/** A red mat in front of the Emergency doors. */
+function redMat(d) {
+  d.r(0, 23, 32, 8, '#a83a34');
+  for (let y = 24; y < 31; y += 2) d.r(0, y, 32, 1, '#c14a42');
+}
+
+/** Letters 5 px tall for painted signs (only the ones used). */
+const SIGN = { E: ['111', '100', '110', '100', '111'], M: ['10001', '11011', '10101', '10001', '10001'], R: ['110', '101', '110', '101', '101'], G: ['0111', '1000', '1011', '1001', '0111'], N: ['1001', '1101', '1011', '1001', '1001'], C: ['011', '100', '100', '100', '011'], Y: ['101', '101', '010', '010', '010'], A: ['010', '101', '111', '101', '101'], B: ['110', '101', '110', '101', '110'], U: ['101', '101', '101', '101', '111'], L: ['100', '100', '100', '100', '111'] };
+function signText(P, text, x, y, c, k = 1) {
+  for (const ch of text) {
+    const g = SIGN[ch];
+    g.forEach((row, j) => [...row].forEach((b, i) => { if (b === '1') P.r(x + i * k, y + j * k, k, k, c); }));
+    x += (g[0].length + 1) * k;
+  }
+}
+
+/** The red canopy with EMERGENCY on it, over the sliding doors (128 x 32 px). */
+function edCanopy(P) {
+  P.r(2, 13, 124, 3, SHADE, 0.22); // shadow on the wall
+  P.r(0, 0, 128, 13, '#c8443c');
+  P.r(0, 0, 128, 1, '#e8837b');
+  P.r(0, 1, 128, 1, '#d95f56');
+  P.r(0, 12, 128, 1, '#8c2a25');
+  P.r(0, 0, 1, 13, '#8c2a25'); P.r(127, 0, 1, 13, '#8c2a25');
+  signText(P, 'EMERGENCY', 27, 2, '#ffffff', 2);
+  for (const x of [8, 112]) { P.r(x, 4, 8, 2, '#ffffff'); P.r(x + 3, 1, 2, 8, '#ffffff'); }
+  // posts at both ends
+  for (const x of [3, 122]) { P.r(x, 13, 3, 19, '#5d6773'); P.r(x, 13, 1, 19, '#8e9aa6'); }
+}
+
+/** A parked ambulance seen from the side, facing right (96 x 64 px). */
+function ambulance(P) {
+  const ink = '#2a313d';
+  P.r(5, 57, 88, 5, '#000000', 0.18);
+  // box
+  P.r(3, 9, 64, 46, ink);
+  P.r(4, 10, 62, 44, '#f4f7f9');
+  P.r(4, 10, 62, 2, '#ffffff');
+  P.r(4, 46, 62, 8, '#d3dbe2');
+  // cab
+  P.r(66, 21, 22, 34, ink);
+  P.r(66, 22, 21, 32, '#f4f7f9');
+  P.r(86, 34, 7, 21, ink);
+  P.r(86, 35, 6, 19, '#e6ecf0');
+  P.r(66, 46, 26, 8, '#d3dbe2');
+  P.r(69, 24, 15, 13, ink); // window
+  P.r(70, 25, 13, 11, '#8fc3dd');
+  P.r(70, 25, 13, 3, '#c5e5f2');
+  for (let i = 0; i < 6; i++) P.p(73 + i, 34 - i, '#ffffff', 0.7);
+  P.r(84, 26, 2, 11, ink);
+  P.r(74, 40, 5, 1, '#8a97a2'); // door handle
+  P.r(67, 38, 1, 16, '#b8c2ca');
+  // red stripe and the cross
+  P.r(4, 36, 88, 5, '#d0453a');
+  P.r(4, 36, 88, 1, '#ea7a70');
+  P.r(4, 43, 88, 2, '#2f6fb0');
+  P.r(13, 16, 5, 15, '#d0453a'); P.r(8, 21, 15, 5, '#d0453a');
+  signText(P, 'AMBULANCE', 27, 21, '#2f4a6b');
+  P.r(28, 28, 30, 1, '#b8c2ca');
+  // light bar, side lights
+  P.r(68, 17, 14, 4, ink);
+  P.r(69, 18, 6, 3, '#e8483f'); P.r(75, 18, 6, 3, '#4a90e2');
+  P.r(69, 18, 2, 1, '#ffb3ab'); P.r(75, 18, 2, 1, '#bcdcff');
+  P.r(7, 6, 8, 3, '#e8483f'); P.r(55, 6, 8, 3, '#4a90e2');
+  P.r(90, 42, 3, 4, '#ffe9a0');
+  P.r(3, 44, 2, 5, '#e8483f');
+  // bumper and wheels
+  P.r(86, 52, 8, 3, '#8a97a2');
+  for (const x of [17, 76]) {
+    P.ellipse(x, 55, 8, 8, ink);
+    P.ellipse(x, 55, 5, 5, '#8a97a2');
+    P.ellipse(x, 55, 2, 2, '#3b4455');
+    P.p(x - 3, 52, '#c9d3d9');
+  }
+}
 
 // ---------------------------------------------------------------------------------------------
 // Map
@@ -884,6 +973,16 @@ f.put('floor', hosp.door, 5, F('door-ll-open')); f.put('floor', hosp.door + 1, 5
 f.exit(hosp.door, 5, { w: 2, to: 'lobby', arrival: 'from-campus' });
 f.spawn('from-lobby', hosp.door, 7, 'down');
 f.start(hosp.door + 1, 8, 'up');
+
+// the Emergency entrance: its own doors straight into the ED, an ambulance waiting outside
+const ed = { door: 36 };
+for (let i = 0; i < 4; i++) f.put('walls', ed.door - 1 + i, 4, F(`ed-canopy-${i}-0`));
+f.put('walls', ed.door, 5, 0); f.put('walls', ed.door + 1, 5, 0);
+f.put('floor', ed.door, 5, F('ed-door-ll')); f.put('floor', ed.door + 1, 5, F('ed-door-lr'));
+f.exit(ed.door, 5, { w: 2, to: 'em', arrival: 'from-campus' });
+f.spawn('from-em', ed.door, 7, 'down');
+for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) prop(39 + c, 5 + r, F(`ambulance-${c}-${r}`));
+f.look(39, 6, 'ambulance', { w: 3 });
 
 // gaps between buildings: hedges and trees
 for (const x of [19, 20, 21, 42, 43, 44]) for (let y = 0; y <= 5; y++) f.put('walls', x, y, F('hedge'));
@@ -965,6 +1064,11 @@ f.person(50, 24, 'groundskeeper', { facing: 'down', wander: 3 });
 f.person(55, 10, 'librarian', { facing: 'down', walk: [0, 6] });
 f.person(43, 35, 'visitor-bus', { facing: 'left' });
 f.person(8, 28, 'student-lawn', { facing: 'right', wander: 2 });
+
+// ---- Where random encounters can happen (content/events/) -------------------------------------
+f.eventSpot('street-west', 24, 34, { w: 5, h: 2 });
+f.eventSpot('street-east', 44, 34, { w: 5, h: 2 });
+f.eventSpot('hospital-door', 32, 6);
 
 f.autoShade();
 

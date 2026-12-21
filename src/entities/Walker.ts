@@ -35,7 +35,11 @@ export function routeFrom(props: Record<string, string | number | boolean>): Rou
  */
 export class Walker extends Character {
   paused = false;
+  /** off the map (see hide) */
+  hidden = false;
   private moving = false;
+  /** ends the step being taken (the map is updated) */
+  private endStep?: () => void;
   private nextMoveAt: number;
   private foot: 1 | 2 = 1;
   private readonly homeX: number;
@@ -100,6 +104,15 @@ export class Walker extends Character {
     this.tryStep(dir);
   }
 
+  get isMoving(): boolean {
+    return this.moving;
+  }
+
+  /** Takes one step in a direction if the tile is free (for people led by a random encounter). */
+  step(dir: Facing): boolean {
+    return !this.moving && this.tryStep(dir);
+  }
+
   /** Back to their usual facing (after a talk). */
   faceHome(): void {
     if (this.route.kind === 'stand') this.face(this.homeFacing);
@@ -107,6 +120,29 @@ export class Walker extends Character {
 
   private pause(): number {
     return this.route.kind === 'stand' ? 2500 + Math.random() * 4000 : 900 + Math.random() * 2600;
+  }
+
+  /** Takes them off the map until the floor is next entered (their tile becomes free). */
+  hide(): void {
+    if (this.moving) {
+      // in the middle of a step: finish it at once
+      this.scene.tweens.killTweensOf(this.sprite);
+      this.sprite.setPosition(Character.pixelX(this.tileX), Character.pixelY(this.tileY));
+      this.syncDepthAndShadow();
+      this.endStep?.();
+    }
+    this.paused = true;
+    this.hidden = true;
+    this.grid.release(this.tileX, this.tileY);
+    this.sprite.setVisible(false);
+    this.shadow.setVisible(false);
+  }
+
+  destroy(): void {
+    this.scene.tweens.killTweensOf(this.sprite);
+    this.endStep?.();
+    this.grid.release(this.tileX, this.tileY);
+    super.destroy();
   }
 
   private tryStep(dir: Facing): boolean {
@@ -125,6 +161,12 @@ export class Walker extends Character {
     this.tileX = nx;
     this.tileY = ny;
     let switched = false;
+    this.endStep = () => {
+      this.grid.release(fromX, fromY);
+      this.face(dir, 0);
+      this.moving = false;
+      this.endStep = undefined;
+    };
     this.scene.tweens.add({
       targets: this.sprite,
       x: Character.pixelX(nx),
@@ -137,11 +179,7 @@ export class Walker extends Character {
           this.face(dir, 0);
         }
       },
-      onComplete: () => {
-        this.grid.release(fromX, fromY);
-        this.face(dir, 0);
-        this.moving = false;
-      },
+      onComplete: () => this.endStep?.(),
     });
     return true;
   }

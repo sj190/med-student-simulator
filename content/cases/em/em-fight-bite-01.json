@@ -1,0 +1,551 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-fight-bite-01",
+  "status": "draft",
+  "title": "Clenched-fist human bite with an infected knuckle joint",
+  "rotation": "em",
+  "guideline": "IDSA guideline on skin and soft tissue infections (2014), with CDC/ACIP recommendations on tetanus (2018, updated 2020) and hepatitis B (2018)",
+  "topics": [
+    {
+      "topicId": "human-bite-wound",
+      "name": "Clenched-fist injury: x-ray, surgical washout, leave open",
+      "level": "step2"
+    },
+    {
+      "topicId": "human-bite-wound",
+      "name": "Eikenella corrodens and the choice of antibiotic",
+      "level": "step2"
+    },
+    {
+      "topicId": "tetanus-prophylaxis",
+      "name": "Booster timing after a dirty wound",
+      "level": "step2"
+    },
+    {
+      "topicId": "hepatitis-b",
+      "name": "Hepatitis B protection after a bite from an infected person",
+      "level": "step2"
+    },
+    {
+      "topicId": "animal-bite-wound",
+      "name": "Cat bite and Pasteurella multocida",
+      "level": "step2"
+    },
+    {
+      "topicId": "flexor-tenosynovitis",
+      "name": "Infection of the flexor tendon sheath",
+      "level": "step2"
+    },
+    {
+      "topicId": "beta-lactam-antibiotics",
+      "name": "How beta-lactamase inhibitors work",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Luca Ferrante",
+    "age": 27,
+    "sex": "M",
+    "weightKg": 76,
+    "appearance": {
+      "skin": "#e0ac69",
+      "hair": {
+        "style": "curly",
+        "color": "#2b1a10"
+      }
+    },
+    "greeting": "I cut my hand on a fence the other night. It is just a small cut, but it really hurts now.",
+    "afterEncounter": "The hand is less sore today. Thank you for looking after it."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 27-year-old left-handed man comes to the emergency department because of a painful, swollen left hand. He says that he cut it on a fence about 36 hours ago, late on Saturday night. He rinsed it in a sink and covered it. The swelling began yesterday, and today he cannot make a fist because of the pain.",
+      "He is healthy and takes no medicines. He has no drug allergies. He works as a line cook. He looks away when he is asked how the injury happened."
+    ],
+    "exam": {
+      "general": "Uncomfortable, holding his left hand still.",
+      "cardio": "Slightly tachycardic, regular rhythm. Radial pulses equal. Capillary refill 2 seconds in all fingers.",
+      "pulm": "Clear on both sides.",
+      "skin": "Ragged 6-mm cut over the knuckle (metacarpophalangeal joint) of the left middle finger, draining a little cloudy fluid. Redness and warmth over the back of the hand. No red streaks up the arm.",
+      "msk": "Knuckle of the left middle finger swollen and held slightly bent. Bending or straightening it a few degrees by hand causes severe pain. No tenderness along the palm side of the finger.",
+      "neuro": "Normal feeling in all fingers."
+    },
+    "vitals": {
+      "temp": 38.2,
+      "hr": 102,
+      "bp": "126/78",
+      "rr": 16,
+      "spo2": 99,
+      "weight": 76
+    },
+    "findings": [
+      "hand-dressing-left"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "human-bite-wound",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Cellulitis from a simple cut on a fence",
+          "why": "He does have skin infection, but simple cellulitis does not make a joint this painful to move. A cut over a knuckle in a man who avoids the question about its cause needs a more careful look."
+        },
+        {
+          "text": "Gouty arthritis of the finger joint",
+          "why": "Gout can make a joint red and very painful, but it does not begin with a draining cut. It would also be an unusual first joint at age 27."
+        },
+        {
+          "text": "Infection of the flexor tendon sheath",
+          "why": "This causes swelling of the whole finger and tenderness along its palm side. His wound and pain are over the back of the knuckle, and the palm side is not tender."
+        },
+        {
+          "text": "Closed fracture of the metacarpal neck",
+          "why": "A punch can break this bone, most often in the ring or little finger. A fracture alone does not explain drainage, fever and spreading redness."
+        },
+        {
+          "text": "Clenched-fist human bite with joint infection",
+          "correct": true,
+          "why": "A small cut over a knuckle is a tooth wound from a punch until proven otherwise. The tooth goes through skin, tendon and joint capsule while the fist is closed. When the hand opens, the tissues slide back and seal the bacteria inside. Severe pain when the joint is moved, drainage and fever suggest that the joint is infected. Patients often hide the cause, so ask privately and without judgment."
+        }
+      ],
+      "keyPoint": "A cut over the knuckle is a human bite (clenched-fist injury) until proven otherwise. Pain when the joint is moved suggests infection inside the joint.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "Arrival",
+        "text": [
+          "Asked again in private, he says: I punched a guy outside a bar. I got him in the mouth. He adds that the other man lost part of a tooth. Nobody was seriously hurt, and he feels safe at home.",
+          "His last tetanus shot was 7 years ago, and he had the full series as a child. He does not remember any hepatitis B shots."
+        ],
+        "labs": [
+          {
+            "title": "Blood tests",
+            "values": {
+              "wbc": 14.6,
+              "neut": 82,
+              "hgb": 15.1,
+              "plt": 288,
+              "crp": 6.8,
+              "cr": 0.9,
+              "glu": 96
+            }
+          }
+        ],
+        "findings": [
+          "hand-dressing-left"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-first-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "human-bite-wound",
+      "ask": "Which of the following is the most appropriate initial imaging study?",
+      "options": [
+        {
+          "text": "MRI of the left hand with contrast",
+          "why": "MRI can show abscesses and early bone infection, but it is slow. It is used later if the first study and the surgical findings leave a question."
+        },
+        {
+          "text": "Technetium bone scan of both hands",
+          "why": "A bone scan would light up from injury and infection alike, and it does not show a tooth fragment or air in the joint."
+        },
+        {
+          "text": "Plain x-rays of the left hand",
+          "correct": true,
+          "why": "X-rays are quick and can show a broken metacarpal, a piece of tooth, or air in the joint. They also give a baseline in case bone infection appears later, since bone changes take about 2 weeks to show. Before the x-ray, look into the wound while he bends the finger as far as he can, because the tendon injury is hidden when the hand is open."
+        },
+        {
+          "text": "CT angiography of the left arm",
+          "why": "This shows arteries. His pulse and capillary refill are normal, and nothing suggests an injured vessel."
+        },
+        {
+          "text": "Venous duplex ultrasound of the left arm",
+          "why": "This looks for a clot, which would cause swelling of the whole arm without a draining wound."
+        }
+      ],
+      "keyPoint": "Clenched-fist injury: x-ray the hand for fracture, tooth fragment and joint air, and examine the wound through the full range of finger motion.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "After a nerve block, the wound is examined again while he slowly closes his hand. As the finger bends, a tear in the extensor tendon slides into view, and cloudy fluid comes from below it."
+        ],
+        "exam": {
+          "msk": "With the finger bent: partial tear of the extensor tendon and an opening in the joint capsule below it, with cloudy drainage."
+        },
+        "tests": [
+          {
+            "id": "xr-extremity",
+            "name": "X-ray of the left hand",
+            "result": "Soft tissue swelling over the back of the hand. A 2-mm dense fragment and a small bubble of air at the metacarpophalangeal joint of the middle finger. No fracture."
+          }
+        ],
+        "vitals": {
+          "temp": 38.3,
+          "hr": 100
+        },
+        "findings": [
+          "hand-dressing-left"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-source-control",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "human-bite-wound",
+      "ask": "In addition to antibiotics, which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Exploration and washout in the operating room",
+          "correct": true,
+          "why": "A tooth has entered the joint and left bacteria and a fragment behind. Antibiotics cannot clear an infected closed space by themselves. The hand surgeon opens the wound further, removes the fragment and dead tissue, washes out the joint and leaves the wound open. Pus and enzymes can destroy cartilage within days, so this is done urgently."
+        },
+        {
+          "text": "Bedside irrigation and closure with sutures",
+          "why": "Closing an infected bite traps bacteria in the joint. Bites of the hand are left open even when they look clean; the face is the main exception, because of its rich blood supply and cosmetic importance.",
+          "harmful": true
+        },
+        {
+          "text": "Splinting and elevation with a recheck in 2 days",
+          "why": "Both help after surgery, but alone they would give the infection 2 more days to destroy the joint."
+        },
+        {
+          "text": "Daily needle drainage of the joint at the bedside",
+          "why": "A needle cannot remove a tooth fragment, dead tissue or thick pus from a small, torn joint."
+        },
+        {
+          "text": "Immediate repair of the tendon with a graft",
+          "why": "A repair placed in an infected wound is likely to fail. Partial tears are often splinted, and any repair waits until the infection is gone."
+        }
+      ],
+      "keyPoint": "A bite that enters a joint needs surgical exploration and washout, and the wound is left open.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The hand surgeon will take him to the operating room within the next 2 hours. He is told not to eat or drink. Blood cultures are drawn, and a line is placed in his right arm. The nurse asks which antibiotic to start."
+        ],
+        "findings": [
+          "hand-dressing-left"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-antibiotic",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "human-bite-wound",
+      "ask": "Which of the following is the most appropriate intravenous antibiotic?",
+      "options": [
+        {
+          "text": "Cefazolin",
+          "why": "Cefazolin treats many staphylococci and streptococci. It does not reliably cover Eikenella corrodens or the anaerobes that make beta-lactamase in the mouth."
+        },
+        {
+          "text": "Clindamycin",
+          "why": "Clindamycin covers many anaerobes and gram-positive cocci, but Eikenella is resistant to it."
+        },
+        {
+          "text": "Vancomycin",
+          "why": "Vancomycin covers only gram-positive bacteria. It misses Eikenella, a gram-negative rod. It can be added if MRSA is a concern."
+        },
+        {
+          "text": "Ampicillin-sulbactam",
+          "correct": true,
+          "why": "Human bites carry a mix of bacteria: streptococci, staphylococci, mouth anaerobes and Eikenella corrodens, a slow-growing gram-negative rod. Ampicillin covers Eikenella and streptococci, and sulbactam adds staphylococci and anaerobes that make beta-lactamase. Amoxicillin-clavulanate is the oral partner. It is also used for 3 to 5 days to prevent infection after a fresh human bite of the hand."
+        },
+        {
+          "text": "Metronidazole",
+          "why": "Metronidazole covers only anaerobes. Eikenella is resistant, and streptococci and staphylococci are not treated."
+        }
+      ],
+      "keyPoint": "Human bites: ampicillin-sulbactam IV or amoxicillin-clavulanate by mouth. Eikenella resists first-generation cephalosporins, clindamycin and metronidazole.",
+      "reveal": {
+        "time": "That evening, after surgery",
+        "at": "Hour 8",
+        "text": [
+          "In the operating room, the surgeon found pus in the joint and removed a chip of tooth. The cartilage looked healthy. The joint was washed out, and the wound was left open under a moist dressing. The hand is in a splint with the wrist and knuckles in a safe position.",
+          "You go over his vaccines again: his last tetanus shot was 7 years ago, after a full childhood series."
+        ],
+        "exam": {
+          "msk": "Left hand splinted and raised. Fingertips pink with normal feeling."
+        },
+        "labs": [
+          {
+            "title": "From surgery",
+            "values": {
+              "syn-gram": "Many neutrophils; gram-positive cocci in chains and gram-negative rods; culture pending"
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37.6,
+          "hr": 88,
+          "bp": "122/74",
+          "rr": 14,
+          "spo2": 98
+        },
+        "findings": [
+          "hand-dressing-left",
+          "cast-arm",
+          "arm-sling-left"
+        ],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q5-tetanus",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "tetanus-prophylaxis",
+      "ask": "Which of the following is the most appropriate tetanus prevention for him?",
+      "options": [
+        {
+          "text": "No treatment, since his last dose was within 10 years",
+          "why": "The 10-year limit is for clean, minor wounds. A bite is contaminated with saliva, so the limit is 5 years."
+        },
+        {
+          "text": "One dose of tetanus toxoid vaccine alone",
+          "correct": true,
+          "why": "For a dirty or major wound, a person who has finished the primary series needs a booster if the last dose was 5 or more years ago. His was 7 years ago. Tdap is preferred if he has never had it as an adult, and otherwise Td or Tdap may be used. His immune memory responds quickly, so he does not need ready-made antibodies."
+        },
+        {
+          "text": "Tetanus immune globulin alone",
+          "why": "Immune globulin gives protection for only a few weeks and does not refresh his own immunity. It is never used as the only treatment."
+        },
+        {
+          "text": "Tetanus toxoid vaccine and immune globulin",
+          "why": "This is for a dirty wound in someone with fewer than 3 lifetime doses or an unknown vaccine history, and in severe immune deficiency. He finished his series."
+        },
+        {
+          "text": "A new three-dose tetanus vaccine series",
+          "why": "The series does not need to be restarted. One booster is enough in someone who completed it, however long ago that was."
+        }
+      ],
+      "keyPoint": "Tetanus after a wound (primary series complete): booster if the last dose was 10 or more years ago for clean minor wounds, or 5 or more years ago for dirty wounds. Add immune globulin for dirty wounds only if fewer than 3 doses or unknown history.",
+      "reveal": {
+        "time": "Next morning",
+        "at": "Day 2",
+        "text": [
+          "He was given Tdap. His hand is less painful, and he has no fever.",
+          "The man he hit came in for his broken tooth. He agreed to be tested and to share his results. He has chronic hepatitis B. His tests for HIV and hepatitis C are negative. Mr. Ferrante's records show no hepatitis B vaccine. It is now a little over 2 days since the injury."
+        ],
+        "exam": {
+          "skin": "Redness on the back of the hand has shrunk. Wound open and clean."
+        },
+        "labs": [
+          {
+            "title": "Mr. Ferrante, hepatitis B tests",
+            "values": {
+              "hbsag": "Negative",
+              "anti-hbs": "Negative",
+              "anti-hbc": "Negative"
+            }
+          },
+          {
+            "title": "Blood count",
+            "values": {
+              "wbc": 10.4,
+              "neut": 70,
+              "crp": 4.9
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37.1,
+          "hr": 78,
+          "bp": "120/74"
+        },
+        "findings": [
+          "hand-dressing-left",
+          "cast-arm",
+          "arm-sling-left"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-hepatitis-b",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "hepatitis-b",
+      "ask": "Which of the following is the most appropriate next step to prevent hepatitis B?",
+      "options": [
+        {
+          "text": "Hepatitis B vaccine series alone",
+          "why": "The vaccine alone is the choice when the source has not been tested. When the source is known to carry the virus, an unvaccinated person also needs antibodies that work right away."
+        },
+        {
+          "text": "Hepatitis B immune globulin alone",
+          "why": "Immune globulin protects at once, but it fades within months. Without the vaccine he would soon be unprotected again."
+        },
+        {
+          "text": "Hepatitis B immune globulin and vaccine",
+          "correct": true,
+          "why": "His tests show that he is neither infected nor immune, and the source is surface antigen positive. A human bite that breaks the skin can pass blood in both directions. He needs immune globulin now for immediate protection and the first vaccine dose at a different site, ideally within 24 hours and no later than 7 days after the exposure. He then finishes the series and has follow-up blood tests. The first vaccine dose could have been given on arrival, because he had no record of vaccination and the source had not been tested. Immune globulin is added now that the source is known to be positive."
+        },
+        {
+          "text": "Tenofovir by mouth for 28 days",
+          "why": "Tenofovir is part of the 28-day treatment used to prevent HIV after an exposure, and it treats chronic hepatitis B. Prevention after a hepatitis B exposure uses antibodies and vaccine. The source is HIV negative."
+        },
+        {
+          "text": "Repeat hepatitis B tests in 6 months only",
+          "why": "Follow-up tests are part of the plan, but waiting without treatment misses the time when infection can be prevented."
+        }
+      ],
+      "keyPoint": "Unvaccinated person exposed to hepatitis B surface antigen-positive blood: give immune globulin plus the first vaccine dose as soon as possible, within 7 days.",
+      "reveal": {
+        "time": "Day 4",
+        "at": "Day 4",
+        "text": [
+          "He received hepatitis B immune globulin in one arm muscle and the vaccine in the other. The culture grew Eikenella corrodens and Streptococcus anginosus, both sensitive to ampicillin. A second look in the operating room showed a clean joint.",
+          "He goes home on amoxicillin-clavulanate to complete 3 weeks of treatment, with the wound left to heal from the inside. Hand therapy starts this week so that the finger does not become stiff, and the hand surgeon will see him in 3 days. His next hepatitis B vaccine is due in 1 month. You talk with him about what led to the fight and about his drinking that night, and he accepts a referral."
+        ],
+        "exam": {
+          "skin": "Wound open, pink and clean. No spreading redness.",
+          "msk": "Less swelling. Can bend the finger halfway with mild pain."
+        },
+        "labs": [
+          {
+            "title": "From surgery",
+            "values": {
+              "syn-gram": "Eikenella corrodens and Streptococcus anginosus, sensitive to ampicillin"
+            }
+          },
+          {
+            "title": "Blood test",
+            "values": {
+              "crp": 1.6
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 70,
+          "bp": "118/72",
+          "rr": 14,
+          "spo2": 99
+        },
+        "findings": [
+          "hand-dressing-left",
+          "arm-sling-left"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Ferrante to the attending: the real story behind the cut, the joint findings, the washout and the two infections you worked to prevent.",
+    "questions": [
+      {
+        "id": "p1-cat-bite",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "animal-bite-wound",
+        "lead": "Different mouths carry different bacteria.",
+        "ask": "A 45-year-old woman is bitten on the wrist by her cat. By the next morning the small puncture is red, swollen and very painful, with cloudy drainage. Which of the following organisms is the most likely cause?",
+        "options": [
+          {
+            "text": "Eikenella corrodens",
+            "why": "This gram-negative rod lives in the human mouth. It is typical of clenched-fist injuries and other human bites."
+          },
+          {
+            "text": "Bartonella henselae",
+            "why": "Cats carry it, but it causes a small bump at the scratch and swollen, tender lymph nodes 1 to 3 weeks later, not a painful wound within a day."
+          },
+          {
+            "text": "Capnocytophaga canimorsus",
+            "why": "This comes mainly from dog saliva. It causes overwhelming sepsis, above all in people without a spleen or with heavy alcohol use."
+          },
+          {
+            "text": "Pasteurella multocida",
+            "correct": true,
+            "why": "This small gram-negative rod lives in the mouths of most cats and many dogs. Infection comes on fast, usually within 24 hours. Thin cat teeth push it deep, toward tendon and joint, so preventive antibiotics are given even for small cat bites of the hand. Amoxicillin-clavulanate is the first choice for both cat and human bites."
+          },
+          {
+            "text": "Sporothrix schenckii",
+            "why": "This fungus enters through thorn pricks and sometimes cat scratches. It causes bumps that spread along the lymph channels over weeks."
+          }
+        ],
+        "keyPoint": "Fast infection (within 24 hours) after a cat or dog bite suggests Pasteurella multocida. Treat or prevent with amoxicillin-clavulanate."
+      },
+      {
+        "id": "p2-tendon-sheath",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "flexor-tenosynovitis",
+        "lead": "Now the palm side of the hand.",
+        "ask": "Two days after a thorn pricks the palm side of her index finger, a gardener has a finger that is swollen along its whole length and held slightly bent. She is tender along the palm side of the finger, and straightening it by hand causes severe pain. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "IV antibiotics and urgent hand surgery review",
+            "correct": true,
+            "why": "She has all four Kanavel signs: even swelling of the finger, a bent resting position, tenderness along the flexor sheath and pain when the finger is straightened. This is infection of the flexor tendon sheath. Pressure in the sheath can cut off blood flow to the tendon, and infection can spread into the palm. Most patients need the sheath drained and washed out."
+          },
+          {
+            "text": "Oral antibiotics with a visit in 1 week",
+            "why": "A week is far too long. The tendon can scar or die within days, leaving a stiff finger."
+          },
+          {
+            "text": "Cutting and draining the pad of the fingertip",
+            "why": "This treats a felon, an abscess limited to the fingertip pulp. Her infection runs the length of the finger."
+          },
+          {
+            "text": "Acyclovir with no surgical drainage",
+            "why": "This fits herpetic whitlow, which has grouped blisters on the fingertip and should not be cut. She has no blisters."
+          },
+          {
+            "text": "Steroid injection into the tendon sheath",
+            "why": "A steroid injection treats trigger finger, which catches but is not infected. Here it would worsen the infection."
+          }
+        ],
+        "keyPoint": "Kanavel signs (even swelling, bent posture, tenderness along the flexor sheath, pain on passive extension) mean flexor tenosynovitis: IV antibiotics and urgent surgical review."
+      },
+      {
+        "id": "p3-sulbactam",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "beta-lactam-antibiotics",
+        "lead": "One more on the drug you started.",
+        "ask": "Which of the following best describes how sulbactam improves the activity of ampicillin?",
+        "options": [
+          {
+            "text": "It slows the removal of ampicillin by the kidney",
+            "why": "This describes probenecid, which blocks tubular secretion of penicillins and so raises their level in the blood."
+          },
+          {
+            "text": "It blocks protein synthesis at the 50S ribosome",
+            "why": "This describes clindamycin and macrolides. Sulbactam has no action on ribosomes."
+          },
+          {
+            "text": "It opens larger pores in the outer membrane",
+            "why": "Neither drug does this. Polymyxins break up the outer membrane of gram-negative bacteria, but they are a separate class of antibiotic."
+          },
+          {
+            "text": "It prevents peptidoglycan precursors from binding",
+            "why": "Vancomycin does this by holding on to the D-alanyl-D-alanine end of the precursors."
+          },
+          {
+            "text": "It inactivates the bacterial beta-lactamase enzyme",
+            "correct": true,
+            "why": "Many staphylococci and mouth anaerobes make beta-lactamase, which breaks the beta-lactam ring of ampicillin. Sulbactam binds this enzyme and inactivates it for good, so ampicillin survives to block the penicillin-binding proteins that cross-link the cell wall. Clavulanate and tazobactam work the same way. They do not help against MRSA, whose resistance comes from an altered penicillin-binding protein."
+          }
+        ],
+        "keyPoint": "Sulbactam, clavulanate and tazobactam inactivate beta-lactamase and protect their partner penicillin. They do not overcome an altered penicillin-binding protein (MRSA)."
+      }
+    ]
+  }
+}

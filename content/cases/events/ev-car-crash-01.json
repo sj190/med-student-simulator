@@ -1,0 +1,508 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-car-crash-01",
+  "status": "draft",
+  "title": "Flail chest with pulmonary contusion and blunt cardiac injury after a car crash",
+  "rotation": "events",
+  "guideline": "EAST guidelines on pulmonary contusion-flail chest and on screening for blunt cardiac injury (2012); ATLS primary survey",
+  "topics": [
+    {
+      "topicId": "trauma-airway-management",
+      "name": "Helping at a crash: scene safety, then 911, then the primary survey",
+      "level": "step2"
+    },
+    {
+      "topicId": "rib-fracture",
+      "name": "Flail chest: three or more adjacent ribs broken in two or more places; paradoxical movement",
+      "level": "step2"
+    },
+    {
+      "topicId": "pulmonary-contusion",
+      "name": "Pulmonary contusion: shunt through blood-filled alveoli as the cause of low oxygen",
+      "level": "step1"
+    },
+    {
+      "topicId": "pulmonary-contusion",
+      "name": "Supportive care: pain control, noninvasive breathing support, lung hygiene, careful fluids",
+      "level": "step2"
+    },
+    {
+      "topicId": "blunt-cardiac-injury",
+      "name": "Abnormal ECG or troponin after blunt chest trauma: monitored bed; echocardiogram for new arrhythmia or low pressure",
+      "level": "step2"
+    },
+    {
+      "topicId": "positive-pressure-ventilation",
+      "name": "Positive pressure lowers venous return and can drop blood pressure in a dry patient",
+      "level": "step1"
+    },
+    {
+      "topicId": "fat-embolism-syndrome",
+      "name": "Low oxygen, confusion and petechiae 1 to 3 days after a femur fracture",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Victor Halvorsen",
+    "age": 47,
+    "sex": "M",
+    "weightKg": 86,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      },
+      "shirt": "#4a6fa5",
+      "pants": "#3b4455"
+    },
+    "greeting": "My chest hit the steering wheel. It hurts... every time I breathe.",
+    "afterEncounter": "Thank you for stopping to help me."
+  },
+  "opening": {
+    "time": "On the street outside the hospital",
+    "at": "Street",
+    "text": [
+      "You are walking near the hospital when a car hits a utility pole. The driver, a 47-year-old man, gets out by himself, takes a few steps and has to sit down. He was not wearing a seat belt, and the steering wheel is bent.",
+      "He is awake and holding the right side of his chest. Cars are still driving past in the next lane. Nobody has called for help yet."
+    ],
+    "exam": {
+      "general": "Awake, sweating, in pain, speaking in short sentences."
+    },
+    "vitals": {
+      "hr": 114,
+      "rr": 30
+    },
+    "findings": [
+      "tachypnea",
+      "diaphoresis"
+    ],
+    "mood": "unwell",
+    "setting": "street"
+  },
+  "questions": [
+    {
+      "id": "q1-scene",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "trauma-airway-management",
+      "ask": "Which of the following is the most appropriate first action?",
+      "options": [
+        {
+          "text": "Go straight to him and examine his chest",
+          "why": "His chest does need to be examined, but not before you look at the traffic, the car and the pole. A helper who is hit by a car cannot help, and the scene then has two patients."
+        },
+        {
+          "text": "Walk him to the Emergency Department yourself",
+          "why": "It is close, but he has a high-energy chest injury and is short of breath. He could collapse on the way, his neck has not been checked, and you have no oxygen or equipment with you.",
+          "harmful": true
+        },
+        {
+          "text": "Check that the scene is safe and call 911",
+          "correct": true,
+          "why": "Scene safety comes first: look for traffic, fuel, fire and fallen wires, and have someone warn other drivers. Then call 911, even with a hospital nearby, because paramedics bring oxygen, spinal protection, monitoring and a way to move him. After that, go to him and begin the primary survey."
+        },
+        {
+          "text": "Help him back into the driver seat to rest",
+          "why": "The car may leak fuel or be hit again, and moving him back in adds movement to an injured chest and a neck that has not been checked.",
+          "harmful": true
+        },
+        {
+          "text": "Ask about his past illnesses and medications",
+          "why": "This history is useful later. It does not protect him or you, and it does not bring help."
+        }
+      ],
+      "keyPoint": "At a crash: make sure the scene is safe, call 911, then start the primary survey (severe bleeding, airway, breathing, circulation, disability, exposure).",
+      "reveal": {
+        "time": "6 minutes later",
+        "at": "Paramedics",
+        "text": [
+          "Another driver switches on hazard lights and stops the traffic, and a bystander calls 911. You ask Mr. Halvorsen to stay still and begin the primary survey. He talks clearly, so his airway is open. A section of his right front chest sinks in each time he breathes in and moves out each time he breathes out.",
+          "The paramedics arrive and take the first full set of vital signs while he breathes room air. Then they fit a neck collar and start oxygen through a nonrebreather mask."
+        ],
+        "exam": {
+          "general": "Awake and oriented. Can only say a few words per breath.",
+          "pulm": "Breath sounds present on both sides, slightly softer on the right. Trachea in the midline. Tender right ribs that grate under the hand.",
+          "cardio": "Fast, with some early beats. Neck veins flat. Bruise across the breastbone.",
+          "abdomen": "Soft, not tender."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 116,
+          "bp": "132/84",
+          "rr": 32,
+          "spo2": 86
+        },
+        "findings": [
+          "tachypnea",
+          "diaphoresis",
+          "cervical-collar",
+          "face-mask"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-flail",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "rib-fracture",
+      "ask": "Which of the following best explains the movement of his right chest wall?",
+      "options": [
+        {
+          "text": "Several neighboring ribs broken in two places",
+          "correct": true,
+          "why": "When three or more adjacent ribs are each broken in two or more places, that piece of chest wall is no longer attached to the rest. The negative pressure of a breath in pulls it inward, and a breath out pushes it outward: paradoxical movement, or flail chest. It takes a lot of force, so expect a bruised lung underneath."
+        },
+        {
+          "text": "Air trapped under pressure in the right chest",
+          "why": "A tension pneumothorax makes one side look overfilled and still, with absent breath sounds, a shifted trachea and low blood pressure. His breath sounds are present, his trachea is central and his pressure is normal."
+        },
+        {
+          "text": "Paralysis of the right half of the diaphragm",
+          "why": "A phrenic nerve injury makes the diaphragm rise on inspiration, which moves the belly, not a section of the front ribs. It would not make the ribs grate."
+        },
+        {
+          "text": "A single rib cracked in one place",
+          "why": "One simple fracture hurts, but the rib stays connected on both sides of the break, so the chest wall still moves as one piece."
+        },
+        {
+          "text": "Normal effort from the muscles between ribs",
+          "why": "Hard breathing can draw in the soft spaces between ribs on both sides. One section of bony chest wall moving opposite to the rest is never normal."
+        }
+      ],
+      "keyPoint": "Flail chest = three or more adjacent ribs each broken in two or more places. The loose section moves in with inspiration and out with expiration.",
+      "reveal": {
+        "time": "45 minutes after the crash",
+        "at": "ED arrival",
+        "text": [
+          "You go with him to the Emergency Department next door. Dr. Raman and the trauma team repeat the primary survey. He gets an IV line, and small doses of fentanyl help the pain a little. CT of the neck and a full neck exam are normal, so the collar the paramedics placed is taken off."
+        ],
+        "vitals": {
+          "hr": 110,
+          "bp": "128/80",
+          "rr": 30,
+          "spo2": 90,
+          "o2": "15 L nonrebreather mask"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (on 15 L oxygen)",
+            "values": {
+              "abg-ph": 7.47,
+              "abg-pco2": 33,
+              "abg-po2": 58,
+              "abg-hco3": 23,
+              "abg-sao2": 90
+            }
+          },
+          {
+            "title": "Blood tests",
+            "values": {
+              "hgb": 14.1,
+              "lactate": 1.9
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "name": "Extended FAST ultrasound",
+            "result": "No fluid around the heart or in the abdomen. Both lungs slide normally."
+          },
+          {
+            "id": "ct-chest",
+            "result": "Right ribs 3 to 7 are each broken in two places. Patchy, nonsegmental opacities in the right lung beneath the fractures. No pneumothorax or hemothorax. Aorta normal. Thin crack in the breastbone."
+          }
+        ],
+        "findings": [
+          "tachypnea",
+          "face-mask",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "unwell",
+        "setting": "ed"
+      }
+    },
+    {
+      "id": "q3-shunt",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "pulmonary-contusion",
+      "ask": "Which of the following best explains why his oxygen level stays low on 15 L of oxygen?",
+      "options": [
+        {
+          "text": "Air is passing back and forth between his lungs",
+          "why": "This was an old theory about flail chest. The loose section adds to the work and pain of breathing, but the low oxygen comes mainly from the injured lung beneath it."
+        },
+        {
+          "text": "He is breathing too little to clear carbon dioxide",
+          "why": "His PaCO2 is 33, which is low, so he is not underventilating. Low oxygen from underventilation alone also corrects easily with extra oxygen."
+        },
+        {
+          "text": "A clot is blocking blood flow to healthy alveoli",
+          "why": "A pulmonary embolism is not expected minutes after an injury, and his CT shows opacities that explain the problem. Clots mainly cause ventilated areas without blood flow (dead space)."
+        },
+        {
+          "text": "Blood is flowing past alveoli that are filled",
+          "correct": true,
+          "why": "This is a pulmonary contusion. The blow tore small vessels, and blood and edema fluid fill the alveoli. Blood that passes these alveoli picks up no oxygen, whatever he breathes in (a shunt), so extra oxygen helps only partly. Opening the alveoli with positive pressure helps more."
+        },
+        {
+          "text": "His blood has too little hemoglobin to carry oxygen",
+          "why": "His hemoglobin is 14.1. Anemia lowers how much oxygen the blood carries, but not the PaO2 or the saturation."
+        }
+      ],
+      "keyPoint": "Pulmonary contusion: blood and fluid fill alveoli under the injured chest wall, which causes a shunt and low oxygen that improves only partly with extra oxygen. It often gets worse over the first 24 to 48 hours.",
+      "reveal": {
+        "time": "15 minutes later",
+        "at": "ED, hour 1",
+        "text": [
+          "His blood pressure is steady. The nurse hands you his ECG and first troponin, and the monitor shows early wide beats several times a minute. He has never had heart disease, and an ECG from last year was normal."
+        ],
+        "vitals": {
+          "hr": 106,
+          "bp": "126/80",
+          "rr": 28,
+          "spo2": 91
+        },
+        "labs": [
+          {
+            "title": "Heart",
+            "values": {
+              "trop": 0.18
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 104,
+              "hco3": 23,
+              "bun": 15,
+              "cr": 1,
+              "glu": 138,
+              "ca": 9.2
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 106. New right bundle branch block. Frequent premature ventricular contractions. No ST elevation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-bci",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "blunt-cardiac-injury",
+      "ask": "Which of the following is the most appropriate next step in management of these results?",
+      "options": [
+        {
+          "text": "Start aspirin and an intravenous heparin infusion",
+          "why": "That treats a clot in a coronary artery. His pattern fits a bruised right ventricle, which lies just behind the breastbone. Anticoagulation now could cause bleeding into the injured lung and chest wall.",
+          "harmful": true
+        },
+        {
+          "text": "Admit to a monitored bed and get an echocardiogram",
+          "correct": true,
+          "why": "After blunt chest trauma, a new ECG change or a raised troponin means possible blunt cardiac injury. He needs continuous ECG monitoring for at least 24 to 48 hours, because dangerous rhythms can appear. An echocardiogram is added for a new arrhythmia or low blood pressure and looks at wall motion, valves and the pericardium."
+        },
+        {
+          "text": "Drain the pericardium with a needle at the bedside",
+          "why": "The ultrasound showed no fluid around the heart, his neck veins are flat and his pressure is normal. There is nothing to drain, and the needle could injure his heart.",
+          "harmful": true
+        },
+        {
+          "text": "Begin an amiodarone infusion to prevent arrhythmias",
+          "why": "Preventive antiarrhythmic drugs are not recommended. Isolated early beats are watched, and potassium and magnesium are kept normal. Drugs are for sustained or unstable rhythms."
+        },
+        {
+          "text": "Take no action because his blood pressure is normal",
+          "why": "A normal pressure is reassuring, but it does not rule out a cardiac injury. Only a normal ECG together with a normal troponin does that, and both of his are abnormal."
+        }
+      ],
+      "keyPoint": "Blunt cardiac injury: normal ECG plus normal troponin rules it out. If either is abnormal, admit with continuous ECG monitoring; add an echocardiogram for hypotension or a new arrhythmia.",
+      "reveal": {
+        "time": "3 hours after the crash",
+        "at": "ED, hour 3",
+        "text": [
+          "The echocardiogram is done, and he is waiting in the Emergency Department for a bed in the intensive care unit. He is alert and follows instructions, but he says he cannot take a deep breath or cough because the pain is 9 out of 10. Fentanyl helps only for a few minutes."
+        ],
+        "exam": {
+          "general": "Alert, not drowsy or tiring. Speaks in short sentences because of the pain.",
+          "pulm": "Shallow breaths. Crackles over the right front chest. Loose section still moves in with each breath in."
+        },
+        "vitals": {
+          "hr": 102,
+          "bp": "124/78",
+          "rr": 26,
+          "spo2": 92
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (on 15 L oxygen)",
+            "values": {
+              "abg-ph": 7.44,
+              "abg-pco2": 35,
+              "abg-po2": 66,
+              "abg-hco3": 23,
+              "abg-sao2": 93
+            }
+          },
+          {
+            "title": "Heart",
+            "values": {
+              "trop": 0.21
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "tte",
+            "result": "Mildly reduced movement of the right ventricular wall. Left ventricular ejection fraction 60%. Valves normal. No pericardial fluid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-support",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "pulmonary-contusion",
+      "ask": "Which of the following is the most appropriate next step in management of his breathing?",
+      "options": [
+        {
+          "text": "Wrap an elastic binder firmly around his chest",
+          "why": "Binding makes the chest wall look steadier but stops the lungs from expanding. It leads to collapse of the lung bases, retained mucus and pneumonia.",
+          "harmful": true
+        },
+        {
+          "text": "Intubate him now to hold the loose ribs in place",
+          "why": "Flail chest alone is not a reason to intubate. A breathing tube is for patients who tire, cannot protect the airway, are in shock, or stay low on oxygen or retain carbon dioxide despite other support. Early routine ventilation adds pneumonia and longer stays."
+        },
+        {
+          "text": "Give 3 liters of normal saline over the next hour",
+          "why": "His pressure and lactate are normal. Fluid he does not need leaks into the injured lung and worsens his oxygen level. Give enough to keep good perfusion, and no more.",
+          "harmful": true
+        },
+        {
+          "text": "Give methylprednisolone and preventive antibiotics",
+          "why": "Steroids do not improve pulmonary contusion, and antibiotics are for a proven pneumonia, not for prevention. Both add risks."
+        },
+        {
+          "text": "Give a regional nerve block and a trial of mask CPAP",
+          "correct": true,
+          "why": "Pain is what keeps him from breathing deeply and coughing. A nerve block or epidural relieves it without the sedation of high opioid doses. CPAP by mask opens fluid-filled alveoli and steadies the chest wall in a patient who is alert and cooperative. Add deep-breathing exercises, coughing and early movement. Surgical fixation of the ribs is considered in flail chest, especially if breathing gets worse despite this care. Watch for a new pneumothorax while he is on positive pressure."
+        }
+      ],
+      "keyPoint": "Flail chest with pulmonary contusion: strong pain control (regional block or epidural), noninvasive support if alert, lung hygiene, and only the fluid needed for perfusion. Intubate for respiratory failure, not for the flail itself.",
+      "reveal": {
+        "time": "6 days later",
+        "at": "Day 6",
+        "text": [
+          "Within an hour of the nerve block and CPAP, he could take deeper breaths and cough. His oxygen needs peaked on day 2 and then fell, and he never needed a breathing tube. The early beats stopped after 24 hours, his troponin returned to normal, and a repeat echocardiogram was normal.",
+          "He is walking in the hallway and will go home tomorrow with oral pain medicine, breathing exercises and a follow-up visit in 2 weeks."
+        ],
+        "exam": {
+          "general": "Comfortable, speaking in full sentences.",
+          "pulm": "Clear on the left, a few crackles on the right. The loose section moves much less than before.",
+          "cardio": "Regular rhythm, no extra beats."
+        },
+        "vitals": {
+          "temp": 36.9,
+          "hr": 78,
+          "bp": "126/78",
+          "rr": 16,
+          "spo2": 96,
+          "o2": "room air"
+        },
+        "labs": [
+          {
+            "title": "Heart",
+            "values": {
+              "trop": 0.02
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You hand Mr. Halvorsen over to Dr. Raman: the unbelted crash into a pole, the flail chest you saw on the street, the contused right lung, and the abnormal ECG and troponin that put him in a monitored bed.",
+    "questions": [
+      {
+        "id": "p1-positive-pressure",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "positive-pressure-ventilation",
+        "lead": "He never needed a ventilator. If he had, think about what it does to the circulation.",
+        "ask": "A 39-year-old man with blunt chest and abdominal trauma has lost blood but is still holding a blood pressure of 104/70 mm Hg with a pulse of 124/min. He becomes too tired to breathe and is intubated. One minute after mechanical ventilation begins, his blood pressure is 68/40 mm Hg. Breath sounds are equal, airway pressures are normal, and the tube is in the correct position. Which of the following best explains the fall in blood pressure?",
+        "options": [
+          {
+            "text": "Collapse of one lung under rising pressure",
+            "why": "A tension pneumothorax is a real danger when ventilating a patient with rib fractures and must be looked for first. Here breath sounds are equal and airway pressures are normal, which argues against it."
+          },
+          {
+            "text": "Less venous return to the right side of the heart",
+            "correct": true,
+            "why": "Normal breathing makes the chest pressure negative and draws blood into the chest. A ventilator makes it positive, which raises right atrial pressure and slows venous return. A patient who has lost blood depends on that return, so cardiac output falls. Give volume or blood before and during intubation, and keep the pressures and PEEP modest."
+          },
+          {
+            "text": "Greater resistance in the systemic arteries",
+            "why": "Higher systemic resistance would raise the blood pressure. The drugs used for intubation usually lower it."
+          },
+          {
+            "text": "More filling of the left ventricle in diastole",
+            "why": "Less blood reaches the left ventricle, not more, because the right side sends less through the lungs."
+          },
+          {
+            "text": "Better oxygen delivery slowing the heart rate",
+            "why": "Correcting low oxygen helps the heart and does not cause sudden shock."
+          }
+        ],
+        "keyPoint": "Positive-pressure ventilation raises chest pressure and lowers venous return. In a patient with low blood volume this can cause sudden hypotension: resuscitate before intubating. Always check for a tension pneumothorax too."
+      },
+      {
+        "id": "p2-fat-embolism",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "fat-embolism-syndrome",
+        "lead": "His low oxygen came from the bruised lung. Low oxygen that starts later has other causes.",
+        "ask": "A 24-year-old man is in the hospital with a closed femoral shaft fracture from a motorcycle crash. He did not lose consciousness or vomit. His lungs and chest CT were normal on arrival. Thirty-six hours later he is confused and short of breath. Temperature is 38.4 C, pulse 118/min, respirations 30/min and oxygen saturation 84% on room air. He has tiny red spots on his neck, armpits and conjunctivae. A new chest x-ray shows faint opacities in both lungs. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Pulmonary contusion",
+            "why": "A contusion lies under the injured chest wall and shows within hours of the blow. His chest was normal on arrival, and a contusion does not cause petechiae or confusion."
+          },
+          {
+            "text": "Pulmonary thromboembolism",
+            "why": "A blood clot can cause sudden low oxygen after a fracture, usually a few days or more later. It does not cause petechiae, and the opacities on both sides do not fit."
+          },
+          {
+            "text": "Aspiration pneumonia",
+            "why": "Aspiration could cause fever and low oxygen, but he had no loss of consciousness or vomiting, and it would not explain the petechiae."
+          },
+          {
+            "text": "Fat embolism syndrome",
+            "correct": true,
+            "why": "The triad is low oxygen, confusion and petechiae, usually 12 to 72 hours after a long-bone or pelvic fracture. Marrow fat enters the veins and injures small vessels in the lungs, brain and skin. The diagnosis is clinical, treatment is supportive, and early fixation of the fracture lowers the risk."
+          },
+          {
+            "text": "Meningococcal sepsis",
+            "why": "Fever, confusion and petechiae can suggest it, but it usually brings rapid shock, headache or neck stiffness. A femur fracture 36 hours earlier with new lung opacities points to fat embolism."
+          }
+        ],
+        "keyPoint": "Fat embolism syndrome: low oxygen, neurologic change and petechiae 12 to 72 hours after a long-bone fracture. Care is supportive; early fixation helps prevent it."
+      }
+    ]
+  }
+}

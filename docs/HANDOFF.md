@@ -1,6 +1,27 @@
 # Handoff
 
-## Latest (2026-12-21): original case-screen patient back
+## Latest (2026-12-21): clearer findings, Emergency Department, random encounters (branch `classic-findings`)
+**Waiting for the designer's OK. Don't merge to main until they approve.**
+- **Findings easier to see** on the original-style case-screen patient (stronger colours, darker edges,
+  bigger shapes). The plain patient is unchanged, pixel for pixel. New findings: pinpoint pupils
+  (`miosis`) and dark red urine (`dark-urine`, with a urinary catheter).
+- **Places behind the patient** (`setting` in a case): ward, ED bay, street, campus, lobby. Outside the
+  hospital rooms the patient wears their own clothes.
+- **Emergency Department** (floor `em`, "ED" in the elevator, and the red EMERGENCY doors on the campus):
+  Dr. Priya Raman, 10 beds (2 trauma bays), 10 cases.
+- **Random encounters** in the lobby, the campus and the Study Space: 5 emergencies and 3 curbside
+  consults. How they work and how to edit them: `docs/EVENTS.md`.
+- All 18 new cases were written, reviewed by a second agent and corrected. They are still
+  `"status": "draft"` until the designer spot-checks them. Worth reading first: em-toxic-alcohol-01 and
+  em-apap-01 (self-harm), ev-consult-refusal-01 (refusing blood while pregnant).
+- Fixed along the way: the Chart's vitals table now shows a vital sign first measured later in the case;
+  a door or an encounter now counts every tile walked while a key is held; the elevator list fits 10 floors.
+- Tested in the browser: all 8 encounters played from start to grade by a script; stepping away and
+  resuming, also after a reload; ED doors both ways, elevator, starting a shift, opening a bed case; study
+  menu. Not played: a full ED shift with Dr. Raman's questions and the summary.
+- Next: after the OK, merge and publish. Then more ED cases (target 30) and more encounters.
+
+## Original case-screen patient back (2026-12-21, published)
 - The designer compared the two case-screen pictures and chose the original. `characterStyle` in
   `content/settings.json` now picks both the map characters and the case-screen patient
   (`src/art/patient.ts` chooses between `src/art/patient-classic/` and `src/art/patient-detailed/`).
@@ -9,11 +30,8 @@
   hijab, turban, scrub cap, headband, round and square glasses, stubble, mustache, goatee, beard, freckles,
   and eye colour (lower half of the pupil). Under a hijab, turban or scrub cap, the findings drawn on the
   hair (frontal balding, unkempt tufts, singed fringe) are left out.
-- Known from the original art: the ascites / distended belly is hard to see (the bulge sits behind the
-  arms); the detailed version fixed this.
 - `patient-detailed/` is the stage 4 work, unchanged, kept for switching back.
-- Published (designer approved). Possible follow-up: redraw the ascites and pregnant bellies so they show
-  in the original style.
+- Published (designer approved).
 
 
 ## Original character style back on the map (2026-12-21, published)

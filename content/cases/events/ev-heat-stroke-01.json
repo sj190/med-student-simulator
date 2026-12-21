@@ -1,0 +1,546 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-heat-stroke-01",
+  "status": "draft",
+  "title": "Exertional heat stroke during a campus run",
+  "rotation": "events",
+  "guideline": "Wilderness Medical Society guidelines on heat illness (2024 update); ACSM consensus statement on exertional heat illness (2023)",
+  "topics": [
+    {
+      "topicId": "heat-exhaustion",
+      "name": "Heat exhaustion vs heat stroke: brain dysfunction makes the difference",
+      "level": "step2"
+    },
+    {
+      "topicId": "heat-stroke",
+      "name": "Cool first, transport second: cold-water immersion at the scene",
+      "level": "step2"
+    },
+    {
+      "topicId": "fever-pathophysiology",
+      "name": "Hyperthermia has a normal hypothalamic set point, so antipyretics do not work",
+      "level": "step1"
+    },
+    {
+      "topicId": "heat-stroke",
+      "name": "Organ injury can appear after recovery: admit and repeat liver, clotting, muscle and kidney tests",
+      "level": "step2"
+    },
+    {
+      "topicId": "disseminated-intravascular-coagulation",
+      "name": "DIC as a complication of heat stroke",
+      "level": "step2"
+    },
+    {
+      "topicId": "malignant-hyperthermia",
+      "name": "Malignant hyperthermia as a lookalike; how dantrolene works",
+      "level": "step1"
+    },
+    {
+      "topicId": "hyponatremia",
+      "name": "Exercise-associated hyponatremia as a cause of confusion after a race",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Maya Sandoval",
+    "age": 24,
+    "sex": "F",
+    "weightKg": 60,
+    "appearance": {
+      "skin": "#c68642",
+      "hair": {
+        "style": "bun",
+        "color": "#2b1b10"
+      },
+      "shirt": "#e85d5d",
+      "pants": "#2a313d"
+    },
+    "greeting": "(Her friend answers for her.) She was running next to me and then she stopped making sense. She doesn't know where she is.",
+    "afterEncounter": "I don't remember the end of the run. Thank you for helping me."
+  },
+  "opening": {
+    "time": "On campus, near the finish line",
+    "at": "Campus",
+    "text": [
+      "You are crossing campus during a 10 km charity run. It is 33 C and very humid. A 24-year-old student staggers near the finish line, and her friend catches her and helps her sit down.",
+      "She trained indoors all spring and has no medical problems. The first-aid table beside you has towels, a rectal thermometer, a blood pressure cuff and a tub of ice water for the drinks, big enough to sit in. A volunteer is calling 911."
+    ],
+    "exam": {
+      "general": "Eyes half closed. Pushes your hand away.",
+      "mental": "Says her name. Does not know where she is or what day it is.",
+      "skin": "Hot, flushed and wet with sweat.",
+      "extremities": "Cramps in both calves."
+    },
+    "vitals": {
+      "hr": 152,
+      "rr": 30
+    },
+    "findings": [
+      "drowsy",
+      "flushing",
+      "diaphoresis",
+      "tachypnea"
+    ],
+    "mood": "unwell",
+    "setting": "campus"
+  },
+  "questions": [
+    {
+      "id": "q1-recognize",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "heat-exhaustion",
+      "ask": "Which of the following findings most strongly suggests heat stroke rather than heat exhaustion?",
+      "options": [
+        {
+          "text": "Heavy sweating with flushed skin",
+          "why": "Sweating happens in both. Dry skin is typical of older people who overheat slowly at rest, but most people with exertional heat stroke are still sweating. Wet skin does not rule it out."
+        },
+        {
+          "text": "A pulse of 152/min after running",
+          "why": "A fast pulse is expected after a hard run and is common in heat exhaustion too."
+        },
+        {
+          "text": "Painful cramps in both of her calves",
+          "why": "Muscle cramps from exertion in the heat occur with or without heat exhaustion and do not mean the brain is affected."
+        },
+        {
+          "text": "Confusion about place and time",
+          "correct": true,
+          "why": "Heat stroke is a very high body temperature (usually above 40 C) with brain dysfunction: confusion, odd behavior, seizure or coma. In heat exhaustion the person feels weak, dizzy and sick but thinks clearly. Confusion during exertion in the heat is heat stroke until proven otherwise."
+        },
+        {
+          "text": "Fast breathing at 30 breaths a minute",
+          "why": "Fast breathing follows exercise and helps lose heat. It does not separate the two conditions."
+        }
+      ],
+      "keyPoint": "Heat exhaustion: unwell but thinking clearly. Heat stroke: very hot (usually above 40 C) plus brain dysfunction. Sweating does not rule out heat stroke.",
+      "reveal": {
+        "time": "3 minutes later",
+        "at": "First aid",
+        "text": [
+          "You and the volunteers move her into the shade and take off her shoes and outer layers. Her rectal temperature is 41.6 C. The ambulance is about 10 minutes away."
+        ],
+        "exam": {
+          "general": "Airway open, breathing by herself. Mumbles when you speak to her."
+        },
+        "vitals": {
+          "temp": 41.6,
+          "hr": 150,
+          "bp": "96/54",
+          "rr": 30,
+          "spo2": 97
+        }
+      }
+    },
+    {
+      "id": "q2-cool-first",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "heat-stroke",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Drive her to the Emergency Department right away",
+          "why": "The hospital is close, but the time to load her, drive and unload is time spent at 41.6 C. Organ damage depends on how long the body stays that hot. Cool first and transport second whenever proper cooling is available on the spot.",
+          "harmful": true
+        },
+        {
+          "text": "Lower her into the tub of ice water, head held up",
+          "correct": true,
+          "why": "Cold-water immersion is the fastest way to cool a person, about 0.2 C a minute. Aim to bring the temperature below 40 C within 30 minutes of collapse. One person holds her under the arms with her head above the water, and others stir the water and watch her breathing and rectal temperature. Take her out at about 39 C to avoid overshooting."
+        },
+        {
+          "text": "Place cool wet cloths on her forehead and neck",
+          "why": "This is easy and comfortable but far too slow. If there is no tub, soak the whole body, use fans, and keep changing ice towels over as much skin as possible."
+        },
+        {
+          "text": "Have her drink a liter of cold water quickly",
+          "why": "She is confused and may breathe the water into her lungs. Drinking also cools the body very little.",
+          "harmful": true
+        },
+        {
+          "text": "Keep her in the shade until the ambulance comes",
+          "why": "Shade stops more heat from the sun, but her core stays dangerously hot for the 10 minutes or more until help arrives.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Exertional heat stroke: cool first, transport second. Start cold-water immersion at the scene, watch the rectal temperature, and stop at about 39 C.",
+      "reveal": {
+        "time": "30 minutes later",
+        "at": "ED arrival",
+        "text": [
+          "She is in the water for 14 minutes. Her rectal temperature falls to 38.8 C, and you help lift her out and dry her. She opens her eyes and knows her friend. The paramedics place an IV line, start saline and take her to the Emergency Department next door.",
+          "Her fingerstick glucose and bedside sodium are normal. She takes no medicines, supplements or drugs. Her neck is supple and her muscles are not stiff."
+        ],
+        "exam": {
+          "general": "Awake, tired and nauseated.",
+          "mental": "Knows her name and where she is. Gets the day wrong.",
+          "neuro": "No focal deficits. Neck supple. Normal muscle tone.",
+          "cardio": "Fast, regular. Strong pulses.",
+          "pulm": "Clear on both sides.",
+          "skin": "Warm, damp. No rash.",
+          "extremities": "Calves sore, soft."
+        },
+        "vitals": {
+          "temp": 38.5,
+          "hr": 118,
+          "bp": "104/60",
+          "rr": 22,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Bedside",
+            "values": {
+              "poc-glu": 86,
+              "na": 144
+            }
+          }
+        ],
+        "findings": [
+          "flushing",
+          "iv-bag",
+          "ecg-leads"
+        ],
+        "mood": "unwell",
+        "setting": "ed"
+      }
+    },
+    {
+      "id": "q3-set-point",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "fever-pathophysiology",
+      "ask": "Her friend asks why nobody has given her acetaminophen for her temperature. Which of the following best explains why it would not help?",
+      "options": [
+        {
+          "text": "Her intestine cannot absorb any medicine while she is hot",
+          "why": "Heat stroke does reduce blood flow to the gut, but this is not the reason. Acetaminophen given into a vein would not lower her temperature either."
+        },
+        {
+          "text": "Her liver cannot change the drug into its active form",
+          "why": "Acetaminophen lowers a fever by acting in the brain, and liver activation is not why it fails here. The liver is a reason to avoid it, because heat stroke often injures the liver."
+        },
+        {
+          "text": "Her brain prostaglandin E2 level is too high to block",
+          "why": "A high prostaglandin E2 level is what happens in fever, and that is exactly when acetaminophen works."
+        },
+        {
+          "text": "Her sweat glands no longer respond to acetaminophen",
+          "why": "Acetaminophen does not act on sweat glands. In fever, sweating follows once the set point falls. She was sweating heavily, but in humid air sweat cannot evaporate and carry heat away."
+        },
+        {
+          "text": "Her hypothalamic temperature set point has not changed",
+          "correct": true,
+          "why": "In fever, cytokines raise prostaglandin E2, which raises the set point, and acetaminophen lowers it again. In heat stroke the set point is normal: her body made and absorbed more heat than it could lose. There is nothing for the drug to reset, so only physical cooling works. Aspirin and other NSAIDs can also worsen bleeding and kidney injury."
+        }
+      ],
+      "keyPoint": "Fever = raised hypothalamic set point (prostaglandin E2), so antipyretics work. Heat stroke = normal set point with too much heat, so only physical cooling works.",
+      "reveal": {
+        "time": "90 minutes after arrival",
+        "at": "ED, hour 2",
+        "text": [
+          "She has had 2 L of saline. She is thinking clearly, has no more nausea and says she feels well. She asks if she can go home and sleep in her own bed."
+        ],
+        "exam": {
+          "general": "Comfortable, talking easily.",
+          "mental": "Fully oriented.",
+          "extremities": "Mild calf soreness."
+        },
+        "vitals": {
+          "temp": 37.4,
+          "hr": 94,
+          "bp": "112/68",
+          "rr": 16,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 143,
+              "k": 4.4,
+              "cl": 106,
+              "hco3": 21,
+              "bun": 24,
+              "cr": 1.4,
+              "glu": 94,
+              "ca": 9
+            }
+          },
+          {
+            "title": "Liver and muscle",
+            "values": {
+              "ast": 96,
+              "alt": 62,
+              "tbili": 0.9,
+              "ck": 2850
+            }
+          },
+          {
+            "title": "Blood count and clotting",
+            "values": {
+              "wbc": 13.8,
+              "hgb": 14.4,
+              "plt": 224,
+              "pt": 13,
+              "inr": 1.1
+            }
+          },
+          {
+            "title": "Urine",
+            "values": {
+              "ua-color": "Dark yellow, clear",
+              "ua-blood": "1+",
+              "ua-rbc": "0-2 /hpf",
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "findings": [
+          "iv-bag"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q4-disposition",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "heat-stroke",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Discharge her now with 2 days of rest and fluids",
+          "why": "This is reasonable for heat exhaustion that has fully settled. After heat stroke with abnormal results, she could get worse at home.",
+          "harmful": true
+        },
+        {
+          "text": "Discharge her after 2 more hours if she feels well",
+          "why": "Feeling well at 4 hours does not predict the next 2 days. Liver, clotting and muscle injury often show themselves later."
+        },
+        {
+          "text": "Admit her and repeat liver, clotting and muscle tests",
+          "correct": true,
+          "why": "The heat injures cells and vessel walls throughout the body, and the results lag behind. CK often peaks at 1 to 3 days, liver enzymes at 2 to 4 days, and clotting problems appear in the first 1 to 3 days. Her creatinine, CK and AST are already raised. Admit her, continue IV fluids and repeat these tests. Blood on the urine dipstick with almost no red cells suggests myoglobin from injured muscle."
+        },
+        {
+          "text": "Admit her and keep cooling her to a core of 35 C",
+          "why": "Her temperature is normal, and cooling is finished. Going further causes shivering, heart rhythm problems and poor clotting.",
+          "harmful": true
+        },
+        {
+          "text": "Admit her and give N-acetylcysteine for her liver",
+          "why": "This treats acetaminophen toxicity. It is not standard for heat-related liver injury, which is treated with fluids and close monitoring."
+        }
+      ],
+      "keyPoint": "After heat stroke, admit even if the patient feels well: liver injury, muscle breakdown, kidney injury and DIC can appear or peak over the next 1 to 4 days.",
+      "reveal": {
+        "time": "The next morning, 20 hours after the run",
+        "at": "Hour 20",
+        "text": [
+          "She is still in the observation area of the Emergency Department, receiving IV saline. When she brushes her teeth, her gums bleed and do not stop. The nurse notices blood oozing around her IV site. She is not taking any medicine and has not received heparin."
+        ],
+        "exam": {
+          "general": "Awake, worried.",
+          "heent": "Gums oozing blood.",
+          "skin": "Small red spots on both lower legs and forearms. Oozing at the IV site.",
+          "mental": "Fully oriented.",
+          "abdomen": "Soft, mild tenderness under the right ribs."
+        },
+        "vitals": {
+          "temp": 37.3,
+          "hr": 102,
+          "bp": "108/66",
+          "rr": 18,
+          "spo2": 98
+        },
+        "labs": [
+          {
+            "title": "Blood count and clotting",
+            "values": {
+              "wbc": 11.2,
+              "hgb": 12.4,
+              "plt": 46,
+              "pt": 24.5,
+              "inr": 2.2,
+              "ptt": 54,
+              "fibrinogen": 104,
+              "ddimer": 9600
+            }
+          },
+          {
+            "title": "Liver, muscle and kidney",
+            "values": {
+              "ast": 680,
+              "alt": 540,
+              "tbili": 1.8,
+              "ck": 7400,
+              "cr": 1.2,
+              "k": 4.2
+            }
+          },
+          {
+            "title": "Blood smear",
+            "values": {
+              "smear": "Few platelets. Some fragmented red cells (schistocytes)."
+            }
+          }
+        ],
+        "findings": [
+          "iv-bag",
+          "petechiae"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-dic",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "disseminated-intravascular-coagulation",
+      "ask": "Which of the following is the most likely cause of her bleeding?",
+      "options": [
+        {
+          "text": "Disseminated intravascular coagulation",
+          "correct": true,
+          "why": "Heat injures the lining of blood vessels and releases tissue factor. Clotting starts throughout the body and uses up platelets, clotting factors and fibrinogen, so bleeding follows. Low platelets, long PT and aPTT, low fibrinogen, a very high D-dimer and schistocytes together fit DIC."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "why": "TTP also has low platelets and schistocytes, but PT, aPTT and fibrinogen are normal, because platelets stick together without using up clotting factors."
+        },
+        {
+          "text": "Immune thrombocytopenia",
+          "why": "Antibodies remove platelets only. Clotting times, fibrinogen and the D-dimer stay normal, and there are no schistocytes."
+        },
+        {
+          "text": "Vitamin K deficiency",
+          "why": "This prolongs PT and later aPTT, but platelets and fibrinogen are normal. It takes weeks of poor intake or absorption, not one day."
+        },
+        {
+          "text": "Heparin-induced thrombocytopenia",
+          "why": "It needs heparin, usually for 5 to 10 days, and she has had none. It mostly causes clots, not bleeding."
+        }
+      ],
+      "keyPoint": "DIC: low platelets, long PT and aPTT, low fibrinogen, high D-dimer and schistocytes. Heat stroke, sepsis, trauma and obstetric emergencies are classic triggers.",
+      "reveal": {
+        "time": "6 days after the run",
+        "at": "Day 6",
+        "text": [
+          "Because she was bleeding, she received platelets, cryoprecipitate for the low fibrinogen, and plasma. The bleeding stopped that evening. Her liver enzymes peaked on day 3 and are falling, her muscle enzyme is falling too, and her kidney function is normal.",
+          "She goes home today. She will not exercise for at least a week and until her tests are normal. Then she will build up slowly and spend 1 to 2 weeks getting used to the heat before any hard run."
+        ],
+        "exam": {
+          "general": "Comfortable, eating breakfast.",
+          "heent": "No bleeding.",
+          "skin": "Red spots fading. No new bruises.",
+          "abdomen": "Soft, not tender."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "114/70",
+          "rr": 14,
+          "spo2": 99
+        },
+        "labs": [
+          {
+            "title": "Blood count and clotting",
+            "values": {
+              "hgb": 12.6,
+              "plt": 178,
+              "pt": 12.8,
+              "inr": 1.1,
+              "fibrinogen": 290
+            }
+          },
+          {
+            "title": "Liver, muscle and kidney",
+            "values": {
+              "ast": 140,
+              "alt": 320,
+              "tbili": 0.9,
+              "ck": 1100,
+              "cr": 0.8
+            }
+          }
+        ],
+        "findings": [],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You hand Maya over to Dr. Raman: the collapse on a hot, humid run, a rectal temperature of 41.6 C with confusion, the ice water before the ambulance, and the bleeding that appeared the next morning.",
+    "questions": [
+      {
+        "id": "p1-malignant-hyperthermia",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "malignant-hyperthermia",
+        "lead": "Heat stroke is one cause of a very high temperature. Some patients overheat because of a drug.",
+        "ask": "A 19-year-old man is having his appendix removed under anesthesia with succinylcholine and sevoflurane. After 20 minutes his jaw is rigid, his exhaled carbon dioxide has doubled and his temperature is 39.9 C. An uncle died during an operation. The anesthesiologist stops the sevoflurane. Which of the following is the mechanism of the most appropriate drug for this patient?",
+        "options": [
+          {
+            "text": "Stimulation of dopamine D2 receptors in the brain",
+            "why": "This is bromocriptine, sometimes used in neuroleptic malignant syndrome, which develops over days after a dopamine blocker."
+          },
+          {
+            "text": "Blockade of serotonin 5-HT2A receptors",
+            "why": "This is cyproheptadine, used in serotonin syndrome, which follows serotonergic drugs and shows clonus and brisk reflexes."
+          },
+          {
+            "text": "Blockade of calcium release in skeletal muscle",
+            "correct": true,
+            "why": "This is malignant hyperthermia. An inherited ryanodine receptor (RYR1) defect lets the anesthetic flood muscle cells with calcium from the sarcoplasmic reticulum, causing rigidity, heat and carbon dioxide. Dantrolene blocks calcium release through this receptor. It has not been shown to help in heat stroke, where the receptor problem is not the cause."
+          },
+          {
+            "text": "Inhibition of cyclooxygenase in the hypothalamus",
+            "why": "This is how acetaminophen lowers a fever. The heat here comes from muscle, and the set point is normal."
+          },
+          {
+            "text": "Greater GABA-A receptor activity in the brain",
+            "why": "These are benzodiazepines, used for agitation, seizures or shivering in other forms of hyperthermia. They do not stop calcium release in the muscle."
+          }
+        ],
+        "keyPoint": "Malignant hyperthermia: rigidity, rising carbon dioxide, then high temperature after succinylcholine or an inhaled anesthetic. Stop the trigger and give dantrolene, which blocks the ryanodine receptor."
+      },
+      {
+        "id": "p2-exercise-hyponatremia",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "hyponatremia",
+        "lead": "You took a rectal temperature first, which was right. Here is a confused runner with a different answer.",
+        "ask": "A 37-year-old woman finishes her first marathon in 5 hours and 40 minutes on a cool day. She drank two cups of water at every station. She now has a headache, vomits and is confused. Rectal temperature is 37.4 C, pulse 92/min and blood pressure 124/76 mm Hg. She weighs 1.5 kg more than before the race, and her serum sodium is 122 mEq/L. Which of the following best explains her condition?",
+        "options": [
+          {
+            "text": "Loss of large amounts of sodium in the sweat",
+            "why": "Sweat has less sodium than blood, so sweating alone tends to raise serum sodium and lowers body weight. She gained weight."
+          },
+          {
+            "text": "More water intake than her kidneys could excrete",
+            "correct": true,
+            "why": "This is exercise-associated hyponatremia. She drank more than she lost, and ADH released by exercise, pain and nausea kept her kidneys from removing the extra water. Water enters brain cells and causes headache, vomiting, confusion and seizures. Treat severe symptoms with 100 mL of 3% saline over 10 minutes, repeated if needed. Isotonic saline or more water can make it worse."
+          },
+          {
+            "text": "Failure of sweating to remove heat from the body",
+            "why": "That describes heat stroke, but her rectal temperature is 37.4 C. A confused runner needs both a rectal temperature and a sodium level."
+          },
+          {
+            "text": "Loss of water in the urine from low ADH activity",
+            "why": "Low ADH would cause dilute urine, weight loss and high sodium."
+          },
+          {
+            "text": "Shift of water out of cells from a high glucose level",
+            "why": "Very high glucose lowers sodium in this way, but nothing suggests diabetes, and it would not explain her weight gain."
+          }
+        ],
+        "keyPoint": "Confused runner with a normal temperature: check sodium. Exercise-associated hyponatremia comes from drinking too much while ADH is high (slow finish, weight gain). Severe symptoms: 100 mL of 3% saline."
+      }
+    ]
+  }
+}

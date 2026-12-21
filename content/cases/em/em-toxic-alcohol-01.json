@@ -1,0 +1,687 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-toxic-alcohol-01",
+  "status": "draft",
+  "title": "Ethylene glycol poisoning mistaken for drunkenness",
+  "rotation": "em",
+  "guideline": "EXTRIP workgroup recommendations on extracorporeal treatment for ethylene glycol poisoning (2023) and AACT practice guideline on the treatment of ethylene glycol poisoning (1999)",
+  "topics": [
+    {
+      "topicId": "ethylene-glycol-toxicity",
+      "name": "Ethylene glycol: anion and osmolal gaps, fomepizole, dialysis",
+      "level": "step2"
+    },
+    {
+      "topicId": "ethylene-glycol-toxicity",
+      "name": "Oxalate: urine crystals, kidney injury and low calcium",
+      "level": "step1"
+    },
+    {
+      "topicId": "acid-base-disorders",
+      "name": "High anion gap metabolic acidosis with an osmolal gap",
+      "level": "step2"
+    },
+    {
+      "topicId": "suicide-risk-assessment",
+      "name": "Asking about intent after a poisoning",
+      "level": "step2"
+    },
+    {
+      "topicId": "methanol-toxicity",
+      "name": "Methanol, formic acid and loss of vision",
+      "level": "step1"
+    },
+    {
+      "topicId": "enzyme-kinetics",
+      "name": "Competitive inhibition of alcohol dehydrogenase by fomepizole",
+      "level": "step1"
+    },
+    {
+      "topicId": "acute-alcohol-intoxication",
+      "name": "Simple alcohol intoxication: ethanol explains the osmolal gap",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Dwayne Pickett",
+    "age": 53,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      }
+    },
+    "greeting": "I am fine. Just tired. Why is the room moving?",
+    "afterEncounter": "I remember talking to you. Thank you for coming back."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 53-year-old man is brought to the emergency department in the evening by his wife, who found him confused and stumbling in the garage. She last saw him well the night before. He has vomited twice. She says: He drinks, so I thought he was drunk. But there was a container in the garage with the cap off, and I do not know if he had any of it.",
+      "He has alcohol use disorder and high blood pressure, for which he takes amlodipine. He has had no fever, seizure or known injury. The triage note reads: Intoxicated, let him sleep it off. A breath alcohol test reads zero."
+    ],
+    "exam": {
+      "general": "Sleepy but wakes to voice. Slurred speech. No smell of alcohol. Breathing deeply and fast.",
+      "heent": "No signs of head injury. Pupils 4 mm, equal and reactive. Neck supple.",
+      "cardio": "Tachycardic, regular rhythm, no murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, mild tenderness over both flanks.",
+      "neuro": "Glasgow Coma Scale score 14. Horizontal nystagmus. Wide, unsteady walk. Counts fingers correctly with each eye. No focal weakness.",
+      "skin": "No bruises. No needle marks."
+    },
+    "vitals": {
+      "temp": 36.5,
+      "hr": 108,
+      "bp": "152/92",
+      "rr": 28,
+      "spo2": 98,
+      "weight": 82
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 106
+        }
+      }
+    ],
+    "findings": [
+      "kussmaul",
+      "drowsy",
+      "emesis-basin"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-first-tests",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acid-base-disorders",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT scan of the head without contrast",
+          "why": "A head CT is reasonable for a confused patient with an injury, a focal deficit or no other explanation. It would not explain why he is breathing 28 times a minute with clear lungs, which points to acidosis."
+        },
+        {
+          "text": "Serum ammonia and liver enzymes",
+          "why": "Hepatic encephalopathy causes confusion with a flapping tremor in a patient with cirrhosis. He has no signs of liver disease, and it would not cause deep, fast breathing of this kind."
+        },
+        {
+          "text": "Urine drug screen by immunoassay",
+          "why": "Common urine screens look for opioids, cocaine, amphetamines and similar drugs. They do not detect toxic alcohols, so a negative result would give false comfort."
+        },
+        {
+          "text": "Electrolytes, blood gas and serum osmolality",
+          "correct": true,
+          "why": "He looks drunk, but his breath alcohol is zero and he is breathing deeply and fast. That pattern suggests a metabolic acidosis from something else he drank. Electrolytes give the anion gap, the blood gas gives the pH, and measured osmolality gives the osmolal gap. Results come back long before a direct level of a toxic alcohol. Send ethanol, salicylate and acetaminophen levels with them."
+        },
+        {
+          "text": "No tests; observe him until he is sober",
+          "why": "This is safe only when alcohol has been shown to be the cause and he is getting steadily better. Here it would let a treatable poison damage his kidneys, brain and heart.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Looks drunk, breath alcohol is zero, breathing deep and fast: think of a toxic alcohol. Send electrolytes, a blood gas, measured osmolality and an ethanol level.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "His airway is clear, he is on a monitor, and an IV line is in place. He has been given thiamine. The results are back."
+        ],
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 140,
+              "k": 5.2,
+              "cl": 100,
+              "hco3": 10,
+              "bun": 14,
+              "cr": 1.6,
+              "glu": 108,
+              "ca": 7.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Osmolality",
+            "values": {
+              "sosm": 331
+            },
+            "calc": [
+              "osm-calc",
+              "osm-gap"
+            ]
+          },
+          {
+            "title": "Arterial blood gas",
+            "values": {
+              "abg-ph": 7.24,
+              "abg-pco2": 24,
+              "abg-po2": 100,
+              "abg-hco3": 10,
+              "abg-sao2": 98
+            }
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "bhb": 0.3,
+              "lactate": 2.2
+            }
+          },
+          {
+            "title": "Toxicology",
+            "values": {
+              "etoh": "Not detected",
+              "asa": "Not detected",
+              "apap": "Not detected"
+            }
+          },
+          {
+            "title": "Urinalysis",
+            "values": {
+              "ua-ketones": "Negative",
+              "ua-blood": "Trace",
+              "ua-casts": "Many calcium oxalate crystals"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 108. Corrected QT interval 485 ms (long). T waves normal. No ST changes."
+          }
+        ],
+        "findings": [
+          "kussmaul",
+          "drowsy",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "ethylene-glycol-toxicity",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Methanol poisoning",
+          "why": "Methanol also raises both gaps, but its main target is the eye: blurred or snowy vision and a red optic disc. It does not form oxalate crystals, and his vision is normal."
+        },
+        {
+          "text": "Ethylene glycol poisoning",
+          "correct": true,
+          "why": "His anion gap is 140 - (100 + 10) = 30. His calculated osmolality is 2 x 140 + 108/18 + 14/2.8 = 291, so the osmolal gap is 331 - 291 = 40. The high osmolal gap comes from the alcohol itself, and the high anion gap comes from the acids it is turned into. Calcium oxalate crystals, rising creatinine and low calcium point to ethylene glycol. His PCO2 of 24 is the expected breathing response to a bicarbonate of 10."
+        },
+        {
+          "text": "Isopropyl alcohol poisoning",
+          "why": "Isopropyl alcohol raises the osmolal gap and causes drowsiness, but it is turned into acetone, which is not an acid. Expect ketones with a normal anion gap."
+        },
+        {
+          "text": "Alcoholic ketoacidosis",
+          "why": "This follows heavy drinking and then days of vomiting and not eating. His beta-hydroxybutyrate is 0.3, so ketoacids do not explain an anion gap of 30."
+        },
+        {
+          "text": "Salicylate poisoning",
+          "why": "Salicylate causes fast breathing and an anion gap acidosis, often with ringing in the ears. His level is undetectable, and salicylate does not cause oxalate crystals."
+        }
+      ],
+      "keyPoint": "High anion gap + high osmolal gap = toxic alcohol until proven otherwise. Oxalate crystals, kidney injury and low calcium mean ethylene glycol; vision loss means methanol.",
+      "reveal": {
+        "time": "A few minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The hospital laboratory has to send out the test for toxic alcohols, and the result will take at least 3 hours. The poison center is on the phone and agrees with your concern."
+        ],
+        "findings": [
+          "kussmaul",
+          "drowsy",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-antidote",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "ethylene-glycol-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous fomepizole now",
+          "correct": true,
+          "why": "Fomepizole blocks alcohol dehydrogenase, the enzyme that starts turning ethylene glycol into toxic acids. Each hour of delay makes more acid. The story, a pH under 7.3, a bicarbonate under 20, an osmolal gap over 10 and oxalate crystals are more than enough to treat without a level. The first dose is 15 mg/kg. If fomepizole is not available, ethanol blocks the same enzyme."
+        },
+        {
+          "text": "Fomepizole once the level confirms it",
+          "why": "A level is useful for deciding when to stop, not when to start. Over the next 3 hours he would keep making glycolic and oxalic acid.",
+          "harmful": true
+        },
+        {
+          "text": "Activated charcoal by mouth",
+          "why": "Charcoal binds alcohols poorly, and they are absorbed within an hour or two. He is also drowsy and vomiting, so he could inhale it."
+        },
+        {
+          "text": "Oral calcium carbonate with meals",
+          "why": "This binds oxalate from food in people who form kidney stones. It does nothing for oxalate made in the liver from ethylene glycol."
+        },
+        {
+          "text": "Intravenous flumazenil",
+          "why": "Flumazenil reverses benzodiazepines. It would not help here, and it can cause seizures in a patient who may depend on alcohol or benzodiazepines."
+        }
+      ],
+      "keyPoint": "Suspected toxic alcohol with acidosis or a high osmolal gap: give fomepizole right away. Do not wait for the level.",
+      "reveal": {
+        "time": "1 hour later",
+        "at": "Hour 2",
+        "text": [
+          "Fomepizole has been given, along with thiamine and pyridoxine, which help to turn glyoxylate into harmless products. A sodium bicarbonate infusion is running. The laboratory was able to rush the level.",
+          "He is harder to wake. The urine bag has collected 15 mL in the past hour. The resident says: The antidote is in, so he should turn around now."
+        ],
+        "exam": {
+          "general": "Opens his eyes to a loud voice. Breathing deeply and fast.",
+          "neuro": "Glasgow Coma Scale score 12. Protects his airway."
+        },
+        "labs": [
+          {
+            "title": "Repeat chemistry",
+            "values": {
+              "na": 141,
+              "k": 5.7,
+              "cl": 101,
+              "hco3": 8,
+              "bun": 15,
+              "cr": 1.8,
+              "glu": 112,
+              "ca": 7.5
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Arterial blood gas",
+            "values": {
+              "abg-ph": 7.18,
+              "abg-pco2": 22,
+              "abg-po2": 101,
+              "abg-hco3": 8,
+              "abg-sao2": 98
+            }
+          },
+          {
+            "title": "Toxic alcohols",
+            "values": {
+              "toxalc": "Ethylene glycol 210 mg/dL; methanol not detected"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "foley",
+            "result": "Catheter placed. Urine output 15 mL in the past hour (about 0.2 mL/kg/hour; expected at least 0.5)."
+          }
+        ],
+        "vitals": {
+          "hr": 112,
+          "bp": "150/88",
+          "rr": 32
+        },
+        "findings": [
+          "kussmaul",
+          "drowsy",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-worsening",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ethylene-glycol-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Second dose of fomepizole and new labs in 12 hours",
+          "why": "Fomepizole prevents new acid from being made. It does not remove the acid he already has, and with failing kidneys neither the acid nor the ethylene glycol will leave his body in time."
+        },
+        {
+          "text": "Faster bicarbonate infusion without other changes",
+          "why": "Bicarbonate supports the pH for a short time, but it does not clear glycolate or the parent alcohol. In a patient who makes little urine it also adds sodium and fluid."
+        },
+        {
+          "text": "Intravenous furosemide to increase the urine output",
+          "why": "A diuretic does not repair tubules damaged by oxalate and does not clear toxic acids in useful amounts."
+        },
+        {
+          "text": "Stopping fomepizole now that the level is known",
+          "why": "The level is 210 mg/dL, and treatment continues until it is under 20 mg/dL and the acidosis has resolved."
+        },
+        {
+          "text": "Emergency hemodialysis while continuing fomepizole",
+          "correct": true,
+          "why": "Hemodialysis removes ethylene glycol, glycolate and extra acid and corrects potassium. An anion gap above 27 is by itself a strong reason to dialyze, and his is 141 - (101 + 8) = 32; the first gap of 30 had already passed that mark. Worsening acidosis, kidney injury and a falling level of alertness add to it. Fomepizole is also removed by dialysis, so it is given more often during the treatment, every 4 hours."
+        }
+      ],
+      "keyPoint": "In ethylene glycol poisoning, fomepizole stops new toxin; hemodialysis removes what is already there. Dialyze for severe acidosis (anion gap above 27), kidney injury, coma or seizures.",
+      "reveal": {
+        "time": "45 minutes later, in the intensive care unit",
+        "at": "Hour 3",
+        "text": [
+          "A dialysis catheter is in place, and the machine is being prepared. The bicarbonate infusion is still running, and his pH is a little higher. He mumbles that his lips are tingling, and his hands cramp into a fixed position."
+        ],
+        "exam": {
+          "general": "Wakes to voice. Breathing deeply and fast.",
+          "neuro": "Glasgow Coma Scale score 13. Tapping in front of the ear makes the corner of the mouth twitch.",
+          "extremities": "Both wrists and knuckles bent, with fingers held straight."
+        },
+        "labs": [
+          {
+            "title": "Repeat chemistry",
+            "values": {
+              "na": 143,
+              "k": 5.4,
+              "cl": 101,
+              "hco3": 13,
+              "ca": 6.9,
+              "ica": 3.5,
+              "mg": 1.9
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Arterial blood gas",
+            "values": {
+              "abg-ph": 7.29,
+              "abg-pco2": 28,
+              "abg-po2": 99,
+              "abg-hco3": 13,
+              "abg-sao2": 98
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Sinus tachycardia, rate 104. Corrected QT interval 510 ms (long). T waves not peaked. No ST changes."
+          }
+        ],
+        "vitals": {
+          "temp": 36.6,
+          "hr": 104,
+          "bp": "144/86",
+          "rr": 28,
+          "spo2": 98
+        },
+        "findings": [
+          "kussmaul",
+          "drowsy",
+          "carpal-spasm",
+          "dialysis-catheter",
+          "iv-bag",
+          "foley-catheter"
+        ],
+        "mood": "unwell",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q5-low-calcium",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "ethylene-glycol-toxicity",
+      "ask": "Which of the following metabolites is most directly responsible for both his low calcium and his kidney injury?",
+      "options": [
+        {
+          "text": "Glycoaldehyde",
+          "why": "This is the first product, made by alcohol dehydrogenase. It is quickly turned into glycolic acid and does not bind calcium."
+        },
+        {
+          "text": "Glycolic acid",
+          "why": "Glycolic acid builds up the most and causes most of the anion gap acidosis. It does not form crystals with calcium."
+        },
+        {
+          "text": "Oxalic acid",
+          "correct": true,
+          "why": "Oxalic acid is the end product of ethylene glycol. Oxalate binds calcium and forms calcium oxalate, which settles in the kidney tubules and other tissues. The crystals injure the tubules and use up calcium from the blood. A rising pH also lets more calcium bind to albumin, so the ionized calcium falls further. That is why his spasms began while bicarbonate was correcting the acidosis."
+        },
+        {
+          "text": "Formic acid",
+          "why": "Formic acid comes from methanol. It poisons cytochrome oxidase and injures the retina and optic nerve."
+        },
+        {
+          "text": "Acetoacetic acid",
+          "why": "Acetoacetic acid is a ketoacid from fat breakdown. It adds to the anion gap in ketoacidosis but does not lower calcium."
+        }
+      ],
+      "keyPoint": "Ethylene glycol -> glycolic acid (acidosis) -> oxalic acid, which binds calcium: oxalate crystals, tubular injury and low calcium.",
+      "reveal": {
+        "time": "Next day",
+        "at": "Day 2",
+        "text": [
+          "Intravenous calcium gluconate relieved the spasms and shortened the QT interval. Calcium was given because he had symptoms; it is not given for a low number alone, since it can add to the crystals. Dialysis then ran for about 12 hours and was stopped when the ethylene glycol level was 11 mg/dL and the acidosis had cleared.",
+          "He is fully awake. His wife steps out, and he says quietly: I lost my job in the fall. I drank what was in that container. I am not sure what I was thinking. He asks whether he can go home now that his blood tests are better."
+        ],
+        "exam": {
+          "general": "Awake, sad expression, quiet voice.",
+          "neuro": "Oriented. Normal speech. No nystagmus or tremor.",
+          "mental": "Mood low. Answers slowly. Thinking is clear and organized. No hallucinations."
+        },
+        "labs": [
+          {
+            "title": "Morning labs",
+            "values": {
+              "na": 139,
+              "k": 4.1,
+              "cl": 103,
+              "hco3": 25,
+              "bun": 15,
+              "cr": 2.4,
+              "glu": 98,
+              "ca": 8.6,
+              "ica": 4.7
+            },
+            "calc": [
+              "ag"
+            ]
+          }
+        ],
+        "vitals": {
+          "temp": 36.7,
+          "hr": 80,
+          "bp": "134/80",
+          "rr": 14,
+          "spo2": 98
+        },
+        "findings": [
+          "flat-affect",
+          "dialysis-catheter",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-intent",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "suicide-risk-assessment",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Discharge with a list of alcohol treatment programs",
+          "why": "He will need treatment for alcohol use, but he may have tried to end his life. He cannot leave before that has been assessed, and his kidneys are still recovering.",
+          "harmful": true
+        },
+        {
+          "text": "Ask directly about suicide and keep an observer nearby",
+          "correct": true,
+          "why": "Any poisoning in which the intent is unclear is treated as possible self-harm. Ask in plain words, in private, whether he meant to die, whether he still has those thoughts, and what he has access to at home. Keep a trained observer with him until a psychiatric evaluation is finished. Asking about suicide does not put the idea in his mind."
+        },
+        {
+          "text": "Wait for him to bring up the subject on his own",
+          "why": "Many patients do not say it unless they are asked. He has already given a clear opening, and waiting risks another attempt."
+        },
+        {
+          "text": "Start sertraline and arrange a visit in 4 weeks",
+          "why": "An antidepressant may be part of his care, but it takes weeks to work. The immediate question is whether he is safe today."
+        },
+        {
+          "text": "Tell his wife first and ask her to watch him",
+          "why": "Family support helps later, with his agreement. It does not replace a professional assessment, and he should be asked in private before others are told."
+        }
+      ],
+      "keyPoint": "After any poisoning with unclear intent, ask directly about suicide, keep the patient under observation, and get a psychiatric evaluation before discharge. Medical recovery alone is not clearance.",
+      "reveal": {
+        "time": "Day 6",
+        "at": "Day 6",
+        "text": [
+          "He told you that he had wanted to die that night. A psychiatrist saw him the same day, and an observer stayed with him. He was watched for alcohol withdrawal, which stayed mild.",
+          "His urine output is normal, his creatinine is falling, and he has not needed dialysis again. He now transfers to the inpatient psychiatric unit, where he will be treated for depression and alcohol use disorder. The kidney team will see him in 2 weeks. His wife has cleared the garage and removed the other dangerous items at home."
+        ],
+        "exam": {
+          "general": "Alert, calm, walks steadily.",
+          "mental": "Says that he is relieved to have told someone."
+        },
+        "labs": [
+          {
+            "title": "Kidney function",
+            "values": {
+              "bun": 20,
+              "cr": 1.6,
+              "k": 4.2,
+              "hco3": 25
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 74,
+          "bp": "128/78",
+          "rr": 14,
+          "spo2": 99
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Pickett to the attending: the breath alcohol of zero, both gaps, the antidote, the reasons for dialysis and the safety evaluation.",
+    "questions": [
+      {
+        "id": "p1-methanol",
+        "kind": "lookalike",
+        "level": "step1",
+        "topicId": "methanol-toxicity",
+        "lead": "The gaps told you that it was a toxic alcohol. They did not tell you which one.",
+        "ask": "Suppose that another patient has the same two gaps but no urine crystals and a normal calcium. He says that everything looks like a snowstorm, and his optic discs are red. Which of the following best explains his vision loss?",
+        "options": [
+          {
+            "text": "Oxalate crystals in the vessels of the retina",
+            "why": "Oxalate comes from ethylene glycol, which would leave crystals in the urine and lower the calcium."
+          },
+          {
+            "text": "Acetone that swells the lens of the eye",
+            "why": "Acetone comes from isopropyl alcohol. It causes ketosis without acidosis and does not injure the eye."
+          },
+          {
+            "text": "Loss of thiamine-dependent enzymes in the brain",
+            "why": "Thiamine deficiency affects eye movements, with confusion and an unsteady walk. It does not cause red optic discs or two raised gaps."
+          },
+          {
+            "text": "Acetaldehyde that narrows the retinal arteries",
+            "why": "Acetaldehyde comes from ethanol and causes flushing and nausea. It does not cause blindness."
+          },
+          {
+            "text": "Formic acid that poisons retinal mitochondria",
+            "correct": true,
+            "why": "This is methanol poisoning. Alcohol dehydrogenase makes formaldehyde, and aldehyde dehydrogenase turns it into formic acid. Formic acid blocks cytochrome c oxidase, which harms the retina and optic nerve and can cause bleeding in the putamen. Treat with fomepizole and folate (or leucovorin), which speeds the removal of formic acid. Vision changes are a reason for dialysis."
+          }
+        ],
+        "keyPoint": "Methanol -> formaldehyde -> formic acid: blurred or snowy vision, red optic discs and putaminal hemorrhage. Treat with fomepizole, folate and dialysis."
+      },
+      {
+        "id": "p2-fomepizole-kinetics",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "enzyme-kinetics",
+        "lead": "Now the enzyme that you blocked.",
+        "ask": "Fomepizole competes with ethylene glycol for the active site of alcohol dehydrogenase. Which of the following changes in the enzyme's kinetics for ethylene glycol is expected?",
+        "options": [
+          {
+            "text": "Apparent Km unchanged, Vmax decreased",
+            "why": "This is pure noncompetitive inhibition. The inhibitor binds away from the active site, so adding substrate cannot overcome it."
+          },
+          {
+            "text": "Apparent Km decreased, Vmax decreased",
+            "why": "This is uncompetitive inhibition, in which the inhibitor binds only after the substrate has bound."
+          },
+          {
+            "text": "Apparent Km increased, Vmax unchanged",
+            "correct": true,
+            "why": "A competitive inhibitor and the substrate fight for the same site. More substrate is needed to reach half of the maximum speed, so the apparent Km rises. With enough substrate the maximum speed can still be reached, so Vmax stays the same. On a Lineweaver-Burk plot the lines cross on the y-axis. Ethanol protects in a similar way, because the enzyme strongly prefers it as a substrate."
+          },
+          {
+            "text": "Apparent Km decreased, Vmax unchanged",
+            "why": "A lower Km would mean higher apparent affinity for ethylene glycol, so toxic acids would be made faster at low concentrations."
+          },
+          {
+            "text": "Apparent Km unchanged, Vmax increased",
+            "why": "This would happen if there were more enzyme, for example after induction. An inhibitor does not raise Vmax."
+          }
+        ],
+        "keyPoint": "Competitive inhibitors such as fomepizole raise the apparent Km and leave Vmax unchanged. Noncompetitive inhibitors lower Vmax."
+      },
+      {
+        "id": "p3-simple-intoxication",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "acute-alcohol-intoxication",
+        "lead": "Most patients who look drunk really are drunk.",
+        "ask": "A 40-year-old man is found asleep outside a bar. He wakes to voice, breathes normally and has no injuries. His glucose is 95 mg/dL, anion gap 10, bicarbonate 25 mEq/L, osmolal gap 52 mOsm/kg and ethanol 230 mg/dL (230/4.6 = 50 mOsm/kg). Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Intravenous fomepizole and a nephrology consult",
+            "why": "His ethanol accounts for 50 of the 52 mOsm/kg, and he has no acidosis. Nothing suggests a second alcohol."
+          },
+          {
+            "text": "Observation with repeated exams until he is sober",
+            "correct": true,
+            "why": "Ethanol raises the osmolal gap by about its level divided by 4.6 (some laboratories use 3.7). That explains his whole gap, and his anion gap is normal, so this is simple alcohol intoxication. Protect him from choking and falls, recheck him often, and discharge him when he thinks and walks normally and has a safe way home. If he does not improve as expected, look for another cause."
+          },
+          {
+            "text": "Hemodialysis to clear the ethanol from his blood",
+            "why": "The liver clears ethanol at about 15 to 30 mg/dL per hour. Dialysis is not needed in a patient who breathes well and wakes to voice."
+          },
+          {
+            "text": "Gastric lavage followed by activated charcoal",
+            "why": "Ethanol is absorbed quickly and binds poorly to charcoal. Lavage in a sleepy patient risks aspiration."
+          },
+          {
+            "text": "Intubation because his alertness is reduced",
+            "why": "He wakes to voice and breathes normally, so his airway is safe with positioning and observation."
+          }
+        ],
+        "keyPoint": "Before blaming a toxic alcohol, subtract the ethanol: level divided by 4.6. Normal anion gap plus a gap explained by ethanol means supportive care and observation until sober."
+      }
+    ]
+  }
+}

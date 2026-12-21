@@ -1,0 +1,80 @@
+{
+  "id": "cyclist",
+  "title": "Cyclist hit by a car door",
+  "kind": "emergency",
+  "caseId": "ev-cyclist-01",
+  "floors": [
+    "campus"
+  ],
+  "place": "The street",
+  "spot": "street-east",
+  "patient": {
+    "dx": 2,
+    "dy": 1,
+    "facing": "down",
+    "pose": "lie"
+  },
+  "cast": [
+    {
+      "id": "driver",
+      "name": "Driver",
+      "dx": 4,
+      "dy": 0,
+      "facing": "left",
+      "look": {
+        "skin": "#ffdbac",
+        "hair": {
+          "style": "side-part",
+          "color": "#8a5a3a"
+        },
+        "shirt": "#3f8f4f",
+        "pants": "#3b4455",
+        "outfit": "polo"
+      }
+    },
+    {
+      "id": "bystander",
+      "name": "Bystander",
+      "dx": 1,
+      "dy": 0,
+      "facing": "down",
+      "look": {
+        "skin": "#c68642",
+        "hair": {
+          "style": "ponytail",
+          "color": "#1b1b1b"
+        },
+        "shirt": "#b5577a",
+        "pants": "#2d3e50",
+        "outfit": "blouse"
+      }
+    }
+  ],
+  "props": [
+    {
+      "art": "car-door-open",
+      "dx": 3,
+      "dy": 1.6
+    },
+    {
+      "art": "bike-fallen",
+      "dx": 0,
+      "dy": 1
+    }
+  ],
+  "alert": [
+    "(A shout, and the sound of metal hitting the road, from the street by the shuttle stop.)"
+  ],
+  "objective": "Someone is hurt on the street, by the shuttle stop",
+  "intro": [
+    "Driver: I opened my door and she rode right into it. I have 911 on the phone.",
+    "Bystander: She's awake. Can you help us?"
+  ],
+  "decline": [
+    "Driver: Please don't go. We don't know what to do."
+  ],
+  "after": [
+    "(You walk back out to the courtyard.)"
+  ],
+  "handoff": "em"
+}

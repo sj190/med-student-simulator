@@ -110,9 +110,12 @@ export class ElevatorScene extends Phaser.Scene {
     else if (e.key === 'Enter' || e.key === ' ') this.go(this.selected);
     else if (e.key === 'Escape') void this.close();
     else if (/^[0-9a-z]$/i.test(e.key)) {
-      // a floor's number, or its label ("L" for the lobby)
+      // a floor's number, or its label ("L" for the lobby, "E" for the ED)
       const key = e.key.toUpperCase();
-      const i = elevatorFloors.findIndex((f) => levelText(f).toUpperCase() === key || (/[0-9]/.test(key) && f.level === Number(key)));
+      const at = (test: (f: FloorInfo) => boolean) => elevatorFloors.findIndex(test);
+      let i = at((f) => levelText(f).toUpperCase() === key);
+      if (i < 0) i = at((f) => levelText(f).toUpperCase().startsWith(key));
+      if (i < 0) i = at((f) => f.level === Number(key) && f.levelLabel?.length === 1);
       if (i >= 0) this.go(i);
       else return;
     } else return;

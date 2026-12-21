@@ -1,0 +1,58 @@
+{
+  "id": "car-crash",
+  "title": "Car crash on the street",
+  "kind": "emergency",
+  "caseId": "ev-car-crash-01",
+  "floors": [
+    "campus"
+  ],
+  "place": "The street",
+  "spot": "street-west",
+  "patient": {
+    "dx": 2,
+    "dy": 1,
+    "facing": "down",
+    "pose": "sit"
+  },
+  "cast": [
+    {
+      "id": "passerby",
+      "name": "Passer-by",
+      "dx": 3,
+      "dy": 0,
+      "facing": "left",
+      "look": {
+        "skin": "#e0ac69",
+        "hair": {
+          "style": "curly",
+          "color": "#2b1a10"
+        },
+        "shirt": "#7a4fa0",
+        "pants": "#2d3e50",
+        "outfit": "sweater"
+      }
+    }
+  ],
+  "props": [
+    {
+      "art": "car-crashed",
+      "dx": -2.5,
+      "dy": 1.2
+    }
+  ],
+  "alert": [
+    "(Tires screech somewhere south of the courtyard. Then there is a crash.)"
+  ],
+  "objective": "Someone is hurt on the street, south of the courtyard",
+  "intro": [
+    "Passer-by: He hit the pole and got out of the car by himself. Then he had to sit down.",
+    "Passer-by: Are you from the hospital? Can you look at him?"
+  ],
+  "decline": [
+    "Passer-by: Please, somebody has to look at him."
+  ],
+  "after": [
+    "(You walk back out to the courtyard.)"
+  ],
+  "handoff": "em"
+}

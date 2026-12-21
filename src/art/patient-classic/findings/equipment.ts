@@ -72,7 +72,7 @@ export function paintEquipment(p: Painter, f: ReadonlySet<string>): void {
     rect(19, 38, 5, 3, '#4ade80');
   }
   if (f.has('fetal-monitor')) paintFetalMonitorCart(p);
-  if (f.has('foley-catheter') || f.has('suprapubic-catheter')) paintUrineBag(p);
+  if (f.has('foley-catheter') || f.has('suprapubic-catheter')) paintUrineBag(p, f.has('dark-urine'));
   if (f.has('chest-tube')) paintChestDrain(p);
   if (f.has('nephrostomy-tube')) paintNephrostomyBag(p);
   if (f.has('nephrostomy-tube-right')) paintNephrostomyBagRight(p);
@@ -103,13 +103,13 @@ function paintFetalMonitorCart({ rect, px, line }: Painter): void {
   line([[31, 62], [24, 64], [17, 63]], WIRE); // wires from the belts
 }
 
-/** foley-catheter: a urine bag hanging from the bed frame (its tubing from the patient is on the lower layer). */
-function paintUrineBag({ rect, px }: Painter): void {
+/** foley-catheter: a urine bag hanging from the bed frame, yellow or dark red (dark-urine) (its tubing from the patient is on the lower layer). */
+function paintUrineBag({ rect, px }: Painter, dark: boolean): void {
   rect(66, 69, 1, 3, '#2b3440'); // hook on the frame
   rect(63, 72, 10, 12, TUBE_SHADE);
   rect(64, 73, 8, 10, '#eef4f6');
-  rect(64, 76, 8, 7, '#e3c75a'); // urine
-  rect(64, 76, 8, 1, '#efd87a');
+  rect(64, 76, 8, 7, dark ? '#8c2f24' : '#e3c75a'); // urine
+  rect(64, 76, 8, 1, dark ? '#a8483a' : '#efd87a');
   rect(65, 79, 3, 2, WHITE); // label
   px(67, 84, '#9aa7b1'); // drain spout
 }

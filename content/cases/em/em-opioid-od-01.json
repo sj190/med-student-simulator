@@ -1,0 +1,601 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-opioid-od-01",
+  "status": "draft",
+  "title": "Opioid overdose with return of slow breathing after naloxone",
+  "rotation": "em",
+  "guideline": "AHA focused update on cardiac arrest or life-threatening toxicity due to poisoning (2023); ASAM National Practice Guideline for opioid use disorder (2020 focused update)",
+  "topics": [
+    {
+      "topicId": "opioid-overdose",
+      "name": "Opioid overdose: ventilate first, titrate naloxone to breathing, watch for re-sedation",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-overdose",
+      "name": "Standard opiate immunoassays miss fentanyl and other synthetic opioids",
+      "level": "step2"
+    },
+    {
+      "topicId": "hypoxemia-mechanisms",
+      "name": "Pure hypoventilation: high PaCO2 with a normal A-a gradient",
+      "level": "step1"
+    },
+    {
+      "topicId": "opioid-use-disorder",
+      "name": "Emergency department care after an overdose: buprenorphine, take-home naloxone, linked follow-up",
+      "level": "step2"
+    },
+    {
+      "topicId": "benzodiazepine-overdose",
+      "name": "Benzodiazepine overdose: supportive care, and why flumazenil is usually avoided",
+      "level": "step2"
+    },
+    {
+      "topicId": "acute-respiratory-distress-syndrome",
+      "name": "Noncardiogenic pulmonary edema after opioid overdose and reversal",
+      "level": "step2"
+    },
+    {
+      "topicId": "opioid-induced-constipation",
+      "name": "Opioid effects without tolerance: constipation and miosis",
+      "level": "step1"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Kevin Straub",
+    "age": 31,
+    "sex": "M",
+    "weightKg": 82,
+    "appearance": {
+      "skin": "#ffdbac",
+      "hair": {
+        "style": "short",
+        "color": "#6b4a2f"
+      },
+      "outfit": "tee",
+      "shirt": "#5b6f82",
+      "pants": "#3b4252",
+      "facialHair": "stubble"
+    },
+    "greeting": "(He does not answer. His breaths are shallow, with long pauses between them.)",
+    "afterEncounter": "I have the clinic appointment written down. Thank you for helping me."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 31-year-old man is carried into the emergency department by his roommate, who found him on the couch 15 minutes ago and could not wake him. The roommate last saw him well 1 hour before that. He has received no treatment. The roommate says he had knee surgery 2 years ago and has been taking \"pain pills\" that do not come from a pharmacy.",
+      "He has a strong carotid pulse. A nurse is placing an IV line while you go to the head of the bed. There is no sign of injury."
+    ],
+    "exam": {
+      "general": "Limp. Blue lips. Makes no sound and does not open his eyes, even to a firm pinch.",
+      "heent": "Pupils 1 mm on both sides, barely reacting to light. No head injury. No vomit in the mouth.",
+      "cardio": "Slow, regular rhythm. Strong carotid pulse.",
+      "pulm": "Very shallow breaths, about 5 per minute. No crackles or wheezes.",
+      "abdomen": "Soft. Bowel sounds reduced.",
+      "neuro": "Withdraws both arms weakly from pain. No stiffness, clonus or facial asymmetry.",
+      "skin": "Cool and dry. No drug patches found."
+    },
+    "vitals": {
+      "temp": 35.8,
+      "hr": 56,
+      "bp": "98/60",
+      "rr": 5,
+      "spo2": 72,
+      "weight": 82
+    },
+    "labs": [
+      {
+        "title": "Bedside",
+        "values": {
+          "poc-glu": 112
+        }
+      }
+    ],
+    "findings": [
+      "cyanosis",
+      "miosis",
+      "drowsy"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-ventilate",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-overdose",
+      "ask": "Which of the following is the most appropriate immediate step in management?",
+      "options": [
+        {
+          "text": "Noncontrast CT scan of the head",
+          "harmful": true,
+          "why": "Pinpoint pupils with coma can come from a bleed in the pons, but slow breathing, a clear exposure and no focal signs point to a drug. Leaving for CT while he is barely breathing risks cardiac arrest."
+        },
+        {
+          "text": "Oxygen by nonrebreather mask",
+          "why": "A nonrebreather mask only helps someone who is moving air. At 5 shallow breaths a minute very little oxygen reaches the alveoli, and his carbon dioxide keeps climbing."
+        },
+        {
+          "text": "Intravenous 50% dextrose",
+          "why": "Low glucose must be checked in every unresponsive patient, and it was: his fingerstick is 112 mg/dL. Dextrose will not help."
+        },
+        {
+          "text": "Bag-valve-mask ventilation with oxygen",
+          "correct": true,
+          "why": "He has a pulse but is not breathing enough to stay alive. Open the airway and ventilate him with a bag-valve mask and high-flow oxygen, about one breath every 6 seconds. This treats the thing that kills in opioid overdose, buys time for naloxone to be drawn up, and corrects the severe hypoxemia and acidosis before he wakes."
+        },
+        {
+          "text": "Immediate endotracheal intubation",
+          "why": "A tube is needed if bag-valve-mask ventilation fails, if he does not respond to naloxone, or if he cannot protect his airway afterward. A quickly reversible cause is likely, so intubation can usually be avoided."
+        }
+      ],
+      "keyPoint": "Opioid overdose with a pulse but inadequate breathing: open the airway and ventilate with a bag-valve mask first, then give naloxone.",
+      "reveal": {
+        "time": "2 minutes later",
+        "at": "Min 2",
+        "text": [
+          "His color improves with bag-valve-mask ventilation. The IV line is working and naloxone has been brought to the bedside. When the bagging is paused, he still takes only 5 or 6 breaths a minute."
+        ],
+        "vitals": {
+          "hr": 68,
+          "bp": "108/66",
+          "rr": 6,
+          "spo2": 96,
+          "o2": "bag-valve mask, 100% oxygen"
+        },
+        "exam": {
+          "general": "Lips pink. Still does not open his eyes."
+        },
+        "findings": [
+          "miosis",
+          "drowsy",
+          "face-mask",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-naloxone-dose",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-overdose",
+      "ask": "He probably uses opioids every day. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "One 10 mg IV dose of naloxone to wake him fully",
+          "why": "A very large dose in someone who uses opioids daily can cause sudden severe withdrawal: vomiting while still drowsy, agitation, a catecholamine surge and sometimes pulmonary edema. The goal is breathing, not full alertness.",
+          "harmful": true
+        },
+        {
+          "text": "Small IV doses of naloxone, repeated until he breathes well",
+          "correct": true,
+          "why": "Start low (0.04-0.4 mg IV) and repeat every 2-3 minutes, with larger doses if there is no response. The end point is adequate breathing: a rate of about 12 or more with good oxygenation. Keep ventilating between doses. If about 10 mg in total does nothing, look for another diagnosis. If there is no IV line, the intramuscular or intranasal route works."
+        },
+        {
+          "text": "Small IV doses of flumazenil, repeated until he is alert",
+          "harmful": true,
+          "why": "Flumazenil reverses benzodiazepines, not opioids. In an unknown overdose it can cause seizures, especially with regular benzodiazepine use or a drug that lowers the seizure threshold."
+        },
+        {
+          "text": "Oral naltrexone 50 mg once he is able to swallow",
+          "why": "Naltrexone is a long-acting opioid blocker used to prevent relapse after opioids have cleared. It is too slow for an emergency and would cause many hours of withdrawal."
+        },
+        {
+          "text": "No antidote until the urine drug screen result is back",
+          "why": "Opioid overdose is a bedside diagnosis: coma, slow breathing and pinpoint pupils. Screens take time and miss several opioids. Waiting would leave him without breathing drive for no reason."
+        }
+      ],
+      "keyPoint": "Naloxone: start with 0.04-0.4 mg IV, repeat every 2-3 minutes, and titrate to adequate breathing (about 12 or more a minute), not to full alertness.",
+      "reveal": {
+        "time": "6 minutes later",
+        "at": "Min 8",
+        "text": [
+          "After doses of 0.1 mg and then 0.2 mg of naloxone (0.3 mg in total), he starts breathing on his own and opens his eyes when his name is called. The mask is changed to a nasal cannula.",
+          "The arterial blood gas drawn on arrival, while he was breathing room air, is back."
+        ],
+        "vitals": {
+          "hr": 84,
+          "bp": "122/76",
+          "rr": 14,
+          "spo2": 97,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Arterial blood gas (arrival, room air)",
+            "values": {
+              "abg-ph": 7.14,
+              "abg-pco2": 78,
+              "abg-po2": 48,
+              "abg-hco3": 26,
+              "abg-sao2": 70
+            }
+          }
+        ],
+        "exam": {
+          "general": "Sleepy but wakes to voice. Pink.",
+          "heent": "Pupils 3 mm, reacting to light.",
+          "pulm": "Good air entry, clear on both sides.",
+          "neuro": "Says his name and knows he is in a hospital. Moves all limbs."
+        },
+        "findings": [
+          "nasal-cannula",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q3-gradient",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hypoxemia-mechanisms",
+      "ask": "Which of the following best explains the low arterial oxygen level on arrival?",
+      "options": [
+        {
+          "text": "Perfusion of alveoli filled with fluid",
+          "why": "This is a shunt, as in pulmonary edema or lobar pneumonia. It widens the A-a gradient, and his lungs are clear."
+        },
+        {
+          "text": "Poor diffusion across the alveolar wall",
+          "why": "Thickened alveolar walls, as in pulmonary fibrosis, widen the A-a gradient. The carbon dioxide level is usually normal or low."
+        },
+        {
+          "text": "Carbon monoxide bound to hemoglobin",
+          "why": "Carbon monoxide lowers the oxygen carried by hemoglobin, but the oxygen dissolved in plasma, which PaO2 measures, stays normal."
+        },
+        {
+          "text": "Mismatch of ventilation and perfusion",
+          "why": "V/Q mismatch, as in asthma, COPD or pulmonary embolism, also widens the A-a gradient. His is normal."
+        },
+        {
+          "text": "Reduced movement of air into the alveoli",
+          "correct": true,
+          "why": "Opioids act on mu receptors in the brainstem and blunt the response to carbon dioxide, so breathing slows. Carbon dioxide builds up in the alveoli and leaves less room for oxygen. Alveolar PO2 = 150 - (78 / 0.8), about 52 mmHg, and arterial PO2 is 48, so the A-a gradient is only about 4: the lungs are normal and the problem is pure hypoventilation. A bicarbonate of 26 shows the acidosis is acute, before the kidneys could compensate."
+        }
+      ],
+      "keyPoint": "High PaCO2 with a normal A-a gradient means pure hypoventilation (drugs, neuromuscular weakness). Shunt, V/Q mismatch and diffusion problems widen the gradient.",
+      "reveal": {
+        "time": "25 minutes later",
+        "at": "Min 30",
+        "text": [
+          "He is sitting up. He says he took a pill sold to him as oxycodone for his knee and did not mean to harm himself. He asks when he can leave.",
+          "The urine drug screen is the hospital's standard rapid immunoassay. It tests for opiates, benzodiazepines, cocaine, amphetamines and cannabis."
+        ],
+        "vitals": {
+          "temp": 36.4,
+          "hr": 82,
+          "bp": "124/78",
+          "rr": 14,
+          "spo2": 98,
+          "o2": "2 L nasal cannula"
+        },
+        "labs": [
+          {
+            "title": "Toxicology",
+            "values": {
+              "uds": "Negative for all drugs tested",
+              "apap": "Not detected",
+              "asa": "Not detected",
+              "etoh": "Not detected"
+            }
+          },
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4.3,
+              "cl": 102,
+              "hco3": 25,
+              "bun": 15,
+              "cr": 1,
+              "glu": 118,
+              "ca": 9.2
+            },
+            "calc": [
+              "ag"
+            ]
+          },
+          {
+            "title": "Other chemistry",
+            "values": {
+              "ck": 240
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "ecg",
+            "result": "Normal sinus rhythm, rate 82. QRS 92 ms, QTc 428 ms. No ST-segment or T-wave changes."
+          },
+          {
+            "id": "cxr",
+            "result": "Clear lungs. No edema, consolidation or pneumothorax. Normal heart size."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-screen",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "opioid-overdose",
+      "ask": "Which of the following best explains the negative urine drug screen?",
+      "options": [
+        {
+          "text": "He took a synthetic opioid that the test does not detect",
+          "correct": true,
+          "why": "Standard opiate immunoassays look for morphine, so they pick up morphine, codeine and heroin. Fully synthetic opioids such as fentanyl and methadone have a different structure and are missed. Oxycodone, which is semisynthetic, is often missed too. Many pills sold outside a pharmacy contain fentanyl, whatever they look like. Coma, slow breathing, pinpoint pupils and a quick response to naloxone make the diagnosis. A separate fentanyl test can confirm it."
+        },
+        {
+          "text": "Naloxone displaced the opioid and cleared it from the urine",
+          "why": "Naloxone competes at the mu receptor. It does not remove the opioid from the body or change what a urine test detects."
+        },
+        {
+          "text": "The overdose was caused by a benzodiazepine, not an opioid",
+          "why": "Benzodiazepines cause sedation with normal-sized pupils and rarely stop breathing when taken alone. They do not respond to naloxone."
+        },
+        {
+          "text": "The overdose was caused by alcohol, not by an opioid",
+          "why": "His ethanol level is undetectable, and alcohol does not cause pinpoint pupils or respond to naloxone."
+        },
+        {
+          "text": "Opioids appear in the urine only 24 hours after use",
+          "why": "Most opioids can be found within a few hours and for 1-3 days. Timing does not explain the result."
+        }
+      ],
+      "keyPoint": "A negative opiate screen does not rule out an opioid overdose: fentanyl and methadone are missed by the standard immunoassay. Treat the clinical picture.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Min 70",
+        "text": [
+          "The laboratory adds a fentanyl test, which is positive. Before you can tell him, the nurse calls you back to the room. He is snoring and hard to wake. His last naloxone dose was about an hour ago."
+        ],
+        "vitals": {
+          "hr": 64,
+          "bp": "106/64",
+          "rr": 7,
+          "spo2": 87,
+          "o2": "2 L nasal cannula"
+        },
+        "exam": {
+          "general": "Asleep. Opens his eyes briefly to a loud voice and a shoulder rub, then drifts off.",
+          "heent": "Pupils 1 mm on both sides.",
+          "pulm": "Slow, shallow breaths. Lungs clear.",
+          "neuro": "Moves all limbs. No focal weakness."
+        },
+        "findings": [
+          "miosis",
+          "drowsy",
+          "nasal-cannula",
+          "iv-line",
+          "ecg-leads"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-resedation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "opioid-overdose",
+      "ask": "Breathing is assisted with a bag-valve mask. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Raise the nasal oxygen to 6 L and reassess in 1 hour",
+          "harmful": true,
+          "why": "More oxygen raises the saturation for a while but hides worsening hypoventilation. His carbon dioxide will keep rising until he stops breathing. Capnography shows hypoventilation earlier than the pulse oximeter when a patient is on oxygen."
+        },
+        {
+          "text": "Obtain a CT scan of the head to look for bleeding",
+          "why": "He has no injury, headache or focal signs, and pinpoint pupils with slow breathing returned just as naloxone wore off. Scan only if he fails to respond."
+        },
+        {
+          "text": "Repeat the naloxone, then start a naloxone infusion",
+          "correct": true,
+          "why": "Naloxone lasts about 30-90 minutes, often less than the opioid. Repeat the dose that worked, then run an infusion at about two-thirds of that dose every hour. He needed 0.3 mg, so about 0.2 mg per hour. He needs a monitored bed, and he must be watched for several hours after the infusion stops."
+        },
+        {
+          "text": "Give flumazenil for a second drug taken with the opioid",
+          "why": "There is no evidence of a benzodiazepine: the screen is negative and his pupils are pinpoint. Flumazenil can also trigger seizures.",
+          "harmful": true
+        },
+        {
+          "text": "Give oral activated charcoal to absorb leftover drug",
+          "harmful": true,
+          "why": "He took the pill hours ago and is drowsy. Charcoal would add little and could be inhaled into his lungs."
+        }
+      ],
+      "keyPoint": "Naloxone (30-90 minutes) often wears off before the opioid does. If slow breathing returns, repeat the effective dose and start an infusion at about two-thirds of that dose per hour.",
+      "reveal": {
+        "time": "15 hours later",
+        "at": "Hour 16",
+        "text": [
+          "He was moved to a monitored bed in the emergency department observation unit. The infusion was weaned and stopped 5 hours ago, and his breathing has stayed normal since.",
+          "Speaking with you alone, he says he has bought pills every day for over a year. He has tried to stop three times and missed work because of the cravings. He has no thoughts of suicide. He wants to go home today and is interested in treatment."
+        ],
+        "vitals": {
+          "temp": 36.9,
+          "hr": 86,
+          "bp": "128/80",
+          "rr": 15,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "tests": [
+          {
+            "id": "cows",
+            "result": "Score 6 (mild withdrawal): restless, mild aches, slight runny nose."
+          }
+        ],
+        "exam": {
+          "general": "Awake, alert, eating breakfast.",
+          "heent": "Pupils 4 mm, reacting to light.",
+          "pulm": "Clear on both sides. Breathing easily.",
+          "neuro": "Fully oriented. Walks steadily.",
+          "mental": "Calm and cooperative. No suicidal thoughts."
+        },
+        "findings": [
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-discharge",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "opioid-use-disorder",
+      "ask": "Which of the following is the most appropriate plan at discharge?",
+      "options": [
+        {
+          "text": "An oxycodone taper and a referral to a pain clinic",
+          "harmful": true,
+          "why": "A short-acting full agonist is not a treatment for opioid use disorder and puts more opioid in the hands of someone who has just overdosed."
+        },
+        {
+          "text": "Extended-release naltrexone injected before he leaves",
+          "harmful": true,
+          "why": "Naltrexone needs 7-10 days without opioids first. Given today it would cause severe withdrawal that lasts for days."
+        },
+        {
+          "text": "A printed list of treatment programs for him to call",
+          "why": "A list alone rarely leads to treatment. The days after an overdose carry the highest risk of death, so treatment should start now."
+        },
+        {
+          "text": "Buprenorphine, take-home naloxone and a prompt clinic visit",
+          "correct": true,
+          "why": "He has opioid use disorder. Buprenorphine lowers the risk of death and works best when started in the emergency department. His withdrawal is still mild, so he can take the first dose at home once it is clearly worse (a score of about 8-12 or more). Any clinician whose DEA registration covers Schedule III drugs can prescribe it, where state law allows; no special waiver is needed. Give him naloxone to carry, teach his roommate to use it, and advise him never to use alone and to use fentanyl test strips where legal."
+        },
+        {
+          "text": "Treatment only after he has completed an inpatient detox",
+          "why": "Detox alone does not prevent relapse, and lost tolerance makes the next use more dangerous. Medication should not depend on finishing a program first."
+        }
+      ],
+      "keyPoint": "After a nonfatal opioid overdose: start or prescribe buprenorphine, hand out naloxone, teach safer use, and book follow-up within days.",
+      "reveal": {
+        "time": "Later that morning",
+        "at": "Discharge",
+        "text": [
+          "He goes home with buprenorphine-naloxone, written instructions on when to take the first dose, and two naloxone nasal sprays. You show him and his roommate how to use one: call 911, give one spray, support his breathing, and repeat after 2-3 minutes if needed.",
+          "He has an appointment at the addiction clinic in 2 days. Screening tests for HIV and hepatitis C were sent with his permission. A peer counselor will call him tomorrow."
+        ],
+        "vitals": {
+          "hr": 80,
+          "bp": "126/78",
+          "rr": 14,
+          "spo2": 99
+        },
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Straub to Dr. Raman: a 31-year-old man found unresponsive with slow breathing and pinpoint pupils, treated with bag-valve-mask ventilation and small doses of naloxone, whose sedation returned about an hour later and needed a naloxone infusion, and who went home with buprenorphine and naloxone.",
+    "questions": [
+      {
+        "id": "p1-benzodiazepine",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "benzodiazepine-overdose",
+        "lead": "Good. Now a different sedated patient.",
+        "ask": "A 52-year-old woman who has taken clonazepam every night for years is found asleep beside an empty bottle. She wakes briefly to touch and has a normal gag reflex. Respirations are 14/min, oxygen saturation is 97% on room air, and her pupils are 4 mm. Glucose and ECG are normal; no acetaminophen, salicylate or alcohol is detected. Which of the following is the most appropriate management?",
+        "options": [
+          {
+            "text": "Monitoring and supportive care",
+            "correct": true,
+            "why": "A benzodiazepine taken alone causes sleepiness with nearly normal vital signs and pupils. Watch her airway, breathing and oxygenation until she wakes, and then assess whether this was an attempt to harm herself."
+          },
+          {
+            "text": "Intravenous flumazenil",
+            "harmful": true,
+            "why": "She has taken a benzodiazepine every night for years. Flumazenil could cause abrupt withdrawal and seizures that are hard to treat. Its main use is reversing procedural sedation in people who do not take benzodiazepines."
+          },
+          {
+            "text": "Intravenous naloxone",
+            "why": "Naloxone blocks opioid receptors. Her pupils and breathing rate are normal, so an opioid is unlikely."
+          },
+          {
+            "text": "Gastric lavage",
+            "why": "Lavage rarely changes the outcome and risks aspiration in a drowsy patient. It is almost never used now."
+          },
+          {
+            "text": "Hemodialysis",
+            "why": "Benzodiazepines are highly protein-bound and spread widely into fat, so dialysis removes very little."
+          }
+        ],
+        "keyPoint": "Benzodiazepine overdose: sedation with near-normal vital signs and normal pupils. Treat supportively; flumazenil can cause seizures in regular users."
+      },
+      {
+        "id": "p2-pulmonary-edema",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "acute-respiratory-distress-syndrome",
+        "lead": "Now a complication to know about.",
+        "ask": "Suppose that 20 minutes after naloxone he had been fully awake but breathing 32 times a minute, with pink frothy sputum, no vomiting and no fever. Oxygen saturation is 84% on room air. Chest X-ray shows diffuse opacities in both lungs with a normal heart size, and BNP is 30 pg/mL. Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Heart failure from cardiomyopathy",
+            "why": "A normal heart size and a BNP of 30 pg/mL in a healthy 31-year-old make this unlikely."
+          },
+          {
+            "text": "Bacterial pneumonia",
+            "why": "Pneumonia develops over hours to days, usually with fever and a focal opacity. This appeared within minutes."
+          },
+          {
+            "text": "Pulmonary embolism",
+            "why": "An embolism can cause sudden hypoxemia, but the chest X-ray is usually close to normal."
+          },
+          {
+            "text": "Return of opioid toxicity",
+            "why": "Returning toxicity would slow his breathing and shrink his pupils. He is awake and breathing fast."
+          },
+          {
+            "text": "Noncardiogenic pulmonary edema",
+            "correct": true,
+            "why": "Fluid can leak into the alveoli after an opioid overdose, often noticed soon after reversal. Likely causes are hypoxic damage to the capillaries, breathing in against a closed airway, and a sudden catecholamine surge. Support oxygenation with noninvasive positive pressure or a ventilator. It usually clears in 1-2 days, and more naloxone does not help."
+          }
+        ],
+        "keyPoint": "Fast breathing, pink frothy sputum and diffuse opacities soon after opioid reversal suggest noncardiogenic pulmonary edema. Treat with oxygen and positive pressure."
+      },
+      {
+        "id": "p3-tolerance",
+        "kind": "pharmacology",
+        "level": "step1",
+        "topicId": "opioid-induced-constipation",
+        "lead": "Last one: pharmacology.",
+        "ask": "A patient has taken a stable dose of methadone daily for 3 years. Which of the following opioid effects is he most likely to still have at full strength?",
+        "options": [
+          {
+            "text": "Euphoria",
+            "why": "Tolerance to euphoria develops quickly, which is one reason people increase the dose."
+          },
+          {
+            "text": "Nausea",
+            "why": "Nausea from the chemoreceptor trigger zone usually fades within days to weeks."
+          },
+          {
+            "text": "Constipation",
+            "correct": true,
+            "why": "The gut develops little tolerance. Mu receptors in the bowel wall reduce forward movement and secretion for as long as the drug is taken. Anyone on long-term opioids should take a stimulant laxative such as senna, often with polyethylene glycol; methylnaltrexone blocks gut receptors without crossing the blood-brain barrier. Miosis also persists."
+          },
+          {
+            "text": "Sedation",
+            "why": "Most people on a stable dose become tolerant to sedation within days to weeks."
+          },
+          {
+            "text": "Respiratory depression",
+            "why": "Tolerance does develop, though more slowly and less completely than to euphoria. It is lost after a break from opioids, so an old dose can become fatal."
+          }
+        ],
+        "keyPoint": "Little tolerance develops to opioid constipation and miosis. Start a stimulant laxative with any long-term opioid."
+      }
+    ]
+  }
+}

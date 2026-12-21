@@ -316,7 +316,9 @@ export function chartPanel(ctx: PanelContext): HTMLElement {
   // vitals over time
   const vh = vitalsHistory(c, step);
   if (vh.length) {
-    const ids = vh[0].vitals.map((v) => v.id);
+    // every vital sign measured so far, in the catalog's order (at a roadside there may be only a pulse at first)
+    const latest = vh[vh.length - 1].vitals;
+    const ids = latest.map((v) => v.id);
     const table = h(
       'table',
       { class: 'sheet' },
@@ -325,7 +327,7 @@ export function chartPanel(ctx: PanelContext): HTMLElement {
         h(
           'tr',
           {},
-          h('td', {}, vh[0].vitals.find((v) => v.id === id)?.label ?? id),
+          h('td', {}, latest.find((v) => v.id === id)?.label ?? id),
           vh.map((col) => {
             const v = col.vitals.find((x) => x.id === id);
             return h('td', { class: `val${v?.abnormal ? ' flag-H' : ''}` }, v?.text ?? '');

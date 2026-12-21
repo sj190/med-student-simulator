@@ -28,6 +28,8 @@ The designer keeps a study topic database in a separate local project (its path 
 - Shared catalogs: `content/catalog/labs.json` (analytes with units, ranges and calculated values: the
   game flags H/L from here), `tests.json` (test names), `exam.json` (exam system names, vital-sign
   ranges), `findings.json` (visible findings that can be drawn on the patient).
+- Random encounters: their cases are in `content/cases/events/`, and `content/events/` says where each one
+  happens (docs/EVENTS.md).
 - Case shape (see `content/cases/im/im-dka-01.json`, which has a `_help` block):
   - `patient`: name, age, sex, weight, look (same appearance fields as the floor sprite), greeting.
   - `opening`: the first screen. `text` (story paragraphs), `exam` (system -> finding), `vitals`,
@@ -40,7 +42,9 @@ The designer keeps a study topic database in a separate local project (its path 
     next question; the last question's reveal is the ending. Fields: `time` (story wording, "6 hours
     later"), `at` (short Chart column label, "Hour 7"), `text`, `exam`, `vitals` (only the ones that
     change), `labs` (panels: `title`, `values` by analyte id, optional `calc` such as `ag`), `tests`
-    (`id` + `result`), `findings` (replaces the visible list), `mood`.
+    (`id` + `result`), `findings` (replaces the visible list), `mood`,
+    `setting` (the place behind the patient: `ward`, `ed`, `street`, `campus`, `lobby`; it stays until the next change.
+    Outside `ward` and `ed` the patient wears their own clothes).
   - `presentation`: `intro` (optional) and 2-3 `questions` (same shape, no `reveal`; optional `lead`
     line from the attending) on connected topics the case questions did not test. Extra kinds allowed:
     complication, lookalike, pharmacology.

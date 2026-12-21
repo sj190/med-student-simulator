@@ -1,0 +1,573 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-knee-dislocation-01",
+  "status": "draft",
+  "title": "Knee dislocation that reduced on its own, with popliteal artery injury",
+  "rotation": "em",
+  "guideline": "Western Trauma Association algorithms on peripheral vascular injury (2011, 2013) and ACS TQIP best practices in the management of orthopaedic trauma (2015)",
+  "topics": [
+    {
+      "topicId": "knee-dislocation",
+      "name": "Recognizing a knee dislocation that has already reduced",
+      "level": "step2"
+    },
+    {
+      "topicId": "extremity-vascular-injury",
+      "name": "Ankle-brachial index, CT angiography and emergency repair",
+      "level": "step2"
+    },
+    {
+      "topicId": "compartment-syndrome",
+      "name": "Compartment syndrome after blood flow is restored",
+      "level": "step2"
+    },
+    {
+      "topicId": "peroneal-mononeuropathy",
+      "name": "Common peroneal nerve injury at the fibular neck",
+      "level": "step1"
+    },
+    {
+      "topicId": "posterior-hip-dislocation",
+      "name": "Leg position after a dashboard injury",
+      "level": "step2"
+    },
+    {
+      "topicId": "reperfusion-injury",
+      "name": "Free radical injury when blood flow returns",
+      "level": "step1"
+    },
+    {
+      "topicId": "anterior-cruciate-ligament-tear",
+      "name": "Isolated ACL tear as a lookalike; Lachman test",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Mr. Isaiah Monroe",
+    "age": 22,
+    "sex": "M",
+    "weightKg": 88,
+    "appearance": {
+      "skin": "#5c3a21",
+      "hair": {
+        "style": "locs",
+        "color": "#141414"
+      }
+    },
+    "greeting": "My knee bent the wrong way and then it popped back. I think it is fine now, but my foot feels strange.",
+    "afterEncounter": "Thanks for stopping by. My leg is still sore, but it is getting better."
+  },
+  "opening": {
+    "time": "On arrival",
+    "at": "Arrival",
+    "text": [
+      "A 22-year-old man is brought to the emergency department 45 minutes after a football tackle. Another player landed on the front of his right knee while his foot was planted. Teammates saw the knee bend backward and look badly out of line. It popped back into place when he was rolled over. He could not stand afterward.",
+      "He has no other injuries and did not hit his head. He is healthy, takes no medicines and has no allergies."
+    ],
+    "exam": {
+      "general": "In pain, alert, cooperative.",
+      "cardio": "Tachycardic, regular rhythm. Dorsalis pedis and posterior tibial pulses can be felt in both feet. Both feet are warm. Capillary refill 2 seconds.",
+      "pulm": "Clear on both sides.",
+      "msk": "Right knee has a large swelling and a bruise behind it. It opens widely when stressed inward and outward, and the tibia slides forward and backward on the femur. The thigh and calf are soft. Hips and left leg are normal.",
+      "neuro": "Right foot: cannot raise the ankle or toes or turn the foot outward, with reduced feeling on the top of the foot. Pushing down, turning inward and feeling on the sole are normal."
+    },
+    "vitals": {
+      "temp": 36.9,
+      "hr": 104,
+      "bp": "138/82",
+      "rr": 18,
+      "spo2": 99,
+      "weight": 88
+    },
+    "findings": [
+      "knee-effusion-right",
+      "iv-line"
+    ],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-diagnosis",
+      "kind": "diagnosis",
+      "level": "step2",
+      "topicId": "knee-dislocation",
+      "ask": "Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Isolated anterior cruciate ligament tear",
+          "why": "This causes a pop, fast swelling and forward sliding of the tibia. His knee is loose in every direction, so several ligaments have torn, and it was seen to be out of line."
+        },
+        {
+          "text": "Lateral dislocation of the patella",
+          "why": "The kneecap also often slips back on its own, but this follows a twist and leaves tenderness along its inner edge. It would not make the whole joint unstable or affect the foot."
+        },
+        {
+          "text": "Rupture of the patellar tendon",
+          "why": "He would be unable to straighten the knee, with a high-riding kneecap and a gap below it. The tibia would not slide backward or open to both sides."
+        },
+        {
+          "text": "Knee dislocation that has reduced itself",
+          "correct": true,
+          "why": "About half of knee dislocations go back into place before the patient reaches the hospital. The clues are the history of deformity and a knee that is unstable in several directions, which means at least two major ligaments have torn. Treat it as a dislocation even though the knee now looks straight, because the popliteal artery may be damaged."
+        },
+        {
+          "text": "Displaced tibial plateau fracture",
+          "why": "This also follows a strong force and gives a bloody effusion, but tenderness is mainly over the bone. It is worth excluding with an x-ray. A witnessed deformity with instability in every direction points to a dislocation."
+        }
+      ],
+      "keyPoint": "A knee that is unstable in several directions after trauma is a dislocated knee until proven otherwise, even if it now looks straight. Many reduce before arrival.",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "Arrival",
+        "text": [
+          "He is given pain medicine, and the knee is placed in a splint in slight flexion. The pulses are checked again after splinting and can still be felt in both feet.",
+          "A teammate says: Good, there is a pulse, so nothing is wrong with the artery."
+        ],
+        "tests": [
+          {
+            "id": "xr-extremity",
+            "name": "X-ray of the right knee",
+            "result": "Large joint effusion. The bones are in line, with slight widening of the joint space. No fracture."
+          }
+        ],
+        "vitals": {
+          "hr": 96,
+          "bp": "134/80"
+        },
+        "findings": [
+          "knee-effusion-right",
+          "leg-splint-right",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-vascular-test",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "extremity-vascular-injury",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Ankle-brachial index in both legs",
+          "correct": true,
+          "why": "The popliteal artery is fixed above and below the knee, so a dislocation stretches it and can tear its inner layer. Flow through collaterals or past a partial tear can keep the pulse normal at first. A knee dislocation with no hard signs of arterial injury needs an ankle-brachial index: 0.9 or higher with a normal exam is reassuring, and a lower value needs imaging of the artery."
+        },
+        {
+          "text": "MRI of the knee without contrast",
+          "why": "MRI shows which ligaments are torn and helps to plan their repair. That can wait days. The artery decides whether the leg survives, and it is checked first."
+        },
+        {
+          "text": "Venous duplex ultrasound of the calf",
+          "why": "This looks for a clot in the veins. Clots can follow an injury, but not within the first hour, and the urgent threat is on the arterial side."
+        },
+        {
+          "text": "Nerve conduction studies of the leg",
+          "why": "He does have a nerve deficit, but these studies show little in the first 2 to 3 weeks and would not change what is done now."
+        },
+        {
+          "text": "No testing, since the pulses are normal",
+          "why": "A pulse that can be felt does not rule out injury to the artery. Intimal tears can clot hours later, and missed injuries are a leading cause of amputation after knee dislocation."
+        }
+      ],
+      "keyPoint": "After any knee dislocation, a normal pulse does not clear the popliteal artery. Measure the ankle-brachial index and keep repeating the vascular exam.",
+      "reveal": {
+        "time": "10 minutes later",
+        "at": "Minute 30",
+        "text": [
+          "The systolic pressure is 104 mm Hg at the right ankle, 144 at the left ankle and 134 in the arm. The right foot is still warm."
+        ],
+        "tests": [
+          {
+            "id": "abi",
+            "result": "Right 0.78 (low). Left 1.07 (normal)."
+          }
+        ],
+        "findings": [
+          "knee-effusion-right",
+          "leg-splint-right",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-low-abi",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "extremity-vascular-injury",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Repeat ankle-brachial index in 24 hours",
+          "why": "Repeated checks over 24 to 48 hours are the plan when the first index is normal. An index of 0.78 is already abnormal, and a delay could cost him the leg."
+        },
+        {
+          "text": "Doppler ultrasound of the leg veins",
+          "why": "The low index shows reduced flow in an artery. A study of the veins cannot explain it."
+        },
+        {
+          "text": "Stress x-rays of the knee ligaments",
+          "why": "They would only confirm instability that is already obvious, and forcing the joint could injure the artery further."
+        },
+        {
+          "text": "Compartment pressure measurement",
+          "why": "His calf is soft and pain is where the knee was injured. Compartment syndrome is a real risk later, but it does not explain a low index in a soft leg."
+        },
+        {
+          "text": "CT angiography of the right leg",
+          "correct": true,
+          "why": "An index below 0.9 after a knee dislocation suggests arterial injury. CT angiography is fast and shows the site and type of injury, which is what the surgeon needs. If he had hard signs, such as no pulse, a cold foot, a growing hematoma or pulsing bleeding, he would go straight to the operating room without waiting for a scan."
+        }
+      ],
+      "keyPoint": "After a knee dislocation: ankle-brachial index below 0.9 -> CT angiography. Hard signs of arterial injury -> operating room without delay for imaging.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "As he comes back from the scanner, he says that his foot hurts and feels cold. The nurse can no longer find the pulses in his right foot, even with a Doppler probe. It is now about 2 hours since the injury."
+        ],
+        "exam": {
+          "cardio": "Right foot pale and cool, no dorsalis pedis or posterior tibial signal by Doppler. Capillary refill 6 seconds. Left foot normal.",
+          "msk": "Knee splinted. Calf soft.",
+          "neuro": "Right foot: still cannot raise the ankle or toes, and now reduced feeling over the whole foot."
+        },
+        "labs": [
+          {
+            "title": "Before surgery",
+            "values": {
+              "hgb": 14.2,
+              "plt": 248,
+              "inr": 1,
+              "cr": 0.9,
+              "k": 4.1,
+              "ck": 640
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "cta-runoff",
+            "name": "CT angiography of the right leg",
+            "result": "Tear of the inner layer of the popliteal artery behind the knee, with clot almost closing the vessel. Faint filling of the arteries below the knee through collaterals. No active bleeding."
+          }
+        ],
+        "vitals": {
+          "hr": 108,
+          "bp": "142/84",
+          "rr": 20
+        },
+        "findings": [
+          "knee-effusion-right",
+          "leg-splint-right",
+          "ischemic-leg-right",
+          "iv-line"
+        ],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-pulseless",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "extremity-vascular-injury",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Heparin infusion and a repeat scan in 6 hours",
+          "why": "Heparin may be given on the way to surgery if there is no bleeding elsewhere, but it does not mend a torn artery. Six more hours without flow would probably cost him the leg."
+        },
+        {
+          "text": "Emergency surgery to restore flow in the artery",
+          "correct": true,
+          "why": "The artery has now closed completely, and the foot has no pulse, is cold and is losing feeling. After about 6 hours without blood flow, permanent muscle and nerve damage becomes likely. The site of injury is known, so he goes straight to the operating room, usually for a bypass with a vein taken from the other leg. The knee may be held with an external fixator to protect the repair."
+        },
+        {
+          "text": "Clot-dissolving drug through an arterial catheter",
+          "why": "Thrombolysis takes hours and does not repair a torn vessel. In a patient with fresh trauma it can cause severe bleeding.",
+          "harmful": true
+        },
+        {
+          "text": "Early reconstruction of the torn knee ligaments",
+          "why": "The ligaments will need surgery, often weeks later. Blood flow comes first, because the limb cannot survive without it."
+        },
+        {
+          "text": "Elevation of the leg with ice around the knee",
+          "why": "This is care for a sprain. Raising and cooling a leg without arterial flow lowers its blood supply even more.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "No pulse and a cold foot after a knee dislocation is a surgical emergency. Restore flow within about 6 hours of injury to save the leg.",
+      "reveal": {
+        "time": "10 hours after the injury, on the surgical ward",
+        "at": "Hour 9",
+        "text": [
+          "A vein graft from the left thigh was used to bypass the damaged artery. Flow returned about 4 and a half hours after the injury, and the pulses in the foot are strong again. The calf muscles looked healthy, so the surgeons left the compartments closed and asked for hourly checks.",
+          "Now, about 5 hours after the surgery ended, he has severe pain in the right calf that is getting worse despite repeated doses of hydromorphone. The nurse has already loosened the dressing, and it did not help."
+        ],
+        "exam": {
+          "general": "Sweating, in severe pain.",
+          "cardio": "Right foot warm with strong pulses. Capillary refill 2 seconds.",
+          "msk": "Right calf tense and very tender. Bending the toes up or down by hand causes extreme calf pain.",
+          "neuro": "Reduced feeling in the first web space and on the sole of the right foot."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 5.2,
+              "ck": 9400,
+              "cr": 1.1
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37.4,
+          "hr": 116,
+          "bp": "146/86",
+          "rr": 22,
+          "spo2": 98
+        },
+        "findings": [
+          "knee-dressing-right",
+          "iv-bag",
+          "diaphoresis"
+        ],
+        "mood": "unwell",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q5-calf-pain",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "compartment-syndrome",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "CT angiography to look for a blocked graft",
+          "why": "A blocked graft would give a cool foot with weak or absent pulses. His foot is warm with strong pulses, and a scan would delay treatment of the real problem."
+        },
+        {
+          "text": "Venous duplex ultrasound for a deep clot",
+          "why": "A deep vein clot gives swelling and a dull ache over a day or more. It would not cause extreme pain with toe movement or new numbness within hours."
+        },
+        {
+          "text": "Emergency fasciotomy of all four compartments",
+          "correct": true,
+          "why": "Muscle swells when blood returns after hours of ischemia, and the fascia cannot stretch. Pain out of proportion, pain when the muscles are stretched, a tense calf and new numbness mean acute compartment syndrome. Opening all four compartments of the lower leg relieves the pressure. When the signs are this clear, surgery is not delayed to measure pressures; measuring helps when the exam is uncertain or the patient cannot report pain."
+        },
+        {
+          "text": "Patient-controlled hydromorphone and rest",
+          "why": "Pain that outruns the pain medicine is the warning sign itself. More opioid hides it while muscle and nerve die."
+        },
+        {
+          "text": "Elevation of the leg above the level of the heart",
+          "why": "Raising the leg lowers its arterial pressure without lowering the pressure in the compartment much, so even less blood reaches the muscle. Keep the leg level with the heart.",
+          "harmful": true
+        }
+      ],
+      "keyPoint": "Compartment syndrome is common after flow returns to an ischemic leg. Pain out of proportion and pain on passive stretch call for immediate four-compartment fasciotomy. Strong pulses do not rule it out.",
+      "reveal": {
+        "time": "Day 3",
+        "at": "Day 3",
+        "text": [
+          "The pressure was relieved, and all the muscle was alive. His pain is much better, and feeling on the sole of his foot is back to normal. The wounds will be closed in stages.",
+          "The physical therapist notes that he still cannot lift his right foot. The same problem was written down when he first arrived."
+        ],
+        "exam": {
+          "general": "Comfortable.",
+          "cardio": "Right foot warm with strong pulses.",
+          "msk": "Fasciotomy wounds clean under the dressing. Calf soft.",
+          "neuro": "Right foot: cannot raise the ankle or toes or turn the foot outward. No feeling on the top of the foot or in the first web space. Pushing down, turning the foot inward and feeling on the sole are normal."
+        },
+        "labs": [
+          {
+            "title": "Chemistry",
+            "values": {
+              "k": 4.3,
+              "ck": 2100,
+              "cr": 0.9
+            }
+          }
+        ],
+        "vitals": {
+          "temp": 37,
+          "hr": 82,
+          "bp": "124/76",
+          "rr": 14,
+          "spo2": 99
+        },
+        "findings": [
+          "leg-dressing-right",
+          "iv-line"
+        ],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-foot-drop",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "peroneal-mononeuropathy",
+      "ask": "Injury to which of the following nerves best explains his weakness?",
+      "options": [
+        {
+          "text": "Femoral nerve",
+          "why": "The femoral nerve straightens the knee and carries feeling from the front of the thigh. It does not move the ankle and lies well away from this injury."
+        },
+        {
+          "text": "Saphenous nerve",
+          "why": "The saphenous nerve carries only feeling, from the inner side of the lower leg and foot. Damage to it causes no weakness."
+        },
+        {
+          "text": "Tibial nerve",
+          "why": "The tibial nerve pushes the foot down, turns it inward and gives feeling to the sole. All of these are normal, although this nerve also runs behind the knee."
+        },
+        {
+          "text": "L5 nerve root",
+          "why": "An L5 root problem also causes foot drop, but it would weaken turning the foot inward and hip abduction too, and would come with back pain. His injury is at the knee."
+        },
+        {
+          "text": "Common peroneal nerve",
+          "correct": true,
+          "why": "The common peroneal (fibular) nerve winds around the neck of the fibula, where a knee dislocation easily stretches it. Its deep branch raises the ankle and toes and supplies the first web space. Its superficial branch turns the foot outward and supplies the top of the foot. Both branches are affected here, while tibial nerve function is normal."
+        }
+      ],
+      "keyPoint": "Common peroneal nerve injury at the fibular neck: foot drop, weak eversion and numbness on the top of the foot, with normal inversion and plantar flexion. It is a common partner of knee dislocation.",
+      "reveal": {
+        "time": "Two weeks later",
+        "at": "Day 14",
+        "text": [
+          "The fasciotomy wounds are closed, and the graft is open on ultrasound. He is fitted with a locked knee brace and an ankle-foot brace, and is learning to walk with crutches. An MRI shows tears of both cruciate ligaments and the lateral collateral ligament, and a partial tear of the medial collateral ligament. The orthopedic team will reconstruct them in stages, and the nerve will be tested in a few weeks to look for recovery.",
+          "He goes home taking aspirin to protect the graft, with vascular, orthopedic and physical therapy visits arranged."
+        ],
+        "exam": {
+          "cardio": "Right foot warm with normal pulses.",
+          "msk": "Wounds healing well. Calf soft.",
+          "neuro": "Right foot drop, with a flicker of toe extension."
+        },
+        "tests": [
+          {
+            "id": "abi",
+            "result": "Right 1.02. Left 1.06."
+          }
+        ],
+        "vitals": {
+          "temp": 36.8,
+          "hr": 72,
+          "bp": "120/72",
+          "rr": 14,
+          "spo2": 99
+        },
+        "findings": [
+          "afo-right",
+          "crutches"
+        ],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Mr. Monroe to the attending: the witnessed deformity, the pulses, the ankle-brachial index, the time to surgery and the foot drop.",
+    "questions": [
+      {
+        "id": "p1-reperfusion",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "reperfusion-injury",
+        "lead": "His leg swelled after the artery was fixed, not before.",
+        "ask": "Which of the following best explains the extra tissue injury that occurs when blood flow returns to an ischemic leg?",
+        "options": [
+          {
+            "text": "Continued loss of ATP from lack of oxygen",
+            "why": "This is the injury during ischemia. Once flow returns, oxygen is supplied again and cells that still work can make ATP."
+          },
+          {
+            "text": "Oxygen radicals formed as oxygen comes back",
+            "correct": true,
+            "why": "During ischemia, ATP is broken down and hypoxanthine builds up. When oxygen returns, xanthine oxidase and damaged mitochondria turn it into reactive oxygen species. These injure membranes, make capillaries leak and attract neutrophils that release more. Calcium overload adds to the damage. The result is swelling, which can raise compartment pressure."
+          },
+          {
+            "text": "Antibodies that attack the damaged muscle",
+            "why": "Reperfusion injury begins within minutes to hours and needs no earlier sensitization. Complement does take part, but antibodies against muscle are not the main cause."
+          },
+          {
+            "text": "Bacteria spreading from the injured skin",
+            "why": "Infection takes a day or more to develop, and his skin was intact before surgery."
+          },
+          {
+            "text": "Programmed cell death started by Fas ligand",
+            "why": "This is a pathway used by cytotoxic T cells to remove single cells without inflammation. Reperfusion causes mainly membrane damage, necrosis and inflammation."
+          }
+        ],
+        "keyPoint": "Reperfusion injury: returning oxygen generates free radicals (xanthine oxidase, mitochondria, neutrophils), membranes leak and tissue swells."
+      },
+      {
+        "id": "p2-dashboard-hip",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "posterior-hip-dislocation",
+        "lead": "Another dislocation that cannot wait.",
+        "ask": "In a head-on collision, a driver strikes his bent knee on the dashboard. He now has severe hip pain and a shortened leg. X-rays show the femoral head behind the acetabulum. In which position is the leg most likely to be held?",
+        "options": [
+          {
+            "text": "Straight and externally rotated",
+            "why": "A shortened leg that rolls outward suggests a fracture of the femoral neck or between the trochanters, most often after a fall in an older adult."
+          },
+          {
+            "text": "Flexed, abducted and externally rotated",
+            "why": "This is the position of an anterior hip dislocation, which is much less common. It follows a force that pushes the thigh outward."
+          },
+          {
+            "text": "Straight, abducted and internally rotated",
+            "why": "This does not match either type of hip dislocation. With the head behind the socket, the thigh is pulled inward across the body."
+          },
+          {
+            "text": "Flexed, adducted and internally rotated",
+            "correct": true,
+            "why": "A blow to the bent knee pushes the femoral head out through the back of the socket. The leg is short, flexed, pulled inward and turned inward. It needs prompt closed reduction, within about 6 hours, to protect the blood supply of the femoral head. Check the sciatic nerve before and after, since it runs just behind the joint."
+          },
+          {
+            "text": "Hyperextended and externally rotated",
+            "why": "The tight ligaments in front of the hip resist hyperextension. A posterior dislocation leaves the hip flexed."
+          }
+        ],
+        "keyPoint": "Posterior hip dislocation (dashboard injury): short, flexed, adducted, internally rotated leg. Reduce promptly; the main complications are sciatic nerve injury and avascular necrosis."
+      },
+      {
+        "id": "p3-acl",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "anterior-cruciate-ligament-tear",
+        "lead": "Most football knees are not dislocations.",
+        "ask": "A player plants her foot and turns without contact. She feels a pop, and the knee swells within 2 hours. The knee has always looked straight, and foot pulses are normal. Which of the following is the best exam maneuver to confirm the most likely injury?",
+        "options": [
+          {
+            "text": "Lachman test",
+            "correct": true,
+            "why": "The story is an anterior cruciate ligament tear: a turn without contact, a pop, and rapid swelling from bleeding into the joint. The Lachman test holds the knee at about 20 to 30 degrees and pulls the tibia forward. More movement with a soft end point is a positive test. It is the most sensitive exam for this tear, especially in a new injury."
+          },
+          {
+            "text": "McMurray test",
+            "why": "This rotates the knee as it is bent and straightened to catch a torn meniscus. Swelling from a meniscal tear usually builds more slowly, over a day, and the knee may lock."
+          },
+          {
+            "text": "Valgus stress test",
+            "why": "This opens the inner side of the knee and tests the medial collateral ligament, which is usually torn by a blow to the outer side."
+          },
+          {
+            "text": "Posterior drawer test",
+            "why": "This pushes the tibia backward to test the posterior cruciate ligament, usually torn by a blow to the front of the bent tibia."
+          },
+          {
+            "text": "Patellar apprehension test",
+            "why": "This pushes the kneecap outward to look for patellar instability. The expected finding here is forward sliding of the tibia."
+          }
+        ],
+        "keyPoint": "A noncontact pivot, a pop and swelling within hours suggest an ACL tear. The Lachman test is the most sensitive exam maneuver; MRI confirms it."
+      }
+    ]
+  }
+}

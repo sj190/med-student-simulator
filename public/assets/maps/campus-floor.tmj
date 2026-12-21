@@ -10,7 +10,7 @@
  "tileheight": 32,
  "infinite": false,
  "nextlayerid": 8,
- "nextobjectid": 22,
+ "nextobjectid": 28,
  "properties": [
   {
    "name": "kind",
@@ -386,8 +386,8 @@
     514,
     513,
     513,
-    514,
-    513,
+    600,
+    601,
     513,
     513,
     513,
@@ -2895,6 +2895,10 @@
     0,
     0,
     0,
+    17,
+    17,
+    0,
+    0,
     0,
     0,
     0,
@@ -2920,10 +2924,6 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
     17,
     17,
     17,
@@ -2959,8 +2959,8 @@
     17,
     17,
     17,
-    17,
-    17,
+    0,
+    0,
     17,
     17,
     17,
@@ -5339,10 +5339,10 @@
     529,
     526,
     526,
-    526,
-    526,
-    526,
-    526,
+    596,
+    597,
+    598,
+    599,
     526,
     526,
     525,
@@ -5404,8 +5404,8 @@
     527,
     527,
     527,
-    527,
-    527,
+    0,
+    0,
     527,
     527,
     527,
@@ -7916,9 +7916,9 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
+    602,
+    603,
+    604,
     555,
     556,
     0,
@@ -7980,9 +7980,9 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
+    605,
+    606,
+    607,
     0,
     0,
     0,
@@ -12671,6 +12671,65 @@
     },
     {
      "id": 6,
+     "name": "to-em",
+     "type": "exit",
+     "x": 1152,
+     "y": 160,
+     "width": 64,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "em"
+      },
+      {
+       "name": "arrival",
+       "type": "string",
+       "value": "from-campus"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "name": "from-em",
+     "type": "player",
+     "x": 1152,
+     "y": 224,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "ambulance",
+     "type": "look",
+     "x": 1248,
+     "y": 192,
+     "width": 96,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "lookId",
+       "type": "string",
+       "value": "ambulance"
+      }
+     ]
+    },
+    {
+     "id": 9,
      "name": "fountain",
      "type": "look",
      "x": 960,
@@ -12688,7 +12747,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 10,
      "name": "campus-map",
      "type": "look",
      "x": 928,
@@ -12706,7 +12765,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 11,
      "name": "notice-board",
      "type": "look",
      "x": 224,
@@ -12724,7 +12783,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 12,
      "name": "bus-stop",
      "type": "look",
      "x": 1248,
@@ -12742,7 +12801,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 13,
      "name": "resident-phone",
      "type": "person",
      "x": 1056,
@@ -12770,7 +12829,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 14,
      "name": "professor",
      "type": "person",
      "x": 320,
@@ -12793,7 +12852,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 15,
      "name": "student-runner",
      "type": "person",
      "x": 480,
@@ -12821,7 +12880,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "name": "student-bench",
      "type": "person",
      "x": 864,
@@ -12844,7 +12903,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "student-reading",
      "type": "person",
      "x": 1184,
@@ -12867,7 +12926,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "groundskeeper",
      "type": "person",
      "x": 1600,
@@ -12895,7 +12954,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "librarian",
      "type": "person",
      "x": 1760,
@@ -12923,7 +12982,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "visitor-bus",
      "type": "person",
      "x": 1376,
@@ -12946,7 +13005,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "student-lawn",
      "type": "person",
      "x": 256,
@@ -12972,6 +13031,42 @@
        "value": 2
       }
      ]
+    },
+    {
+     "id": 22,
+     "name": "street-west",
+     "type": "event",
+     "x": 768,
+     "y": 1088,
+     "width": 160,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 23,
+     "name": "street-east",
+     "type": "event",
+     "x": 1408,
+     "y": 1088,
+     "width": 160,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
+    },
+    {
+     "id": 24,
+     "name": "hospital-door",
+     "type": "event",
+     "x": 1024,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": []
     }
    ]
   },
@@ -12986,7 +13081,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 19,
+     "id": 25,
      "name": "",
      "type": "label",
      "x": 160,
@@ -13005,7 +13100,7 @@
      }
     },
     {
-     "id": 20,
+     "id": 26,
      "name": "",
      "type": "label",
      "x": 848,
@@ -13024,7 +13119,7 @@
      }
     },
     {
-     "id": 21,
+     "id": 27,
      "name": "",
      "type": "label",
      "x": 1632,
@@ -14391,6 +14486,106 @@
     },
     {
      "id": 80,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 83,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 84,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 85,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 86,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 89,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 90,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 91,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 93,
+     "properties": [
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 94,
      "properties": [
       {
        "name": "collides",

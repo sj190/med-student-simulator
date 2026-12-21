@@ -1,0 +1,390 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-ruptured-ectopic-01",
+  "status": "draft",
+  "title": "Ruptured ectopic pregnancy in a visitor with an IUD",
+  "rotation": "events",
+  "guideline": "ACOG Practice Bulletin No. 193, Tubal Ectopic Pregnancy (2018); ACEP clinical policy on early pregnancy (2017)",
+  "topics": [
+    { "topicId": "hypovolemic-shock", "name": "Fainting with a fast pulse and low blood pressure: think of hidden bleeding", "level": "step2" },
+    { "topicId": "ectopic-pregnancy", "name": "Unstable patient with a positive pregnancy test: bedside ultrasound, not CT", "level": "step2" },
+    { "topicId": "hypovolemic-shock", "name": "Why the first hemoglobin is nearly normal in acute bleeding", "level": "step1" },
+    { "topicId": "hypovolemic-shock", "name": "Uncrossmatched O, Rh(D)-negative red cells while going to surgery", "level": "step2" },
+    { "topicId": "ectopic-pregnancy", "name": "Salpingectomy or salpingostomy", "level": "step2" },
+    { "topicId": "intrauterine-device", "name": "Intrauterine device and ectopic pregnancy risk", "level": "step2" },
+    { "topicId": "menstrual-cycle-physiology", "name": "hCG acts on LH receptors to maintain the corpus luteum", "level": "step1" }
+  ],
+  "patient": {
+    "name": "Ms. Paige Donnelly",
+    "age": 28,
+    "sex": "F",
+    "weightKg": 62,
+    "appearance": {
+      "skin": "#f1c27d",
+      "hair": { "style": "long", "color": "#c9a24a" },
+      "shirt": "#62b06f",
+      "pants": "#4a7fb0"
+    },
+    "greeting": "I'm all right... I think I just stood too long. Everything went gray.",
+    "afterEncounter": "Thank you for staying with me. I had no idea it was that serious."
+  },
+  "opening": {
+    "time": "In the lobby gift shop",
+    "at": "Gift shop",
+    "setting": "lobby",
+    "text": [
+      "Ms. Paige Donnelly, 28, is choosing a card for her brother, who is recovering from knee surgery upstairs. She faints for a few seconds. The clerk catches her, helps her into a chair and calls you over. She did not hit her head or shake.",
+      "She has had pain in the right lower belly since this morning, and in the past hour the top of her left shoulder has started to ache. She has no allergies and takes no medicines. She has had a 52-mg levonorgestrel IUD for 3 years and rarely has periods.",
+      "The clerk brings the lobby emergency kit, which has a blood pressure cuff, a pulse oximeter and an epinephrine autoinjector. After 5 minutes in the chair she feels no better."
+    ],
+    "exam": {
+      "general": "Pale and sweaty. Awake and answers correctly.",
+      "cardio": "Fast, regular, weak pulse at the wrist. Capillary refill 4 seconds.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Tender in the right lower belly, with guarding.",
+      "skin": "Cool and damp. No hives or swelling.",
+      "neuro": "Face symmetric, moves all limbs. No confusion."
+    },
+    "vitals": { "temp": 36.6, "hr": 122, "bp": "92/58", "rr": 22, "spo2": 98 },
+    "findings": ["pallor", "diaphoresis"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-scene",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypovolemic-shock",
+      "ask": "Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "text": "Give her juice and let her rest in the chair for 15 minutes",
+          "why": "This would suit a simple faint. In a vasovagal faint the pulse is usually slow and the person recovers within minutes of sitting or lying down. She is still pale, with a fast pulse and low pressure. She should also have nothing by mouth, because she may need surgery."
+        },
+        {
+          "text": "Stand her up and measure her blood pressure again",
+          "harmful": true,
+          "why": "Her pressure is already low while she is sitting, so there is nothing to gain from standing her up. She would probably faint again and could be injured."
+        },
+        {
+          "text": "Inject the epinephrine autoinjector into her outer thigh",
+          "why": "Epinephrine is for anaphylaxis. She has no exposure, hives, swelling or wheezing, and her skin is cool and pale. Belly pain with these signs suggests blood loss, which epinephrine does not treat."
+        },
+        {
+          "text": "Call the hospital's emergency number and lay her flat",
+          "correct": true,
+          "why": "A fast, weak pulse, low pressure and cool, sweaty skin that do not pass with rest mean shock. With belly and shoulder pain, bleeding inside the abdomen is the main concern. She needs a team, IV access and blood quickly. Lying flat helps blood return to the heart while you wait and stay with her."
+        },
+        {
+          "text": "Walk her to the Emergency Department with the clerk's help",
+          "harmful": true,
+          "why": "She has just fainted and is in shock. Walking could make her collapse again, without equipment or a team nearby. The team should come to her with a stretcher."
+        }
+      ],
+      "keyPoint": "A simple faint usually has a slow pulse and passes quickly when the person lies down. A fast, weak pulse and low blood pressure that persist mean shock: call for help and keep the patient flat.",
+      "reveal": {
+        "time": "In the Emergency Department",
+        "at": "+10 min",
+        "setting": "ed",
+        "text": [
+          "The rapid response team brings her in on a stretcher, and you stay beside her. The ED team places two large IV lines, starts warmed lactated Ringer's and sends blood, including a type and crossmatch.",
+          "Dr. Raman, the ED attending, asks for a rapid pregnancy test on a drop of blood. It is positive. Ms. Donnelly is surprised: \"But I have an IUD.\" The pain now covers her whole lower belly."
+        ],
+        "exam": {
+          "general": "Pale, sweaty and restless. Oriented.",
+          "cardio": "Tachycardic, regular. Weak pulses. Flat neck veins.",
+          "abdomen": "Mildly distended. Tender throughout the lower abdomen with guarding and rebound."
+        },
+        "vitals": { "hr": 130, "bp": "84/52", "rr": 24, "spo2": 98 },
+        "labs": [
+          { "title": "Bedside", "values": { "poc-glu": 128 } }
+        ],
+        "findings": ["pallor", "diaphoresis", "iv-bag"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q2-imaging",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "CT scan of the abdomen and pelvis with contrast",
+          "harmful": true,
+          "why": "CT would mean moving a patient in shock away from the resuscitation room, and it is not the test of choice for a problem in early pregnancy. The question can be answered at the bedside in a few minutes."
+        },
+        {
+          "text": "Bedside ultrasound of the abdomen and pelvis",
+          "correct": true,
+          "why": "A FAST exam with a view of the uterus takes a few minutes while fluids run and blood is prepared. Free fluid beside the liver and no pregnancy in the uterus, in a patient with a positive test and shock, is enough to call the surgeon."
+        },
+        {
+          "text": "Quantitative serum hCG now and again in 48 hours",
+          "harmful": true,
+          "why": "Repeat hCG levels help a stable patient whose ultrasound does not show where the pregnancy is. She could bleed to death long before a second level. No single hCG value rules out rupture."
+        },
+        {
+          "text": "Transvaginal ultrasound in the radiology suite",
+          "harmful": true,
+          "why": "This is the best way to find an ectopic pregnancy in a stable patient. She is unstable and should not leave the resuscitation room for a formal study."
+        },
+        {
+          "text": "Upright X-rays of the chest and abdomen",
+          "why": "These look for free air from a perforated bowel. They do not show blood or a pregnancy, and she cannot safely sit or stand up for them."
+        }
+      ],
+      "keyPoint": "Unstable patient with a positive pregnancy test: do a bedside ultrasound in the resuscitation room. Free fluid in the abdomen with an empty uterus means a ruptured ectopic pregnancy until proven otherwise.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "+15 min",
+        "text": [
+          "The ultrasound shows a large amount of free fluid and no pregnancy in the uterus. Dr. Raman calls the gynecologic surgeon and the operating room for a ruptured ectopic pregnancy.",
+          "The first blood results, from the sample drawn on arrival before most of the fluid went in, come up on the screen. A nurse says, \"Her hemoglobin is almost normal. Could it be something other than bleeding?\""
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "Free fluid between the liver and right kidney, around the spleen and filling the pelvis. No fluid around the heart. The uterus contains an IUD but no gestational sac."
+          }
+        ],
+        "labs": [
+          { "title": "Complete blood count", "values": { "wbc": 12.6, "hgb": 11.6, "hct": 35, "plt": 246 } },
+          { "title": "Bedside blood test", "values": { "lactate": 4.4 } }
+        ],
+        "findings": ["pallor", "diaphoresis", "iv-bag"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q3-hemoglobin",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "hypovolemic-shock",
+      "ask": "Which of the following best explains her hemoglobin of 11.6 g/dL?",
+      "options": [
+        {
+          "text": "Red cells and plasma were lost together, so the concentration has barely changed",
+          "correct": true,
+          "why": "Hemoglobin is a concentration, not a volume. In acute bleeding whole blood is lost, so the blood that remains has almost the same hemoglobin. The value falls over the next hours as fluid moves in from the tissues and the kidneys hold on to salt and water, or sooner when IV fluid is given. Her pulse, blood pressure and lactate show the true loss."
+        },
+        {
+          "text": "Her bone marrow has already replaced most of the red cells that she has lost",
+          "why": "The marrow needs days. Reticulocytes begin to rise after about 3 days and peak at about 7-10 days."
+        },
+        {
+          "text": "Most of the blood in her abdomen has been absorbed back into the circulation",
+          "why": "Blood in the peritoneal cavity is absorbed slowly, over days. The ultrasound shows that a large amount is still there."
+        },
+        {
+          "text": "Her spleen has released enough stored red cells to make up for the bleeding",
+          "why": "The human spleen stores only a small volume of red cells, so squeezing it adds little. This matters in animals such as dogs and horses."
+        },
+        {
+          "text": "Her kidneys have removed enough water to keep the remaining red cells concentrated",
+          "why": "The kidneys do the opposite in bleeding: they hold on to salt and water. This dilutes the remaining red cells over the next hours, so the hemoglobin falls."
+        }
+      ],
+      "keyPoint": "Early in acute bleeding the hemoglobin can be nearly normal, because red cells and plasma are lost together. Judge the loss by pulse, blood pressure, perfusion and lactate.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "+20 min",
+        "text": [
+          "The first liter of lactated Ringer's is in, but her blood pressure has fallen further. She is getting drowsy but answers when you say her name.",
+          "The operating room will be ready in 15 minutes. The blood bank needs about 45 minutes to have crossmatched red cells ready. Her blood type is not known yet."
+        ],
+        "exam": {
+          "general": "Drowsy, opens her eyes to voice. Very pale.",
+          "cardio": "Tachycardic, regular. Pulse barely felt at the wrist. Capillary refill 5 seconds.",
+          "abdomen": "More distended, tender throughout, with guarding."
+        },
+        "vitals": { "temp": 36.2, "hr": 138, "bp": "76/42", "rr": 26, "spo2": 97 },
+        "labs": [
+          { "title": "Repeat bedside blood test", "values": { "hgb": 9.1, "hct": 27, "lactate": 5.3 } }
+        ],
+        "findings": ["pallor", "diaphoresis", "drowsy", "iv-bag"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-blood",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "hypovolemic-shock",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Wait for crossmatched red cells, then operate",
+          "harmful": true,
+          "why": "She may not survive 45 more minutes of bleeding. The risk of a serious reaction to uncrossmatched O red cells is very small next to the risk of waiting."
+        },
+        {
+          "text": "Give 2 more liters of lactated Ringer's, then operate",
+          "harmful": true,
+          "why": "More clear fluid carries no oxygen, dilutes her clotting factors and cools her. After a poor response to the first liter, the right fluid is blood."
+        },
+        {
+          "text": "Start norepinephrine to normalize her pressure, then operate",
+          "harmful": true,
+          "why": "Her vessels are already tightly constricted; the tank is empty. A vasopressor raises the number without restoring blood flow. A normal pressure is not needed before surgery, because surgery is what stops the bleeding."
+        },
+        {
+          "text": "Give tranexamic acid and repeat her hemoglobin in 1 hour",
+          "harmful": true,
+          "why": "Tranexamic acid cannot close a torn tube. Waiting an hour in shock delays the operation she needs."
+        },
+        {
+          "text": "Give O, Rh(D)-negative red cells now, then operate",
+          "correct": true,
+          "why": "She is in severe hemorrhagic shock and did not respond to 1 L of fluid, so she needs blood at once and surgery as soon as the room is ready. O red cells can be given before the type is known. Rh(D)-negative cells are chosen for women who may become pregnant, because anti-D antibodies could harm a future pregnancy. When bleeding is severe, plasma and platelets are given early along with the red cells."
+        }
+      ],
+      "keyPoint": "Severe hemorrhagic shock: give blood early and limit clear fluids. If the type is unknown, use uncrossmatched O red cells (Rh(D)-negative for women who may become pregnant), and control the bleeding without waiting.",
+      "reveal": {
+        "time": "12 minutes later",
+        "at": "+32 min",
+        "text": [
+          "Two units of red cells and one of plasma have gone in through a blood warmer. She is awake again. Her blood type has come back as A, Rh(D) positive, so she will not need Rh(D) immune globulin.",
+          "The gynecologic surgeon takes a quick look with the bedside ultrasound: there is a mass beside the right ovary, and the left side looks normal. While she explains the operation, Ms. Donnelly says, \"I'd like to have children one day.\"",
+          "The surgeon asks you what the plan should be if the right tube is torn and the left tube looks healthy."
+        ],
+        "exam": {
+          "general": "Awake and oriented. Still pale.",
+          "cardio": "Tachycardic, regular. Radial pulses easier to feel. Capillary refill 3 seconds.",
+          "abdomen": "Distended and tender, with guarding."
+        },
+        "vitals": { "temp": 36.3, "hr": 114, "bp": "98/60", "rr": 20, "spo2": 98 },
+        "labs": [
+          { "title": "Blood bank", "values": { "abo-rh": "A, Rh(D) positive" } },
+          { "title": "Laboratory results", "values": { "hcg-serum": 5400, "inr": 1.1 } }
+        ],
+        "findings": ["pallor", "iv-bag"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-operation",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "ectopic-pregnancy",
+      "ask": "Which of the following is the most appropriate operation?",
+      "options": [
+        {
+          "text": "Removal of both fallopian tubes",
+          "harmful": true,
+          "why": "This would prevent another tubal pregnancy but would also end her chance of conceiving without in vitro fertilization. A healthy left tube should stay, because she wants children."
+        },
+        {
+          "text": "Opening the right tube to remove the pregnancy",
+          "why": "Salpingostomy keeps the tube and is considered when the other tube is damaged or absent and the patient wants children. A torn, bleeding tube is a poor candidate: it can keep bleeding, and pregnancy tissue may be left behind, so hCG has to be followed to zero."
+        },
+        {
+          "text": "Removal of the right fallopian tube",
+          "correct": true,
+          "why": "Salpingectomy stops the bleeding for good and removes all of the pregnancy tissue. With a healthy tube on the other side, trials found no significant difference in later natural pregnancy between removing the tube and opening it. Laparoscopy is used if the team can work quickly and safely; if not, open surgery."
+        },
+        {
+          "text": "Removal of the uterus and the right fallopian tube",
+          "harmful": true,
+          "why": "The bleeding comes from the tube, not the uterus. A hysterectomy would take away her fertility for no benefit. It is rarely needed, for example when a pregnancy in the uterine corner ruptures and bleeding cannot be stopped."
+        },
+        {
+          "text": "Washout of the abdomen, then methotrexate",
+          "harmful": true,
+          "why": "A washout leaves the torn tube bleeding. Methotrexate works over days and is contraindicated after rupture; it is for stable patients with an unruptured ectopic pregnancy."
+        }
+      ],
+      "keyPoint": "Ruptured tubal pregnancy with a healthy tube on the other side: salpingectomy. Consider salpingostomy only if the other tube is damaged or absent and the patient wants to conceive.",
+      "reveal": {
+        "time": "The next morning",
+        "at": "Day 2",
+        "setting": "ward",
+        "text": [
+          "Laparoscopy found a torn right tube and about 1.6 L of blood in the abdomen. The right tube was removed. The left tube and both ovaries looked healthy. With her consent, the IUD was taken out during the operation. She received 4 units of red cells in all.",
+          "She is awake, sipping water and has little pain. The surgeon tells her that she can still become pregnant, that the chance of another ectopic pregnancy is about 1 in 10, and that she should have an ultrasound early in any future pregnancy. Her brother is on his way to see her."
+        ],
+        "exam": {
+          "general": "Comfortable. Color much better.",
+          "cardio": "Regular rate and rhythm. Capillary refill 2 seconds.",
+          "abdomen": "Soft. Small, dry dressings. Mild tenderness near the incisions."
+        },
+        "vitals": { "temp": 36.9, "hr": 84, "bp": "112/70", "rr": 14, "spo2": 99 },
+        "labs": [
+          { "title": "Morning blood tests", "values": { "wbc": 10.4, "hgb": 9.8, "hct": 29, "plt": 188, "lactate": 1.2 } }
+        ],
+        "findings": ["iv-line", "abdominal-dressing"],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "Dr. Raman, the ED attending, asks you to go back over Ms. Donnelly's case: the faint in the gift shop, the vital signs that did not recover, the ultrasound and the plan for surgery.",
+    "questions": [
+      {
+        "id": "p1-iud-risk",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "intrauterine-device",
+        "lead": "Good summary. She asked me whether her IUD caused this.",
+        "ask": "Which of the following is the most accurate statement about intrauterine devices and ectopic pregnancy?",
+        "options": [
+          {
+            "text": "An IUD makes ectopic pregnancy more common than it is with no contraception",
+            "why": "Users of an IUD have fewer ectopic pregnancies than people who use no contraception, because they have very few pregnancies of any kind."
+          },
+          {
+            "text": "An IUD lowers the overall risk, but a pregnancy that occurs is more often ectopic",
+            "correct": true,
+            "why": "An IUD prevents almost all pregnancies, so the total number of ectopic pregnancies falls. It protects the uterus better than the tube, so when it fails, a much larger share of pregnancies are ectopic: up to about half with a levonorgestrel IUD. A positive test with an IUD in place calls for a prompt ultrasound."
+          },
+          {
+            "text": "An IUD has no effect on where a pregnancy implants if the contraceptive fails",
+            "why": "About 2% of all pregnancies are ectopic. With an IUD in place, the share is many times higher."
+          },
+          {
+            "text": "An IUD protects against ectopic pregnancy only in the first year after placement",
+            "why": "Protection lasts for as long as the device works. Hers was placed 3 years ago and is approved for 8 years."
+          },
+          {
+            "text": "An IUD can never be used again by a patient who has had an ectopic pregnancy",
+            "why": "A past ectopic pregnancy is not a reason to avoid an IUD. US contraception guidance lists no restriction, and preventing pregnancy also prevents ectopic pregnancy."
+          }
+        ],
+        "keyPoint": "An IUD lowers the overall risk of ectopic pregnancy, but if pregnancy occurs with an IUD in place, assume that it may be ectopic and do an ultrasound."
+      },
+      {
+        "id": "p2-hcg",
+        "kind": "mechanism",
+        "level": "step1",
+        "topicId": "menstrual-cycle-physiology",
+        "lead": "Now some physiology. Her hCG was 5,400.",
+        "ask": "Which of the following best explains how hCG maintains the uterine lining in early pregnancy?",
+        "options": [
+          {
+            "text": "It stimulates FSH receptors on granulosa cells to make estradiol",
+            "why": "FSH drives granulosa cells and follicle growth before ovulation. hCG acts mainly on the LH receptor, and progesterone is the hormone that maintains the lining."
+          },
+          {
+            "text": "It stimulates the pituitary gland to release more LH",
+            "why": "Pituitary LH and FSH fall in pregnancy, because high progesterone and estrogen hold them down. hCG takes over the job of LH rather than raising it."
+          },
+          {
+            "text": "It binds directly to progesterone receptors in the endometrium",
+            "why": "hCG is a glycoprotein that acts on a receptor at the cell surface. Progesterone receptors are inside the cell and bind steroids."
+          },
+          {
+            "text": "It stimulates LH receptors on the corpus luteum to make progesterone",
+            "correct": true,
+            "why": "hCG from the syncytiotrophoblast resembles LH and binds the same Gs-coupled receptor. The corpus luteum then keeps making progesterone until the placenta takes over at about 7-10 weeks. In an ectopic pregnancy hCG is still made, which explains the positive test and why periods can stop."
+          },
+          {
+            "text": "It is converted to progesterone by the syncytiotrophoblast",
+            "why": "Progesterone is a steroid made from cholesterol. hCG is a protein hormone and cannot be converted to it."
+          }
+        ],
+        "keyPoint": "hCG acts on LH receptors to keep the corpus luteum making progesterone until the placenta takes over. Its alpha subunit is shared with LH, FSH and TSH; the beta subunit is specific, so tests measure beta-hCG."
+      }
+    ]
+  }
+}

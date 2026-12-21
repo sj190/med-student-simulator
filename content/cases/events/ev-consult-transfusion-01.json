@@ -1,0 +1,353 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-consult-transfusion-01",
+  "status": "draft",
+  "title": "Acute hemolytic transfusion reaction from a patient identification error",
+  "rotation": "events",
+  "guideline": "AABB red blood cell transfusion guideline (2023); CDC NHSN hemovigilance definitions of transfusion reactions",
+  "topics": [
+    { "topicId": "transfusion-reactions", "name": "Acute hemolytic transfusion reaction: stop the blood, recheck identity, test for hemolysis, IV saline", "level": "step2" },
+    { "topicId": "transfusion-reactions", "name": "Mechanisms of the transfusion reactions", "level": "step1" },
+    { "topicId": "transfusion-reactions", "name": "TACO vs TRALI", "level": "step2" },
+    { "topicId": "selective-iga-deficiency", "name": "Anaphylactic transfusion reaction in IgA deficiency; washed red cells", "level": "step2" },
+    { "topicId": "autoimmune-hemolytic-anemia", "name": "Delayed hemolytic transfusion reaction vs warm autoimmune hemolytic anemia", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Mrs. Bernice Tolliver",
+    "age": 66,
+    "sex": "F",
+    "weightKg": 60,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": { "style": "short", "color": "#9a9a9a" }
+    },
+    "greeting": "I was fine until they started that blood. Now I'm shaking and my back hurts.",
+    "afterEncounter": "They told me exactly what happened with that blood. I appreciate that."
+  },
+  "opening": {
+    "time": "15 minutes into a transfusion",
+    "at": "Minute 15",
+    "text": [
+      "The Surgery student says: \"My patient on Surgery is a 66-year-old woman, one day after an open right hemicolectomy for colon cancer. Her hemoglobin was 6.8 this morning, so she was started on a unit of red cells 15 minutes ago. Before it started, her temperature was 36.9 and her blood pressure was 128/74.\"",
+      "\"Now she has shaking chills, pain in her lower back and burning at the IV site, and the urine in her catheter bag has turned dark red. The blood is still running. Someone said fevers are common with transfusions and we should just give acetaminophen. What would you do?\"",
+      "She has long-standing hypertension. She has never had a transfusion before."
+    ],
+    "exam": {
+      "general": "Anxious, shivering and sweating.",
+      "pulm": "Clear to auscultation on both sides. No wheezing.",
+      "abdomen": "Soft. Incision clean and dry with the expected mild tenderness.",
+      "gu": "Both flanks are tender. Dark red urine in the catheter bag.",
+      "skin": "No hives and no swelling. The IV site looks normal."
+    },
+    "vitals": { "temp": 38.9, "hr": 116, "bp": "96/56", "rr": 22, "spo2": 97, "weight": 60 },
+    "labs": [
+      { "title": "This morning, before the transfusion", "values": { "hgb": 6.8, "hct": 20, "wbc": 9.6, "plt": 238, "cr": 0.9, "tbili": 0.6 } }
+    ],
+    "findings": ["diaphoresis", "iv-line", "foley-catheter", "dark-urine", "abdominal-dressing"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-stop",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "transfusion-reactions",
+      "ask": "Which of the following is the most appropriate immediate step in management?",
+      "options": [
+        {
+          "text": "Slow the transfusion and give acetaminophen",
+          "harmful": true,
+          "why": "Fever during a transfusion is often a harmless febrile reaction, but that can only be decided after the blood is stopped and hemolysis is ruled out. She also has flank pain, dark urine and low blood pressure. The more incompatible blood she gets, the worse the outcome."
+        },
+        {
+          "text": "Give diphenhydramine and continue the transfusion",
+          "harmful": true,
+          "why": "Antihistamines are for a mild allergic reaction: hives alone, with no fever, breathing trouble or low blood pressure. She has no hives, and continuing this unit is dangerous."
+        },
+        {
+          "text": "Stop the transfusion and remove her IV catheter",
+          "why": "Stopping the blood is right, but she needs to keep her IV access. Change the tubing so that no more donor blood is flushed in."
+        },
+        {
+          "text": "Stop the transfusion and run saline through new tubing",
+          "correct": true,
+          "why": "Any fever or new symptom during a transfusion means stop the blood first and sort out the cause second. Fever, chills, flank pain, pain at the infusion site, dark urine and hypotension within minutes suggest an acute hemolytic reaction. New tubing keeps the vein open with 0.9% saline without giving her the blood left in the old line."
+        },
+        {
+          "text": "Send a direct Coombs test and stop the blood if positive",
+          "harmful": true,
+          "why": "The direct Coombs test is needed, but waiting for it means more incompatible red cells go in. The severity of the reaction depends on the volume transfused."
+        }
+      ],
+      "keyPoint": "Fever or any new symptom during a transfusion: stop the blood first, keep the IV open with normal saline through new tubing, then look for the cause.",
+      "reveal": {
+        "time": "5 minutes later",
+        "at": "Minute 20",
+        "text": [
+          "The Surgery student calls the nurse, and the blood is stopped after about 60 mL. Normal saline is running slowly through new tubing to keep the vein open. The unit and its tubing are kept to send back.",
+          "\"She's still shaking,\" the student says. \"Who do we call, and what do we send?\""
+        ],
+        "vitals": { "temp": 39.0, "hr": 120, "bp": "90/52" },
+        "findings": ["diaphoresis", "iv-bag", "foley-catheter", "dark-urine", "abdominal-dressing"]
+      }
+    },
+    {
+      "id": "q2-workup",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "transfusion-reactions",
+      "ask": "The blood bank has been notified. Which of the following is the most appropriate next step in evaluation?",
+      "options": [
+        {
+          "text": "Measure serum tryptase and an IgA level",
+          "why": "These help after an anaphylactic transfusion reaction, which brings hives, wheezing, swelling and shock, usually without fever. She has fever, flank pain and dark urine."
+        },
+        {
+          "text": "Recheck patient and unit identity and send a direct Coombs test",
+          "correct": true,
+          "why": "Most acute hemolytic reactions come from an identification error, so compare her wristband, the unit label and the paperwork at the bedside right away. Return the unit with fresh blood samples so the blood bank can repeat the ABO type and crossmatch and run a direct antiglobulin (Coombs) test. Add hemolysis labs (plasma color, LDH, haptoglobin, bilirubin), a urinalysis, creatinine and clotting tests."
+        },
+        {
+          "text": "Obtain a chest X-ray and a BNP level",
+          "why": "This is the workup for breathing trouble during a transfusion (circulatory overload or lung injury). Her lungs are clear and her oxygen saturation is normal."
+        },
+        {
+          "text": "Test the donor plasma for HLA and neutrophil antibodies",
+          "why": "These antibodies are looked for in transfusion-related acute lung injury (TRALI), which causes hypoxemia and lung infiltrates. The result takes days and does not fit her signs."
+        },
+        {
+          "text": "Culture the patient and the unit, then wait for the results",
+          "why": "Bacterial contamination also causes fever and shock, and cultures are reasonable to send as well. They take a day or more, and flank pain with dark urine points to hemolysis, which must be checked first."
+        }
+      ],
+      "keyPoint": "Workup of a suspected hemolytic reaction: bedside identity check, unit and new samples back to the blood bank, repeat ABO type and crossmatch, direct Coombs test, hemolysis labs and urinalysis.",
+      "reveal": {
+        "time": "40 minutes later",
+        "at": "Hour 1",
+        "text": [
+          "The Surgery student comes back: \"The first name and date of birth don't match. The unit was group A and was meant for another patient with the same last name. She is group O. The blood bank has put a hold on that patient's blood too, in case the two units were switched.\"",
+          "\"The serum in her new sample is pink. The unit and her blood are incompatible on the repeat crossmatch. Her antibody screen is negative, but that test does not look for anti-A or anti-B.\""
+        ],
+        "exam": {
+          "gu": "Both flanks are tender. Urine is dark red, only about 15 mL in the past hour."
+        },
+        "vitals": { "temp": 38.8, "hr": 118, "bp": "88/50" },
+        "labs": [
+          { "title": "Blood bank", "values": { "abo-rh": "O, Rh(D) positive", "ab-screen": "Negative", "dat": "Positive (complement, weak IgG)" } },
+          { "title": "Hemolysis labs", "values": { "ldh": 640, "haptoglobin": 8, "tbili": 2.6, "dbili": 0.4 } },
+          { "title": "CBC, creatinine and coagulation", "values": { "hgb": 6.6, "plt": 226, "cr": 1.0, "k": 4.7, "inr": 1.1, "ptt": 31, "fibrinogen": 340 } },
+          { "title": "Urinalysis", "values": { "ua-color": "Dark red, clear", "ua-blood": "Large (3+)", "ua-rbc": "0-2 per high-power field" } }
+        ]
+      }
+    },
+    {
+      "id": "q3-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "transfusion-reactions",
+      "ask": "Which of the following best explains this patient's reaction?",
+      "options": [
+        {
+          "text": "Recipient antibodies bind donor red cells and activate complement",
+          "correct": true,
+          "why": "A group O patient already has anti-A and anti-B antibodies, without ever being transfused. They are mostly IgM and activate complement strongly, so group A cells burst inside the vessels within minutes. This is a type II hypersensitivity reaction. Free hemoglobin explains the pink serum, the low haptoglobin and urine that is positive for blood with almost no red cells."
+        },
+        {
+          "text": "Cytokines released by donor white cells act on the recipient",
+          "why": "This is the febrile nonhemolytic reaction, the most common one: fever and chills with a negative direct Coombs test and no hemolysis. Leukoreduced blood makes it less likely."
+        },
+        {
+          "text": "Donor antibodies activate neutrophils in the recipient's lungs",
+          "why": "This is TRALI: hypoxemia and new bilateral lung infiltrates within 6 hours of a transfusion. Her lungs are clear."
+        },
+        {
+          "text": "Recipient anti-IgA antibodies trigger mast cell release",
+          "why": "This is the anaphylactic reaction seen in some patients with IgA deficiency: hives, wheezing and shock within minutes. It does not cause hemolysis."
+        },
+        {
+          "text": "Recipient memory cells make IgG against a minor red cell antigen",
+          "why": "This is the delayed hemolytic reaction. It needs an earlier exposure (transfusion or pregnancy) and appears days later, usually with milder hemolysis outside the vessels."
+        }
+      ],
+      "keyPoint": "Acute hemolytic reaction = preformed recipient anti-A or anti-B plus complement (type II hypersensitivity) causing hemolysis inside the vessels: positive direct Coombs, low haptoglobin, hemoglobin in the urine.",
+      "reveal": {
+        "text": [
+          "The Surgery student writes this down. \"So it is an acute hemolytic reaction. Her pressure is still 88/50 and she is hardly making urine. The blood bank is getting new units ready. What do we do in the meantime?\""
+        ]
+      }
+    },
+    {
+      "id": "q4-support",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "transfusion-reactions",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intravenous furosemide",
+          "harmful": true,
+          "why": "She is hypotensive. A diuretic now would lower her blood pressure and the blood flow to her kidneys even more. Restore the circulation first."
+        },
+        {
+          "text": "Intramuscular epinephrine",
+          "why": "First-line treatment for anaphylaxis. She has no hives, swelling or wheezing, and hemolysis explains her low pressure. If fluids are not enough, a vasopressor infusion such as norepinephrine is used."
+        },
+        {
+          "text": "Rapid intravenous 0.9% saline",
+          "correct": true,
+          "why": "Treatment is supportive. Saline raises her blood pressure and keeps urine flowing, which protects the kidneys from free hemoglobin and poor blood flow. Aim for a urine output of at least 0.5-1 mL/kg per hour, and watch for the two main dangers: acute kidney injury and disseminated intravascular coagulation. High potassium from burst cells is a third."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone",
+          "why": "Steroids treat warm autoimmune hemolytic anemia. They do not stop preformed anti-A antibodies and are not standard care here."
+        },
+        {
+          "text": "Urgent hemodialysis",
+          "why": "Dialysis is for kidney failure with high potassium, severe acidosis or fluid overload that does not respond to treatment. Her potassium is 4.7 and her creatinine is 1.0. The goal now is to prevent kidney injury."
+        }
+      ],
+      "keyPoint": "Acute hemolytic reaction: aggressive isotonic saline to support blood pressure and urine output, vasopressors if needed, and close watch for kidney injury, DIC and high potassium.",
+      "reveal": {
+        "time": "The next evening",
+        "at": "Day 2",
+        "text": [
+          "The Surgery student finds you the next evening: \"The saline worked. Her pressure came up, the urine cleared, and she never developed DIC. She is about 5 liters positive. Her hemoglobin was 6.3, so she got two correctly matched group O units today, checked by two people at the bedside.\"",
+          "\"But near the end of the second unit she got short of breath. We stopped the blood right away. No fever, no back pain, and the urine is still yellow. Is it happening again?\""
+        ],
+        "exam": {
+          "general": "Sitting forward, short of breath, speaking in short sentences.",
+          "cardio": "Tachycardic with an S3. Neck veins distended.",
+          "pulm": "Crackles in the lower two thirds of both lungs. No wheezing.",
+          "gu": "No flank tenderness. Clear yellow urine.",
+          "extremities": "Mild swelling of both ankles."
+        },
+        "vitals": { "temp": 37.0, "hr": 110, "bp": "174/96", "rr": 30, "spo2": 86 },
+        "labs": [
+          { "title": "New results", "values": { "hgb": 8.2, "plt": 205, "cr": 1.1, "tbili": 1.1, "inr": 1.1, "bnp": 1180 } }
+        ],
+        "tests": [
+          { "id": "cxr", "result": "Enlarged heart shadow. Bilateral pulmonary edema with prominent upper-lobe vessels and small effusions on both sides." }
+        ],
+        "findings": ["tachypnea", "jvd", "leg-edema", "iv-line", "foley-catheter", "abdominal-dressing"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q5-taco",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "transfusion-reactions",
+      "ask": "The transfusion has been stopped and the blood bank notified. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "text": "Intramuscular epinephrine and a saline bolus",
+          "harmful": true,
+          "why": "This treats anaphylaxis. She has no hives, wheezing, swelling or low blood pressure. More fluid would worsen her pulmonary edema."
+        },
+        {
+          "text": "Intravenous methylprednisolone and diphenhydramine",
+          "why": "Neither removes fluid. She has no allergic signs, and steroids do not help circulatory overload."
+        },
+        {
+          "text": "Blood cultures and broad-spectrum antibiotics",
+          "why": "A contaminated unit or sepsis usually brings high fever and low blood pressure. Her temperature is 37.0 and her pressure is high."
+        },
+        {
+          "text": "Intubation and avoidance of diuretics",
+          "why": "Avoiding diuretics fits TRALI, where the capillaries leak and the patient is often febrile and hypotensive with no sign of overload. She has high blood pressure, distended neck veins, an S3 and a high BNP. Intubation is not the first step while oxygen and diuretics can still work."
+        },
+        {
+          "text": "Upright position, oxygen and intravenous furosemide",
+          "correct": true,
+          "why": "This is transfusion-associated circulatory overload (TACO): pulmonary edema with high blood pressure, distended neck veins, an S3, a large heart and a high BNP after a lot of volume. Her age, hypertension and 5-liter positive balance raised the risk. Treat it like other fluid overload; add noninvasive ventilation if oxygen is not enough. Any later unit should run slowly, one at a time."
+        }
+      ],
+      "keyPoint": "Pulmonary edema after blood: high blood pressure, distended neck veins and high BNP = TACO (diuretics). Fever, low blood pressure and no overload = TRALI (supportive care, no diuretics).",
+      "reveal": {
+        "time": "4 hours later",
+        "at": "Day 2, night",
+        "text": [
+          "The Surgery student stops by once more: \"She put out 2 liters after the furosemide and is breathing comfortably. Her hemoglobin is 8.3, so she does not need more blood.\"",
+          "\"The attending sat down with her, told her she had been given the wrong unit, explained what it did and apologized. The error was reported so the bedside check can be fixed. Thank you for telling us to stop that blood.\""
+        ],
+        "exam": {
+          "general": "Resting comfortably, speaking in full sentences.",
+          "cardio": "Regular rhythm, no S3. Neck veins no longer distended.",
+          "pulm": "A few crackles at both bases."
+        },
+        "vitals": { "temp": 36.9, "hr": 84, "bp": "138/80", "rr": 18, "spo2": 96, "o2": "2 L nasal cannula" },
+        "findings": ["nasal-cannula", "iv-line", "foley-catheter", "abdominal-dressing"],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You go over Mrs. Tolliver's case with the Surgery resident: the wrong unit, the acute hemolytic reaction, the saline that protected her kidneys, and the circulatory overload the next day.",
+    "questions": [
+      {
+        "id": "p1-iga",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "selective-iga-deficiency",
+        "lead": "Good. Here is a different transfusion reaction.",
+        "ask": "A 27-year-old man with repeated sinus infections and a past Giardia infection is given red cells after a motorcycle crash. Within 5 minutes he has hives, wheezing and a blood pressure of 76/40 mm Hg, with no fever. He recovers with epinephrine. His serum IgA is undetectable, and anti-IgA antibodies are found. If he needs red cells again, which of the following products is most appropriate?",
+        "options": [
+          {
+            "text": "Leukoreduced red cells",
+            "why": "Removing white cells lowers the risk of febrile nonhemolytic reactions, HLA antibodies and CMV spread. The plasma, with its IgA, is still there."
+          },
+          {
+            "text": "Irradiated red cells",
+            "why": "Irradiation stops donor lymphocytes from dividing and prevents transfusion-associated graft-versus-host disease in immunocompromised patients. It does not remove IgA."
+          },
+          {
+            "text": "Washed red cells",
+            "correct": true,
+            "why": "His anti-IgA antibodies reacted to IgA in the donor plasma. Washing removes nearly all of the plasma. Blood from an IgA-deficient donor is the other choice. Epinephrine should be ready at the bedside."
+          },
+          {
+            "text": "Warmed red cells",
+            "why": "Warming prevents hypothermia in massive transfusion and helps in cold agglutinin disease. IgA is not removed by warming."
+          },
+          {
+            "text": "CMV-seronegative red cells",
+            "why": "This protects patients at risk of severe CMV infection, such as transplant recipients. It has no effect on an IgA reaction."
+          }
+        ],
+        "keyPoint": "IgA deficiency with anti-IgA: anaphylaxis to blood products. Treat with epinephrine; next time use washed products or an IgA-deficient donor."
+      },
+      {
+        "id": "p2-delayed",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "autoimmune-hemolytic-anemia",
+        "lead": "One more. This patient's reaction is slower.",
+        "ask": "A 45-year-old woman with two children feels tired and looks yellow 8 days after receiving 3 units of red cells for a pelvic fracture. Temperature is 38.0°C. Hemoglobin has fallen from 10.2 to 7.7 g/dL with no bleeding. Indirect bilirubin and LDH are high, and the smear shows spherocytes. The direct Coombs test is positive. Her antibody screen, negative before the transfusion, now shows antibody only against the Kidd antigen Jk(a). Which of the following is the most likely diagnosis?",
+        "options": [
+          {
+            "text": "Warm autoimmune hemolytic anemia",
+            "why": "This also gives spherocytes and a positive direct Coombs test, but the autoantibody usually reacts with all red cells tested, the patient's own included. Hers reacts with a single foreign antigen and appeared after a transfusion."
+          },
+          {
+            "text": "Delayed hemolytic transfusion reaction",
+            "correct": true,
+            "why": "An earlier pregnancy probably sensitized her to Jk(a). The antibody then faded below the level a screen can detect. Re-exposure woke memory cells, and IgG now coats the donor cells, which the spleen removes. Care is mostly supportive, and future units must lack Jk(a)."
+          },
+          {
+            "text": "Acute hemolytic transfusion reaction",
+            "why": "ABO-incompatible blood causes a reaction during the transfusion or within 24 hours, not a week later, and the antibody would be anti-A or anti-B."
+          },
+          {
+            "text": "Febrile nonhemolytic transfusion reaction",
+            "why": "This causes fever within about 4 hours of a transfusion and no hemolysis, so the direct Coombs test and bilirubin would not change."
+          },
+          {
+            "text": "Glucose-6-phosphate dehydrogenase deficiency",
+            "why": "Oxidant stress causes hemolysis with bite cells and Heinz bodies, and the direct Coombs test is negative. It would not create a new red cell antibody."
+          }
+        ],
+        "keyPoint": "Falling hemoglobin, jaundice and a newly positive Coombs test days to weeks after a transfusion: delayed hemolytic reaction from memory IgG against a minor antigen (Kidd, Rh, Kell, Duffy)."
+      }
+    ]
+  }
+}

@@ -317,6 +317,8 @@ prop(5, 17, 'printer');
 prop(21, 17, 'shelf-lower'); prop(22, 17, 'shelf-lower');
 
 // ---- Light, spawns, labels -------------------------------------------------------------------
+f.eventSpot('elevator-door', 4, 3); // someone who comes looking for the player (content/events/)
+
 f.autoShade();
 f.lights(4, 3, f.W - 2, 7);
 f.lights(15, 3, f.W - 2, 6);

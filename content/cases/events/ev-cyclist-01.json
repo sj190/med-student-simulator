@@ -1,0 +1,488 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "ev-cyclist-01",
+  "status": "draft",
+  "title": "Cervical spinal cord injury with neurogenic shock after a bicycle crash",
+  "rotation": "events",
+  "guideline": "AO Spine/Praxis guidelines on acute spinal cord injury (2024); ATLS; ACS-COT/ACEP/NAEMSP statement on spinal motion restriction (2018)",
+  "topics": [
+    {
+      "topicId": "traumatic-spinal-cord-injury",
+      "name": "Possible spine injury at the scene: spinal motion restriction, do not sit the patient up",
+      "level": "step2"
+    },
+    {
+      "topicId": "hemorrhagic-shock",
+      "name": "Low blood pressure after trauma is bleeding until proven otherwise: FAST, chest and pelvic x-rays",
+      "level": "step2"
+    },
+    {
+      "topicId": "neurogenic-shock",
+      "name": "Loss of sympathetic outflow: low pressure, slow pulse, warm skin; not the same as spinal shock",
+      "level": "step1"
+    },
+    {
+      "topicId": "neurogenic-shock",
+      "name": "Limited fluids, then norepinephrine to a mean arterial pressure target",
+      "level": "step2"
+    },
+    {
+      "topicId": "traumatic-spinal-cord-injury",
+      "name": "Early surgical decompression within 24 hours; steroids do not replace surgery",
+      "level": "step2"
+    },
+    {
+      "topicId": "autonomic-nervous-system",
+      "name": "Autonomic dysreflexia: sit the patient up and remove the trigger",
+      "level": "step2"
+    },
+    {
+      "topicId": "cervical-spine-injury",
+      "name": "NEXUS criteria: when the neck can be cleared without imaging",
+      "level": "step2"
+    }
+  ],
+  "patient": {
+    "name": "Ms. Naomi Keller",
+    "age": 29,
+    "sex": "F",
+    "weightKg": 64,
+    "appearance": {
+      "skin": "#8d5524",
+      "hair": {
+        "style": "braids",
+        "color": "#141414"
+      },
+      "shirt": "#e9c46a",
+      "pants": "#2a313d"
+    },
+    "greeting": "I landed on my head. My neck hurts, and I can't feel my legs.",
+    "afterEncounter": "Thank you for keeping me still and staying with me."
+  },
+  "opening": {
+    "time": "On the street outside the hospital",
+    "at": "Street",
+    "text": [
+      "You are walking to the hospital when the door of a parked car opens in front of a cyclist. The cyclist, a 29-year-old woman, is thrown over the handlebars and lands on the top of her head. Her helmet is cracked.",
+      "The driver has blocked the lane with his car and is on the phone with 911. The cyclist is awake and breathing, and nothing is bleeding heavily. She says she cannot move her legs. A bystander wants to take off her helmet and help her up."
+    ],
+    "exam": {
+      "general": "Awake, frightened, answers clearly.",
+      "extremities": "Bends her elbows. Does not move her fingers or legs."
+    },
+    "vitals": {
+      "hr": 54,
+      "rr": 22
+    },
+    "findings": [],
+    "mood": "unwell",
+    "setting": "street"
+  },
+  "questions": [
+    {
+      "id": "q1-keep-still",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "traumatic-spinal-cord-injury",
+      "ask": "Which of the following is the most appropriate next step while you wait for the ambulance?",
+      "options": [
+        {
+          "text": "Take off the helmet and help her sit up slowly",
+          "why": "Both actions bend the neck. If the spine is unstable, a small movement can injure the cord further. The helmet stays on unless it blocks the airway; two trained people then remove it while one holds the neck still.",
+          "harmful": true
+        },
+        {
+          "text": "Hold her head and neck still as she lies there",
+          "correct": true,
+          "why": "She has neck pain, cannot move her legs and landed on her head, so treat her as having a spinal cord injury. Tell her not to move, hold her head in line with her body with both hands, and keep watching her breathing. This limits further cord injury until the paramedics can protect her spine."
+        },
+        {
+          "text": "Ask her to turn her head to see if it hurts",
+          "why": "Testing neck movement is only for a patient with no neck pain, no neurologic problem and low risk. She has both warning signs, and turning could injure the cord.",
+          "harmful": true
+        },
+        {
+          "text": "Carry her to the sidewalk with the bystander",
+          "why": "The lane is blocked, so nothing here forces you to move her. Move an injured person before help arrives only for an immediate danger, such as fire or traffic.",
+          "harmful": true
+        },
+        {
+          "text": "Leave her alone until the paramedics take over",
+          "why": "Not moving her is right, but leaving her is not. She may turn her head, vomit or stop breathing well, because a neck injury can weaken the breathing muscles."
+        }
+      ],
+      "keyPoint": "Neck pain or weakness after a fall on the head: keep the person still, hold the head in line, leave the helmet on, and watch the breathing. Move them only for immediate danger.",
+      "reveal": {
+        "time": "25 minutes later",
+        "at": "ED arrival",
+        "text": [
+          "Two paramedics remove her helmet while keeping her neck in line, fit a collar, and slide her onto the stretcher in one movement. They measure a blood pressure of 82/46. She receives 500 mL of saline on the way and on arrival, and you go with her into the Emergency Department. Her pressure has not changed."
+        ],
+        "exam": {
+          "general": "Awake and oriented. Talks in short sentences.",
+          "cardio": "Slow, regular pulse. Neck veins flat. No murmur.",
+          "pulm": "Chest hardly moves; her belly rises with each breath. Weak cough. Breath sounds equal.",
+          "abdomen": "Soft. She cannot feel your hand on it.",
+          "neuro": "Elbow bending 5/5, wrist lifting 2/5, elbow straightening, fingers and legs 0/5. Legs limp, no reflexes. No pinprick feeling below the upper chest except faint feeling around the anus.",
+          "skin": "Warm, dry and flushed, including her feet. Capillary refill 1 second."
+        },
+        "vitals": {
+          "temp": 36.2,
+          "hr": 52,
+          "bp": "82/46",
+          "rr": 22,
+          "spo2": 96,
+          "o2": "2 L nasal cannula"
+        },
+        "findings": [
+          "cervical-collar",
+          "nasal-cannula",
+          "iv-bag",
+          "flushing"
+        ],
+        "mood": "unwell",
+        "setting": "ed"
+      }
+    },
+    {
+      "id": "q2-find-bleeding",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "hemorrhagic-shock",
+      "ask": "Her airway is open and she is breathing adequately. Which of the following is the most appropriate next step in evaluating her low blood pressure?",
+      "options": [
+        {
+          "text": "MRI of the cervical spine",
+          "why": "She will need an MRI to see the cord. It takes a long time in a place where she is hard to treat, so it is unsafe before bleeding has been ruled out."
+        },
+        {
+          "text": "CT angiography of the neck",
+          "why": "Arteries of the neck can be injured along with the cervical spine, and she should have this scan later. It does not look for the most dangerous cause of low pressure."
+        },
+        {
+          "text": "Echocardiogram and cardiac enzymes",
+          "why": "Cardiac injury is possible after a blow to the chest, but she landed on her head. The heart view of the FAST exam already checks for fluid around the heart."
+        },
+        {
+          "text": "FAST exam with chest and pelvic x-rays",
+          "correct": true,
+          "why": "Low blood pressure after trauma is bleeding until proven otherwise, even when a cord injury seems likely. She cannot feel her belly or pelvis, so a soft abdomen without pain does not rule it out, and a cord injury can keep the pulse slow despite blood loss. These bedside tests check the chest, abdomen and pelvis within minutes."
+        },
+        {
+          "text": "Hemoglobin now and again in 6 hours",
+          "why": "The first hemoglobin can be normal in severe bleeding because whole blood is lost. Waiting 6 hours for a trend is far too slow with a pressure of 82/46."
+        }
+      ],
+      "keyPoint": "Low blood pressure after trauma = bleeding until proven otherwise, even with a clear spinal cord injury. Check the chest, abdomen and pelvis first (FAST, chest and pelvic x-rays).",
+      "reveal": {
+        "time": "20 minutes later",
+        "at": "ED, 45 min",
+        "text": [
+          "No source of bleeding is found at the bedside. Her pressure is low but steady, so the team takes her for a quick CT scan and monitors her the whole time. The scan shows no bleeding in the head, chest, abdomen or pelvis."
+        ],
+        "vitals": {
+          "hr": 50,
+          "bp": "84/46"
+        },
+        "labs": [
+          {
+            "title": "Blood and urine tests",
+            "values": {
+              "hgb": 12.9,
+              "plt": 246,
+              "lactate": 1.8,
+              "hcg-urine": "Negative"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "us-fast",
+            "result": "No fluid in the abdomen, chest or pericardium."
+          },
+          {
+            "id": "cxr",
+            "result": "Lungs clear. No pneumothorax or hemothorax."
+          },
+          {
+            "id": "xr-hip",
+            "name": "Pelvic X-ray",
+            "result": "No fracture."
+          },
+          {
+            "id": "ct-spine",
+            "result": "Burst fracture of the C6 vertebral body. Bone fragments are pushed back into the spinal canal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "neurogenic-shock",
+      "ask": "Which of the following best explains her low blood pressure and slow pulse?",
+      "options": [
+        {
+          "text": "Loss of sympathetic signals to the heart and vessels",
+          "correct": true,
+          "why": "Sympathetic fibers run down the cervical cord and leave it from T1 to L2. An injury at C6 cuts off this signal. Vessels relax, so pressure falls and the skin is warm and dry. The heart loses its sympathetic drive at T1 to T4, and the vagus nerve, which does not pass through the cord, slows it unopposed. This is neurogenic shock."
+        },
+        {
+          "text": "Temporary loss of all reflexes below the injury",
+          "why": "This is spinal shock: limp muscles and absent reflexes below a new cord injury, lasting days to weeks. She has it too, but it names the loss of reflexes, not the fall in pressure and pulse."
+        },
+        {
+          "text": "Blood loss with a pulse kept slow by her fitness",
+          "why": "Even in a fit athlete, blood loss this severe causes cool, pale, clammy skin and usually a faster pulse. Her skin is warm and dry, and the FAST exam, x-rays and CT found no bleeding."
+        },
+        {
+          "text": "High pressure in the skull pressing on the brainstem",
+          "why": "High intracranial pressure slows the pulse but raises the blood pressure, with irregular breathing (Cushing triad). She is fully awake and her pressure is low."
+        },
+        {
+          "text": "Fluid around the heart limiting how it can fill",
+          "why": "Tamponade gives low pressure with a fast pulse and usually full neck veins. Her neck veins are flat and the ultrasound shows no pericardial fluid."
+        }
+      ],
+      "keyPoint": "Neurogenic shock (injury at T6 or above): low pressure + slow pulse + warm, dry skin from lost sympathetic tone. Spinal shock is different: lost reflexes and tone below the injury.",
+      "reveal": {
+        "time": "1 hour after the crash",
+        "at": "ED, hour 1",
+        "text": [
+          "She has now had 1.5 L of crystalloid in total. Her pressure is no better, and on ultrasound her inferior vena cava is full. A urinary catheter is placed. The team measures her vital capacity every few hours, because the nerves to the muscles between her ribs are cut off and she breathes mostly with her diaphragm."
+        ],
+        "vitals": {
+          "hr": 46,
+          "bp": "80/44",
+          "rr": 22,
+          "spo2": 96
+        },
+        "tests": [
+          {
+            "id": "foley",
+            "result": "350 mL of clear yellow urine."
+          },
+          {
+            "id": "fvc-nif",
+            "result": "Vital capacity 1.6 L (25 mL/kg): reduced, but enough for now."
+          }
+        ],
+        "findings": [
+          "cervical-collar",
+          "nasal-cannula",
+          "iv-bag",
+          "flushing",
+          "foley-catheter",
+          "ecg-leads"
+        ]
+      }
+    },
+    {
+      "id": "q4-pressor",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "neurogenic-shock",
+      "ask": "Which of the following is the most appropriate next step in management of her blood pressure?",
+      "options": [
+        {
+          "text": "Give another 2 L of normal saline quickly",
+          "why": "She is not short of volume: no bleeding was found, her vena cava is full, and 1.5 L made no difference. More fluid cannot restore vessel tone, and it can flood the lungs of a patient whose breathing is already weak.",
+          "harmful": true
+        },
+        {
+          "text": "Give atropine and leave the pressure alone",
+          "why": "Atropine can treat a very slow pulse, but it does nothing for relaxed vessels, which are the main reason her pressure is low. Low pressure starves the injured cord of blood."
+        },
+        {
+          "text": "Start an intravenous phenylephrine infusion",
+          "why": "Phenylephrine tightens vessels but has no effect on the heart. The rise in pressure can slow her pulse of 46 even more."
+        },
+        {
+          "text": "Start an intravenous dobutamine infusion",
+          "why": "Dobutamine strengthens the heartbeat but also relaxes vessels, so it can lower her pressure further."
+        },
+        {
+          "text": "Start an intravenous norepinephrine infusion",
+          "correct": true,
+          "why": "Norepinephrine replaces both missing signals: alpha-1 effects tighten the vessels, and beta-1 effects support the heart rate and strength. The goal is a mean arterial pressure of at least 75 to 80 mm Hg (many centers aim for 85 to 90) for the first 3 to 7 days, to keep blood flowing to the injured cord."
+        }
+      ],
+      "keyPoint": "Neurogenic shock that does not respond to a limited amount of fluid: norepinephrine, which restores vessel tone and supports the heart. Avoid pure alpha drugs when the pulse is slow. Aim for a mean arterial pressure of at least 75 to 80 mm Hg.",
+      "reveal": {
+        "time": "4 hours after the crash",
+        "at": "ED, hour 4",
+        "text": [
+          "On norepinephrine her mean arterial pressure stays near 87 mm Hg, and it is now safe to take her for an MRI. Her strength and feeling have not changed. The spine surgeon comes to see her in the Emergency Department."
+        ],
+        "vitals": {
+          "hr": 64,
+          "bp": "118/72",
+          "rr": 20,
+          "spo2": 97
+        },
+        "labs": [
+          {
+            "title": "Basic metabolic panel",
+            "values": {
+              "na": 139,
+              "k": 4,
+              "cl": 105,
+              "hco3": 23,
+              "bun": 12,
+              "cr": 0.7,
+              "glu": 126,
+              "ca": 9
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "mri-spine",
+            "result": "C6 burst fracture. Bone fragments press on the spinal cord, which is swollen at C5 to C6. The ligaments behind the spine are torn."
+          },
+          {
+            "id": "cta-head-neck",
+            "result": "Both vertebral and carotid arteries are intact."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-surgery",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "traumatic-spinal-cord-injury",
+      "ask": "Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "text": "Rigid collar for 12 weeks with repeat x-rays",
+          "why": "A collar can treat some stable fractures without nerve injury. Hers is unstable and is pressing on the cord.",
+          "harmful": true
+        },
+        {
+          "text": "Surgery after 7 to 10 days, once swelling settles",
+          "why": "Waiting used to be common. Studies show better recovery when the pressure is taken off early, and swelling in a canal that is still blocked adds to the damage."
+        },
+        {
+          "text": "Surgical decompression and fusion within 24 hours",
+          "correct": true,
+          "why": "Bone is still pressing on her cord and the spine is unstable. Removing the pressure and fixing the spine within 24 hours gives the best chance of recovery and lets her sit up and start rehabilitation sooner. The faint feeling around her anus means the injury is incomplete, so she has more to gain."
+        },
+        {
+          "text": "High-dose methylprednisolone in place of surgery",
+          "why": "A 24-hour course started within 8 hours has been offered as an option at some centers, but the benefit is small and doubtful, and it raises the risk of infection and stomach bleeding. It never replaces decompression. Older teaching gave steroids routinely; current US neurosurgery guidelines (2013) advise against them."
+        },
+        {
+          "text": "Skull traction in bed for the next 6 weeks",
+          "why": "Traction can realign some dislocations for a short time before surgery. It does not remove bone fragments from the canal, and weeks in bed cause clots, pneumonia and pressure injuries."
+        }
+      ],
+      "keyPoint": "Acute traumatic cord compression: decompress and stabilize as early as possible, within 24 hours, whatever the level or severity. Steroids are not a substitute.",
+      "reveal": {
+        "time": "3 weeks later",
+        "at": "Week 3",
+        "text": [
+          "She had surgery 9 hours after the crash. Norepinephrine was stopped on day 6. Heparin injections to prevent clots began the day after surgery, and the nurses turned her every 2 hours, so her skin is intact.",
+          "She can now lift her wrists against resistance, straighten her elbows a little and move the toes of her right foot. She moves to a spinal cord rehabilitation center tomorrow. The catheter will be replaced by intermittent catheterization."
+        ],
+        "exam": {
+          "general": "Sitting up in bed, talking in full sentences.",
+          "neuro": "Wrist lifting 4/5, elbow straightening 2/5, right toes 1/5. Feels light touch in both legs.",
+          "skin": "No pressure injury.",
+          "pulm": "Clear. Stronger cough."
+        },
+        "vitals": {
+          "temp": 36.8,
+          "hr": 66,
+          "bp": "108/64",
+          "rr": 16,
+          "spo2": 98,
+          "o2": "room air"
+        },
+        "tests": [
+          {
+            "id": "fvc-nif",
+            "result": "Vital capacity 2.4 L (38 mL/kg): improving."
+          }
+        ],
+        "findings": [
+          "foley-catheter"
+        ],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You hand Ms. Keller over to Dr. Raman: the fall on her head, the neck you kept still on the street, the search for bleeding, the neurogenic shock that needed norepinephrine, and the C6 fracture that was decompressed within 24 hours.",
+    "questions": [
+      {
+        "id": "p1-dysreflexia",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "autonomic-nervous-system",
+        "lead": "Her pressure was low at first. In the months ahead, a cord injury at this level can cause the opposite problem.",
+        "ask": "A 41-year-old man with a complete T4 spinal cord injury from 2 years ago develops a sudden pounding headache. His face and chest are flushed and sweating, and his legs are pale and cool. Blood pressure is 214/118 mm Hg and pulse is 48/min. His usual systolic pressure is 105 mm Hg. The tubing of his urinary catheter is bent, and his lower abdomen is full. Which of the following is the most appropriate first step in management?",
+        "options": [
+          {
+            "text": "Sit him upright and straighten the catheter tubing",
+            "correct": true,
+            "why": "This is autonomic dysreflexia, seen with injuries at T6 or above, usually after spinal shock has passed. A full bladder sets off a strong sympathetic reflex below the injury that the brain cannot switch off. Vessels there tighten, pressure soars, and the vagus nerve slows the heart. Sitting up lowers the pressure, and draining the bladder removes the cause. If it is not the bladder, check for constipation or a skin problem."
+          },
+          {
+            "text": "Lay him flat with both of his legs raised",
+            "why": "This sends more blood to the heart and raises an already dangerous pressure, which can cause a stroke or seizure.",
+            "harmful": true
+          },
+          {
+            "text": "Give intravenous labetalol before anything else",
+            "why": "A beta blocker can slow his pulse of 48 even more, and the trigger would still be there. If pressure stays high after the trigger is removed, use a fast, short-acting drug such as nitroglycerin ointment.",
+            "harmful": true
+          },
+          {
+            "text": "Order a CT scan of his head without contrast",
+            "why": "A scan is reasonable if the headache or a neurologic change remains once the pressure is down. Leaving to get it now delays a treatment that works in minutes."
+          },
+          {
+            "text": "Give oral clonidine and recheck him in one hour",
+            "why": "Clonidine acts slowly, and an hour at this pressure is dangerous. The cause can be fixed at the bedside now."
+          }
+        ],
+        "keyPoint": "Autonomic dysreflexia (injury at T6 or above): sudden severe hypertension, slow pulse, headache, flushing above the injury. Sit the patient up and remove the trigger, most often a full bladder."
+      },
+      {
+        "id": "p2-nexus",
+        "kind": "test",
+        "level": "step2",
+        "topicId": "cervical-spine-injury",
+        "lead": "She clearly needed imaging. Many patients who arrive in a collar do not.",
+        "ask": "A 33-year-old man comes in with a collar on after his car was hit from behind at low speed. He is alert and has not had alcohol or drugs. He has mild soreness in the muscles on the right side of his neck but no tenderness over the bones in the midline. Strength and sensation are normal, and he has no other injuries. Which of the following is the most appropriate next step for his neck?",
+        "options": [
+          {
+            "text": "CT scan of the cervical spine",
+            "why": "CT is the best first test when imaging is needed in an adult, but he meets none of the criteria that call for it."
+          },
+          {
+            "text": "Flexion and extension x-rays",
+            "why": "These films do not have a role in the first evaluation. Pain and muscle spasm limit the movement, and he does not need imaging."
+          },
+          {
+            "text": "MRI of the cervical spine",
+            "why": "MRI is for a neurologic deficit or a suspected cord or ligament injury. His neurologic exam is normal."
+          },
+          {
+            "text": "Collar removal without imaging",
+            "correct": true,
+            "why": "He passes all five NEXUS criteria: no midline tenderness, no intoxication, normal alertness, no focal neurologic deficit, and no painful injury elsewhere that could distract him. The chance of an important fracture is very low, so remove the collar and check that he can move his neck comfortably."
+          },
+          {
+            "text": "Collar for 2 weeks, then an exam",
+            "why": "A collar he does not need causes stiffness, pain and skin sores. Early gentle movement helps a neck strain heal."
+          }
+        ],
+        "keyPoint": "NEXUS: no imaging if there is no midline tenderness, intoxication, altered alertness, focal deficit or distracting injury. If any one is present in an adult, get a CT."
+      }
+    ]
+  }
+}

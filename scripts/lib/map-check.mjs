@@ -11,6 +11,7 @@
 // attending are not allowed there.
 // A STUDY map (kind = "study": the Study Space) is like a public map, but it needs an elevator and at
 // least one `station` object (a study computer that opens the study-session menu).
+// Public and study maps may have `event` spots (where random encounters happen; content/events/).
 // Every map may also have `person` spawns (people who work there), `look` objects (things to look at)
 // and `exit` objects (doorways to other maps). Everything must be reachable on foot from where you
 // arrive (the elevator, or the first player spawn on maps without one).
@@ -67,6 +68,12 @@ export function checkFloorMap(map) {
   const looks = objs.filter((o) => o.type === 'look');
   const exits = objs.filter((o) => o.type === 'exit');
   const stations = objs.filter((o) => o.type === 'station');
+  const eventSpots = objs.filter((o) => o.type === 'event');
+  if (ward && eventSpots.length) errors.push('random encounters only happen in public areas; a ward map has no event spots');
+  for (const o of eventSpots) {
+    if (!o.name) errors.push(`event spot at (${o.x},${o.y}) has no name`);
+    if (eventSpots.some((p) => p !== o && p.name === o.name)) errors.push(`two event spots are named "${o.name}"`);
+  }
   if (kind === 'study') {
     if (!elevatorSpawn || elevator.length !== 1) errors.push('a study map needs 1 elevator and a player spawn named "elevator"');
     if (!stations.length) errors.push('a study map needs at least one study station (f.station)');
@@ -126,6 +133,10 @@ export function checkFloorMap(map) {
     }
     for (const o of looks) if (!reachableNextTo(o)) errors.push(`can't walk up to "${o.props.lookId}" (${o.x},${o.y})`);
     for (const o of stations) if (!reachableNextTo(o)) errors.push(`can't walk up to study station "${o.props.stationId}" (${o.x},${o.y})`);
+    for (const o of eventSpots) {
+      const bad = tilesOf(o).filter(([x, y]) => !seen.has(`${x},${y}`));
+      if (bad.length) errors.push(`event spot "${o.name}": tile(s) ${bad.map((t) => `(${t})`).join(' ')} can't be walked on`);
+    }
     for (const o of exits) if (!tilesOf(o).some(([x, y]) => seen.has(`${x},${y}`))) errors.push(`can't walk onto the exit to "${o.props.to}" (${o.x},${o.y})`);
     for (const e of elevator) {
       if (!tilesOf(e).every(([x, y]) => blocked(x, y))) warnings.push('the elevator object should sit on the (solid) elevator door tiles');

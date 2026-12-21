@@ -1,0 +1,283 @@
+{
+  "$schema": "../../schema/case.schema.json",
+  "id": "em-apap-01",
+  "status": "draft",
+  "title": "Acetaminophen overdose with few early symptoms",
+  "rotation": "em",
+  "guideline": "Management of Acetaminophen Poisoning in the US and Canada: consensus statement (JAMA Network Open, 2023)",
+  "topics": [
+    { "topicId": "acetaminophen-toxicity", "name": "Acetaminophen overdose: timed level, treatment nomogram, acetylcysteine and when to stop it", "level": "step2" },
+    { "topicId": "glutathione", "name": "NAPQI, glutathione depletion and how acetylcysteine protects the liver", "level": "step1" },
+    { "topicId": "suicide-risk-assessment", "name": "Safety evaluation and disposition after a suicide attempt", "level": "step2" },
+    { "topicId": "drug-induced-liver-injury", "name": "Acute liver failure from acetaminophen: signs that call for a transplant center", "level": "step2" },
+    { "topicId": "nsaid-alcohol-interaction", "name": "Repeated high dosing with alcohol use: the nomogram does not apply", "level": "step2" },
+    { "topicId": "major-depressive-disorder", "name": "Starting an SSRI in a young adult: early monitoring", "level": "step2" }
+  ],
+  "patient": {
+    "name": "Ms. Chloe Winslow",
+    "age": 19,
+    "sex": "F",
+    "weightKg": 60,
+    "appearance": { "skin": "#f1c27d", "hair": { "style": "long", "color": "#a8461e" } },
+    "greeting": "Hi. My roommate made me come. I feel okay, really.",
+    "afterEncounter": "Thank you for talking to me like a person."
+  },
+  "opening": {
+    "time": "On arrival, 9:15 PM",
+    "at": "Arrival",
+    "text": [
+      "A 19-year-old college student is brought to the emergency department by her roommate. She says she took a large number of immediate-release acetaminophen tablets 2 hours ago, all at once, because she wanted to die. About an hour later she told her roommate, who drove her here. She has mild nausea and no other symptoms.",
+      "She has no medical problems and takes no regular medicines. She did not drink alcohol or take anything else tonight. A staff member stays with her at all times, and her belongings have been secured. She speaks softly but answers every question."
+    ],
+    "exam": {
+      "general": "Awake and tired. No distress.",
+      "heent": "No scleral icterus. Pupils 4 mm, equal and reactive.",
+      "cardio": "Regular rhythm, no murmur.",
+      "pulm": "Clear on both sides.",
+      "abdomen": "Soft, not tender. Liver edge not felt.",
+      "neuro": "Alert, fully oriented. No tremor, no clonus.",
+      "mental": "Quiet and tearful. Describes her mood as \"empty.\" Thinking is clear and organized."
+    },
+    "vitals": { "temp": 36.8, "hr": 92, "bp": "114/72", "rr": 14, "spo2": 99, "weight": 60 },
+    "labs": [{ "title": "Bedside", "values": { "poc-glu": 96 } }],
+    "findings": ["tearful", "iv-line", "emesis-basin"],
+    "mood": "unwell"
+  },
+  "questions": [
+    {
+      "id": "q1-level-timing",
+      "kind": "test",
+      "level": "step2",
+      "topicId": "acetaminophen-toxicity",
+      "ask": "She is awake and protecting her airway, so she is given activated charcoal, which she drinks without difficulty. When should the serum acetaminophen level that guides her treatment be drawn?",
+      "options": [
+        { "text": "Immediately, on arrival", "why": "At 2 hours the drug is still being absorbed, so the level may still rise. The treatment nomogram starts at 4 hours; an earlier number cannot be plotted and a low one could falsely reassure." },
+        { "text": "4 hours after the ingestion", "correct": true, "why": "By 4 hours absorption is essentially complete, and this is where the treatment nomogram begins. A level drawn at or soon after 4 hours leaves time to start the antidote within 8 hours of the ingestion, when it protects the liver almost completely." },
+        { "text": "12 hours after the ingestion", "why": "A 12-hour level can be plotted, but waiting for it wastes the window in which the antidote works best. If a level will not be back by 8 hours, treatment is started without it." },
+        { "text": "When right upper quadrant pain begins", "why": "Pain and tenderness appear at about 24-72 hours, when liver cells are already injured. The first day is often nearly symptom-free, so symptoms are a poor trigger for testing." },
+        { "text": "When the ALT level begins to rise", "why": "ALT rises only after liver cells have been damaged, usually 24 hours or more after the ingestion. The level is measured to treat before that happens." }
+      ],
+      "keyPoint": "Single acute acetaminophen ingestion: draw the level at 4 hours or as soon as possible after that. A level before 4 hours cannot be plotted on the nomogram.",
+      "reveal": {
+        "time": "2 hours later, 4 hours after the ingestion",
+        "at": "Hour 2",
+        "text": [
+          "Blood is drawn exactly 4 hours after the ingestion. Because people who overdose may have taken more than one drug, a salicylate level and an ECG are included.",
+          "Her nausea is gone. She asks whether she can go back to her dormitory to sleep."
+        ],
+        "vitals": { "hr": 84, "bp": "112/70" },
+        "labs": [
+          { "title": "Toxicology", "values": { "apap": "268 mcg/mL (4 hours after ingestion)", "asa": "Not detected", "etoh": "Not detected" } },
+          { "title": "Basic metabolic panel", "values": { "na": 139, "k": 3.8, "cl": 104, "hco3": 24, "bun": 11, "cr": 0.7, "glu": 94 }, "calc": ["ag"] },
+          { "title": "Liver tests and coagulation", "values": { "ast": 22, "alt": 19, "tbili": 0.6, "inr": 1.0 } },
+          { "title": "Urine", "values": { "hcg-urine": "Negative" } }
+        ],
+        "tests": [{ "id": "ecg", "result": "Normal sinus rhythm, rate 84. QRS 88 ms, QTc 420 ms. No ST or T-wave changes." }],
+        "findings": ["flat-affect", "iv-line"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q2-start-nac",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acetaminophen-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Repeat the acetaminophen level in 4 hours", "why": "One level at 4 hours or later is enough to decide after a single immediate-release ingestion at a known time. Hers is clearly above the line, so waiting for a second number only delays treatment." },
+        { "text": "Recheck ALT in the morning, then decide", "harmful": true, "why": "A normal ALT at 4 hours is expected and says nothing about the coming injury. By morning she would be past the 8-hour window in which treatment prevents nearly all liver damage." },
+        { "text": "Arrange emergency hemodialysis", "why": "Dialysis removes acetaminophen, but it is added only for extremely high levels (roughly 900 mcg/mL or more) with coma or acidosis. She is alert, has no acidosis, and is well within the time when the antidote works." },
+        { "text": "Start intravenous acetylcysteine", "correct": true, "why": "Her level of 268 mcg/mL at 4 hours is well above the treatment line of 150. Feeling well and having normal liver tests does not change this. Started within 8 hours of the ingestion, acetylcysteine prevents serious liver injury in nearly everyone; it is still given to people who come later." },
+        { "text": "Discharge her to her roommate's care", "harmful": true, "why": "She has a toxic level and has just made a suicide attempt. Leaving would put her at risk from both the poisoning and her suicidal thoughts." }
+      ],
+      "keyPoint": "Level on or above the treatment line (150 mcg/mL at 4 hours, halving every 4 hours): give acetylcysteine, even if the patient feels well and ALT is normal. Best within 8 hours, still useful later.",
+      "reveal": {
+        "text": [
+          "The first dose of intravenous acetylcysteine is started less than 5 hours after the ingestion. The team explains to her that the medicine protects her liver, that she will stay in the hospital, and that someone will keep her company through the night. She nods and asks how it works."
+        ],
+        "findings": ["flat-affect", "iv-bag"]
+      }
+    },
+    {
+      "id": "q3-nac-mechanism",
+      "kind": "mechanism",
+      "level": "step1",
+      "topicId": "glutathione",
+      "ask": "Which of the following best explains how acetylcysteine protects her liver?",
+      "options": [
+        { "text": "It restores glutathione, which binds the toxic metabolite", "correct": true, "why": "At normal doses acetaminophen is mostly joined to glucuronide and sulfate. In overdose these pathways are saturated, and more drug goes through cytochrome P450 (mainly CYP2E1) to NAPQI, a reactive metabolite. Glutathione neutralizes NAPQI until it runs out; then NAPQI attacks liver-cell proteins, first in the centrilobular zone. Acetylcysteine supplies cysteine, the building block needed to make more glutathione." },
+        { "text": "It blocks acetaminophen absorption from the intestine", "why": "This is how activated charcoal works, and only early, while the drug is still in the gut. Acetylcysteine acts inside the liver cell." },
+        { "text": "It inhibits the cytochrome P450 enzyme that makes NAPQI", "why": "Fomepizole can inhibit CYP2E1 and is sometimes added in massive overdoses. Acetylcysteine does not block the enzyme; it neutralizes what the enzyme makes." },
+        { "text": "It speeds excretion of unchanged drug by the kidney", "why": "Very little acetaminophen leaves the body unchanged in the urine, and acetylcysteine does not alter this." },
+        { "text": "It activates glucuronyl transferase in liver cells", "why": "Glucuronidation makes a harmless product, but the pathway is already saturated in overdose. Acetylcysteine does not activate it." }
+      ],
+      "keyPoint": "Overdose saturates glucuronidation and sulfation, so CYP2E1 makes more NAPQI and glutathione runs out. Acetylcysteine restores glutathione. The damage is centrilobular (zone 3) necrosis.",
+      "reveal": {
+        "time": "30 minutes into the infusion",
+        "at": "Hour 3",
+        "text": [
+          "She calls out that her skin is burning and itching. There are raised red welts on her arms, neck and chest, and her face is flushed. She has no trouble breathing or swallowing, no lip or tongue swelling, and no vomiting."
+        ],
+        "vitals": { "hr": 98, "bp": "110/68", "rr": 16, "spo2": 99 },
+        "exam": {
+          "general": "Uncomfortable, scratching. Speaks in full sentences.",
+          "skin": "Hives on the arms, neck and chest. Flushed face.",
+          "pulm": "Clear on both sides, no wheeze or stridor."
+        },
+        "findings": ["urticaria", "flushing", "iv-bag"],
+        "mood": "unwell"
+      }
+    },
+    {
+      "id": "q4-nac-reaction",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acetaminophen-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Stop acetylcysteine for good and watch her liver tests", "harmful": true, "why": "Without the antidote, her toxic level puts her at high risk of liver failure. A mild infusion reaction is not a reason to give up the treatment." },
+        { "text": "Give intramuscular epinephrine and stop the antidote", "why": "Epinephrine is right for wheeze, stridor, airway swelling or low blood pressure. She has only skin signs, and even after a severe reaction acetylcysteine can usually be restarted slowly." },
+        { "text": "Pause the infusion, give an antihistamine, then resume", "correct": true, "why": "This is a dose- and rate-related release of histamine, not an IgE allergy. It is most common during the fast first dose. For hives: pause, give an antihistamine such as diphenhydramine, and restart at a slower rate once the hives settle. Some protocols keep the infusion running while the antihistamine is given. Flushing alone needs no treatment. Wheeze or low blood pressure is treated like anaphylaxis." },
+        { "text": "Continue at the same rate without giving any treatment", "why": "This is fine for flushing alone. She has widespread hives and itching, which should be treated, and the infusion slowed when it restarts." },
+        { "text": "Hold the infusion until allergy skin testing is complete", "why": "The reaction is not IgE-mediated, so skin testing does not help, and the wait would leave her unprotected during the most important hours." }
+      ],
+      "keyPoint": "Reactions to IV acetylcysteine are usually non-IgE and rate-related. Hives: pause, antihistamine, restart slower. Do not abandon the antidote.",
+      "reveal": {
+        "time": "At the end of the 21-hour infusion, 26 hours after the ingestion",
+        "at": "Day 2",
+        "text": [
+          "The hives cleared within 30 minutes and the infusion finished at a slower rate. She has been moved to the medical floor, and a staff member still sits with her. She feels well and has eaten dinner.",
+          "Blood was drawn shortly before the infusion was due to end."
+        ],
+        "vitals": { "temp": 36.9, "hr": 78, "bp": "112/70", "rr": 14 },
+        "exam": {
+          "general": "Comfortable.",
+          "skin": "No hives. No jaundice.",
+          "pulm": "Clear on both sides.",
+          "abdomen": "Soft. Slight tenderness in the right upper quadrant.",
+          "neuro": "Alert, fully oriented. No asterixis."
+        },
+        "labs": [
+          { "title": "Toxicology", "values": { "apap": "14 mcg/mL (26 hours after ingestion)" } },
+          { "title": "Liver tests and coagulation", "values": { "ast": 214, "alt": 186, "tbili": 0.9, "inr": 1.3 } },
+          { "title": "Chemistry", "values": { "hco3": 24, "cr": 0.8, "glu": 90, "lactate": 1.2 } }
+        ],
+        "findings": ["flat-affect", "iv-bag"],
+        "mood": "neutral",
+        "setting": "ward"
+      }
+    },
+    {
+      "id": "q5-extend-nac",
+      "kind": "synthesis",
+      "level": "step2",
+      "topicId": "acetaminophen-toxicity",
+      "ask": "Which of the following is the most appropriate next step in management?",
+      "options": [
+        { "text": "Stop acetylcysteine because the 21-hour course is complete", "harmful": true, "why": "The clock does not decide when to stop. Acetaminophen is still detectable and her ALT is rising, so stopping now would leave an ongoing injury untreated." },
+        { "text": "Give fresh frozen plasma to correct the raised INR", "why": "She is not bleeding, and an INR of 1.3 needs no correction. Plasma would also hide the INR trend, one of the best measures of liver function." },
+        { "text": "Start prednisone to limit inflammation in the liver", "why": "Steroids help in autoimmune hepatitis. Acetaminophen injury comes from a toxic metabolite, and steroids do not reduce it." },
+        { "text": "Transfer her now for emergency liver transplantation", "why": "Transplantation is considered for acute liver failure with severe acidosis, or with encephalopathy, kidney failure and a very high INR. She is alert, with a normal bicarbonate and creatinine." },
+        { "text": "Continue acetylcysteine and repeat the blood tests", "correct": true, "why": "Before stopping, all of these should be true: acetaminophen under 10 mcg/mL, INR under 2, ALT normal or clearly falling from its peak (by about 25-50%), and a patient who is clinically well. She fails two: her level is still 14 and her ALT has risen from 19 to 186. The slow fall in her level also fits liver injury. The infusion continues, with labs rechecked every 12-24 hours." }
+      ],
+      "keyPoint": "Stop acetylcysteine by criteria, not by the clock: acetaminophen under 10 mcg/mL, INR under 2, ALT normal or clearly falling, and the patient well. Otherwise keep it running.",
+      "reveal": {
+        "time": "2 days later",
+        "at": "Day 4",
+        "text": [
+          "Her ALT peaked at 412 on day 3 and has fallen by about 30%, and her INR is normal. Acetylcysteine was stopped this morning, and the medical team no longer needs to keep her for her liver.",
+          "She says she is embarrassed and would like to go home today. When you ask her directly about suicide, she says she had been thinking about it for 3 weeks and wrote a note. She has slept badly and stopped going to classes. She is glad her roommate brought her in but says she is \"not sure\" she would be safe at home. Her roommate leaves for a week tomorrow, and her parents live in another state."
+        ],
+        "vitals": { "temp": 36.7, "hr": 72, "bp": "114/70", "rr": 14 },
+        "exam": {
+          "abdomen": "Soft, not tender.",
+          "mental": "Sad, limited eye contact. Speech soft and slow. Suicidal thoughts present. No hallucinations or delusions."
+        },
+        "labs": [
+          { "title": "Toxicology", "values": { "apap": "Not detected" } },
+          { "title": "Liver tests and coagulation", "values": { "ast": 142, "alt": 288, "tbili": 0.7, "inr": 1.1 } }
+        ],
+        "findings": ["flat-affect", "iv-line"],
+        "mood": "neutral"
+      }
+    },
+    {
+      "id": "q6-disposition",
+      "kind": "management",
+      "level": "step2",
+      "topicId": "suicide-risk-assessment",
+      "ask": "Which of the following is the most appropriate disposition?",
+      "options": [
+        { "text": "Discharge with a psychiatry clinic visit in 2 weeks", "harmful": true, "why": "The period right after an attempt carries a high risk of another. She still has suicidal thoughts and would be alone; an outpatient visit in 2 weeks does not keep her safe now." },
+        { "text": "Discharge after she signs a no-suicide contract", "harmful": true, "why": "A signed promise has not been shown to prevent suicide and gives false reassurance. A safety plan is a different tool, and it does not replace admission when the risk is high." },
+        { "text": "Admission to an inpatient psychiatric unit", "correct": true, "why": "She had suicidal thoughts for 3 weeks before the attempt, wrote a note, still has suicidal thoughts and signs of depression, and will have little support this week. That is a high short-term risk, so she needs a psychiatric evaluation and inpatient care. Voluntary admission is offered first; if she declined, an involuntary hold would be considered under state law." },
+        { "text": "Discharge on an SSRI with a phone call in 1 week", "harmful": true, "why": "An SSRI may be part of her treatment, but it takes weeks to help. It does not address the danger over the next few days." },
+        { "text": "Stay on the medical floor until her ALT is normal", "why": "Her liver is recovering and needs only a follow-up blood test. The remaining danger is psychiatric, and a medical floor is not the place to treat it." }
+      ],
+      "keyPoint": "After a suicide attempt, medical clearance is only half of the care. Ask directly about suicide, keep the patient observed, and admit to psychiatry if intent, a plan or poor support remains (voluntary first, involuntary if needed).",
+      "reveal": {
+        "time": "Later that day",
+        "at": "Day 4",
+        "text": [
+          "The psychiatry team meets with her and diagnoses major depressive disorder. She agrees to a voluntary admission and says she is relieved to have a plan. With her permission, her parents are called, and they are flying in tomorrow.",
+          "Before she leaves the hospital, the team will write a safety plan with her: warning signs, ways of coping, people to call, and the 988 Suicide and Crisis Lifeline. Her family and roommate will keep medicines locked away and in small amounts. A follow-up visit is booked within a week of discharge."
+        ],
+        "findings": [],
+        "mood": "neutral"
+      }
+    }
+  ],
+  "presentation": {
+    "intro": "You present Ms. Winslow's case to the attending: the time of her ingestion, the 4-hour level, how her antidote was given and stopped, and her safety evaluation.",
+    "questions": [
+      {
+        "id": "p1-transplant-criteria",
+        "kind": "complication",
+        "level": "step2",
+        "topicId": "drug-induced-liver-injury",
+        "lead": "She was treated early. Let's talk about a patient who was not.",
+        "ask": "A 36-year-old man comes to the hospital 3 days after an acetaminophen overdose. He is confused with asterixis and is receiving acetylcysteine. After full fluid resuscitation, which of the following findings most strongly supports urgent evaluation for liver transplantation?",
+        "options": [
+          { "text": "ALT of 9,800 U/L", "why": "ALT in the thousands is typical of acetaminophen injury, and many of these patients recover. The height of ALT shows how many cells were damaged, not how much function is left." },
+          { "text": "Acetaminophen level of 22 mcg/mL", "why": "A low level 3 days later only shows that some drug remains. It does not predict who needs a transplant." },
+          { "text": "Total bilirubin of 4.1 mg/dL", "why": "Bilirubin is part of the transplant criteria for other causes of acute liver failure. In acetaminophen injury it rises late and predicts outcome poorly." },
+          { "text": "Arterial pH of 7.21", "correct": true, "why": "In the King's College criteria for acetaminophen, an arterial pH under 7.30 after fluids is enough by itself. The other route is all three together: INR over 6.5, creatinine over 3.4 mg/dL and severe (grade 3-4) encephalopathy. A lactate that stays high after fluids also predicts a poor outcome. Contact a transplant center early, before all criteria are met." },
+          { "text": "Platelet count of 118,000/uL", "why": "A mildly low platelet count is common in acute liver injury and is not one of the criteria for transplantation." }
+        ],
+        "keyPoint": "Acetaminophen liver failure: arterial pH under 7.30 after fluids, or INR over 6.5 + creatinine over 3.4 + grade 3-4 encephalopathy, means urgent transplant evaluation. The ALT level does not decide."
+      },
+      {
+        "id": "p2-repeated-dosing",
+        "kind": "lookalike",
+        "level": "step2",
+        "topicId": "nsaid-alcohol-interaction",
+        "lead": "Not every acetaminophen poisoning is a single ingestion.",
+        "ask": "A 48-year-old man with alcohol use disorder has taken more than the labeled daily maximum of acetaminophen for 4 days because of a toothache. He has nausea. His acetaminophen level is 28 mcg/mL and his ALT is 164 U/L. Which of the following is the most appropriate next step?",
+        "options": [
+          { "text": "Start acetylcysteine now", "correct": true, "why": "After repeated high doses there is no single time of ingestion, so the nomogram cannot be used. Treat if acetaminophen is still detectable at a meaningful level (over 20 mcg/mL) or ALT/AST is raised. He has both. Long-term heavy drinking induces CYP2E1 and lowers glutathione, which adds to his risk." },
+          { "text": "Plot the level using the time of his last dose", "harmful": true, "why": "The nomogram is only for a single acute ingestion at a known time. Plotting 28 mcg/mL could wrongly suggest that he is safe while his liver is already injured." },
+          { "text": "Repeat the ALT in 1 week after stopping the drug", "harmful": true, "why": "He already has liver injury with drug still present. Waiting a week risks progression to liver failure when an effective antidote is available." },
+          { "text": "Give activated charcoal every 4 hours", "why": "Charcoal helps within the first hours after an acute ingestion. It does little after 4 days of repeated dosing and does not treat the liver injury." },
+          { "text": "Attribute the ALT to alcohol and advise ibuprofen", "why": "Alcohol-related hepatitis usually shows AST at least twice the ALT, and the drug level points to acetaminophen. Ibuprofen with heavy drinking also raises the risk of stomach bleeding." }
+        ],
+        "keyPoint": "Repeated supratherapeutic acetaminophen: do not use the nomogram. Give acetylcysteine if the level is over 20 mcg/mL or ALT/AST is raised. Heavy alcohol use raises the risk."
+      },
+      {
+        "id": "p3-ssri-young-adult",
+        "kind": "pharmacology",
+        "level": "step2",
+        "topicId": "major-depressive-disorder",
+        "lead": "One about the treatment she may start on the psychiatric unit.",
+        "ask": "The psychiatry team plans to start sertraline together with psychotherapy. Which of the following is the most important counseling point about this drug at her age?",
+        "options": [
+          { "text": "It is addictive and should be used for only a few weeks", "why": "SSRIs do not cause addiction. After a first episode responds, treatment usually continues for at least 4-9 months. Stopping suddenly can cause discontinuation symptoms, so the dose is tapered." },
+          { "text": "Suicidal thoughts may increase early, so close follow-up is needed", "correct": true, "why": "Antidepressants carry a boxed warning about more suicidal thoughts and behavior in people under 25, mostly in the first weeks and after dose changes. This is a reason for early, frequent visits, not a reason to withhold treatment: untreated depression is itself a major risk." },
+          { "text": "It must be avoided for life because her liver was injured", "why": "Her liver injury was brief and is recovering. Sertraline dosing is lowered in chronic liver disease, but it is not permanently off limits to her." },
+          { "text": "Her mood should be back to normal within the first 3 days", "why": "Full benefit usually takes 4-8 weeks, though some improvement may appear in the first 2 weeks. Telling patients this prevents them from stopping too early." },
+          { "text": "Aged cheese and cured meats must be removed from her diet", "why": "This advice is for monoamine oxidase inhibitors, which allow tyramine to cause a hypertensive crisis. SSRIs need no such diet." }
+        ],
+        "keyPoint": "SSRIs in patients under 25: warn about possible early worsening of suicidal thoughts and see them often in the first weeks. The warning calls for monitoring, not for avoiding treatment."
+      }
+    ]
+  }
+}
