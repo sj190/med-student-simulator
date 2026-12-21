@@ -9,6 +9,9 @@
 - `characterStyle` in `content/settings.json`: `"classic"` (now) or `"detailed"` (the revamp's shaded
   figures, kept in figure.ts / hair.ts / inBed.ts). `npm run validate` checks the value.
 - Unchanged: maps and tiles, the case-screen patient and findings, the title screen layout.
+- **Not published yet:** on branch `classic-characters` (pushed). Waiting for the designer to say "publish"; then
+  fast-forward main to it and push (that redeploys the live site). Open question for the designer: should the
+  case-screen patient also go back to its original style?
 
 
 ## Graphics revamp finished (2026-12-15, stage 4 merged)
