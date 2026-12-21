@@ -1,6 +1,6 @@
 # Handoff
 
-## Latest (2026-12-21): pause menu (branch `pause-menu`, waiting for the designer's OK)
+## Latest (2026-12-21): pause menu (published)
 - Esc, P or the pause button (top-right) opens it while walking, in a conversation and in a patient case
   (`src/ui/PauseMenu.ts`, `pause.css`). It stops the scenes underneath. Texts: `ui.json` → `pause`; keys: `settings.json` → `pause`.
 - In it: sound levels, change your look, send feedback, how to play, full screen, text speed, screen flash on/off,
