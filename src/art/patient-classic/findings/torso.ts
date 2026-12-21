@@ -16,14 +16,27 @@ import { blend, shade, dots, BLOODY_TUBE, GAUZE_SHADE, GOWN, GOWN_DARK, TAPE, WH
 export function paintTorsoBulges(p: Painter, f: ReadonlySet<string>): void {
   const { rect } = p;
   if (f.has('flank-mass-right')) {
-    // a firm bulge under the gown on the patient's right side of the belly (viewer's left)
-    const lit = blend(GOWN, '#ffffff', 0.3);
-    rect(32, 49, 7, 9, GOWN);
-    rect(31, 51, 1, 5, GOWN_DARK);
-    rect(32, 49, 7, 1, GOWN_DARK);
-    rect(32, 58, 7, 1, GOWN_DARK);
-    rect(33, 50, 3, 3, lit);
-    rect(39, 51, 1, 5, GOWN_DARK);
+    // a firm, round bulge under the gown on the patient's right side of the belly (viewer's left): a dark outline,
+    // light on its upper left and shade on its lower right, like the swollen bellies
+    const lit = blend(GOWN, '#ffffff', 0.35);
+    const side = blend(GOWN, GOWN_DARK, 0.6);
+    const cx = 37;
+    const cy = 53;
+    const inside = (x: number, y: number) => ((x - cx) / 5.5) ** 2 + ((y - cy) / 5.5) ** 2 <= 1;
+    for (let y = 47; y <= 59; y++) {
+      for (let x = 31; x <= 43; x++) {
+        if (!inside(x, y)) continue;
+        const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
+        const dx = (x - cx) / 5.5;
+        const dy = (y - cy) / 5.5;
+        let c = GOWN;
+        if (rim) c = GOWN_DARK;
+        else if (dx + dy > 0.6) c = side;
+        else if ((dx + 0.4) ** 2 + (dy + 0.4) ** 2 < 0.12) c = lit;
+        p.px(x, y, c);
+      }
+    }
+    rect(cx - 3, cy + 6, 7, 1, GOWN_DARK); // shadow under the bulge
   }
 }
 
@@ -31,15 +44,18 @@ export function paintTorsoBulges(p: Painter, f: ReadonlySet<string>): void {
 export function paintTorsoFindings(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   const { rect, px } = p;
   if (f.has('flushing')) {
-    rect(42, 34, 8, 2, blend(t.skinShade, '#d9534f', 0.4));
-    rect(43, 36, 6, 1, blend(t.skinShade, '#d9534f', 0.4));
+    // the whole upper chest in the neckline is red, joining the red neck (findings/neck.ts) and face
+    const red = blend(t.skinShade, '#d9534f', 0.48);
+    rect(42, 34, 8, 2, red);
+    rect(43, 36, 6, 1, red);
+    rect(44, 37, 4, 1, red);
   }
   if (f.has('hypopigmented-macules-trunk')) {
     // pale, slightly scaly patches on the upper chest at the neckline (the neck patches are painted with the neck)
-    const pale = blend(t.skin, '#f4e9dc', 0.45);
+    const pale = blend(t.skin, '#f4ece2', 0.6);
     rect(42, 34, 3, 2, pale);
-    rect(47, 35, 2, 1, pale);
-    px(45, 36, pale);
+    rect(47, 35, 3, 1, pale);
+    rect(45, 36, 2, 2, pale);
   }
   if (f.has('unkempt')) paintUnevenGown(p);
   if (f.has('rash-vesicular-band')) paintZosterBand(p, t);
@@ -91,20 +107,25 @@ export function paintTorsoFindings(p: Painter, t: Tones, f: ReadonlySet<string>)
   }
   if (f.has('colostomy-bag')) paintColostomyBag(p, t);
   if (f.has('percutaneous-drain')) paintPercutaneousDrain(p, t);
-  if (f.has('nephrostomy-tube-right')) { rect(33, 57, 3, 3, WHITE); rect(33, 59, 3, 1, GAUZE_SHADE); px(33, 58, '#c9b98e'); } // dressing low on the right flank, just inside the arm
-  if (f.has('nephrostomy-tube')) { rect(56, 57, 3, 3, WHITE); rect(56, 59, 3, 1, GAUZE_SHADE); px(58, 58, '#c9b98e'); } // dressing low on the left flank, just inside the arm; the tube runs behind the arm
+  // nephrostomy-tube(-right): the gown is lifted low on that flank, just inside the arm, to show a taped dressing with
+  // the tube coming out of it and running off behind the arm (to the bag on the bed frame, findings/equipment.ts)
+  if (f.has('nephrostomy-tube-right')) paintFlankDressing(p, t, 32, -1);
+  if (f.has('nephrostomy-tube')) paintFlankDressing(p, t, 59, 1);
   if (f.has('fetal-monitor')) paintFetalBelts(p, f.has('gravid-abdomen'));
 }
 
 /** Hook: after the arms (the chest tube runs down past the hand). */
 export function paintChestOverArms(p: Painter, f: ReadonlySet<string>): void {
-  const { rect } = p;
+  const { rect, px } = p;
   if (f.has('chest-wall-dressing-right') && !f.has('chest-tube')) {
-    // square gauze dressing on the right side of the chest where a chest tube was removed
-    rect(32, 46, 4, 4, WHITE);
-    rect(32, 49, 4, 1, GAUZE_SHADE);
-    rect(31, 47, 1, 2, TAPE);
-    rect(36, 47, 1, 2, TAPE);
+    // square gauze dressing on the right side of the chest where a chest tube was removed, with a small old stain
+    rect(32, 45, 5, 5, WHITE);
+    rect(32, 49, 5, 1, GAUZE_SHADE);
+    rect(36, 45, 1, 5, GAUZE_SHADE);
+    px(34, 47, '#c99a92'); // spot of old drainage on the gauze
+    rect(32, 44, 5, 1, TAPE);
+    rect(32, 50, 5, 1, TAPE);
+    rect(37, 46, 1, 3, TAPE);
   }
   if (f.has('chest-tube')) {
     // tube out of a dressing on the side of the chest, down past the hand to the drain on the floor
@@ -115,31 +136,66 @@ export function paintChestOverArms(p: Painter, f: ReadonlySet<string>): void {
   }
 }
 
-/** fetal-monitor: two belts around the belly, each with a round transducer; wires lead off to the monitor. */
+/**
+ * Flank dressing for a nephrostomy tube: a 5-wide window of skin low on the flank where the gown is lifted, a taped
+ * white dressing, and the tube running out sideways behind the arm. `edgeX` is the column beside the arm,
+ * `dir` -1 for the patient's right flank (arm on the viewer's left), 1 for the left flank.
+ */
+function paintFlankDressing({ rect, px }: Painter, t: Tones, edgeX: number, dir: number): void {
+  const x0 = dir < 0 ? edgeX : edgeX - 4;
+  const tube = '#e6d9a0'; // urine-tinted tube
+  rect(x0, 54, 5, 6, t.skin);
+  rect(x0, 53, 5, 1, GOWN_DARK); // lifted gown edge
+  rect(dir < 0 ? x0 + 5 : x0 - 1, 53, 1, 7, GOWN_DARK);
+  rect(x0, 59, 5, 1, t.skinShade);
+  rect(x0 + 1, 55, 3, 3, WHITE);
+  rect(x0 + 1, 57, 3, 1, GAUZE_SHADE);
+  rect(x0 + 1, 54, 3, 1, TAPE);
+  rect(x0 + 1, 58, 3, 1, TAPE);
+  rect(dir < 0 ? x0 : x0 + 3, 56, 2, 1, tube); // the tube leaves the dressing towards the arm
+  px(x0 + 2, 56, '#b8a56a'); // where it enters the skin
+}
+
+/**
+ * fetal-monitor: two belts around the belly, each with a round transducer; wires lead off to the monitor.
+ * Kept inside the body edges (x 32..59); with gravid-abdomen the belts follow the pregnant dome drawn in
+ * body-upper.ts (centre 46,54, 16 x 12.5 legacy pixels), drooping at the sides as they wrap around it.
+ */
 function paintFetalBelts({ rect, px, line }: Painter, gravid: boolean): void {
-  const x0 = gravid ? 28 : 31;
-  const w = gravid ? 36 : 30;
-  for (const y of [50, 57]) {
-    rect(x0, y, w, 2, '#f0c6cf');
-    rect(x0, y + 1, w, 1, '#d79aa8');
+  const cx = 46;
+  for (const base of gravid ? [48, 57] : [50, 57]) {
+    for (let x = 32; x <= 59; x++) {
+      let y = base;
+      if (gravid) {
+        const dy = (base - 54) / 12.5;
+        const half = 16 * Math.sqrt(Math.max(0, 1 - dy * dy));
+        if (Math.abs(x - cx) > half - 0.5) continue; // stay on the dome
+        y = base + Math.round(2 * ((x - cx) / 16) ** 2);
+      }
+      px(x, y, '#f0c6cf');
+      px(x, y + 1, '#d79aa8');
+    }
   }
-  for (const [x, y] of [[38, 49], [49, 56]]) {
+  const [top, low] = gravid ? [[38, 46], [49, 55]] : [[38, 49], [49, 56]];
+  for (const [x, y] of [top, low]) {
     rect(x + 1, y, 2, 1, '#eef2f5');
     rect(x, y + 1, 4, 2, '#eef2f5');
     rect(x + 1, y + 3, 2, 1, '#c3ced6');
     px(x + 1, y + 1, '#9aa7b1');
   }
-  line([[39, 53], [35, 58], [32, 62]], WIRE);
-  line([[50, 60], [42, 62], [33, 62]], WIRE);
+  line([[top[0] + 1, top[1] + 4], [35, 58], [32, 62]], WIRE);
+  line([[low[0] + 1, low[1] + 4], [42, 62], [33, 62]], WIRE);
 }
 
 /** unkempt: gown buttoned unevenly; one side of the collar rides higher than the other. */
 function paintUnevenGown({ rect, px, line }: Painter): void {
-  rect(50, 32, 2, 3, GOWN); // one side of the collar sticks up
-  px(51, 32, GOWN_DARK);
-  line([[48, 37], [43, 50]], GOWN_DARK); // the front closes crooked
-  rect(47, 41, 2, 1, GOWN_DARK); // ties done up at mismatched heights
-  rect(42, 47, 2, 1, GOWN_DARK);
+  const seam = shade(GOWN_DARK, -0.2);
+  rect(50, 31, 3, 4, GOWN); // one side of the collar sticks up
+  rect(52, 31, 1, 4, GOWN_DARK);
+  px(50, 31, GOWN_DARK);
+  line([[48, 37], [43, 50]], seam); // the front closes crooked
+  rect(47, 41, 3, 1, seam); // ties done up at mismatched heights
+  rect(41, 47, 3, 1, seam);
 }
 
 /** rash-vesicular-band: the gown is pulled aside on the patient's right flank to show a band of blisters on red skin. */

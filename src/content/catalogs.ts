@@ -110,6 +110,8 @@ export const findingCatalog = (findingsJson as { findings: FindingDef[] }).findi
 // ---------- cases ----------
 
 export type Mood = 'neutral' | 'unwell';
+/** Where the patient is: the background of the patient picture (outside the rooms they wear their own clothes). */
+export type Setting = 'ward' | 'ed' | 'street' | 'campus' | 'lobby';
 
 export interface CaseVitals {
   temp?: number;
@@ -153,6 +155,8 @@ export interface Reveal {
   /** visible findings from now on (replaces the previous list); ids from content/catalog/findings.json */
   findings?: string[];
   mood?: Mood;
+  /** where the patient is from now on (default: ed for ED cases, ward for the rest) */
+  setting?: Setting;
 }
 
 export type QuestionKind =

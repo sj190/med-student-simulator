@@ -136,6 +136,7 @@ const floorDir = path.join(contentDir, 'floors');
 const floorIds = new Set<string>();
 const levels = new Map<number, string>();
 const ROTATIONS = ['im', 'surgery', 'obgyn', 'psych', 'neuro', 'peds', 'fm', 'em'];
+/** Case folders that are not a floor's pool: content/cases/events/ = random encounters (content/events/). */
 type MapObject = { name: string; type: string; x: number; y: number; properties?: { name: string; value: unknown }[] };
 const prop = (o: MapObject, k: string) => o.properties?.find((p) => p.name === k)?.value;
 const floorMaps = new Map<string, MapObject[]>(); // floor id -> its map's spawn objects

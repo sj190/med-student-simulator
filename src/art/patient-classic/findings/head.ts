@@ -6,7 +6,7 @@ import { blend, shade, dots, GAUZE_SHADE, O2_TUBE, OUT, TAPE, TUBE, TUBE_SHADE, 
 // below the chin (reservoir bag, hoses, ventilator tubing).
 // Hooks, called by body-upper.ts in this order:
 //   paintHeadAfterFace   phototherapy-eye-shields, hearing-aid-right, hearing-aid-left
-//   paintHeadAfterHair   frontal-balding, unkempt (hair tufts), facial-soot (singed fringe),
+//   paintHeadAfterHair   frontal-balding, scalp-psoriasis (scale in the hair), unkempt (hair tufts), facial-soot (singed fringe),
 //                        parotid-swelling, head-bandage
 //   paintTubesAndMasks   ng-tube, face-mask, surgical-mask, nippv-mask, psg-sensors, cpap-mask,
 //                        nasal-packing, endotracheal-tube, nasal-cannula
@@ -23,18 +23,18 @@ export function paintHeadAfterFace(face: Painter, f: ReadonlySet<string>): void 
   }
   if (f.has('hearing-aid-right')) {
     // behind-the-ear hearing aid on the patient's right ear (viewer's left), mirror of hearing-aid-left
-    face.rect(36, 16, 2, 5, '#cbb8a0');
-    face.rect(36, 16, 1, 5, '#a8957e');
-    face.px(37, 16, '#e3d4bf');
+    face.rect(36, 16, 2, 5, '#ab957c');
+    face.rect(36, 16, 1, 5, '#86735f');
+    face.px(37, 16, '#cdbba4');
     face.px(38, 16, '#dfe7ea');
     face.px(38, 17, '#dfe7ea');
     face.px(38, 19, '#5a4a3c');
   }
   if (f.has('hearing-aid-left')) {
     // behind-the-ear hearing aid on the patient's left ear (viewer's right): a beige case with a clear tube into the ear
-    face.rect(55, 16, 2, 5, '#cbb8a0');
-    face.rect(56, 16, 1, 5, '#a8957e');
-    face.px(55, 16, '#e3d4bf');
+    face.rect(55, 16, 2, 5, '#ab957c');
+    face.rect(56, 16, 1, 5, '#86735f');
+    face.px(55, 16, '#cdbba4');
     face.px(54, 16, '#dfe7ea');
     face.px(54, 17, '#dfe7ea');
     face.px(54, 19, '#5a4a3c');
@@ -52,11 +52,19 @@ export function paintHeadAfterHair(head: Painter, t: Tones, f: ReadonlySet<strin
     head.px(44, 10, t.skinLight);
     head.rect(41, 8, 10, 1, blend(t.skin, OUT, 0.35)); // top edge of the head
   }
+  if (f.has('scalp-psoriasis') && style !== 'bald') {
+    // silvery-white scale caught in the hair along the front hairline (the pink plaque on the forehead is in findings/face.ts)
+    const scale = '#eeece6';
+    const y = style === 'buzz' ? 13 : 14;
+    dots(head, [[39, y], [40, y], [43, y], [49, y], [50, y], [52, y], [40, y - 1], [41, y - 1], [44, y - 1], [45, y - 1], [50, y - 1], [51, y - 1]], scale);
+    dots(head, [[42, y - 2], [47, y - 2], [41, y], [51, y]], blend(scale, hair, 0.35));
+  }
   if (f.has('unkempt')) {
-    // messy, uncombed hair: stray tufts sticking out
+    // messy, uncombed hair: tufts sticking out on top and at the sides
     const top = style === 'buzz' ? 9 : 7;
-    for (const [x, y] of [[41, top], [46, top], [50, top + 1], [36, 13], [55, 15]]) head.px(x, y, hair);
+    for (const [x, y] of [[41, top], [41, top - 1], [42, top], [46, top], [47, top - 1], [52, top + 1], [53, top + 2], [36, 13], [35, 12], [36, 15], [55, 15], [56, 14], [55, 12]]) head.px(x, y, hair);
     head.px(45, top, hairDark);
+    head.px(40, top, hairDark);
   }
   if (f.has('facial-soot')) {
     // singed fringe: charred tips and frizzled ends
@@ -127,14 +135,18 @@ export function paintTubesAndMasks(face: Painter, p: Painter, f: ReadonlySet<str
 
 /** parotid-swelling: puffy swelling in front of and below both ears. */
 function paintParotids({ rect, px }: Painter, t: Tones): void {
-  rect(37, 21, 1, 7, t.skin); // patient's right
-  rect(36, 23, 1, 3, t.skin);
+  // big rounded bulges that push the outline of the face out below both ears (the ear lobes lift)
+  rect(36, 21, 2, 7, t.skin); // patient's right
+  rect(35, 22, 1, 5, t.skin);
   px(38, 27, t.skin);
-  px(37, 23, t.skinLight);
-  rect(54, 21, 1, 7, t.skinShade); // patient's left
-  rect(55, 23, 1, 3, t.skinShade);
+  rect(35, 22, 2, 2, t.skinLight); // the swelling catches the light
+  px(35, 26, t.skinShade);
+  px(36, 27, t.skinShade);
+  rect(54, 21, 2, 7, t.skinShade); // patient's left
+  rect(56, 22, 1, 5, t.skinShade);
   px(53, 27, t.skinShade);
-  px(55, 25, t.skinDark);
+  px(56, 26, t.skinDark);
+  px(55, 27, t.skinDark);
   rect(37, 18, 1, 3, shade(t.skinShade, -0.1)); // ears pushed out a little
   rect(54, 18, 1, 3, shade(t.skinShade, -0.1));
 }

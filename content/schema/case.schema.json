@@ -16,7 +16,7 @@
     },
     "status": { "description": "draft, reviewed or final.", "enum": ["draft", "reviewed", "final"] },
     "title": { "description": "Short case title (shown after the case, so it may name the diagnosis).", "type": "string", "minLength": 3 },
-    "rotation": { "description": "Rotation id; the case file lives in content/cases/<rotation>/.", "enum": ["im", "surgery", "obgyn", "psych", "neuro", "peds", "fm", "em"] },
+    "rotation": { "description": "Rotation id; the case file lives in content/cases/<rotation>/.", "enum": ["im", "surgery", "obgyn", "psych", "neuro", "peds", "fm", "em", "events"] },
     "guideline": { "description": "The main guideline the management follows (name and year).", "type": "string" },
     "topics": {
       "description": "Topics this case teaches. topicId comes from content/topic-index.csv.",
@@ -185,7 +185,11 @@
           "uniqueItems": true,
           "items": { "type": "string" }
         },
-        "mood": { "enum": ["unwell", "neutral"] }
+        "mood": { "enum": ["unwell", "neutral"] },
+        "setting": {
+          "description": "Where the patient is from now on (the background of the patient picture). Outside the hospital rooms the patient wears their own clothes. Default: ed for Emergency Department cases, ward for the rest.",
+          "enum": ["ward", "ed", "street", "campus", "lobby"]
+        }
       }
     },
     "option": {

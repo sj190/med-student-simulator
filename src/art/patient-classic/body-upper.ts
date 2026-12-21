@@ -14,8 +14,10 @@ import { paintChestOverArms, paintTorsoBulges, paintTorsoFindings } from './find
 //   arm-weakness-left / arm-weakness-right (the limp arm sags and hangs lower).
 //
 // Drawing order and hook points (base parts in CAPITALS):
-//   BACK HAIR (body-head) > TORSO, BELLY > paintTorsoBulges > GOWN DOTS, NECKLINE > paintTorsoFindings >
-//   ARMS > paintArmFindings > paintChestOverArms > NECK > paintNeckFindings > HEAD (body-head) >
+//   BACK HAIR (body-head) > TORSO > paintTorsoBulges > GOWN DOTS, NECKLINE > ARMS >
+//   BELLY (ascites, distended-abdomen, gravid-abdomen) > paintTorsoFindings > paintArmFindings >
+//   (with a swollen belly, paintArmFindings comes before BELLY) >
+//   paintChestOverArms > NECK > paintNeckFindings > HEAD (body-head) >
 //   FACE (body-head, with the findings/face.ts hooks) > paintHeadAfterFace > paintNeckOverFace >
 //   HAIR (body-head) > paintHeadAfterHair > paintTubesAndMasks
 // Drawn with the legacy painter (old 92 x 102 grid).
@@ -32,7 +34,12 @@ export function paintUpper(pens: Pens, a: Appearance, look: BodyLook): void {
   paintBackHair(p, a, hair);
   paintTorso(p, t, f);
   paintArms(p, t, f);
-  paintArmFindings(p, t, f);
+  // a swollen belly bulges in front of the arms, so then the arm findings go under it
+  const belly = f.has('gravid-abdomen') || f.has('ascites') || f.has('distended-abdomen');
+  if (belly) paintArmFindings(p, t, f);
+  paintBelly(p, f);
+  paintTorsoFindings(p, t, f); // after the belly, so belly findings sit on it
+  if (!belly) paintArmFindings(p, t, f);
   paintChestOverArms(p, f);
   paintNeck(p, t);
   paintNeckFindings(p, t, f);
@@ -42,7 +49,7 @@ export function paintUpper(pens: Pens, a: Appearance, look: BodyLook): void {
   paintNeckOverFace(p, t, f);
   paintHair(head, a, hair, t);
   // under a hijab, turban or scrub cap the hair can't be seen, so findings drawn on the hair are skipped
-  const onHair = ['frontal-balding', 'unkempt', 'facial-soot'];
+  const onHair = ['frontal-balding', 'unkempt', 'facial-soot', 'scalp-psoriasis'];
   paintHeadAfterHair(head, t, hairCovered(a) ? new Set([...f].filter((id) => !onHair.includes(id))) : f, style, hair);
   paintTubesAndMasks(face, p, f);
 }
@@ -50,18 +57,9 @@ export function paintUpper(pens: Pens, a: Appearance, look: BodyLook): void {
 /** Torso in the gown (with the belly shapes), gown dots and neckline, and the torso finding hooks. */
 function paintTorso(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   const { rect, px } = p;
-  const belly = f.has('ascites') || f.has('distended-abdomen'); // fluid or gas-filled bowel: same round, swollen belly
   rect(33, 34, 26, 2, GOWN); // shoulders
   rect(31, 36, 30, 27, GOWN);
-  if (belly) {
-    rect(29, 47, 34, 15, GOWN); // swollen belly pushes the gown out
-    rect(30, 45, 32, 2, GOWN);
-    rect(31, 49, 4, 6, GOWN_DOT); // light on the curve
-    rect(30, 61, 32, 2, GOWN_DARK); // shadow under the belly
-    rect(45, 53, 2, 1, GOWN_DARK); // umbilicus pushing through
-  }
   rect(31, 62, 30, 1, GOWN_DARK);
-  if (f.has('gravid-abdomen')) paintGravidBelly(p);
   paintTorsoBulges(p, f);
   for (let y = 40; y < 60; y += 5) for (let x = 34 + ((y / 5) % 2) * 2; x < 59; x += 5) px(x, y, GOWN_DOT);
   // neckline
@@ -70,7 +68,6 @@ function paintTorso(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   rect(44, 37, 4, 1, t.skinShade);
   rect(41, 34, 1, 3, GOWN_DARK);
   rect(50, 34, 1, 3, GOWN_DARK);
-  paintTorsoFindings(p, t, f);
 }
 
 /** Gown sleeves, then bare forearms reaching down to the mattress (a limp arm sags and hangs lower). */
@@ -94,27 +91,33 @@ function paintNeck({ rect }: Painter, t: Tones): void {
   rect(43, 28, 6, 4, t.skin);
 }
 
-/** gravid-abdomen: a large, round, low pregnant belly under the gown (bigger and lower than ascites). */
-function paintGravidBelly({ px }: Painter): void {
-  // an oval dome: light on the upper left, shade on the right, a dark rim along the bottom over the lap
-  const cx = 46;
-  const cy = 53;
-  const rx = 16.5;
-  const ry = 12.5;
-  const side = blend(GOWN, GOWN_DARK, 0.6);
-  for (let y = 41; y <= 66; y++) {
-    for (let x = 29; x <= 63; x++) {
+/**
+ * The swollen bellies, drawn over the inner edge of the forearms so the bulge reads from the front:
+ * ascites / distended-abdomen (fluid or gas: a wide, round belly that bulges out at the flanks) and
+ * gravid-abdomen (a bigger, taller dome that sits low over the lap). Gown colours with a dark rim, light on
+ * the upper left, shade on the far side and the navel pushed out.
+ */
+function paintBelly(p: Painter, f: ReadonlySet<string>): void {
+  if (f.has('gravid-abdomen')) paintDome(p, 46, 54, 16, 12.5);
+  else if (f.has('ascites') || f.has('distended-abdomen')) paintDome(p, 46, 53, 16.5, 9.5);
+}
+
+function paintDome({ px, rect }: Painter, cx: number, cy: number, rx: number, ry: number): void {
+  const side = blend(GOWN, GOWN_DARK, 0.55);
+  const inside = (x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+  for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+      if (!inside(x, y)) continue;
+      const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
       const dx = (x - cx) / rx;
       const dy = (y - cy) / ry;
-      const d = dx * dx + dy * dy;
-      if (d > 1) continue;
       let c = GOWN;
-      if (dy > 0.25 && d > 0.72) c = GOWN_DARK;
-      else if (dx > 0.62) c = side;
-      else if ((x - 38) ** 2 / 9 + (y - 48) ** 2 / 12 < 1) c = GOWN_DOT;
+      if (rim || (dy > 0.55 && !inside(x, y + 2))) c = GOWN_DARK; // outline, thicker underneath
+      else if (dx > 0.55) c = side;
+      else if ((dx + 0.42) ** 2 + (dy + 0.42) ** 2 < 0.07) c = GOWN_DOT; // light on the upper left
+      else if ((x + y * 2) % 5 === 0 && y % 5 === 0) c = GOWN_DOT; // gown dots
       px(x, y, c);
     }
   }
-  px(46, 57, GOWN_DARK); // umbilicus pushing through
-  px(47, 57, GOWN_DARK);
+  rect(cx - 1, Math.round(cy + ry * 0.25), 2, 1, GOWN_DARK); // navel pushed out
 }

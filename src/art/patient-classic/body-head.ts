@@ -103,15 +103,26 @@ export function paintHead(head: Painter, t: Tones, f: ReadonlySet<string>): void
   head.rect(54, 18, 1, 4, t.skinShade);
   head.rect(40, 13, 4, 2, t.skinLight); // forehead highlight
   if (f.has('moon-face')) {
-    // round, full face from long-term steroids: cheeks bulge past the ears and the jaw line fills out
-    head.rect(36, 20, 2, 6, t.skin);
-    head.rect(54, 20, 2, 6, t.skinShade);
-    head.rect(37, 26, 2, 1, t.skin);
-    head.rect(53, 26, 2, 1, t.skinShade);
-    head.rect(39, 28, 14, 1, t.skin);
-    head.rect(40, 29, 12, 1, t.skinShade);
-    head.rect(36, 19, 1, 1, t.skinShade);
-    head.rect(55, 19, 1, 1, t.skinShade);
+    // round, full face from long-term steroids: wide round cheeks that hide the ears, a full jaw and
+    // a double chin, and ruddy (plethoric) cheeks
+    head.rect(37, 15, 18, 3, t.skin);
+    head.rect(35, 18, 22, 8, t.skin);
+    head.rect(36, 26, 20, 1, t.skin);
+    head.rect(37, 27, 18, 1, t.skin);
+    head.rect(38, 28, 16, 1, t.skin);
+    head.rect(39, 29, 14, 1, t.skin);
+    head.rect(41, 30, 10, 1, t.skin);
+    head.rect(55, 16, 2, 10, t.skinShade); // shade on the far side
+    head.rect(54, 26, 2, 2, t.skinShade);
+    head.rect(52, 28, 2, 2, t.skinShade);
+    head.rect(42, 30, 8, 1, t.skinShade); // under the chin
+    head.rect(42, 28, 8, 1, t.skinShade); // the double-chin crease
+    head.rect(35, 18, 1, 1, t.skinShade);
+    head.rect(56, 18, 1, 1, t.skinShade);
+    const ruddy = blend(t.skin, '#d65a50', 0.4);
+    head.rect(37, 21, 4, 3, ruddy);
+    head.rect(51, 21, 4, 3, ruddy);
+    head.rect(40, 13, 4, 2, t.skinLight); // forehead highlight
   }
 }
 

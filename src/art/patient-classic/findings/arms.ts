@@ -19,7 +19,10 @@ export function paintArmFindings(p: Painter, t: Tones, f: ReadonlySet<string>): 
     px(58, 34, GOWN_DARK);
   }
   if (f.has('petechiae')) {
-    for (const [x, y] of [[28, 48], [30, 52], [29, 55], [61, 47], [63, 54]]) px(x, y, '#b3262b');
+    // a scatter of tiny, sharp, deep purple-red pinpoint dots over both forearms (single pixels, darker than a rash)
+    const dot = blend(t.skin, '#7a0a28', 0.85);
+    for (const [x, y] of [[28, 46], [30, 47], [29, 49], [28, 51], [30, 52], [29, 54], [28, 56], [30, 56],
+      [62, 46], [64, 47], [61, 49], [63, 50], [62, 52], [64, 54], [61, 55], [63, 56]]) px(x, y, dot);
   }
   paintForearmSkin(p, t, f);
   if (f.has('forearm-bandage')) paintForearmBandage(p);
@@ -90,25 +93,34 @@ function paintForearmSkin(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   }
   if (f.has('excoriations')) {
     // short red scratch lines with tiny scabs on both forearms (scratching an itch)
-    const red = blend(t.skin, '#c0403c', 0.6);
+    const red = blend(t.skin, '#c0302c', 0.72);
+    const scab = '#5e2420';
     for (const a of FOREARMS) {
-      px(a.x + 1, 47, red); px(a.x + 2, 48, red);
-      px(a.x, 51, red); px(a.x + 1, 52, red); px(a.x + 2, 53, '#6e2a24');
-      px(a.x + 2, 55, red); px(a.x + 3, 56, red);
+      p.line([[a.x, 46], [a.x + 2, 48]], red); px(a.x + 2, 48, scab);
+      p.line([[a.x + 1, 46], [a.x + 3, 48]], red);
+      p.line([[a.x, 50], [a.x + 2, 53]], red); px(a.x + 1, 51, scab);
+      p.line([[a.x + 1, 54], [a.x + 3, 56]], red); px(a.x + 3, 56, scab);
     }
   }
   if (f.has('track-marks')) {
     // dark marks and scabs along the vein on the inside of each forearm
+    // a darkened vein line with a row of dark scabs, each with a pale scarred ring beside it
     for (const a of FOREARMS) {
-      rect(a.inner, 46, 1, 11, blend(t.skin, '#5d6fa3', 0.3));
-      dots(p, [[a.inner, 47], [a.inner, 50], [a.inner, 53], [a.inner, 55]], '#5a3b33');
+      const toward = a.inner > a.outer ? -1 : 1; // one pixel in from the inner edge
+      rect(a.inner, 46, 1, 11, blend(t.skin, '#4a3d8f', 0.45));
+      for (const y of [47, 50, 53, 55]) {
+        px(a.inner, y, '#4a1a16');
+        px(a.inner + toward, y, blend(t.skin, '#f4e4da', 0.45));
+      }
       px(a.inner, 52, '#8a3a2a');
       px(a.x + 1, 48, '#8a3a2a');
     }
   }
   if (f.has('rash-maculopapular')) {
-    const red = blend(t.skin, '#c84a4a', 0.55);
-    dots(p, [[28, 46], [29, 46], [30, 48], [29, 51], [28, 54], [28, 55], [30, 56], [62, 46], [64, 48], [63, 53], [62, 55], [63, 55], [61, 57]], red);
+    // flat red spots and slightly raised blotches, some running together (bigger and lighter than petechiae)
+    const red = blend(t.skin, '#d8414a', 0.62);
+    dots(p, [[30, 48], [27, 49], [30, 53], [28, 55], [30, 56], [64, 48], [61, 49], [63, 53], [64, 56], [61, 57]], red);
+    for (const [x, y] of [[28, 46], [28, 51], [29, 54], [62, 46], [62, 51], [61, 54]]) rect(x, y, 2, 2, red);
   }
   if (f.has('rash-linear-vesicles')) {
     // streaks of red skin with small clear blisters where a plant brushed across both forearms
@@ -125,10 +137,14 @@ function paintForearmSkin(p: Painter, t: Tones, f: ReadonlySet<string>): void {
   }
   if (f.has('av-fistula-right')) {
     // healed radiocephalic fistula on the patient's right forearm: a raised, winding vein with a short scar near the wrist
-    const vein = blend(t.skin, '#5d6fa3', 0.35);
-    for (const [vx, vy] of [[29, 46], [29, 47], [28, 48], [28, 49], [29, 50], [29, 51], [28, 52], [28, 53], [29, 54]]) px(vx, vy, vein);
-    for (const [vx, vy] of [[30, 47], [29, 49], [30, 51], [29, 53]]) px(vx, vy, t.skinLight); // highlight on the bulging vein
-    rect(28, 56, 3, 1, blend(t.skin, '#c98b84', 0.5)); // healed incision
+    const vein = blend(t.skin, '#4a3d8f', 0.55);
+    const veinLow = shade(vein, -0.2);
+    for (const [vx, vy] of [[29, 46], [29, 47], [28, 48], [28, 49], [29, 50], [29, 51], [28, 52], [28, 53], [29, 54], [29, 55]]) px(vx, vy, vein);
+    for (const [vx, vy] of [[30, 46], [29, 48], [29, 49], [30, 50], [29, 52], [29, 53]]) px(vx, vy, veinLow); // the vein is thick and winding
+    for (const [vx, vy] of [[28, 46], [28, 47], [28, 50], [28, 51], [28, 54]]) px(vx, vy, t.skinLight); // light on the bulging vein
+    rect(28, 56, 3, 1, blend(t.skin, '#d99a92', 0.6)); // healed incision near the wrist
+    px(28, 57, shade(t.skin, -0.3)); // stitch marks
+    px(30, 57, shade(t.skin, -0.3));
   }
   if (f.has('erythema-migrans')) paintBullseye(p, t, 61, 50, 4, 6); // a ring on the patient's left forearm, below where an IV sits
   if (f.has('ecchymoses')) {

@@ -16,7 +16,7 @@ import { paintBareFoot, paintFootFindings, paintLapFindings, paintLegFindings } 
 //   paintFootFindings  after the socks
 // Drawn with the legacy painter (old 92 x 102 grid).
 
-export function paintLower(pens: Pens, a: Appearance, f: ReadonlySet<string>): void {
+export function paintLower(pens: Pens, a: Appearance, f: ReadonlySet<string>, trousers = false): void {
   const p = pens.legacy;
   const { rect, px } = p;
   const t = tones(a, f);
@@ -32,7 +32,10 @@ export function paintLower(pens: Pens, a: Appearance, f: ReadonlySet<string>): v
   for (let x = 34; x < 59; x += 5) px(x, 65, GOWN_DOT);
   paintLapFindings(p, f);
   // shins
-  const legs: Leg[] = [swollen[0] ? 34 : 36, swollen[1] ? 48 : 49].map((x, i) => ({ x, w: swollen[i] ? 10 : 7, edema: swollen[i] }));
+  // thin-wasted: thin, bony shins (narrower than the plain leg)
+  const thin = f.has('thin-wasted');
+  const legs: Leg[] = [swollen[0] ? 34 : 36, swollen[1] ? 48 : 49].map((x, i) =>
+    swollen[i] ? { x, w: 10, edema: true } : thin ? { x: x + 1, w: 5, edema: false } : { x, w: 7, edema: false });
   for (const { x, w, edema } of legs) {
     rect(x, 71, w, 14, t.skin);
     rect(x + w - 2, 71, 2, 14, t.skinShade); // shade on the right
@@ -54,9 +57,22 @@ export function paintLower(pens: Pens, a: Appearance, f: ReadonlySet<string>): v
     } else {
       rect(x + 1, 82, w - 2, 2, t.skinShade); // ankle
     }
-    if (f.has('thin-wasted') && !edema) rect(x, 72, 1, 10, t.skinShade); // thin shins: shadow on both edges
+    if (thin && !edema) {
+      rect(x, 72, 1, 10, t.skinShade); // shadow down both edges of the bony shin
+      rect(x + 1, 75, 1, 5, t.skinLight); // the shin bone catching the light
+      rect(x, 82, w, 2, t.skinShade); // knobbly ankle
+    }
   }
   paintLegFindings(p, t, f, legs);
+  if (trousers) {
+    // the patient's own clothes (outside the hospital rooms): trouser legs, with a strip of ankle showing
+    // (drawn after the findings, so marks on the skin stay under the cloth)
+    for (const { x, w } of legs) {
+      rect(x - 1, 71, w + 2, 11, GOWN);
+      rect(x + w - 1, 71, 2, 11, GOWN_DARK);
+      rect(x - 1, 81, w + 2, 1, GOWN_DARK);
+    }
+  }
   // grip socks (a finding may show a bare foot instead)
   legs.forEach(({ x, w }, i) => {
     const sx = x - 1;

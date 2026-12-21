@@ -8,7 +8,7 @@ import { CX, fillPart, line, M, mask, mirrored } from '../draw';
 //                       acne-severe, rash-maculopapular, perioral-paint-rash, scalp-psoriasis, rash-face-confluent
 //   paintEyesOverride   eyes instead of the plain ones: drowsy, endotracheal-tube (closed), ptosis,
 //                       proptosis, masked-face, flat-affect
-//   paintEyeFindings    after the eyes: ptosis-right, mydriasis, angle-closure-left, cataracts, tearful,
+//   paintEyeFindings    after the eyes: ptosis-right, miosis, mydriasis, angle-closure-left, cataracts, tearful,
 //                       periorbital-edema, eyes-up, esotropia-right/-left, orbital-swelling-right/-left,
 //                       red-eye-left/-right, and the eye of facial-palsy-left/-right
 //   paintNoseFindings   after the nose: saddle-nose, nose-papule, nose-dressing, retractions (nostrils)
@@ -370,6 +370,10 @@ function finalEyes(f: ReadonlySet<string>, unwell: boolean): [Eye, Eye] {
       if (!open(e) || e.lid === 'heavy') return;
       if (e.L < 36) e.L += 1; // puffy lids narrow the eye
       if (e.L >= 36) e.lid = 'droop';
+    });
+  if (f.has('miosis'))
+    each((e) => {
+      if (open(e)) e.pupil = 'small';
     });
   if (f.has('mydriasis'))
     each((e) => {

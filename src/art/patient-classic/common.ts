@@ -1,5 +1,5 @@
 import type { Appearance } from '../../content';
-import type { Mood } from '../../content/catalogs';
+import type { Mood, Setting } from '../../content/catalogs';
 
 // Shared pieces for the case-screen patient picture: sizes, painters, palette, skin tones and the
 // geometry several body regions agree on (where the forearms and the IV are).
@@ -27,6 +27,13 @@ export const LEGACY_H = BODY_H / LEGACY_SCALE;
 export interface BodyLook {
   findings: ReadonlySet<string>;
   mood: Mood;
+  /** Where the patient is (room.ts draws it). Default: a ward room. */
+  setting?: Setting;
+}
+
+/** Outside the hospital rooms the patient wears their own clothes instead of a gown and grip socks. */
+export function ownClothes(setting: Setting | undefined): boolean {
+  return setting === 'street' || setting === 'campus' || setting === 'lobby';
 }
 
 export type Rect = (x: number, y: number, w: number, h: number, color: string) => void;
@@ -61,10 +68,11 @@ export function blend(a: string, b: string, t: number): string {
 /**
  * A painter on a canvas where each of its pixels is `scale` x `scale` texture pixels
  * (scale 2 = legacy painter, scale 1 = native painter). Lines are stepped in the painter's own pixels.
+ * `recolor` swaps colours as they are drawn (the gown for the patient's own clothes).
  */
-export function painter(ctx: CanvasRenderingContext2D, scale: number): Painter {
+export function painter(ctx: CanvasRenderingContext2D, scale: number, recolor?: Record<string, string>): Painter {
   const rect: Rect = (x, y, w, h, color) => {
-    ctx.fillStyle = color;
+    ctx.fillStyle = recolor?.[color] ?? color;
     ctx.fillRect(x * scale, y * scale, w * scale, h * scale);
   };
   const px = (x: number, y: number, color: string) => rect(x, y, 1, 1, color);
@@ -96,8 +104,8 @@ export function painter(ctx: CanvasRenderingContext2D, scale: number): Painter {
 }
 
 /** Both painters for one canvas. */
-export function pens(ctx: CanvasRenderingContext2D): Pens {
-  return { legacy: painter(ctx, LEGACY_SCALE), native: painter(ctx, 1) };
+export function pens(ctx: CanvasRenderingContext2D, recolor?: Record<string, string>): Pens {
+  return { legacy: painter(ctx, LEGACY_SCALE, recolor), native: painter(ctx, 1, recolor) };
 }
 
 /**
@@ -138,6 +146,18 @@ export const GAUZE_SHADE = '#d3dae0';
 export const WIRE = '#4a5560';
 export const BLOODY_TUBE = '#e6b8b8';
 export const URINE_TUBE = '#efe3b0';
+
+/** Swaps the gown for clothes of one colour (a shirt, or trousers) and the grip socks for shoes. */
+export function clothesColors(cloth: string, shoes: string): Record<string, string> {
+  return {
+    [GOWN]: cloth,
+    [GOWN_DARK]: shade(cloth, -0.22),
+    [GOWN_DOT]: cloth, // plain cloth: no dots
+    [blend(GOWN, GOWN_DARK, 0.55)]: shade(cloth, -0.12), // shaded side of a swollen belly
+    [SOCK]: shoes,
+    [SOCK_DARK]: shade(shoes, -0.25),
+  };
+}
 
 // ---------------------------------------------------------------- skin tones
 

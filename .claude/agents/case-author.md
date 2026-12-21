@@ -47,6 +47,8 @@ lookalikes, traps). Read only the entries you need. Never edit that folder.
   The last question's reveal is the ending.
 - Visible findings: list them in `opening.findings` and whenever they change. Use only ids in
   `findings.json`; equipment counts too (iv-line, iv-bag, nasal-cannula...). They should evolve.
+- `setting` (on the opening or any reveal) says where the patient is: `ward`, `ed`, `street`, `campus` or
+  `lobby`. ED cases default to `ed`, all others to `ward`; set it only when it differs or changes.
 - Vitals: `bp` as "120/80", `temp` in C, `o2` text when on oxygen (e.g. "2 L nasal cannula").
 - `presentation`: an `intro` line and 2-3 questions on high-yield topics *connected to the case but
   not tested by its questions* (a drug mechanism, a lookalike disease, a complication). Same option

@@ -44,25 +44,32 @@ export function paintLegFindings(p: Painter, t: Tones, f: ReadonlySet<string>, l
   if (f.has('knee-swelling-right')) paintSwollenKnee(p, t, legs[0]);
   else if (f.has('knee-effusion-right')) paintSwollenKnee(p, t, legs[0], false);
   if (f.has('ankle-swelling-left')) {
-    // puffy left ankle without redness (arthritis): the ankle bulges out on both sides above the sock
+    // puffy left ankle without redness (arthritis): a round swelling bulging out on both sides above the sock
     const { x, w } = legs[1];
-    rect(x - 1, 80, w + 2, 5, t.skin);
-    rect(x + w - 1, 80, 2, 5, t.skinShade);
-    rect(x, 81, 1, 3, t.skinLight);
-    rect(x - 1, 79, 1, 1, t.skinShade);
+    rect(x - 1, 78, w + 2, 7, t.skin);
+    rect(x - 2, 80, w + 4, 4, t.skin);
+    rect(x + w, 78, 1, 7, t.skinShade); // shaded outer side
+    rect(x + w + 1, 80, 1, 4, t.skinDark);
+    rect(x - 1, 80, 1, 3, t.skinLight); // shine on the tight skin
+    px(x + 1, 79, t.skinLight);
+    rect(x, 77, w, 1, t.skinShade); // the narrower shin above the swelling
   }
   if (f.has('thigh-mass-right')) {
-    // firm bulge above the patient's right knee, lifting the gown, with normal-coloured skin
-    const lit = blend(GOWN, '#ffffff', 0.3);
-    rect(29, 63, 3, 7, GOWN); // the thigh bulges outward past the lap
-    px(30, 62, GOWN_DARK);
-    px(29, 63, GOWN_DARK);
-    rect(28, 64, 1, 5, GOWN_DARK);
-    px(29, 69, GOWN_DARK);
-    rect(32, 62, 9, 1, lit);
-    rect(31, 63, 4, 3, lit);
-    rect(33, 68, 9, 1, GOWN_DARK);
-    rect(41, 63, 1, 5, GOWN_DARK);
+    // firm, rounded bulge above the patient's right knee, lifting the gown and pushing out past the lap; skin not red
+    const lit = blend(GOWN, '#ffffff', 0.35);
+    const edge = shade(GOWN_DARK, -0.25);
+    rect(30, 62, 12, 7, GOWN); // the dome
+    rect(31, 61, 9, 1, GOWN);
+    rect(32, 62, 6, 1, lit); // light on its top
+    rect(31, 63, 4, 2, lit);
+    rect(29, 63, 1, 5, edge); // outline round the outer and lower side
+    px(30, 62, edge);
+    px(30, 68, edge);
+    rect(31, 69, 10, 1, edge);
+    rect(42, 63, 1, 5, edge);
+    px(41, 62, edge);
+    px(41, 68, edge);
+    rect(38, 64, 3, 4, GOWN_DARK); // shade on the far side of the bulge
   }
   if (f.has('crutches')) {
     // a pair of crutches leaning against the bed on the patient's left
@@ -82,7 +89,9 @@ export function paintLegFindings(p: Painter, t: Tones, f: ReadonlySet<string>, l
     const pale = blend(t.skin, '#e8e4e0', 0.55);
     rect(x, 72, w - 2, 12, pale);
     rect(x + w - 2, 72, 2, 12, blend(t.skinShade, '#d8d4d0', 0.5));
-    for (const [mx, my] of [[1, 76], [4, 78], [2, 80], [5, 81], [1, 83], [4, 83]]) rect(x + mx, my, 2, 1, blend(pale, '#7d6aa8', 0.45));
+    const mottle = blend(pale, '#6a55a0', 0.6);
+    for (const [mx, my] of [[3, 75], [1, 77], [4, 78], [2, 80], [0, 81], [4, 81], [1, 83], [3, 83]]) rect(x + mx, my, 2, 1, mottle);
+    for (const [mx, my] of [[2, 79], [5, 82], [0, 83], [2, 82]]) px(x + mx, my, mottle);
   }
   if (f.has('leg-splint-right')) {
     // padded splint along the patient's right leg, held with a tan elastic wrap
@@ -161,30 +170,43 @@ export function paintLegFindings(p: Painter, t: Tones, f: ReadonlySet<string>, l
     }
   }
   if (f.has('purpura-legs')) {
-    // palpable purpura: raised red-purple spots of different sizes on both shins and around the ankles
-    const spot = blend(t.skin, '#8e1f4a', 0.75);
-    const dark = blend(t.skin, '#5e1236', 0.8);
-    for (const [x, y, s] of [[37, 73, 2], [40, 76, 1], [38, 79, 2], [41, 81, 1], [37, 83, 1], [39, 72, 1], [50, 74, 2], [53, 77, 1], [51, 80, 2], [54, 82, 1], [49, 83, 1], [52, 72, 1]]) {
-      rect(x, y, s, s, spot);
-      px(x + s - 1, y + s - 1, dark);
+    // palpable purpura: raised red-purple spots of different sizes all over both shins, crowded toward the ankles
+    const spot = blend(t.skin, '#a3195a', 0.8);
+    const dark = blend(t.skin, '#4e0c2c', 0.85);
+    for (const { x, w } of legs) {
+      for (const [dx, y, s] of [[1, 72, 1], [w - 3, 73, 2], [0, 75, 1], [2, 76, 2], [w - 2, 77, 1], [0, 79, 2], [w - 3, 79, 1], [3, 80, 1], [w - 2, 81, 1], [1, 82, 2], [4, 83, 1], [w - 3, 83, 2]]) {
+        rect(x + dx, y, s, s, spot);
+        px(x + dx + s - 1, y + s - 1, dark);
+      }
     }
   }
   if (f.has('petechiae')) {
-    for (const [x, y] of [[37, 74], [40, 77], [38, 80], [41, 73], [50, 75], [53, 78], [51, 81], [54, 73], [52, 76]]) {
-      px(x, y, '#b3262b');
+    // tiny pinpoint red dots scattered over both shins
+    const dot = blend(t.skin, '#d0161f', 0.85);
+    for (const { x, w } of legs) {
+      for (const [dx, y] of [[1, 73], [w - 3, 72], [3, 75], [0, 77], [w - 2, 76], [2, 79], [w - 3, 80], [0, 81], [4, 82], [1, 84], [w - 2, 83], [3, 77]]) px(x + dx, y, dot);
     }
   }
   if (f.has('ecchymoses')) {
-    // bruises of different sizes and ages on both shins
-    const bruise = blend(t.skin, '#5b3f86', 0.55);
-    const core = blend(t.skin, '#3f2a66', 0.7);
-    const old = blend(t.skin, '#9a9a3a', 0.4);
-    rect(37, 74, 3, 2, bruise);
-    px(38, 74, core);
-    rect(39, 80, 2, 2, old);
-    rect(50, 77, 3, 3, bruise);
-    px(51, 78, core);
-    px(53, 82, bruise);
+    // bruises of different sizes and ages on both shins: fresh purple-blue with a dark centre, an older yellow-green one
+    const bruise = blend(t.skin, '#4f3b8c', 0.65);
+    const core = blend(t.skin, '#2e2060', 0.8);
+    const old = blend(t.skin, '#8f9a2e', 0.5);
+    const blob = (bx: number, by: number, big: boolean) => {
+      // a rounded bruise: 2 wide on the top and bottom rows, 4 wide in the middle, dark in the centre
+      const h = big ? 2 : 1;
+      rect(bx + 1, by, 2, 1, bruise);
+      rect(bx, by + 1, 4, h, bruise);
+      rect(bx + 1, by + 1 + h, 2, 1, bruise);
+      rect(bx + 1, by + 1, 2, h, core);
+    };
+    const [r, l] = legs;
+    blob(r.x + 1, 73, false);
+    rect(r.x + 1, 80, 3, 2, old); // older, yellow-green bruise
+    px(r.x + 2, 79, old);
+    blob(l.x + 2, 76, true);
+    rect(l.x + 1, 82, 2, 2, bruise);
+    px(l.x + 1, 82, core);
   }
 }
 
@@ -192,6 +214,10 @@ export function paintLegFindings(p: Painter, t: Tones, f: ReadonlySet<string>, l
 export function paintBareFoot(p: Painter, t: Tones, f: ReadonlySet<string>, i: number, sx: number, sw: number): boolean {
   if (i === 0 && f.has('podagra')) {
     paintPodagraFoot(p, t, sx, sw);
+    return true;
+  }
+  if (i === 0 && f.has('leg-rotated-right')) {
+    paintRotatedFoot(p, sx, sw);
     return true;
   }
   return false;
@@ -224,15 +250,9 @@ export function paintFootFindings(p: Painter, t: Tones, f: ReadonlySet<string>, 
     rect(x, 89, w, 1, t.skin); // toes
   }
   if (f.has('leg-rotated-right')) {
-    // hip fracture: the patient's right leg lies shorter and turned outward, the foot pointing to the side
+    // hip fracture: the patient's right shin rolls outward (its foot is drawn short and turned out, paintRotatedFoot)
     const { x, w } = legs[0];
-    const sx = x - 1;
-    rect(sx, 83, w + 2, 2, SOCK);
-    rect(sx, 83, w + 2, 1, SOCK_DARK);
-    rect(sx - 3, 85, 3, 3, SOCK); // toes turned out
-    rect(sx - 3, 87, 3, 1, SOCK_DARK);
-    rect(sx - 3, 85, 1, 1, SOCK_DARK);
-    rect(x + w - 2, 74, 2, 9, t.skinShade); // the shin rolls outward
+    rect(x + w - 2, 74, 2, 7, t.skinShade);
   }
   if (f.has('foley-catheter')) {
     // catheter tubing from under the gown to the bag on the bed frame
@@ -260,8 +280,8 @@ function paintSwollenKnee({ rect }: Painter, t: Tones, leg: { x: number; w: numb
   const kx = leg.x - 2;
   const kw = leg.w + 4;
   // knee-effusion-right uses the same shape in normal skin colour (swollen but not red)
-  const red = inflamed ? blend(t.skin, '#d0453a', 0.25) : t.skin;
-  const redShade = inflamed ? blend(t.skinShade, '#b0302a', 0.25) : t.skinShade;
+  const red = inflamed ? blend(t.skin, '#d0453a', 0.42) : t.skin;
+  const redShade = inflamed ? blend(t.skinShade, '#b0302a', 0.42) : t.skinShade;
   rect(kx + 1, 65, kw - 2, 1, GOWN_DARK); // gown hem riding up
   rect(kx + 2, 66, kw - 4, 1, red);
   rect(kx + 1, 67, kw - 2, 4, red);
@@ -270,15 +290,30 @@ function paintSwollenKnee({ rect }: Painter, t: Tones, leg: { x: number; w: numb
   rect(kx + 3, 67, 3, 1, blend(red, '#ffffff', 0.3)); // shine
 }
 
+/** leg-rotated-right (hip fracture): the right foot sits higher than the left (shorter leg) and points outward. */
+function paintRotatedFoot({ rect, px }: Painter, sx: number, sw: number): void {
+  rect(sx, 80, sw, 3, SOCK); // sock cuff, four pixels higher than the other foot
+  rect(sx, 80, sw, 1, SOCK_DARK);
+  rect(sx - 5, 82, sw + 4, 3, SOCK); // the foot lying on its side, toes pointing out to the patient's right
+  rect(sx - 5, 84, sw + 4, 1, SOCK_DARK); // sole
+  rect(sx - 5, 82, 1, 2, SOCK_DARK); // toes
+  px(sx - 4, 82, SOCK_DARK);
+  px(sx - 2, 84, WHITE); // grip dots on the sole
+  px(sx + 1, 84, WHITE);
+}
+
 /** podagra: bare right foot with a red, swollen big-toe joint (big toe on the inner side, toward the other foot). */
 function paintPodagraFoot({ rect, px }: Painter, t: Tones, sx: number, sw: number): void {
   rect(sx, 85, sw, 4, t.skin);
   rect(sx, 85, 1, 4, t.skinShade);
   rect(sx, 89, sw, 1, t.skin); // toes
   for (const dx of [1, 3, 5]) px(sx + dx, 89, t.skinShade);
-  const red = blend(t.skin, '#d0453a', 0.6);
-  rect(sx + sw - 3, 86, 3, 3, red);
-  px(sx + sw, 87, red); // joint bulging out
-  px(sx + sw - 2, 86, blend(red, '#ffffff', 0.35));
+  const red = blend(t.skin, '#d6302a', 0.7);
+  rect(sx + sw - 4, 85, 4, 4, red); // the hot, swollen joint at the base of the big toe
+  rect(sx + sw, 86, 1, 3, red); // bulging out past the foot
+  px(sx + sw, 86, blend(t.skin, '#d6302a', 0.45));
+  rect(sx + sw - 4, 89, 4, 1, blend(t.skin, '#d6302a', 0.45)); // redness spreading onto the big toe
+  rect(sx + sw - 3, 86, 2, 1, blend(red, '#ffffff', 0.4)); // shiny, tight skin
+  px(sx + sw - 1, 88, shade(red, -0.25));
   px(sx + sw - 2, 89, shade(t.skin, 0.3)); // toenail
 }

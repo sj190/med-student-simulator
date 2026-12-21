@@ -18,6 +18,7 @@ export function paintHands(pens: Pens, a: Appearance, f: ReadonlySet<string>): v
   for (const x of [26, 60]) {
     if (limpArm(f, x)) {
       paintLimpHand(p, t, x);
+      if (x === 26 && f.has('hand-wasting-right')) paintWastedLimpHand(p, t);
       continue;
     }
     if (paintHandOverride(p, t, f, x)) continue;
@@ -26,6 +27,14 @@ export function paintHands(pens: Pens, a: Appearance, f: ReadonlySet<string>): v
     p.rect(x === 26 ? x : x + 5, 58, 1, 3, t.skinShade);
     paintHandFindings(p, t, f, x);
   }
+}
+
+/** hand-wasting-right on a limp hand: a deep hollow beside the thumb and grooves between the bones. */
+function paintWastedLimpHand({ rect, px }: Painter, t: Tones): void {
+  rect(30, 62, 2, 2, t.skinDark);
+  rect(28, 62, 1, 3, t.skinShade);
+  rect(29, 62, 1, 3, t.skinLight); // a bone standing out
+  px(32, 63, t.skinDark); // thin thumb
 }
 
 /** arm-weakness: an open hand hanging limp below the mattress edge, fingers down. */

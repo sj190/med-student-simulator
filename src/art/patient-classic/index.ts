@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import type { Appearance } from '../../content';
-import { BODY_H, BODY_W, pens, type BodyLook } from './common';
+import { BODY_H, BODY_W, clothesColors, ownClothes, pens, type BodyLook } from './common';
 import { paintRoom } from './room';
 import { paintEquipment } from './findings/equipment';
 import { paintLower } from './body-lower';
@@ -41,10 +41,11 @@ export function buildPatientBody(scene: Phaser.Scene, prefix: string, a: Appeara
     if (scene.textures.exists(key)) scene.textures.remove(key);
     const tex = scene.textures.createCanvas(key, BODY_W, BODY_H);
     if (!tex) throw new Error(`Could not create texture ${key}`);
-    const p = pens(tex.context);
-    if (name === 'room') paintRoom(p.legacy);
+    const clothes = ownClothes(look.setting) ? clothesColors(name === 'lower' ? a.pants : a.shirt, a.shoes) : undefined;
+    const p = pens(tex.context, name === 'lower' || name === 'upper' ? clothes : undefined);
+    if (name === 'room') paintRoom(p.legacy, look.setting);
     if (name === 'equip') paintEquipment(p.legacy, look.findings);
-    if (name === 'lower') paintLower(p, a, look.findings);
+    if (name === 'lower') paintLower(p, a, look.findings, !!clothes);
     if (name === 'upper') paintUpper(p, a, look);
     if (name === 'hands') paintHands(p, a, look.findings);
     tex.refresh();

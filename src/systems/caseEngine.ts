@@ -13,6 +13,7 @@ import {
   type CaseVitals,
   type LabPanel,
   type Mood,
+  type Setting,
   type Reveal,
   type Sex,
 } from '../content/catalogs';
@@ -55,6 +56,8 @@ export interface PatientNow {
   vitals: CaseVitals;
   findings: string[];
   mood: Mood;
+  /** where the patient is (the background of the patient picture) */
+  setting: Setting;
   /** time label of the latest stage */
   at: string;
 }
@@ -64,14 +67,16 @@ export function patientAt(c: CaseFile, step: number): PatientNow {
   let vitals: CaseVitals = { weight: c.patient.weightKg };
   let findings: string[] = [];
   let mood: Mood = 'neutral';
+  let setting: Setting = c.rotation === 'em' ? 'ed' : 'ward';
   let at = '';
   for (const s of stagesUpTo(c, step)) {
     vitals = { ...vitals, ...s.reveal.vitals };
     if (s.reveal.findings) findings = s.reveal.findings;
     if (s.reveal.mood) mood = s.reveal.mood;
+    if (s.reveal.setting) setting = s.reveal.setting;
     at = s.at;
   }
-  return { vitals, findings, mood, at };
+  return { vitals, findings, mood, setting, at };
 }
 
 // ---------------- labs ----------------

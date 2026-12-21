@@ -183,13 +183,13 @@ export class EncounterScene extends Phaser.Scene {
     const now = patientAt(caseFile, state.data.case.step);
     const findings = new Set(now.findings);
     const breathing = breathingFor(now);
-    const signature = JSON.stringify([[...findings].sort(), now.mood, breathing]);
+    const signature = JSON.stringify([[...findings].sort(), now.mood, now.setting, breathing]);
     if (signature === this.drawn) return;
     this.drawn = signature;
 
     // new texture keys each time, so images never point at a texture that's being replaced
     const prefix = `body-${patient.id}-${++this.build}`;
-    const keys = buildPatientBody(this, prefix, toAppearance(patient.appearance), { findings, mood: now.mood });
+    const keys = buildPatientBody(this, prefix, toAppearance(patient.appearance), { findings, mood: now.mood, setting: now.setting });
     for (const name of LAYER_NAMES) {
       const old = this.layers[name].texture.key;
       this.layers[name].setTexture(keys[name]);
