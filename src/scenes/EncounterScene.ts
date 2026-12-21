@@ -14,7 +14,7 @@ import { UI_ZOOM, useLogicalView, VIEW } from '../systems/view';
 
 /**
  * Study sessions: what the "case complete" screen offers instead of "Back to the floor". Picking a button
- * sets `picked` to its id and closes the screen; leaving another way (Leave, or the pause menu) leaves it unset.
+ * sets `picked` to its id and closes the screen; leaving another way (Esc, Leave, or the pause menu) leaves it unset.
  */
 export interface EncounterFinish {
   /** Replaces the "Next: walk back to the workroom..." line. */

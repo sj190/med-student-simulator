@@ -20,12 +20,12 @@ const isSoundKey = (e: KeyboardEvent) => Object.values(settings.audio.keys).some
 const isField = (el: EventTarget | null) => el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
 
 /**
- * The pause menu: Esc, P (settings.json → pause.keys) or the pause button in the top-right corner.
- * Opens while walking around or in a patient case, and stops the game underneath. The small menus
- * (elevator, study menu, summary, creator) keep using Esc to close themselves.
+ * The pause menu: P (settings.json → pause.keys) or the pause button in the top-right corner.
+ * Opens while walking around or in a patient case, and stops the game underneath. Esc never opens it (in full
+ * screen the browser takes Esc for itself); it only goes back or closes it, like in the other menus.
  * Texts: content/dialogue/ui.json → pause.
  *
- * Keys: Up/Down (or Tab) = move, Left/Right = change a setting, Enter = pick, Esc = back.
+ * Keys: Up/Down (or Tab) = move, Left/Right = change a setting, Enter = pick, P or Esc = back.
  * They are caught before the game or the case screen sees them.
  */
 export class PauseMenu {
@@ -159,9 +159,6 @@ export class PauseMenu {
       if (document.fullscreenElement) await document.exitFullscreen();
       else {
         await document.documentElement.requestFullscreen();
-        // where the browser allows it, Esc then still opens this menu (holding it leaves full screen)
-        const kb = (navigator as { keyboard?: { lock?: (keys: string[]) => Promise<void> } }).keyboard;
-        await kb?.lock?.(['Escape']);
       }
     } catch {
       // not allowed here: nothing changes
@@ -211,9 +208,7 @@ export class PauseMenu {
 
     if (!this.open) {
       if (!isMenuKey(e) || e.repeat || isField(e.target)) return;
-      const where = this.playing();
-      // Esc on a question from someone picks "not now" (DialogueBox)
-      if (!where || (e.key === 'Escape' && where === 'Floor' && this.floor.answering)) return;
+      if (!this.playing()) return;
       stop(e);
       this.show();
       return;
@@ -221,7 +216,7 @@ export class PauseMenu {
 
     if (isSoundKey(e)) return; // the sound keys keep working (Audio.ts)
     e.stopPropagation();
-    if (isMenuKey(e)) {
+    if (isMenuKey(e) || e.key === 'Escape') {
       e.preventDefault();
       if (e.repeat) return;
       if (this.page === 'help') this.setPage('main');

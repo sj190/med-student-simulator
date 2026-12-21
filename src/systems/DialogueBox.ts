@@ -106,8 +106,7 @@ export class DialogueBox {
     return this.picked;
   }
 
-  /** The answers are on screen, waiting for a pick. */
-  get choosing(): boolean {
+  private get choosing(): boolean {
     return this.options.length > 0 && this.isOpen && this.index === this.lines.length - 1 && this.shown >= this.lines[this.index].text.length;
   }
 

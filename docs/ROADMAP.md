@@ -67,7 +67,7 @@ Each session takes the next unchecked item, ends with a playable build + commit 
 ## M5 — Player
 - [x] Character creator (skin tone, hair, clothes): opens on first play, "Change your look" on the title screen
 - [x] Autosave and load: this browser on its own, or the website's account/device save when framed (docs/SAVES.md)
-- [x] Pause menu (Esc, P or the pause button): sound, look, feedback, help, text speed, screen flash, full screen, title screen
+- [x] Pause menu (P or the pause button): sound, look, feedback, help, text speed, screen flash, full screen, title screen
 - [x] Gate: designer approved the pause menu (published)
 - [ ] Save-code export/import
 

@@ -41,7 +41,7 @@ const game = new Phaser.Game({
 new SaveToast(game);
 // The speech-bubble button in the top-right corner: players send feedback (content/settings.json → feedback).
 const feedback = new FeedbackForm(game);
-// Esc, P or the pause button: sound, look, feedback, help and options (content/settings.json → pause).
+// P or the pause button: sound, look, feedback, help and options (content/settings.json → pause).
 const pause = new PauseMenu(game, feedback);
 // Music and sound effects (content/audio/), with the speaker button in the corner.
 installAudio(game, (engine) => {

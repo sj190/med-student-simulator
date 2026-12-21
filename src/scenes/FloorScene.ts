@@ -287,11 +287,6 @@ export class FloorScene extends Phaser.Scene {
     return !!this.hud?.dialogue && !this.leaving;
   }
 
-  /** Someone's question is waiting for an answer (Esc picks "not now"). */
-  get answering(): boolean {
-    return !!this.hud?.dialogue?.choosing;
-  }
-
   /** Not in the middle of a conversation. */
   get canQuit(): boolean {
     return this.canPause && !this.busy;

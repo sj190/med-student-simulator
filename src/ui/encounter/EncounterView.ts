@@ -24,7 +24,7 @@ export interface EncounterViewEvents {
  *   question panel; the left shows who is being presented and the case result. The Chart stays available.
  * Redraws itself after every change, keeping scroll positions and focus.
  * Mouse: click. Keyboard: A-E / 1-5 pick, Enter submits or continues, Tab switches Question/Chart,
- * arrows move between choices. Esc opens the pause menu (PauseMenu.ts).
+ * arrows move between choices, Esc leaves. P opens the pause menu (PauseMenu.ts).
  */
 export class EncounterView {
   readonly el: HTMLDivElement;
@@ -288,6 +288,11 @@ export class EncounterView {
   private onKey = (e: KeyboardEvent): void => {
     if (!this.shown || this.events.isPaused()) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      this.events.onLeave();
+      return;
+    }
     if (e.key === 'Tab') {
       e.preventDefault();
       this.setView(this.state.data.ui.view === 'chart' ? 'question' : 'chart');
