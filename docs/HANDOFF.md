@@ -1,6 +1,6 @@
 # Handoff
 
-## Latest (2026-12-21): pause menu (published; P as the only key is on branch `pause-key-p`, waiting for the designer's OK)
+## Latest (2026-12-21): pause menu, opened with P (published)
 - P or the pause button (top-right) opens it while walking, in a conversation and in a patient case
   (`src/ui/PauseMenu.ts`, `pause.css`). It stops the scenes underneath. Texts: `ui.json` → `pause`; keys: `settings.json` → `pause`.
 - In it: sound levels, change your look, send feedback, how to play, full screen, text speed, screen flash on/off,
@@ -8,7 +8,7 @@
 - Esc never opens it (designer's choice: one key that works in and out of full screen, where the browser takes Esc).
   Esc closes the menu when it is open, leaves a case, closes the small menus, and picks "not now" on a question.
 - Text speed and screen flash are kept per browser (`src/systems/preferences.ts`), like the sound levels; not in the save.
-- Not tested: the Full screen button (the test browser refuses full screen). 
+- Not tested: the Full screen button (the test browser refuses full screen).
 
 ## 2026-12-21: title screen no longer shakes (published)
 - On the website the game opened with scrollbars for a moment, jumped, and stayed about 27 px too small.
