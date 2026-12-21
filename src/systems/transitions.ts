@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { preferences } from './preferences';
 import { VIEW } from './view';
 
 const DARK = 0x10141f;
@@ -11,7 +12,7 @@ function tweenPromise(scene: Phaser.Scene, config: Phaser.Types.Tweens.TweenBuil
 
 /**
  * Screen transitions drawn on top of a scene (depth 10000, screen space).
- * - battle: the screen flashes white 3 times, then dark bands sweep in from alternating sides.
+ * - battle: the screen flashes white 3 times (unless the player turned flashes off), then dark bands sweep in from alternating sides.
  * - fade: a short fade to dark.
  * `cover()` ends with the screen fully dark; `uncover()` reveals what's underneath.
  */
@@ -29,9 +30,11 @@ export class ScreenTransition {
       return;
     }
 
-    const flash = this.scene.add.rectangle(0, 0, width, height, 0xffffff).setOrigin(0).setDepth(10001).setAlpha(0);
-    await tweenPromise(this.scene, { targets: flash, alpha: 0.85, duration: 70, yoyo: true, repeat: 2 });
-    flash.destroy();
+    if (preferences.flashes) {
+      const flash = this.scene.add.rectangle(0, 0, width, height, 0xffffff).setOrigin(0).setDepth(10001).setAlpha(0);
+      await tweenPromise(this.scene, { targets: flash, alpha: 0.85, duration: 70, yoyo: true, repeat: 2 });
+      flash.destroy();
+    }
 
     const bandH = Math.ceil(height / BANDS);
     const sweeps: Promise<void>[] = [];

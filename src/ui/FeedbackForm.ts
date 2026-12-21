@@ -40,6 +40,7 @@ export class FeedbackForm {
   private includeDetails = true;
   private details = '';
   private error = '';
+  private onClose?: () => void;
 
   constructor(game: Phaser.Game) {
     const t = ui.feedback;
@@ -68,11 +69,26 @@ export class FeedbackForm {
     this.modal.addEventListener('pointerdown', (e) => {
       if (e.target === this.modal) this.close();
     });
-    if (!feedbackTarget && !import.meta.env.DEV) this.button.style.display = 'none';
+    if (!this.available) this.button.style.display = 'none';
     this.overlay.stage.append(this.button, this.modal);
   }
 
-  private show(): void {
+  /** False when no form is set up (the button is hidden too). */
+  get available(): boolean {
+    return !!feedbackTarget || import.meta.env.DEV;
+  }
+
+  get isOpen(): boolean {
+    return this.open;
+  }
+
+  contains(target: EventTarget | null): boolean {
+    return target instanceof Node && this.modal.contains(target);
+  }
+
+  /** Opens the form; `onClose` runs once it is closed again. */
+  show(onClose?: () => void): void {
+    this.onClose = onClose;
     this.open = true;
     if (this.stage === 'sent') this.reset();
     this.details = describeWhere();
@@ -81,10 +97,13 @@ export class FeedbackForm {
     this.modal.querySelector<HTMLTextAreaElement>('textarea')?.focus();
   }
 
-  private close(): void {
+  close(): void {
     this.open = false;
     this.render();
     (document.activeElement as HTMLElement | null)?.blur?.();
+    const done = this.onClose;
+    this.onClose = undefined;
+    done?.();
   }
 
   private reset(): void {

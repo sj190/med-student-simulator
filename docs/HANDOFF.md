@@ -1,6 +1,16 @@
 # Handoff
 
-## Latest (2026-12-21): title screen no longer shakes (published)
+## Latest (2026-12-21): pause menu (branch `pause-menu`, waiting for the designer's OK)
+- Esc, P or the pause button (top-right) opens it while walking, in a conversation and in a patient case
+  (`src/ui/PauseMenu.ts`, `pause.css`). It stops the scenes underneath. Texts: `ui.json` → `pause`; keys: `settings.json` → `pause`.
+- In it: sound levels, change your look, send feedback, how to play, full screen, text speed, screen flash on/off,
+  save status (and sign in), "Step away from case" (in a case) and "Back to title screen" (when not in a conversation).
+- **Changed:** Esc in a case used to leave it; it now opens this menu. The elevator, study menu, summary and
+  creator still close with Esc, and Esc on someone's question still picks "not now".
+- Text speed and screen flash are kept per browser (`src/systems/preferences.ts`), like the sound levels; not in the save.
+- Not tested: the Full screen button (the test browser refuses full screen). There Esc belongs to the browser, hence P.
+
+## 2026-12-21: title screen no longer shakes (published)
 - On the website the game opened with scrollbars for a moment, jumped, and stayed about 27 px too small.
   `index.html` now never shows scrollbars and the canvas is a block element. Checked at 12 frame sizes.
 - The title's background stands still, centred on the hospital doors. The slow pan could only move one whole

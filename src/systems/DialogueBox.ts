@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { settings } from '../content';
 import { dialogueBlip, sfx } from './Audio';
+import { preferences } from './preferences';
 import { VIEW } from './view';
 
 export interface DialogueLine {
@@ -105,7 +106,8 @@ export class DialogueBox {
     return this.picked;
   }
 
-  private get choosing(): boolean {
+  /** The answers are on screen, waiting for a pick. */
+  get choosing(): boolean {
     return this.options.length > 0 && this.isOpen && this.index === this.lines.length - 1 && this.shown >= this.lines[this.index].text.length;
   }
 
@@ -194,12 +196,15 @@ export class DialogueBox {
     const line = this.lines[this.index];
     this.shown = 0;
     this.typing?.remove();
+    if (preferences.textSpeed === 'instant') this.shown = line.text.length;
     const delay = 1000 / Math.max(1, settings.textCharsPerSecond);
+    const perTick = preferences.textSpeed === 'fast' ? 3 : 1;
     this.typing = this.scene.time.addEvent({
       delay,
       loop: true,
       callback: () => {
-        this.shown++;
+        if (this.shown >= line.text.length) return void this.typing?.remove();
+        this.shown = Math.min(line.text.length, this.shown + perTick);
         if (/\S/.test(line.text[this.shown - 1] ?? '')) dialogueBlip(line.speaker);
         this.render();
         if (this.shown >= line.text.length) this.typing?.remove();

@@ -10,9 +10,13 @@ import '../ui/creator.css';
 import { UI_ZOOM, useLogicalView, VIEW } from '../systems/view';
 
 export interface CreatorSceneData {
-  /** 'first' = a new player, then the game starts on this floor; 'change' = from the title screen, back to it. */
-  mode: 'first' | 'change';
+  /**
+   * 'first' = a new player, then the game starts on this floor; 'change' = from the title screen, back to it;
+   * 'pause' = from the pause menu, on top of the stopped game (calls onClose when done).
+   */
+  mode: 'first' | 'change' | 'pause';
   floorId?: string;
+  onClose?: () => void;
 }
 
 const t = ui.creator;
@@ -80,7 +84,7 @@ const ALL_ROWS: Row[] = [
 
 /**
  * The character creator: pick skin tone, hair, clothes and coat, with a large turning preview.
- * Opens before the first floor for a new player, and from the title screen ("Change your look").
+ * Opens before the first floor for a new player, and from the title screen and the pause menu ("Change your look").
  * Choices: content/characters/creator.json. Texts: content/dialogue/ui.json → creator.
  * Keys: Up/Down = row, Left/Right = change it, R = random, Enter = done, Esc = cancel (when changing).
  */
@@ -141,7 +145,8 @@ export class CreatorScene extends Phaser.Scene {
       window.removeEventListener('keydown', this.onKey);
       this.overlay?.destroy();
       this.overlay = undefined;
-      this.input.keyboard?.enableGlobalCapture();
+      // a case waiting underneath still needs Space, arrows and letters for itself
+      if (!this.scene.isPaused('Encounter')) this.input.keyboard?.enableGlobalCapture();
     });
     this.cameras.main.fadeIn(250, 0, 0, 0);
     requestAnimationFrame(() => {
@@ -211,7 +216,7 @@ export class CreatorScene extends Phaser.Scene {
       );
     });
 
-    const change = this.data_.mode === 'change';
+    const change = this.data_.mode !== 'first';
     const footRow = this.rows.length;
     const foot = (key: string, cls: string, text: string, onclick: () => void) =>
       h('button', { class: cls, 'data-nav': true, 'data-row': footRow, 'data-key': key, onclick }, text);
@@ -260,7 +265,7 @@ export class CreatorScene extends Phaser.Scene {
     const active = document.activeElement as HTMLElement | null;
     const row = active?.dataset.row !== undefined ? Number(active.dataset.row) : -1;
     if (e.key === 'Enter') void this.close(true);
-    else if (e.key === 'Escape' && this.data_.mode === 'change') void this.close(false);
+    else if (e.key === 'Escape' && this.data_.mode !== 'first') void this.close(false);
     else if (e.key === 'r' || e.key === 'R') this.randomize();
     else if (e.key === 'ArrowUp') this.focusRow(Math.max(0, (row < 0 ? 1 : row) - 1));
     else if (e.key === 'ArrowDown') this.focusRow(Math.min(this.rows.length, row + 1));
@@ -282,12 +287,17 @@ export class CreatorScene extends Phaser.Scene {
     if (keep) {
       progress.appearance = copyLook(this.look);
       saves.requestSave();
+      this.game.events.emit('look-changed');
     }
     this.root?.classList.remove('shown');
     this.cameras.main.fadeOut(250, 0, 0, 0);
     await new Promise((r) => this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, r));
     if (this.data_.mode === 'first') this.scene.start('Floor', { floorId: this.data_.floorId });
-    else this.scene.start('Title');
+    else if (this.data_.mode === 'pause') {
+      const done = this.data_.onClose;
+      this.scene.stop();
+      done?.();
+    } else this.scene.start('Title');
   }
 }
 

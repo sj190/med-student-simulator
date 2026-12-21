@@ -186,6 +186,9 @@ export interface Settings {
   characterStyle: 'classic' | 'detailed';
   /** Random encounters: steps walked in public areas before the first, between two, and once they repeat. */
   events: { on: boolean; firstSteps: [number, number]; steps: [number, number]; repeatSteps: [number, number] };
+  /** Keyboard keys for the pause menu and the sound levels (several allowed, separated by spaces). */
+  pause: { keys: string };
+  audio: { keys: Record<string, string> };
   saves: {
     /** Websites allowed to show the game in a frame and keep its saves (exact origins). */
     parentOrigins: string[];

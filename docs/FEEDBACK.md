@@ -1,6 +1,6 @@
 # Player feedback
 
-A speech-bubble button in the top-right corner (left of the sound button) opens a short form:
+A speech-bubble button in the top-right corner (left of the sound button) opens a short form (also "Send feedback" in the pause menu):
 - **Type:** something is broken, medical content looks wrong, idea, or other.
 - **Message.**
 - **Email:** optional.

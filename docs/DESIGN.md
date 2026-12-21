@@ -199,7 +199,7 @@ Customizable **skin tone, hair (style + color) and clothes**. Built from layered
 combine freely.
 
 - The **character creator** opens the first time someone plays (before the first floor), and again from
-  "Change your look" on the title screen. It has a large turning preview, rows of choices and a Random button.
+  "Change your look" on the title screen or in the pause menu (Esc). It has a large turning preview, rows of choices and a Random button.
 - Choices: `content/characters/creator.json` (colors and names; hair styles short/long/bun/buzz; coats
   short/long/none). Texts: `content/dialogue/ui.json` → `creator`. A new player starts from
   `content/characters/player-default.json`.

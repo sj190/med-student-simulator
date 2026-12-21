@@ -12,6 +12,7 @@ import { AudioControls } from './ui/AudioControls';
 import { saves } from './systems/saves';
 import { SaveToast } from './ui/SaveToast';
 import { FeedbackForm } from './ui/FeedbackForm';
+import { PauseMenu } from './ui/PauseMenu';
 
 // Load the saved progress (this browser, or the website the game is framed in), then keep saving.
 saves.start();
@@ -37,11 +38,16 @@ const game = new Phaser.Game({
   scene: [TitleScene, FloorScene, HudScene, EncounterScene, SummaryScene, ElevatorScene, StudyMenuScene, CreatorScene],
 });
 
-// Music and sound effects (content/audio/), with the speaker button in the top-right corner.
-installAudio(game, (engine) => new AudioControls(game, engine));
 new SaveToast(game);
-// The speech-bubble button next to it: players send feedback (content/settings.json → feedback).
-new FeedbackForm(game);
+// The speech-bubble button in the top-right corner: players send feedback (content/settings.json → feedback).
+const feedback = new FeedbackForm(game);
+// Esc, P or the pause button: sound, look, feedback, help and options (content/settings.json → pause).
+const pause = new PauseMenu(game, feedback);
+// Music and sound effects (content/audio/), with the speaker button in the corner.
+installAudio(game, (engine) => {
+  pause.setAudio(engine);
+  return new AudioControls(game, engine);
+});
 
 // Handy for testing in the browser console during development (not included in the public build).
 if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = game;

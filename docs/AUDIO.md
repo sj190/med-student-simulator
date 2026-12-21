@@ -24,6 +24,7 @@ games, films or songs.
 - **-** / **=**: music quieter / louder
 - **[** / **]**: sound effects quieter / louder
 - The small speaker button in the top-right corner opens the same controls for the mouse.
+- The pause menu (Esc or P) has the same controls.
 
 Each player's levels are remembered in their browser. To change the keys or the starting levels,
 edit `audio` in `content/settings.json`.

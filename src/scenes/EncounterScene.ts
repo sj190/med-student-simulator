@@ -14,7 +14,7 @@ import { UI_ZOOM, useLogicalView, VIEW } from '../systems/view';
 
 /**
  * Study sessions: what the "case complete" screen offers instead of "Back to the floor". Picking a button
- * sets `picked` to its id and closes the screen; leaving another way (Esc, Leave) leaves it unset.
+ * sets `picked` to its id and closes the screen; leaving another way (Leave, or the pause menu) leaves it unset.
  */
 export interface EncounterFinish {
   /** Replaces the "Next: walk back to the workroom..." line. */
@@ -91,6 +91,7 @@ export class EncounterScene extends Phaser.Scene {
       data.attending,
       {
         onLeave: () => void this.close(),
+        isPaused: () => this.scene.isPaused(),
         onStep: () => (data.track === 'case' ? this.refreshPatient() : undefined),
       },
       data.finish,
@@ -107,6 +108,16 @@ export class EncounterScene extends Phaser.Scene {
     });
 
     void this.open(data.transition);
+  }
+
+  /** The pause menu can open: the case is on screen and not already closing. */
+  get canPause(): boolean {
+    return !!this.view?.shown && !this.closing;
+  }
+
+  /** Leaves the case (from the pause menu); progress on it is kept. */
+  stepAway(): void {
+    void this.close();
   }
 
   private async open(mode: 'battle' | 'fade'): Promise<void> {

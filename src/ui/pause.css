@@ -1,0 +1,81 @@
+/* Pause button (top-right, left of the feedback button) and the pause menu. Sizes are in the
+   1280x720 overlay space (see DomOverlay). Colours and boxes come from encounter.css (.enc). */
+
+.dom-overlay.pause-overlay { z-index: 35; }
+
+.pause-btn {
+  position: absolute;
+  left: 1154px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  gap: 5px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  background: rgba(16, 20, 31, 0.85);
+  border: 2px solid rgba(244, 241, 222, 0.55);
+  border-radius: 6px;
+  box-sizing: border-box;
+  opacity: 0.9;
+}
+.pause-btn.available { display: flex; }
+.pause-btn:hover { opacity: 1; border-color: #e9c46a; }
+.pause-btn span { width: 5px; height: 16px; border-radius: 1px; background: #f4f1de; }
+
+/* smaller while a case is open (see the same rule in audio.css) */
+body:has(.encounter-overlay) .pause-btn { left: 1201px; top: 1px; width: 23px; height: 23px; gap: 3px; border-width: 1px; border-radius: 4px; }
+body:has(.encounter-overlay) .pause-btn span { width: 4px; height: 11px; }
+
+/* the menu has these itself */
+body.game-paused .audio-btn, body.game-paused .audio-panel, body.game-paused .feedback-btn { visibility: hidden; }
+/* changing the look in the middle of a case: the case waits underneath */
+body:has(.creator-overlay) .encounter-overlay { visibility: hidden; }
+
+.enc.pause-screen {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  background: rgba(8, 10, 16, 0.6);
+  transition-duration: 120ms;
+}
+.enc.pause-screen.shown { pointer-events: auto; }
+
+.enc .pause-box { left: 200px; top: 76px; width: 880px; height: 568px; display: flex; flex-direction: column; overflow: hidden; }
+.enc .pause-box .head { padding: 14px 24px; }
+.enc .pause-box .head .title { flex: 0 0 auto; font-size: 26px; }
+.enc .pause-save { flex: 1; text-align: right; font-size: 14px; color: var(--muted); }
+.enc .pause-save.problem { color: var(--abn); }
+.enc .pause-save .link { margin-left: 10px; color: var(--gold); text-decoration: underline; }
+.enc .pause-box .keyhint { white-space: pre-wrap; padding: 8px 24px 10px; }
+
+.enc .pause-body { flex: 1; min-height: 0; display: flex; }
+.enc .pause-items { flex: 0 0 316px; display: flex; flex-direction: column; gap: 9px; padding: 20px 24px; border-right: 2px solid var(--line); }
+.enc .pause-item { padding: 10px 16px; font-size: 18px; border-radius: 6px; background: var(--panel-2); border: 2px solid var(--line); }
+.enc .pause-item:hover { border-color: var(--teal-2); }
+.enc .pause-item.go { background: var(--teal); border-color: var(--teal); font-weight: bold; }
+.enc .pause-item.go:hover { background: var(--teal-2); }
+.enc.pause-screen [data-nav]:focus { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+.enc .pause-settings { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 22px; }
+.enc .pause-settings .flag { color: var(--no); }
+.enc .pause-row { display: flex; align-items: center; gap: 8px; margin: 0 -10px; padding: 7px 10px; border-radius: 6px; }
+.enc .pause-row.muted-row .bars, .enc .pause-row.muted-row .pct { opacity: 0.45; }
+.enc .pause-row .label { width: 84px; }
+.enc .pause-row .label.wide { width: 140px; }
+.enc .pause-row .step { width: 30px; height: 30px; border-radius: 5px; background: var(--panel-2); color: var(--gold); font-weight: bold; text-align: center; }
+.enc .pause-row .step:hover { background: var(--line); }
+.enc .pause-row .bars { display: flex; }
+.enc .pause-row .seg { width: 22px; height: 24px; border: solid var(--panel); border-width: 1px 2px; border-radius: 4px; background: var(--line); cursor: pointer; }
+.enc .pause-row .seg.on { background: var(--teal-2); }
+.enc .pause-row .pct { width: 50px; text-align: right; color: var(--muted); font-size: 15px; }
+.enc .pause-settings .hint { margin: 2px 0 0; }
+
+.enc .pause-help { flex: 1; min-height: 0; padding: 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+.enc .pause-help dl { display: grid; grid-template-columns: 250px 1fr; gap: 5px 16px; margin: 0; }
+.enc .pause-help dt { color: var(--cream); font-weight: bold; }
+.enc .pause-help dd { margin: 0; color: var(--muted); }

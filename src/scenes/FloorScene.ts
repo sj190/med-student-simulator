@@ -26,7 +26,7 @@ import { Player } from '../entities/Player';
 import { Walker, routeFrom } from '../entities/Walker';
 import { drawShift, poolFor, type Bed } from '../systems/casePool';
 import { Controls, OPPOSITE, STEP } from '../systems/Controls';
-import { enteredFloor } from '../systems/saves';
+import { enteredFloor, saves } from '../systems/saves';
 import { DIALOGUE_SCREEN_HEIGHT, type DialogueLine } from '../systems/DialogueBox';
 import { runOverScene, startEncounter } from '../systems/encounter';
 import { GridMap, PX, TILE, type SpawnObject } from '../systems/GridMap';
@@ -217,7 +217,13 @@ export class FloorScene extends Phaser.Scene {
 
     this.scene.launch('Hud', { controlsHint: this.arrival === 'start' ? ui.controlsHint : undefined });
     this.hud = this.scene.get('Hud') as HudScene;
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop('Hud'));
+    // a new look chosen from the pause menu
+    const newLook = () => this.player.setAppearance(playerLook());
+    this.game.events.on('look-changed', newLook);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.game.events.off('look-changed', newLook);
+      this.scene.stop('Hud');
+    });
   }
 
   update(time: number, delta: number): void {
@@ -273,6 +279,35 @@ export class FloorScene extends Phaser.Scene {
     this.hud.setPrompt('');
     this.run(() => this.hud.dialogue.show(alert));
     return true;
+  }
+
+  // ---- pause menu (src/ui/PauseMenu.ts)
+
+  get canPause(): boolean {
+    return !!this.hud?.dialogue && !this.leaving;
+  }
+
+  /** Someone's question is waiting for an answer (Esc picks "not now"). */
+  get answering(): boolean {
+    return !!this.hud?.dialogue?.choosing;
+  }
+
+  /** Not in the middle of a conversation. */
+  get canQuit(): boolean {
+    return this.canPause && !this.busy;
+  }
+
+  /** Back to the title screen (the game reopens on this floor). */
+  quitToTitle(): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    this.encounters?.leave();
+    this.hud.setPrompt('');
+    saves.saveNow();
+    const cam = this.cameras.main;
+    cam.resetFX();
+    cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Title'));
+    cam.fadeOut(250, 16, 20, 31);
   }
 
   /** Runs a conversation; the player can't walk or start another until it is over. */
