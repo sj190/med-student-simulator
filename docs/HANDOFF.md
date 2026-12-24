@@ -1,6 +1,13 @@
 # Handoff
 
-## Latest (2026-12-21): pause menu, opened with P (published)
+## Latest (2026-12-24): the "!" over a student with a question stays put (published)
+- While the player walked, the sign jumped to the top edge of the map and back. The bobbing moved its position,
+  and it was only put back over the student while the player stood still.
+- Now the bobbing moves the drawing's anchor (`makeAlert` in `FloorScene.ts`) and the sign follows the student in
+  every frame (`followAlert` in `randomEvents.ts`). Checked in the lobby after "Not right now", after leaving the
+  case halfway and after coming back; also a street emergency and a ward attending.
+
+## 2026-12-21: pause menu, opened with P (published)
 - P or the pause button (top-right) opens it while walking, in a conversation and in a patient case
   (`src/ui/PauseMenu.ts`, `pause.css`). It stops the scenes underneath. Texts: `ui.json` → `pause`; keys: `settings.json` → `pause`.
 - In it: sound levels, change your look, send feedback, how to play, full screen, text speed, screen flash on/off,

@@ -223,9 +223,15 @@ export class RandomEvents {
     }
   }
 
+  /** Every frame, also while the player walks or talks: the "!" stays over the student with a question. */
+  followAlert(): void {
+    const s = this.stage;
+    if (s?.asker) s.alert?.setPosition(s.asker.sprite.x, s.asker.sprite.y - s.asker.sprite.displayHeight);
+  }
+
   /**
-   * Every frame. `walk` = the game isn't showing dialogue: a student with a question walks up to the
-   * player. Returns true once, when they arrive (the conversation then starts by itself).
+   * While the player stands still. `walk` = the game isn't showing dialogue: a student with a question
+   * walks up to the player. Returns true once, when they arrive (the conversation then starts by itself).
    */
   update(time: number, walk: boolean): boolean {
     const s = this.stage;
@@ -233,7 +239,6 @@ export class RandomEvents {
     if (s.alert && !s.alert.visible) s.alert.setVisible(true);
     const a = s.asker;
     if (!a) return false;
-    s.alert?.setPosition(a.sprite.x, a.sprite.y - a.sprite.displayHeight).setDepth(9000);
     if (s.arrived || !walk || a.isMoving || time < this.nextWalk) return false;
     const { player } = this.host;
     const dx = player.tileX - a.tileX;

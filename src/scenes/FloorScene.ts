@@ -237,6 +237,7 @@ export class FloorScene extends Phaser.Scene {
     this.refreshMarkers();
     this.fitCamera(delta);
     for (const w of this.walkers) w.update(time);
+    this.encounters?.followAlert();
 
     if (this.hud.dialogue.isOpen) {
       this.hud.setPrompt('');
@@ -365,7 +366,8 @@ export class FloorScene extends Phaser.Scene {
 
   private makeAlert(x: number, y: number): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, 'alert').setOrigin(0.5, 1).setDepth(9000).setVisible(false);
-    this.tweens.add({ targets: img, y: y - 2 * PX, duration: 400, yoyo: true, repeat: -1 });
+    // bob by moving the drawing's anchor, not its position, so it can follow someone who walks
+    this.tweens.add({ targets: img, displayOriginY: img.displayOriginY + 2 * PX, duration: 400, yoyo: true, repeat: -1 });
     return img;
   }
 
