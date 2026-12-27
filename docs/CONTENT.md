@@ -45,6 +45,9 @@ to read it are in `CLAUDE.local.md`, which is not committed.
   - `presentation`: `intro` (optional) and 2-3 `questions` (same shape, no `reveal`; optional `lead`
     line from the attending) on connected topics the case questions did not test. Extra kinds allowed:
     complication, lookalike, pharmacology.
+- No giveaways: nothing shown before a question is answered (opening, exam, test results, story updates, the
+  attending's `lead`, `intro`, the case title) may state its answer or the deciding conclusion.
+  "Susceptible to ceftriaxone" before "Which antibiotic?" is a giveaway; findings the player must interpret are not.
 - Writing rules: one clearly best answer; options of similar length and form (no "longest answer"
   cue); every option gets a `why`; vary where the correct letter falls.
 - `content/coverage.csv` maps topics -> cases so gaps are visible without opening every case. It is built
